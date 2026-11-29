@@ -20,6 +20,8 @@ internal enum DdlReferenceAction { Default, NoAction, Restrict, Cascade, SetNull
 internal enum DdlSequenceChoice { Unspecified, Explicit, None }
 internal enum DdlPrincipalKind { User, Role, Public }
 internal enum DdlPrivilege { Select, Insert, Update, Delete, References, Usage, Execute, All }
+internal enum DdlSelection { RenameColumn, RenameConstraint, RenameIndex, RenameEnumValue, AlterColumn, ChangeColumn, AlterConstraint }
+internal enum DdlTiming { Default, InitiallyImmediate, InitiallyDeferred }
 internal enum DdlValidation { Default, Validate, NoValidate }
 internal enum DdlTargetKind { Table, View, MaterializedView, Column, Function, Procedure, Index, Schema, Database, Domain, Type, Sequence, Constraint }
 internal enum DdlCommandRequirement { Native, Emulation }
@@ -34,6 +36,13 @@ internal sealed record DdlConstraint(SqlName? Name, DdlConstraintKind Kind, Immu
     SqlNode? Check, SqlName? ReferencedTable, ImmutableArray<SqlName> ReferencedColumns,
     DdlReferenceAction OnUpdate, DdlReferenceAction OnDelete)
 {
+    internal ImmutableArray<SqlTypeDescriptor> ColumnTypes { get; init => field = Frozen.Copy(value); } = [];
+    internal ImmutableArray<SqlTypeDescriptor> ReferencedTypes { get; init => field = Frozen.Copy(value); } = [];
+    internal RelationId? SourceRelation { get; init; }
+    internal RelationId? ReferencedRelation { get; init; }
+    public bool? Enforced { get; init; }
+    public bool? Deferrable { get; init; }
+    public DdlTiming Timing { get; init; }
     /// <summary>The ordered columns of this declaration.</summary>
     public ImmutableArray<SqlName> Columns { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Columns);
     public ImmutableArray<SqlName> ReferencedColumns { get; init => field = Frozen.Copy(value); } = Frozen.Copy(ReferencedColumns);
@@ -46,25 +55,43 @@ internal sealed record TableConstraintElement(DdlConstraint Constraint) : TableE
 internal sealed record TableIndexElement(SqlName? Name, DefineIndex Definition) : TableElement;
 internal sealed record TableOutputName(SqlName Name) : TableElement;
 
-internal abstract record DdlAction;
+internal abstract record DdlAction
+{
+    internal bool IfColumnExists { get; init; }
+}
+internal sealed record PendingDdlSelection(DdlSelection Selection, SqlName? Name, string? Label, DdlExistence Existence) : DdlAction
+{
+    internal SqlName? ReplacementName { get; init; }
+    internal SqlTypeDescriptor? SelectedType { get; init; }
+}
+internal sealed record AlterTableActions(ImmutableArray<DdlAction> Actions) : DdlAction
+{
+    public ImmutableArray<DdlAction> Actions { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Actions);
+}
 internal sealed record DefineTable(ImmutableArray<TableElement> Elements, QueryNode? As,
     DdlDataMode Data, DdlCommitMode OnCommit, string? Comment, DdlTableScope Scope) : DdlAction
 {
+    public ResultShape? SourceShape { get; init; }
     public ImmutableArray<TableElement> Elements { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Elements);
 }
 internal sealed record DefineIndex(SqlName? Table, ImmutableArray<SortNode> Keys,
     ImmutableArray<SqlName> Include, SqlNode? Predicate, bool Unique, bool ExcludeNullKeys) : DdlAction
 {
+    public RelationId? TargetRelation { get; init; }
+    public ImmutableArray<SqlName> NamedKeys { get; init => field = Frozen.Copy(value); } = [];
     public ImmutableArray<SortNode> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
     public ImmutableArray<SqlName> Include { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Include);
 }
 internal sealed record DefineView(ImmutableArray<SqlName> OutputNames, QueryNode? As) : DdlAction
 {
+    public ResultShape? SourceShape { get; init; }
+    public DdlDataMode Data { get; init; }
     public ImmutableArray<SqlName> OutputNames { get; init => field = Frozen.Copy(value); } = Frozen.Copy(OutputNames);
 }
 internal sealed record DefineDomain(SqlTypeDescriptor? BaseType, SqlNode? Default,
     ImmutableArray<DdlConstraint> Constraints) : DdlAction
 {
+    public SqlTypeDescriptor? DefaultType { get; init; }
     public ImmutableArray<DdlConstraint> Constraints { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Constraints);
 }
 internal sealed record DefineEnum(ImmutableArray<string> Labels) : DdlAction
@@ -112,6 +139,7 @@ internal sealed record TruncateTables(ImmutableArray<SqlName> Tables, DdlIdentit
 internal sealed record CommentOn(DdlTargetKind Target, ImmutableArray<SqlTypeDescriptor> ParameterTypes,
     bool HasValue, string? Comment) : DdlAction
 {
+    public bool ParametersSpecified { get; init; }
     public ImmutableArray<SqlTypeDescriptor> ParameterTypes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(ParameterTypes);
 }
 internal sealed record Privileges(ImmutableArray<DdlPrivilege> PrivilegeList, DdlTargetKind Target,
@@ -129,4 +157,41 @@ internal sealed record StatementSequenceNode(ImmutableArray<SqlNode> Statements,
     StatementTransactionEffect Transaction, StatementPlanKind PlanKind) : SqlNode(NodeKind.StatementSequence)
 {
     public ImmutableArray<SqlNode> Statements { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Statements);
+}
+
+internal enum ControlStatementKind
+{
+    Set, SetLocal, SetCatalog, SetSchema, StartTransaction, Savepoint, ReleaseSavepoint,
+    Commit, Rollback, RollbackToSavepoint, NullStatement
+}
+
+internal sealed record ControlStatementNode : SqlNode
+{
+    internal ControlStatementKind Operation { get; }
+    internal SqlName? Name { get; }
+    internal SqlNode? Value { get; }
+
+    internal ControlStatementNode(ControlStatementKind operation, SqlName? name = null, SqlNode? value = null)
+        : base(NodeKind.ControlStatement)
+    {
+        bool named = operation is ControlStatementKind.Set or ControlStatementKind.SetLocal or
+            ControlStatementKind.SetCatalog or ControlStatementKind.SetSchema or ControlStatementKind.Savepoint or
+            ControlStatementKind.ReleaseSavepoint or ControlStatementKind.RollbackToSavepoint;
+        bool hasValue = operation is ControlStatementKind.Set or ControlStatementKind.SetLocal;
+        if (!Enum.IsDefined(operation) || named != (name is not null) || hasValue != (value is not null) ||
+            value is not (null or ParameterNode or LiteralNode))
+            throw Diagnostics.Argument("KORM-MODEL-001", nameof(operation), "Invalid operands for this control statement.");
+        (Operation, Name, Value) = (operation, name, value);
+    }
+}
+
+internal sealed record StatementBlockNode : SqlNode
+{
+    internal ImmutableArray<SqlNode> Statements { get; }
+    internal StatementBlockNode(ImmutableArray<SqlNode> statements) : base(NodeKind.StatementBlock)
+    {
+        Statements = Frozen.Copy(statements);
+        if (Statements.Any(n => n is not (DdlCommandNode or ControlStatementNode or StatementBlockNode or DmlNode)))
+            throw Diagnostics.Argument("KORM-MODEL-001", nameof(statements), "A block requires ordered nonquery statements.");
+    }
 }

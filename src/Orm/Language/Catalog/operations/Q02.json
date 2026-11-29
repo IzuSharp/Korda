@@ -1,0 +1,3259 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "Q02",
+  "Operations": [
+    {
+      "OperationId": "join.membership",
+      "Upstream": "impl.JoinTable.accept (left semi/anti)",
+      "CSharpMethods": [],
+      "ArgumentBindings": [
+        "left",
+        "right",
+        "on"
+      ],
+      "SemanticConstructor": {
+        "NodeKind": "Join",
+        "RecipeId": "join.membership",
+        "ResultRule": "Preserve left multiplicity and return no right-side columns"
+      },
+      "Renderer": {
+        "LoweringRuleId": "join.correlated-exists"
+      },
+      "ValuePolicy": {
+        "Captures": "existing-slots",
+        "SqlEffects": "derived-from-operands"
+      },
+      "Acceptance": {
+        "Positive": [
+          "LANGX-06"
+        ],
+        "Negative": [
+          "LANGX-06"
+        ]
+      },
+      "Disposition": "required-planned"
+    }
+  ],
+  "Signatures": [
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.and.02a2689f794552fd4031765d",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep and(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.and.261b1abf0ba1ae0dfd5c78b8",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep and(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.and.3e986b70284d55786cc76fb8",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep and(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.and.6c68dde6978c3732afa9cfb3",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep and(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.and.b3c6bffa13a599ff4d30e307",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep and(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.and.db173d2954069626e07ddf41",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep and(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.andExists.33b19ec316daff982097b649",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep andExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.andNot.6253aee6574dbcf708ecdcc9",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep andNot(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.andNot.7f6adc06a3e6578167aeef52",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep andNot(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.andNotExists.e1a488cc37c1ab5ffcc91665",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep andNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.or.03279823e7f45dda8d9e2e44",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep or(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.or.3cdc9f717efe79ae193775bd",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep or(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.or.7cb16b1b4d4076c5d130fe6e",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep or(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.or.ae169535d4b0097438432e25",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep or(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.or.fb91e082428d70a79076602d",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep or(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.or.ff5405a4d71cb9a493346f01",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep or(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.orExists.fbf0f208b0f576940067d16b",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep orExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.orNot.2633728f0f285986e97e6720",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep orNot(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.orNot.dad63f98ddfca9e855fc6752",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep orNot(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnConditionStep.orNotExists.4708c8bc901906e285accb2b",
+      "DeclaringType": "org.jooq.DivideByOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnConditionStep.java",
+      "Signature": "DivideByOnConditionStep orNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnStep.on.1f2ec50cdce9550eb89f4ea1",
+      "DeclaringType": "org.jooq.DivideByOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnStep.java",
+      "Signature": "DivideByOnConditionStep on(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnStep.on.99787837e4f43a01a7eb5ac4",
+      "DeclaringType": "org.jooq.DivideByOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnStep.java",
+      "Signature": "DivideByOnConditionStep on(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnStep.on.a9626fcc0ef84cc54061c642",
+      "DeclaringType": "org.jooq.DivideByOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnStep.java",
+      "Signature": "DivideByOnConditionStep on(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnStep.on.d4ce02c36d2e2397bbe81195",
+      "DeclaringType": "org.jooq.DivideByOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnStep.java",
+      "Signature": "DivideByOnConditionStep on(Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnStep.on.e559074527da493b18301cd9",
+      "DeclaringType": "org.jooq.DivideByOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnStep.java",
+      "Signature": "DivideByOnConditionStep on(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnStep.on.e83ca4b3bf5dd0e45fdb0764",
+      "DeclaringType": "org.jooq.DivideByOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnStep.java",
+      "Signature": "DivideByOnConditionStep on(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByOnStep.on.ff5e656df87bae4ceedd2c57",
+      "DeclaringType": "org.jooq.DivideByOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByOnStep.java",
+      "Signature": "DivideByOnConditionStep on(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByReturningStep.returning.79a72df14e03d52dc2eba39d",
+      "DeclaringType": "org.jooq.DivideByReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByReturningStep.java",
+      "Signature": "Table<Record> returning(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DivideByReturningStep.returning.887deda6331adda4938e42ed",
+      "DeclaringType": "org.jooq.DivideByReturningStep",
+      "File": "jOOQ/src/main/java/org/jooq/DivideByReturningStep.java",
+      "Signature": "Table<Record> returning(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectDistinctOnStep.distinctOn.6a8145a648a41c0c9df75834",
+      "DeclaringType": "org.jooq.SelectDistinctOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectDistinctOnStep.java",
+      "Signature": "SelectIntoStep<R> distinctOn(SelectFieldOrAsterisk... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectDistinctOnStep.distinctOn.9877f41c07e46d26c9d777d2",
+      "DeclaringType": "org.jooq.SelectDistinctOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectDistinctOnStep.java",
+      "Signature": "SelectIntoStep<R> distinctOn(Collection<? extends SelectFieldOrAsterisk> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectDistinctOnStep.on.d1a88808659a94a2c717c29d",
+      "DeclaringType": "org.jooq.SelectDistinctOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectDistinctOnStep.java",
+      "Signature": "SelectIntoStep<R> on(SelectFieldOrAsterisk... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectDistinctOnStep.on.db12da95e583be81bb11c546",
+      "DeclaringType": "org.jooq.SelectDistinctOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectDistinctOnStep.java",
+      "Signature": "SelectIntoStep<R> on(Collection<? extends SelectFieldOrAsterisk> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.crossApply.3d900a6492a62cd75c09c5b2",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> crossApply(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.crossApply.503bf37fcaf7b5b7b589edd9",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> crossApply(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.crossApply.5f5970012453b1e514f8f4d5",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> crossApply(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.crossApply.891f37116026e2dfa16ff67e",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> crossApply(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.crossApply.b93a9423ec7d9abd347fba3d",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> crossApply(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.crossApply.e6570b9a578f4ae3bc5ae693",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> crossApply(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.crossJoin.075035e39d651236ed87c55a",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> crossJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.crossJoin.312924be4e66af8778612015",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> crossJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.crossJoin.635f177ebd301662beb475f4",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> crossJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.crossJoin.786380e5174a9abaee2b6d13",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> crossJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.crossJoin.88cd736ff922224ecd7bdcc7",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> crossJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.crossJoin.907d32778b990cc1367c3025",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> crossJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullJoin.2218f8ba229cc80487cc1e2c",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> fullJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullJoin.76c7b6cf85f629621d4a30a4",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> fullJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullJoin.84440efebf249df6fd01dae3",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOptionalOnStep<R> fullJoin(Path<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullJoin.8c523671077a70023dbe5b74",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> fullJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullJoin.900d7b7d081c707a209fbdf1",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> fullJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullJoin.b708f21e1cc53f906e9d7f22",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> fullJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullJoin.b74ac1e67a44a3327450cbbf",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> fullJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullOuterJoin.203163783b800c6008cd8ab1",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> fullOuterJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullOuterJoin.260464ba18684bfbd3c17d48",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> fullOuterJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullOuterJoin.26d6a4ae17497799dbe76db2",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOptionalOnStep<R> fullOuterJoin(Path<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullOuterJoin.2f85295d68cdc3ffc96b164a",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> fullOuterJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullOuterJoin.4180c01255ba6ca8c81b87bf",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> fullOuterJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullOuterJoin.785ae5fd2d89c8b0526e40ca",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> fullOuterJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.fullOuterJoin.cbd23ccf9996c571175fa2b3",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> fullOuterJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.innerJoin.114cf5b6cb4d4cb32807f1fb",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> innerJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.innerJoin.1c117e3629749568fa004a8e",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> innerJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.innerJoin.2ab4f5fbb6fdf4b426409783",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOptionalOnStep<R> innerJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.innerJoin.3f9d014e5e6ecde0dbb12db0",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> innerJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.innerJoin.641470adebecb42e4729dda4",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> innerJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.innerJoin.7a7adc7946d8ce18aae47875",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> innerJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.innerJoin.7b563ae16dba0e4d0e987e87",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> innerJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.join.265cd615de0108c5aec1b895",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> join(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.join.4dc0cb118fee4fcff1fe5f39",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOptionalOnStep<R> join(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.join.50d3f02febc99d3e73f56b66",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> join(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.join.57fbcf67758043e9a141a1b8",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> join(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.join.992b1ff2c6d1a9a3d10456ab",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> join(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.join.9e388040636152308cff8feb",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> join(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.join.d19412685dca46d4458c7fcf",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOptionalOnStep<R> join(TableLike<?> table, JoinType type, JoinHint hint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.join.d22f6a9ed01a7f91175d0452",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOptionalOnStep<R> join(TableLike<?> table, JoinType type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.join.f55502877e7df3b21013c313",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> join(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftAntiJoin.5edb05e62fc5ba02765b70e3",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOptionalOnStep<R> leftAntiJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftAntiJoin.dd688af544e38b1cbe15f016",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> leftAntiJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftJoin.014df3422734a96e53593722",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOptionalOnStep<R> leftJoin(Path<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftJoin.78da0fa79f3ae8abbd98dc23",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> leftJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftJoin.7fcd122798f5c51b382f13d2",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> leftJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftJoin.97e464e5eb606a7395b6f010",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> leftJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftJoin.a6318df27655fc691d9d5db9",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> leftJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftJoin.f4db075feead2e9d1096af08",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> leftJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftJoin.f642caf8609968dc66b467c4",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> leftJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftOuterJoin.062a514f061cf6a2559b17cb",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> leftOuterJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftOuterJoin.190af4140d4618305a4f9ac7",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> leftOuterJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftOuterJoin.2e288fc06e6b6c4b78e3a2d4",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOptionalOnStep<R> leftOuterJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftOuterJoin.4113a834b37fd6899da08a35",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> leftOuterJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftOuterJoin.701838a726f58aa0aad145ac",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> leftOuterJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftOuterJoin.acf5f13b5be795d1be639025",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> leftOuterJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftOuterJoin.b36eda78cc6c790a35f766e0",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> leftOuterJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftSemiJoin.9faaeb68bbfb81fbb8b76193",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> leftSemiJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.leftSemiJoin.deed4ae6e153e50733c34fc8",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOptionalOnStep<R> leftSemiJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalFullOuterJoin.65ede94d77cb8a3ca3ca5234",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalFullOuterJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalFullOuterJoin.6b9f94796d913c09de9020ce",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalFullOuterJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalFullOuterJoin.9a6287a73d3e45acf3e9fe24",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalFullOuterJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalFullOuterJoin.ca52b95379984fd5b4ae12e2",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalFullOuterJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalFullOuterJoin.de0e7723aea32c2ddcf5bd1a",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalFullOuterJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalFullOuterJoin.e88a13b3d87ec286261b4c7b",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalFullOuterJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalJoin.055c0bb017ef40dadd0e8b36",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalJoin.06c4ece6cf95ed503319346a",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalJoin.0f678415746b3bfd8a87a862",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalJoin.35a4ec3084d67db8681e9f16",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalJoin.67b71116fa8d84d81c751cd2",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalJoin.8546e74c494d6e623dcc1ed1",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalLeftOuterJoin.1f9b9a89cde1a44c66eab6b4",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalLeftOuterJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalLeftOuterJoin.36395c1d39dc1c50f2085079",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalLeftOuterJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalLeftOuterJoin.433719d28aae16b9f6a614e8",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalLeftOuterJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalLeftOuterJoin.8a1dbc104d9e8227fe74a755",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalLeftOuterJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalLeftOuterJoin.b826e28e810e7ad09f1050b4",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalLeftOuterJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalLeftOuterJoin.fa9c13cc0a290b430313ff7c",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalLeftOuterJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalRightOuterJoin.300c5cdcc17399deb8fa3dff",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalRightOuterJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalRightOuterJoin.531d974470818b48ee384b2c",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalRightOuterJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalRightOuterJoin.b37bda505d72008d33d8fa7e",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalRightOuterJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalRightOuterJoin.b59affc67de8fdecb5c1bcb5",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalRightOuterJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalRightOuterJoin.d70d66af7c26013a19058647",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalRightOuterJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.naturalRightOuterJoin.e0cf98ce76bb28b0622ed6fc",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> naturalRightOuterJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.outerApply.8497d3958f89564a85b35568",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> outerApply(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.outerApply.a905b7b79a93c9965d891050",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> outerApply(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.outerApply.c42cea0b6867cc5fd2a90826",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> outerApply(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.outerApply.cd17f5560323844e3118bbdc",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> outerApply(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.outerApply.e0c5261c2e9f0989401539a3",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> outerApply(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.outerApply.e3859267c40ef6d7871d8e28",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinStep<R> outerApply(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightJoin.4888d4dafa4c7dc0fcbf39a0",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> rightJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightJoin.51089688860b5436061d3b50",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> rightJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightJoin.93686b4d7cca63c4b7316878",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> rightJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightJoin.a17e7701297ea65e4bfb80ea",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> rightJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightJoin.a8e9eabcb177924c9487f973",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> rightJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightJoin.ab0e205e73e7f9933f2a1064",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOptionalOnStep<R> rightJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightJoin.ab7863b64379fcf6c7afba2d",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> rightJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightOuterJoin.2a4dc2b2b130986bf9f8d1d7",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> rightOuterJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightOuterJoin.465c8ced7c8c8ba884a01b5f",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> rightOuterJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightOuterJoin.606e23a9a1f046245d8c318a",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOptionalOnStep<R> rightOuterJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightOuterJoin.8ec8eb8587628ef57dce9024",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> rightOuterJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightOuterJoin.bf47194b36bf3896f91a6a9e",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> rightOuterJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightOuterJoin.d19d2264df1e1da66b8cd9c6",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> rightOuterJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.rightOuterJoin.eed874387ea660298f508c21",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectJoinPartitionByStep<R> rightOuterJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.straightJoin.15bea00908e0a39f1c40b73b",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> straightJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.straightJoin.64eea6f4c90dc661fa8ab52a",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> straightJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.straightJoin.8fe1087f2ec0d0048cf91f2c",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> straightJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.straightJoin.9616f928bf5e0547ff2a5765",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> straightJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.straightJoin.979513cafa592eb64b325611",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> straightJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.straightJoin.cda9d7faabcfe2640a64b7be",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> straightJoin(Path<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectJoinStep.straightJoin.dba0428d4b47cde3962f035e",
+      "DeclaringType": "org.jooq.SelectJoinStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
+      "Signature": "SelectOnStep<R> straightJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.and.069568cd4e435e5b9b5cd2a8",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> and(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.and.3be0f806f4ec1b2d54a297f1",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> and(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.and.b56d04192e3ed0cb9f9c2b35",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> and(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.and.c9287b87a5055615a9dd7dbe",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> and(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.and.d72193cb2befdf9126696655",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> and(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.and.deaae0416e3bee867cdbacb8",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> and(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.andExists.e6fe6ea431da7cbac3bdb523",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> andExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.andNot.0de4b879b94a021508c0f610",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> andNot(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.andNot.4475747f75b1e6cb6f9fae91",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> andNot(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.andNotExists.a80ce47fccf5523e4ca16b26",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> andNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.or.0770827a4feb5c290778952c",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> or(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.or.1a8a0957dd0de0505a450072",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> or(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.or.9ffbb7deab4fad15449ece5b",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> or(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.or.a734b39497304ae6bbba383d",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> or(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.or.b657921e67d34c57a0f8fcaa",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> or(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.or.bec617e7d9568d2295b8ff5e",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> or(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.orExists.035e668e3940ed7e3ee5aa62",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> orExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.orNot.a1286b7f1715cabb5da5d169",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> orNot(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.orNot.e68212a13b23304aef3bd14b",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> orNot(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnConditionStep.orNotExists.2e158ef51bd3e5db9e5a7749",
+      "DeclaringType": "org.jooq.SelectOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnConditionStep.java",
+      "Signature": "SelectOnConditionStep<R> orNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnStep.on.0c5a581c69936b8c9ad1bfb0",
+      "DeclaringType": "org.jooq.SelectOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Signature": "SelectOnConditionStep<R> on(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnStep.on.1d9f18e0253d943fcd90ea6c",
+      "DeclaringType": "org.jooq.SelectOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Signature": "SelectOnConditionStep<R> on(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnStep.on.76a3d5edf4cd9017c2eacfb1",
+      "DeclaringType": "org.jooq.SelectOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Signature": "SelectOnConditionStep<R> on(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnStep.on.8687d664bf9b97b41f172666",
+      "DeclaringType": "org.jooq.SelectOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Signature": "SelectOnConditionStep<R> on(Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnStep.on.8c181cecb3fe52c91edf9ea0",
+      "DeclaringType": "org.jooq.SelectOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Signature": "SelectOnConditionStep<R> on(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnStep.on.b2dd8c1cc346d2d72a5f53ea",
+      "DeclaringType": "org.jooq.SelectOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Signature": "SelectOnConditionStep<R> on(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnStep.on.d7484f5d594f4946a96313ec",
+      "DeclaringType": "org.jooq.SelectOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Signature": "SelectOnConditionStep<R> on(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnStep.onKey.831b5821e0857fb3295507dc",
+      "DeclaringType": "org.jooq.SelectOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Signature": "SelectOnConditionStep<R> onKey(TableField<?, ?>... keyFields) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnStep.onKey.f8f58d174bc6dbd2d6042b13",
+      "DeclaringType": "org.jooq.SelectOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Signature": "SelectOnConditionStep<R> onKey(ForeignKey<?, ?> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnStep.onKey.ffca336a3d920752f37b1987",
+      "DeclaringType": "org.jooq.SelectOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Signature": "SelectOnConditionStep<R> onKey() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnStep.using.067cd216d8000b590cfdfe10",
+      "DeclaringType": "org.jooq.SelectOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Signature": "SelectJoinStep<R> using(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectOnStep.using.18769e8a645147abf18a113a",
+      "DeclaringType": "org.jooq.SelectOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
+      "Signature": "SelectJoinStep<R> using(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoin.56ee4d03403a3b3d0c93c89d",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoin(TableLike<?> table, JoinType type, Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoin.79642350a3fc44b905f4e775",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoin(TableLike<?> table, Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoin.89455ecce3e671a5dc54e6f3",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoin(TableLike<?> table, Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoin.ca22a723c49b96b26799ba18",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoin(TableLike<?> table, JoinType type, JoinHint hint, Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoin.caee1e46826c653afad43669",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoin(TableLike<?> table, JoinType type, Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoin.e7a029968a377eb0af26f75f",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoin(TableLike<?> table, JoinType type, JoinHint hint, Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoinOnKey.01bd6b94f74eb15eb72de21b",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoinOnKey(TableLike<?> table, JoinType type, JoinHint hint) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoinOnKey.3651844d893e5d966fd0dc8e",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoinOnKey(TableLike<?> table, JoinType type, ForeignKey<?, ?> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoinOnKey.90aeefb04bb3282ba6f91830",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoinOnKey(TableLike<?> table, JoinType type, JoinHint hint, ForeignKey<?, ?> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoinOnKey.a26493e8eed4da637d5843d8",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoinOnKey(TableLike<?> table, JoinType type) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoinOnKey.b71d2ad45fc8f34e3e73f9e4",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoinOnKey(TableLike<?> table, JoinType type, JoinHint hint, TableField<?, ?>... keyFields) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoinOnKey.ca188ef5cd75f4260edee5e1",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoinOnKey(TableLike<?> table, JoinType type, TableField<?, ?>... keyFields) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoinUsing.2bd97de10f2853133e3fa15e",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoinUsing(TableLike<?> table, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoinUsing.83dc084548e910a43d114687",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoinUsing(TableLike<?> table, JoinType type, JoinHint hint, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addJoinUsing.abb10e6767df5b9e9e71b247",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addJoinUsing(TableLike<?> table, JoinType type, Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.crossApply.1c70a5246e928a89621184d4",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> crossApply(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.crossApply.7091d53f3df5bfaa949831c9",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> crossApply(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.crossApply.9d731719583c7a2878bf8762",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> crossApply(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.crossApply.abb193f020c9560c977517b9",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> crossApply(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.crossApply.cd0826485fffab184e16fd83",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> crossApply(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.crossApply.f0eb496fb75683b888c47b9e",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> crossApply(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.crossJoin.159342569de7e887a343919a",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> crossJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.crossJoin.223fca1dee3466ff0a8a9dea",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> crossJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.crossJoin.3833d3c90485359476334537",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> crossJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.crossJoin.43988cba53973486366187a0",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> crossJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.crossJoin.4d0f81b5e3b2c27f52d31a92",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> crossJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.crossJoin.994bb54d0ac95faa589b9eb7",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> crossJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.divideBy.3cdd8d15edce139d3eea6c87",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "DivideByOnStep divideBy(Table<?> divisor)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.forceIndexForJoin.c8285d96fb3ea3a75abdaf15",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> forceIndexForJoin(String... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullJoin.106295fe78c340d3fda0a762",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<Record> fullJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullJoin.106be4ac0c2337513e72abb1",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> fullJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullJoin.2b81735a1d5337dce4b015a8",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> fullJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullJoin.596968acbdfe1e3b64e6c991",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> fullJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullJoin.6955ebbe11dc941f7abed7d9",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> fullJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullJoin.7ac073e416d8565b2fa474f2",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> fullJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullJoin.e6c15def97503671c0dbb4b8",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> fullJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullOuterJoin.0d342159d5f3a99a314252d7",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> fullOuterJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullOuterJoin.28cb9c4faca1706f38c7a653",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> fullOuterJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullOuterJoin.789829142688a15fffd1d736",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> fullOuterJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullOuterJoin.8726c3cead07447b223de343",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> fullOuterJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullOuterJoin.b53f71562056b76760d1da7d",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> fullOuterJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullOuterJoin.d0a100115a32ef017eea607b",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> fullOuterJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.fullOuterJoin.e773d30fbe3a3238007345ef",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<Record> fullOuterJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.ignoreIndexForJoin.fe8c45cba89279de83b279a8",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> ignoreIndexForJoin(String... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.innerJoin.4421ad9beec0ba936d030680",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> innerJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.innerJoin.60f009c0c17d8d8ab6e4c9e7",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<Record> innerJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.innerJoin.62b435f7ae3b65d934f53fb9",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> innerJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.innerJoin.78b73a25996e75b9d0a1dbcd",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> innerJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.innerJoin.dde7b59d59a7c260981a329f",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> innerJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.innerJoin.eb0aac7440f5f456eddd5b14",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> innerJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.innerJoin.f8fa119d33e49c8866f8bcb4",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> innerJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.join.0ef66991aa48444c3df69952",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> join(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.join.1f439488d2d5868cf9f56203",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> join(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.join.510729b19e56cde5928e3a66",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> join(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.join.54f1155230d3f7e7e2783ecf",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> join(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.join.68b2c41ae152f364c89787f5",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> join(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.join.6e539a081b5de29ca1aa9807",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<Record> join(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.join.6f232929b5f83c882b8a82db",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<Record> join(TableLike<?> table, JoinType type, JoinHint hint)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.join.e02b982b3070870c51b99fd3",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<Record> join(TableLike<?> table, JoinType type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.join.e629c277811225ce9dccfc52",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> join(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftAntiJoin.264d76f158f7c5669dbf98e3",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<R> leftAntiJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftAntiJoin.9937c7dab61005eabcdb55d8",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<R> leftAntiJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftJoin.0294451399fdf5c194850cfb",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> leftJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftJoin.57ce8279628c56c68ea2d211",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> leftJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftJoin.73859176d4f2ee5cf78087ed",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> leftJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftJoin.75715caaae61c7eee8a8f519",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<Record> leftJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftJoin.a20ec47317f33bc42368f054",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> leftJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftJoin.d7db8960d9584063b481d251",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> leftJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftJoin.f54ff832dcc8876aacc1e7e4",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> leftJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftOuterJoin.2409aa6e51795ef3df169c70",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> leftOuterJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftOuterJoin.44f0aa3b18696331696fc31d",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<Record> leftOuterJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftOuterJoin.4c0b31a9ecd001034b2bb517",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> leftOuterJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftOuterJoin.650f1cae470e38e398bd549e",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> leftOuterJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftOuterJoin.7330426f63633bb868b59ffe",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> leftOuterJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftOuterJoin.8f85b5debba4c05318432509",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> leftOuterJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftOuterJoin.c7f18343521faa449b89d056",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> leftOuterJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftSemiJoin.8e00f9e04f931797c8b0dfa3",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<R> leftSemiJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.leftSemiJoin.a45a22dd10b970b7272dfbd7",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<R> leftSemiJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalFullOuterJoin.4054d7c2c270c9244c69bdc9",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalFullOuterJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalFullOuterJoin.42c8887d5ab92cc49cd6047c",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalFullOuterJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalFullOuterJoin.ca36a4a75d40a8582d77909f",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalFullOuterJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalFullOuterJoin.cbc68e69bcdf199dc67eacfc",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalFullOuterJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalFullOuterJoin.f783485c61670135c56c259f",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalFullOuterJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalFullOuterJoin.ff0a190e2759664006b20b45",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalFullOuterJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalJoin.01997b14d6e82b66551f8e21",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalJoin.0d2d83724c116fbadf95d37c",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalJoin.3825a3a1807c58f0f0b4f474",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalJoin.3aa5139049137abc7c7064bc",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalJoin.7e5d892af8464c77e084f3a7",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalJoin.e09ca44b603f05bd0eb79e57",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalLeftOuterJoin.0a715f39b2b3cc031b35f7cd",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalLeftOuterJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalLeftOuterJoin.2ac6c96d24bbbc5d493380c6",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalLeftOuterJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalLeftOuterJoin.575f8329e358c93d455467b1",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalLeftOuterJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalLeftOuterJoin.7135a7b32265bfc0105023fb",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalLeftOuterJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalLeftOuterJoin.b32c1059093044633ecd2a94",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalLeftOuterJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalLeftOuterJoin.ca1b71d82fd6d98cc7124101",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalLeftOuterJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalRightOuterJoin.3038c4e67cd5d389615edf83",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalRightOuterJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalRightOuterJoin.7af7a44360505da01107d037",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalRightOuterJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalRightOuterJoin.d90fc6ffe4a28778819af4fb",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalRightOuterJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalRightOuterJoin.f0acc8ab45dff0e01e761f2a",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalRightOuterJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalRightOuterJoin.fbf9f0fb3af521fb0b651658",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalRightOuterJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.naturalRightOuterJoin.fd906566d7bf0155e47175fa",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> naturalRightOuterJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.outerApply.072ed8d0a71af062db2b39e7",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> outerApply(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.outerApply.15bc72cc01459bab978d5df2",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> outerApply(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.outerApply.3946ffd8ba60c07f1a02ff17",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> outerApply(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.outerApply.414ae9fefb545d90400be6b1",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> outerApply(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.outerApply.473fb3f8582389389f6b6f19",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> outerApply(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.outerApply.596644997e8a81436ecb489f",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> outerApply(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightJoin.0ac1bc16af49510e67b2f328",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> rightJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightJoin.11fad703796c3a53e07ce75b",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> rightJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightJoin.8c58f7fb24aa76ebb116448d",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> rightJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightJoin.a8ffadb390bcd091cab20217",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> rightJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightJoin.b4c7287946126364b20693c3",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<Record> rightJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightJoin.dc33b9dca1df78988ae3eeeb",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> rightJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightJoin.df7c33cccbbff84d3795d71a",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> rightJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightOuterJoin.291afb366767edfc33c1eb26",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> rightOuterJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightOuterJoin.3aad4616244cf2ac5f56d52e",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> rightOuterJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightOuterJoin.4ea91c51dfd474fe7a9d5bd5",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<Record> rightOuterJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightOuterJoin.67ab2180506867810afb01b7",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> rightOuterJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightOuterJoin.80be5fe810412736275b4a99",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> rightOuterJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightOuterJoin.b831b917d68e1cd97330bd10",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> rightOuterJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rightOuterJoin.c52fc05b8ffe3fb28e6c82d2",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TablePartitionByStep<Record> rightOuterJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.straightJoin.06333b0f5af61290da7bf85e",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> straightJoin(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.straightJoin.60d7d685f86e08523750991f",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> straightJoin(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.straightJoin.8a7dcdff68209e42fb1b0c09",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOptionalOnStep<Record> straightJoin(Path<?> path)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.straightJoin.917bf34f38239db5ebdb1492",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> straightJoin(TableLike<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.straightJoin.a0f39db508704dd99bfc00ae",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> straightJoin(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.straightJoin.a4c4a42443938b5031c98abe",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> straightJoin(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.straightJoin.b6135a91784d171a61cd3233",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableOnStep<Record> straightJoin(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.useIndexForJoin.56ed969b7d9c000d850acfea",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> useIndexForJoin(String... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.and.36ee89db2360aa5c5ae32e51",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> and(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.and.50a263774897f16fe859672f",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> and(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.and.6b46ca2f360765a896607710",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> and(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.and.701ca8a614f7afca7627bb80",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> and(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.and.ade3219671ffd0c9cce8342e",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> and(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.and.e51367933dfd6e8b7edb616e",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> and(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.andExists.a70f1e20a36315562ffe1caa",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> andExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.andNot.f232e0ff797261b324e8b80b",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> andNot(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.andNot.fe9feffd1fdb1663eeba8806",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> andNot(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.andNotExists.c63d5ac5197cf4f685e2feb2",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> andNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.or.131148b6bb16b4ec690b3261",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> or(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.or.6b01172e0c057d6ff20ef2f1",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> or(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.or.811c79221de5ba2cb5910105",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> or(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.or.93af98970d312c524b1ece50",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> or(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.or.f1d7922266d58b5bcd266a8e",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> or(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.or.fdb223bf5125f1f86cdd3350",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> or(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.orExists.5f25856971b2b923581aa388",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> orExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.orNot.40ee880987a7fe6760823da9",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> orNot(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.orNot.6b066f90b642ddd60d690375",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> orNot(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnConditionStep.orNotExists.c7253b1bcd4c53588aac2b74",
+      "DeclaringType": "org.jooq.TableOnConditionStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnConditionStep.java",
+      "Signature": "TableOnConditionStep<R> orNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnStep.on.05f044aa0b860ca5550c05f5",
+      "DeclaringType": "org.jooq.TableOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Signature": "TableOnConditionStep<R> on(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnStep.on.3e83151fd49192db055dcc89",
+      "DeclaringType": "org.jooq.TableOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Signature": "TableOnConditionStep<R> on(Field<Boolean> condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnStep.on.6c031826c76fae5b572a38b9",
+      "DeclaringType": "org.jooq.TableOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Signature": "TableOnConditionStep<R> on(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnStep.on.8f5d411f08406df534e434cb",
+      "DeclaringType": "org.jooq.TableOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Signature": "TableOnConditionStep<R> on(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnStep.on.9819473abfc03f81deb57959",
+      "DeclaringType": "org.jooq.TableOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Signature": "TableOnConditionStep<R> on(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnStep.on.ca5c90b6a593cf9579260079",
+      "DeclaringType": "org.jooq.TableOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Signature": "TableOnConditionStep<R> on(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnStep.on.f21f8ea4ab6afd83ac21dacf",
+      "DeclaringType": "org.jooq.TableOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Signature": "TableOnConditionStep<R> on(Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnStep.onKey.92f4394ae2a5d89f07b75bfd",
+      "DeclaringType": "org.jooq.TableOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Signature": "TableOnConditionStep<R> onKey(TableField<?, ?>... keyFields) throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnStep.onKey.cefab4214a08dcb33f6f5f90",
+      "DeclaringType": "org.jooq.TableOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Signature": "TableOnConditionStep<R> onKey(ForeignKey<?, ?> key)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnStep.onKey.fd9b7df6d7834e3d6c1b3e4e",
+      "DeclaringType": "org.jooq.TableOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Signature": "TableOnConditionStep<R> onKey() throws DataAccessException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnStep.using.671b4a44b5bfe7bdfc8bb867",
+      "DeclaringType": "org.jooq.TableOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Signature": "Table<Record> using(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableOnStep.using.ef61b246933c20104ca43ee0",
+      "DeclaringType": "org.jooq.TableOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableOnStep.java",
+      "Signature": "Table<Record> using(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "no-type.impl.Pivot",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Pivot.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.PlusJoin",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PlusJoin.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.PivotForStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/PivotForStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.PivotInStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/PivotInStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CrossApply",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CrossApply",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CrossJoin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CrossJoin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.FullJoin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.FullJoin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Join",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Join",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.JoinTable",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.JoinTable",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.LeftAntiJoin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.LeftAntiJoin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.LeftJoin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.LeftJoin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.LeftSemiJoin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.LeftSemiJoin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.NaturalFullJoin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.NaturalFullJoin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.NaturalJoin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.NaturalJoin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.NaturalLeftJoin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.NaturalLeftJoin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.NaturalRightJoin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.NaturalRightJoin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.OuterApply",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.OuterApply",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.QualifiedJoin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.QualifiedJoin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.RightJoin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.RightJoin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.StraightJoin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.StraightJoin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.JoinTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/JoinTable.java",
+      "Symbol": "org.jooq.impl.JoinTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.NoTableJoin",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/NoTableJoin.java",
+      "Symbol": "org.jooq.impl.NoTableJoin.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

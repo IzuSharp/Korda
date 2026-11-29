@@ -6,7 +6,7 @@ internal static partial class QueryExpressions
     // window is not an ordinary grouping aggregate in the enclosing SELECT.
     internal static bool IsAggregate(SqlNode node) => node is AggregateCallNode
         or NamedFunctionNode { Category: FunctionCategory.Aggregate }
-        or FunctionNode { Function: FunctionId.Count or FunctionId.Sum or FunctionId.Avg or FunctionId.Min or FunctionId.Max };
+        or FunctionNode { Function: FunctionId.Count or FunctionId.Sum or FunctionId.Avg or FunctionId.Min or FunctionId.Max or FunctionId.Grouping };
 
     internal static bool IsWindow(SqlNode node) => node is OverNode or WindowCallNode;
     internal static bool ContainsAggregate(SqlNode node) =>

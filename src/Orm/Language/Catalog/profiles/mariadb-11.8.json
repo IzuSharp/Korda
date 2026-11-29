@@ -1,0 +1,1177 @@
+{
+  "FormatVersion": 1,
+  "RuleSetId": "mariadb-11.8",
+  "ProfileDomain": {
+    "Family": "MariaDb",
+    "MinimumVersion": "11.8.0",
+    "MaximumExclusive": "11.9.0",
+    "Placeholders": "Named",
+    "RequiredSettings": {
+      "EMPTY_STRING_IS_NULL": "off",
+      "HIGH_NOT_PRECEDENCE": "off",
+      "NO_BACKSLASH_ESCAPES": "on",
+      "ONLY_FULL_GROUP_BY": "on",
+      "ORACLE": "off",
+      "SIMULTANEOUS_ASSIGNMENT": "off",
+      "STRICT_TRANS_TABLES": "on",
+      "character_set_connection": "utf8mb4",
+      "command_transport": "mysqlconnector.text",
+      "lower_case_table_names": [
+        "0",
+        "1",
+        "2"
+      ],
+      "max_parameters": "65535",
+      "rules_version": "0.3.0",
+      "time_zone": "+00:00"
+    }
+  },
+  "Entries": [
+    {
+      "OperationId": "aggregate.filter",
+      "AvailabilityId": "dialect-emitted",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "aggregate.filter.case",
+      "Phase": "AfterDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.filter",
+      "AvailabilityId": "null-ignoring",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "aggregate.filter.case",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "comparison.quantified",
+      "AvailabilityId": "subquery",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scope.lexical",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "join.membership",
+      "AvailabilityId": "default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scope.lexical"
+      ],
+      "LoweringRuleId": "join.correlated-exists",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.by-source",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.by-target",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.default-values",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.delete",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.delete-where",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.insert-columns",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.insert-values",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.matched",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.nothing",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.on",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.override-system",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.override-user",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.returning",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.target",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.update",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.using",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.with",
+      "AvailabilityId": "merge.pg18",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "merge.scopes",
+        "merge.actions",
+        "merge.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "MergeGrammar",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "query.distinct-on",
+      "AvailabilityId": "default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scope.lexical",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "distinct-on.row-number",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "query.qualify",
+      "AvailabilityId": "default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scope.lexical",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "qualify.window-filter",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.acos",
+      "AvailabilityId": "scalar.acos",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.acosh",
+      "AvailabilityId": "scalar.acosh",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.asin",
+      "AvailabilityId": "scalar.asin",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.asinh",
+      "AvailabilityId": "scalar.asinh",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.atan",
+      "AvailabilityId": "scalar.atan",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.atan2",
+      "AvailabilityId": "scalar.atan2",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.atanh",
+      "AvailabilityId": "scalar.atanh",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.binToUuid",
+      "AvailabilityId": "scalar.binToUuid",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.binaryBitLength",
+      "AvailabilityId": "scalar.binaryBitLength",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.binaryConcat",
+      "AvailabilityId": "scalar.binaryConcat",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.binaryLength",
+      "AvailabilityId": "scalar.binaryLength",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.binaryMd5",
+      "AvailabilityId": "scalar.binaryMd5",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": "scalar.binaryMd5.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.binaryOctetLength",
+      "AvailabilityId": "scalar.binaryOctetLength",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.binarySubstring",
+      "AvailabilityId": "scalar.binarySubstring",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.bitAnd",
+      "AvailabilityId": "scalar.bitAnd",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": "scalar.bitAnd.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.bitNot",
+      "AvailabilityId": "scalar.bitNot",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": "scalar.bitNot.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.bitOr",
+      "AvailabilityId": "scalar.bitOr",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": "scalar.bitOr.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.bitXor",
+      "AvailabilityId": "scalar.bitXor",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": "scalar.bitXor.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.ceil",
+      "AvailabilityId": "scalar.ceil",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.charLength",
+      "AvailabilityId": "scalar.charLength",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.cos",
+      "AvailabilityId": "scalar.cos",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.cosh",
+      "AvailabilityId": "scalar.cosh",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.currentCatalog",
+      "AvailabilityId": "scalar.currentCatalog",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.currentDate",
+      "AvailabilityId": "scalar.currentDate",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.currentSchema",
+      "AvailabilityId": "scalar.currentSchema",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.currentUser",
+      "AvailabilityId": "scalar.currentUser",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.dateAdd",
+      "AvailabilityId": "scalar.dateAdd",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.dateSub",
+      "AvailabilityId": "scalar.dateSub",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.day",
+      "AvailabilityId": "scalar.day",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": "scalar.day.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.exp",
+      "AvailabilityId": "scalar.exp",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.floor",
+      "AvailabilityId": "scalar.floor",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.ln",
+      "AvailabilityId": "scalar.ln",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.log10",
+      "AvailabilityId": "scalar.log10",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.ltrim",
+      "AvailabilityId": "scalar.ltrim",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.mid",
+      "AvailabilityId": "scalar.mid",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.month",
+      "AvailabilityId": "scalar.month",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": "scalar.month.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.octetLength",
+      "AvailabilityId": "scalar.octetLength",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.pi",
+      "AvailabilityId": "scalar.pi",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.power",
+      "AvailabilityId": "scalar.power",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.replace",
+      "AvailabilityId": "scalar.replace",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.reverse",
+      "AvailabilityId": "scalar.reverse",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.rtrim",
+      "AvailabilityId": "scalar.rtrim",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.shl",
+      "AvailabilityId": "scalar.shl",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": "scalar.shl.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.shr",
+      "AvailabilityId": "scalar.shr",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": "scalar.shr.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.sin",
+      "AvailabilityId": "scalar.sin",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.sinh",
+      "AvailabilityId": "scalar.sinh",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.sqrt",
+      "AvailabilityId": "scalar.sqrt",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.substring",
+      "AvailabilityId": "scalar.substring",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.tan",
+      "AvailabilityId": "scalar.tan",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.tanh",
+      "AvailabilityId": "scalar.tanh",
+      "State": "Unimplemented",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.trim",
+      "AvailabilityId": "scalar.trim",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.uuid",
+      "AvailabilityId": "scalar.uuid",
+      "State": "Native",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.uuidToBin",
+      "AvailabilityId": "scalar.uuidToBin",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": "scalar.uuidToBin.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "scalar.year",
+      "AvailabilityId": "scalar.year",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "LoweringRuleId": "scalar.year.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    }
+  ]
+}

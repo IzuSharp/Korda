@@ -1,0 +1,424 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "X05",
+  "Operations": [],
+  "Signatures": [],
+  "SourceEntries": [
+    {
+      "Id": "no-type.impl.StArea",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StArea.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StAsBinary",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StAsBinary.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StAstext",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StAstext.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StBoundary",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StBoundary.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StCentroid",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StCentroid.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StContains",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StContains.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StCoveredBy",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StCoveredBy.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StCovers",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StCovers.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StCrosses",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StCrosses.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StDifference",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StDifference.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StDimension",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StDimension.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StDisjoint",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StDisjoint.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StDistance",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StDistance.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StEndPoint",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StEndPoint.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StEquals",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StEquals.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StExteriorRing",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StExteriorRing.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StGeomFromWKB",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StGeomFromWKB.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StGeometryN",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StGeometryN.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StGeometryType",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StGeometryType.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StGeomfromtext",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StGeomfromtext.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StInteriorRingN",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StInteriorRingN.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StIntersection",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIntersection.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StIntersects",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIntersects.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StIsClosed",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIsClosed.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StIsEmpty",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIsEmpty.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StIsRing",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIsRing.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StIsSimple",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIsSimple.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StIsValid",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StIsValid.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StLength",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StLength.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StNumGeometries",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StNumGeometries.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StNumInteriorRings",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StNumInteriorRings.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StNumPoints",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StNumPoints.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StOverlaps",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StOverlaps.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StPerimeter",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StPerimeter.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StPointN",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StPointN.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StSrid",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StSrid.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StStartPoint",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StStartPoint.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StTouches",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StTouches.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StTransform",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StTransform.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StUnion",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StUnion.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StWithin",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StWithin.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StX",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StX.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StXMax",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StXMax.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StXMin",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StXMin.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StY",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StY.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StYMax",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StYMax.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StYMin",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StYMin.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StZ",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StZ.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StZMax",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StZMax.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.StZMin",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StZMin.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Pro",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Pro.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.package-info",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/package-info.java",
+      "Symbol": null,
+      "Disposition": "non-language",
+      "RelatedFamilies": []
+    }
+  ]
+}

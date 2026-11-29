@@ -1,0 +1,179 @@
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+
+internal static class Program
+{
+    private static SqlName N(string name) => new([name]);
+    private static void Check(bool value, string reason)
+    {
+        if (!value) throw new InvalidOperationException(reason);
+    }
+
+    private static void Reject(Action invalid, string code = "KORM-QUERY-002")
+    {
+        try { invalid(); }
+        catch (KordaOrmException e) when (e.Code == code) { return; }
+        throw new InvalidOperationException($"Expected {code}.");
+    }
+
+    private static void Main()
+    {
+        Check(!RuntimeFeature.IsDynamicCodeSupported, "Expected Native AOT.");
+        var book = Table.Define(N("Book"));
+        var id = book.Column("Id", SqlTypes.Int64);
+        var price = book.Column("Price", SqlTypes.NullableInt64);
+        var query = Sql.Select(id).From(book);
+        var draft = Sql.CreateTemporaryTableIfNotExists("Archive");
+        var table = draft.Column(N("Id"), SqlTypes.Int64).Column(N("Price"), SqlTypes.NullableInt64)
+            .PrimaryKey(N("Id")).OnCommitPreserveRows().Comment("archive");
+        var created = table.ToCommand().Node;
+        Check(created.Existence == DdlExistence.IfNotExists && created.Actions is [DefineTable {
+            Scope: DdlTableScope.Temporary, OnCommit: DdlCommitMode.PreserveRows, Elements.Length: 3 }], "Table options and ordering");
+        Check(draft.ToCommand().Node.Actions is [DefineTable { Elements.IsEmpty: true }], "Shared receiver mutated");
+        Reject(() => table.Column(N("Id"), SqlTypes.Text).ToCommand());
+        Reject(() => draft.Columns(N("Id")).ToCommand());
+        Reject(() => draft.WithData());
+        var ctas = draft.Columns(N("BookId")).As(query).WithNoData().ToCommand();
+        Check(ctas.Node.Actions is [DefineTable { As: not null, SourceShape.Columns.Length: 1, Data: DdlDataMode.WithNoData }], "CTAS shape");
+        Reject(() => draft.Columns(N("a"), N("b")).As(query).ToCommand());
+        Reject(() => Sql.CreateView("v").ToCommand());
+        Reject(() => Sql.CreateView("v", N("a"), N("b")).As(query).ToCommand());
+        Check(Sql.CreateOrReplaceView("v", N("BookId")).As(query).ToCommand().Node.Existence == DdlExistence.OrReplace, "View replacement");
+
+        var index = Sql.CreateUniqueIndexIfNotExists("ix");
+        Reject(() => index.ToCommand());
+        Reject(() => index.On(book, book.As("other").Column("Id", SqlTypes.Int64)), "KORM-SCOPE-001");
+        var idx = index.On(book, id).Include(price).ExcludeNullKeys().ToCommand();
+        Check(idx.Node.Actions is [DefineIndex { Unique: true, ExcludeNullKeys: true, Keys.Length: 1, Include.Length: 1 }], "Index options");
+        Reject(() => index.On(book, id).Include(book.As("other").Column("Price", SqlTypes.NullableInt64)));
+        Check(Sql.DropIndexIfExists("ix").On(N("Book")).Cascade().ToCommand().Node.Actions is [DropObject { OnTable: not null, Dependencies: DdlDependencyMode.Cascade }], "Drop index qualification");
+
+        var domain = Sql.CreateDomain("amount");
+        Reject(() => domain.ToCommand());
+        var d = domain.As(SqlTypes.Int64).Default(5L, SqlTypes.Int64).ToCommand();
+        Check(d.Node.Actions is [DefineDomain { BaseType.Id.Value: "int64", Default: LiteralNode }], "Domain base and default");
+        Reject(() => domain.As(SqlTypes.Int64).Default(5, SqlTypes.Int32));
+        Check(Sql.CreateType("empty").AsEnum().ToCommand().Node.Actions is [DefineEnum { Labels.IsEmpty: true }], "Explicit empty enum");
+        Reject(() => Sql.CreateType("t").ToCommand());
+        Reject(() => Sql.CreateType("t").AsEnum("a", "a").ToCommand());
+        var plain = Sql.Column(N("value"), SqlTypes.Text);
+        Check(Sql.CreateType("t").As(plain).ToCommand().Node.Actions is [DefineComposite { Attributes.Length: 1 }], "Composite attribute");
+        Reject(() => Sql.CreateType("t").As(plain, plain).ToCommand());
+        var sequence = Sql.CreateSequence("s").As(SqlTypes.Int64).StartWith(5).IncrementBy(1).NoMaxValue().NoCycle().ToCommand();
+        Check(sequence.Node.Actions is [DefineSequence { Start.Choice: DdlSequenceChoice.Explicit, Max.Choice: DdlSequenceChoice.None, Cycle: false }], "Sequence option tags");
+        Reject(() => Sql.CreateSequence("s").IncrementBy(0).ToCommand());
+        Reject(() => Sql.CreateSequence("s").MinValue(9).StartWith(1).ToCommand());
+        Reject(() => Sql.CreateSequence("s").NoCache().Cache(3));
+
+        var alter = Sql.AlterTable("Book");
+        Reject(() => alter.ToCommand());
+        var pending = alter.RenameColumnIfExists(N("x"));
+        Reject(() => pending.ToCommand());
+        Check(pending.To(N("y")).ToCommand().Node.Actions is [RenameColumn { IfColumnExists: true }], "Conditional rename");
+        Reject(() => pending.AddColumn(plain));
+        Check(alter.AddColumn(plain).First().ToCommand().Node.Actions is [AddColumn { Position.Kind: DdlPositionKind.First }], "Column position");
+        Reject(() => alter.AddColumn(plain).First().After(N("x")));
+        Check(alter.DropColumns(N("a"), N("b")).ToCommand().Node.Actions is [AlterTableActions { Actions.Length: 2 }], "Multi-action drop");
+        Check(Sql.AlterDatabase("db").RenameTo(N("newdb")).ToCommand().Node.Actions is [RenameObject], "Database rename");
+        Check(Sql.AlterSchema("archive").RenameTo(N("old")).ToCommand().Node.Actions is [RenameObject], "Schema rename");
+        Check(Sql.AlterDomain("d").DropNotNull().ToCommand().Node.Actions is [ChangeDomainNullability { Nullability: SqlNullability.Nullable }], "Domain alteration");
+        Reject(() => Sql.AlterType("e").RenameValue("first").ToCommand());
+        Check(Sql.AlterType("e").RenameValue("first").To("next").ToCommand().Node.Actions is [RenameEnumLabel("first", "next")], "Enum label rename");
+        Check(Sql.Truncate(N("a"), N("b")).RestartIdentity().Restrict().ToCommand().Node.Actions is
+            [TruncateTables { Tables.Length: 2, Identity: DdlIdentityRestart.Restart, Dependencies: DdlDependencyMode.Restrict }], "Truncate modes");
+        Reject(() => Sql.TruncateTable("t").RestartIdentity().ContinueIdentity());
+        Reject(() => Sql.Truncate());
+
+        var fk = Sql.ForeignKey(N("Id"));
+        Reject(() => table.Constraint(fk));
+        Reject(() => fk.References(N("Target"), N("x"), N("y")));
+        Check(table.Constraint(fk.References(N("Other"), N("Id")).OnDelete(ReferentialAction.Cascade)).ToCommand()
+            .Node.Actions is [DefineTable { Elements.Length: 4 }], "Ordered foreign key");
+        Reject(() => Sql.CommentOnTable(N("Book")).ToCommand());
+        Check(Sql.CommentOnTable(N("Book")).Is("it's a book").ToCommand().Node.Actions is [CommentOn { Comment: "it's a book", HasValue: true }], "Quoted text retained as data");
+        Check(Sql.CommentOnFunction(N("f"), SqlTypes.Int64.Descriptor).Remove().ToCommand().Node.Actions is [CommentOn { HasValue: true, Comment: null, ParameterTypes.Length: 1 }], "Comment removal and routine identity");
+        var privileges = Sql.Grant(SqlPrivilege.Select, SqlPrivilege.Update).On(N("Book"));
+        Reject(() => privileges.ToCommand());
+        Check(privileges.To(Sql.Role(N("editor"))).WithGrantOption().ToCommand().Node.Actions is [Privileges { PrincipalKind: DdlPrincipalKind.Role, WithGrantOption: true }], "Grant role");
+        Check(Sql.RevokeGrantOptionFor(SqlPrivilege.Select).On(book).FromPublic().ToCommand().Node.Actions is [Privileges { PrincipalKind: DdlPrincipalKind.Public, WithGrantOption: true }], "Grant option revocation");
+        Reject(() => Sql.Grant());
+        Reject(() => privileges.On(N("Author")));
+        Reject(() => privileges.ToPublic().ToPublic());
+
+        var changed = Sql.AlterTable(book).ChangeColumnIfExists(N("Price"), N("Cost")).Set(SqlTypes.Decimal).ToCommand();
+        Check(changed.Node.Actions is [ChangeColumnDefinition { Existence: DdlExistence.IfExists, Column.Name.Segments: ["Cost"] }],
+            "A conditional CHANGE must retain its replacement name and type");
+        Reject(() => Sql.AlterTable(book).AlterColumn(id).SetDefault(7, SqlTypes.Int32));
+        Check(Sql.AlterTable(book).AlterColumn(id).SetDefault(7L, SqlTypes.Int64).ToCommand().Node.Actions is [ChangeDefault],
+            "Typed ALTER default");
+        Reject(() => Sql.AlterTable(book).ChangeColumn(N("a"), N("b")).ToCommand());
+        var forged = SqlSemanticBuilder.DdlCommand(DdlVerb.Create, DdlObject.Table, N("a"), DdlExistence.Default,
+            [new DropObject(null, DdlDependencyMode.Default, DdlTableScope.Persistent)], DdlCommandRequirement.Native);
+        Reject(() => SqlSemanticBuilder.CompleteDdl(forged));
+        Reject(() => Sql.Privilege("SELECT arbitrary"));
+        Check(Sql.CreateIndexIfNotExists().On(book, id).ToCommand().Node.Name is null, "Unnamed conditional index");
+
+        var namedIndex = Sql.CreateIndex("ix_name").On("Book", "Id").Include(N("Price")).ToCommand();
+        Check(namedIndex.Node.Actions is [DefineIndex { NamedKeys: [{ Segments: ["Id"] }], Include: [{ Segments: ["Price"] }] }],
+            "Untyped index identifiers retained as names");
+        var order = Sql.CreateTable("tuple").TableElements(Sql.Column(N("A"), SqlTypes.Int64),
+            Sql.Constraint("u").Unique(N("A")), Sql.Column(N("B"), SqlTypes.Text)).ToCommand();
+        Check(order.Node.Actions is [DefineTable { Elements: [TableColumnElement, TableConstraintElement, TableColumnElement] }],
+            "Mixed table-element order");
+        var sig = Sql.CommentOnProcedure(N("p")).Parameters(SqlTypes.Int64.Descriptor).Is(null).ToCommand();
+        Check(sig.Node.Actions is [CommentOn { ParametersSpecified: true, HasValue: true, Comment: null }], "Routine comment signature");
+        Reject(() => Sql.CommentOnProcedure(N("p")).Parameters().Parameters());
+
+        var author = Table.Define(N("Author"));
+        var authorId = author.Column("Id", SqlTypes.Int64);
+        var typed = Sql.Constraint("author_fk").ForeignKey(id);
+        var complete = typed.References(author, authorId);
+        Check(complete.Node.SourceRelation == book.Id && complete.Node.ReferencedRelation == author.Id &&
+            complete.Node.ColumnTypes.SequenceEqual([SqlTypes.Int64.Descriptor]) &&
+            complete.Node.ReferencedTypes.SequenceEqual([SqlTypes.Int64.Descriptor]), "Typed foreign key lineage");
+        Reject(() => typed.References(author, id), "KORM-SCOPE-001");
+        var domainId = author.Column("Id", SqlTypes.Define<long>(SqlTypes.Int64.Descriptor with { Id = new("domain-id") }));
+        Reject(() => typed.References(author, domainId));
+        var degree22 = Sql.ForeignKey(
+            book.Column("C0", SqlTypes.Int32), book.Column("C1", SqlTypes.Int32),
+            book.Column("C2", SqlTypes.Int32), book.Column("C3", SqlTypes.Int32),
+            book.Column("C4", SqlTypes.Int32), book.Column("C5", SqlTypes.Int32),
+            book.Column("C6", SqlTypes.Int32), book.Column("C7", SqlTypes.Int32),
+            book.Column("C8", SqlTypes.Int32), book.Column("C9", SqlTypes.Int32),
+            book.Column("C10", SqlTypes.Int32), book.Column("C11", SqlTypes.Int32),
+            book.Column("C12", SqlTypes.Int32), book.Column("C13", SqlTypes.Int32),
+            book.Column("C14", SqlTypes.Int32), book.Column("C15", SqlTypes.Int32),
+            book.Column("C16", SqlTypes.Int32), book.Column("C17", SqlTypes.Int32),
+            book.Column("C18", SqlTypes.Int32), book.Column("C19", SqlTypes.Int32),
+            book.Column("C20", SqlTypes.Int32), book.Column("C21", SqlTypes.Int32));
+        var fk22 = degree22.References(author,
+            author.Column("K0", SqlTypes.Int32), author.Column("K1", SqlTypes.Int32),
+            author.Column("K2", SqlTypes.Int32), author.Column("K3", SqlTypes.Int32),
+            author.Column("K4", SqlTypes.Int32), author.Column("K5", SqlTypes.Int32),
+            author.Column("K6", SqlTypes.Int32), author.Column("K7", SqlTypes.Int32),
+            author.Column("K8", SqlTypes.Int32), author.Column("K9", SqlTypes.Int32),
+            author.Column("K10", SqlTypes.Int32), author.Column("K11", SqlTypes.Int32),
+            author.Column("K12", SqlTypes.Int32), author.Column("K13", SqlTypes.Int32),
+            author.Column("K14", SqlTypes.Int32), author.Column("K15", SqlTypes.Int32),
+            author.Column("K16", SqlTypes.Int32), author.Column("K17", SqlTypes.Int32),
+            author.Column("K18", SqlTypes.Int32), author.Column("K19", SqlTypes.Int32),
+            author.Column("K20", SqlTypes.Int32), author.Column("K21", SqlTypes.Int32));
+        Check(fk22.Node.Columns.Length == 22 && fk22.Node.Columns[^1].Segments[0] == "C21" &&
+            fk22.Node.ReferencedColumns[^1].Segments[0] == "K21", "Degree-22 key order");
+        var fkN = Sql.ForeignKey(Enumerable.Range(0, 23).Select(i => (IField)book.Column("f" + i, SqlTypes.Int32)));
+        var refN = fkN.References(author, Enumerable.Range(0, 23).Select(i => (IField)author.Column("r" + i, SqlTypes.Int32)));
+        Check(refN.Node.ReferencedTypes.Length == 23, "Variable-degree typed foreign key");
+        Reject(() => fkN.References(author, new IField[] { authorId }));
+        var routine = Sql.InOut("setting", SqlTypes.NullableText);
+        Check(routine.Mode == RoutineParameterMode.InputOutput && routine.Type.Descriptor == SqlTypes.NullableText.Descriptor, "Routine direction and type");
+        var slot = new Param<long>("setting", SqlTypes.Int64);
+        var block = Sql.Begin(Sql.Savepoint("s"), Sql.SetLocal("n", slot), Sql.Rollback().ToSavepoint("s"), Sql.Commit());
+        Check(block.Node is StatementBlockNode { Statements: [ControlStatementNode { Operation: ControlStatementKind.Savepoint },
+            ControlStatementNode { Operation: ControlStatementKind.SetLocal, Value: ParameterNode parameter },
+            ControlStatementNode { Operation: ControlStatementKind.RollbackToSavepoint }, ControlStatementNode { Operation: ControlStatementKind.Commit }] } &&
+            parameter.Slot == slot.Id, "Ordered control graph with original slot identity");
+        Check(Sql.Begin().Node is StatementBlockNode { Statements.IsEmpty: true }, "Explicit empty anonymous block");
+        Check(Sql.Begin(Sql.Statement(ctas), Sql.NullStatement()).Node is StatementBlockNode { Statements.Length: 2 }, "Completed DDL in block");
+        Console.WriteLine("DDL state, scope, options, control and routine metadata verified.");
+    }
+}

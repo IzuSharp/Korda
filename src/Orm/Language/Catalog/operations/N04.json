@@ -1,0 +1,448 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "N04",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Sequence.currval.3b080584ad21125ea3e7ade5",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> currval()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.getCache.d9a88e296c84655872cb408d",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> getCache()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.getCycle.9f1e593fada3c687ac328be1",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "boolean getCycle()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.getIncrementBy.86a21cacb00210448394f2b9",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> getIncrementBy()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.getMaxvalue.23774307843227551aaecfd5",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> getMaxvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.getMinvalue.282d30fb0bfefec3aa006d82",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> getMinvalue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.getStartWith.6f6da94ef25f4a46b7b5b392",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> getStartWith()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.nextval.70fc6f4e21f73b211401f238",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> nextval()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.nextvals.81d8263478feb28ac3199891",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Select<Record1<T>> nextvals(int size)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDT.construct.c9d03b2d6a1311f9e8fbd031",
+      "DeclaringType": "org.jooq.UDT",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Signature": "Field<R> construct(Field<?>... args)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDT.getSubtypes.3864661fd878c4bec488d013",
+      "DeclaringType": "org.jooq.UDT",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Signature": "List<UDT<?>> getSubtypes()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDT.getSupertype.6de16cb1f273ec5de27752a8",
+      "DeclaringType": "org.jooq.UDT",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Signature": "UDT<?> getSupertype()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDT.isAssignableFrom.d104d1f6fc9fe572d86ceaae",
+      "DeclaringType": "org.jooq.UDT",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Signature": "boolean isAssignableFrom(UDT<?> other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDT.isSQLUsable.69cc69a68af14b2f174c385d",
+      "DeclaringType": "org.jooq.UDT",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Signature": "boolean isSQLUsable()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDT.isSynthetic.606c5e53ff41cdc8c06954a6",
+      "DeclaringType": "org.jooq.UDT",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Signature": "boolean isSynthetic()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTField.getUDT.a5968f75a6a816e18dc0de8d",
+      "DeclaringType": "org.jooq.UDTField",
+      "File": "jOOQ/src/main/java/org/jooq/UDTField.java",
+      "Signature": "UDT<R> getUDT()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTPathField.asQualifier.d0fe42e2b7d58d4cef1d7d28",
+      "DeclaringType": "org.jooq.UDTPathField",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
+      "Signature": "RecordQualifier<U> asQualifier()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTPathField.getParentField.ed5b97061eafac00d0573628",
+      "DeclaringType": "org.jooq.UDTPathField",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
+      "Signature": "UDTPathField<?, ?, ? extends UDTRecord<?>> getParentField()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTPathField.getQualifier.04e8f16dd159d4171683284d",
+      "DeclaringType": "org.jooq.UDTPathField",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
+      "Signature": "RecordQualifier<R> getQualifier()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTPathField.getTableField.11259cfc6e80401b6277e9d5",
+      "DeclaringType": "org.jooq.UDTPathField",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
+      "Signature": "UDTPathTableField<?, ?, ?> getTableField()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTPathTableField.getQualifier.04e8f16dd159d4171683284d",
+      "DeclaringType": "org.jooq.UDTPathTableField",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathTableField.java",
+      "Signature": "RecordQualifier<R> getQualifier()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.mariadb.MariaDBDSL.enumType.c32e553d495eeeb53f13e0db",
+      "DeclaringType": "org.jooq.util.mariadb.MariaDBDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/mariadb/MariaDBDSL.java",
+      "Signature": "<E extends java.lang.Enum<E> & org.jooq.EnumType> E enumType(Class<E> type, int index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.mysql.MySQLDSL.enumType.c32e553d495eeeb53f13e0db",
+      "DeclaringType": "org.jooq.util.mysql.MySQLDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/mysql/MySQLDSL.java",
+      "Signature": "<E extends java.lang.Enum<E> & org.jooq.EnumType> E enumType(Class<E> type, int index)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "no-type.impl.ArrayConstant",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayConstant.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.ArrayRecordImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayRecordImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.AssociativeArrayConstant",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AssociativeArrayConstant.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.AssociativeArrayRecordImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AssociativeArrayRecordImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.FlashbackTable",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/FlashbackTable.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.PeriodImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PeriodImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.PeriodRange",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PeriodRange.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.PeriodSpecificationImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PeriodSpecificationImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.PeriodTable",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PeriodTable.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ArrayOrAssociativeArrayRecord",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ArrayOrAssociativeArrayRecord.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ArrayRecord",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ArrayRecord.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.AssociativeArrayRecord",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/AssociativeArrayRecord.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Period",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Period.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.PeriodSpecification",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/PeriodSpecification.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.PeriodSpecificationBetweenAndStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/PeriodSpecificationBetweenAndStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.PeriodSpecificationFromToStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/PeriodSpecificationFromToStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.VersionsBetweenAndStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/VersionsBetweenAndStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.UDTConstructor",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.UDTConstructor",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.AbstractDataType",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractDataType.java",
+      "Symbol": "org.jooq.impl.AbstractDataType.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DomainImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DomainImpl.java",
+      "Symbol": "org.jooq.impl.DomainImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.QualifiedRecordConstant",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QualifiedRecordConstant.java",
+      "Symbol": "org.jooq.impl.QualifiedRecordConstant.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.SequenceImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/SequenceImpl.java",
+      "Symbol": "org.jooq.impl.SequenceImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.SequenceImpl.SequenceFunction",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/SequenceImpl.java",
+      "Symbol": "org.jooq.impl.SequenceImpl.SequenceFunction.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.TypeImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/TypeImpl.java",
+      "Symbol": "org.jooq.impl.TypeImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UDTConstructor",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UDTConstructor.java",
+      "Symbol": "org.jooq.impl.UDTConstructor.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UDTFieldImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UDTFieldImpl.java",
+      "Symbol": "org.jooq.impl.UDTFieldImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UDTImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UDTImpl.java",
+      "Symbol": "org.jooq.impl.UDTImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UDTPathFieldImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UDTPathFieldImpl.java",
+      "Symbol": "org.jooq.impl.UDTPathFieldImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UDTPathFieldImpl.UDTPathFieldImplAsQualifier",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UDTPathFieldImpl.java",
+      "Symbol": "org.jooq.impl.UDTPathFieldImpl.UDTPathFieldImplAsQualifier.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

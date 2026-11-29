@@ -1,0 +1,635 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "Q04",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.373c57f1a929bb7d9ca85f73",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition between(R minValue, R maxValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.3eb67fb1b7609c6e5598c3d3",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "BetweenAndStep<R> between(R minValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.cd7276d99e81eea0f2f1ecf7",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "BetweenAndStep<R> between(Select<? extends R> minValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.cec1f297988523d960846a29",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition between(Select<? extends R> minValue, Select<? extends R> maxValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.53b879fa4ea02f12dc2eb6b4",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition betweenSymmetric(Select<? extends R> minValue, Select<? extends R> maxValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.b052f483ef73f7e051c03955",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition betweenSymmetric(R minValue, R maxValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.c349225737096961f8f95123",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "BetweenAndStepR<R> betweenSymmetric(R minValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.cb6da065c66e5adb9bdea5cb",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "BetweenAndStepR<R> betweenSymmetric(Select<? extends R> minValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.compare.5147ae4a9058d5876622c15d",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition compare(Comparator comparator, Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.compare.6cb63411086562786b5518e7",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition compare(Comparator comparator, R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.compare.e31cc2a92a8a2d0458b08954",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition compare(Comparator comparator, QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.eq.7077cbc91b8173c1c276c962",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition eq(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.eq.84fc18c5fbb451e8c2b3a7a6",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition eq(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.eq.973811b9d6c6e97d05984521",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition eq(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.equal.11dfe9b92a83fe68e08bc5c5",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition equal(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.equal.4193a5cf79898c18289ed5c6",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition equal(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.equal.b6cdb0bd3c43af06f87cb13d",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition equal(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.ge.b2ae9646c6eab0e080854648",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition ge(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.ge.d3176861dd359481c55ad44d",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition ge(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.ge.f242636271bb6585365d1c44",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition ge(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.greaterOrEqual.0b1669a081c8c9d0a3179daa",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition greaterOrEqual(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.greaterOrEqual.29ee65c5d008e51632641b51",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition greaterOrEqual(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.greaterOrEqual.a77340026052a29e6dd1a1e8",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition greaterOrEqual(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.greaterThan.6e4f8dd0c6e12392a21c3bcf",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition greaterThan(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.greaterThan.d01e60faf438756f233994ae",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition greaterThan(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.greaterThan.f8b168d5454b9c1e9ff03983",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition greaterThan(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.gt.1dbe058aefbd9835ee05c8dd",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition gt(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.gt.2779beb040916df61eccf251",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition gt(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.gt.3ca632c6b313460bdba62dfa",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition gt(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.in.29fc2b538cc3e5de6520f643",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition in(R... records)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.in.d3c2a897b5ea495b950c7d4d",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition in(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.isDistinctFrom.151dd9d5731fac99da11b862",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition isDistinctFrom(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.isDistinctFrom.6df7f2197848375e8b5f785e",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition isDistinctFrom(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.isDistinctFrom.fe07a853edbdaaea828fc59e",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition isDistinctFrom(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.isNotDistinctFrom.58db3930124c0ace10dcc914",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition isNotDistinctFrom(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.isNotDistinctFrom.c7ca6ba80e816c2f0953af89",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition isNotDistinctFrom(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.isNotDistinctFrom.f0e1f598547a6c035be0bb96",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition isNotDistinctFrom(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.le.5293f3d069f9aae0f154003a",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition le(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.le.94e12a3fb8276f8fe05f8450",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition le(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.le.c0f77883ce2ad58b0732602b",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition le(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.lessOrEqual.386d0586e95cb174b39e5a30",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition lessOrEqual(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.lessOrEqual.44148aa8e5c5cd10e50f3419",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition lessOrEqual(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.lessOrEqual.4816b1f6b11d8af96c7460ae",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition lessOrEqual(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.lessThan.25e61ba7c4004a3572dbd74b",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition lessThan(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.lessThan.7904af867f325c30420d4199",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition lessThan(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.lessThan.f28d474aa8f94b5d935ab207",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition lessThan(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.lt.0756c247a1cd96b6bd0fe01c",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition lt(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.lt.155368d3ab5be33df6eaeedc",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition lt(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.lt.a0517dd974adc8ffd7925348",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition lt(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.ne.9748705b1146a4969c02e2a4",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition ne(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.ne.9a51eda8330748f9b2a5882e",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition ne(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.ne.f5b17055270b39f15ab0c158",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition ne(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.4e24804d315c33972e205f15",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition notBetween(R minValue, R maxValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.5c8debd77100bc1fbef42b53",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition notBetween(Select<? extends R> minValue, Select<? extends R> maxValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.d38a5b697b1e80458ef0cf7e",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "BetweenAndStepR<R> notBetween(Select<? extends R> minValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.ef86adce026c2dbe1039bcb9",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "BetweenAndStepR<R> notBetween(R minValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.2aeddb5bb4bd760adf8e6a24",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "BetweenAndStepR<R> notBetweenSymmetric(Select<? extends R> minValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.73d8f3886dfa52ebbff16879",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "BetweenAndStepR<R> notBetweenSymmetric(R minValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.7423c2ae5bc4d0d6240ab033",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition notBetweenSymmetric(R minValue, R maxValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.b20dc3cf2fa3c41c034e942d",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition notBetweenSymmetric(Select<? extends R> minValue, Select<? extends R> maxValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notEqual.09a8c3eb545b466dd2de2605",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition notEqual(QuantifiedSelect<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notEqual.1b00080bc50cd3351ba27b4a",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition notEqual(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notEqual.3e9612478716978be2384611",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition notEqual(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notIn.8c230a2821f1f997cf9a6879",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition notIn(Select<? extends R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectCorrelatedSubqueryStep.notIn.a79c0d42f71b4e3e7b80a61c",
+      "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
+      "Signature": "Condition notIn(R... records)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.field.db7851be0d0b1fbf2da625a3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Field<T> field(Select<? extends Record1<T>> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.RowSubquery",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.RowSubquery",
+      "Disposition": "absent-in-pin",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ScalarSubquery",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ScalarSubquery",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ProjectSingleScalarSubquery",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ProjectSingleScalarSubquery.java",
+      "Symbol": "org.jooq.impl.ProjectSingleScalarSubquery.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ScalarSubquery",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ScalarSubquery.java",
+      "Symbol": "org.jooq.impl.ScalarSubquery.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

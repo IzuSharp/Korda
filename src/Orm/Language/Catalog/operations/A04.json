@@ -1,0 +1,688 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "A04",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Condition.and.13da176a25aff79b15ffa678",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition and(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.and.2c5e8f13a2cf9260e9e0ed93",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition and(Field<Boolean> other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.and.ee60babc0c03fc608ee8c1a9",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition and(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.and.f397200e538902795e9c766e",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition and(Condition arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.and.fd3c7433fad398fc7ddd4837",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition and(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.and.fe93775909ed64e5ca2cf654",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition and(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.andExists.edefb9b7f07c8cd2530c6452",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition andExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.andNot.5f13d4552b45f061ddeffa39",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition andNot(Field<Boolean> other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.andNot.806685fed378b8aedfbf60b7",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition andNot(Condition other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.andNotExists.0abbc738d36439bf4e7c8c41",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition andNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.not.7a2711bea425b3389a0540aa",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition not()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.or.0e2d59dd57520a55090d8e15",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition or(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.or.1c150259d1b245a012518e8e",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition or(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.or.39434f90ea2579fb9834ddda",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition or(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.or.476dc2ded40872261504f052",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition or(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.or.b715037bbfd6e866f58af5eb",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition or(Condition arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.or.fcb685efe4487592b8bd5717",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition or(Field<Boolean> other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.orExists.faad73dc2094314311ebb30f",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition orExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.orNot.557d36b2cf8392477d443e51",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition orNot(Condition other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.orNot.6015a4ac372eb8af4dcc9253",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition orNot(Field<Boolean> other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.orNotExists.0d40124a0ee65a1e5a873d4d",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition orNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.xor.2809e1970a3504f64ff6a9f7",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition xor(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.xor.4eeee91a6a7791a8768bf6ee",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition xor(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.xor.62550fae68875f07856ea8bc",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition xor(Condition arg2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.xor.834de4cac315b83294a5a576",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition xor(Field<Boolean> other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.xor.90851b3052d3ca452e0147e7",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition xor(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.xor.cc19bbd5b6cc21ab3f18527c",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition xor(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.xorExists.50780cc9b893a5cedf6a5f96",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition xorExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.xorNot.4e562d411ea9ac86c12638ca",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition xorNot(Condition other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.xorNot.910d34927c275835a21950b7",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition xorNot(Field<Boolean> other)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Condition.xorNotExists.d07f03e48f205e11fdf937d3",
+      "DeclaringType": "org.jooq.Condition",
+      "File": "jOOQ/src/main/java/org/jooq/Condition.java",
+      "Signature": "Condition xorNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.isFalse.52d3a2a14bd5cfd1937a54b9",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Condition isFalse()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Field.isTrue.7612807cc796c3284ab9c4ee",
+      "DeclaringType": "org.jooq.Field",
+      "File": "jOOQ/src/main/java/org/jooq/Field.java",
+      "Signature": "Condition isTrue()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.and.783d9ee7be174f7309950401",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition and(Collection<? extends Condition> conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.and.ba2c1bbb4898dca3dd040587",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition and(Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.and.de9dd88a63c14d5c6ff33b98",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition and(Condition left, Condition right)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.condition.091e0986551cb5225a6e71a0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition condition(Operator operator, Collection<? extends Condition> conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.condition.5172f6c117d544123510be15",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition condition(Boolean value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.condition.583ca371a3adfd43c866f9d9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition condition(Record record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.condition.715a0eed874d7e541a532367",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition condition(Operator operator, Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.condition.9d3aa2311333aaa29e6ea2ff",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition condition(Field<Boolean> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.condition.c1704f9f93304f3f04a91101",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition condition(Map<Field<?>, ?> map)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.condition.f8a4164acb79fc59e2913efe",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition condition(Operator operator, Condition left, Condition right)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.falseCondition.04496a4c0284f3524f5fa530",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "False falseCondition()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.noCondition.8968a673571e1b924ee307f9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition noCondition()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.not.24a501be4dccc16ec45381f1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<Boolean> not(Field<Boolean> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.not.6630c968213c35d232a8e250",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition not(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.nullCondition.7b9e978b55bb7a8007ea23bb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Null nullCondition()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.or.411b5e8ee24420ea689c8c4b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition or(Condition left, Condition right)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.or.5722f58034a8478599f130b7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition or(Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.or.a27d70493a0eebbbdf8b1063",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition or(Collection<? extends Condition> conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.trueCondition.fcd985c6f0cfdff694357293",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "True trueCondition()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.xor.72acb0c76ba9f0ae065df0a7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition xor(Condition left, Condition right)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.xor.9807932eae0441ea0c0c2544",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition xor(Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.xor.dc24be7c21d9e146b337b3a5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Condition xor(Collection<? extends Condition> conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.And",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.And",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.CombinedCondition",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CombinedCondition",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.ConditionAsField",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ConditionAsField",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.False",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.False",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.FieldCondition",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.FieldCondition",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Not",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Not",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.NotField",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.NotField",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Null",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Null",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Or",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Or",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.True",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.True",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Xor",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Xor",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.And",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/And.java",
+      "Symbol": "org.jooq.impl.And.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ConditionAsField",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ConditionAsField.java",
+      "Symbol": "org.jooq.impl.ConditionAsField.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ConditionProviderImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ConditionProviderImpl.java",
+      "Symbol": "org.jooq.impl.ConditionProviderImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.FalseCondition",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/FalseCondition.java",
+      "Symbol": "org.jooq.impl.FalseCondition.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.FieldCondition",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/FieldCondition.java",
+      "Symbol": "org.jooq.impl.FieldCondition.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.NoCondition",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/NoCondition.java",
+      "Symbol": "org.jooq.impl.NoCondition.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Not",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Not.java",
+      "Symbol": "org.jooq.impl.Not.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.NotField",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/NotField.java",
+      "Symbol": "org.jooq.impl.NotField.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.NullCondition",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/NullCondition.java",
+      "Symbol": "org.jooq.impl.NullCondition.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Or",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Or.java",
+      "Symbol": "org.jooq.impl.Or.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.TrueCondition",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/TrueCondition.java",
+      "Symbol": "org.jooq.impl.TrueCondition.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Xor",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Xor.java",
+      "Symbol": "org.jooq.impl.Xor.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

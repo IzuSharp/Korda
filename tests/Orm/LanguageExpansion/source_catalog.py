@@ -1,0 +1,141 @@
+"""Validate the pinned jOOQ source surface independently of executable SQL coverage."""
+
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[3] / "src" / "Orm" / "Language" / "Catalog"
+PIN = "3c58109e7ab69772de75e640852935ee7e284177"
+FAMILIES = sorted(f"{prefix}{i:02}" for prefix, start, end in (
+    ("A", 0, 7), ("E", 0, 15), ("Q", 1, 10), ("N", 1, 5),
+    ("M", 1, 6), ("D", 1, 9), ("R", 1, 3), ("X", 1, 5)
+) for i in range(start, end + 1))
+RULE_SETS = ["postgresql-18", "sqlite-3.45", "mysql-8.4", "mariadb-11.8"]
+SOURCE_FILES = sorted([f"operations/{family}.json" for family in FAMILIES] +
+                      [f"profiles/{profile}.json" for profile in RULE_SETS])
+DISPOSITIONS = {"accepted", "alias", "non-language", "required-planned", "source-unavailable", "absent-in-pin"}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def keys(obj, *names):
+    require(isinstance(obj, dict) and list(obj) == list(names), f"Expected ordered keys {names}")
+
+
+def unique_object(pairs):
+    obj = {}
+    for name, value in pairs:
+        require(name not in obj, f"Duplicate property {name}")
+        obj[name] = value
+    return obj
+
+
+def canonical(obj):
+    return (json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode()
+
+
+def read(file):
+    raw = file.read_bytes()
+    obj = json.loads(raw, object_pairs_hook=unique_object)
+    require(canonical(obj) == raw, f"Non-canonical JSON in {file.name}")
+    return obj, sha256(raw).hexdigest()
+
+
+def ordered_ids(rows, key):
+    ids = [row[key] for row in rows]
+    require(ids == sorted(set(ids)), f"Duplicate or out-of-order {key}")
+    return set(ids)
+
+
+def verify(root=ROOT):
+    manifest, _ = read(root / "catalog.json")
+    keys(manifest, "FormatVersion", "Kind", "ContractVersion", "RulesVersion", "Upstream", "Files")
+    require(type(manifest["FormatVersion"]) is int and manifest["FormatVersion"] == 1 and
+            (manifest["Kind"], manifest["ContractVersion"], manifest["RulesVersion"]) == ("source", "0.4.0", "0.3.0"),
+            "Unsupported source catalogue format or contract")
+    keys(manifest["Upstream"], "Project", "Version", "Commit")
+    require(list(manifest["Upstream"].values()) == ["jOOQ", "3.21.10", PIN], "Unexpected jOOQ source")
+    files = manifest["Files"]
+    require([row["Path"] for row in files] == SOURCE_FILES, "Missing/extra source payload")
+    actual = sorted(file.relative_to(root).as_posix() for file in root.rglob("*.json") if file != root / "catalog.json")
+    require(actual == SOURCE_FILES, "Unmanifested or missing source file")
+    signatures = set()
+    sources = set()
+    renderer_files = set()
+    counts = Counter()
+    operations = set()
+    states = Counter()
+    for entry in files:
+        keys(entry, "Path", "Sha256")
+        path = Path(entry["Path"])
+        data, digest = read(root / path)
+        require(digest == entry["Sha256"], f"Content hash mismatch for {path}")
+        require(type(data["FormatVersion"]) is int and data["FormatVersion"] == 1, f"Unknown format in {path}")
+        if path.parts[0] == "profiles":
+            keys(data, "FormatVersion", "RuleSetId", "ProfileDomain", "Entries")
+            require(data["RuleSetId"] == path.stem, f"Misplaced capability profile {path}")
+            keys(data["ProfileDomain"], "Family", "MinimumVersion", "MaximumExclusive", "Placeholders", "RequiredSettings")
+            for row in data["Entries"]:
+                keys(row, "OperationId", "AvailabilityId", "State", "ValidatorIds", "LoweringRuleId",
+                     "Phase", "ReasonId", "RequiredCodecIds", "Transport")
+                state, phase = row["State"], row["Phase"]
+                require(state in {"Native", "Emulated", "Unsupported", "Unimplemented"} and
+                        row["Transport"] in {"Any", "MySqlConnectorText"}, f"Invalid capability in {path}")
+                require((state == "Emulated" and phase in {"BeforeDialect", "Dialect", "AfterDialect"} and
+                         row["LoweringRuleId"]) or (state != "Emulated" and phase == "None" and
+                         row["LoweringRuleId"] is None), f"Invalid lowering state in {path}")
+                require(state != "Unsupported" or row["ReasonId"], f"Missing capability restriction in {path}")
+            pairs = [(r["OperationId"], r["AvailabilityId"]) for r in data["Entries"]]
+            require(pairs == sorted(set(pairs)), f"Invalid capability order or duplicate in {path}")
+            require(all(op in operations for op, _ in pairs), f"Unknown capability operation in {path}")
+            continue
+        keys(data, "FormatVersion", "FamilyId", "Operations", "Signatures", "SourceEntries")
+        require(data["FamilyId"] == path.stem, f"Misplaced family {path.stem}")
+        local_ops = ordered_ids(data["Operations"], "OperationId")
+        require(operations.isdisjoint(local_ops), "Operation ID reused across families")
+        operations.update(local_ops)
+        ordered_ids(data["Signatures"], "Id")
+        for row in data["Signatures"]:
+            keys(row, "Id", "DeclaringType", "File", "Signature", "OperationId", "CSharpMethods", "Disposition")
+            digest = sha256(row["Signature"].encode()).hexdigest()[:24]
+            owner = row["DeclaringType"]
+            identity = row["Id"]
+            require(identity.startswith(owner + ".") and identity.endswith("." + digest), f"Signature identity mismatch {identity}")
+            require(row["File"] == "jOOQ/src/main/java/" + owner.replace(".", "/") + ".java", f"Wrong declaring file {identity}")
+            require(identity not in signatures and row["Disposition"] in DISPOSITIONS, f"Invalid signature row {identity}")
+            require(row["OperationId"] is None or row["OperationId"] in local_ops, f"Unresolved operation on {identity}")
+            if row["Disposition"] in {"accepted", "alias"}:
+                require(row["OperationId"] and row["CSharpMethods"], f"Missing public binding on {identity}")
+            states[row["Disposition"]] += 1
+            signatures.add(identity)
+            if owner == "org.jooq.impl.DSL":
+                counts["core"] += 1
+            elif owner.startswith("org.jooq.util."):
+                counts["vendor"] += 1
+        ordered_ids(data["SourceEntries"], "Id")
+        for row in data["SourceEntries"]:
+            keys(row, "Id", "Kind", "File", "Symbol", "Disposition", "RelatedFamilies")
+            require(row["Id"] not in sources and row["Disposition"] in DISPOSITIONS, f"Invalid source row {row['Id']}")
+            require(all(f in FAMILIES for f in row["RelatedFamilies"]), f"Unknown related family in {row['Id']}")
+            sources.add(row["Id"])
+            counts[row["Kind"]] += 1
+            if row["Kind"] == "renderer-candidate":
+                renderer_files.add(row["File"])
+    require((counts["core"], counts["vendor"], counts["qom"], len(renderer_files), counts["no-type-file"]) ==
+            (2165, 122, 433, 505, 198), "Reviewed source inventory differs from jOOQ 3.21.10")
+    # Counts alone cannot detect replacing a method overload or renderer by a different one.
+    def fingerprint(ids):
+        return sha256(("\n".join(sorted(ids)) + "\n").encode()).hexdigest()
+    require(fingerprint(signatures) == "098ce0d834766f801ec4801b3e386a61c22ca06296ac836833f9c3acb8c71ac3", "Full-signature set differs from the pinned javac inventory")
+    require(fingerprint(sources) == "df173b3c262eaedd9f1c5078eadddc6252c187df8f311afb3c7a3a951f1f613e", "QOM, renderer or excluded-file set differs from the source audit")
+    return states
+
+
+if __name__ == "__main__":
+    states = verify()
+    print(f"62 source families, {sum(states.values())} signatures, {states['accepted']} accepted signature rows")

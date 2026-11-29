@@ -185,24 +185,44 @@ internal static partial class QueryValidator
     internal static void ValidateExpression(SqlNode expression, ImmutableHashSet<RelationId> visibleRelations,
         ImmutableHashSet<CteId> visibleCtes, string path, RelationId? excludedTarget = null)
     {
-        switch (expression)
+        Visit(expression, path, ImmutableDictionary<SqlVariableId, SqlTypeDescriptor>.Empty);
+
+        void Visit(SqlNode node, string location, ImmutableDictionary<SqlVariableId, SqlTypeDescriptor> variables)
         {
-            case ColumnNode column when !visibleRelations.Contains(column.Relation):
-                throw Failure("KORM-SCOPE-001", path, "A column refers to an unbound relation.");
-            case ExcludedNode excluded when excluded.Target != excludedTarget:
-                throw Failure("KORM-SCOPE-001", path, "The excluded row is outside its conflict action.");
-            case QueryNode query:
-                Validate(query, visibleRelations, visibleCtes, path + ".Query");
-                return;
+            switch (node)
+            {
+                case ColumnNode column when !visibleRelations.Contains(column.Relation):
+                    throw Failure("KORM-SCOPE-001", location, "A column refers to an unbound relation.");
+                case ExcludedNode excluded when excluded.Target != excludedTarget:
+                    throw Failure("KORM-SCOPE-001", location, "The excluded row is outside its conflict action.");
+                case SqlVariableNode variable:
+                    if (!variables.TryGetValue(variable.Id, out var declaration) || declaration != variable.Type)
+                        throw Failure("KORM-SCOPE-001", location, "A SQL variable is outside its declaring lambda.");
+                    return;
+                case SQLLambdaNode lambda:
+                    foreach (var parameter in lambda.Parameters)
+                    {
+                        if (variables.ContainsKey(parameter.Id))
+                            throw Failure("KORM-SCOPE-002", location, "A SQL variable identity is already in use.");
+                        variables = variables.Add(parameter.Id, parameter.Type);
+                    }
+                    Visit(lambda.Body, location + ".Body", variables);
+                    return;
+                case QueryNode query:
+                    Validate(query, visibleRelations, visibleCtes, location + ".Query");
+                    return;
+            }
+            int index = 0;
+            foreach (var child in QueryExpressions.Children(node))
+                Visit(child, $"{location}[{index++}]", variables);
         }
-        int index = 0;
-        foreach (var child in QueryExpressions.Children(expression))
-            ValidateExpression(child, visibleRelations, visibleCtes, $"{path}[{index++}]", excludedTarget);
     }
 
     private static void CheckContext(SqlNode expression, string path, bool aggregate, bool window)
     {
         if (expression is QueryNode) return;
+        if (expression is FunctionNode { Function: FunctionId.Grouping } && !aggregate)
+            throw Failure("KORM-QUERY-001", path, "GROUPING is restricted to grouped output clauses.");
         if (QueryExpressions.IsWindow(expression))
         {
             if (!window) throw Failure("KORM-QUERY-001", path, "A window function is illegal in this clause.");
@@ -226,7 +246,17 @@ internal static partial class QueryValidator
 
     private static void CheckGroup(SqlNode expression, ImmutableArray<SqlNode> keys, ImmutableHashSet<RelationId> local, string path)
     {
-        if (expression is QueryNode || keys.Any(key => QueryExpressions.Equivalent(key, expression))) return;
+        if (expression is QueryNode || IsKey(expression)) return;
+        if (expression is FunctionNode { Function: FunctionId.Grouping } mask)
+        {
+            if (mask.Arguments.Length != 1 || !IsKey(mask.Arguments[0]))
+                throw Failure("KORM-QUERY-001", path, "GROUPING requires a grouping expression in the current query.");
+            return;
+        }
+
+        bool IsKey(SqlNode value) => keys.Any(key => key is GroupingNode grouping
+            ? grouping.Sets.Any(set => set.Any(item => QueryExpressions.Equivalent(item, value)))
+            : QueryExpressions.Equivalent(key, value));
         if (QueryExpressions.IsAggregate(expression)) return;
         if (expression is ColumnNode column && local.Contains(column.Relation))
             throw Failure("KORM-QUERY-001", path, "A local column is neither grouped nor aggregated.");

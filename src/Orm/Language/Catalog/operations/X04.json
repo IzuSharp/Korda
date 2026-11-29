@@ -1,0 +1,448 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "X04",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.DSLContext.ddl.0f25c740f6e9c049cc5eee52",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Table<?>[] tables, DDLExportConfiguration configuration)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.1f39c717dcb200779aa09875",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Collection<? extends Table<?>> tables, DDLFlag... flags)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.24c973a32c6251f2933b7a38",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Catalog catalog)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.26473d250b231d396a1cc200",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Schema schema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.5a9e5d739931517ed2cc4993",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.7d49e89a265db12128fd28b8",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Schema schema, DDLFlag... flags)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.7dcfd1d2bc9cd71847c58eeb",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Table<?>[] tables, DDLFlag... flags)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.828ce850c4795f97c5470265",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Collection<? extends Table<?>> tables, DDLExportConfiguration configuration)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.8e240f8b290c997ed788084e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Table<?> table, DDLFlag... flags)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.9c35bd27d495c92f1f909e89",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Table<?>... tables)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.9d6bd085e31e0b037c82a473",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Catalog schema, DDLExportConfiguration configuration)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.b1a551b2ff33cbea6bce9bb6",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Collection<? extends Table<?>> tables)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.bbf31114114bb1878eb864ab",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Catalog schema, DDLFlag... flags)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.dc6c10f7569d1936ae85897d",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Schema schema, DDLExportConfiguration configuration)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.ddl.edd75eeeab0e3a3e671d4292",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Queries ddl(Table<?> table, DDLExportConfiguration configuration)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.informationSchema.36c4d1aaab897624853733f3",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "InformationSchema informationSchema(Table<?>... table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.informationSchema.5462538d49cd9b56be7d9285",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "InformationSchema informationSchema(Schema... schemas)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.informationSchema.5d544bc373a90faa750bcb1f",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "InformationSchema informationSchema(Catalog catalog)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.informationSchema.5dcca30b2a4ef15e5581c207",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "InformationSchema informationSchema(Schema schema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.informationSchema.9bb28e47ba829d2bd69c73e3",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "InformationSchema informationSchema(Catalog... catalogs)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.informationSchema.a9ea5f2c617bc25f47f077ba",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "InformationSchema informationSchema(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.meta.37483d6253e307bf0611e49c",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Meta meta(Table<?>... tables)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.meta.6778a23d9fd177f0488f2b15",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Meta meta(DatabaseMetaData meta)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.meta.71d69dc7e2d9dcda72c3fe45",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Meta meta(Schema... schemas)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.meta.8c0238a90db14d32a49250b9",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Meta meta(InformationSchema schema)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.meta.8e2e8e82a19fa533ab4d7f2e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Meta meta()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.meta.9cebff79f8a5ad6ba3c4756c",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Meta meta(Query... queries) throws DataDefinitionException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.meta.bfee18653c2e0e346a1eaf7c",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Meta meta(Catalog... catalogs)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.meta.c15d0a892e8291bdc18cfbe6",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Meta meta(Source... sources) throws DataDefinitionException, ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.meta.dbc04f8acaa1c97ad6c195f8",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Meta meta(String... sources) throws DataDefinitionException, ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.migrations.387d4c2acd2c4e1f111f12be",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Migrations migrations()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "no-type.impl.AuditGenerator",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AuditGenerator.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.CachingTraverser",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CachingTraverser.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DefaultAuditProvider",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DefaultAuditProvider.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DefaultPolicy",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DefaultPolicy.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DefaultPolicyContext",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DefaultPolicyContext.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DefaultPolicyProvider",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DefaultPolicyProvider.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DefaultTransformProvider",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DefaultTransformProvider.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Patterns",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Patterns.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Policies",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Policies.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.AuditProvider",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/AuditProvider.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.AuditType",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/AuditType.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ContextPolicyProvider",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ContextPolicyProvider.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Policy",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Policy.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.PolicyContext",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/PolicyContext.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.PolicyProvider",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/PolicyProvider.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Replacer",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Replacer.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Replacers",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Replacers.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.TransformProvider",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/TransformProvider.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Traverser",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Traverser.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Traversers",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Traversers.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    }
+  ]
+}

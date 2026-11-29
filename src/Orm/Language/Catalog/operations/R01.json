@@ -1,0 +1,270 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "R01",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Parameter.getParamMode.ad196b6edadff9ff0d65f6e9",
+      "DeclaringType": "org.jooq.Parameter",
+      "File": "jOOQ/src/main/java/org/jooq/Parameter.java",
+      "Signature": "ParamMode getParamMode()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Parameter.isDefaulted.162191bbdebf2d9043ff3379",
+      "DeclaringType": "org.jooq.Parameter",
+      "File": "jOOQ/src/main/java/org/jooq/Parameter.java",
+      "Signature": "boolean isDefaulted()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Parameter.isUnnamed.cab8d86b225d544f59a68671",
+      "DeclaringType": "org.jooq.Parameter",
+      "File": "jOOQ/src/main/java/org/jooq/Parameter.java",
+      "Signature": "boolean isUnnamed()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Routine.getInParameters.d2f36781e334119639e0c7dc",
+      "DeclaringType": "org.jooq.Routine",
+      "File": "jOOQ/src/main/java/org/jooq/Routine.java",
+      "Signature": "List<Parameter<?>> getInParameters()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Routine.getOutParameters.15466353e5fd2a530309267c",
+      "DeclaringType": "org.jooq.Routine",
+      "File": "jOOQ/src/main/java/org/jooq/Routine.java",
+      "Signature": "List<Parameter<?>> getOutParameters()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Routine.getParameters.33cdd9a92886900cebab22c2",
+      "DeclaringType": "org.jooq.Routine",
+      "File": "jOOQ/src/main/java/org/jooq/Routine.java",
+      "Signature": "List<Parameter<?>> getParameters()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Routine.getReturnParameter.5dca6045267abd4edd13fad1",
+      "DeclaringType": "org.jooq.Routine",
+      "File": "jOOQ/src/main/java/org/jooq/Routine.java",
+      "Signature": "Parameter<T> getReturnParameter()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.in.6b07a1d4da3a51c100059d43",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Parameter<T> in(String name, DataType<T> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.in.ad926c7b69b72dbe36279d11",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Parameter<T> in(Name name, DataType<T> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.inOut.62d5ab00d50b7a8944b89f95",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Parameter<T> inOut(String name, DataType<T> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.inOut.b944330652a46573082396eb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Parameter<T> inOut(Name name, DataType<T> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.out.224a289555f76d27259efd56",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Parameter<T> out(Name name, DataType<T> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.out.2b0580159cfbc118456dc0f8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T> Parameter<T> out(String name, DataType<T> type)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "no-type.impl.Call",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Call.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.CreateFunctionImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CreateFunctionImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.CreateProcedureImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CreateProcedureImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DropFunctionImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DropFunctionImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DropProcedureImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DropProcedureImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.ParameterList",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ParameterList.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CallArgsStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CallArgsStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateFunctionAsStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateFunctionAsStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateFunctionCharacteristicsStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateFunctionCharacteristicsStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateFunctionParametersStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateFunctionParametersStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateFunctionReturnsStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateFunctionReturnsStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateProcedureAsStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateProcedureAsStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateProcedureCharacteristicsStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateProcedureCharacteristicsStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.CreateProcedureParametersStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/CreateProcedureParametersStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.DropFunctionParametersStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/DropFunctionParametersStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.DropProcedureParametersStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/DropProcedureParametersStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.PackageImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PackageImpl.java",
+      "Symbol": "org.jooq.impl.PackageImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ParameterImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ParameterImpl.java",
+      "Symbol": "org.jooq.impl.ParameterImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

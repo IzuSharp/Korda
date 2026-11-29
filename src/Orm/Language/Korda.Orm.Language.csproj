@@ -9,6 +9,10 @@
     <ProjectReference Include="../Types/Korda.Orm.Types.csproj" />
     <InternalsVisibleTo Include="Korda.Orm.Compiler" />
     <InternalsVisibleTo Include="Korda.Orm.Rendering" />
+    <InternalsVisibleTo Include="Korda.Orm.Dialects.PostgreSql" />
+    <InternalsVisibleTo Include="Korda.Orm.Dialects.Sqlite" />
+    <InternalsVisibleTo Include="Korda.Orm.Dialects.MySql" />
+    <InternalsVisibleTo Include="Korda.Orm.Dialects.MariaDb" />
     <InternalsVisibleTo Include="Korda.Orm.Query.Tests" />
     <InternalsVisibleTo Include="Korda.Orm.Expressions.Tests" />
     <InternalsVisibleTo Include="Korda.Orm.Dml.Tests" />
