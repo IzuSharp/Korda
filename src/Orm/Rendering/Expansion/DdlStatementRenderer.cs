@@ -234,6 +234,7 @@ internal sealed partial class DdlStatementRenderer
         }
         if (t.Comment is not null)
         {
+            Need(!Lite, "sqlite.table-comment.no-catalog-metadata");
             if (!Mysql) Missing("table.inline-comment-separate-statement");
             Text(" COMMENT "); Literal(t.Comment);
         }

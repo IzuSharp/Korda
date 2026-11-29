@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "bd0226ce3e08baadd656c22c18a0c0613e664be9457330e8583892d929ae8cc9";
+    internal const string Hash = "568a32dc8155d72189316b233644f9d01abc5303140fd78e3aa735ad8268c241";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -6076,8 +6076,8 @@ internal static class ExpansionCatalog
             ["ddl.d01.shape", "ddl.d01.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("d01.create-table-as.as", "d01.create-table-as.as", SqlCapabilityState.Native,
             ["ddl.d01.shape", "ddl.d01.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("d01.create-table-comment.comment", "d01.create-table-comment.comment", SqlCapabilityState.Unimplemented,
-            ["ddl.d01.shape", "ddl.d01.scope"], null, ExpansionPhase.None, "table.inline-comment-separate-statement", [], CommandTransportRequirement.Any),
+        new("d01.create-table-comment.comment", "d01.create-table-comment.comment", SqlCapabilityState.Unsupported,
+            ["ddl.d01.shape", "ddl.d01.scope"], null, ExpansionPhase.None, "sqlite.table-comment.no-catalog-metadata", [], CommandTransportRequirement.Any),
         new("d01.create-table-element-list.check", "d01.create-table-element-list.check", SqlCapabilityState.Native,
             ["ddl.d01.shape", "ddl.d01.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("d01.create-table-element-list.column", "d01.create-table-element-list.column", SqlCapabilityState.Native,

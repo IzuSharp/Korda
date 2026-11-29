@@ -6601,14 +6601,14 @@
     {
       "OperationId": "d01.create-table-comment.comment",
       "AvailabilityId": "d01.create-table-comment.comment",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",
         "ddl.d01.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "table.inline-comment-separate-statement",
+      "ReasonId": "sqlite.table-comment.no-catalog-metadata",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
