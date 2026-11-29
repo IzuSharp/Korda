@@ -33918,6 +33918,48 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "public.d01.column-definition.get-data-type",
+      "AvailabilityId": "public.d01.column-definition.get-data-type",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "public.d01.column-definition.get-name",
+      "AvailabilityId": "public.d01.column-definition.get-name",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "public.d01.column-definition.get-source-field",
+      "AvailabilityId": "public.d01.column-definition.get-source-field",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "public.d01.column.declare",
       "AvailabilityId": "public.d01.column.declare",
       "State": "Native",
@@ -34576,6 +34618,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "public.d09.principal.get-is-role",
+      "AvailabilityId": "public.d09.principal.get-is-role",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "public.d09.principal.get-name",
       "AvailabilityId": "public.d09.principal.get-name",
       "State": "Native",
@@ -34606,6 +34662,48 @@
     {
       "OperationId": "public.r01.routine-parameter.get-type",
       "AvailabilityId": "public.r01.routine-parameter.get-type",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "public.r01.typed-routine-parameter.get-metadata",
+      "AvailabilityId": "public.r01.typed-routine-parameter.get-metadata",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "public.r01.typed-routine-parameter.get-name",
+      "AvailabilityId": "public.r01.typed-routine-parameter.get-name",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "public.r01.typed-routine-parameter.get-type",
+      "AvailabilityId": "public.r01.typed-routine-parameter.get-type",
       "State": "Native",
       "ValidatorIds": [
         "ddl.r01.shape",

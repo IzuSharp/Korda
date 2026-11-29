@@ -2,8 +2,32 @@ using Korda.Orm;
 
 internal static partial class RenderCases
 {
+    private static void TypedDeclarationGetters()
+    {
+        var id = N("value");
+        var source = Table.Define(new SqlName(["physical", "t"]));
+        var field = source.Column("value", SqlTypes.NullableInt32, "typed.column");
+        var typed = Sql.CreateType("pair").As(field).GetAttributes().Single();
+        var named = Sql.Column(id, SqlTypes.NullableInt32);
+        if (!typed.Name.Segments.SequenceEqual(id.Segments) || named.Name != id ||
+            typed.DataType != SqlTypes.NullableInt32.Descriptor || named.DataType != typed.DataType ||
+            typed.SourceField?.ConversionId != "typed.column" || named.SourceField is not null ||
+            !ReferenceEquals(typed.SourceField.AsField(SqlTypes.NullableInt32).Node, field.Node))
+            throw new InvalidOperationException("A declared column lost the active descriptor, witness or conversion.");
+
+        if (!Sql.Role(id).IsRole || Sql.User(id).IsRole)
+            throw new InvalidOperationException("Role and user declarations lost their principal kind.");
+        var parameter = Sql.InOut(id, SqlTypes.NullableInt32);
+        if (parameter.Name != id || !ReferenceEquals(parameter.Type, SqlTypes.NullableInt32) ||
+            parameter.Metadata.Name != id || parameter.Metadata.Type != parameter.Type.Descriptor ||
+            parameter.Metadata.Mode != RoutineParameterMode.InputOutput || parameter.Metadata.IsDefaulted || parameter.Metadata.IsUnnamed ||
+            !ReferenceEquals(parameter.Metadata, parameter.Metadata))
+            throw new InvalidOperationException("A typed routine parameter did not retain the original metadata.");
+    }
+
     private static void DeclarationGetterCases()
     {
+        TypedDeclarationGetters();
         var table = Table.Define(new SqlName(["catalogue", "source"]));
         var field = table.Column("key", SqlTypes.Int32, "fixture.key");
         var name = N("key");
