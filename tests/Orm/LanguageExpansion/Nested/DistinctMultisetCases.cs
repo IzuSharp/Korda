@@ -18,7 +18,7 @@ internal static class DistinctMultisetCases
             return new Leaf(family, profile).Render(lowered);
         }
         var pair = Sql.MultisetAggDistinct(id, sort);
-        var grouped = Sql.Select(parent, pair.As("items")).From(books).GroupBy(parent).OrderBy(parent.Asc());
+        var grouped = Sql.Select(parent, pair.As("items")).From(books).GroupBy(parent).OrderBy(parent.As("grp").Asc());
         var none = Sql.Select(pair.FilterWhere(Sql.False())).From(books);
         var flags = Table.Define(Sql.Name("distinct_cells"));
         var number = flags.Column("n", SqlTypes.NullableInt64);
@@ -30,7 +30,7 @@ internal static class DistinctMultisetCases
              Render(strings.Node) + ";", Render(plain.Node) + ";"]);
         if (family == DatabaseFamily.MariaDb)
         {
-            var sorted = Sql.Select(Sql.MultisetAggDistinct(id).OrderBy(id.Desc())).From(books);
+            var sorted = Sql.Select(Sql.MultisetAggDistinct(id).OrderBy(id.As("ordered_id").Desc())).From(books);
             File.WriteAllText(Path.Combine(directory, "typed-distinct-order.sql"), Render(sorted.Node) + ";");
         }
         if (family == DatabaseFamily.MariaDb)

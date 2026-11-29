@@ -20,7 +20,7 @@ internal static class MultisetDistinctLowering
 
         var group = query.GroupBy;
         bool GroupKey(SqlNode node) => group.Any(key => QueryExpressions.Equivalent(key, node));
-        if (group.Any(k => k is not ColumnNode) ||
+        if (group.Any(k => SqlSemanticBuilder.Unalias(k) is not ColumnNode) ||
             query.Projection.Any(p => !ReferenceEquals(p, item) && !GroupKey(p.Expression)) ||
             query.OrderBy.Any(s => !GroupKey(s.Expression)) ||
             profile.Family == DatabaseFamily.MariaDb && MultisetQueryWriter.HasOuterRelation(query))
@@ -32,7 +32,7 @@ internal static class MultisetDistinctLowering
             return query;
 
         var shape = SqlSemanticBuilder.RequireCollectionShape(aggregate);
-        if (aggregate.Arguments.Any(a => a is not ColumnNode) || shape.JsonMembers.Any(m =>
+        if (aggregate.Arguments.Any(a => SqlSemanticBuilder.Unalias(a) is not ColumnNode) || shape.JsonMembers.Any(m =>
                 m.Kind != ResultMemberKind.Scalar || m.LogicalType.Facets.Domain is not null ||
                 m.LogicalType.Id.Value is not ("int16" or "int32" or "int64" or "text" or "boolean")))
             return query;
@@ -41,7 +41,7 @@ internal static class MultisetDistinctLowering
         var relation = RelationId.Allocate();
         ColumnNode Input(SqlNode node)
         {
-            var column = (ColumnNode)node;
+            var column = (ColumnNode)SqlSemanticBuilder.Unalias(node);
             var projection = columns.Find(p => QueryExpressions.Equivalent(p.Expression, column));
             if (projection is null)
             {
