@@ -7,6 +7,7 @@ using Korda.Orm;
 if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Run this fixture as a Native AOT executable.");
 var directory = args.Single();
 ValueCarrierCases.Verify(directory);
+ParameterModeCases.Verify();
 Field<string> S(string s) => Sql.Literal(s, SqlTypes.Text);
 Field<int> I(int n) => Sql.Literal(n, SqlTypes.Int32);
 var author = Table.Define(new(["order"]));

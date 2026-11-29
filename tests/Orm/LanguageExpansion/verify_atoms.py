@@ -1,6 +1,7 @@
 """Publish the native atom fixture and execute its emitted SQL against the specified servers."""
 
 import argparse
+import json
 import re
 from pathlib import Path
 import sqlite3
@@ -8,6 +9,7 @@ import subprocess
 import tempfile
 
 from Atoms.carrier_cases import verify as verify_carriers
+from parameter_modes import verify_negative_cases
 
 
 def server_query(container, client, query):
@@ -25,6 +27,8 @@ def main():
     parser.add_argument("--mariadb-container")
     args = parser.parse_args()
     here = Path(__file__).resolve().parent
+    source = here.parents[2] / "src/Orm/Language/Catalog/operations/A02.json"
+    verify_negative_cases(json.loads(source.read_text())["Signatures"])
     with tempfile.TemporaryDirectory(prefix="orm-atoms-") as tmp:
         out = Path(tmp)
         subprocess.run(["dotnet", "publish", here / "Atoms" / "Atoms.csproj", "-c", "Release",
@@ -39,6 +43,15 @@ def main():
         errors = set(re.findall(r"([^/\s]+\.cs)\((\d+),\d+\): error (CS\d+)", negative.stdout))
         if negative.returncode == 0 or errors != {("DerivedDegree.cs", "8", "CS0411")}:
             raise RuntimeError("Unexpected fixed-degree compile result:\n" + negative.stdout)
+
+        parameter_mode = subprocess.run(["dotnet", "build", here / "Atoms" / "Atoms.csproj", "-c", "Release",
+                                        "--no-dependencies", "-p:NegativeCase=ParameterRenderMode"],
+                                       text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        expected_errors = {("ParameterRenderMode.cs", str(line), code) for line, code in enumerate(
+            ("CS0117", "CS0117", "CS0117", "CS1061", "CS1061", "CS1929"), start=10)}
+        actual_errors = set(re.findall(r"([^/\s]+\.cs)\((\d+),\d+\): error (CS\d+)", parameter_mode.stdout))
+        if parameter_mode.returncode == 0 or actual_errors != expected_errors:
+            raise RuntimeError("Unexpected render-mode compilation result:\n" + parameter_mode.stdout)
 
         def query(family):
             return "SELECT " + ", ".join((out / (family + ".sql")).read_text().splitlines()) + ";"
