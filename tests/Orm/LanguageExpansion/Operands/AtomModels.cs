@@ -72,6 +72,17 @@ internal static class AtomModels
         var record=new DynamicRecord(shape,[DynamicCells.Create(SqlTypes.Int32,1),DynamicCells.Create<bool?>(SqlTypes.NullableBoolean,null)]);
         Check(Sql.Condition(record,a,flag).Node is CompareNode,"Record condition skips SQL NULL columns");
 
+        var coerced=rows.Coerce(a.As("mapped"));
+        Check(ReferenceEquals(coerced.Node,rows.Node) && ReferenceEquals(coerced.Captured,rows.Captured) &&
+            coerced.Projection.Shape.Members[0].Name=="mapped" && coerced.Projection.Shape.Columns[0].Alias=="a","Result mapping preserves physical SQL");
+        var observed=new DynamicRecord(coerced.Projection.Shape,[DynamicCells.Create(SqlTypes.Int32,5)]);
+        Check(observed.GetMember("mapped",SqlTypes.Int32)==5 && observed.Get("a",SqlTypes.Int32)==5,"Logical and physical output names");
+        Check(a.In(new[]{observed,observed}).GetInList().Count==2 && a.NotIn(Array.Empty<DynamicRecord>()).Node is TruthNode {Value:true},"Materialized membership");
+        var multi=Sql.Select(a,b);
+        Check(multi.IsNull().Node is CompareNode {Right:ScalarSubqueryNode {Query:SelectNode {Where:JunctionNode}}}
+            && multi.IsNotNull().GetNullTestQuery().Node==multi.Node && rows.IsNull().Node is PredicateNode {Operation:PredicateOperation.SelectIsNull},"Query NULL-test degree semantics");
+        Check(ReferenceEquals(Sql.FirstNonNull(a),a) && Sql.FirstNonNull(a,b).Node is FunctionNode {Function:FunctionId.Coalesce} &&
+            Sql.FirstNonNull(3).Node is ParameterNode, "Singleton COALESCE identity and typed variadic capture");
         var pair=new SqlModelPair<Field<int>,Field<int>>(a,b);
         var list=new SqlModelList<Field<int>>([a,b,a]);
         Check(list.SetAll(1,[a,b]).Count==4 && list.Remove(-1).Count==3 && list.Set(90,b).Count==3 &&

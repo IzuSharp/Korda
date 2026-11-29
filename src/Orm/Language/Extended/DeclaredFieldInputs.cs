@@ -7,6 +7,8 @@ internal sealed class DeclaredFieldInputs : IFieldInputFactory
 
     IField IFieldInputFactory.Capture<T>(T input, SqlType<T> type) => Sql.Value(input, type);
 
+    internal static IField Capture(DynamicCell cell) => cell.Capture(Instance);
+
     internal static IField Capture(IField declaration, DynamicRecord row, int index) =>
         QueryProjection.Payload(declaration).CaptureCell(row, index, Instance);
 

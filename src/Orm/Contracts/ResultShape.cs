@@ -190,6 +190,7 @@ public abstract class DynamicCell
     /// <summary>The declared SQL type of the value.</summary>
     public SqlTypeDescriptor Type { get; }
     internal abstract bool IsNull { get; }
+    internal abstract IField Capture(IFieldInputFactory factory);
     internal DynamicCell(SqlTypeDescriptor type) => Type = type;
 }
 
@@ -199,7 +200,9 @@ public sealed class DynamicCell<T> : DynamicCell
     /// <summary>The value represented by this handle.</summary>
     public T Value { get; }
     internal override bool IsNull => Value is null;
-    internal DynamicCell(SqlType<T> type, T value) : base(type.Descriptor) => Value = value;
+    private readonly SqlType<T> declaration;
+    internal override IField Capture(IFieldInputFactory factory) => factory.Capture(Value, declaration);
+    internal DynamicCell(SqlType<T> type, T value) : base(type.Descriptor) => (Value, declaration) = (value, type);
 }
 
 /// <summary>Creates result cells through closed generic types.</summary>
@@ -239,4 +242,13 @@ public sealed class DynamicRecord
 
     /// <summary>Retrieves a result cell using exact descriptor and CLR carrier agreement.</summary>
     public T Get<T>(string alias, SqlType<T> type) => Get(Shape.RequireColumn(alias).Ordinal, type);
+
+    /// <summary>Retrieves a scalar logical member, including a name declared by a checked result coercion.</summary>
+    public T GetMember<T>(string name, SqlType<T> type)
+    {
+        foreach (var member in Shape.Members)
+            if (member.Name == name && member.Kind == ResultMemberKind.Scalar && member.Width == 1)
+                return Get(member.FirstOrdinal, type);
+        throw new KordaOrmException("KORM-MAP-002", "DynamicRecord", "The result has no scalar member with the requested name.") { ColumnAlias = name };
+    }
 }

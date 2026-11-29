@@ -47,17 +47,8 @@ public static class PredicateModel
 
     /// <summary>Reads the query tested by scalar-subquery IS NULL or IS NOT NULL.</summary>
     public static SqlQueryOperand GetNullTestQuery(this Condition condition)=>
+        condition.NullTestSource is { } source ? new(source,condition.Captured) :
         condition.Node is NullTestNode {Expression:ScalarSubqueryNode scalar}?new(scalar.Query,condition.Captured):throw Invalid();
-
-    /// <summary>Reverses a strict or inclusive SQL ordering comparison and swaps both operands.</summary>
-    public static Condition Converse(this Condition predicate)
-    {
-        if(predicate.Node is not CompareNode c)throw Invalid();
-        var op=c.Comparison switch {ComparisonKind.Gt=>ComparisonKind.Lt,ComparisonKind.Ge=>ComparisonKind.Le,
-            ComparisonKind.Le=>ComparisonKind.Ge,ComparisonKind.Lt=>ComparisonKind.Gt,
-            ComparisonKind.Eq or ComparisonKind.Ne or ComparisonKind.IsDistinctFrom or ComparisonKind.IsNotDistinctFrom=>c.Comparison,_=>throw Invalid()};
-        return new(c with {Comparison=op,Left=c.Right,Right=c.Left},predicate.Captured);
-    }
 
     /// <summary>Reads the symmetry of a BETWEEN predicate.</summary>
     public static bool GetSymmetric(this Condition condition)=>Between(condition).Symmetric;

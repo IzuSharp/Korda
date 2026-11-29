@@ -54,7 +54,7 @@ internal enum PredicateOperation
 {
     Xor, IsDocument, IsJson, BinaryLike, BinaryNotLike, Like, NotLike, Similar, Overlaps,
     RowIsDistinctFrom, RowIsNotDistinctFrom, LikeIgnoreCase, Regex, Contains, StartsWith, EndsWith,
-    ContainsIgnoreCase, StartsWithIgnoreCase, EndsWithIgnoreCase, EqualIgnoreCase, BetweenSymmetric, NotSimilar, InFields
+    ContainsIgnoreCase, StartsWithIgnoreCase, EndsWithIgnoreCase, EqualIgnoreCase, BetweenSymmetric, NotSimilar, InFields, SelectIsNull, SelectIsNotNull
 }
 internal enum RelationJoinConstraint { On, Using, Key }
 internal enum RelationSampleMethod { Bernoulli, System }

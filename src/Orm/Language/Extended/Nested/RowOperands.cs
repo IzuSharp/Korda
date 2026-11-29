@@ -81,11 +81,16 @@ public static partial class ExtendedRowOperations
     public static SqlRowOperand GetNullTestRow(this Condition predicate) => predicate.Node is RowNullTestNode r ?
         new(r.Row.Items, r.Row.Types, predicate.Captured) : throw InvalidOperand("NullTest");
 
-    /// <summary>Swaps the ordered rows and selects the converse SQL comparison.</summary>
+    /// <summary>Swaps the scalar or row operands and selects the converse SQL comparison.</summary>
     public static Condition Converse(this Condition predicate)
     {
-        if (predicate.Node is not RowCompareNode row) throw InvalidOperand("Converse");
-        var op = row.Comparison switch
+        var original = predicate.Node switch
+        {
+            RowCompareNode row => row.Comparison,
+            CompareNode scalar => scalar.Comparison,
+            _ => throw InvalidOperand("Converse")
+        };
+        var op = original switch
         {
             ComparisonKind.Ge => ComparisonKind.Le,
             ComparisonKind.Gt => ComparisonKind.Lt,
@@ -93,7 +98,10 @@ public static partial class ExtendedRowOperations
             ComparisonKind.Lt => ComparisonKind.Gt,
             _ => throw InvalidOperand("Converse")
         };
-        return new(row with { Comparison = op, Left = row.Right, Right = row.Left }, predicate.Captured);
+        SqlNode swapped = predicate.Node is RowCompareNode rowSource
+            ? rowSource with { Comparison = op, Left = rowSource.Right, Right = rowSource.Left }
+            : ((CompareNode)predicate.Node) with { Comparison = op, Left = ((CompareNode)predicate.Node).Right, Right = ((CompareNode)predicate.Node).Left };
+        return new(swapped, predicate.Captured);
     }
 
     /// <summary>Reads the complete, original query of a multiset, retaining all SQL structure and captures.</summary>
