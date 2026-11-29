@@ -1,0 +1,535 @@
+using System.Collections.Immutable;
+using System.Globalization;
+
+namespace Korda.Orm;
+
+// Static grammar from jOOQ 3.21.10 Create*Impl, Alter*Impl, Drop*Impl, CommentOnImpl,
+// GrantImpl, RevokeImpl, SetSchema and StartTransaction (3c58109e7ab69772de75e640852935ee7e284177).
+// Each SQL operand is visited by the active writer; identifiers keep their original segment boundaries.
+internal sealed class DdlStatementRenderer
+{
+    private readonly ISqlWriter writer;
+    private readonly DatabaseFamily family;
+    private readonly List<(string? Text, SqlNode? Child)> parts = [];
+
+    private DdlStatementRenderer(ISqlWriter writer) => (this.writer, family) = (writer, writer.Profile.Family);
+    private bool Pg => family == DatabaseFamily.PostgreSql;
+    private bool Lite => family == DatabaseFamily.Sqlite;
+    private bool Mysql => family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+
+    internal static bool TryWrite(SqlNode node, ISqlWriter writer)
+    {
+        if (node is not (DdlCommandNode or ControlStatementNode or StatementBlockNode)) return false;
+        var renderer = new DdlStatementRenderer(writer);
+        var profile = writer.Profile;
+        var (firstMajor, firstMinor, endMajor, endMinor) = profile.Family switch
+        {
+            DatabaseFamily.PostgreSql => (18, 0, 19, 0),
+            DatabaseFamily.Sqlite => (3, 45, 3, 46),
+            DatabaseFamily.MySql => (8, 4, 8, 5),
+            DatabaseFamily.MariaDb => (11, 8, 11, 9),
+            _ => (0, 0, 0, 0)
+        };
+        static bool Boundary(Version version, int major, int minor) =>
+            version.Major == major && version.Minor == minor && version.Build <= 0 && version.Revision <= 0;
+        if (endMajor == 0 || !Boundary(profile.MinimumVersion, firstMajor, firstMinor) ||
+            !Boundary(profile.MaximumExclusive, endMajor, endMinor))
+            renderer.Missing("ddl.profile.version");
+        switch (node)
+        {
+            case DdlCommandNode ddl:
+                SqlSemanticBuilder.CompleteDdl(ddl);
+                renderer.Command(ddl);
+                break;
+            case ControlStatementNode control:
+                renderer.Control(control);
+                break;
+            case StatementBlockNode block:
+                renderer.Block(block);
+                break;
+        }
+        // Queue syntax and children until every selected option has passed its grammar checks.
+        foreach (var (text, child) in renderer.parts)
+            if (child is not null) writer.Visit(child, 0);
+            else writer.Write(text!);
+        return true;
+    }
+
+    private void Text(string sql) => parts.Add((sql, null));
+    private void Name(SqlName name) => Text(writer.Quote(name));
+    private void Words(string keyword, SqlName name) { Text(keyword); Name(name); }
+    private void Need(bool permitted, string operation)
+    {
+        if (!permitted) throw new KordaOrmException("KORM-DIALECT-004", operation, "The selected profile cannot render this statement variant.")
+            { Profile = writer.Profile };
+    }
+    private void Missing(string operation) =>
+        throw new KordaOrmException("KORM-DIALECT-001", operation, "The selected statement variant has no verified renderer.")
+            { Profile = writer.Profile };
+
+    private void Items<T>(IReadOnlyList<T> items, Action<T> write)
+    {
+        for (int i = 0; i < items.Count; i++)
+        {
+            if (i > 0) Text(", ");
+            write(items[i]);
+        }
+    }
+
+    private void Names(IReadOnlyList<SqlName> names) { Text("("); Items(names, Name); Text(")"); }
+    private void Literal(string value) =>
+        parts.Add((null, SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Text), SqlTypes.Text.Descriptor)));
+
+    private void Child(SqlNode node)
+    {
+        // Durable object definitions cannot contain request parameters in place of stored SQL text.
+        static bool HasSlot(SqlNode n) => n is ParameterNode or InNode || QueryExpressions.Children(n).Any(HasSlot);
+        Need(!HasSlot(node), "ddl.stored-expression.parameter");
+        parts.Add((null, node));
+    }
+
+    private static string ObjectName(DdlObject obj) => obj switch
+    {
+        DdlObject.Table => "TABLE", DdlObject.View => "VIEW", DdlObject.MaterializedView => "MATERIALIZED VIEW",
+        DdlObject.Index => "INDEX", DdlObject.Schema => "SCHEMA", DdlObject.Database => "DATABASE",
+        DdlObject.Domain => "DOMAIN", DdlObject.Type => "TYPE", DdlObject.Sequence => "SEQUENCE",
+        _ => throw DdlOperations.Invalid("Unknown DDL object.")
+    };
+
+    private void Existence(DdlExistence existence)
+    {
+        if (existence == DdlExistence.IfExists) Text("IF EXISTS ");
+        else if (existence == DdlExistence.IfNotExists) Text("IF NOT EXISTS ");
+    }
+
+    private void Command(DdlCommandNode d)
+    {
+        switch (d.Verb)
+        {
+            case DdlVerb.Create: Create(d); return;
+            case DdlVerb.Drop: Drop(d, (DropObject)d.Actions[0]); return;
+            case DdlVerb.Alter: Alter(d); return;
+            case DdlVerb.Comment: Comment(d, (CommentOn)d.Actions[0]); return;
+            case DdlVerb.Grant or DdlVerb.Revoke: Privilege(d, (Privileges)d.Actions[0]); return;
+            case DdlVerb.Truncate:
+                Need(!Lite, "truncate.identity-and-triggers");
+                var truncate = (TruncateTables)d.Actions[0];
+                Need(Pg || (truncate.Tables.Length == 1 && truncate.Identity == DdlIdentityRestart.Default &&
+                    truncate.Dependencies == DdlDependencyMode.Default), "truncate.options");
+                Text("TRUNCATE TABLE "); Items(truncate.Tables, Name);
+                if (truncate.Identity == DdlIdentityRestart.Restart) Text(" RESTART IDENTITY");
+                if (truncate.Identity == DdlIdentityRestart.Continue) Text(" CONTINUE IDENTITY");
+                Dependency(truncate.Dependencies);
+                return;
+            default: Missing("ddl.verb"); return;
+        }
+    }
+
+    private void Create(DdlCommandNode d)
+    {
+        var action = d.Actions[0];
+        if (action is DefineNamespace) Need(!Lite, "create.namespace");
+        if (action is DefineDomain or DefineEnum or DefineEnumExpressions or DefineComposite || d.Object == DdlObject.MaterializedView)
+            Need(Pg, "create.postgresql-object");
+        if (action is DefineSequence) Need(Pg || family == DatabaseFamily.MariaDb, "create.sequence");
+        if (d.Existence == DdlExistence.OrReplace)
+            Need(d.Object == DdlObject.View && !Lite, "create.or-replace");
+        if (d.Existence == DdlExistence.IfNotExists)
+        {
+            if (Pg && d.Object is DdlObject.Type or DdlObject.Domain or DdlObject.Database or DdlObject.View)
+                Need(false, "create.if-not-exists");
+            if (family == DatabaseFamily.MySql && d.Object is DdlObject.Index or DdlObject.View)
+                Need(false, "create.if-not-exists");
+        }
+        Text(d.Existence == DdlExistence.OrReplace ? "CREATE OR REPLACE " : "CREATE ");
+        if (action is DefineTable t && t.Scope != DdlTableScope.Persistent)
+        {
+            if (t.Scope is DdlTableScope.GlobalTemporary or DdlTableScope.LocalTemporary)
+                Need(Pg, "create.temporary.scope");
+            Text(t.Scope switch { DdlTableScope.GlobalTemporary => "GLOBAL TEMPORARY ",
+                DdlTableScope.LocalTemporary => "LOCAL TEMPORARY ", _ => "TEMPORARY " });
+        }
+        if (action is DefineIndex { Unique: true }) Text("UNIQUE ");
+        Text(ObjectName(d.Object)); Text(" "); Existence(d.Existence);
+        if (d.Name is not null) Name(d.Name);
+        else Need(Pg && d.Existence == DdlExistence.Default, "index.unnamed");
+        switch (action)
+        {
+            case DefineTable table: Table(table); break;
+            case DefineIndex index: Index(index); break;
+            case DefineView v:
+                if (!v.OutputNames.IsEmpty) Names(v.OutputNames);
+                Text(" AS "); Child(v.As!);
+                if (v.Data != DdlDataMode.Default) Text(v.Data == DdlDataMode.WithData ? " WITH DATA" : " WITH NO DATA");
+                break;
+            case DefineDomain dom:
+                Text(" AS "); TypeName(dom.BaseType!);
+                if (dom.Default is { } def) { Text(" DEFAULT "); Child(def); }
+                foreach (var constraint in dom.Constraints) { Text(" "); Constraint(constraint); }
+                break;
+            case DefineEnum e:
+                Text(" AS ENUM ("); Items(e.Labels, Literal); Text(")"); break;
+            case DefineEnumExpressions e:
+                Text(" AS ENUM ("); Items(e.Labels, StructuralLabel); Text(")"); break;
+            case DefineComposite c:
+                Text(" AS ("); Items(c.Attributes, a => { Name(a.Name); Text(" "); TypeName(a.Type); }); Text(")"); break;
+            case DefineSequence s: Sequence(s); break;
+            case DefineNamespace ns when ns.Authorization is not null:
+                Need(Pg && d.Object == DdlObject.Schema, "schema.authorization");
+                Words(" AUTHORIZATION ", ns.Authorization); break;
+        }
+    }
+
+    private void Table(DefineTable t)
+    {
+        if (t.Elements.IsEmpty && t.As is null) Need(Pg, "create.empty-table");
+        if (!t.Elements.IsEmpty || t.As is null)
+        {
+            Need(t.As is null || !Lite, "sqlite.ctas.output-names");
+            if (t.As is not null && t.Elements.Any(e => e is not TableOutputName))
+                Missing("ctas.typed-column-lowering");
+            Text(" (");
+            Items(t.Elements, element =>
+            {
+                switch (element)
+                {
+                    case TableColumnElement c: Column(c.Column); break;
+                    case TableOutputName n: Name(n.Name); break;
+                    case TableConstraintElement c: Constraint(c.Constraint); break;
+                    default: Missing("create.inline-index"); break;
+                }
+            });
+            Text(")");
+        }
+        if (t.OnCommit != DdlCommitMode.Default)
+        {
+            Need(Pg, "table.on-commit");
+            Text(t.OnCommit switch { DdlCommitMode.Drop => " ON COMMIT DROP", DdlCommitMode.DeleteRows => " ON COMMIT DELETE ROWS",
+                _ => " ON COMMIT PRESERVE ROWS" });
+        }
+        if (t.Comment is not null)
+        {
+            if (!Mysql) Missing("table.inline-comment-separate-statement");
+            Text(" COMMENT "); Literal(t.Comment);
+        }
+        if (t.As is not null) { Text(" AS "); Child(t.As); }
+        if (t.Data != DdlDataMode.Default)
+        {
+            Need(Pg, "ctas.data-mode");
+            Text(t.Data == DdlDataMode.WithNoData ? " WITH NO DATA" : " WITH DATA");
+        }
+    }
+
+    private void Column(DdlColumn column)
+    {
+        Name(column.Name); Text(" "); TypeName(column.Type);
+        if (column.Type.Nullability == SqlNullability.NonNull) Text(" NOT NULL");
+        if (column.Identity != DdlIdentity.Default)
+        {
+            Need(Pg, "column.identity-mode");
+            Text(column.Identity == DdlIdentity.Always ? " GENERATED ALWAYS AS IDENTITY" : " GENERATED BY DEFAULT AS IDENTITY");
+        }
+        if (column.Default is { } def) { Text(" DEFAULT "); Child(def); }
+        if (column.GeneratedExpression is { } expression)
+        {
+            Text(" GENERATED ALWAYS AS ("); Child(expression); Text(")");
+            Text(column.Generation == DdlGeneration.Virtual ? " VIRTUAL" : " STORED");
+        }
+    }
+
+    private void TypeName(SqlTypeDescriptor type)
+    {
+        var f = type.Facets;
+        if (f.Domain is not null || f.ElementType is not null) Missing("ddl.custom-type-name");
+        if (Pg && type.Id.Value is "time" or "timestamp" or "timestamptz" && f.Precision > 6)
+            Need(false, "postgresql.time.precision");
+        string? sql = type.Id.Value switch
+        {
+            "int16" => Lite ? "INTEGER" : "SMALLINT",
+            "int32" => "INTEGER", "int64" => Lite ? "INTEGER" : "BIGINT",
+            "uint64" when Mysql => "BIGINT UNSIGNED",
+            "boolean" => Lite ? "INTEGER" : "BOOLEAN",
+            "float32" => Lite || Pg ? "REAL" : "FLOAT",
+            "float64" => Pg ? "DOUBLE PRECISION" : Lite ? "REAL" : "DOUBLE",
+            "text" when f.Length is null => "TEXT",
+            "text" when !Lite => "VARCHAR(" + f.Length!.Value.ToString(CultureInfo.InvariantCulture) + ")",
+            "binary" when f.Length is null => Pg ? "BYTEA" : "BLOB",
+            "binary" when Mysql => "VARBINARY(" + f.Length!.Value.ToString(CultureInfo.InvariantCulture) + ")",
+            "uuid" when Pg => "UUID",
+
+            "decimal" when f.Precision is int p => FormattableString.Invariant($"DECIMAL({p},{f.Scale ?? 0})"),
+            "decimal" when Pg => "NUMERIC",
+            "date" when !Lite => "DATE",
+            "time" or "timestamp" or "timestamptz" when Pg =>
+                (type.Id.Value == "time" ? "TIME" : "TIMESTAMP") +
+                (f.Precision is int precision ? FormattableString.Invariant($"({precision})") : "") +
+                (type.Id.Value == "timestamptz" ? " WITH TIME ZONE" : ""),
+            _ => null
+        };
+        if (sql is null) Missing("ddl.type." + type.Id.Value);
+        Text(sql!);
+    }
+
+    private void Constraint(DdlConstraint c)
+    {
+        if (c.Name is not null) { Words("CONSTRAINT ", c.Name); Text(" "); }
+        switch (c.Kind)
+        {
+            case DdlConstraintKind.PrimaryKey: Text("PRIMARY KEY "); Names(c.Columns); break;
+            case DdlConstraintKind.Unique: Text("UNIQUE "); Names(c.Columns); break;
+            case DdlConstraintKind.Check: Text("CHECK ("); Child(c.Check!); Text(")"); break;
+            case DdlConstraintKind.ForeignKey:
+                Text("FOREIGN KEY "); Names(c.Columns); Words(" REFERENCES ", c.ReferencedTable!);
+                if (!c.ReferencedColumns.IsEmpty) Names(c.ReferencedColumns);
+                if (c.OnDelete != DdlReferenceAction.Default) { Text(" ON DELETE "); Text(ReferentialAction(c.OnDelete)); }
+                if (c.OnUpdate != DdlReferenceAction.Default) { Text(" ON UPDATE "); Text(ReferentialAction(c.OnUpdate)); }
+                break;
+        }
+        if (c.Enforced is not null) Missing("constraint.enforcement");
+        if (c.Deferrable is not null)
+        {
+            Need((Pg && c.Kind != DdlConstraintKind.Check) || (Lite && c.Kind == DdlConstraintKind.ForeignKey), "constraint.deferrable");
+            Text(c.Deferrable.Value ? " DEFERRABLE" : " NOT DEFERRABLE");
+            if (c.Timing == DdlTiming.InitiallyImmediate) Text(" INITIALLY IMMEDIATE");
+            if (c.Timing == DdlTiming.InitiallyDeferred) Text(" INITIALLY DEFERRED");
+        }
+    }
+
+    private static string ReferentialAction(DdlReferenceAction action) => action switch
+    {
+        DdlReferenceAction.NoAction => "NO ACTION", DdlReferenceAction.Restrict => "RESTRICT",
+        DdlReferenceAction.Cascade => "CASCADE", DdlReferenceAction.SetNull => "SET NULL", DdlReferenceAction.SetDefault => "SET DEFAULT",
+        _ => throw DdlOperations.Invalid("Unknown referential action.")
+    };
+
+    private void Index(DefineIndex index)
+    {
+        Words(" ON ", index.Table!); Text(" (");
+        if (!index.NamedKeys.IsEmpty) Items(index.NamedKeys, Name);
+        else Items(index.Keys, key =>
+        {
+            if (key.Expression is ColumnNode column) Name(column.Name);
+            else Missing("index.expression-key");
+            Text(key.Direction == SortDirection.Descending ? " DESC" : " ASC");
+            if (key.Nulls != NullOrder.Unspecified)
+            {
+                Need(Pg, "index.null-order"); Text(key.Nulls == NullOrder.First ? " NULLS FIRST" : " NULLS LAST");
+            }
+        });
+        Text(")");
+        if (!index.Include.IsEmpty) { Need(Pg, "index.include"); Text(" INCLUDE "); Names(index.Include); }
+        if (index.ExcludeNullKeys) Missing("index.exclude-null-keys");
+        if (index.Predicate is not null) { Need(Pg || Lite, "index.predicate"); Text(" WHERE "); Child(index.Predicate); }
+    }
+
+    private void StructuralLabel(SqlNode node)
+    {
+        Need(node is LiteralNode { Value: TypedLiteral.TextValue }, "ddl.enum.literal");
+        Child(node);
+    }
+
+    private void Sequence(DefineSequence s)
+    {
+        if (s.Type is not null) { Text(" AS "); TypeName(s.Type); }
+        foreach (var (option, keyword, negative) in new[] { (s.Start, " START WITH ", ""), (s.Increment, " INCREMENT BY ", ""),
+            (s.Min, " MINVALUE ", " NO MINVALUE"), (s.Max, " MAXVALUE ", " NO MAXVALUE"), (s.Cache, " CACHE ", " NOCACHE") })
+        {
+            if (option.Choice == DdlSequenceChoice.None)
+            {
+                if (keyword == " CACHE ") Need(family == DatabaseFamily.MariaDb, "sequence.no-cache");
+                Text(negative);
+            }
+            if (option.Choice == DdlSequenceChoice.Explicit)
+            {
+                Need(option.Value is LiteralNode { Value: TypedLiteral.IntegerValue }, "sequence.literal-option");
+                Text(keyword); Child(option.Value!);
+            }
+        }
+        if (s.Cycle.HasValue) Text(s.Cycle.Value ? " CYCLE" : " NO CYCLE");
+        if (s.Owner is not null) { Need(Pg, "sequence.owner"); Words(" OWNED BY ", s.Owner); }
+    }
+
+    private void Dependency(DdlDependencyMode d)
+    {
+        if (d == DdlDependencyMode.Default) return;
+        Need(Pg, "ddl.cascade-restrict");
+        Text(d == DdlDependencyMode.Cascade ? " CASCADE" : " RESTRICT");
+    }
+
+    private void Drop(DdlCommandNode d, DropObject drop)
+    {
+        if (Lite) Need(d.Object is DdlObject.View or DdlObject.Table or DdlObject.Index, "sqlite.drop.object");
+        if (Mysql) Need(d.Object is not (DdlObject.Domain or DdlObject.Type or DdlObject.MaterializedView) &&
+            (d.Object != DdlObject.Sequence || family == DatabaseFamily.MariaDb), "mysql.drop.object");
+        Text("DROP ");
+        if (drop.Scope != DdlTableScope.Persistent)
+        {
+            Need(Mysql && drop.Scope == DdlTableScope.Temporary, "drop.temporary-only");
+            Text("TEMPORARY ");
+        }
+        Text(ObjectName(d.Object)); Text(" "); Existence(d.Existence); Name(d.Name!);
+        if (d.Object == DdlObject.Index && Mysql)
+        {
+            Need(drop.OnTable is not null && (family == DatabaseFamily.MariaDb || d.Existence == DdlExistence.Default), "mysql.drop.index-target");
+            Words(" ON ", drop.OnTable!);
+        }
+        else Need(drop.OnTable is null, "drop.index.on");
+        Dependency(drop.Dependencies);
+    }
+
+    private void Alter(DdlCommandNode d)
+    {
+        var a = d.Actions[0];
+        if (Lite) Need(d.Object == DdlObject.Table && a is RenameObject or RenameColumn or AddColumn or DropColumn,
+            "sqlite.alter.action");
+        if (Mysql && d.Object != DdlObject.Table) Missing("mysql.alter.object");
+        if (d.Existence != DdlExistence.Default)
+        {
+            if (!Pg) Missing("alter.if-exists");
+            Need(d.Object is DdlObject.Table or DdlObject.Index or DdlObject.MaterializedView or DdlObject.View
+                or DdlObject.Sequence, "postgresql.alter.if-exists");
+        }
+        Text("ALTER "); Text(ObjectName(d.Object)); Text(" "); Existence(d.Existence); Name(d.Name!);
+        if (a is AlterTableActions list)
+        {
+            Need(!Lite, "sqlite.alter.multiple-actions");
+            Text(" "); Items(list.Actions, input => AlterAction(input, d.Object));
+        }
+        else { Text(" "); AlterAction(a, d.Object); }
+    }
+
+    private void AlterAction(DdlAction a, DdlObject kind)
+    {
+        if (a.IfColumnExists) Missing("alter.column.if-exists");
+        switch (a)
+        {
+            case RenameObject r: Words("RENAME TO ", r.NewName); break;
+            case RenameColumn r: Words("RENAME COLUMN ", r.Column); Words(" TO ", r.NewName); break;
+            case RenameConstraint r: Need(Pg, "alter.rename-constraint"); Words("RENAME CONSTRAINT ", r.Constraint); Words(" TO ", r.NewName); break;
+            case AddColumn c:
+                Text("ADD COLUMN ");
+                if (c.Existence == DdlExistence.IfNotExists) { Need(Pg || family == DatabaseFamily.MariaDb, "alter.add.if-not-exists"); Text("IF NOT EXISTS "); }
+                Column(c.Column);
+                if (c.Position is { } pos)
+                {
+                    Need(Mysql && pos.Kind != DdlPositionKind.Before, "alter.add.position");
+                    if (pos.Kind == DdlPositionKind.First) Text(" FIRST");
+                    else Words(" AFTER ", pos.RelativeTo!);
+                }
+                break;
+            case DropColumn c:
+                Text("DROP COLUMN ");
+                if (c.Existence == DdlExistence.IfExists) { Need(Pg || family == DatabaseFamily.MariaDb, "alter.drop.if-exists"); Text("IF EXISTS "); }
+                Name(c.Column); Dependency(c.Dependencies); break;
+            case AddConstraint c:
+                Text("ADD "); Constraint(c.Constraint);
+                if (c.Validation == DdlValidation.NoValidate) { Need(Pg, "alter.not-valid"); Text(" NOT VALID"); }
+                break;
+            case DropConstraint c:
+                Need(Pg, "alter.drop-constraint");
+                Text("DROP CONSTRAINT "); Existence(c.Existence); Name(c.Constraint); Dependency(c.Dependencies); break;
+            case ChangeDefault c:
+                if (c.Column is not null) { Words("ALTER COLUMN ", c.Column); Text(" "); }
+                if (c.DefaultValue is null) Text("DROP DEFAULT");
+                else { Text("SET DEFAULT "); Child(c.DefaultValue); }
+                break;
+            case ChangeNullability c:
+                Need(Pg, "alter.nullability"); Words("ALTER COLUMN ", c.Column);
+                Text(c.Nullability == SqlNullability.NonNull ? " SET NOT NULL" : " DROP NOT NULL"); break;
+            case ChangeColumnType c:
+                Need(Pg, "alter.column-type"); Words("ALTER COLUMN ", c.Column); Text(" TYPE "); TypeName(c.Type);
+                if (c.Using is not null) { Text(" USING "); Child(c.Using); }
+                break;
+            case ChangeDomainNullability c:
+                Text(c.Nullability == SqlNullability.NonNull ? "SET NOT NULL" : "DROP NOT NULL"); break;
+            case ChangeEnumLabel e:
+                Text("ADD VALUE "); Literal(e.Label);
+                if (e.Before is not null) { Text(" BEFORE "); Literal(e.Before); }
+                if (e.After is not null) { Text(" AFTER "); Literal(e.After); }
+                break;
+            case AddEnumExpression e: Text("ADD VALUE "); StructuralLabel(e.Label); break;
+            case RenameEnumLabel e: Text("RENAME VALUE "); Literal(e.OldLabel); Text(" TO "); Literal(e.NewLabel); break;
+            case RenameEnumExpression e: Text("RENAME VALUE "); StructuralLabel(e.OldLabel); Text(" TO "); StructuralLabel(e.NewLabel); break;
+            case ChangeNamespace n: Words("SET SCHEMA ", n.NewNamespace); break;
+            case RestartSequence s:
+                Text("RESTART"); if (s.WithValue is not null) { Text(" WITH "); Child(s.WithValue); } break;
+            case DefineSequence s: Sequence(s); break;
+            case ChangeTableComment c when Mysql && kind == DdlObject.Table && c.Comment is not null:
+                Text("COMMENT "); Literal(c.Comment); break;
+            default: Missing("alter.typed-action"); break;
+        }
+    }
+
+    private void Comment(DdlCommandNode d, CommentOn c)
+    {
+        Need(Pg, "comment.on");
+        string target = c.Target switch
+        {
+            DdlTargetKind.MaterializedView => "MATERIALIZED VIEW", DdlTargetKind.Table => "TABLE", DdlTargetKind.View => "VIEW",
+            DdlTargetKind.Column => "COLUMN", DdlTargetKind.Domain => "DOMAIN", DdlTargetKind.Type => "TYPE",
+            DdlTargetKind.Index => "INDEX", DdlTargetKind.Database => "DATABASE", DdlTargetKind.Schema => "SCHEMA",
+            DdlTargetKind.Sequence => "SEQUENCE", DdlTargetKind.Function => "FUNCTION", DdlTargetKind.Procedure => "PROCEDURE",
+            _ => throw new KordaOrmException("KORM-DIALECT-001", "comment.target", "The comment target grammar has no verified renderer.")
+        };
+        Text("COMMENT ON "); Text(target); Words(" ", d.Name!);
+        if (c.Target is DdlTargetKind.Function or DdlTargetKind.Procedure && c.ParametersSpecified)
+        {
+            Text("("); Items(c.ParameterTypes, TypeName); Text(")");
+        }
+        Text(" IS "); if (c.Comment is null) Text("NULL"); else Literal(c.Comment);
+    }
+
+    private void Privilege(DdlCommandNode d, Privileges p)
+    {
+        // Account naming in MySQL/Maria needs user/host identity, which a generic SqlName does not prove.
+        if (Lite) Need(false, "sqlite.privileges");
+        if (!Pg) Missing("privileges.account-identity");
+        bool grant = d.Verb == DdlVerb.Grant;
+        Text(grant ? "GRANT " : p.WithGrantOption ? "REVOKE GRANT OPTION FOR " : "REVOKE ");
+        Items(p.PrivilegeList, v =>
+        {
+            if (v is DdlPrivilege.Execute or DdlPrivilege.Usage) Need(false, "privileges.table-kind");
+            Text(v.ToString().ToUpperInvariant());
+        });
+        Words(" ON TABLE ", d.Name!);
+        Text(grant ? " TO " : " FROM ");
+        if (p.PrincipalKind == DdlPrincipalKind.Public) Text("PUBLIC"); else Name(p.Principal!);
+        if (grant && p.WithGrantOption) Text(" WITH GRANT OPTION");
+    }
+
+    private void Control(ControlStatementNode c)
+    {
+        switch (c.Operation)
+        {
+            case ControlStatementKind.StartTransaction: Text(Lite ? "BEGIN TRANSACTION" : "START TRANSACTION"); break;
+            case ControlStatementKind.Commit: Text("COMMIT"); break;
+            case ControlStatementKind.Rollback: Text("ROLLBACK"); break;
+            case ControlStatementKind.Savepoint: Words("SAVEPOINT ", c.Name!); break;
+            case ControlStatementKind.ReleaseSavepoint: Words("RELEASE SAVEPOINT ", c.Name!); break;
+            case ControlStatementKind.RollbackToSavepoint: Words("ROLLBACK TO SAVEPOINT ", c.Name!); break;
+            case ControlStatementKind.SetCatalog or ControlStatementKind.SetSchema:
+                Need(!Lite, "sqlite.set-schema");
+                Need(c.Name!.Segments.Length == 1, "set-schema.single-identifier");
+                Words(Pg ? "SET search_path = " : "USE ", c.Name!); break;
+            case ControlStatementKind.Set or ControlStatementKind.SetLocal:
+                Need(!Lite && (Pg || c.Operation == ControlStatementKind.Set), "session.set");
+                if (Pg) Need(c.Value is LiteralNode, "postgresql.set.parameter-grammar");
+                Text(c.Operation == ControlStatementKind.SetLocal ? "SET LOCAL " : "SET ");
+                Name(c.Name!); Text(" = "); parts.Add((null, c.Value)); break;
+            default: Need(false, "null-statement.outside-block"); break;
+        }
+    }
+
+    private void Block(StatementBlockNode block)
+    {
+        if (Lite) Need(false, "sqlite.anonymous-block");
+        if (!Pg) Missing("anonymous-block.profile");
+        // The no-op case needs no embedded SQL, delimiter substitution or binding.
+        // Other block bodies require the profile's statement nesting and escaping policy.
+        if (block.Statements.Any(s => s is not ControlStatementNode { Operation: ControlStatementKind.NullStatement }))
+            Missing("anonymous-block.statement-body");
+        Text("DO $$ BEGIN ");
+        foreach (var _ in block.Statements) Text("NULL; ");
+        Text("END $$");
+    }
+}

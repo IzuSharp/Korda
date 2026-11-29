@@ -194,6 +194,7 @@ internal static class Program
             parameter.Slot == slot.Id, "Ordered control graph with original slot identity");
         Check(Sql.Begin().Node is StatementBlockNode { Statements.IsEmpty: true }, "Explicit empty anonymous block");
         Check(Sql.Begin(Sql.Statement(ctas), Sql.NullStatement()).Node is StatementBlockNode { Statements.Length: 2 }, "Completed DDL in block");
+        RenderCases.Run();
         Console.WriteLine("DDL state, scope, options, control and routine metadata verified.");
     }
 }

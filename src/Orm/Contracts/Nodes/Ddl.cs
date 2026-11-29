@@ -61,6 +61,7 @@ internal abstract record DdlAction
 }
 internal sealed record PendingDdlSelection(DdlSelection Selection, SqlName? Name, string? Label, DdlExistence Existence) : DdlAction
 {
+    internal SqlNode? LabelExpression { get; init; }
     internal SqlName? ReplacementName { get; init; }
     internal SqlTypeDescriptor? SelectedType { get; init; }
 }
@@ -94,6 +95,12 @@ internal sealed record DefineDomain(SqlTypeDescriptor? BaseType, SqlNode? Defaul
     public SqlTypeDescriptor? DefaultType { get; init; }
     public ImmutableArray<DdlConstraint> Constraints { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Constraints);
 }
+internal sealed record DefineEnumExpressions(ImmutableArray<SqlNode> Labels) : DdlAction
+{
+    public ImmutableArray<SqlNode> Labels { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Labels);
+}
+internal sealed record AddEnumExpression(SqlNode Label) : DdlAction;
+internal sealed record RenameEnumExpression(SqlNode OldLabel, SqlNode NewLabel) : DdlAction;
 internal sealed record DefineEnum(ImmutableArray<string> Labels) : DdlAction
 {
     public ImmutableArray<string> Labels { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Labels);

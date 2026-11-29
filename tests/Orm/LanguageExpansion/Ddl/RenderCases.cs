@@ -1,0 +1,105 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Text;
+using Korda.Orm;
+
+internal static class RenderCases
+{
+    private static SqlName N(string x) => new([x]);
+    internal static void Run()
+    {
+        var table = Table.Define(N("Book"));
+        var id = table.Column("Id", SqlTypes.Int64);
+        var create = Sql.CreateTable(table).Column("Id", SqlTypes.Int64).Column("Price", SqlTypes.NullableInt64).PrimaryKey(N("Id")).ToCommand();
+        var index = Sql.CreateIndex("ix").On(table, id).ToCommand();
+        foreach (var f in Enum.GetValues<DatabaseFamily>())
+        {
+            bool mysql = f is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+            char q = mysql ? '`' : '"';
+            string I(string s) => q + s + q;
+            string type = f == DatabaseFamily.Sqlite ? "INTEGER" : "BIGINT";
+            Expect(f, create.Node, $"CREATE TABLE {I("Book")} ({I("Id")} {type} NOT NULL, {I("Price")} {type}, PRIMARY KEY ({I("Id")}))");
+            Expect(f, index.Node, $"CREATE INDEX {I("ix")} ON {I("Book")} ({I("Id")} ASC)");
+            Expect(f, Sql.Savepoint("sp").Node, $"SAVEPOINT {I("sp")}");
+            Expect(f, Sql.Rollback().ToSavepoint("sp").Node, $"ROLLBACK TO SAVEPOINT {I("sp")}");
+            Expect(f, Sql.StartTransaction().Node, f == DatabaseFamily.Sqlite ? "BEGIN TRANSACTION" : "START TRANSACTION");
+            Expect(f, Sql.Commit().Node, "COMMIT");
+            Expect(f, Sql.ReleaseSavepoint("sp").Node, $"RELEASE SAVEPOINT {I("sp")}");
+        }
+        const DatabaseFamily pg = DatabaseFamily.PostgreSql;
+        const DatabaseFamily lite = DatabaseFamily.Sqlite;
+        Expect(pg, Sql.CreateType("mood").AsEnum("can't", "calm").ToCommand().Node, "CREATE TYPE \"mood\" AS ENUM ('can''t', 'calm')");
+        var label = Sql.Literal("later", SqlTypes.Text);
+        Expect(pg, Sql.AlterType("mood").RenameValue(label).To("next").ToCommand().Node, "ALTER TYPE \"mood\" RENAME VALUE 'later' TO 'next'");
+        Expect(pg, Sql.CreateType("mood").AsEnum(label).ToCommand().Node, "CREATE TYPE \"mood\" AS ENUM ('later')");
+        Expect(pg, Sql.CommentOnColumn(new(["Book", "Id"])).Is("Joe's ID").ToCommand().Node,
+            "COMMENT ON COLUMN \"Book\".\"Id\" IS 'Joe''s ID'");
+        Expect(pg, Sql.RevokeGrantOptionFor(SqlPrivilege.Select).On(N("Book")).FromPublic().ToCommand().Node,
+            "REVOKE GRANT OPTION FOR SELECT ON TABLE \"Book\" FROM PUBLIC");
+        Expect(pg, Sql.CreateSchema("a").Authorization(N("o")).ToCommand().Node, "CREATE SCHEMA \"a\" AUTHORIZATION \"o\"");
+        Expect(pg, Sql.CreateSequence("s").StartWith(5).NoMaxValue().NoCycle().ToCommand().Node,
+            "CREATE SEQUENCE \"s\" START WITH 5 NO MAXVALUE NO CYCLE");
+        Expect(pg, Sql.CreateDomain("price").As(SqlTypes.Int64).Default(9L, SqlTypes.Int64).ToCommand().Node,
+            "CREATE DOMAIN \"price\" AS BIGINT DEFAULT 9");
+        Expect(pg, Sql.TruncateTable("Book").RestartIdentity().Cascade().ToCommand().Node, "TRUNCATE TABLE \"Book\" RESTART IDENTITY CASCADE");
+        Expect(pg, Sql.Begin(Sql.NullStatement()).Node, "DO $$ BEGIN NULL; END $$");
+        Expect(pg, Sql.SetCatalog("Archive").Node, "SET search_path = \"Archive\"");
+        Expect(DatabaseFamily.MariaDb, Sql.SetSchema("Archive").Node, "USE `Archive`");
+        Expect(lite, Sql.AlterTable("Book").RenameColumn(N("Price")).To(N("Cost")).ToCommand().Node,
+            "ALTER TABLE \"Book\" RENAME COLUMN \"Price\" TO \"Cost\"");
+        Expect(lite, Sql.DropViewIfExists("v").ToCommand().Node, "DROP VIEW IF EXISTS \"v\"");
+        Reject(lite, Sql.AlterTable("Book").AlterColumn(N("Price")).SetNotNull().ToCommand().Node);
+        Reject(lite, Sql.CommentOnTable(N("Book")).Remove().ToCommand().Node);
+        Reject(lite, Sql.Begin().Node);
+        Reject(DatabaseFamily.MySql, Sql.CreateIndexIfNotExists("ix").On(table, id).ToCommand().Node);
+        Reject(pg, Sql.Set("n", new Param<long>("s", SqlTypes.Int64)).Node);
+    }
+
+    private static void Expect(DatabaseFamily family, SqlNode node, string expected)
+    {
+        var w = new Writer(family);
+        if (!DdlStatementRenderer.TryWrite(node, w) || w.Sql != expected)
+            throw new InvalidOperationException($"Expected {family} '{expected}', got '{w.Sql}'.");
+    }
+
+    private static void Reject(DatabaseFamily family, SqlNode node)
+    {
+        var w = new Writer(family);
+        try { DdlStatementRenderer.TryWrite(node, w); }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-004" && e.Profile == w.Profile && w.Sql.Length == 0) { return; }
+        throw new InvalidOperationException("Unsupported grammar reached the writer.");
+    }
+
+    private sealed class Writer(DatabaseFamily family) : ISqlWriter
+    {
+        private readonly StringBuilder sql = new();
+        public string Sql => sql.ToString();
+        public SqlProfile Profile { get; } = new(family, family switch
+        {
+            DatabaseFamily.PostgreSql => new Version(18, 0), DatabaseFamily.Sqlite => new Version(3, 45),
+            DatabaseFamily.MySql => new Version(8, 4), _ => new Version(11, 8)
+        }, family switch
+        {
+            DatabaseFamily.PostgreSql => new Version(19, 0), DatabaseFamily.Sqlite => new Version(3, 46),
+            DatabaseFamily.MySql => new Version(8, 5), _ => new Version(11, 9)
+        }, family == DatabaseFamily.PostgreSql ? PlaceholderStyle.Numbered : PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
+        public void Write(string s) => sql.Append(s);
+        public string Quote(SqlName name)
+        {
+            string q = Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? "`" : "\"";
+            return string.Join(".", name.Segments.Select(s => q + s.Replace(q, q + q, StringComparison.Ordinal) + q));
+        }
+        public void Visit(SqlNode node, int parentPrecedence)
+        {
+            switch (node)
+            {
+                case LiteralNode { Value: TypedLiteral.IntegerValue i }: Write(i.Value.ToString(CultureInfo.InvariantCulture)); break;
+                case LiteralNode { Value: TypedLiteral.TextValue s }: Write("'" + s.Value.Replace("'", "''", StringComparison.Ordinal) + "'"); break;
+                default: throw new InvalidOperationException("Unexpected dialect operand " + node.Kind);
+            }
+        }
+        public void VisitCore(SqlNode node, int parentPrecedence) => Visit(node, parentPrecedence);
+        public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint) =>
+            throw new InvalidOperationException("Unexpected DDL parameter.");
+    }
+}

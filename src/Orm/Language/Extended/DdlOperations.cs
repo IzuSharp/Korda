@@ -122,14 +122,14 @@ public static partial class DdlOperations
             (DdlVerb.Create, DdlObject.Index) => complete is DefineIndex,
             (DdlVerb.Create, DdlObject.View or DdlObject.MaterializedView) => complete is DefineView,
             (DdlVerb.Create, DdlObject.Domain) => complete is DefineDomain,
-            (DdlVerb.Create, DdlObject.Type) => complete is DefineEnum or DefineComposite,
+            (DdlVerb.Create, DdlObject.Type) => complete is DefineEnum or DefineEnumExpressions or DefineComposite,
             (DdlVerb.Create, DdlObject.Sequence) => complete is DefineSequence,
             (DdlVerb.Create, DdlObject.Schema or DdlObject.Database) => complete is DefineNamespace,
             (DdlVerb.Alter, DdlObject.Table) => complete is AlterTableActions or RenameObject || CompleteAlterTableAction(complete),
             (DdlVerb.Alter, DdlObject.Index) => complete is RenameObject or AlterIndexOn,
             (DdlVerb.Alter, DdlObject.View or DdlObject.MaterializedView) => complete is RenameObject or DefineView or ChangeTableComment,
             (DdlVerb.Alter, DdlObject.Schema or DdlObject.Database) => complete is RenameObject,
-            (DdlVerb.Alter, DdlObject.Type) => complete is RenameObject or ChangeNamespace or ChangeEnumLabel or RenameEnumLabel,
+            (DdlVerb.Alter, DdlObject.Type) => complete is RenameObject or ChangeNamespace or ChangeEnumLabel or RenameEnumLabel or AddEnumExpression or RenameEnumExpression,
             (DdlVerb.Alter, DdlObject.Sequence) => complete is RenameObject or RestartSequence or DefineSequence,
             (DdlVerb.Alter, DdlObject.Domain) => complete is RenameObject or ChangeDefault or AddConstraint or DropConstraint { }
                 or RenameConstraint { } or RenameConstraintIfExists { } or ChangeDomainNullability,
@@ -187,6 +187,12 @@ public static partial class DdlOperations
             case DefineComposite composite:
                 Require(!composite.Attributes.IsEmpty, "A composite type requires attributes.");
                 DistinctNames(composite.Attributes.Select(c => c.Name));
+                break;
+            case DefineEnumExpressions expressions:
+                var knownLabels = expressions.Labels.OfType<LiteralNode>().Select(n => n.Value).ToArray();
+                Require(knownLabels.All(v => v is TypedLiteral.TextValue) &&
+                    knownLabels.OfType<TypedLiteral.TextValue>().Select(v => v.Value).Distinct(StringComparer.Ordinal).Count() == knownLabels.Length,
+                    "Invalid or duplicate literal enum labels.");
                 break;
             case DefineEnum e:
                 Require(e.Labels.All(l => l is not null && !l.Contains('\0')) &&
