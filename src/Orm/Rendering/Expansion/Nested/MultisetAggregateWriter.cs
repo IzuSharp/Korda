@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Collections.Immutable;
 
 namespace Korda.Orm;
 
@@ -6,14 +7,24 @@ namespace Korda.Orm;
 // Keep rows positional and preserve the difference between [] and [[null]].
 internal static class MultisetAggregateWriter
 {
-    internal static void Write(AggregateCallNode call, ISqlWriter writer, bool mysqlWindow = false)
+    internal static void WriteRow(NestedRowNode node, ISqlWriter writer)
+    {
+        var row = SqlSemanticBuilder.AggregateCall(AggregateId.MultisetAgg,
+            node.Items.Select(i => i.Expression).ToImmutableArray(), false, null, [], Sql.JsonType.Descriptor, null)
+            with { CollectionShape = node.Shape };
+        Render(row, writer, false, true);
+    }
+
+    internal static void Write(AggregateCallNode call, ISqlWriter writer, bool mysqlWindow = false) =>
+        Render(call, writer, mysqlWindow, false);
+
+    private static void Render(AggregateCallNode call, ISqlWriter writer, bool mysqlWindow, bool rowOnly)
     {
         var shape = SqlSemanticBuilder.RequireCollectionShape(call);
         var family = writer.Profile.Family;
         bool pg = family == DatabaseFamily.PostgreSql, sqlite = family == DatabaseFamily.Sqlite;
         bool maria = family == DatabaseFamily.MariaDb, mysql = family == DatabaseFamily.MySql;
-        if (shape.JsonMembers.Any(m => m.Kind != ResultMemberKind.Scalar))
-            throw Error("KORM-NESTED-006", "A nested child requires its recursively declared cell encoder.");
+        if (rowOnly) { Row(); return; }
         if (call.Filter is not null && (maria || mysql))
             throw Error("KORM-DIALECT-001", "This profile requires a filtered collection input before positional aggregation.");
         if (call.Distinct && (mysql || maria || !call.WithinGroup.IsEmpty || shape.JsonMembers.Any(m =>
@@ -23,8 +34,10 @@ internal static class MultisetAggregateWriter
             throw Error("KORM-DIALECT-001", "An ordered MySQL collection requires a complete row-source window.");
         if (maria)
         {
-            if (call.Arguments.Any(a => !SqlSemanticBuilder.Effects(a).CanDuplicate))
-                throw Error("KORM-NESTED-004", "The MariaDB byte-budget guard requires repeatable nested cells.");
+            foreach (var argument in call.Arguments)
+                if (argument is NestedRowNode or NestedMultisetNode) MultisetQueryWriter.CheckStable(argument);
+                else if (!SqlSemanticBuilder.Effects(argument).CanDuplicate)
+                    throw Error("KORM-NESTED-004", "The MariaDB byte-budget guard requires repeatable nested cells.");
             writer.Write("CASE WHEN COUNT(*) = 0 THEN JSON_ARRAY() WHEN SUM(OCTET_LENGTH(");
             Row(); writer.Write(")) + COUNT(*) + 1 > LEAST(");
             writer.Write(shape.Budget.MaxBytes.ToString(CultureInfo.InvariantCulture));
@@ -68,9 +81,16 @@ internal static class MultisetAggregateWriter
         }
         void Cell(SqlNode value, NestedJsonMember c)
         {
+            if (c.Kind != ResultMemberKind.Scalar)
+            {
+                if (!pg) StartJson();
+                if (value is NestedRowNode r) WriteRow(r, writer); else writer.Visit(value, 0);
+                if (!pg) EndJson();
+                return;
+            }
             var id = c.LogicalType.Id.Value;
             if (c.LogicalType.Facets.Domain is not null || c.LogicalType.Facets.ElementType is not null ||
-                c.ConversionId is not (null or "cast.int32.checked" or "aggregate.int-sum.decimal" or "aggregate.numeric-avg.decimal"
+                c.ConversionId is not (null or "cast.int16.checked" or "cast.int32.checked" or "aggregate.int-sum.decimal" or "aggregate.numeric-avg.decimal"
                     or "aggregate.decimal-sum.decimal" or "aggregate.floating.double"))
                 throw Error("KORM-NESTED-006", "The cell has no static encoding for its type and conversion.");
             void Visit() => writer.Visit(value, 0);
@@ -79,10 +99,36 @@ internal static class MultisetAggregateWriter
                 case "int16": case "int32": case "int64": case "text": case "float32": case "float64": Visit(); break;
                 case "boolean":
                     if (pg) { Visit(); break; }
-                    StartJson(); writer.Write("CASE "); Visit(); writer.Write(" WHEN 1 THEN 'true' WHEN 0 THEN 'false' ELSE NULL END"); EndJson(); break;
+                    if (!SqlSemanticBuilder.Effects(value).CanDuplicate) throw Error("KORM-NESTED-004", "The Boolean discriminator requires a repeatable cell.");
+                    StartJson(); writer.Write("CASE WHEN "); Visit(); writer.Write(" IS NULL THEN NULL ELSE CASE "); Visit();
+                    writer.Write(" WHEN 1 THEN 'true' WHEN 0 THEN 'false' ELSE '{\"$korda_invalid_boolean\":true}' END END"); EndJson(); break;
                 case "uuid":
                     writer.Write(pg ? "lower(CAST(" : "lower("); Visit(); writer.Write(pg ? " AS text))" : ")"); break;
+                case "date": case "time": case "timestamp": case "timestamptz":
+                    if (c.LogicalType.Facets.Precision is > 6) throw Error("KORM-NESTED-006", "The temporal cell exceeds microsecond precision.");
+                    if (sqlite) { Visit(); break; }
+                    if (pg)
+                    {
+                        writer.Write("to_char("); Visit();
+                        writer.Write(id switch { "date" => ", 'YYYY-MM-DD')", "time" => ", 'HH24:MI:SS.US')",
+                            "timestamp" => ", 'YYYY-MM-DD\"T\"HH24:MI:SS.US')", _ => " AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"')" });
+                    }
+                    else
+                    {
+                        if (id == "timestamptz" && writer.Profile.Settings.GetValueOrDefault("time_zone") != "+00:00")
+                            throw Error("KORM-NESTED-006", "UTC instant encoding requires a verified UTC session.");
+                        writer.Write(id == "time" ? "TIME_FORMAT(" : "DATE_FORMAT("); Visit();
+                        writer.Write(id switch { "date" => ", '%Y-%m-%d')", "time" => ", '%H:%i:%s.%f')",
+                            "timestamp" => ", '%Y-%m-%dT%H:%i:%s.%f')", _ => ", '%Y-%m-%dT%H:%i:%s.%fZ')" });
+                    }
+                    break;
                 case "decimal":
+                    if (sqlite && c.ConversionId != "aggregate.int-sum.decimal")
+                    {
+                        if (c.ConversionId != null || value is not (ColumnNode or LiteralNode or ParameterNode))
+                            throw Error("KORM-NESTED-006", "SQLite nested decimal requires the validated decimal TEXT storage or an exact integer SUM.");
+                        Visit(); break;
+                    }
                     writer.Write("CAST("); Visit();
                     writer.Write(pg || sqlite ? " AS text)" : " AS CHAR CHARACTER SET utf8mb4)"); break;
                 case "binary":
