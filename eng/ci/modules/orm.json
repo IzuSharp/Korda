@@ -1,4 +1,11 @@
 {
+  "orm-oracle": {
+    "sources": ["eng/orm-oracle/"],
+    "tests": ["tests/Orm/Conformance/"],
+    "depends": ["orm-contracts"],
+    "run": ["python3", "tests/Orm/Conformance/verify.py"],
+    "resources": ["dotnet", "native"]
+  },
   "orm-contracts": {
     "sources": ["src/Orm/Contracts/"]
   },
