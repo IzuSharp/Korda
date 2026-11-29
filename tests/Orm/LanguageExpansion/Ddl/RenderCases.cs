@@ -116,6 +116,13 @@ internal static class RenderCases
         var index = Sql.CreateIndex("ddl_price_ix").On(table, table.Column("price", SqlTypes.NullableInt64)).ToCommand();
         foreach (var family in Enum.GetValues<DatabaseFamily>())
         {
+            if (family is DatabaseFamily.PostgreSql or DatabaseFamily.MariaDb)
+            {
+                var sequence = Sql.Sequence(N("ddl_seq"), SqlTypes.Int16);
+                WriteOperations(directory, family + ".sequence.sql",
+                    [Sql.CreateSequence(sequence).StartWith(3).IncrementBy(Sql.Literal((short)2)).ToCommand().Node,
+                     Sql.AlterSequence(sequence).RestartWith(Sql.Literal((short)9)).ToCommand().Node], family);
+            }
             var dropIndex = Sql.DropIndex("ddl_price_ix");
             if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb) dropIndex = dropIndex.On(name);
             SqlNode[] operations = [create.Node, view.Node, index.Node, Sql.DropView("ddl_view").ToCommand().Node,

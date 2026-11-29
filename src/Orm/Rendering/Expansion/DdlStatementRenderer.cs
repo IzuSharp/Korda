@@ -403,7 +403,8 @@ internal sealed class DdlStatementRenderer
         if (Lite) Need(d.Object == DdlObject.Table && a is RenameObject or RenameColumn or AddColumn or DropColumn,
             "sqlite.alter.action");
         if (d.Object == DdlObject.Domain) Need(Pg, "alter.domain");
-        if (Mysql && d.Object != DdlObject.Table) Missing("mysql.alter.object");
+        if (Mysql && d.Object != DdlObject.Table && !(family == DatabaseFamily.MariaDb && d.Object == DdlObject.Sequence))
+            Missing("mysql.alter.object");
         if (d.Existence != DdlExistence.Default)
         {
             if (!Pg) Missing("alter.if-exists");

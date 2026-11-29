@@ -165,6 +165,7 @@ internal sealed record DdlCommandNode(DdlVerb Verb, DdlObject Object, SqlName? N
     ImmutableArray<DdlAction> Actions, DdlCommandRequirement Requirement) : SqlNode(NodeKind.DdlCommand)
 {
     internal SqlTypeDescriptor? DeclaredDomainBaseType { get; init; }
+    internal SqlTypeDescriptor? DeclaredSequenceType { get; init; }
     public ImmutableArray<DdlAction> Actions { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Actions);
 }
 internal sealed record DomainValueNode(SqlTypeDescriptor Type) : SqlNode(NodeKind.DomainValue);
