@@ -76,6 +76,17 @@ var generated = options.NextVals(2);
 Check(generated.Node is SelectNode {From:TableFunctionNode {Operation:TableFunctionKind.GenerateSeries}}, "set-returning sequence");
 var mariaSequence = Sql.Sequence(Sql.Name("nested_sequence"), SqlTypes.NullableInt64);
 var mariaWriter = new Leaf(DatabaseFamily.MariaDb);
+var requested = mariaSequence.NextVals(3);
+var repeated = mariaWriter.Render(requested.Node);
+requested.Captured.ValidateBinding([], [.. mariaWriter.Parameters]);
+if (mariaWriter.Parameters.Count != 1) throw new InvalidOperationException("The requested MariaDB sequence size must bind once.");
+File.WriteAllText(Path.Combine(output, "maria-sequence-rows.sql"),
+    "USE mysql; CREATE TEMPORARY SEQUENCE nested_sequence START WITH 11; PREPARE sizes FROM '" +
+    repeated.Replace("'", "''") + "'; SET @n=0; EXECUTE sizes USING @n; SET @n=-1; EXECUTE sizes USING @n; SELECT " +
+    mariaWriter.Render(mariaSequence.CurrVal().Node) + "; SET @n=3; EXECUTE sizes USING @n; SELECT " + mariaWriter.Render(mariaSequence.CurrVal().Node) + ";");
+File.WriteAllText(Path.Combine(output, "maria-sequence-overflow.sql"),
+    "USE mysql; CREATE TEMPORARY SEQUENCE nested_sequence START WITH 11; SET SESSION max_recursive_iterations=2; " +
+    mariaWriter.Render(mariaSequence.NextVals(Sql.Literal(3)).Node) + "; SELECT " + mariaWriter.Render(mariaSequence.CurrVal().Node) + ";");
 File.WriteAllText(Path.Combine(output, "maria-sequence.sql"), "USE mysql; CREATE TEMPORARY SEQUENCE nested_sequence START WITH 11; SELECT " +
     mariaWriter.Render(mariaSequence.CurrVal().Node) + "; SELECT " + mariaWriter.Render(mariaSequence.NextVal().Node) + "; SELECT " + mariaWriter.Render(mariaSequence.CurrVal().Node) + "; SELECT " +
     mariaWriter.Render(mariaSequence.NextVal().Node) + ";");
