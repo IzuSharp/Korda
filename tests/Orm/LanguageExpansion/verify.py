@@ -45,6 +45,7 @@ def main():
         run("dotnet", "publish", PROJECT, "-c", "Release", "-r", "linux-x64", "-p:PublishAot=true", "-o", output)
         run(Path(output) / "Korda.Orm.LanguageExpansion.Tests", env={**os.environ, "KORDA_EXPANSION_SQLITE_TABLES": output})
         with sqlite3.connect(":memory:") as db:
+            assert db.execute((Path(output) / "query-membership.sql").read_text()).fetchall() == [(0,)]
             series = (Path(output) / "series.sql").read_text()
             for bounds, rows in [((2, 4), [(2, 1), (3, 2), (4, 3)]), ((5, 4), []),
                                  ((2147483647, 2147483647), [(2147483647, 1)])]:

@@ -35,6 +35,9 @@ internal static class ExpansionSqlWriter
             case ArithmeticNode arithmetic:
                 ArithmeticScalarWriter.Write(arithmetic, writer);
                 return true;
+            case InSubqueryNode membership:
+                SubqueryWriter.Membership(membership, writer);
+                return true;
             case ScalarSubqueryNode scalar:
                 SubqueryWriter.Scalar(scalar, writer);
                 return true;

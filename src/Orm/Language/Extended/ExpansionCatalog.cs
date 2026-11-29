@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "67b8e497ef6867341027d860f1bbfe77e59e730bf25eff9b26a0644d8ee38489";
+    internal const string Hash = "433d338aece04fa389689ec33db8b41b8e6da09653243df20bf4323191dca6eb";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -2542,6 +2542,8 @@ internal static class ExpansionCatalog
         new("statement-collection.stream", "statement-collection.stream", SqlCapabilityState.Native,
             ["statement-collection.boundaries"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("subquery.compare", "default", SqlCapabilityState.Native,
+            ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("subquery.membership", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("subquery.scalar", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -5221,6 +5223,8 @@ internal static class ExpansionCatalog
         new("statement-collection.stream", "statement-collection.stream", SqlCapabilityState.Native,
             ["statement-collection.boundaries"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("subquery.compare", "default", SqlCapabilityState.Native,
+            ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("subquery.membership", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("subquery.scalar", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -7905,6 +7909,8 @@ internal static class ExpansionCatalog
         new("statement-collection.stream", "statement-collection.stream", SqlCapabilityState.Native,
             ["statement-collection.boundaries"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("subquery.compare", "default", SqlCapabilityState.Native,
+            ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("subquery.membership", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("subquery.scalar", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -10592,6 +10598,8 @@ internal static class ExpansionCatalog
         new("statement-collection.stream", "statement-collection.stream", SqlCapabilityState.Native,
             ["statement-collection.boundaries"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("subquery.compare", "default", SqlCapabilityState.Native,
+            ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("subquery.membership", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("subquery.scalar", "default", SqlCapabilityState.Native,
             ["scope.lexical", "subquery.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),

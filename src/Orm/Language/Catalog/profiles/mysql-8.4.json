@@ -17575,6 +17575,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "subquery.membership",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "subquery.shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "subquery.scalar",
       "AvailabilityId": "default",
       "State": "Native",

@@ -406,6 +406,17 @@ static class LoweringTests
         exists.Visit(Sql.Exists(left).Node, 0);
         Expect(exists.Text == "EXISTS (SELECT 1)", "EXISTS must preserve its query grouping.");
 
+        var record = new DynamicRecord(left.Projection.Shape, [DynamicCells.Create(SqlTypes.Int32, 12)]);
+        var wrong = new DynamicRecord(Sql.Project<long>(Sql.Literal(12L, SqlTypes.Int64)).Shape, [DynamicCells.Create(SqlTypes.Int64, 12L)]);
+        Expect(left.Compare(ComparisonKind.Eq, record).Node is CompareNode { Left: ScalarSubqueryNode, Right: ParameterNode }, "A record comparison must capture its one typed cell.");
+        Reject(() => left.Compare(ComparisonKind.Eq, wrong), "KORM-MAP-002");
+        Expect(left.In(record, record).Node is PredicateNode { Arguments.Length: 3 }, "Each record contributes one scalar membership operand.");
+        Expect(left.NotIn(Array.Empty<DynamicRecord>()).Node is TruthNode { Value: true }, "Empty NOT IN returns TRUE.");
+        var listed = new QueryScalarWriter(Sqlite);
+        listed.Visit(left.LimitLiteral(1).NotIn(right).Node, 0);
+        Expect(listed.Text == "((SELECT 1) NOT IN (SELECT 1))", "Scalar subquery and membership brackets were lost.");
+        if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_SQLITE_TABLES") is { } directory)
+            File.WriteAllText(Path.Combine(directory, "query-membership.sql"), "SELECT " + listed.Text);
         var page = Sql.Select(Id, Price).From(Book).OrderBy(Id.Asc(), Price.Desc());
         var sought = page.SeekAfter(2, 4);
         var keys = ((SelectNode)sought.Node).Seek!.Keys;
