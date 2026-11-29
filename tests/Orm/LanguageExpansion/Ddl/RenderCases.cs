@@ -144,6 +144,45 @@ internal static class RenderCases
         RejectQuery(() => Sql.AlterSequence(declaration).WithRestart(false).ToCommand(), "KORM-QUERY-002");
     }
 
+    private static SqlNode[] IndexModel(DatabaseFamily family)
+    {
+        var table = Table.Define(N("ddl_index_model"));
+        var a = table.Column("a", SqlTypes.Int64, "index-column");
+        var c = table.Column("c", SqlTypes.Int64, "include-column");
+        var basis = Sql.CreateIndex("old").WithIndex(Sql.Index(N("ddl_mixed"))).WithTable(table);
+        var model = basis.WithOn([SqlIndexKey.From(new SortField(a, SortDirection.Descending, NullOrder.Unspecified)),
+            SqlIndexKey.From(N("b"))]).WithInclude([SqlKeyColumn.From(c)]);
+        var withPredicate = model.WithWhere(a.Gt(Sql.Value(7L)));
+        var covered = withPredicate.WithWhere(null).WithExcludeNullKeys(family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite);
+        if (withPredicate.GetWhere() is null || covered.GetWhere() is not null || covered.GetOn() is not
+            [{ Sort.Field.ConversionId: "index-column", Sort.Direction: SortDirection.Descending }, { Name.Segments: ["b"] }] ||
+            covered.GetInclude()[0].Field?.ConversionId != "include-column" || !ReferenceEquals(covered.GetTable()?.Node, table.Node) ||
+            covered.GetIndex()?.Name.Segments[0] != "ddl_mixed" || covered.WithIndex(null).GetIndex() is not null ||
+            !ReferenceEquals(covered.ToCommand().Captured, ParameterValues.Empty) ||
+            !model.WithUnique(true).GetUnique() || model.GetUnique() || basis.GetOn().Length != 0)
+            throw new InvalidOperationException("Index key order, identity, or capture changed.");
+        var foreignTable = Table.Define(N("ddl_index_model"));
+        RejectQuery(() => covered.WithTable(foreignTable).ToCommand(), "KORM-QUERY-002");
+        RejectQuery(() => basis.ToCommand(), "KORM-QUERY-002");
+        if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            Reject(family, covered.WithExcludeNullKeys(true).ToCommand().Node);
+        var owner = Sql.AlterIndex("ddl_mixed").WithOn(table);
+        RejectQuery(() => owner.ToCommand(), "KORM-QUERY-002");
+        var renamed = owner.WithRenameTo(Sql.Index(N("ddl_renamed")));
+        if (!ReferenceEquals(renamed.GetOn()?.Node, table.Node) ||
+            renamed.GetRenameTo()?.Name.Segments[0] != "ddl_renamed" || owner.GetRenameTo() is not null ||
+            renamed.WithOn(null).GetRenameTo()?.Name.Segments[0] != "ddl_renamed")
+            throw new InvalidOperationException("Replacing the index owner discarded the destination.");
+        var drop = Sql.DropIndex("old").WithIndex(Sql.Index(N(family == DatabaseFamily.Sqlite ? "ddl_mixed" : "ddl_renamed"))).WithOn(table);
+        if (!ReferenceEquals(drop.GetOn()?.Node, table.Node) || drop.WithOn(null).GetOn() is not null)
+            throw new InvalidOperationException("The dropped index lost its declared owner.");
+        var createTable = Sql.CreateTable(table).Column(N("a"), SqlTypes.Int64).Column(N("b"), SqlTypes.NullableInt64)
+            .Column(N("c"), SqlTypes.Int64).ToCommand().Node;
+        return family == DatabaseFamily.Sqlite
+            ? [createTable, covered.ToCommand().Node, drop.ToCommand().Node]
+            : [createTable, covered.ToCommand().Node, renamed.ToCommand().Node, drop.ToCommand().Node];
+    }
+
     internal static void Run()
     {
         SequenceModel();
@@ -306,6 +345,7 @@ internal static class RenderCases
                      Sql.AlterSequenceIfExists(sequence).WithRestartWith(Sql.Literal((short)9)).WithNoCache(true).WithCycle(false).ToCommand().Node,
                      Sql.AlterSequence(sequence).WithRenameTo(N("ddl_renamed_seq")).ToCommand().Node], family);
             }
+            WriteOperations(directory, family + ".index-model.sql", IndexModel(family), family);
             var parent = Table.Define(N("ddl_parent"));
             var child = Table.Define(N("ddl_child"));
             var fk = Sql.ForeignKey(child.Column("pid", SqlTypes.Int64)).References(parent, parent.Column("id", SqlTypes.Int64))

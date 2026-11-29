@@ -85,6 +85,26 @@ internal sealed record DefineTable(ImmutableArray<TableElement> Elements, QueryN
 internal sealed record DefineIndex(SqlName? Table, ImmutableArray<SortNode> Keys,
     ImmutableArray<SqlName> Include, SqlNode? Predicate, bool Unique, bool ExcludeNullKeys) : DdlAction
 {
+    internal TableNode? SourceTable { get; init; }
+    internal ImmutableArray<ColumnNode?> IncludeFields { get; init => field = Frozen.Copy(value); } = [];
+    // Only mixed declarations need an explicit interleaving of named and typed keys.
+    internal ImmutableArray<bool> KeyIsNamed { get; init => field = Frozen.Copy(value); } = [];
+
+    internal IEnumerable<(SqlName? Name, SortNode? Sort)> OrderedKeys()
+    {
+        if (KeyIsNamed.IsEmpty)
+        {
+            foreach (var name in NamedKeys) yield return (name, null);
+            foreach (var sort in Keys) yield return (null, sort);
+        }
+        else
+        {
+            int named = 0, typed = 0;
+            foreach (bool isNamed in KeyIsNamed)
+                yield return isNamed ? (NamedKeys[named++], null) : (null, Keys[typed++]);
+        }
+    }
+
     public RelationId? TargetRelation { get; init; }
     public ImmutableArray<SqlName> NamedKeys { get; init => field = Frozen.Copy(value); } = [];
     public ImmutableArray<SortNode> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
@@ -144,7 +164,7 @@ internal sealed record ChangeGeneratedExpression(SqlName Column, SqlNode? Genera
 internal sealed record ChangeColumnDefinition(SqlName OldName, DdlColumn Column, DdlExistence Existence) : DdlAction;
 internal sealed record ChangeTableComment(string? Comment) : DdlAction;
 internal sealed record RenameIndex(SqlName OldName, SqlName NewName) : DdlAction;
-internal sealed record AlterIndexOn(SqlName Table, SqlName NewName) : DdlAction;
+internal sealed record AlterIndexOn(SqlName Table, SqlName? NewName) : DdlAction;
 internal sealed record RestartSequence(SqlNode? WithValue) : DdlAction;
 internal sealed record ChangeDomainNullability(SqlNullability Nullability) : DdlAction;
 internal sealed record RenameConstraintIfExists(SqlName OldName, SqlName NewName) : DdlAction;
@@ -179,6 +199,7 @@ internal sealed record Privileges(ImmutableArray<DdlPrivilege> PrivilegeList, Dd
 internal sealed record DdlCommandNode(DdlVerb Verb, DdlObject Object, SqlName? Name, DdlExistence Existence,
     ImmutableArray<DdlAction> Actions, DdlCommandRequirement Requirement) : SqlNode(NodeKind.DdlCommand)
 {
+    internal TableNode? IndexOwnerTable { get; init; }
     internal SqlTypeDescriptor? DeclaredDomainBaseType { get; init; }
     internal SqlTypeDescriptor? DeclaredSequenceType { get; init; }
     public ImmutableArray<DdlAction> Actions { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Actions);
