@@ -8,6 +8,9 @@ internal static partial class SqlSemanticBuilder
 {
     internal static ParameterNode Parameter(SlotId slot, SqlTypeDescriptor type) => new(slot, type);
 
+    internal static ParameterNode Parameter<T>(Param<T> slot) => new(slot.Id, slot.Type.Descriptor)
+    { DeclaredName = slot.IsNamed ? slot.Name : null };
+
     internal static LiteralNode Literal(TypedLiteral value, SqlTypeDescriptor type) => new(value, type);
 
     internal static AliasNode Alias(SqlNode expression, string alias) => new(expression, SqlName.Segment(alias));

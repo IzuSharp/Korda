@@ -12,8 +12,8 @@ public static class CompiledSqlValues
     {
         if (!value.IsInitialized)
             throw Diagnostics.Missing();
-        var slot = new Param<T>("value", value.Type);
-        return new(value.Type, SqlSemanticBuilder.Parameter(slot.Id, value.Type.Descriptor),
+        var slot = new Param<T>("value", value.Type) { IsNamed = false };
+        return new(value.Type, SqlSemanticBuilder.Parameter(slot),
             ParameterValues.FromCaptured(slot, value));
     }
 

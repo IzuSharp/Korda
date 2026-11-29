@@ -12,6 +12,7 @@ internal abstract record DmlNode(NodeKind Kind) : SqlNode(Kind);
 
 internal sealed record ParameterNode(SlotId Slot, SqlTypeDescriptor Type) : SqlNode(NodeKind.Parameter)
 {
+    internal string? DeclaredName { get; init; }
     internal ParameterValueConstraint Constraint { get; init; }
 }
 internal sealed record LiteralNode(TypedLiteral Value, SqlTypeDescriptor Type) : SqlNode(NodeKind.Literal);
