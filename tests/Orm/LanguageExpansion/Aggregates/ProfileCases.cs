@@ -174,6 +174,22 @@ internal static class ProfileCases
                 Emit("proof.constant-variance-empty", Sql.VarPop(one).FilterWhere(Sql.False()), "NULL", false);
                 Emit("proof.constant-samp-singleton", Sql.StddevSamp(one).FilterWhere(id.Ge(Sql.Literal(5))), "NULL", false);
             }
+            if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            {
+                var higher = table.Column("cluster", SqlTypes.NullableInt32);
+                var lower = table.Column("cluster_response", SqlTypes.NullableInt32);
+                Emit("proof.near-max-covariance", Sql.CovarPop(lower,higher), "-0.6666666666667", false);
+                Emit("proof.near-max-slope", Sql.RegrSlope(lower,higher), "-1", false);
+                Emit("proof.near-max-intercept", Sql.RegrIntercept(lower,higher), "4294967288", false);
+                Emit("proof.mixed-intercept", Sql.RegrIntercept(higher,higher), "0", false);
+                Emit("proof.intercept-surviving-pairs", Sql.RegrIntercept(y,x).FilterWhere(id.Ge(two)), "0", false);
+                Emit("proof.paired-running-slope", Sql.RegrSlope(y,x).Over(window), "NULL", true);
+                Emit("proof.singleton-covariance", Sql.CovarSamp(y,x).FilterWhere(id.Eq(one)), "NULL", false);
+                Emit("proof.constant-r2", Sql.RegrR2(one,x), "1", false);
+                Emit("proof.vertical-r2", Sql.RegrR2(y,one), "NULL", false);
+                Emit("proof.empty-correlation", Sql.Corr(y,x).FilterWhere(Sql.False()), "NULL", false);
+                Emit("proof.coordinate-width", Sql.Corr(table.Column("high",SqlTypes.NullableInt64),x), "", false);
+            }
             Emit("proof.regr-filter", Sql.RegrAvgX(y, x).FilterWhere(id.Ge(two)), "0.5", false);
             Emit("proof.regr-window", Sql.RegrSXX(y, x).Over(Sql.Window()), "16.6666666667", true);
             Emit("proof.bits-window", Sql.BitNandAgg(b).Over(window), "-8", true);

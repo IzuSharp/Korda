@@ -8,11 +8,11 @@ import subprocess
 
 
 SCHEMA = """
-CREATE TEMPORARY TABLE samples(id INT PRIMARY KEY, bits INT, xx INT, yy INT, flag BOOLEAN, title VARCHAR(10), missing BIGINT, high BIGINT);
+CREATE TEMPORARY TABLE samples(id INT PRIMARY KEY, bits INT, xx INT, yy INT, flag BOOLEAN, title VARCHAR(10), missing BIGINT, high BIGINT, cluster INT, cluster_response INT);
 INSERT INTO samples VALUES
- (1, 7,-2,4,TRUE,'b',NULL,9223372036854775804), (2,-2,-2,4,FALSE,'a',NULL,9223372036854775805),
- (3,1,3,-6,TRUE,'a',NULL,9223372036854775806),
- (4,NULL,NULL,88,NULL,NULL,NULL,NULL), (5,NULL,99,NULL,NULL,NULL,NULL,NULL);
+ (1, 7,-2,4,TRUE,'b',NULL,9223372036854775804,2147483643,2147483645), (2,-2,-2,4,FALSE,'a',NULL,9223372036854775805,2147483644,2147483644),
+ (3,1,3,-6,TRUE,'a',NULL,9223372036854775806,2147483645,2147483643),
+ (4,NULL,NULL,88,NULL,NULL,NULL,NULL,NULL,NULL), (5,NULL,99,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 """
 
 
@@ -30,7 +30,7 @@ def expected_guard(family, operation):
                 "approxPercentileCont", "approxPercentileDisc"}:
         return "ordered-set"
     if name in {"arrayAgg", "arrayAggDistinct"} or (family != "Sqlite" and name in {
-            "corr", "covarPop", "covarSamp", "regrIntercept", "regrR2", "regrSXY", "regrSlope", "median"}):
+            "median"}):
         return "aggregate.grammar"
     if family == "Sqlite":
         if name in {"stddevPopOver.alias", "stddevSampOver.alias", "varPopOver.alias", "varSampOver.alias", "proof.regr-window"}:
@@ -40,6 +40,8 @@ def expected_guard(family, operation):
         if name.startswith("binaryListAgg"):
             return "binary-concat"
     if family in {"MySql", "MariaDb"}:
+        if name == "proof.coordinate-width":
+            return "regression.exact-decimal-width"
         if name.startswith(("listAgg", "stringAgg", "binaryListAgg", "groupConcat")) or name in {
                 "separator", "orderBy", "modifier.orderBy", "modifier.withinGroupOrderBy"}:
             return "group-concat.truncation-unproved"

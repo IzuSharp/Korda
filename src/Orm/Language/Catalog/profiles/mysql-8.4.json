@@ -309,14 +309,42 @@
     {
       "OperationId": "aggregate.corr",
       "AvailabilityId": "aggregate.corr",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.regression.exact-decimal-moments",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.corr",
+      "AvailabilityId": "aggregate.corr.repeated-input",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "regression.pair-repeat",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.corr",
+      "AvailabilityId": "aggregate.corr.wide-or-inexact-coordinate",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.exact-decimal-width",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -529,28 +557,84 @@
     {
       "OperationId": "aggregate.covarPop",
       "AvailabilityId": "aggregate.covarPop",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.regression.exact-decimal-moments",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.covarPop",
+      "AvailabilityId": "aggregate.covarPop.repeated-input",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "regression.pair-repeat",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.covarPop",
+      "AvailabilityId": "aggregate.covarPop.wide-or-inexact-coordinate",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.exact-decimal-width",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.covarSamp",
       "AvailabilityId": "aggregate.covarSamp",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.regression.exact-decimal-moments",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.covarSamp",
+      "AvailabilityId": "aggregate.covarSamp.repeated-input",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "regression.pair-repeat",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.covarSamp",
+      "AvailabilityId": "aggregate.covarSamp.wide-or-inexact-coordinate",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.exact-decimal-width",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1167,28 +1251,84 @@
     {
       "OperationId": "aggregate.regrIntercept",
       "AvailabilityId": "aggregate.regrIntercept",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.regression.exact-decimal-moments",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.regrIntercept",
+      "AvailabilityId": "aggregate.regrIntercept.repeated-input",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "regression.pair-repeat",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.regrIntercept",
+      "AvailabilityId": "aggregate.regrIntercept.wide-or-inexact-coordinate",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.exact-decimal-width",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "aggregate.regrR2",
       "AvailabilityId": "aggregate.regrR2",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.regression.exact-decimal-moments",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.regrR2",
+      "AvailabilityId": "aggregate.regrR2.repeated-input",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "regression.pair-repeat",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.regrR2",
+      "AvailabilityId": "aggregate.regrR2.wide-or-inexact-coordinate",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.exact-decimal-width",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1209,14 +1349,42 @@
     {
       "OperationId": "aggregate.regrSXY",
       "AvailabilityId": "aggregate.regrSXY",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.regression.exact-decimal-moments",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.regrSXY",
+      "AvailabilityId": "aggregate.regrSXY.repeated-input",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "regression.pair-repeat",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.regrSXY",
+      "AvailabilityId": "aggregate.regrSXY.wide-or-inexact-coordinate",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.exact-decimal-width",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -1237,14 +1405,42 @@
     {
       "OperationId": "aggregate.regrSlope",
       "AvailabilityId": "aggregate.regrSlope",
-      "State": "Unimplemented",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": "aggregate.regression.exact-decimal-moments",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.regrSlope",
+      "AvailabilityId": "aggregate.regrSlope.repeated-input",
+      "State": "Unsupported",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "regression.pair-repeat",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "aggregate.regrSlope",
+      "AvailabilityId": "aggregate.regrSlope.wide-or-inexact-coordinate",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "regression.exact-decimal-width",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

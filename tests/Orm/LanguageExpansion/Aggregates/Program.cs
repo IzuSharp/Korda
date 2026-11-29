@@ -129,6 +129,7 @@ internal sealed partial class LeafWriter(DatabaseFamily family) : ISqlWriter
             case LiteralNode { Value: TypedLiteral.DecimalValue n }: Write(n.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)); return;
             case LiteralNode { Value: TypedLiteral.TextValue t }: Write("'" + t.Value.Replace("'", "''") + "'"); return;
             case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", _ => "NULL" }); return;
+            case CompareNode { Comparison: ComparisonKind.Eq } eq: Visit(eq.Left, 0); Write(" = "); Visit(eq.Right, 0); return;
             case CompareNode { Comparison: ComparisonKind.Ge } ge: Visit(ge.Left, 0); Write(" >= "); Visit(ge.Right, 0); return;
             case CaseNode { Branches: [var branch], Else: null }: Write("CASE WHEN "); Visit(branch.Test, 0); Write(" THEN "); Visit(branch.Result, 0); Write(" END"); return;
             case WindowNode { Order.IsEmpty: true, Partition.IsEmpty: true, Frame: null }: return;

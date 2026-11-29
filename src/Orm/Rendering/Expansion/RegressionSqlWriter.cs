@@ -12,6 +12,7 @@ internal static class RegressionSqlWriter
     internal static bool TryWrite(AggregateCallNode call, ISqlWriter writer, OverNode? window = null)
     {
         if (writer.Profile.Family == DatabaseFamily.PostgreSql || !IsPair(call.Operation)) return false;
+        if (IntegralRegressionWriter.TryWrite(call, writer, window)) return true;
         var id = call.Operation;
         var squared = id is AggregateId.RegrSXX or AggregateId.RegrSYY;
         if (id is not (AggregateId.RegrCount or AggregateId.RegrAvgX or AggregateId.RegrAvgY) &&
