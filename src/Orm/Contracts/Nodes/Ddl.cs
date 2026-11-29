@@ -158,6 +158,7 @@ internal sealed record CommentOn(DdlTargetKind Target, ImmutableArray<SqlTypeDes
 internal sealed record Privileges(ImmutableArray<DdlPrivilege> PrivilegeList, DdlTargetKind Target,
     DdlPrincipalKind PrincipalKind, SqlName? Principal, bool WithGrantOption) : DdlAction
 {
+    internal bool AlsoPublic { get; init; }
     public ImmutableArray<DdlPrivilege> PrivilegeList { get; init => field = Frozen.Copy(value); } = Frozen.Copy(PrivilegeList);
 }
 

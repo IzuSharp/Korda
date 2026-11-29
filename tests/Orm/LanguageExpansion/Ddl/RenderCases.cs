@@ -84,6 +84,19 @@ internal static class RenderCases
 
     internal static void Run()
     {
+        var original = Sql.Grant(SqlPrivilege.Select).On(N("t")).ToPublic();
+        var changedGrant = original.WithTo(Sql.Role(N("reader"))).WithGrantOption(true).WithPrivileges([SqlPrivilege.Update, SqlPrivilege.Select]);
+        if (!changedGrant.GetToPublic() || changedGrant.GetTo()?.Name.Segments[0] != "reader" || original.GetTo() is not null ||
+            !changedGrant.GetWithGrantOption() || !changedGrant.GetPrivileges().SequenceEqual([SqlPrivilege.Update, SqlPrivilege.Select]))
+            throw new InvalidOperationException("Independent privilege operands were lost.");
+        Expect(DatabaseFamily.PostgreSql, changedGrant.ToCommand().Node, "GRANT UPDATE, SELECT ON TABLE \"t\" TO \"reader\" WITH GRANT OPTION");
+        Expect(DatabaseFamily.PostgreSql, changedGrant.WithTo(null).WithGrantOption(false).ToCommand().Node,
+            "GRANT UPDATE, SELECT ON TABLE \"t\" TO PUBLIC");
+        RejectQuery(() => changedGrant.WithOn(null).ToCommand(), "KORM-QUERY-002");
+        RejectQuery(() => original.WithPrivileges([SqlPrivilege.Select, SqlPrivilege.Select]), "KORM-QUERY-002");
+        var revoke = Sql.Revoke(SqlPrivilege.Update).On(N("t")).FromPublic().WithGrantOptionFor(true);
+        if (!revoke.GetFromPublic() || !revoke.GetGrantOptionFor() || revoke.GetOn()!.Segments[0] != "t")
+            throw new InvalidOperationException("Revocation QOM model failed.");
         var schema = Sql.AlterSchemaIfExists("a").RenameTo(N("b"));
         var copy = schema.WithSchema(new(["catalog", "c"])).WithRenameTo(N("d")).WithIfExists(false);
         if (!schema.GetIfExists() || schema.GetRenameTo()?.Segments[0] != "b" || copy.GetIfExists()
