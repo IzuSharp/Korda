@@ -100,7 +100,7 @@ internal static class MultisetQueryWriter
         throw new KordaOrmException("KORM-NESTED-004", "collection.stability", "The collection cell or sort expression has unknown or volatile evaluation.");
     }
 
-    private static bool HasOuterRelation(SqlNode source)
+    internal static bool HasOuterRelation(SqlNode source)
     {
         var declared = new HashSet<RelationId>(); var referenced = new HashSet<RelationId>();
         void Walk(SqlNode node)

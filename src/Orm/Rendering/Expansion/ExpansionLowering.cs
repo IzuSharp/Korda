@@ -99,6 +99,10 @@ internal static class ExpansionLowering
                 return QuantifiedComparisons.Lower(quantifier, profile);
             if (result is not SelectNode select) return result;
 
+            if (profile.Family is (DatabaseFamily.MySql or DatabaseFamily.MariaDb) &&
+                select.Projection.Any(p => p.Expression is AggregateCallNode { Operation: AggregateId.MultisetAggDistinct }) &&
+                Emulated(capabilities, "nested.multiset-agg-distinct", "typed-input", "nested.distinct-input", ExpansionPhase.BeforeDialect))
+                select = MultisetDistinctLowering.Apply(select, profile, names ??= new ExpansionNames(root));
             select = WindowExpansion.Resolve(select, profile);
             if (select.Qualify is not null && Emulated(capabilities, "query.qualify", "default", "qualify.window-filter", ExpansionPhase.BeforeDialect))
                 select = RankedSelections.Qualify(select, profile);

@@ -37872,7 +37872,7 @@
     {
       "OperationId": "nested.multiset-agg-distinct",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
         "nested.shape",
         "nested.order"
@@ -37880,6 +37880,20 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "nested.distinct-input-relation",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "nested.multiset-agg-distinct",
+      "AvailabilityId": "typed-input",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "nested.shape",
+        "nested.order"
+      ],
+      "LoweringRuleId": "nested.distinct-input",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

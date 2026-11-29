@@ -29,7 +29,8 @@ internal static class MultisetAggregateWriter
             throw Error("KORM-DIALECT-001", "This profile requires a filtered collection input before positional aggregation.");
         if (call.Distinct && (mysql || maria || !call.WithinGroup.IsEmpty || shape.JsonMembers.Any(m =>
                 m.LogicalType.Id.Value is not ("int16" or "int32" or "int64" or "boolean"))))
-            throw Error("KORM-DIALECT-001", "The declared row equality and order require a DISTINCT input relation.");
+            throw new KordaOrmException("KORM-DIALECT-001", "nested.distinct-input-relation",
+                "This collection needs a distinct typed input relation that preserves its filter, tuple equality and ordering.") { Profile = writer.Profile };
         if (mysql && !mysqlWindow && !call.WithinGroup.IsEmpty)
             throw Error("KORM-DIALECT-001", "An ordered MySQL collection requires a complete row-source window.");
         if (maria)

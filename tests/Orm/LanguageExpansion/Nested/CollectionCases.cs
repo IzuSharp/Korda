@@ -55,6 +55,8 @@ internal static class CollectionCases
         var distinct = Sql.Select(Sql.MultisetAggDistinct(id)).From(books);
         foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.Sqlite })
             File.WriteAllText(Path.Combine(directory, "distinct-" + family + ".sql"), new Leaf(family).Render(distinct.Node) + ";");
+        foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb })
+            DistinctMultisetCases.Write(directory, family);
         var guarded = Sql.Select(Sql.MultisetAgg(Sql.Project<int>(id), budget: new(2, 100, 3))).From(books);
         File.WriteAllText(Path.Combine(directory, "budget.sql"), new Leaf(DatabaseFamily.MariaDb).Render(guarded.Node) + ";");
     }
@@ -82,6 +84,10 @@ internal sealed partial class Leaf
         }
         if (query.From is not null) { Write(" FROM "); Visit(query.From, 0); }
         if (query.Where is not null) { Write(" WHERE "); Visit(query.Where, 0); }
+        for (int i = 0; i < query.GroupBy.Length; i++)
+        {
+            Write(i == 0 ? " GROUP BY " : ", "); Visit(query.GroupBy[i], 0);
+        }
         for (int i = 0; i < query.OrderBy.Length; i++)
         {
             var key = query.OrderBy[i]; Write(i == 0 ? " ORDER BY " : ", ");

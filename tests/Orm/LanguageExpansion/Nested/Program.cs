@@ -7,6 +7,13 @@ using Korda.Orm;
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
 var output = args[0];
 Directory.CreateDirectory(output);
+if (args is [_, "--distinct-input", var selected])
+{
+    DistinctMultisetCases.Write(output, selected switch {
+        "mysql" => DatabaseFamily.MySql, "mariadb" => DatabaseFamily.MariaDb, _ => throw new ArgumentException(selected)
+    });
+    return;
+}
 var one = Sql.Literal(1, SqlTypes.Int32);
 var two = Sql.Literal(2, SqlTypes.Int32);
 var input = Sql.JsonArray(Sql.JsonObject(Sql.Literal("id", SqlTypes.Text), one), Sql.JsonObject(Sql.Literal("id", SqlTypes.Text), two),

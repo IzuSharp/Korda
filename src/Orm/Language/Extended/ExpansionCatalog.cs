@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "9576c08dea7bf10a79189e3014e2e688369d2cdad43e15449a42fc385aa43ef4";
+    internal const string Hash = "d134769d7bce454018fe89485924b74eb38e36209224b61265c3cf981202f30a";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -18000,8 +18000,10 @@ internal static class ExpansionCatalog
             ["nested.shape", "nested.order"], "nested.positional-json", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("nested.multiset-agg", "default", SqlCapabilityState.Emulated,
             ["nested.shape", "nested.order"], "nested.positional-json", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
-        new("nested.multiset-agg-distinct", "default", SqlCapabilityState.Unimplemented,
+        new("nested.multiset-agg-distinct", "default", SqlCapabilityState.Unsupported,
             ["nested.shape", "nested.order"], null, ExpansionPhase.None, "nested.distinct-input-relation", [], CommandTransportRequirement.Any),
+        new("nested.multiset-agg-distinct", "typed-input", SqlCapabilityState.Emulated,
+            ["nested.shape", "nested.order"], "nested.distinct-input", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("nested.optional-row", "default", SqlCapabilityState.Emulated,
             ["nested.presence"], "nested.positional-json", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("nested.row", "default", SqlCapabilityState.Emulated,
@@ -24605,8 +24607,10 @@ internal static class ExpansionCatalog
             ["nested.shape", "nested.order"], "nested.positional-json", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("nested.multiset-agg", "default", SqlCapabilityState.Emulated,
             ["nested.shape", "nested.order"], "nested.positional-json", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
-        new("nested.multiset-agg-distinct", "default", SqlCapabilityState.Unimplemented,
+        new("nested.multiset-agg-distinct", "default", SqlCapabilityState.Unsupported,
             ["nested.shape", "nested.order"], null, ExpansionPhase.None, "nested.distinct-input-relation", [], CommandTransportRequirement.Any),
+        new("nested.multiset-agg-distinct", "typed-input", SqlCapabilityState.Emulated,
+            ["nested.shape", "nested.order"], "nested.distinct-input", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("nested.optional-row", "default", SqlCapabilityState.Emulated,
             ["nested.presence"], "nested.positional-json", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("nested.row", "default", SqlCapabilityState.Emulated,

@@ -37,6 +37,9 @@ def check_collections(run, directory, family):
     if family in {"PostgreSql", "Sqlite"}:
         data = run(setup + (directory / ("distinct-" + family + ".sql")).read_text())[0]
         assert sorted(json.loads(data)) == [[11],[12],[20]]
+    if family in {"MySql", "MariaDb"}:
+        from server_cases import check_distinct
+        check_distinct(lambda sql: run(prefix + sql), directory, family)
     if family == "MariaDb":
         assert json.loads(run(setup + (directory / "budget.sql").read_text())[0]) == {"$korda_error":"nested-budget"}
 
