@@ -18,7 +18,9 @@
   },
   "orm-types": {
     "sources": ["src/Orm/Types/"],
-    "tests": ["tests/Orm/Types/"]
+    "tests": ["tests/Orm/Types/"],
+    "run": ["python3", "tests/Orm/Types/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-language": {
     "sources": ["src/Orm/Language/Korda.Orm.Language.csproj", "src/Orm/Language/Semantics/", "src/Orm/Language/packages.lock.json", "src/Orm/Language/packages.*.aot.lock.json"],

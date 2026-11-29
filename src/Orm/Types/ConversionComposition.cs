@@ -1,3 +1,6 @@
+// Conversion semantics reference: jOOQ 3.21.10 (3c58109e7ab69772de75e640852935ee7e284177),
+// org.jooq.Converter.andThen (Apache-2.0). This independent implementation requires exact SQL middle
+// descriptors and matching NULL policies and retains no registry. Types.Tests checks both directions.
 namespace Korda.Orm;
 
 /// <summary>Composition of explicitly typed SQL conversion paths.</summary>
