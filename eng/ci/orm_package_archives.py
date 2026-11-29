@@ -167,6 +167,38 @@ PROFILE_FILES = {
 }
 
 
+def provider_metadata_items(document, props):
+    metadata = {"Family", "ContractVersion", "ProfileCatalogHash"}
+    names = set()
+    namespace = "{http://schemas.microsoft.com/developer/msbuild/2003}"
+    for element in document.iter():
+        element.tag = element.tag.removeprefix(namespace)
+    if document.tag != "Project" or document.attrib.keys() - {"Label", "ToolsVersion"}:
+        raise ValueError(f"Expected static MSBuild declarations in {props}")
+    for group in document:
+        if group.tag != "ItemGroup" or group.attrib.keys() - {"Label"}:
+            raise ValueError(f"Expected an unconditional ItemGroup in {props}")
+        for item in group:
+            include = item.get("Include", "")
+            if (
+                item.tag != "KordaOrmProviderFamily"
+                or item.attrib.keys() - ({"Include", "Label"} | metadata)
+                or not include.strip()
+                or any(char in include for char in "*?$@%();")
+                or include in names
+            ):
+                raise ValueError(f"Expected one static included family item in {props}")
+            names.add(include)
+            values = {field: item.attrib[field] for field in metadata & item.attrib.keys()}
+            for child in item:
+                if child.tag not in metadata or child.tag in values or child.attrib or len(child):
+                    raise ValueError(f"Unexpected or conditional family metadata in {props}")
+                values[child.tag] = child.text
+            if values.keys() != metadata:
+                raise ValueError(f"Missing family metadata in {props}")
+            yield values
+
+
 def verify_build_assets(paths, records):
     for name in ("Korda.Orm.Generators", "Korda.Orm.Precompile"):
         if name in paths and not all(
@@ -186,33 +218,16 @@ def verify_build_assets(paths, records):
             if props not in archive.namelist() or archive.getinfo(props).file_size > 1024 * 1024:
                 raise ValueError(f"Missing or oversized provider metadata: {props}")
             document = ET.fromstring(archive.read(props))
-        if any(
-            node.tag
-            not in (
-                "Project",
-                "ItemGroup",
-                "KordaOrmProviderFamily",
-                "Family",
-                "ContractVersion",
-                "ProfileCatalogHash",
-            )
-            for node in document.iter()
-        ):
-            raise ValueError(f"Unexpected import or build action in {props}")
         expected = {provider, "MariaDb"} if provider == "MySql" else {provider}
         families = set()
-        for item in document.findall("./ItemGroup/KordaOrmProviderFamily"):
-
-            def metadata(key):
-                return item.get(key) or item.findtext(key)
-
-            family = metadata("Family")
-            if family not in expected or family in families or metadata("ContractVersion") != "0.4.0":
+        for metadata in provider_metadata_items(document, props):
+            family = metadata["Family"]
+            if family not in expected or family in families or metadata["ContractVersion"] != "0.4.0":
                 raise ValueError(f"Unexpected provider family or contract in {props}")
             families.add(family)
             catalog = "tools/net11.0/any/catalog/profiles/" + PROFILE_FILES[family]
             digest = records["Korda.Orm.Precompile"]["unsigned_entries"].get(catalog)
-            if not digest or metadata("ProfileCatalogHash") != digest:
+            if not digest or metadata["ProfileCatalogHash"] != digest:
                 raise ValueError(f"Provider metadata does not match its private profile catalogue: {family}")
         if families != expected:
             raise ValueError(f"Provider family metadata is incomplete in {props}")

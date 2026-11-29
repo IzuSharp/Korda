@@ -6,6 +6,7 @@ import os
 import signal
 import subprocess
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from catalog import ROOT, git, load_catalog
 from orm_package_job import execute as execute_owned, stage_owned_dependencies
 
 OUT = ROOT / "artifacts/public"
+GROUP_GRACE_SECONDS = 5
 
 
 def command(argv, env):
@@ -24,15 +26,20 @@ def owned_command(argv, env):
     with subprocess.Popen(argv, cwd=ROOT, env=os.environ | env, start_new_session=True) as child:
         try:
             result = child.wait()
-        except BaseException:
+        finally:
+            # A wrapper can exit on TERM before a grandchild that ignores it.
+            # Reap the leader and check the whole process group during the grace
+            # period, including on a failed command that left a helper behind.
             try:
                 os.killpg(child.pid, signal.SIGTERM)
-                child.wait(timeout=5)
-            except subprocess.TimeoutExpired:
+                deadline = time.monotonic() + GROUP_GRACE_SECONDS
+                while time.monotonic() < deadline:
+                    child.poll()
+                    os.killpg(child.pid, 0)
+                    time.sleep(0.05)
                 os.killpg(child.pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
-            raise
         if result:
             raise subprocess.CalledProcessError(result, argv)
 

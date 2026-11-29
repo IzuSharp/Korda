@@ -6,7 +6,23 @@ import shutil
 import subprocess
 import tempfile
 
-from cohort import EXEC, GEN, HEAD, LITE, NUMBER, SCHEMA, TREE, manifests, module, plan, run_command
+from cohort import (
+    EXEC,
+    GEN,
+    HEAD,
+    LITE,
+    NUMBER,
+    PG,
+    SCHEMA,
+    TREE,
+    context,
+    manifests,
+    module,
+    plan,
+    read_json,
+    run_command,
+    write_json,
+)
 from orm_package_job import run_job, validate_release
 
 
@@ -37,6 +53,13 @@ def main():
     with tempfile.TemporaryDirectory(prefix="korda-packaging-fixtures-") as temp:
         root = Path(temp)
         catalog = manifests(root)
+        # The extra fixture context checks NuGet's shared buildTransitive imports
+        # in a single multi-provider application. Individual provider contexts
+        # below still verify their own independent restore closures.
+        schema_manifest = root / f"packaging/orm/{SCHEMA}.json"
+        document = read_json(schema_manifest)
+        document["consumerContexts"].append(context("combined", [PG, LITE]))
+        write_json(schema_manifest, document)
         library = root / "fixture-library"
         library.mkdir()
         (library / "PackageFixture.csproj").write_text(

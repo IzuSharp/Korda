@@ -110,8 +110,12 @@ def pack_archive(root, env, *, commit=HEAD, override=None, extra_files=None):
     }
     if name in [GEN, PRE]:
         tool = name.split(".")[-1]
+        condition = "" if name == GEN else """ Condition="'$(KordaOrmPrecompileMode)' != 'Off'" """
+        flag = "FIXTURE_MAPPING" if name == GEN else "FIXTURE_AUTO"
         entries[f"buildTransitive/{name}.targets"] = (
-            f'<Project><ItemGroup><PackageFixtureTool Include="{tool}" /></ItemGroup></Project>'
+            f'<Project><ItemGroup><PackageFixtureTool Include="{tool}" /></ItemGroup>'
+            f"<PropertyGroup{condition}><DefineConstants>$(DefineConstants);{flag}</DefineConstants></PropertyGroup>"
+            "</Project>"
         ).encode()
         entries[f"buildTransitive/{name}.props"] = b"<Project/>"
         if name == PRE:

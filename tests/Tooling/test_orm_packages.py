@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import zipfile
+import xml.etree.ElementTree as ET
 
 FIXTURES = Path(__file__).parent / "fixtures/orm_packages"
 sys.path.insert(0, str(FIXTURES))
@@ -33,7 +34,7 @@ from cohort import (
     read_json,
     write_json,
 )
-from orm_package_archives import inspect_archive, verify_build_assets
+from orm_package_archives import inspect_archive, provider_metadata_items, verify_build_assets
 from orm_package_graph import Cohort
 import orm_package_job as job
 
@@ -332,8 +333,16 @@ class PackageTests(unittest.TestCase):
         def command(argv, env):
             if "NW_CONSUMER_FEED" not in env:
                 return self.command(argv, env)
-            code = "import os,pathlib,sys,time; pathlib.Path(sys.argv[1]).write_text(str(os.getpid())); time.sleep(120)"
-            module_job.owned_command([sys.executable, "-c", code, str(started)], env)
+            grandchild = """import os, pathlib, signal, sys, time
+signal.signal(signal.SIGTERM, signal.SIG_IGN)
+pathlib.Path(sys.argv[1]).write_text(str(os.getpid()))
+time.sleep(120)
+"""
+            wrapper = (
+                "import subprocess,sys; subprocess.run([sys.executable, '-c', sys.argv[1], sys.argv[2]])"
+            )
+            with patch.object(module_job, "GROUP_GRACE_SECONDS", 0.15):
+                module_job.owned_command([sys.executable, "-c", wrapper, grandchild, str(started)], env)
 
         def run():
             job.execute(
@@ -359,7 +368,9 @@ class PackageTests(unittest.TestCase):
             os.kill(proc.pid, signal.SIGTERM)
             proc.join(10)
             self.assertEqual(proc.exitcode, 128 + signal.SIGTERM)
-            self.assertFalse((Path("/proc") / started.read_text()).exists())
+            state = Path("/proc") / started.read_text() / "stat"
+            # A killed orphan may remain a zombie briefly until init reaps it.
+            self.assertTrue(not state.exists() or state.read_text().split()[2] == "Z")
             self.assertEqual(list(output.parent.iterdir()), [])
         finally:
             if proc.is_alive():
@@ -384,3 +395,49 @@ class PackageTests(unittest.TestCase):
                 TREE,
                 omit_receipt,
             )
+
+    def test_published_parent_keeps_its_historical_candidate_edges(self):
+        old = "1.0.0"
+        self.modify(LITE, lambda m: m["ownedDependencies"][EXEC].update(version=old))
+        downloaded = []
+
+        def registry_read(name, number, dest, work, root):
+            downloaded.append((name, number))
+            env = dict(
+                NW_PACKAGE=name,
+                NW_VERSION=number,
+                NW_INPUTS=self.plan["inputs"][module(name)],
+                NW_FEED=str(dest.parent),
+            )
+            pack_archive(root, env, commit="c" * 40)
+
+        with (
+            patch.object(job, "published_archive", side_effect=registry_read),
+            patch("orm_package_archives.historical_inputs", return_value=self.plan["inputs"]),
+        ):
+            graph, records, _ = self.stage(LITE)
+        self.assertEqual(downloaded, [(CORE, old), (EXEC, old)])
+        self.assertEqual(records[EXEC]["dependencies"], {CORE: old})
+        self.assertEqual(records[CORE]["origin"], "published")
+        self.assertEqual(records[PRE]["version"], NUMBER)
+
+    def test_family_metadata_must_be_unconditional_in_all_builds(self):
+        valid = (
+            '<Project><ItemGroup><KordaOrmProviderFamily Include="Sqlite" Family="Sqlite" '
+            'ContractVersion="0.4.0"><ProfileCatalogHash>hash</ProfileCatalogHash>'
+            "</KordaOrmProviderFamily></ItemGroup></Project>"
+        )
+        for xml in [
+            valid.replace("<ItemGroup>", '<ItemGroup Condition="false">'),
+            valid.replace('Include="Sqlite"', 'Include="Sqlite" Condition="true"'),
+            valid.replace('Include="Sqlite"', 'Update="Sqlite"'),
+            valid.replace('Include="Sqlite"', 'Remove="Sqlite"'),
+            valid.replace('Include="Sqlite"', 'Include="$(unverified)"'),
+            valid.replace("<ProfileCatalogHash>", '<ProfileCatalogHash Condition="false">'),
+            valid.replace('Family="Sqlite"', 'Family="Sqlite" ProfileCatalogHash="other"'),
+        ]:
+            with self.subTest(xml=xml), self.assertRaises(ValueError):
+                list(provider_metadata_items(ET.fromstring(xml), "provider.props"))
+        self.assertEqual(
+            list(provider_metadata_items(ET.fromstring(valid), "provider.props"))[0]["Family"], "Sqlite"
+        )

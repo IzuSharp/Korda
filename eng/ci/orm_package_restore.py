@@ -71,6 +71,52 @@ def restore_config(path, cohort, feeds, cache):
     ET.ElementTree(document).write(path, encoding="utf-8", xml_declaration=True)
 
 
+def verify_direct_roots(assets, context):
+    # A provider-only project cannot gain a direct build-tool reference merely
+    # because that tool is also somewhere in the provider's transitive closure.
+    restore = assets["project"]["restore"]
+    base = Path(restore["projectPath"]).parent
+    projects = {
+        (base / item["msbuildProject"]).resolve(): key
+        for key, item in assets["libraries"].items()
+        if item["type"] == "project"
+    }
+    expected = {name.casefold() for name in context["owned_roots"] + context["external_roots"]}
+    sdk = {name.casefold() for name in SDK_PACKS}
+    for target, libraries in assets["targets"].items():
+        tfm = target.split("/", 1)[0]
+        declarations = assets["project"]["frameworks"][tfm].get("dependencies", {})
+        roots = {
+            name.casefold()
+            for name, item in declarations.items()
+            if item.get("target") == "Package" and name.casefold() not in sdk
+        }
+        by_id = {key.rsplit("/", 1)[0].casefold(): key for key in libraries}
+        todo = []
+        for ref in restore["frameworks"][tfm].get("projectReferences", {}).values():
+            key = projects.get((base / ref["projectPath"]).resolve())
+            if key is None or key not in libraries:
+                raise ValueError("Referenced project is missing from its actual restore target")
+            todo.append(key)
+        seen = set()
+        while todo:
+            key = todo.pop()
+            if key in seen:
+                continue
+            seen.add(key)
+            for dep in libraries[key].get("dependencies", {}):
+                identity = dep.casefold()
+                dep_key = by_id.get(identity)
+                if dep_key is None:
+                    raise ValueError(f"Unresolved project dependency {dep}")
+                if libraries[dep_key]["type"] == "project":
+                    todo.append(dep_key)
+                elif identity not in sdk:
+                    roots.add(identity)
+        if roots != expected:
+            raise ValueError(f"PackageReference roots differ for {context['id']}: {sorted(roots)}")
+
+
 def verify_restores(directory, cohort, paths, cache, feeds, records, tool_stores):
     from orm_package_contexts import verify_tool_assets
 
@@ -93,6 +139,7 @@ def verify_restores(directory, cohort, paths, cache, feeds, records, tool_stores
         sources = set(assets["project"]["restore"]["sources"])
         if sources != allowed_sources:
             raise ValueError(f"Unexpected restore sources: {sources ^ allowed_sources}")
+        verify_direct_roots(assets, context)
         owned = cohort.closure(context["owned_roots"])
         external = externals(cohort, owned, context["external_roots"])
         expected = {name.casefold(): number for name, number in external.items()}
@@ -109,14 +156,16 @@ def verify_restores(directory, cohort, paths, cache, feeds, records, tool_stores
                     raise ValueError(f"Unrelated owned package {name} in {context['id']}")
                 store = cache / library["path"]
                 candidate = store / f"{name.lower()}.{number.lower()}.nupkg"
+                if (
+                    library["path"] != f"{name.lower()}/{number.lower()}"
+                    or not store.resolve().is_relative_to(cache.resolve())
+                    or candidate.is_symlink()
+                ):
+                    raise ValueError(f"Unexpected cache path for {name}")
                 source = read_json(store / ".nupkg.metadata").get("source")
                 if source != str(feeds[cohort.role(canonical)]):
                     raise ValueError(f"NuGet obtained {name} from a different source")
-                if (
-                    not store.resolve().is_relative_to(cache.resolve())
-                    or candidate.is_symlink()
-                    or compatibility().file_hash(candidate) != records[canonical]["upload_archive_sha256"]
-                ):
+                if compatibility().file_hash(candidate) != records[canonical]["upload_archive_sha256"]:
                     raise ValueError(f"NuGet restored an unverified archive for {canonical}")
             elif name.casefold() in {item.casefold() for item in SDK_PACKS}:
                 if number != "11.0.0":

@@ -63,7 +63,9 @@ class Cohort:
             for name, pin in sorted(manifest["consumerDependencies"].items()):
                 if name == self.target:
                     raise ValueError("The target cannot also be its own fixture root")
-                dependency_module, resolved, origin = self.resolve_pin(name, pin)
+                dependency_module, resolved, origin = self.resolve_pin(
+                    name, pin, self.number, self.nodes[self.target][2]
+                )
                 self.visit(name, dependency_module, resolved, origin)
                 self.roots.append(dict(id=name, version=resolved, module=dependency_module))
             self.external_roots = external_pins(manifest["consumerExternalDependencies"])
@@ -76,7 +78,10 @@ class Cohort:
             expected = f"packaging/orm/{identity}.json"
             if spec.get("package_manifest") != expected:
                 raise ValueError(f"Missing registered package manifest for {module}")
-            document = read_json(self.root / expected)
+            path = self.root / expected
+            if path.is_symlink() or not path.resolve().is_relative_to(self.root.resolve()):
+                raise ValueError(f"Manifest must be a repository-owned file: {expected}")
+            document = read_json(path)
             if document.get("id") != identity or document.get("module") != module:
                 raise ValueError(f"Manifest identity differs from {module}/{identity}")
             for field in (
@@ -92,14 +97,14 @@ class Cohort:
             self.manifests[module] = document
         return self.manifests[module]
 
-    def resolve_pin(self, identity, pin):
+    def resolve_pin(self, identity, pin, parent_version, parent_origin):
         if not isinstance(pin, dict) or set(pin) != {"module", "version"}:
             raise ValueError(f"Invalid owned pin for {identity}")
         module = pin["module"]
         if self.catalog.packages.get(module) != identity:
             raise ValueError(f"Unregistered owned identity or module for {identity}")
         if pin["version"] == "candidate":
-            return module, self.number, "published" if self.published else "candidate"
+            return module, parent_version, parent_origin
         return module, version(pin["version"]), "published"
 
     def visit(self, identity, module, number, origin):
@@ -112,7 +117,7 @@ class Cohort:
             return
         self.active.append(identity)
         for name, pin in sorted(self.manifest(module)["ownedDependencies"].items()):
-            self.visit(name, *self.resolve_pin(name, pin))
+            self.visit(name, *self.resolve_pin(name, pin, number, origin))
         self.active.pop()
         self.nodes[identity] = selection
         self.order.append(identity)
