@@ -27,6 +27,8 @@ def check_collections(run, directory, family):
     actual = run((directory / ("rows-" + family + ".sql")).read_text())
     assert actual == ["u\tf\tt\tf\tf\tt\tu\tt\tt\tt\tt\tt\tt\tf\tt\tf\tu"], (family, actual)
     setup = ("USE mysql; " if family in {"MySql", "MariaDb"} else "") + TABLES
+    declared = run((directory / ("declared-set-" + family + ".sql")).read_text())[0]
+    assert sorted(json.loads(declared)) == [[17], [18]], (family, declared)
     queries = (directory / ("collection-" + family + ".sql")).read_text()
     rows = run(setup + queries)
     parents = [(int(key),json.loads(cells)) for key,cells in (row.split("\t",1) for row in rows[:3])]

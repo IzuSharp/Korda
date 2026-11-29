@@ -9,9 +9,7 @@ internal static class MultisetQueryWriter
     internal static void Write(NestedMultisetNode node, ISqlWriter writer)
     {
         var query = node.Query;
-        QueryNode first = query;
-        while (first is SetNode set) first = set.Left;
-        var items = ((SelectNode)first).Projection;
+        var items = SqlSemanticBuilder.QueryOutputs(query);
         if (node.Shape.JsonMembers.Length != items.Length)
             throw Error("KORM-NESTED-001", "collection.shape", "The source projection and logical collection shape have different arity.");
         if (node.Ordered && node.Order.IsEmpty)
