@@ -6,6 +6,11 @@ internal static class ExpansionSqlWriter
 {
     internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence, DialectCapabilitySet capabilities)
     {
+        if (node is SetNode set)
+        {
+            CompoundQueryWriter.Write(set, writer);
+            return true;
+        }
         if (node is SqlFragmentNode fragment)
         {
             SqlFragmentWriter.Write(fragment, writer);
