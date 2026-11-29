@@ -4,6 +4,15 @@ namespace Korda.Orm;
 
 public static partial class Sql
 {
+    /// <summary>Comments on the fully qualified identity of a directly declared physical table column.</summary>
+    [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+    public static DdlBuilder<D.Comment, D.CommentTarget> CommentOnColumn(IField column)
+    {
+        if (column is not IFieldPayload { PhysicalColumnOwner: { } owner, Node: ColumnNode { Name.Segments: [var name] } })
+            throw new KordaOrmException("KORM-SCOPE-001", "CommentOnColumn", "The field requires an unaliased physical table owner.");
+        return CommentOnColumn(new SqlName(owner.Segments.Add(name)));
+    }
+
     /// <summary>Drops the supplied qualified type identities in order.</summary>
     public static DdlBuilder<D.Drop, D.Type> DropType(IEnumerable<SqlName> types) =>
         DdlOperations.DropTypeList(types.ToArray(), DdlExistence.Default);

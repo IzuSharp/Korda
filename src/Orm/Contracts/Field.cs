@@ -17,6 +17,7 @@ internal interface IFieldPayload
 {
     SqlNode Node { get; }
     ParameterValues Captured { get; }
+    SqlName? PhysicalColumnOwner { get; }
     IField CaptureInput(object? input, IFieldInputFactory factory);
 }
 
@@ -36,6 +37,8 @@ public sealed class Field<T> : IField, IFieldPayload
     internal ParameterValues Captured { get; }
     SqlNode IFieldPayload.Node => Node;
     ParameterValues IFieldPayload.Captured => Captured;
+    SqlName? IFieldPayload.PhysicalColumnOwner => PhysicalColumnOwner;
+    private SqlName? PhysicalColumnOwner { get; }
 
     // Explicitly erased builder inputs still dispatch through their declared closed carrier.
     IField IFieldPayload.CaptureInput(object? input, IFieldInputFactory factory)
@@ -50,6 +53,8 @@ public sealed class Field<T> : IField, IFieldPayload
         throw new KordaOrmException("KORM-QUERY-002", "MergeValues", "The value does not have the declared column carrier.");
     }
 
-    internal Field(SqlType<T> type, SqlNode node, ParameterValues captured) =>
-        (Type, Node, Captured) = (type, node, captured);
+    internal Field(SqlType<T> type, SqlNode node, ParameterValues captured) : this(type, node, captured, null) { }
+
+    internal Field(SqlType<T> type, SqlNode node, ParameterValues captured, SqlName? physicalColumnOwner) =>
+        (Type, Node, Captured, PhysicalColumnOwner) = (type, node, captured, physicalColumnOwner);
 }

@@ -48,6 +48,18 @@ internal static class Program
         Reject(() => index.On(book, id).Include(book.As("other").Column("Price", SqlTypes.NullableInt64)));
         Check(Sql.DropIndexIfExists("ix").On(N("Book")).Cascade().ToCommand().Node.Actions is [DropObject { OnTable: not null, Dependencies: DdlDependencyMode.Cascade }], "Drop index qualification");
 
+        var firstSchema = Table.Define(new(["lib_a", "books"]));
+        var secondSchema = Table.Define(new(["lib_b", "books"]));
+        var firstId = firstSchema.Column("id", SqlTypes.Int64);
+        var originalNode = firstId.Node;
+        Check(Sql.CommentOnColumn(firstId).Remove().ToCommand().Node.Name!.Segments.SequenceEqual(["lib_a", "books", "id"]) &&
+            Sql.CommentOnColumn(secondSchema.Column("id", SqlTypes.Int64)).Remove().ToCommand().Node.Name!.Segments
+                .SequenceEqual(["lib_b", "books", "id"]) && ReferenceEquals(firstId.Node, originalNode),
+            "Physical owner metadata preserves schema ambiguity and field identity.");
+        Reject(() => Sql.CommentOnColumn(firstSchema.As("b").Column("id", SqlTypes.Int64)), "KORM-SCOPE-001");
+        Reject(() => Sql.CommentOnColumn(Sql.Literal(1L)), "KORM-SCOPE-001");
+        var derived = Sql.Select(firstId).From(firstSchema).AsTable("derived");
+        Reject(() => Sql.CommentOnColumn(derived.Column(derived.Shape.Columns[0].Alias, SqlTypes.Int64)), "KORM-SCOPE-001");
         var extra = Sql.Column(N("extra"), SqlTypes.Int64);
         SqlTableElement key = Sql.PrimaryKey(N("extra"));
         var typedAlter = Sql.AlterTable(book);

@@ -61,5 +61,6 @@ public sealed class Table : TableLike
     public Field<T> Column<T>(string name, SqlType<T> type) => Column(name, type, null);
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<T> Column<T>(string name, SqlType<T> type, string? conversionId) =>
-        new(type, new ColumnNode(Id, new SqlName([name]), type.Descriptor, conversionId), Captured);
+        new(type, new ColumnNode(Id, new SqlName([name]), type.Descriptor, conversionId), Captured,
+            Node.Alias is null ? Node.Name : null);
 }
