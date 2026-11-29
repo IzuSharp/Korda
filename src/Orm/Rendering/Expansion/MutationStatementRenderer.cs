@@ -27,6 +27,7 @@ internal static class MutationStatementRenderer
             writer.Write(" ");
         }
         bool mysql = writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+        bool boundedKeys = MutationTail.KeySelection(command, writer.Profile);
         if (command is UpdateNode assign)
         {
             writer.Write("UPDATE "); writer.Visit(target, 0);
@@ -35,7 +36,7 @@ internal static class MutationStatementRenderer
             UpdateAssignmentRenderer.Write(assign, writer);
             if (!mysql && !sources.IsEmpty) { writer.Write(" FROM "); Relations(sources, ", "); }
         }
-        else if (mysql && !sources.IsEmpty)
+        else if (mysql && !sources.IsEmpty && !boundedKeys)
         {
             writer.Write("DELETE "); writer.Write(writer.Quote(new([target.Alias ?? target.Name.Segments[^1]])));
             writer.Write(" FROM "); writer.Visit(target, 0);
@@ -44,9 +45,22 @@ internal static class MutationStatementRenderer
         else
         {
             writer.Write("DELETE FROM "); writer.Visit(target, 0);
-            if (!sources.IsEmpty) { writer.Write(" USING "); Relations(sources, ", "); }
+            if (!sources.IsEmpty && !boundedKeys) { writer.Write(" USING "); Relations(sources, ", "); }
         }
-        if (where is not null) { writer.Write(" WHERE "); writer.Visit(where, 0); }
+        if (boundedKeys)
+        {
+            writer.Write(" WHERE ");
+            MutationTailRenderer.KeyPredicate(command, target, sources, where, writer);
+            // The keyset chooses target rows. The outer UPDATE predicate also selects the
+            // matching FROM row used by the assignment and preserves upstream occurrence order.
+            if (command is UpdateNode && where is not null) { writer.Write(" AND ("); writer.Visit(where, 0); writer.Write(")"); }
+        }
+        else
+        {
+            if (where is not null) { writer.Write(" WHERE "); writer.Visit(where, 0); }
+            var (order, limit) = MutationTail.Get(command);
+            MutationTailRenderer.Tail(order, limit, writer);
+        }
         if (DmlValidator.Returning(command) is { } returning)
         {
             writer.Write(" RETURNING ");

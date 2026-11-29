@@ -3469,6 +3469,46 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.StoreQuery.addValue.71c41285bcc443a166d83b7c",
+      "DeclaringType": "org.jooq.StoreQuery",
+      "File": "jOOQ/src/main/java/org/jooq/StoreQuery.java",
+      "Signature": "<T> void addValue(Field<T> field, Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Ordered store assignments; actual target selects INSERT or UPDATE semantics."
+    },
+    {
+      "Id": "org.jooq.StoreQuery.addValue.d54ec088939680e5429e263e",
+      "DeclaringType": "org.jooq.StoreQuery",
+      "File": "jOOQ/src/main/java/org/jooq/StoreQuery.java",
+      "Signature": "<T> void addValue(Field<T> field, T value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Ordered store assignments; actual target selects INSERT or UPDATE semantics."
+    },
+    {
+      "Id": "org.jooq.StoreQuery.addValues.52c0b58c4d2caeb889dd3e2b",
+      "DeclaringType": "org.jooq.StoreQuery",
+      "File": "jOOQ/src/main/java/org/jooq/StoreQuery.java",
+      "Signature": "void addValues(Map<?, ?> map)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Ordered store assignments; actual target selects INSERT or UPDATE semantics."
+    },
+    {
+      "Id": "org.jooq.StoreQuery.setRecord.d05fe1c07fdce0e0bb5002a8",
+      "DeclaringType": "org.jooq.StoreQuery",
+      "File": "jOOQ/src/main/java/org/jooq/StoreQuery.java",
+      "Signature": "void setRecord(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Ordered store assignments; actual target selects INSERT or UPDATE semantics."
+    },
+    {
       "Id": "org.jooq.impl.DSL.excluded.5901abc9be6798e1176cf67e",
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
@@ -3721,6 +3761,296 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.impl.QOM.Excluded.$field.37df79a8dbc763158e66abab",
+      "DeclaringType": "org.jooq.impl.QOM.Excluded",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Excluded.$field.c32799f070e365402d6b70b3",
+      "DeclaringType": "org.jooq.impl.QOM.Excluded",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Excluded<T> $field(Field<T> newField)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$columns.0bbb3a80041241963e5dbac3",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<?>> $columns()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$columns.a1d97697c12b444458063f5f",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Insert<?> $columns(Collection<? extends Field<?>> columns)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$defaultValues.0220e5976b13ce61b95b5644",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $defaultValues()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$defaultValues.0be34cb8dcf29cd65b269c52",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Insert<?> $defaultValues(boolean defaultValues)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$into.2afe939b58ede1c8c4ee3e06",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<R> $into()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$into.ec9f30bd3329a249e01dc37c",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Insert<?> $into(Table<?> into)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$onConflict.0e768430f115ffeefdf2f527",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<?>> $onConflict()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$onConflict.81d55f8517d785156bf6a23d",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Insert<?> $onConflict(Collection<? extends Field<?>> onConflictFields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$onConflictWhere.807f5a0d52c77fe8e6adb9ee",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Insert<?> $onConflictWhere(Condition where)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$onConflictWhere.d6c1c0a2197066a166f7b38a",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $onConflictWhere()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$onDuplicateKeyIgnore.972b85fd9b151486d08c03b7",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Insert<?> $onDuplicateKeyIgnore(boolean onDuplicateKeyIgnore)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$onDuplicateKeyIgnore.a542ec2b3f9786216240b03f",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $onDuplicateKeyIgnore()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$onDuplicateKeyUpdate.03b3e06ac97cf5c7d7daee99",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $onDuplicateKeyUpdate()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$onDuplicateKeyUpdate.27ff53c06dc0dbc6505eb3a9",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Insert<?> $onDuplicateKeyUpdate(boolean onDuplicateKeyUpdate)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$select.b7c496ec54829d3eb2704cac",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Select<?> $select()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$select.ded5213e0f7f71e192d5d4c4",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Insert<?> $select(Select<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$updateSet.4be94396333d7e6c56bfd334",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableMap<? extends FieldOrRow, ? extends FieldOrRowOrSelect> $updateSet()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$updateSet.f07ab137854021e95caa2238",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Insert<?> $updateSet(Map<? extends FieldOrRow, ? extends FieldOrRowOrSelect> updateSet)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$updateWhere.300eb14ffe31e94a04fa8ee2",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Insert<?> $updateWhere(Condition where)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$updateWhere.a1a355ad6ef46d1c70ec593e",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $updateWhere()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$values.2da01a09050bd0b14f83a52a",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Row> $values()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$values.a327967d0afc455f345e91c3",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Insert<?> $values(Collection<? extends Row> values)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Insert.$with.809dde6be98b0306d26deb69",
+      "DeclaringType": "org.jooq.impl.QOM.Insert",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "With $with()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.InsertReturning.$insert.2a5be295ab769c8ad1343947",
+      "DeclaringType": "org.jooq.impl.QOM.InsertReturning",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Insert<?> $insert()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.InsertReturning.$insert.ccb5d60161b7a1d634b7badf",
+      "DeclaringType": "org.jooq.impl.QOM.InsertReturning",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "InsertReturning<R> $insert(Insert<?> insert)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.InsertReturning.$returning.65a3ef414b5ef774f5979b11",
+      "DeclaringType": "org.jooq.impl.QOM.InsertReturning",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "InsertReturning<?> $returning(Collection<? extends SelectFieldOrAsterisk> returning)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.InsertReturning.$returning.9e04ba2a02749e5a4f32198d",
+      "DeclaringType": "org.jooq.impl.QOM.InsertReturning",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends SelectFieldOrAsterisk> $returning()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
       "Id": "org.jooq.util.mysql.MySQLDSL.values.a2ae31df4c3b0dbca0a85dbf",
       "DeclaringType": "org.jooq.util.mysql.MySQLDSL",
       "File": "jOOQ/src/main/java/org/jooq/util/mysql/MySQLDSL.java",
@@ -3732,12 +4062,977 @@
   ],
   "SourceEntries": [
     {
+      "Id": "public-type.Insert",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Insert.java",
+      "Symbol": "org.jooq.Insert",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DMLQuery<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertFinalStep.java",
+      "Symbol": "org.jooq.InsertFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Insert<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertOnConflictConditionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertOnConflictConditionStep.java",
+      "Symbol": "org.jooq.InsertOnConflictConditionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "InsertReturningStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertOnConflictDoUpdateStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertOnConflictDoUpdateStep.java",
+      "Symbol": "org.jooq.InsertOnConflictDoUpdateStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertOnConflictWhereIndexPredicateStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertOnConflictWhereIndexPredicateStep.java",
+      "Symbol": "org.jooq.InsertOnConflictWhereIndexPredicateStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "InsertOnConflictDoUpdateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertOnConflictWhereStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertOnConflictWhereStep.java",
+      "Symbol": "org.jooq.InsertOnConflictWhereStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "InsertReturningStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertOnDuplicateSetMoreStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertOnDuplicateSetMoreStep.java",
+      "Symbol": "org.jooq.InsertOnDuplicateSetMoreStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateSetStep<R>",
+        "InsertOnConflictWhereStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertOnDuplicateSetStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertOnDuplicateSetStep.java",
+      "Symbol": "org.jooq.InsertOnDuplicateSetStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertOnDuplicateStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertOnDuplicateStep.java",
+      "Symbol": "org.jooq.InsertOnDuplicateStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "InsertReturningStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertQuery",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertQuery.java",
+      "Symbol": "org.jooq.InsertQuery",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A04",
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "StoreQuery<R>",
+        "Insert<R>",
+        "ConditionProvider"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertResultStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertResultStep.java",
+      "Symbol": "org.jooq.InsertResultStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "ResultQuery<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertSetMoreStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertSetMoreStep.java",
+      "Symbol": "org.jooq.InsertSetMoreStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertSetStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertSetStep.java",
+      "Symbol": "org.jooq.InsertSetStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep1",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep1.java",
+      "Symbol": "org.jooq.InsertValuesStep1",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep10",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep10.java",
+      "Symbol": "org.jooq.InsertValuesStep10",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep11",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep11.java",
+      "Symbol": "org.jooq.InsertValuesStep11",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep12",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep12.java",
+      "Symbol": "org.jooq.InsertValuesStep12",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep13",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep13.java",
+      "Symbol": "org.jooq.InsertValuesStep13",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep14",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep14.java",
+      "Symbol": "org.jooq.InsertValuesStep14",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep15",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep15.java",
+      "Symbol": "org.jooq.InsertValuesStep15",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep16",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep16.java",
+      "Symbol": "org.jooq.InsertValuesStep16",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep17",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep17.java",
+      "Symbol": "org.jooq.InsertValuesStep17",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep18",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep18.java",
+      "Symbol": "org.jooq.InsertValuesStep18",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep19",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep19.java",
+      "Symbol": "org.jooq.InsertValuesStep19",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep2",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep2.java",
+      "Symbol": "org.jooq.InsertValuesStep2",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep20",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep20.java",
+      "Symbol": "org.jooq.InsertValuesStep20",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep21",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep21.java",
+      "Symbol": "org.jooq.InsertValuesStep21",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep22",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep22.java",
+      "Symbol": "org.jooq.InsertValuesStep22",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep3",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep3.java",
+      "Symbol": "org.jooq.InsertValuesStep3",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep4",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep4.java",
+      "Symbol": "org.jooq.InsertValuesStep4",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep5",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep5.java",
+      "Symbol": "org.jooq.InsertValuesStep5",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep6",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep6.java",
+      "Symbol": "org.jooq.InsertValuesStep6",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep7",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep7.java",
+      "Symbol": "org.jooq.InsertValuesStep7",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep8",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep8.java",
+      "Symbol": "org.jooq.InsertValuesStep8",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStep9",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStep9.java",
+      "Symbol": "org.jooq.InsertValuesStep9",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertValuesStepN",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertValuesStepN.java",
+      "Symbol": "org.jooq.InsertValuesStepN",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M05",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "InsertOnDuplicateStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "qom.Excluded",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Excluded",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UOperator1<Field<T>, Excluded<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Insert",
@@ -3745,7 +5040,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Insert",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "org.jooq.DMLQuery<R>"
+      ]
     },
     {
       "Id": "qom.InsertReturning",
@@ -3753,7 +5054,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.InsertReturning",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends org.jooq.Record"
+      ],
+      "SuperTypes": [
+        "org.jooq.ResultQuery<R>"
+      ]
     },
     {
       "Id": "renderer.AbstractDMLQueryAsResultQuery",

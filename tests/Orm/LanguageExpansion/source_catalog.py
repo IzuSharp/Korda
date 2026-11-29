@@ -53,6 +53,23 @@ def ordered_ids(rows, key):
     return set(ids)
 
 
+def public_method_key(method):
+    required = {"Assembly", "DeclaringType", "MethodName", "GenericArity", "Parameters", "ReturnType"}
+    require(set(method) == required, "Incomplete C# method identity")
+    for key in ("Assembly", "DeclaringType", "MethodName", "ReturnType"):
+        require(isinstance(method[key], str) and method[key], f"Missing C# metadata {key}")
+    require(type(method["GenericArity"]) is int and method["GenericArity"] >= 0, "Invalid C# generic arity")
+    require(isinstance(method["Parameters"], list), "Invalid C# parameters")
+    for parameter in method["Parameters"]:
+        require(set(parameter) == {"Name", "Type", "RefKind", "Params", "Optional"} and
+                isinstance(parameter["Name"], str) and parameter["Name"] and
+                isinstance(parameter["Type"], str) and parameter["Type"] and
+                parameter["RefKind"] in {"none", "in", "out", "ref", "ref-readonly"} and
+                type(parameter["Params"]) is bool and type(parameter["Optional"]) is bool, "Invalid C# parameter metadata")
+    return (method["Assembly"], method["DeclaringType"], method["MethodName"], method["GenericArity"],
+            tuple((p["Type"], p["RefKind"]) for p in method["Parameters"]), method["ReturnType"])
+
+
 def verify(root=ROOT):
     manifest, _ = read(root / "catalog.json")
     keys(manifest, "FormatVersion", "Kind", "ContractVersion", "RulesVersion", "Upstream", "Files")
@@ -68,9 +85,13 @@ def verify(root=ROOT):
     signatures = set()
     sources = set()
     boundaries = set()
+    helper_ids = set()
+    qom_edges = set()
+    public_types = set()
     renderer_files = set()
     counts = Counter()
     operations = set()
+    operation_methods = {}
     states = Counter()
     for entry in files:
         keys(entry, "Path", "Sha256")
@@ -94,23 +115,37 @@ def verify(root=ROOT):
                 require(state != "Unsupported" or row["ReasonId"], f"Missing capability restriction in {path}")
             pairs = [(r["OperationId"], r["AvailabilityId"]) for r in data["Entries"]]
             require(pairs == sorted(set(pairs)), f"Invalid capability order or duplicate in {path}")
-            require(all(op in operations for op, _ in pairs), f"Unknown capability operation in {path}")
+            require({op for op, _ in pairs} == operations, f"Missing or unknown capability operation in {path}")
             continue
         keys(data, "FormatVersion", "FamilyId", "Operations", "Signatures", "SourceEntries")
         require(data["FamilyId"] == path.stem, f"Misplaced family {path.stem}")
         local_ops = ordered_ids(data["Operations"], "OperationId")
         require(operations.isdisjoint(local_ops), "Operation ID reused across families")
         operations.update(local_ops)
+        for operation in data["Operations"]:
+            op = operation["OperationId"]
+            methods = {public_method_key(m): m for m in operation["CSharpMethods"]}
+            require(len(methods) == len(operation["CSharpMethods"]), f"Duplicate C# method identity on {op}")
+            operation_methods[op] = methods
         ordered_ids(data["Signatures"], "Id")
         for row in data["Signatures"]:
-            keys(row, "Id", "DeclaringType", "File", "Signature", "OperationId", "CSharpMethods", "Disposition")
+            reason = ["DispositionReason"] if "DispositionReason" in row else []
+            keys(row, "Id", "DeclaringType", "File", "Signature", "OperationId", "CSharpMethods", "Disposition", *reason)
+            if reason:
+                require(isinstance(row["DispositionReason"], str) and row["DispositionReason"].strip(),
+                        f"Missing disposition rationale in {path}")
             digest = sha256(row["Signature"].encode()).hexdigest()[:24]
             owner = row["DeclaringType"]
             identity = row["Id"]
             require(identity.startswith(owner + ".") and identity.endswith("." + digest), f"Signature identity mismatch {identity}")
-            require(row["File"] == "jOOQ/src/main/java/" + owner.replace(".", "/") + ".java", f"Wrong declaring file {identity}")
+            file_owner = "org.jooq.impl.QOM" if owner.startswith("org.jooq.impl.QOM.") else owner
+            require(row["File"] == "jOOQ/src/main/java/" + file_owner.replace(".", "/") + ".java", f"Wrong declaring file {identity}")
             require(identity not in signatures and row["Disposition"] in DISPOSITIONS, f"Invalid signature row {identity}")
             require(row["OperationId"] is None or row["OperationId"] in local_ops, f"Unresolved operation on {identity}")
+            for method in row["CSharpMethods"]:
+                op = row["OperationId"]
+                require(op and operation_methods[op].get(public_method_key(method)) == method,
+                        f"Source method metadata differs from owning operation on {identity}")
             if row["Disposition"] in {"accepted", "alias"}:
                 require(row["OperationId"] and row["CSharpMethods"], f"Missing public binding on {identity}")
             if path.stem in {"X02", "X03", "X04"}:
@@ -139,7 +174,25 @@ def verify(root=ROOT):
                     require("provider geometry/geography codec" in row["Prerequisites"], f"Missing spatial codec prerequisite: {row['Id']}")
                 boundaries.add(row["Id"])
                 continue
-            keys(row, "Id", "Kind", "File", "Symbol", "Disposition", "RelatedFamilies")
+            base_keys = ("Id", "Kind", "File", "Symbol", "Disposition", "RelatedFamilies")
+            if row["Kind"] == "public-type":
+                shape_keys = ["DeclarationKind", "TypeParameters", "SuperTypes", "EnumConstants", "AnnotationMembers"]
+                keys(row, *base_keys, *shape_keys)
+                require(row["Id"] == "public-type." + row["Symbol"].removeprefix("org.jooq.") and
+                        row["Disposition"] in DISPOSITIONS and all(f in FAMILIES for f in row["RelatedFamilies"]),
+                        f"Invalid public type {row['Id']}")
+                public_types.add(json.dumps([row["Symbol"], *(row[k] for k in shape_keys)], separators=(",", ":"), ensure_ascii=False))
+                continue
+            if row["Kind"] in {"qom", "qom-helper"}:
+                keys(row, *base_keys, "TypeParameters", "SuperTypes")
+                qom_edges.add(json.dumps([row["Symbol"], row["TypeParameters"], row["SuperTypes"]], separators=(",", ":"), ensure_ascii=False))
+                if row["Kind"] == "qom-helper":
+                    require(row["Id"] not in helper_ids and row["Id"].startswith("qom-helper.") and
+                            row["Disposition"] == "required-planned" and path.stem == "A00", f"Invalid QOM helper {row['Id']}")
+                    helper_ids.add(row["Id"])
+                    continue
+            else:
+                keys(row, *base_keys)
             require(row["Id"] not in sources and row["Disposition"] in DISPOSITIONS, f"Invalid source row {row['Id']}")
             require(all(f in FAMILIES for f in row["RelatedFamilies"]), f"Unknown related family in {row['Id']}")
             sources.add(row["Id"])
@@ -151,8 +204,11 @@ def verify(root=ROOT):
     # Counts alone cannot detect replacing a method overload or renderer by a different one.
     def fingerprint(ids):
         return sha256(("\n".join(sorted(ids)) + "\n").encode()).hexdigest()
-    require(fingerprint(signatures) == "098ce0d834766f801ec4801b3e386a61c22ca06296ac836833f9c3acb8c71ac3", "Full-signature set differs from the pinned javac inventory")
+    require(fingerprint(signatures) == "791a2713532db27232ddfc9677d64576c03bb64443a3d9ef2a6ecde992e061c0", "Full-signature set differs from the pinned javac inventory")
     require(fingerprint(sources) == "df173b3c262eaedd9f1c5078eadddc6252c187df8f311afb3c7a3a951f1f613e", "QOM, renderer or excluded-file set differs from the source audit")
+    require(fingerprint(helper_ids) == "72a08e3bb0349fa3a156edbab719e6cb5ef5b6f32230c1b4ce59b2bf40f0513e", "Missing or extra QOM helper")
+    require(fingerprint(qom_edges) == "9b580a523d3511f86a886ac900b8123487607884545d1860e871f827d6a3019c", "QOM declaration or inherited operand metadata changed")
+    require(fingerprint(public_types) == "104267e79d4eb473e61bf9125864245e005856a8bb4009e3bece6821a2788414", "Public type, enum or inheritance metadata changed")
     require(fingerprint(boundaries) == "d543b9d4486a6722fa6d62a12786eef73f6856d8922748bdcef3bcd70010f772",
             "Documented edition, grammar or service boundary is missing or extra")
     return states

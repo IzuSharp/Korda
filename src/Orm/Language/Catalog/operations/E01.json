@@ -7826,6 +7826,49 @@
       ]
     },
     {
+      "OperationId": "arithmetic.unaryPlus",
+      "FamilyId": "E01",
+      "NodeKind": "Operand",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Field -> same field",
+      "TypeRule": "Preserve the exact operand type and facets.",
+      "NullRule": "Preserve operand nullability.",
+      "ConversionRule": "Preserve the operand conversion.",
+      "ScopeRule": "Preserve operand scope.",
+      "ResultShapeRule": "One field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.UnaryPlus",
+      "Renderer": "Operand renderer",
+      "AvailabilityId": "arithmetic.unaryPlus",
+      "ValidatorIds": [
+        "identity.operand"
+      ],
+      "ValuePolicy": "Retain the existing operand and frozen captures.",
+      "Upstream": "org.jooq.Field.unaryPlus",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UnaryPlus",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-UNARY-IDENTITY"
+      ]
+    },
+    {
       "OperationId": "scalar.abs",
       "FamilyId": "E01",
       "NodeKind": "Function",
@@ -13548,6 +13591,219 @@
       "Fixtures": [
         "SCALAR-CATALOG",
         "SCALAR-E01"
+      ]
+    },
+    {
+      "OperationId": "temporal.trunc",
+      "FamilyId": "E01",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "structuralDatePart"
+      ],
+      "BuilderTransition": "Date or local timestamp plus structural unit -> same SQL type",
+      "TypeRule": "Preserve the exact operand type and facets.",
+      "NullRule": "Preserve operand nullability.",
+      "ConversionRule": "Use neutral temporal result conversion.",
+      "ScopeRule": "Preserve operand scope.",
+      "ResultShapeRule": "One field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.TemporalTrunc",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "temporal.trunc",
+      "ValidatorIds": [
+        "temporal.trunc.unit",
+        "temporal.trunc.type"
+      ],
+      "ValuePolicy": "Capture a raw date once. The date part is a validated structural enum and consumes no parameter.",
+      "Upstream": "org.jooq.impl.DSL.trunc",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Trunc",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Trunc",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TruncNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TruncNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Trunc",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Trunc",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TruncNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TruncNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-TEMPORAL-TRUNC"
       ]
     }
   ],
@@ -28087,8 +28343,25 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Field<T> unaryPlus()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "arithmetic.unaryPlus",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UnaryPlus",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -31808,8 +32081,101 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> trunc(Field<T> date, DatePart part)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.trunc",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Trunc",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TruncNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Trunc",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TruncNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -31999,8 +32365,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Date> trunc(Date date, DatePart part)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.trunc",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Trunc",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TruncNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -32218,8 +32631,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Timestamp> trunc(Timestamp timestamp, DatePart part)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.trunc",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Trunc",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TruncNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -32227,8 +32687,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDateTime> trunc(LocalDateTime timestamp, DatePart part)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.trunc",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Trunc",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateTime",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TruncNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -32278,8 +32785,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDate> trunc(LocalDate date, DatePart part)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "temporal.trunc",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Trunc",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TruncNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -32493,6 +33047,926 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.impl.QOM.Abs.$value.2ccc0e61c3255b37a69e4165",
+      "DeclaringType": "org.jooq.impl.QOM.Abs",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Abs<T> $value(Field<T> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Abs.$value.55b8be2285f05f941597c291",
+      "DeclaringType": "org.jooq.impl.QOM.Abs",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Acos.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Acos",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Acos.$value.d1bffc7374a3e853ac2fed91",
+      "DeclaringType": "org.jooq.impl.QOM.Acos",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Acos $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Acosh.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Acosh",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Acosh.$value.a74538b7d20d0c4ddf7122dd",
+      "DeclaringType": "org.jooq.impl.QOM.Acosh",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Acosh $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Acot.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Acot",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Acot.$value.f808be7869750285a5faba42",
+      "DeclaringType": "org.jooq.impl.QOM.Acot",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Acot $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Acoth.$value.2437ca8d3a1baf042f0586b9",
+      "DeclaringType": "org.jooq.impl.QOM.Acoth",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Acoth $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Acoth.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Acoth",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Asin.$value.2532aa65147ea2d0afb751e1",
+      "DeclaringType": "org.jooq.impl.QOM.Asin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Asin $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Asin.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Asin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Asinh.$value.22b16c67ed96aaf87055528a",
+      "DeclaringType": "org.jooq.impl.QOM.Asinh",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Asinh $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Asinh.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Asinh",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Atan.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Atan",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Atan.$value.bb5e4966f0544b87060171aa",
+      "DeclaringType": "org.jooq.impl.QOM.Atan",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Atan $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Atan2.$x.2a6af77cc9afeea4751519be",
+      "DeclaringType": "org.jooq.impl.QOM.Atan2",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Atan2 $x(Field<? extends Number> newX)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Atan2.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.Atan2",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Atan2.$y.13a2e9b76d7d3bb4a7576cb2",
+      "DeclaringType": "org.jooq.impl.QOM.Atan2",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Atan2 $y(Field<? extends Number> newY)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Atan2.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.Atan2",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Atanh.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Atanh",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Atanh.$value.a3f1600d899b837d975a6940",
+      "DeclaringType": "org.jooq.impl.QOM.Atanh",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Atanh $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Cbrt.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Cbrt",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Cbrt.$value.7f8249ab83f526f0ff8aedea",
+      "DeclaringType": "org.jooq.impl.QOM.Cbrt",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Cbrt $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Ceil.$value.1fb1d3fa3f7cab04ad90b584",
+      "DeclaringType": "org.jooq.impl.QOM.Ceil",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Ceil<T> $value(Field<T> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Ceil.$value.55b8be2285f05f941597c291",
+      "DeclaringType": "org.jooq.impl.QOM.Ceil",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Cos.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Cos",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Cos.$value.6f9044f251d2b48d9016ba8e",
+      "DeclaringType": "org.jooq.impl.QOM.Cos",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Cos $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Cosh.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Cosh",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Cosh.$value.c37798a70d5399cd9cdee81d",
+      "DeclaringType": "org.jooq.impl.QOM.Cosh",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Cosh $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Cot.$value.2ed4d57b6d92057e926ae707",
+      "DeclaringType": "org.jooq.impl.QOM.Cot",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Cot $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Cot.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Cot",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Coth.$value.375a7502d325bd7c0e4decf4",
+      "DeclaringType": "org.jooq.impl.QOM.Coth",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Coth $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Coth.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Coth",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Degrees.$radians.0fd333fa17d04aa58ccf6233",
+      "DeclaringType": "org.jooq.impl.QOM.Degrees",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $radians()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Degrees.$radians.a3fd596a94e03b4d5ef9ce73",
+      "DeclaringType": "org.jooq.impl.QOM.Degrees",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Degrees $radians(Field<? extends Number> newRadians)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Exp.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Exp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Exp.$value.ebe3a23420876dac2b8ef1bd",
+      "DeclaringType": "org.jooq.impl.QOM.Exp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Exp $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Floor.$value.55b8be2285f05f941597c291",
+      "DeclaringType": "org.jooq.impl.QOM.Floor",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Floor.$value.c33dc0810a926f99395dfc81",
+      "DeclaringType": "org.jooq.impl.QOM.Floor",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Floor<T> $value(Field<T> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Ln.$value.121af1cd4e30ac265f923001",
+      "DeclaringType": "org.jooq.impl.QOM.Ln",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Ln $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Ln.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Ln",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Log.$base.cab4a9b0c296a1aeef21b2b5",
+      "DeclaringType": "org.jooq.impl.QOM.Log",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $base()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Log.$base.eee31f42e8c32c2bf645b417",
+      "DeclaringType": "org.jooq.impl.QOM.Log",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Log $base(Field<? extends Number> newBase)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Log.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Log",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Log.$value.e7ff0a38422294ef7cb4b822",
+      "DeclaringType": "org.jooq.impl.QOM.Log",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Log $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Log10.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Log10",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Log10.$value.6b0f82bacfe1c94667a9061b",
+      "DeclaringType": "org.jooq.impl.QOM.Log10",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Log10 $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Mod.$dividend.a7023e5aed0ae283800b9664",
+      "DeclaringType": "org.jooq.impl.QOM.Mod",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $dividend()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Mod.$dividend.c5517a5ee7ee2a946d3c174f",
+      "DeclaringType": "org.jooq.impl.QOM.Mod",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Mod<T> $dividend(Field<T> newDividend)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Mod.$divisor.3d2d11ab7ecd541998d42702",
+      "DeclaringType": "org.jooq.impl.QOM.Mod",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $divisor()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Mod.$divisor.651d2e7687227a4627cd5fd6",
+      "DeclaringType": "org.jooq.impl.QOM.Mod",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Mod<T> $divisor(Field<? extends Number> newDivisor)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Power.$base.4d23c478068539271ffc6730",
+      "DeclaringType": "org.jooq.impl.QOM.Power",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Power $base(Field<? extends Number> newBase)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Power.$base.cab4a9b0c296a1aeef21b2b5",
+      "DeclaringType": "org.jooq.impl.QOM.Power",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $base()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Power.$exponent.6c7bb8862b74f1b35b575b45",
+      "DeclaringType": "org.jooq.impl.QOM.Power",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $exponent()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Power.$exponent.a74bc6165ac8e9e503fe20f5",
+      "DeclaringType": "org.jooq.impl.QOM.Power",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Power $exponent(Field<? extends Number> newExponent)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Radians.$degrees.843d1d9df72db81682ade29f",
+      "DeclaringType": "org.jooq.impl.QOM.Radians",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $degrees()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Radians.$degrees.a8008dc0dc3aca63d05618a6",
+      "DeclaringType": "org.jooq.impl.QOM.Radians",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Radians $degrees(Field<? extends Number> newDegrees)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Root.$degree.4cfe9e0b9e87fc3d1e7607a0",
+      "DeclaringType": "org.jooq.impl.QOM.Root",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $degree()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Root.$degree.9f654c686546a981a533a902",
+      "DeclaringType": "org.jooq.impl.QOM.Root",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Root $degree(Field<? extends Number> newDegree)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Root.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Root",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Root.$value.d3b4e7e2fcab487a6915b852",
+      "DeclaringType": "org.jooq.impl.QOM.Root",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Root $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Round.$decimals.41114889769c1e30add1af51",
+      "DeclaringType": "org.jooq.impl.QOM.Round",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Round<T> $decimals(Field<Integer> newDecimals)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Round.$decimals.82377f904932b56fcf609345",
+      "DeclaringType": "org.jooq.impl.QOM.Round",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<Integer> $decimals()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Round.$value.4a60bc526290449d79007d94",
+      "DeclaringType": "org.jooq.impl.QOM.Round",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Round<T> $value(Field<T> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Round.$value.55b8be2285f05f941597c291",
+      "DeclaringType": "org.jooq.impl.QOM.Round",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Sign.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Sign",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Sign.$value.ea0c7f5ecebbe848d0c9a007",
+      "DeclaringType": "org.jooq.impl.QOM.Sign",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Sign $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Sin.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Sin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Sin.$value.8454083bcb645ddaf0239511",
+      "DeclaringType": "org.jooq.impl.QOM.Sin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Sin $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Sinh.$value.14ff5e6c9fcc4a8b6f294d94",
+      "DeclaringType": "org.jooq.impl.QOM.Sinh",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Sinh $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Sinh.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Sinh",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Sqrt.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Sqrt",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Sqrt.$value.dbac78dd10fff4e1e62bcb30",
+      "DeclaringType": "org.jooq.impl.QOM.Sqrt",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Sqrt $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Square.$value.3fd8e001024c11a54a8eb8cd",
+      "DeclaringType": "org.jooq.impl.QOM.Square",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Square<T> $value(Field<T> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Square.$value.55b8be2285f05f941597c291",
+      "DeclaringType": "org.jooq.impl.QOM.Square",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Tan.$value.0151e8fdcc135fb4d39bcd34",
+      "DeclaringType": "org.jooq.impl.QOM.Tan",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Tan $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Tan.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Tan",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Tanh.$value.4f3e576daf9b8706808e4cff",
+      "DeclaringType": "org.jooq.impl.QOM.Tanh",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Tanh.$value.b423b26a13cf9137fc63de3e",
+      "DeclaringType": "org.jooq.impl.QOM.Tanh",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Tanh $value(Field<? extends Number> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Trunc.$decimals.82377f904932b56fcf609345",
+      "DeclaringType": "org.jooq.impl.QOM.Trunc",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<Integer> $decimals()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Trunc.$decimals.f654e9e26187a35759de9c2c",
+      "DeclaringType": "org.jooq.impl.QOM.Trunc",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Trunc<T> $decimals(Field<Integer> newDecimals)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Trunc.$value.55b8be2285f05f941597c291",
+      "DeclaringType": "org.jooq.impl.QOM.Trunc",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Trunc.$value.fa6fe7283725fffa559bb943",
+      "DeclaringType": "org.jooq.impl.QOM.Trunc",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Trunc<T> $value(Field<T> newValue)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.WidthBucket.$buckets.489017b89b2f7723d4f57d9c",
+      "DeclaringType": "org.jooq.impl.QOM.WidthBucket",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<Integer> $buckets()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.WidthBucket.$buckets.e58c02c6317398a4ee4ed855",
+      "DeclaringType": "org.jooq.impl.QOM.WidthBucket",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "WidthBucket<T> $buckets(Field<Integer> newBuckets)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.WidthBucket.$field.37df79a8dbc763158e66abab",
+      "DeclaringType": "org.jooq.impl.QOM.WidthBucket",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.WidthBucket.$field.8c9fe542355e60e61a7eb1a4",
+      "DeclaringType": "org.jooq.impl.QOM.WidthBucket",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "WidthBucket<T> $field(Field<T> newField)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.WidthBucket.$high.0ce11acbb459b97543c325c4",
+      "DeclaringType": "org.jooq.impl.QOM.WidthBucket",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "WidthBucket<T> $high(Field<T> newHigh)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.WidthBucket.$high.fff43478b5a5c51517df402c",
+      "DeclaringType": "org.jooq.impl.QOM.WidthBucket",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $high()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.WidthBucket.$low.89e98a9ac9dac2c616cc1908",
+      "DeclaringType": "org.jooq.impl.QOM.WidthBucket",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $low()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.WidthBucket.$low.db1b026f659304629c608149",
+      "DeclaringType": "org.jooq.impl.QOM.WidthBucket",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "WidthBucket<T> $low(Field<T> newLow)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
       "Id": "org.jooq.util.cubrid.CUBRIDDSL.decr.4bbd6c92669f83d8a4c316d1",
       "DeclaringType": "org.jooq.util.cubrid.CUBRIDDSL",
       "File": "jOOQ/src/main/java/org/jooq/util/cubrid/CUBRIDDSL.java",
@@ -32584,7 +34058,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Abs",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<T>, Abs<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Acos",
@@ -32592,7 +34074,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Acos",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Acos>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Acosh",
@@ -32600,7 +34088,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Acosh",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Acosh>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Acot",
@@ -32608,7 +34102,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Acot",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Acot>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Acoth",
@@ -32616,7 +34116,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Acoth",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Acoth>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Add",
@@ -32624,7 +34130,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Add",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UCommutativeOperator<Field<T>, Add<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Asin",
@@ -32632,7 +34146,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Asin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Asin>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Asinh",
@@ -32640,7 +34160,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Asinh",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Asinh>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Atan",
@@ -32648,7 +34174,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Atan",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Atan>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Atan2",
@@ -32656,7 +34188,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Atan2",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<? extends Number>, Field<? extends Number>, Atan2>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Atanh",
@@ -32664,7 +34202,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Atanh",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Atanh>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Cbrt",
@@ -32672,7 +34216,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Cbrt",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Cbrt>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Ceil",
@@ -32680,7 +34230,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Ceil",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<T>, Ceil<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Cos",
@@ -32688,7 +34246,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Cos",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Cos>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Cosh",
@@ -32696,7 +34260,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Cosh",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Cosh>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Cot",
@@ -32704,7 +34274,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Cot",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Cot>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Coth",
@@ -32712,7 +34288,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Coth",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Coth>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Degrees",
@@ -32720,7 +34302,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Degrees",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Degrees>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Div",
@@ -32728,7 +34316,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Div",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, Field<T>, Div<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Euler",
@@ -32736,7 +34332,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Euler",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator0<Euler>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Exp",
@@ -32744,7 +34345,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Exp",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Exp>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Floor",
@@ -32752,7 +34359,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Floor",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<T>, Floor<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Ln",
@@ -32760,7 +34375,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Ln",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Ln>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Log",
@@ -32768,7 +34389,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Log",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<? extends Number>, Field<? extends Number>, Log>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Log10",
@@ -32776,7 +34403,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Log10",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Log10>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Mod",
@@ -32784,7 +34417,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Mod",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, Field<? extends Number>, Mod<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Mul",
@@ -32792,7 +34433,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Mul",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UCommutativeOperator<Field<T>, Mul<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Neg",
@@ -32800,7 +34449,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Neg",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "Field<T>",
+        "UOperator1<Field<T>, Neg<T>>"
+      ]
     },
     {
       "Id": "qom.Pi",
@@ -32808,7 +34465,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Pi",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator0<Pi>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Power",
@@ -32816,7 +34478,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Power",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<? extends Number>, Field<? extends Number>, Power>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Radians",
@@ -32824,7 +34492,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Radians",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Radians>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Rand",
@@ -32832,7 +34506,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Rand",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator0<Rand>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Root",
@@ -32840,7 +34519,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Root",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<? extends Number>, Field<? extends Number>, Root>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Round",
@@ -32848,7 +34533,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Round",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, Field<Integer>, Round<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Sign",
@@ -32856,7 +34549,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Sign",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Sign>",
+        "org.jooq.Field<Integer>"
+      ]
     },
     {
       "Id": "qom.Sin",
@@ -32864,7 +34563,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Sin",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Sin>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Sinh",
@@ -32872,7 +34577,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Sinh",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Sinh>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Sqrt",
@@ -32880,7 +34591,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Sqrt",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Sqrt>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Square",
@@ -32888,7 +34605,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Square",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<T>, Square<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Sub",
@@ -32896,7 +34621,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Sub",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, Field<T>, Sub<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.Tan",
@@ -32904,7 +34637,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Tan",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Tan>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Tanh",
@@ -32912,7 +34651,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Tanh",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<? extends Number>, Tanh>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Tau",
@@ -32920,7 +34665,12 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Tau",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator0<Tau>",
+        "org.jooq.Field<BigDecimal>"
+      ]
     },
     {
       "Id": "qom.Trunc",
@@ -32928,7 +34678,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Trunc",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<T>, Field<Integer>, Trunc<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "qom.WidthBucket",
@@ -32936,7 +34694,15 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.WidthBucket",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator4<Field<T>, Field<T>, Field<T>, Field<Integer>, WidthBucket<T>>",
+        "org.jooq.Field<T>"
+      ]
     },
     {
       "Id": "renderer.Abs",

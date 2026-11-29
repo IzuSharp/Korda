@@ -4682,16 +4682,791 @@
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.With.$commonTableExpressions.54fe0496e7308acb4d59be2e",
+      "DeclaringType": "org.jooq.impl.QOM.With",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends CommonTableExpression<?>> $commonTableExpressions()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.With.$commonTableExpressions.e77fa70e3e227bc54b0c21f8",
+      "DeclaringType": "org.jooq.impl.QOM.With",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "With $commonTableExpressions(UnmodifiableList<? extends CommonTableExpression<?>> commonTableExpressions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.With.$recursive.669cb799d892ecebd6740a13",
+      "DeclaringType": "org.jooq.impl.QOM.With",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "With $recursive(boolean recursive)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.With.$recursive.c8fddc6927fb5b171e5a2005",
+      "DeclaringType": "org.jooq.impl.QOM.With",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $recursive()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.CommonTableExpression",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CommonTableExpression.java",
+      "Symbol": "org.jooq.CommonTableExpression",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "N01",
+        "N04",
+        "Q02",
+        "Q03",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Table<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList.java",
+      "Symbol": "org.jooq.DerivedColumnList",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList1",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList1.java",
+      "Symbol": "org.jooq.DerivedColumnList1",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList10",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList10.java",
+      "Symbol": "org.jooq.DerivedColumnList10",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList11",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList11.java",
+      "Symbol": "org.jooq.DerivedColumnList11",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList12",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList12.java",
+      "Symbol": "org.jooq.DerivedColumnList12",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList13",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList13.java",
+      "Symbol": "org.jooq.DerivedColumnList13",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList14",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList14.java",
+      "Symbol": "org.jooq.DerivedColumnList14",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList15",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList15.java",
+      "Symbol": "org.jooq.DerivedColumnList15",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList16",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList16.java",
+      "Symbol": "org.jooq.DerivedColumnList16",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList17",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList17.java",
+      "Symbol": "org.jooq.DerivedColumnList17",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList18",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList18.java",
+      "Symbol": "org.jooq.DerivedColumnList18",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList19",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList19.java",
+      "Symbol": "org.jooq.DerivedColumnList19",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList2",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList2.java",
+      "Symbol": "org.jooq.DerivedColumnList2",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList20",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList20.java",
+      "Symbol": "org.jooq.DerivedColumnList20",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList21",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList21.java",
+      "Symbol": "org.jooq.DerivedColumnList21",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList22",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList22.java",
+      "Symbol": "org.jooq.DerivedColumnList22",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList3",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList3.java",
+      "Symbol": "org.jooq.DerivedColumnList3",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList4",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList4.java",
+      "Symbol": "org.jooq.DerivedColumnList4",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList5",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList5.java",
+      "Symbol": "org.jooq.DerivedColumnList5",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList6",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList6.java",
+      "Symbol": "org.jooq.DerivedColumnList6",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList7",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList7.java",
+      "Symbol": "org.jooq.DerivedColumnList7",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList8",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList8.java",
+      "Symbol": "org.jooq.DerivedColumnList8",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DerivedColumnList9",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DerivedColumnList9.java",
+      "Symbol": "org.jooq.DerivedColumnList9",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep.java",
+      "Symbol": "org.jooq.WithAsStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep1",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep1.java",
+      "Symbol": "org.jooq.WithAsStep1",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep10",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep10.java",
+      "Symbol": "org.jooq.WithAsStep10",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep11",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep11.java",
+      "Symbol": "org.jooq.WithAsStep11",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep12",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep12.java",
+      "Symbol": "org.jooq.WithAsStep12",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep13",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep13.java",
+      "Symbol": "org.jooq.WithAsStep13",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep14",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep14.java",
+      "Symbol": "org.jooq.WithAsStep14",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep15",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep15.java",
+      "Symbol": "org.jooq.WithAsStep15",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep16",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep16.java",
+      "Symbol": "org.jooq.WithAsStep16",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep17",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep17.java",
+      "Symbol": "org.jooq.WithAsStep17",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep18",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep18.java",
+      "Symbol": "org.jooq.WithAsStep18",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep19",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep19.java",
+      "Symbol": "org.jooq.WithAsStep19",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep2",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep2.java",
+      "Symbol": "org.jooq.WithAsStep2",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep20",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep20.java",
+      "Symbol": "org.jooq.WithAsStep20",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep21",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep21.java",
+      "Symbol": "org.jooq.WithAsStep21",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep22",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep22.java",
+      "Symbol": "org.jooq.WithAsStep22",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep3",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep3.java",
+      "Symbol": "org.jooq.WithAsStep3",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep4",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep4.java",
+      "Symbol": "org.jooq.WithAsStep4",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep5",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep5.java",
+      "Symbol": "org.jooq.WithAsStep5",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep6",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep6.java",
+      "Symbol": "org.jooq.WithAsStep6",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep7",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep7.java",
+      "Symbol": "org.jooq.WithAsStep7",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep8",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep8.java",
+      "Symbol": "org.jooq.WithAsStep8",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithAsStep9",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithAsStep9.java",
+      "Symbol": "org.jooq.WithAsStep9",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.WithStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/WithStep.java",
+      "Symbol": "org.jooq.WithStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.With",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.With",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.QueryPart"
+      ]
     },
     {
       "Id": "renderer.CommonTableExpressionImpl",

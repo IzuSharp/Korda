@@ -7212,16 +7212,456 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$as.2ae31453eaa4205c74c87de3",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterView $as(Select<?> as)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$as.a19331896d7a9a53528b7833",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Select<?> $as()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$comment.224d066259923832f8b883c0",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterView $comment(Comment comment)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$comment.b388a933874ae554497fecb1",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Comment $comment()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$fields.bf24673f9f4edaa637f79c9c",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<?>> $fields()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$fields.ffd95c0b4282f0d141d1ba92",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterView $fields(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$ifExists.8b1a91a06080a96d5e4be66f",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterView $ifExists(boolean ifExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$ifExists.d229c0376365e1e2a5f5a1df",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $ifExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$materialized.a59dd9af6318caf92140477f",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterView $materialized(boolean materialized)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$materialized.d2be044ca470c3edd82a5de2",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $materialized()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$renameTo.1d6ef1bc77756db12e8c9e92",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $renameTo()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$renameTo.59a0bad2bb1c039137b9c33f",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterView $renameTo(Table<?> renameTo)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$view.151d308e33918bd327e10bd7",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "AlterView $view(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AlterView.$view.3e0c06762c4cf06c5985c255",
+      "DeclaringType": "org.jooq.impl.QOM.AlterView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $view()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateView.$fields.20a843c76d45adf09e8d15c3",
+      "DeclaringType": "org.jooq.impl.QOM.CreateView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateView<R> $fields(Collection<? extends Field<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateView.$fields.bf24673f9f4edaa637f79c9c",
+      "DeclaringType": "org.jooq.impl.QOM.CreateView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Field<?>> $fields()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateView.$ifNotExists.73517753fbd382607aaf5955",
+      "DeclaringType": "org.jooq.impl.QOM.CreateView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $ifNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateView.$ifNotExists.9d84180be8da006434b085af",
+      "DeclaringType": "org.jooq.impl.QOM.CreateView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateView<R> $ifNotExists(boolean ifNotExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateView.$materialized.1d859ecbece54e6582cde7d3",
+      "DeclaringType": "org.jooq.impl.QOM.CreateView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateView<R> $materialized(boolean materialized)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateView.$materialized.d2be044ca470c3edd82a5de2",
+      "DeclaringType": "org.jooq.impl.QOM.CreateView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $materialized()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateView.$orReplace.0a8c51343a3dd778472ba7d7",
+      "DeclaringType": "org.jooq.impl.QOM.CreateView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateView<R> $orReplace(boolean orReplace)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateView.$orReplace.9acc207c77e2c70c851d23f7",
+      "DeclaringType": "org.jooq.impl.QOM.CreateView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $orReplace()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateView.$query.b753c3ccc266fe494df267bb",
+      "DeclaringType": "org.jooq.impl.QOM.CreateView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ResultQuery<? extends R> $query()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateView.$query.e6828f32d867297946bdbd82",
+      "DeclaringType": "org.jooq.impl.QOM.CreateView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateView<R> $query(ResultQuery<? extends R> query)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateView.$view.17cb3a5de3fcaaeb2feebdad",
+      "DeclaringType": "org.jooq.impl.QOM.CreateView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateView<R> $view(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateView.$view.3e0c06762c4cf06c5985c255",
+      "DeclaringType": "org.jooq.impl.QOM.CreateView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $view()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropView.$cascade.299cae9f5afc5c1609271898",
+      "DeclaringType": "org.jooq.impl.QOM.DropView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Cascade $cascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropView.$cascade.4283ddf2819eb43ffd52d13d",
+      "DeclaringType": "org.jooq.impl.QOM.DropView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropView $cascade(Cascade cascade)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropView.$ifExists.541ed4b4d08a2eecd9cdeb03",
+      "DeclaringType": "org.jooq.impl.QOM.DropView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropView $ifExists(boolean ifExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropView.$ifExists.d229c0376365e1e2a5f5a1df",
+      "DeclaringType": "org.jooq.impl.QOM.DropView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $ifExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropView.$materialized.87c076e857b645d1fe834f71",
+      "DeclaringType": "org.jooq.impl.QOM.DropView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropView $materialized(boolean materialized)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropView.$materialized.d2be044ca470c3edd82a5de2",
+      "DeclaringType": "org.jooq.impl.QOM.DropView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $materialized()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropView.$view.1364d80b5d5789c57a2d477c",
+      "DeclaringType": "org.jooq.impl.QOM.DropView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropView $view(Table<?> view)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropView.$view.3e0c06762c4cf06c5985c255",
+      "DeclaringType": "org.jooq.impl.QOM.DropView",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $view()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.AlterViewFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterViewFinalStep.java",
+      "Symbol": "org.jooq.AlterViewFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterViewStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterViewStep.java",
+      "Symbol": "org.jooq.AlterViewStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateViewAsStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateViewAsStep.java",
+      "Symbol": "org.jooq.CreateViewAsStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateViewFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateViewFinalStep.java",
+      "Symbol": "org.jooq.CreateViewFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DropViewFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DropViewFinalStep.java",
+      "Symbol": "org.jooq.DropViewFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DropViewStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DropViewStep.java",
+      "Symbol": "org.jooq.DropViewStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DropViewFinalStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.AlterView",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.AlterView",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "qom.CreateView",
@@ -7229,7 +7669,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CreateView",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "qom.DropView",
@@ -7237,7 +7683,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.DropView",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "renderer.AlterViewImpl",

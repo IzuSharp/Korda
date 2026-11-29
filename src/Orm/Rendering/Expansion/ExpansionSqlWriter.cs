@@ -8,6 +8,20 @@ internal static class ExpansionSqlWriter
     {
         switch (node)
         {
+            case NestedMultisetNode nested:
+                MultisetQueryWriter.Write(nested, writer);
+                return true;
+            case AggregateCallNode { Operation: AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct } multiset:
+                MultisetAggregateWriter.Write(multiset, writer);
+                return true;
+            case OverNode over when MultisetQueryWriter.TryWriteWindow(over, writer):
+                return true;
+            case ArithmeticNode arithmetic:
+                ArithmeticScalarWriter.Write(arithmetic, writer);
+                return true;
+            case WindowNode window:
+                WindowSpecificationWriter.Write(window, writer);
+                return true;
             case SetNode set:
                 CompoundQueryWriter.Write(set, writer);
                 return true;

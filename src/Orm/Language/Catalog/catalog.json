@@ -11,175 +11,175 @@
   "Files": [
     {
       "Path": "operations/A00.json",
-      "Sha256": "d8645ce2fda289822a0f790402d3da5d4024462a4e42ada7374b9c5fd6423802"
+      "Sha256": "a0da0d95ab0d20389416beffb66ffa17204f77f024d5f1045c41517333750b9d"
     },
     {
       "Path": "operations/A01.json",
-      "Sha256": "f5fe93036856e95426540641189765448c08d4b32dd70ed6adfc1e3ed2a65829"
+      "Sha256": "db189fa1880d1485f9a94db8990377ec5de03888cc87aa9791ac6e363b07ee9b"
     },
     {
       "Path": "operations/A02.json",
-      "Sha256": "9c13e411963423ffd5096d748e6fc9b8414e539023d3aea084a9cbd966ddf937"
+      "Sha256": "b13d7a297871fb3b7666610e781d5c996af187e3f5de0bbacb00e931446a90ad"
     },
     {
       "Path": "operations/A03.json",
-      "Sha256": "e5744108ee2ea7b8e8da572b650cbedfee81e027064ed23fb927e17886adb1f5"
+      "Sha256": "8ab8773a60eed00652d6c780c8f4ae52c30d2eafaee2e12d33d0518f54967d3a"
     },
     {
       "Path": "operations/A04.json",
-      "Sha256": "8fd5dd66e025ba4f6509c4cd13f9396cf2722a7957a575035e5ba682ddb65b48"
+      "Sha256": "dfdd02638ba4a592e7228dc45be4f01114864e73668dce3427f023641a9f3aa5"
     },
     {
       "Path": "operations/A05.json",
-      "Sha256": "387772a9904ed347d7963978fdf4a383621ef62c46c5a4d9962954eedd8e6060"
+      "Sha256": "6adafc92705dfb18755fa1c956336fa7ceba6910a4e7bd4b229041994e868845"
     },
     {
       "Path": "operations/A06.json",
-      "Sha256": "33c81865ecef07f478baf43ce8a062a7270c13275e3deecca16673ac349babef"
+      "Sha256": "746ec505ef84cd5d329c7706032af396aae715de579a31b1128ee686a584ca27"
     },
     {
       "Path": "operations/A07.json",
-      "Sha256": "25f824026e5fc65f2e0458481f4a9eb5e6d6cfaa7b680199fe63363a3f36c81c"
+      "Sha256": "350194612d5eb11e9d927076a90fd9b6846e31baaaaa0f885f30deaa73dec17e"
     },
     {
       "Path": "operations/D01.json",
-      "Sha256": "17dc0a4897ff51181b2886cfdd4093bdee1fbbba4e44aad99bda2fdcc6de02cb"
+      "Sha256": "a9b5cb69d7aa39e018f98c1ce32f497b70d85359796863f256d8c5ff67e401b9"
     },
     {
       "Path": "operations/D02.json",
-      "Sha256": "4bdba673ca137042148234defeb0f855c10fb28aabdc24ca425a4c915118e7a7"
+      "Sha256": "743c5acaaee2c2d9153113f00c19abd4bcc302d755b5fa9bef0953c883cd7023"
     },
     {
       "Path": "operations/D03.json",
-      "Sha256": "6a33240f6217998d32aaf7d85f7db9f3764039b2abff7251f9c99bd17cdf7a47"
+      "Sha256": "5a57193cf7819c25413725e8117c2ea406c40a2ea138609f50ffe08c01b39cec"
     },
     {
       "Path": "operations/D04.json",
-      "Sha256": "cdd1d754025790b777183893fb15e6ba7beeac116db771301f4668bad5426f97"
+      "Sha256": "f89d5e4739fd66b82ed58ebc68402524cd9a83cd0ae945ed64303deb92e8233f"
     },
     {
       "Path": "operations/D05.json",
-      "Sha256": "ee3efb2f087f5b6101b860131ced906e84946807738f29eb0c5e5b27b6f841d0"
+      "Sha256": "d04e69b7144355afdcdc110f4e3e0d40de1cf683188806bc9e00a6104ca1c097"
     },
     {
       "Path": "operations/D06.json",
-      "Sha256": "7f2b184b784b5421eb92de6dedf5d8d970d5f8db7030fe3a2519f7b5798eebf0"
+      "Sha256": "a0bd0cac226ab8a223feb20ed777941aceed94f0b7f281f159446bb0e29f745b"
     },
     {
       "Path": "operations/D07.json",
-      "Sha256": "aa0f296cfd4be97a996a3d1717db7139485a75d81abbe2bf46e18126fdb5c514"
+      "Sha256": "bddab16ff4dcc3e251d99f97cf227f449ea83222dc1973b7f87e02cd992466d4"
     },
     {
       "Path": "operations/D08.json",
-      "Sha256": "ed6450de289686433216a6c2bfbdc7d8ee45289c5bc4aa84c79f74564af05333"
+      "Sha256": "4b2fad9b356e5a9b2b36712a0d1a9804103e8450890f09f62a670045dc99aa14"
     },
     {
       "Path": "operations/D09.json",
-      "Sha256": "4ab62d759bd54e4cc9728a406139085db9505f5e617982fd33d39dded06909bf"
+      "Sha256": "11179dd4e7716ce7f06a1a4bac83bb559c3f51144000939d6f08dfaf06e9ec77"
     },
     {
       "Path": "operations/E00.json",
-      "Sha256": "73159a83d729c43c4e476be613fb8d8f2462e91bead9c302f187110b024de2e0"
+      "Sha256": "0e07f71a40743b0b812e10f95680d932fc1fe2f3d9d277dd4ecb45efe9574304"
     },
     {
       "Path": "operations/E01.json",
-      "Sha256": "074e1fe80ce591eed5cc4a9b9a95b8ea70dd107b017784eb9324d44daf3d897b"
+      "Sha256": "3ab38499ebb7e46075a4309854305d12d6d5a5555554046a79bd10be0f00eccc"
     },
     {
       "Path": "operations/E02.json",
-      "Sha256": "432f6f38663a53441ebf1941887e0324ef06cb75e711c0897d521b6237195fc9"
+      "Sha256": "8bd3d3c33cd2d076624c174943ebfc4d5301b4687dee7f49fe24dbad6533f78d"
     },
     {
       "Path": "operations/E03.json",
-      "Sha256": "a61b04954b36a0d9908ff75f69928ac8ed7b70a3fa16377049436710cc7af25b"
+      "Sha256": "bd2df8d2c64d214d195ffdeca953d56cb06b986b22b08ce343b9e12ddefbe8c8"
     },
     {
       "Path": "operations/E04.json",
-      "Sha256": "d9cf6d9fe31b10e8e940967f978fd4d0f2da843532915cdf1a3ab4990e7278a8"
+      "Sha256": "5406b3750527f17d734adb1067889cae651f201d54a71573975879b1e8fb699a"
     },
     {
       "Path": "operations/E05.json",
-      "Sha256": "9b220c709a3f187fc734254d6accbe154c43ef50c596d43c35c3b9d02a6b341b"
+      "Sha256": "23e8d3c7cfebefa96f109d5f2e3ea090ee743e7b32b1515a968110343ae67f45"
     },
     {
       "Path": "operations/E06.json",
-      "Sha256": "6fa0602dd750b3b5e2233a6c470a111e44eba61de656f61336c318cd13be64a6"
+      "Sha256": "930d530e690d2013da6a96f1bd40d796d61623b9c45e94c72834a248a8ba1fc6"
     },
     {
       "Path": "operations/E07.json",
-      "Sha256": "38eeaa02f67423bfd1f9ee5ae4a687aa098f0445b3abe5a54907a62e07525292"
+      "Sha256": "99090de933ac7804aed3887ee9c65cebbc76ecd3bccc55461dc6c538dd4cf16b"
     },
     {
       "Path": "operations/E08.json",
-      "Sha256": "99680b638c08cb07b331bfcfb83e5fce62126003a5e64bf87ae923912a17596b"
+      "Sha256": "6df3f126fc8e37b2ff895942a0a371a5feca91632d20be7a0a03d10bfa2b80a3"
     },
     {
       "Path": "operations/E09.json",
-      "Sha256": "5b9f10af631f85361c41b23972aa928bd6e1bb08515a4c8432aaff11906ac356"
+      "Sha256": "0c6cab72fb51360380c2d007b46b2b064dc4289eec9439a8a49c228acf060653"
     },
     {
       "Path": "operations/E10.json",
-      "Sha256": "dc208196fb1ef5509cf66759953f62b7f8189555f39b5a1fc0f2a75f64d9fd1a"
+      "Sha256": "29d972a4e07932aa19e7dde15dd297d102e6ba4b9358eb488698b951e402e516"
     },
     {
       "Path": "operations/E11.json",
-      "Sha256": "528fd93ad74ef2087d78168c9b76da69bc9974f620dc8f9b1540c60ad43fbfb6"
+      "Sha256": "c7a6e3d2cefc193ffc3c682dfb73a43c315339bc5e3b7b74d35c1887686f7161"
     },
     {
       "Path": "operations/E12.json",
-      "Sha256": "b9050fddef906cf72c698a8cdb5ae1c27bf831c7d94aa5b9edcbd7cfb372339b"
+      "Sha256": "a067ed766c79560b0ca45eb36ac6fbc0bf41a9918f1202eb8107b228140671df"
     },
     {
       "Path": "operations/E13.json",
-      "Sha256": "a250f55835c57acb87dd340c7b31c3b99ac3055c356816e60958967d2a0b742d"
+      "Sha256": "48075698d1f7e6bea0c5022f7b2177a3ba6e844c13cb12b784825a3dc76fe435"
     },
     {
       "Path": "operations/E14.json",
-      "Sha256": "42c394182e764c9ba24bc70a62061404480f5ac5e665a445e2fe85be3ff5f964"
+      "Sha256": "fb89c3a8c5f5d1fc332292edc17eb67abb3d1aad228f233f203ca9e2032c38ab"
     },
     {
       "Path": "operations/E15.json",
-      "Sha256": "ef34adb194f17c798224e713793b2ea70d79bf69fb45441ddb793ead4a1d2fe8"
+      "Sha256": "ef09e03afa6c5b32b4faad6528d0493c952d99b9a0795f90db747a654f8a1a7f"
     },
     {
       "Path": "operations/M01.json",
-      "Sha256": "d8b34c0ca2c22deaa1ae9d4e2fa30ba458a2d80e00e7ce1822eeb502e2c6cb9d"
+      "Sha256": "62794e60afd112aabd489067d2cea66486bca2e2e453bbb78756fed8336e0e65"
     },
     {
       "Path": "operations/M02.json",
-      "Sha256": "ba8e73b72d1dcd989e4b746cf58f366b3e0f320ed249c28b1d077aec09e44a47"
+      "Sha256": "4a39af885ec401689ff04d6695a7bf6a56d5158bb5b278401dfde443a307faa1"
     },
     {
       "Path": "operations/M03.json",
-      "Sha256": "3e3a68af8260f7bfa7f9b0c97679f0abca0bf069b95a0fe2bcc2cb9f2b05dcf1"
+      "Sha256": "ec06edb351fcad5ae08ff1c3d648766e10ea635e38a974b5264589fd68db7c56"
     },
     {
       "Path": "operations/M04.json",
-      "Sha256": "c4d6a2f32c871d7c6cc36fceda312537f43a53904275549fbdd57b8196dc735c"
+      "Sha256": "4c46f0253cc8ed3767b039fdf96fe43d841fb239c0fc05b5c2a739ef49bc7b55"
     },
     {
       "Path": "operations/M05.json",
-      "Sha256": "23c2d6f912b7b377d5195d4144ee2ee712a2fc9878e30bcf057b19397ae482f8"
+      "Sha256": "ca34690870358843f60d94c9587742f1e283246d2f68285df47f9a0b56560472"
     },
     {
       "Path": "operations/M06.json",
-      "Sha256": "cec956574ff75e0d1ca7763a8c3e87137c84e2ba80de97032d274595e543000d"
+      "Sha256": "3e8fe56aacf27b05a8beae5623f135ad3aa43e63958f55fff4a354b6e523af3f"
     },
     {
       "Path": "operations/N01.json",
-      "Sha256": "96ca2c821ee6a98468e3587945a5350fcf8e170bdf6c562776bd81a7438018b6"
+      "Sha256": "04130dabde64496211332817004aad776ed56809a085ec48287688c909090cd8"
     },
     {
       "Path": "operations/N02.json",
-      "Sha256": "6a47173a5c594eee67f9bb83bf4ca4598932c01126acbc5c42374b044018be94"
+      "Sha256": "4d2c6a479701c741896ae4e92fffa4f2015b16a74282e1d2716806c2738d5b00"
     },
     {
       "Path": "operations/N03.json",
-      "Sha256": "128f4d7b43cdc0f2dec80eef4fa23e0dc9ecb69492a97da792add2a2df454dfc"
+      "Sha256": "1989ca8aab9a29d2e16b6fea863fdcd4d632730a00a9da7d595b9c53cd769268"
     },
     {
       "Path": "operations/N04.json",
-      "Sha256": "251346e2e8efef5367c56f38486a1f8b85cb0460649ee47e498975a89d16067b"
+      "Sha256": "cc3de4cc244e917b3ead244179e6023e19d7acbd8a0cf43a8a439fad01e741f5"
     },
     {
       "Path": "operations/N05.json",
@@ -187,71 +187,71 @@
     },
     {
       "Path": "operations/Q01.json",
-      "Sha256": "efadb333bdc1067ced0abc7e725042b741dd44dce41281b975aa6bfc997a026b"
+      "Sha256": "8e427ede306ea06e8a9fe5bf1a4df86d93abed1379a0e067a3124d63ffc47a32"
     },
     {
       "Path": "operations/Q02.json",
-      "Sha256": "c28a1d0330b15deb6323ef8057b50bc006cdfa993cc0b0a7e4f2b3b866ccb632"
+      "Sha256": "3dce24e11b91a86fc13c907618225ac96bcd8bfdbbff8b7003dd57ec84da44aa"
     },
     {
       "Path": "operations/Q03.json",
-      "Sha256": "edf538ca02f44ef0eb6f7904ed0f103e2e6ebc97f7c67801ac5515db84bcc393"
+      "Sha256": "3b03fb20283cb53825d6933c86f7ba85892b5ba95d0bb04dde485190f38c802d"
     },
     {
       "Path": "operations/Q04.json",
-      "Sha256": "1dbe8658860f6e1c78bf2326fb1b9f1fd25ed8d8ba788ca06aa152235d84f747"
+      "Sha256": "f21226b50cc6b402d97b334238a411a6785027a383a4be00199adc0835367e1a"
     },
     {
       "Path": "operations/Q05.json",
-      "Sha256": "d9c865b2f101b004dd311fb2c203c7c8796dff877a1dfb7a147910582abaa79f"
+      "Sha256": "02d64e2634ff04246c89986e2c7ff20cc52db0253838c89e18fa437f200638c1"
     },
     {
       "Path": "operations/Q06.json",
-      "Sha256": "ed4cc5a89d99fa0e3c347e2c6b4e2a19ca27e3e278d57a232b84e97ef1c1e203"
+      "Sha256": "239f749387ce5194b0dffd0ee1c1c4a61857fa837bee3bba0069ea29a2a7472d"
     },
     {
       "Path": "operations/Q07.json",
-      "Sha256": "0c1d08a126df3cc37a22c25d5bbf24e7cc561795f7b27792404a6acdc401c591"
+      "Sha256": "be673114835264c7bc2f15decc9675ac5336977e8a79dd161fd1962c0a68070b"
     },
     {
       "Path": "operations/Q08.json",
-      "Sha256": "c512602e65c1814c557072129cbf3de7be4f794d301c6b977dd5030f84505d21"
+      "Sha256": "7132e9ae6a28720d38b1f3dfe5c90b9f71fa961b553bbad7605bdd1345735f21"
     },
     {
       "Path": "operations/Q09.json",
-      "Sha256": "8cbb930bdb2e05ec84295e3b6d5449d4df3599876d30223e4606ee81bcec10e0"
+      "Sha256": "5bf78034061beb70c5de8e1bcc39a515084f1941b2c269bb6ba846ed0b147521"
     },
     {
       "Path": "operations/Q10.json",
-      "Sha256": "78e2802fe3d0986510eab102db742327b45aebe34eb1111e37fac458971eb171"
+      "Sha256": "968376ce7e88fc0aef5b1a5b960753b7822c48872f9157c00db1ce7b1015834f"
     },
     {
       "Path": "operations/R01.json",
-      "Sha256": "3f300d915d60c7a204d9316edbc44b4ac3246d2c591bcb81590c43aaba167e88"
+      "Sha256": "77f1512323b969274bb9339df38a5ae405dcb8f8d07f744a7a62d8c0b980d79d"
     },
     {
       "Path": "operations/R02.json",
-      "Sha256": "50d71f387b261bb9b4ed8c53499da1fbbca4187874d9b6a2d8f2f6f35b0934ad"
+      "Sha256": "b77f3cbd982c82adc53fbd49c7c8119025318ef6bdc2659abf5a6659f6e8857e"
     },
     {
       "Path": "operations/R03.json",
-      "Sha256": "c24e1a1ae62b599c0bcf12a032df85a573eee884f65ac5d8beeb4060e59b335d"
+      "Sha256": "763353699c2b7deaebf5e18f13b40fff9540a84145422cabdb1a48bf52b862dd"
     },
     {
       "Path": "operations/X01.json",
-      "Sha256": "83c28e422f875f1f446335d748c83ec17e34c461fadeb53ddba0cbf53e1f2cfd"
+      "Sha256": "7abe56962d4fe03d4b270e96ca3eea6a21e4b1bb2facdbf2bd5c55f8911df096"
     },
     {
       "Path": "operations/X02.json",
-      "Sha256": "58addc63b7a4b0486cfc251707822d135d76f8a7c544be01f04740f15a66bbe0"
+      "Sha256": "42c22091787896a5e19db33b482a4a7d25d7b9594b7a53593442b0be0367fd17"
     },
     {
       "Path": "operations/X03.json",
-      "Sha256": "dd858e66c3685c811c79d03f84f6ce6cfffc67554f0376592310dfdf7a059851"
+      "Sha256": "c0f9d9c849f3c2287fe1d441ef4d8e8721d2009d3b367c70f35209ba3ab31745"
     },
     {
       "Path": "operations/X04.json",
-      "Sha256": "c16a6f0ab6c799bc217cf3841c8aa5b54cada621a458602399bb4aadf570159e"
+      "Sha256": "9a24ae4cd7e8b94fcf86b4598a60792718936bad9416365e3b966fad76b5b47d"
     },
     {
       "Path": "operations/X05.json",
@@ -259,19 +259,19 @@
     },
     {
       "Path": "profiles/mariadb-11.8.json",
-      "Sha256": "02e4f93430e9b3874902888f2a4793eb2a28f43b70980781ebafce3849d1e531"
+      "Sha256": "ef4abbb8b0d06a06ab360231f0c28e2428931e08cda70531da13d980e7abbc68"
     },
     {
       "Path": "profiles/mysql-8.4.json",
-      "Sha256": "744bb4a4e35a8d00ccb7aafda9579a9e6fc255ab83f2a2eba54117672990e0fa"
+      "Sha256": "524b1aaea613f582622c62c0bd18e33a8aac871b62a5dae3c03c469fc9aaa25b"
     },
     {
       "Path": "profiles/postgresql-18.json",
-      "Sha256": "36139e6bb7bfecc737d4ae893117ae7c6b19c08a8c48acf1a406455a878dbad9"
+      "Sha256": "25a1ac55214c405d8ef4fd2126a4717dfef88d281de543ebecfa0e730ff069a8"
     },
     {
       "Path": "profiles/sqlite-3.45.json",
-      "Sha256": "5c053fde7fd12ed85c1e8b1c0db204733aedf525d0399d3d7d0fab6989329aaa"
+      "Sha256": "00e9e1a645290c41b000b0f36f98b61860185f63fabee4d6092eeb6617cc98af"
     }
   ]
 }

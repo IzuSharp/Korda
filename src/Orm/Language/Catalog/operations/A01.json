@@ -17143,6 +17143,26 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.Nullability.nullable.761510676e7d9fe1e7907759",
+      "DeclaringType": "org.jooq.Nullability",
+      "File": "jOOQ/src/main/java/org/jooq/Nullability.java",
+      "Signature": "boolean nullable()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Structural SQL nullability is part of the type descriptor."
+    },
+    {
+      "Id": "org.jooq.Nullability.of.bffd754a147935bd4625864b",
+      "DeclaringType": "org.jooq.Nullability",
+      "File": "jOOQ/src/main/java/org/jooq/Nullability.java",
+      "Signature": "Nullability of(boolean nullability)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Structural SQL nullability is part of the type descriptor."
+    },
+    {
       "Id": "org.jooq.Qualified.$schema.abc621cd4b6775f872592e48",
       "DeclaringType": "org.jooq.Qualified",
       "File": "jOOQ/src/main/java/org/jooq/Qualified.java",
@@ -17231,6 +17251,16 @@
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RowId.value.5af9145fbe081fddd7a1615b",
+      "DeclaringType": "org.jooq.RowId",
+      "File": "jOOQ/src/main/java/org/jooq/RowId.java",
+      "Signature": "Object value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Physical row identifier carrier and profile-specific identity."
     },
     {
       "Id": "org.jooq.Schema.domainStream.52062c2248ee2d033e46cc44",
@@ -18877,16 +18907,590 @@
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Aliasable.$alias.c860af3afe8789ff5034c055",
+      "DeclaringType": "org.jooq.impl.QOM.Aliasable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $alias()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Aliasable.$aliased.2662099d0f5f86409e04ea6f",
+      "DeclaringType": "org.jooq.impl.QOM.Aliasable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Q $aliased()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Collated.$collation.0d7b2b743d00d7ba3cb6da54",
+      "DeclaringType": "org.jooq.impl.QOM.Collated",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Collation $collation()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Collated.$field.82a443b4a0aa10349a8be634",
+      "DeclaringType": "org.jooq.impl.QOM.Collated",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.FieldAlias.$alias.c860af3afe8789ff5034c055",
+      "DeclaringType": "org.jooq.impl.QOM.FieldAlias",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $alias()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.FieldAlias.$aliased.3d0eedb6ff992bb9d8d94ae0",
+      "DeclaringType": "org.jooq.impl.QOM.FieldAlias",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $aliased()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.FieldAlias.$field.37df79a8dbc763158e66abab",
+      "DeclaringType": "org.jooq.impl.QOM.FieldAlias",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.Asterisk",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Asterisk.java",
+      "Symbol": "org.jooq.Asterisk",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "SelectFieldOrAsterisk"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Catalog",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Catalog.java",
+      "Symbol": "org.jooq.Catalog",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Named"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CharacterSet",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CharacterSet.java",
+      "Symbol": "org.jooq.CharacterSet",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Check",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Check.java",
+      "Symbol": "org.jooq.Check",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Named"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Collation",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Collation.java",
+      "Symbol": "org.jooq.Collation",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DataType",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DataType.java",
+      "Symbol": "org.jooq.DataType",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Named"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Domain",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Domain.java",
+      "Symbol": "org.jooq.Domain",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "Qualified",
+        "Typed<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.EnumType",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/EnumType.java",
+      "Symbol": "org.jooq.EnumType",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.FieldLike",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/FieldLike.java",
+      "Symbol": "org.jooq.FieldLike",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.FieldOrConstraint",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/FieldOrConstraint.java",
+      "Symbol": "org.jooq.FieldOrConstraint",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "TableElement"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.FieldOrRow",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/FieldOrRow.java",
+      "Symbol": "org.jooq.FieldOrRow",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "FieldOrRowOrSelect"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.FieldOrRowOrSelect",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/FieldOrRowOrSelect.java",
+      "Symbol": "org.jooq.FieldOrRowOrSelect",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Fields",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Fields.java",
+      "Symbol": "org.jooq.Fields",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ForeignKey",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
+      "Symbol": "org.jooq.ForeignKey",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "CHILD extends Record",
+        "PARENT extends Record"
+      ],
+      "SuperTypes": [
+        "Key<CHILD>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Identity",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Identity.java",
+      "Symbol": "org.jooq.Identity",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T"
+      ],
+      "SuperTypes": [
+        "Serializable"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Index",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Index.java",
+      "Symbol": "org.jooq.Index",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "TableElement"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Key",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Key.java",
+      "Symbol": "org.jooq.Key",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Named"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Name",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Name.java",
+      "Symbol": "org.jooq.Name",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart",
+        "Comparable<Name>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Named",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Named.java",
+      "Symbol": "org.jooq.Named",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Nullability",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Nullability.java",
+      "Symbol": "org.jooq.Nullability",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "ENUM",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [
+        "NULL",
+        "NOT_NULL",
+        "DEFAULT"
+      ],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Qualified",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Qualified.java",
+      "Symbol": "org.jooq.Qualified",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Named"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.QualifiedAsterisk",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/QualifiedAsterisk.java",
+      "Symbol": "org.jooq.QualifiedAsterisk",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "SelectFieldOrAsterisk"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.RowId",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/RowId.java",
+      "Symbol": "org.jooq.RowId",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Serializable"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Schema",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Schema.java",
+      "Symbol": "org.jooq.Schema",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Named"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectFieldOrAsterisk",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectFieldOrAsterisk.java",
+      "Symbol": "org.jooq.SelectFieldOrAsterisk",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.TableField",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/TableField.java",
+      "Symbol": "org.jooq.TableField",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "T"
+      ],
+      "SuperTypes": [
+        "Field<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Typed",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Typed.java",
+      "Symbol": "org.jooq.Typed",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UniqueKey",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UniqueKey.java",
+      "Symbol": "org.jooq.UniqueKey",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Key<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.Aliasable",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Aliasable",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "Q extends org.jooq.QueryPart"
+      ],
+      "SuperTypes": [
+        "org.jooq.QueryPart"
+      ]
     },
     {
       "Id": "qom.Collated",
@@ -18894,7 +19498,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Collated",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.Field<String>"
+      ]
     },
     {
       "Id": "qom.FieldAlias",
@@ -18902,7 +19510,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.FieldAlias",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "org.jooq.Field<T>",
+        "Aliasable<Field<?>>"
+      ]
     },
     {
       "Id": "renderer.Alias",

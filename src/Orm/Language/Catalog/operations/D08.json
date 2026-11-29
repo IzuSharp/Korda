@@ -417,6 +417,26 @@
   ],
   "Signatures": [
     {
+      "Id": "org.jooq.Comment.$comment.1f29ef28470a8d368cb173bd",
+      "DeclaringType": "org.jooq.Comment",
+      "File": "jOOQ/src/main/java/org/jooq/Comment.java",
+      "Signature": "String $comment()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "SQL comment value and structural text."
+    },
+    {
+      "Id": "org.jooq.Comment.getComment.87323399b7ef63222c34380c",
+      "DeclaringType": "org.jooq.Comment",
+      "File": "jOOQ/src/main/java/org/jooq/Comment.java",
+      "Signature": "String getComment()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "SQL comment value and structural text."
+    },
+    {
       "Id": "org.jooq.CommentOnIsStep.is.4ab2de303cc34ae0e4a31d63",
       "DeclaringType": "org.jooq.CommentOnIsStep",
       "File": "jOOQ/src/main/java/org/jooq/CommentOnIsStep.java",
@@ -1115,16 +1135,262 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$comment.2723f56a01e3a1fdecd28e1f",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CommentOn $comment(Comment comment)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$comment.b388a933874ae554497fecb1",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Comment $comment()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$field.82a443b4a0aa10349a8be634",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$field.e35b946f6eb49162b94c4c9d",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CommentOn $field(Field<?> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$function.2bbc1068f166ee9c1eae8e55",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $function()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$function.cf08b9768a0d162aa2f1bbad",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CommentOn $function(Name function)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$isMaterializedView.1aacfe829d38934089108921",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $isMaterializedView()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$isMaterializedView.3b65796beb6f8d4435af64c5",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CommentOn $isMaterializedView(boolean isMaterializedView)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$isView.cc99b7e1c5cbfa83e13f627b",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $isView()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$isView.d0b240b21eacc46bc548f875",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CommentOn $isView(boolean isView)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$objectType.5d1af28ff4ca654146b15549",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CommentObjectType $objectType()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$objectType.841a03724ac467f441b2ffd0",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CommentOn $objectType(CommentObjectType objectType)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$parameters.b77576ac78cea96781b5d5b0",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Parameter<?>> $parameters()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$parameters.e1732843cc9497b19b597402",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CommentOn $parameters(Collection<? extends Parameter<?>> parameters)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$procedure.6d84a0005f134be567d89516",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $procedure()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$procedure.8b23776859048d44b50407bf",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CommentOn $procedure(Name procedure)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$table.1b297854c2bec6b3ae3bdedb",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $table()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CommentOn.$table.997b65e55efbd774521f5d9a",
+      "DeclaringType": "org.jooq.impl.QOM.CommentOn",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CommentOn $table(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.Comment",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Comment.java",
+      "Symbol": "org.jooq.Comment",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "ColumnElement"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CommentOnFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CommentOnFinalStep.java",
+      "Symbol": "org.jooq.CommentOnFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CommentOnIsStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CommentOnIsStep.java",
+      "Symbol": "org.jooq.CommentOnIsStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CommentOnRoutineParametersStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CommentOnRoutineParametersStep.java",
+      "Symbol": "org.jooq.CommentOnRoutineParametersStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "CommentOnIsStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.CommentOn",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CommentOn",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "renderer.CommentImpl",

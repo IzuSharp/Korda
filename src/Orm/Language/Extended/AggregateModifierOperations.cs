@@ -125,6 +125,7 @@ internal static partial class SqlSemanticBuilder
             throw InvalidAggregate("Each ordered aggregate must declare its nonempty key list once.");
         bool orderedSet = Percentile(node.Operation) || Hypothetical(node.Operation) || node.Operation == AggregateId.Mode;
         bool collection = Concatenating(node.Operation) || node.Operation is AggregateId.ArrayAgg or AggregateId.ArrayAggDistinct
+            or AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct
             or AggregateId.JsonArrayAgg or AggregateId.JsonbArrayAgg or AggregateId.Xmlagg or AggregateId.MaxBy or AggregateId.MinBy;
         if (withinGroup ? !(orderedSet || Concatenating(node.Operation)) : !(collection || orderedSet))
             throw InvalidAggregate("This aggregate has no ORDER BY modifier.");

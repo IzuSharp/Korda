@@ -441,12 +441,33 @@
       "RelatedFamilies": []
     },
     {
+      "Id": "public-type.Block",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Block.java",
+      "Symbol": "org.jooq.Block",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "RowCountQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "qom.NullStatement",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.NullStatement",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Statement"
+      ]
     },
     {
       "Id": "renderer.BlockImpl",
