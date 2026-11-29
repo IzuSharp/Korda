@@ -40,6 +40,15 @@ internal static class ProductSqlWriter
 
     internal static bool TryWrite(SqlNode node, ISqlWriter writer, int precedence)
     {
+        if (writer.Profile.Family == DatabaseFamily.Sqlite && node is QueryNode query)
+        {
+            var rewritten = SqliteProductColumns.Rewrite(query);
+            if (!ReferenceEquals(rewritten, query))
+            {
+                writer.Visit(rewritten, precedence);
+                return true;
+            }
+        }
         switch (node)
         {
             case SelectNode select when select.Projection.Any(p => Contains(p.Expression)) || Contains(select.Having) ||

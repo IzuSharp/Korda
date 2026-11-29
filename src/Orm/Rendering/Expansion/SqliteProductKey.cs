@@ -9,7 +9,9 @@ internal sealed record SqliteProductKey(SqlNode Value) : SqlNode(NodeKind.Functi
     {
         const string padding = "000000000000000000000000000000000000000000000000000000000000000";
         writer.Write("(WITH k_value(s) AS MATERIALIZED (SELECT lower(CAST(");
-        writer.Visit(value,0);
+        if (value is LiteralNode { Value: TypedLiteral.DecimalValue number })
+            writer.Write("'" + number.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) + "'");
+        else writer.Visit(value,0);
         writer.Write(" AS TEXT))), " +
             "k_sign(v,neg) AS (SELECT ltrim(s,'+-'),substr(s,1,1)='-' FROM k_value), " +
             "k_base(b,e,neg) AS (SELECT CASE WHEN instr(v,'e')=0 THEN v ELSE substr(v,1,instr(v,'e')-1) END," +

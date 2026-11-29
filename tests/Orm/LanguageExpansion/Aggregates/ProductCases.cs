@@ -36,6 +36,25 @@ internal static class ProductCases
             Case("decimal", Sql.Select(Sql.Product(d)).From(t).Node);
             Case("distinct-decimal", Sql.Select(Sql.ProductDistinct(d)).From(t).Node);
             Case("constant", Sql.Select(Sql.Product(Sql.Literal(3))).From(t).Node);
+            Case("constant-distinct", Sql.Select(Sql.ProductDistinct(Sql.Literal(3))).From(t).Node);
+            if (family == DatabaseFamily.Sqlite)
+            {
+                var groups = Sql.Select(g.As("grp"), Sql.Product(d).As("amount")).From(t).GroupBy(g);
+                var derived = groups.AsTable("inner_amounts");
+                var amount = derived.Column("amount", SqlTypes.NullableDecimal);
+                var gid = derived.Column("grp", SqlTypes.Int32);
+                Case("derived-below", Sql.Select(gid, amount).From(derived)
+                    .Where(amount.Lt(Sql.Literal((decimal?)2, SqlTypes.NullableDecimal))).OrderBy(amount.Asc()).Node);
+
+                var nested = Sql.Select(gid.As("bucket"), amount.As("renamed")).From(derived);
+                var amounts = Sql.Cte("amounts", nested);
+                var reference = amounts.As("c");
+                var value = reference.Column("renamed", SqlTypes.NullableDecimal);
+                var group = reference.Column("bucket", SqlTypes.Int32);
+                Case("cte-exact", Sql.Select(group, value).From(reference).With(amounts)
+                    .Where(value.Ge(Sql.Literal((decimal?)1.0000000000000000000000000002m,
+                        SqlTypes.NullableDecimal))).OrderBy(value.Asc()).Node);
+            }
             Case("filter", Sql.Select(Sql.Product(n).FilterWhere(id.Ge(Sql.Literal(2)))).From(t).Node);
             Case("groups", Sql.Select(g, Sql.Product(n)).From(t).GroupBy(g).OrderBy(g.Asc()).Node);
             Case("window", Sql.Select(id,Sql.ProductDistinct(n).Over(window)).From(t).OrderBy(id.Asc()).Node);
@@ -61,6 +80,8 @@ internal sealed partial class LeafWriter
 {
     private readonly Dictionary<RelationId,string> productRelations = [];
 
+    private readonly Dictionary<CteId,string> productCtes = [];
+
     private bool ProductQueryCore(SqlNode node)
     {
         void List(IEnumerable<SqlNode> values)
@@ -78,6 +99,9 @@ internal sealed partial class LeafWriter
             case SelectNode s:
                 if (s.From is TableNode tableSource) productRelations[tableSource.Relation] = tableSource.Alias ?? tableSource.Name.Segments[^1];
                 if (s.From is DerivedTableNode derivedSource) productRelations[derivedSource.Relation] = derivedSource.Alias;
+                if (s.From is CteReferenceNode cte) productRelations[cte.Relation] = cte.Alias;
+                foreach (var definition in s.Ctes) productCtes[definition.Id] = definition.Name;
+                CteClauseWriter.Write(s.Ctes,this);
                 Write("SELECT ");
                 for (int i=0;i<s.Projection.Length;i++)
                 {
@@ -90,6 +114,11 @@ internal sealed partial class LeafWriter
                 if (!s.GroupBy.IsEmpty) { Write(" GROUP BY ");List(s.GroupBy); }
                 if (s.Having is not null) { Write(" HAVING ");Visit(s.Having,0); }
                 if (!s.OrderBy.IsEmpty) { Write(" ORDER BY "); AggregateSqlWriter.WriteOrder(s.OrderBy,this); }
+                return true;
+            case CompareNode { Comparison: ComparisonKind.Lt } lower:
+                Visit(lower.Left,0); Write(" < "); Visit(lower.Right,0); return true;
+            case CteReferenceNode reference:
+                Write(Quote(new SqlName([productCtes[reference.Cte]])) + " AS " + Quote(new SqlName([reference.Alias])));
                 return true;
             case ColumnNode field when productRelations.TryGetValue(field.Relation,out var owner):
                 Write(Quote(new SqlName([owner,field.Name.Segments[^1]]))); return true;

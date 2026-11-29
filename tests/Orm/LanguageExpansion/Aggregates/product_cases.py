@@ -39,7 +39,9 @@ def verify(path):
                     f' AS {dtype})' for i,(group,v) in enumerate(values,1)) or f'SELECT 1,1,CAST(NULL AS {dtype}) WHERE 1=0'
             body = sql[family,name]
             query = (f'WITH RECURSIVE pv(id,g,v) AS ({data}), ' + body.removeprefix('WITH RECURSIVE ')
-                     if body.startswith('WITH RECURSIVE ') else f'WITH pv(id,g,v) AS ({data}) ' + body)
+                     if body.startswith('WITH RECURSIVE ') else
+                     f'WITH pv(id,g,v) AS ({data}), ' + body.removeprefix('WITH ') if body.startswith('WITH ') else
+                     f'WITH pv(id,g,v) AS ({data}) ' + body)
             # The table is a physical source in the logical query. MariaDB resolves
             # nested recursive CTEs against the selected database, not a detached
             # WITH prefix around the test SQL.
@@ -67,6 +69,11 @@ def verify(path):
         check('plain',[],[(None,)])
         check('constant',mixed,[(243,)])
         check('constant',[],[(None,)])
+        check('constant-distinct',mixed,[(3,)])
+        if lite:
+            values = [*ordered, (8,'0.1'), (8,'0.1'), (9,None)]
+            check('derived-below',values,[ordered[2],ordered[0],ordered[3],(8,'0.01'),ordered[6],ordered[5]],decimal=True)
+            check('cte-exact',values,[ordered[5],ordered[4],ordered[1]],decimal=True)
         check('filter',mixed,[(-12,)])
         check('groups',mixed,[(1,4),(2,6)])
         check('decimal',[(1,'1.0000000000000000000000000001'),(1,'1')],[('1.0000000000000000000000000001',)],decimal=True)
