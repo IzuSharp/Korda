@@ -235,7 +235,7 @@ internal static partial class SqlSemanticBuilder
 {
     static partial void ClassifyScalarFunction(FunctionId function, ref (SqlVolatility Volatility, bool MayRaise)? effects)
     {
-        if (TemporalParts.IsShift(function)) effects = (SqlVolatility.Immutable, true);
+        if (TemporalParts.IsShift(function) || TemporalParts.IsDifference(function)) effects = (SqlVolatility.Immutable, true);
         else if (ScalarFunctions.Signature(function) is { } signature)
             effects = (signature.Volatility, function is not (FunctionId.CurrentSchema or FunctionId.CurrentCatalog
                 or FunctionId.CurrentUser or FunctionId.CurrentDate or FunctionId.Uuid or FunctionId.Pi));

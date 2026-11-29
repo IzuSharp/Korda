@@ -65,6 +65,18 @@ internal static class TemporalParts
         return new(result, node, ParameterValues.MergeCaptured(value.Captured, amount.Captured));
     }
 
+    internal static Field<TResult> Difference<TDate, TResult>(FunctionId operation, Field<TDate> start, Field<TDate> end,
+        SqlDatePart part, SqlType<TResult> result)
+    {
+        ArgumentNullException.ThrowIfNull(start);
+        ArgumentNullException.ThrowIfNull(end);
+        var node = SqlSemanticBuilder.TemporalDifference(operation, start.Node, start.TypeDescriptor, end.Node, end.TypeDescriptor, part, result.Descriptor);
+        return new(result, node, ParameterValues.MergeCaptured(start.Captured, end.Captured));
+    }
+
+    internal static bool IsDifference(FunctionId id) => id is FunctionId.DateDiff or FunctionId.LocalDateDiff
+        or FunctionId.LocalDateTimeDiff or FunctionId.TimestampDiff;
+
     internal static bool IsShift(FunctionId id) => id is FunctionId.DateAdd or FunctionId.DateSub or FunctionId.LocalDateAdd
         or FunctionId.LocalDateSub or FunctionId.TimestampAdd or FunctionId.TimestampSub or FunctionId.LocalDateTimeAdd or FunctionId.LocalDateTimeSub;
 
@@ -78,6 +90,20 @@ internal static class TemporalParts
 internal static partial class SqlSemanticBuilder
 {
     internal static T UnaryPlus<T>(T value) where T : class => value ?? throw new ArgumentNullException(nameof(value));
+
+    internal static FunctionNode TemporalDifference(FunctionId operation, SqlNode start, SqlTypeDescriptor startType,
+        SqlNode end, SqlTypeDescriptor endType, SqlDatePart part, SqlTypeDescriptor result)
+    {
+        if (!TemporalParts.IsDifference(operation) || !TemporalParts.Truncatable(part))
+            throw new KordaOrmException("KORM-QUERY-002", "TemporalDifference", "Invalid temporal difference or structural unit.");
+        bool date = operation is FunctionId.DateDiff or FunctionId.LocalDateDiff;
+        bool nullable = startType.Nullability == SqlNullability.Nullable;
+        var expected = ScalarFunctions.Descriptor(date ? ScalarType.Date : ScalarType.Timestamp, nullable);
+        if (startType.Id != expected.Id || startType.ClrIdentity != expected.ClrIdentity || startType != endType ||
+            startType.Facets.Domain is not null || startType.Facets.ElementType is not null || result != ScalarFunctions.Descriptor(ScalarType.Int32, nullable))
+            throw new KordaOrmException("KORM-QUERY-002", "TemporalDifference", "The endpoints require compatible temporal descriptors.");
+        return Function(operation, [start, end, TemporalParts.StructuralUnit(part)], result, null, false);
+    }
 
     internal static FunctionNode TemporalShift(FunctionId operation, SqlNode value, SqlTypeDescriptor type,
         SqlNode amount, SqlTypeDescriptor amountType, SqlDatePart part, SqlTypeDescriptor result)

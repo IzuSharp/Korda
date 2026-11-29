@@ -27,7 +27,7 @@ def verify(root, xml):
                 if first in ("byte[]", "Field<T>") and not row["CSharpMethods"]:
                     raise ValueError(f"Missing maintained vendor binary source binding for {row['Id']}")
         for operation in catalogue["Operations"]:
-            if operation["SemanticConstructor"].rsplit(".", 1)[-1] not in ("ScalarFunction", "TemporalTrunc", "TemporalShift", "UnaryPlus"):
+            if operation["SemanticConstructor"].rsplit(".", 1)[-1] not in ("ScalarFunction", "TemporalTrunc", "TemporalShift", "TemporalDifference", "UnaryPlus"):
                 continue
             for method in operation["CSharpMethods"]:
                 if method["Assembly"] != "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null":

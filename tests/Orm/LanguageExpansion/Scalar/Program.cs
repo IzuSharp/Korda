@@ -112,6 +112,11 @@ internal static partial class Program
         Sqlite("shift-sub-month", Sql.DateSub(new DateOnly(2024, 3, 31), 1, SqlDatePart.Month));
         Sqlite("shift-below-midnight", Sql.LocalDateSub(leapDay, 1, SqlDatePart.Hour));
         var precise = leapDay.ToDateTime(endOfDay);
+        Sqlite("difference-calendar-year", Sql.DateDiff(SqlDatePart.Year, new DateOnly(2023, 12, 31), new DateOnly(2024, 1, 1)));
+        Sqlite("difference-calendar-month", Sql.LocalDateDiff(SqlDatePart.Month, new DateOnly(2024, 1, 31), new DateOnly(2023, 12, 31)));
+        Sqlite("difference-negative-minute", Sql.TimestampDiff(SqlDatePart.Minute, precise, precise.AddSeconds(-119)));
+        Sqlite("difference-cross-midnight", Sql.LocalDateTimeDiff(SqlDatePart.Second, precise, precise.AddTicks(10)));
+        Sqlite("difference-null", Sql.DateDiffNullable(SqlDatePart.Day, (DateOnly?)null, leapDay));
         Sqlite("shift-ts-second", Sql.TimestampAdd(precise, 1, SqlDatePart.Second));
         Sqlite("shift-ts-day", Sql.LocalDateTimeSub(precise, 1));
         Sqlite("shift-ts-leap", Sql.TimestampSub(precise, 1, SqlDatePart.Year));
