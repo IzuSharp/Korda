@@ -12,10 +12,16 @@ with_rows = """WITH ja(id) AS (SELECT 1 UNION ALL SELECT 2),
 jb(id) AS (SELECT 1 UNION ALL SELECT 2), jc(id) AS (SELECT 2),
 skills(worker,skill) AS (SELECT 1,1 UNION ALL SELECT 1,2 UNION ALL SELECT 1,2 UNION ALL SELECT 2,1
     UNION ALL SELECT 3,NULL UNION ALL SELECT NULL,1 UNION ALL SELECT NULL,2),
+flags(id,flag) AS (SELECT 1,NULL UNION ALL SELECT 2,TRUE UNION ALL SELECT 3,FALSE),
 needed(skill) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 2) """
 expected = {
     "path-omitted-join": ["1", "2"], "path-omitted-group": ["2"], "path-omitted-empty": ["9"],
     "path-omitted-using": ["1", "2"], "path-omitted-key": ["1", "2"], "path-omitted-from-list": ["1", "2"],
+    "alias-prefix": ["1|1","1|2","1|2","2|1","3|NULL","NULL|1","NULL|2"],
+    "alias-join": ["1|NULL", "2|2"],
+    "where-null-extension": ["1|NULL", "2|2"], "where-empty": ["1", "2"],
+    "where-nullable": ["2"], "where-fragment": ["2"],
+    "where-exists": ["2"], "where-not-exists": ["1"],
     "grouped": ["1|NULL|NULL", "2|2|2"], "flat": ["2|2|2"], "grouped-using": ["2"], "aliased": ["1", "2"],
     "before-extension": ["1", "2"], "after-extension": ["1"], "using": ["1", "2"],
     "apply-table": ["1", "2"], "apply-independent": ["1", "2"],
@@ -25,6 +31,9 @@ expected = {
     "root-semi": ["2"], "right-semi": ["1|NULL", "2|2"], "right-anti": ["1|1", "2|NULL"], "natural-semi": ["2"],
     "natural": ["1", "2"], "filtered": ["1", "2"]
 }
+
+expected["alias-selector"] = expected["alias-prefix"]
+expected["alias-reset"] = expected["alias-prefix"]
 
 with tempfile.TemporaryDirectory(prefix="korda-joins-") as directory:
     output = Path(directory)

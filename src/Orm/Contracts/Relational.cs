@@ -25,9 +25,10 @@ public sealed class CteReference<T> : TableLike, ICteReferenceShape
     ResultShape ICteReferenceShape.DeclaredShape => Shape;
     internal new CteReferenceNode Node => (CteReferenceNode)base.Node;
     internal ResultShape Shape { get; }
+    internal override ResultShape ProjectedShape => Shape;
 
     internal CteReference(CteReferenceNode node, ResultShape shape, ParameterValues captured)
-        : base(node.Relation, node, captured) => Shape = shape;
+        : base(node.Relation, node with { Columns = shape }, captured) => Shape = shape;
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<U> Column<U>(string alias, SqlType<U> type) =>
         ProjectedColumn.Create(this, Node.Alias, Shape, alias, type);
@@ -38,9 +39,10 @@ public sealed class DerivedTable<T> : TableLike
 {
     internal new DerivedTableNode Node => (DerivedTableNode)base.Node;
     internal ResultShape Shape { get; }
+    internal override ResultShape ProjectedShape => Shape;
 
     internal DerivedTable(DerivedTableNode node, ResultShape shape, ParameterValues captured)
-        : base(node.Relation, node, captured) => Shape = shape;
+        : base(node.Relation, node with { Columns = shape }, captured) => Shape = shape;
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<U> Column<U>(string alias, SqlType<U> type) =>
         ProjectedColumn.Create(this, Node.Alias, Shape, alias, type);

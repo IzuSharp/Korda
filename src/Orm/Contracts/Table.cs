@@ -9,6 +9,8 @@ public abstract class TableLike
     public RelationId Id { get; internal init; }
     internal SqlNode Node { get; }
     internal ParameterValues Captured { get; }
+    internal virtual ResultShape? ProjectedShape => null;
+    internal TableLike? AliasSource { get; init; }
 
     internal TableLike(RelationId id, SqlNode node, ParameterValues captured) =>
         (Id, Node, Captured) = (id, node, captured);
@@ -62,7 +64,7 @@ public sealed class Table : TableLike
     {
         var relation = RelationId.Allocate();
         return new(Node with { DeclarationRelation = Node.DeclarationRelation ?? Node.Relation, Relation = relation, Alias = SqlName.Segment(alias),
-            DeclaredColumns = [.. Node.DeclaredColumns.Select(column => column with { Relation = relation })] });
+            DeclaredColumns = [.. Node.DeclaredColumns.Select(column => column with { Relation = relation })] }) { AliasSource = AliasSource ?? this };
     }
 
     /// <summary>Declares all physical columns in schema order for whole-row projections.</summary>
@@ -80,12 +82,12 @@ public sealed class Table : TableLike
         }
         if (declaration.Count == 0)
             throw new KordaOrmException("KORM-QUERY-002", nameof(WithColumns), "A complete column declaration must be nonempty.");
-        return new(Node with { DeclaredColumns = declaration.MoveToImmutable() });
+        return new(Node with { DeclaredColumns = declaration.MoveToImmutable() }) { AliasSource = AliasSource };
     }
 
     /// <summary>Declares schema evidence that AFTER triggers or rules for the given events cannot change or remove the returned row.</summary>
     public Table WithFinalRowImage(bool afterInsert, bool afterUpdate) =>
-        new(Node with { InsertImageIsFinal = afterInsert, UpdateImageIsFinal = afterUpdate });
+        new(Node with { InsertImageIsFinal = afterInsert, UpdateImageIsFinal = afterUpdate }) { AliasSource = AliasSource };
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<T> Column<T>(string name, SqlType<T> type) => Column(name, type, null);
     /// <summary>Gets a typed column bound to this relation instance.</summary>

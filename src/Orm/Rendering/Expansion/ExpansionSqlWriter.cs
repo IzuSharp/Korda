@@ -4,10 +4,24 @@ namespace Korda.Orm;
 // continue through the active ISqlWriter so numbering follows the final SQL.
 internal static class ExpansionSqlWriter
 {
+    internal static void WriteTableProjection(TableProjectionNode relation, ISqlWriter writer)
+    {
+        writer.Write("SELECT * FROM ");
+        writer.Visit(relation.Source, 0);
+        if (relation.Predicate is { } filter)
+        {
+            writer.Write(" WHERE ");
+            writer.Visit(filter, 0);
+        }
+    }
+
     internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence, DialectCapabilitySet capabilities)
     {
         switch (node)
         {
+            case TableProjectionNode relation:
+                WriteTableProjection(relation, writer);
+                return true;
             case QueryNode { SelectOption: not null } query:
                 SelectModifierWriter.WriteOption(query, writer, parentPrecedence);
                 return true;

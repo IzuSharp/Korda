@@ -27692,6 +27692,90 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "relation.table-alias",
+      "AvailabilityId": "relation.table-alias",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.table-alias-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.table-alias-model",
+      "AvailabilityId": "relation.table-alias-model",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.table-alias-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.table-filter",
+      "AvailabilityId": "relation.table-filter",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.table-alias-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.table-filter-exists",
+      "AvailabilityId": "relation.table-filter-exists",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.table-alias-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.table-filter-fragment",
+      "AvailabilityId": "relation.table-filter-fragment",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.table-alias-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.table-identity",
+      "AvailabilityId": "relation.table-identity",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.table-alias-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "relation.unnest",
       "AvailabilityId": "default",
       "State": "Native",

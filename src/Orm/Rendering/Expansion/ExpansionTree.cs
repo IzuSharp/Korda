@@ -135,6 +135,7 @@ internal class ExpansionTree
         CteReferenceNode n => n,
         DdlCommandNode n => RewriteDdlCommandNode(n),
         DeleteNode n => RewriteDeleteNode(n),
+        TableProjectionNode n => RewriteTableProjection(n),
         DerivedTableNode n => RewriteDerivedTableNode(n),
         ExcludedNode n => n,
         ExistsNode n => RewriteExistsNode(n),
@@ -215,6 +216,14 @@ internal class ExpansionTree
     {
         var value = Visit(node.Value);
         return ReferenceEquals(value, node.Value) ? node : node with { Value = value };
+    }
+
+    private TableProjectionNode RewriteTableProjection(TableProjectionNode node)
+    {
+        var source = Visit(node.Source);
+        var predicate = Optional(node.Predicate);
+        return ReferenceEquals(source, node.Source) && ReferenceEquals(predicate, node.Predicate)
+            ? node : node with { Source = source, Predicate = predicate };
     }
 
     private SqlFragmentQueryNode RewriteFragmentQuery(SqlFragmentQueryNode node)

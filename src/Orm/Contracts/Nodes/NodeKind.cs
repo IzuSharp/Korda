@@ -2,7 +2,7 @@ namespace Korda.Orm;
 
 internal enum NodeKind
 {
-    JoinedRelation = 200,
+    JoinedRelation = 200, TableProjection = 201,
     AggregateCall = 0, Alias, Arithmetic, ArrayContains, ArrayElement, Between, Case, Cast, Column, Compare,
     CteDefinition, CteReference, DdlCommand, Delete, DerivedTable, Excluded, Exists, Function, Grouping, In,
     InSubquery, Insert, Join, JsonConstruction, JsonExists, JsonPath, JsonTable, JsonText, JsonValue,

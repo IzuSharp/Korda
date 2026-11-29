@@ -98,6 +98,9 @@ internal sealed record SelectNode(
     public ImmutableArray<SortNode> OrderBy { get; init => field = Frozen.Copy(value); } = Frozen.Copy(OrderBy);
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }
+// The raw degree of an undeclared relation is known only to the database. This query is internal to a table source.
+internal sealed record TableProjectionNode(SqlNode Source, SqlNode? Predicate) : QueryNode(NodeKind.TableProjection);
+
 // A parenthesized table expression exports the names of its unaliased constituents.
 internal sealed record JoinedRelationNode(SqlNode Left, JoinNode Join) : SqlNode(NodeKind.JoinedRelation);
 

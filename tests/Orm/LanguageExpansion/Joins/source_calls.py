@@ -2,6 +2,7 @@
 import json
 import re
 from pathlib import Path
+from table_alias_calls import calls as table_alias_calls
 
 HERE = Path(__file__).resolve().parent
 CATALOG = HERE.parents[3] / "src/Orm/Language/Catalog/operations/Q02.json"
@@ -94,8 +95,10 @@ internal static class JoinSourceCalls
             prep.append(expr)
         generic = "<int>" if m["GenericArity"] == 1 else ""
         calls.append(f"        _ = {receiver}.{name}{generic}({', '.join(prep)});")
+    table_calls, table_count = table_alias_calls()
+    calls.extend(table_calls)
     path.write_text(setup + "\n".join(calls) + "\n    }\n}\n")
-    return len(methods)
+    return len(methods) + table_count
 
 if __name__ == "__main__":
     import sys

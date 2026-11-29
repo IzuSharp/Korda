@@ -106,6 +106,7 @@ public static partial class MutationModel
         if (node is JoinedRelationNode group) return new JoinedTable(group, Captures(node, captured));
         var id = node switch
         {
+            DataChangeDeltaNode n => n.Relation,
             CteReferenceNode n => n.Relation,
             DerivedTableNode n => n.Relation,
             TableFunctionNode n => n.Relation,

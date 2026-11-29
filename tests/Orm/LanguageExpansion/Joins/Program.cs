@@ -96,6 +96,42 @@ if (JoinKind.Inner.ToSql() != "join" || JoinKind.Inner.ToKeyword(true).Text != "
     JoinKind.NaturalFull.ToKeyword(false).Text != "natural full join" || JoinKind.NaturalFull.ToKeyword().Text != "natural full outer join" ||
     JoinKind.LateralLeft.Qualified() || !JoinKind.LateralLeft.Correlated() || !JoinKind.LeftSemi.Qualified())
     throw new InvalidOperationException("Join grammar metadata changed.");
+var inventory = Table.Define(Sql.Name("skills"));
+var workerId = inventory.Column("worker", SqlTypes.NullableInt32);
+var skillId = inventory.Column("skill", SqlTypes.NullableInt32);
+inventory = inventory.WithColumns(workerId, skillId);
+var prefix = new[] { Sql.Name("person") };
+var renamed = inventory.As(Sql.Name("ignored", "people"), prefix);
+prefix[0] = Sql.Name("changed");
+var namedJoin = a.LeftJoin(c).On(x.Eq(z)).AsTable("ac", "left_id", "right_id");
+Reject("KORM-QUERY-002", () => namedJoin.Column("right_id", SqlTypes.Int32));
+var observed = new List<string>();
+var remapped = renamed.AsTable("again", (column, index) =>
+{
+    observed.Add(column.Alias);
+    return "col_" + index;
+});
+var originalNames = renamed.AsTable("again_original");
+if (!observed.SequenceEqual(["person", "skill"]) || !ReferenceEquals(renamed.GetAliased(), inventory) ||
+    !ReferenceEquals(remapped.GetTable(), inventory) || renamed.GetAlias().Segments is not ["people"] ||
+    !ReferenceEquals(inventory.AsTable(), inventory) || inventory.Id == renamed.Id ||
+    !ReferenceEquals(inventory.As("plain").GetTable(), inventory))
+    throw new InvalidOperationException("A table alias lost its source, identity, ordered output or unqualified name.");
+Reject("KORM-QUERY-002", () => renamed.Column("person", SqlTypes.Int32));
+Reject("KORM-SCOPE-002", () => inventory.As("duplicates", "skill"));
+Reject("KORM-QUERY-002", () => Table.Define(Sql.Name("open")).As("unknown", "x"));
+Reject("KORM-QUERY-002", () => inventory.As("long", "p", "q", "r"));
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(workerId).From(renamed).Node));
+var open = Table.Define(Sql.Name("jb"));
+var openId = open.Column("id", SqlTypes.Int32);
+var rightFiltered = open.Where(openId.Eq(Sql.Literal(2))).Where(Sql.NoCondition());
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(openId).From(open.Where(x.Eq(openId))).Node));
+var flags = Table.Define(Sql.Name("flags"));
+var flagId = flags.Column("id", SqlTypes.Int32);
+var flagValue = flags.Column("flag", SqlTypes.NullableBoolean);
+var filterCapture = open.Where(openId.Eq(memo), openId.Eq(memo));
+if (QueryExpressions.CapturedSlots(filterCapture.Node).Distinct().Count() != 1)
+    throw new InvalidOperationException("Repeated slots in filtered table changed identity.");
 var indexed = Table.Define(Sql.Name("q02_hint"));
 var indexField = indexed.Column("id", SqlTypes.Int32);
 var indexVariants = new (string Name, Table Table)[]{
@@ -114,6 +150,17 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     var anti = b.LeftAntiJoin(c).On(y.Eq(z));
     var rightSemi = Sql.Select(x.As("x"), y.As("y")).From(a.LeftJoin(semi).On(x.Eq(y)));
     var rightAnti = Sql.Select(x.As("x"), y.As("y")).From(a).LeftJoin(anti).On(x.Eq(y));
+    Emit("alias-join", Sql.Select(namedJoin.Column("left_id", SqlTypes.Int32), namedJoin.Column("right_id", SqlTypes.NullableInt32)).From(namedJoin).Node);
+    Emit("alias-prefix", Sql.Select(renamed.Column("person", SqlTypes.NullableInt32), renamed.Column("skill", SqlTypes.NullableInt32)).From(renamed).Node);
+    Emit("alias-selector", Sql.Select(remapped.Column("col_0", SqlTypes.NullableInt32), remapped.Column("col_1", SqlTypes.NullableInt32)).From(remapped).Node);
+    Emit("alias-reset", Sql.Select(originalNames.Column("worker", SqlTypes.NullableInt32), originalNames.Column("skill", SqlTypes.NullableInt32)).From(originalNames).Node);
+    Emit("where-null-extension", Sql.Select(x.As("a_id"), openId.Nullable().As("b_id")).From(a).LeftJoin(rightFiltered).On(x.Eq(openId)).Node);
+    Emit("where-empty", Sql.Select(openId).From(open.Where(Array.Empty<Condition>())).Node);
+    Emit("where-nullable", Sql.Select(flagId).From(flags.Where(flagValue)).Node);
+    var fragmentProfile = new Fixture(family).Profile;
+    Emit("where-fragment", Sql.Select(openId).From(open.Where(fragmentProfile, "{0} = {1}", (IField)openId, Sql.Literal(2))).Node);
+    Emit("where-exists", Sql.Select(openId).From(open.WhereExists(Sql.Select(z).From(c).Where(z.Eq(openId)))).Node);
+    Emit("where-not-exists", Sql.Select(openId).From(open.WhereNotExists(Sql.Select(z).From(c).Where(z.Eq(openId)))).Node);
     Emit("division", Sql.Select(quotient.Column("worker", SqlTypes.NullableInt32)).From(quotient).Node);
     Emit("division-empty", Sql.Select(emptyDivision.Column("worker", SqlTypes.NullableInt32)).From(emptyDivision).Node);
     Emit("division-impossible", Sql.Select(impossible.Column("worker", SqlTypes.NullableInt32)).From(impossible).Node);
@@ -198,6 +245,7 @@ static void Reject(string code, Action test)
 {
     try { test(); }
     catch (KordaOrmException e) when (e.Code == code) { return; }
+    catch (ArgumentException e) when (Equals(e.Data["KordaCode"], code)) { return; }
     throw new InvalidOperationException("Expected diagnostic " + code);
 }
 
@@ -219,6 +267,7 @@ sealed class Fixture(DatabaseFamily family) : ISqlWriter
     {
         switch (node)
         {
+            case TableProjectionNode t: ExpansionSqlWriter.WriteTableProjection(t, this); break;
             case SelectNode s:
                 Write(s.Distinct.Kind == SelectDistinctKind.All ? "SELECT " : "SELECT DISTINCT ");
                 for (int i = 0; i < s.Projection.Length; i++)

@@ -12,6 +12,16 @@ internal static partial class QueryValidator
     internal static void Validate(QueryNode node, ImmutableHashSet<RelationId> outer,
         ImmutableHashSet<CteId> visibleCtes, string path)
     {
+        if (node is TableProjectionNode projection)
+        {
+            var sources = ValidateSourceBindings(projection.Source, outer, visibleCtes, path + ".From");
+            if (projection.Predicate is { } predicate)
+            {
+                ValidateExpression(predicate, outer.Union(sources.Select(s => s.Relation)), visibleCtes, path + ".Where");
+                CheckContext(predicate, path + ".Where", aggregate: false, window: false);
+            }
+            return;
+        }
         if (node is SqlFragmentQueryNode declared)
         {
             ValidateExpression(declared.Fragment, outer, visibleCtes, path + ".DeclaredQuery");

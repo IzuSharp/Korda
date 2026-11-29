@@ -11,9 +11,16 @@ internal sealed record CteDefinitionNode(CteId Id, string Name,
     internal bool UsesRecursiveKeyword => Recursive || ExplicitRecursiveKeyword;
 }
 internal sealed record CteReferenceNode(CteId Cte, RelationId Relation,
-    string Alias) : SqlNode(NodeKind.CteReference);
+    string Alias) : SqlNode(NodeKind.CteReference)
+{
+    internal ResultShape? Columns { get; init; }
+}
 internal sealed record DerivedTableNode(QueryNode Query, RelationId Relation,
-    string Alias) : SqlNode(NodeKind.DerivedTable);
+    string Alias) : SqlNode(NodeKind.DerivedTable)
+{
+    internal bool IsTableAlias { get; init; }
+    internal ResultShape? Columns { get; init; }
+}
 internal sealed record WindowFrameNode(WindowFrameUnit Unit, WindowBound Start,
     WindowBound End, WindowExclusion? Exclusion);
 internal sealed record WindowNode(ImmutableArray<SqlNode> Partition,
