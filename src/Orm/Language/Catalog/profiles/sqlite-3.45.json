@@ -15295,6 +15295,276 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "select.append-fields",
+      "AvailabilityId": "select.append-fields",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.append-from",
+      "AvailabilityId": "select.append-from",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.count",
+      "AvailabilityId": "select.count",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.distinct-projection",
+      "AvailabilityId": "select.distinct-projection",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.filter-model",
+      "AvailabilityId": "select.filter-model",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.from",
+      "AvailabilityId": "select.from",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.from-model",
+      "AvailabilityId": "select.from-model",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.from-table",
+      "AvailabilityId": "select.from-table",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.get",
+      "AvailabilityId": "select.get",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.having",
+      "AvailabilityId": "select.having",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.one",
+      "AvailabilityId": "select.one",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.plain-distinct",
+      "AvailabilityId": "select.plain-distinct",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.projection",
+      "AvailabilityId": "select.projection",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.read-fields",
+      "AvailabilityId": "select.read-fields",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.replace-fields",
+      "AvailabilityId": "select.replace-fields",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.start",
+      "AvailabilityId": "select.start",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.where",
+      "AvailabilityId": "select.where",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.zero",
+      "AvailabilityId": "select.zero",
+      "State": "Native",
+      "ValidatorIds": [
+        "select.projection-shape",
+        "select.clause-scope",
+        "select.captures"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "sequence.current",
       "AvailabilityId": "default",
       "State": "Unsupported",
