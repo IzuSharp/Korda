@@ -32,6 +32,12 @@ internal static class OrderedJsonArrayCases
             Save("doublewrapper",Sql.JsonArray(Sql.JsonArray(aggregate)));
             Reject(() => StoredAggregateInputs.Validate(Sql.Select(Sql.JsonQuery(aggregate,Sql.Literal("$")).WithUnconditionalWrapper()).From(table).Node,profile),
                 "document.aggregate.mysql-enclosing-packet");
+            var strings=Sql.JsonArrayAgg(text).OrderBy(key.Asc());
+            var extracted=Sql.JsonGetElementAsText(strings,Sql.Literal(0));
+            var boxed=Sql.JsonObject(Sql.JsonEntry(Sql.Literal("payload"),extracted));
+            Reject(() => StoredAggregateInputs.Validate(Sql.Select(boxed).From(table).Node,profile),
+                "document.aggregate.mysql-enclosing-packet");
+            StoredAggregateInputs.Validate(Sql.Select(Sql.JsonArray(Sql.JsonArrayLength(strings))).From(table).Node,profile);
             var groups=Sql.Select(aggregate.As("j")).From(table);
             var derived=groups.AsTable("arrays");
             var reference=derived.Column("j",Sql.NullableJsonType);

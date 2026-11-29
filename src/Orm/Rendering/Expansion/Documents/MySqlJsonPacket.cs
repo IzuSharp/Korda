@@ -82,7 +82,11 @@ internal static class MySqlJsonPacket
             if (value is ColumnNode column) return SourceColumn(column.Relation,column.Name.Segments[^1],path);
             if (value is ScalarSubqueryNode scalar) return Output(scalar.Query,0,path);
             if (value is QueryNode query) return Output(query,0,path);
-            if (SqlSemanticBuilder.RelationalFieldType(value)?.Id.Value!="json") return false;
+            // Extracting text or bytes can preserve almost the entire document.
+            // Only a fixed-width scalar has lost the variable-size input payload.
+            if (SqlSemanticBuilder.RelationalFieldType(value)?.Id.Value is "boolean" or "int8" or "int16" or
+                "int32" or "int64" or "uint8" or "uint16" or "uint32" or "uint64" or "float32" or
+                "float64" or "decimal" or "date" or "time" or "timestamp" or "uuid") return false;
             return QueryExpressions.Children(value).Any(child=>Carries(child,path));
         }
         bool SourceColumn(RelationId relation,string name,HashSet<SqlNode> path)
