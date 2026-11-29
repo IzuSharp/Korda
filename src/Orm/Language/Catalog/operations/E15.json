@@ -47,6 +47,66 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Aggregate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Aggregate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -98,6 +158,66 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -129,6 +249,22 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RoutineModelOperations",
+          "MethodName": "GetFunctionArguments",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "Function",
           "GenericArity": 1,
@@ -145,6 +281,126 @@
               "Type": "Korda.Orm.IField[]",
               "RefKind": "none",
               "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
               "Optional": false
             }
           ],
@@ -171,7 +427,14 @@
           "GenericArity": 1,
           "Parameters": [
             {
-              "Name": "routine",
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
               "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
               "RefKind": "none",
               "Params": false,
@@ -204,7 +467,14 @@
           "GenericArity": 1,
           "Parameters": [
             {
-              "Name": "routine",
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
               "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
               "RefKind": "none",
               "Params": false,
@@ -229,7 +499,38 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> aggregate(String name, Class<T> type, Field<?>... arguments)",
       "OperationId": "function.aggregate",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Aggregate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -238,7 +539,38 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> aggregate(Name name, Class<T> type, Field<?>... arguments)",
       "OperationId": "function.aggregate",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Aggregate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -255,7 +587,14 @@
           "GenericArity": 1,
           "Parameters": [
             {
-              "Name": "routine",
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
               "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
               "RefKind": "none",
               "Params": false,
@@ -280,7 +619,38 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> aggregateDistinct(Name name, Class<T> type, Field<?>... arguments)",
       "OperationId": "function.aggregate-distinct",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -289,7 +659,38 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> AggregateFunction<T> aggregateDistinct(String name, Class<T> type, Field<?>... arguments)",
       "OperationId": "function.aggregate-distinct",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AggregateDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -306,7 +707,14 @@
           "GenericArity": 1,
           "Parameters": [
             {
-              "Name": "routine",
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
               "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
               "RefKind": "none",
               "Params": false,
@@ -339,7 +747,14 @@
           "GenericArity": 1,
           "Parameters": [
             {
-              "Name": "routine",
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
               "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
               "RefKind": "none",
               "Params": false,
@@ -372,7 +787,14 @@
           "GenericArity": 1,
           "Parameters": [
             {
-              "Name": "routine",
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
               "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
               "RefKind": "none",
               "Params": false,
@@ -397,7 +819,38 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(String name, Class<T> type, Field<?>... arguments)",
       "OperationId": "function.scalar",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -406,7 +859,38 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(Name name, Class<T> type, Collection<? extends Field<?>> arguments)",
       "OperationId": "function.scalar",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -415,7 +899,38 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(String name, DataType<T> type, Collection<? extends Field<?>> arguments)",
       "OperationId": "function.scalar",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -424,7 +939,38 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(String name, Class<T> type, Collection<? extends Field<?>> arguments)",
       "OperationId": "function.scalar",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -433,7 +979,38 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(Name name, DataType<T> type, Collection<? extends Field<?>> arguments)",
       "OperationId": "function.scalar",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -442,7 +1019,38 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> function(Name name, Class<T> type, Field<?>... arguments)",
       "OperationId": "function.scalar",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Function",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlFunctionSignature`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -450,8 +1058,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Function",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $args()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "function.scalar",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RoutineModelOperations",
+          "MethodName": "GetFunctionArguments",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

@@ -39,6 +39,8 @@ def verify_postgres(psql, directory):
                         "<!--safe-->", [2, 1, 1], 3, [2], None, 0, 2], row
     aggregated = json.loads(run((directory / "postgres-aggregate.sql").read_text()))
     assert aggregated == [[1], [], '<r id="1">&lt;&amp;</r><r id="1">&lt;&amp;</r>'], aggregated
+    xml = json.loads(run((directory / "postgres-xml-model.sql").read_text()))
+    assert xml == ['<r id="12">12</r>', '<?target 12?>', True, True, '12', '<text>new</text>'], xml
     print("PostgreSQL 18 verified document null policies, wrapping, XML escaping/passing, ordered aggregates and arrays.")
 
 

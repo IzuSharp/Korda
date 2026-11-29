@@ -49,8 +49,8 @@ internal static class XmlFunctionWriter
                 writer.Write(node.Passing switch { XmlPassing.ByValue => " PASSING BY VALUE ", XmlPassing.ByReference => " PASSING BY REF ", _ => " PASSING " });
                 writer.Visit(node.Arguments[1], 0); break;
             case XmlConstruction.Query:
-                if (node.Passing != XmlPassing.Default)
-                    throw new KordaOrmException("KORM-DIALECT-001", "xml.query.passing", "The XPath lowering cannot represent an explicit passing clause.");
+                if (node.Passing is not (XmlPassing.Default or XmlPassing.ByReference))
+                    throw new KordaOrmException("KORM-DIALECT-001", "xml.query.passing", "The XPath lowering accepts the pinned default and reference passing conventions.");
                 // PostgreSQL xpath() returns xml[]. Unnest inside the scalar SELECT;
                 // preserve XPath document order explicitly in the aggregate.
                 writer.Write("(SELECT xmlagg(xpath_item ORDER BY xpath_ordinal) FROM unnest(xpath(");
