@@ -3059,6 +3059,510 @@
       "RelatedFamilies": []
     },
     {
+      "Id": "public-type.QuantifiedSelect",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/QuantifiedSelect.java",
+      "Symbol": "org.jooq.QuantifiedSelect",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "QueryPart"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Select",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Symbol": "org.jooq.Select",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "ResultQuery<R>",
+        "TableLike<R>",
+        "FieldLike",
+        "FieldOrRowOrSelect"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectConditionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectConditionStep.java",
+      "Symbol": "org.jooq.SelectConditionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectConnectByStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectConnectByStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectConnectByStep.java",
+      "Symbol": "org.jooq.SelectConnectByStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectGroupByStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectFinalStep.java",
+      "Symbol": "org.jooq.SelectFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Select<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectForStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectForStep.java",
+      "Symbol": "org.jooq.SelectForStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectOptionStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectFromStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectFromStep.java",
+      "Symbol": "org.jooq.SelectFromStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectWhereStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectHavingConditionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectHavingConditionStep.java",
+      "Symbol": "org.jooq.SelectHavingConditionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectWindowStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectHavingStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectHavingStep.java",
+      "Symbol": "org.jooq.SelectHavingStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectWindowStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectIntoStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectIntoStep.java",
+      "Symbol": "org.jooq.SelectIntoStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectFromStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectJoinPartitionByStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectJoinPartitionByStep.java",
+      "Symbol": "org.jooq.SelectJoinPartitionByStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "Q02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectOnStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectOptionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOptionStep.java",
+      "Symbol": "org.jooq.SelectOptionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectUnionStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectOptionalOnStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectOptionalOnStep.java",
+      "Symbol": "org.jooq.SelectOptionalOnStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectJoinStep<R>",
+        "SelectJoinPartitionByStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectQualifyConditionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQualifyConditionStep.java",
+      "Symbol": "org.jooq.SelectQualifyConditionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectOrderByStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectQualifyStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQualifyStep.java",
+      "Symbol": "org.jooq.SelectQualifyStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectOrderByStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectQuery",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Symbol": "org.jooq.SelectQuery",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "N01",
+        "Q02",
+        "Q03",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Select<R>",
+        "ConditionProvider"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectSelectStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectSelectStep.java",
+      "Symbol": "org.jooq.SelectSelectStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectDistinctOnStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.SelectWhereStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectWhereStep.java",
+      "Symbol": "org.jooq.SelectWhereStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectConnectByStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "renderer.AliasedSelect",
       "Kind": "renderer-candidate",
       "File": "jOOQ/src/main/java/org/jooq/impl/AliasedSelect.java",

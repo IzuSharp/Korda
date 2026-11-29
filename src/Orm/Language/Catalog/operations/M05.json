@@ -553,6 +553,46 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.StoreQuery.setReturning.35b5d703b0bd57617cf2e07a",
+      "DeclaringType": "org.jooq.StoreQuery",
+      "File": "jOOQ/src/main/java/org/jooq/StoreQuery.java",
+      "Signature": "void setReturning(Identity<R, ?> identity)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Structural declaration of mutation return output."
+    },
+    {
+      "Id": "org.jooq.StoreQuery.setReturning.6503ccff1b2eed5f0a03b98d",
+      "DeclaringType": "org.jooq.StoreQuery",
+      "File": "jOOQ/src/main/java/org/jooq/StoreQuery.java",
+      "Signature": "void setReturning()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Structural declaration of mutation return output."
+    },
+    {
+      "Id": "org.jooq.StoreQuery.setReturning.7f74534bdc58ca446afb3e0e",
+      "DeclaringType": "org.jooq.StoreQuery",
+      "File": "jOOQ/src/main/java/org/jooq/StoreQuery.java",
+      "Signature": "void setReturning(Collection<? extends SelectFieldOrAsterisk> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Structural declaration of mutation return output."
+    },
+    {
+      "Id": "org.jooq.StoreQuery.setReturning.bf502267f6c68edc00bf73fb",
+      "DeclaringType": "org.jooq.StoreQuery",
+      "File": "jOOQ/src/main/java/org/jooq/StoreQuery.java",
+      "Signature": "void setReturning(SelectFieldOrAsterisk... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Structural declaration of mutation return output."
+    },
+    {
       "Id": "org.jooq.UpdateQuery.setReturning.35b5d703b0bd57617cf2e07a",
       "DeclaringType": "org.jooq.UpdateQuery",
       "File": "jOOQ/src/main/java/org/jooq/UpdateQuery.java",
@@ -911,16 +951,119 @@
       "OperationId": null,
       "CSharpMethods": [],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DataChangeDeltaTable.$query.5746efddc980f1cb9a8e2365",
+      "DeclaringType": "org.jooq.impl.QOM.DataChangeDeltaTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DMLQuery<R> $query()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DataChangeDeltaTable.$resultOption.3e20c2fe24cbf3a78dae51ca",
+      "DeclaringType": "org.jooq.impl.QOM.DataChangeDeltaTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ResultOption $resultOption()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
+    {
+      "Id": "public-type.DeleteReturningStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DeleteReturningStep.java",
+      "Symbol": "org.jooq.DeleteReturningStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DeleteFinalStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.InsertReturningStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/InsertReturningStep.java",
+      "Symbol": "org.jooq.InsertReturningStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "InsertFinalStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.StoreQuery",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/StoreQuery.java",
+      "Symbol": "org.jooq.StoreQuery",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "M01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "RowCountQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UpdateReturningStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UpdateReturningStep.java",
+      "Symbol": "org.jooq.UpdateReturningStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "UpdateFinalStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
     {
       "Id": "qom.DataChangeDeltaTable",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.DataChangeDeltaTable",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Table<R>"
+      ]
     },
     {
       "Id": "renderer.DataChangeDeltaTable",

@@ -150,6 +150,70 @@
   ],
   "SourceEntries": [
     {
+      "Id": "public-type.XMLTableColumnForOrdinalityStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnForOrdinalityStep.java",
+      "Symbol": "org.jooq.XMLTableColumnForOrdinalityStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.XMLTableColumnPathStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnPathStep.java",
+      "Symbol": "org.jooq.XMLTableColumnPathStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "N01",
+        "N04",
+        "Q02",
+        "Q03",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "XMLTableColumnForOrdinalityStep",
+        "XMLTableColumnsStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.XMLTableColumnsFirstStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
+      "Symbol": "org.jooq.XMLTableColumnsFirstStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.XMLTablePassingStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/XMLTablePassingStep.java",
+      "Symbol": "org.jooq.XMLTablePassingStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "XMLTableColumnsFirstStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "renderer.XMLTable",
       "Kind": "renderer-candidate",
       "File": "jOOQ/src/main/java/org/jooq/impl/XMLTable.java",

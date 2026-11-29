@@ -4461,6 +4461,766 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ApproxPercentileCont.$percentile.2c7d4d4793e019dcd32b4dd3",
+      "DeclaringType": "org.jooq.impl.QOM.ApproxPercentileCont",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ApproxPercentileCont $percentile(Field<? extends Number> percentile)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ApproxPercentileCont.$percentile.46ef6b3ebea7dadfb3d2745a",
+      "DeclaringType": "org.jooq.impl.QOM.ApproxPercentileCont",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $percentile()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ApproxPercentileDisc.$percentile.46ef6b3ebea7dadfb3d2745a",
+      "DeclaringType": "org.jooq.impl.QOM.ApproxPercentileDisc",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $percentile()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ApproxPercentileDisc.$percentile.d291f4a6b1fec02e9abccef7",
+      "DeclaringType": "org.jooq.impl.QOM.ApproxPercentileDisc",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ApproxPercentileDisc $percentile(Field<? extends Number> percentile)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Corr.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.Corr",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Corr.$x.df7c2bffad7ef49bfbda7a82",
+      "DeclaringType": "org.jooq.impl.QOM.Corr",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Corr $x(Field<? extends Number> x)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Corr.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.Corr",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Corr.$y.d047bd83a475e5961d40ed80",
+      "DeclaringType": "org.jooq.impl.QOM.Corr",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Corr $y(Field<? extends Number> y)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CovarPop.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.CovarPop",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CovarPop.$x.cd9dd62318e33ade6bf908d0",
+      "DeclaringType": "org.jooq.impl.QOM.CovarPop",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CovarPop $x(Field<? extends Number> x)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CovarPop.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.CovarPop",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CovarPop.$y.d9e85128dfd83355ef3ac96d",
+      "DeclaringType": "org.jooq.impl.QOM.CovarPop",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CovarPop $y(Field<? extends Number> y)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CovarSamp.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.CovarSamp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CovarSamp.$x.4c6847ddc490fbc7a7411812",
+      "DeclaringType": "org.jooq.impl.QOM.CovarSamp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CovarSamp $x(Field<? extends Number> x)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CovarSamp.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.CovarSamp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CovarSamp.$y.c2ad27be1fa86a79ba9481ea",
+      "DeclaringType": "org.jooq.impl.QOM.CovarSamp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CovarSamp $y(Field<? extends Number> y)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MaxBy.$by.5203b5b1b563a21fc98f3809",
+      "DeclaringType": "org.jooq.impl.QOM.MaxBy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MaxBy<T> $by(Field<?> by)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MaxBy.$by.ea623908fa06b5d9adf4746e",
+      "DeclaringType": "org.jooq.impl.QOM.MaxBy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $by()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MaxBy.$value.55b8be2285f05f941597c291",
+      "DeclaringType": "org.jooq.impl.QOM.MaxBy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MaxBy.$value.c57eb8f55ed789da25b4eb57",
+      "DeclaringType": "org.jooq.impl.QOM.MaxBy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MaxBy<T> $value(Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Median.$field.5e903793047eccb83f9989ee",
+      "DeclaringType": "org.jooq.impl.QOM.Median",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Median.$field.9bcf93266ef57f6ae34c8fc6",
+      "DeclaringType": "org.jooq.impl.QOM.Median",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Median $field(Field<? extends Number> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MinBy.$by.e768dc41f9d1cb5cc6443fda",
+      "DeclaringType": "org.jooq.impl.QOM.MinBy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MinBy<T> $by(Field<?> by)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MinBy.$by.ea623908fa06b5d9adf4746e",
+      "DeclaringType": "org.jooq.impl.QOM.MinBy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<?> $by()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MinBy.$value.16bdb8ba851e7b1649374ffc",
+      "DeclaringType": "org.jooq.impl.QOM.MinBy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "MinBy<T> $value(Field<T> value)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.MinBy.$value.55b8be2285f05f941597c291",
+      "DeclaringType": "org.jooq.impl.QOM.MinBy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $value()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Mode.$field.37df79a8dbc763158e66abab",
+      "DeclaringType": "org.jooq.impl.QOM.Mode",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<T> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Mode.$field.567ad9f72bd4a3606090048c",
+      "DeclaringType": "org.jooq.impl.QOM.Mode",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Mode<T> $field(Field<T> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.PercentileCont.$percentile.46ef6b3ebea7dadfb3d2745a",
+      "DeclaringType": "org.jooq.impl.QOM.PercentileCont",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $percentile()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.PercentileCont.$percentile.a771b873b4dbcb68d0f1caaf",
+      "DeclaringType": "org.jooq.impl.QOM.PercentileCont",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "PercentileCont $percentile(Field<? extends Number> percentile)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.PercentileDisc.$percentile.46ef6b3ebea7dadfb3d2745a",
+      "DeclaringType": "org.jooq.impl.QOM.PercentileDisc",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $percentile()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.PercentileDisc.$percentile.772224fcb0bf59ffc352749d",
+      "DeclaringType": "org.jooq.impl.QOM.PercentileDisc",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "PercentileDisc $percentile(Field<? extends Number> percentile)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrAvgX.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.RegrAvgX",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrAvgX.$x.e3b4e8bf7789c99cb8481b6f",
+      "DeclaringType": "org.jooq.impl.QOM.RegrAvgX",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrAvgX $x(Field<? extends Number> x)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrAvgX.$y.243c77145703ee85c0ac9c54",
+      "DeclaringType": "org.jooq.impl.QOM.RegrAvgX",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrAvgX $y(Field<? extends Number> y)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrAvgX.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.RegrAvgX",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrAvgY.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.RegrAvgY",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrAvgY.$x.4b8c309d6e41e65f830d78fb",
+      "DeclaringType": "org.jooq.impl.QOM.RegrAvgY",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrAvgY $x(Field<? extends Number> x)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrAvgY.$y.415528a928310d730f73f1ff",
+      "DeclaringType": "org.jooq.impl.QOM.RegrAvgY",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrAvgY $y(Field<? extends Number> y)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrAvgY.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.RegrAvgY",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrCount.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.RegrCount",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrCount.$x.66441ca3e4ad7602163436a3",
+      "DeclaringType": "org.jooq.impl.QOM.RegrCount",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrCount $x(Field<? extends Number> x)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrCount.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.RegrCount",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrCount.$y.cf81f70a60c3c303608db826",
+      "DeclaringType": "org.jooq.impl.QOM.RegrCount",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrCount $y(Field<? extends Number> y)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrIntercept.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.RegrIntercept",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrIntercept.$x.61c14a9170d0a8e9fbaa29eb",
+      "DeclaringType": "org.jooq.impl.QOM.RegrIntercept",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrIntercept $x(Field<? extends Number> x)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrIntercept.$y.5c7d96ba7d02a32f6e88d0b1",
+      "DeclaringType": "org.jooq.impl.QOM.RegrIntercept",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrIntercept $y(Field<? extends Number> y)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrIntercept.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.RegrIntercept",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrR2.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.RegrR2",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrR2.$x.9deee4ab5d0a99f01d8a56c9",
+      "DeclaringType": "org.jooq.impl.QOM.RegrR2",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrR2 $x(Field<? extends Number> x)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrR2.$y.3fab2601e749cf9341842719",
+      "DeclaringType": "org.jooq.impl.QOM.RegrR2",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrR2 $y(Field<? extends Number> y)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrR2.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.RegrR2",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSlope.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSlope",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSlope.$x.7e2c252c264b6555c525d38f",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSlope",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrSlope $x(Field<? extends Number> x)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSlope.$y.004bd5789ae7ca724e6f2e5b",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSlope",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrSlope $y(Field<? extends Number> y)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSlope.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSlope",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSxx.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSxx",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSxx.$x.921fe91de21f4cf9b9152f1d",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSxx",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrSxx $x(Field<? extends Number> x)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSxx.$y.68545ea572fcab1fe1a7446d",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSxx",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrSxx $y(Field<? extends Number> y)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSxx.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSxx",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSxy.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSxy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSxy.$x.bac1291df9a2ceb77dc69c9d",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSxy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrSxy $x(Field<? extends Number> x)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSxy.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSxy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSxy.$y.b3e8d67b8c50bdad3c0c164c",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSxy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrSxy $y(Field<? extends Number> y)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSyy.$x.394794f777b58798c5bec85b",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSyy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrSyy $x(Field<? extends Number> x)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSyy.$x.3e7302630bfd3c1d9c76db9e",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSyy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $x()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSyy.$y.6a08fc46ba393234bc525e0d",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSyy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $y()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.RegrSyy.$y.ae0a4a4230874d96d10e8cdd",
+      "DeclaringType": "org.jooq.impl.QOM.RegrSyy",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "RegrSyy $y(Field<? extends Number> y)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.StddevPop.$field.5e903793047eccb83f9989ee",
+      "DeclaringType": "org.jooq.impl.QOM.StddevPop",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.StddevPop.$field.5fc64b4d055c47130d05c6e1",
+      "DeclaringType": "org.jooq.impl.QOM.StddevPop",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "StddevPop $field(Field<? extends Number> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.StddevSamp.$field.2e09ed6d24b31647591bf47c",
+      "DeclaringType": "org.jooq.impl.QOM.StddevSamp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "StddevSamp $field(Field<? extends Number> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.StddevSamp.$field.5e903793047eccb83f9989ee",
+      "DeclaringType": "org.jooq.impl.QOM.StddevSamp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.VarPop.$field.5e903793047eccb83f9989ee",
+      "DeclaringType": "org.jooq.impl.QOM.VarPop",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.VarPop.$field.f855e82f57e800f0ea39d226",
+      "DeclaringType": "org.jooq.impl.QOM.VarPop",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "VarPop $field(Field<? extends Number> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.VarSamp.$field.5e903793047eccb83f9989ee",
+      "DeclaringType": "org.jooq.impl.QOM.VarSamp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $field()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.VarSamp.$field.c2cd1fe9202725012ef0a7ff",
+      "DeclaringType": "org.jooq.impl.QOM.VarSamp",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "VarSamp $field(Field<? extends Number> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
@@ -4470,7 +5230,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.ApproxPercentileCont",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "OrderedAggregateFunction<BigDecimal, ApproxPercentileCont>"
+      ]
     },
     {
       "Id": "qom.ApproxPercentileDisc",
@@ -4478,7 +5242,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.ApproxPercentileDisc",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "OrderedAggregateFunction<BigDecimal, ApproxPercentileDisc>"
+      ]
     },
     {
       "Id": "qom.Corr",
@@ -4486,7 +5254,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Corr",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, Corr>"
+      ]
     },
     {
       "Id": "qom.CovarPop",
@@ -4494,7 +5266,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CovarPop",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, CovarPop>"
+      ]
     },
     {
       "Id": "qom.CovarSamp",
@@ -4502,7 +5278,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CovarSamp",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, CovarSamp>"
+      ]
     },
     {
       "Id": "qom.MaxBy",
@@ -4510,7 +5290,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.MaxBy",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "OrderedAggregateFunction<T, MaxBy<T>>"
+      ]
     },
     {
       "Id": "qom.Median",
@@ -4518,7 +5304,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Median",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, Median>"
+      ]
     },
     {
       "Id": "qom.MinBy",
@@ -4526,7 +5316,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.MinBy",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "OrderedAggregateFunction<T, MinBy<T>>"
+      ]
     },
     {
       "Id": "qom.Mode",
@@ -4534,7 +5330,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Mode",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "AggregateFunction<T, Mode<T>>",
+        "UOperator1<Field<T>, Mode<T>>"
+      ]
     },
     {
       "Id": "qom.ModeOrdered",
@@ -4542,7 +5345,14 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.ModeOrdered",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "OrderedAggregateFunction<T, ModeOrdered<T>>",
+        "UOperator0<ModeOrdered<T>>"
+      ]
     },
     {
       "Id": "qom.PercentileCont",
@@ -4550,7 +5360,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.PercentileCont",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "OrderedAggregateFunction<BigDecimal, PercentileCont>"
+      ]
     },
     {
       "Id": "qom.PercentileDisc",
@@ -4558,7 +5372,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.PercentileDisc",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "OrderedAggregateFunction<BigDecimal, PercentileDisc>"
+      ]
     },
     {
       "Id": "qom.RegrAvgX",
@@ -4566,7 +5384,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RegrAvgX",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, RegrAvgX>"
+      ]
     },
     {
       "Id": "qom.RegrAvgY",
@@ -4574,7 +5396,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RegrAvgY",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, RegrAvgY>"
+      ]
     },
     {
       "Id": "qom.RegrCount",
@@ -4582,7 +5408,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RegrCount",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, RegrCount>"
+      ]
     },
     {
       "Id": "qom.RegrIntercept",
@@ -4590,7 +5420,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RegrIntercept",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, RegrIntercept>"
+      ]
     },
     {
       "Id": "qom.RegrR2",
@@ -4598,7 +5432,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RegrR2",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, RegrR2>"
+      ]
     },
     {
       "Id": "qom.RegrSlope",
@@ -4606,7 +5444,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RegrSlope",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, RegrSlope>"
+      ]
     },
     {
       "Id": "qom.RegrSxx",
@@ -4614,7 +5456,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RegrSxx",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, RegrSxx>"
+      ]
     },
     {
       "Id": "qom.RegrSxy",
@@ -4622,7 +5468,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RegrSxy",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, RegrSxy>"
+      ]
     },
     {
       "Id": "qom.RegrSyy",
@@ -4630,7 +5480,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.RegrSyy",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, RegrSyy>"
+      ]
     },
     {
       "Id": "qom.StddevPop",
@@ -4638,7 +5492,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.StddevPop",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, StddevPop>"
+      ]
     },
     {
       "Id": "qom.StddevSamp",
@@ -4646,7 +5504,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.StddevSamp",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, StddevSamp>"
+      ]
     },
     {
       "Id": "qom.VarPop",
@@ -4654,7 +5516,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.VarPop",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, VarPop>"
+      ]
     },
     {
       "Id": "qom.VarSamp",
@@ -4662,7 +5528,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.VarSamp",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AggregateFunction<BigDecimal, VarSamp>"
+      ]
     },
     {
       "Id": "renderer.ApproxPercentileCont",

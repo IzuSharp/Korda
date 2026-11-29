@@ -14958,6 +14958,226 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.TableOptions.expression.628f682bbfd2a74028f11154",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions expression()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.function.303a79f84cc0dfec5e1aa8fb",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions function()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.function.63bbc266f75a605b683bb7a3",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions function(String source)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.globalTemporaryTable.06e496f3a2baa5577b6bc765",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions globalTemporaryTable()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.globalTemporaryTable.56be8e1120d3c6e8801b4463",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions globalTemporaryTable(TableCommitAction onCommit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.globalTemporaryTable.a720cc41cc7ea1d2620d4c8c",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions globalTemporaryTable(OnCommit onCommit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.localTemporaryTable.982368fc79a284e0b21246d5",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions localTemporaryTable()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.materializedView.139854a6c1f0b15343079a24",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions materializedView(String source)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.materializedView.48be225ad9dfe10c8c91f6c5",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions materializedView()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.materializedView.e074b47cb9861646d12b8985",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions materializedView(Select<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.of.5360218b62a77e10835818e2",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions of(TableType tableType)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.onCommit.e3b28e0d7021c29835198df7",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "OnCommit onCommit()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.select.ff7440c16ad045d287e31cb0",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "Select<?> select()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.source.2f90edc27467fb06b333bcdd",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "String source()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.table.6977adb0def6be19920a6dee",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions table()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.temporaryTable.55722e5170e2e96279209d92",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions temporaryTable(TableCommitAction onCommit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.temporaryTable.68435df210a945648dcce480",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions temporaryTable(OnCommit onCommit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.temporaryTable.b1d5741f97f9bdc83b8271f3",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions temporaryTable()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.type.c24fb292868b29d67f1313a8",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableType type()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.view.5aac1375017b3ae26c2f51e6",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions view(String source)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.view.a5b2beb44c70bf31b5799ad6",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions view(Select<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
+      "Id": "org.jooq.TableOptions.view.ff4662a47645532768872d7d",
+      "DeclaringType": "org.jooq.TableOptions",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Signature": "TableOptions view()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Table source/type, temporary-table policy and definition metadata."
+    },
+    {
       "Id": "org.jooq.TruncateCascadeStep.cascade.404021710174b081aeebeb1b",
       "DeclaringType": "org.jooq.TruncateCascadeStep",
       "File": "jOOQ/src/main/java/org/jooq/TruncateCascadeStep.java",
@@ -16922,6 +17142,366 @@
         }
       ],
       "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$comment.038bc51ef7c2a4085a72ab7c",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateTable $comment(Comment comment)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$comment.b388a933874ae554497fecb1",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Comment $comment()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$ifNotExists.6c223b4aa766a40580e5c30c",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateTable $ifNotExists(boolean ifNotExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$ifNotExists.73517753fbd382607aaf5955",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $ifNotExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$onCommit.2453d8aa741f9c31e84a0fc2",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateTable $onCommit(TableCommitAction onCommit)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$onCommit.38aa9b6f7a2564867f65dc19",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "TableCommitAction $onCommit()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$select.b1fc1a9ff9183cf25d1f1a6b",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateTable $select(Select<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$select.b7c496ec54829d3eb2704cac",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Select<?> $select()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$storage.c326f9527a9deb5098e422ae",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SQL $storage()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$storage.ddd0044fc3b87af3389233e4",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateTable $storage(SQL storage)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$table.00f41f2e04bd770a463ea294",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateTable $table(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$table.1b297854c2bec6b3ae3bdedb",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $table()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$tableElements.3b647c115016539ef9ca80b7",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateTable $tableElements(Collection<? extends TableElement> tableElements)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$tableElements.821f9b1e1b018eb7443b3016",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends TableElement> $tableElements()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$tableScope.0811e742888502d93e234748",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateTable $tableScope(TableScope tableScope)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$tableScope.a4795479f4b31d7ab8281d03",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "TableScope $tableScope()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$temporary.661a2a64481c194e547e4df7",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $temporary()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$temporary.cc978d19932a348bf8983f8d",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateTable $temporary(boolean temporary)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$withData.3f9e004ff919b367ff07ad39",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "WithOrWithoutData $withData()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.CreateTable.$withData.7307e690999884355386f79c",
+      "DeclaringType": "org.jooq.impl.QOM.CreateTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "CreateTable $withData(WithOrWithoutData withData)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropTable.$cascade.1f15301f628ced8ef6031d56",
+      "DeclaringType": "org.jooq.impl.QOM.DropTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropTable $cascade(Cascade cascade)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropTable.$cascade.299cae9f5afc5c1609271898",
+      "DeclaringType": "org.jooq.impl.QOM.DropTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Cascade $cascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropTable.$ifExists.c4cd0e7c564834260ec6ef74",
+      "DeclaringType": "org.jooq.impl.QOM.DropTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropTable $ifExists(boolean ifExists)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropTable.$ifExists.d229c0376365e1e2a5f5a1df",
+      "DeclaringType": "org.jooq.impl.QOM.DropTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $ifExists()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropTable.$table.1b297854c2bec6b3ae3bdedb",
+      "DeclaringType": "org.jooq.impl.QOM.DropTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $table()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropTable.$table.416f748344fd06190adbecee",
+      "DeclaringType": "org.jooq.impl.QOM.DropTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropTable $table(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropTable.$tableScope.384f3af969867b49d1e1b019",
+      "DeclaringType": "org.jooq.impl.QOM.DropTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropTable $tableScope(TableScope tableScope)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropTable.$tableScope.a4795479f4b31d7ab8281d03",
+      "DeclaringType": "org.jooq.impl.QOM.DropTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "TableScope $tableScope()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropTable.$temporary.661a2a64481c194e547e4df7",
+      "DeclaringType": "org.jooq.impl.QOM.DropTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $temporary()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.DropTable.$temporary.6da148edb343fc558574ec54",
+      "DeclaringType": "org.jooq.impl.QOM.DropTable",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "DropTable $temporary(boolean temporary)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Truncate.$cascade.299cae9f5afc5c1609271898",
+      "DeclaringType": "org.jooq.impl.QOM.Truncate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Cascade $cascade()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Truncate.$cascade.d0a2181036ddcafd63c0731f",
+      "DeclaringType": "org.jooq.impl.QOM.Truncate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Truncate<R> $cascade(Cascade cascade)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Truncate.$restartIdentity.8bedbe51d3f2f52d12354ceb",
+      "DeclaringType": "org.jooq.impl.QOM.Truncate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Truncate<R> $restartIdentity(IdentityRestartOption restartIdentity)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Truncate.$restartIdentity.dcdfbbe4395039b06158839e",
+      "DeclaringType": "org.jooq.impl.QOM.Truncate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "IdentityRestartOption $restartIdentity()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Truncate.$table.05d74bac0a132eca00cb2d02",
+      "DeclaringType": "org.jooq.impl.QOM.Truncate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Truncate<R> $table(Collection<? extends Table<?>> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Truncate.$table.60cfcb644601a625bd2f6bf2",
+      "DeclaringType": "org.jooq.impl.QOM.Truncate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Table<?>> $table()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
   "SourceEntries": [
@@ -17078,12 +17658,396 @@
       "RelatedFamilies": []
     },
     {
+      "Id": "public-type.AlterTableAddStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAddStep.java",
+      "Symbol": "org.jooq.AlterTableAddStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AlterTableFinalStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterTableAlterConstraintStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterConstraintStep.java",
+      "Symbol": "org.jooq.AlterTableAlterConstraintStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterTableAlterStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableAlterStep.java",
+      "Symbol": "org.jooq.AlterTableAlterStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterTableChangeStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableChangeStep.java",
+      "Symbol": "org.jooq.AlterTableChangeStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterTableDropStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableDropStep.java",
+      "Symbol": "org.jooq.AlterTableDropStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "AlterTableFinalStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterTableFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableFinalStep.java",
+      "Symbol": "org.jooq.AlterTableFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterTableRenameColumnToStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableRenameColumnToStep.java",
+      "Symbol": "org.jooq.AlterTableRenameColumnToStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterTableRenameConstraintToStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableRenameConstraintToStep.java",
+      "Symbol": "org.jooq.AlterTableRenameConstraintToStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterTableRenameIndexToStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableRenameIndexToStep.java",
+      "Symbol": "org.jooq.AlterTableRenameIndexToStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AlterTableStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AlterTableStep.java",
+      "Symbol": "org.jooq.AlterTableStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateTableAsStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableAsStep.java",
+      "Symbol": "org.jooq.CreateTableAsStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "CreateTableOnCommitStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateTableCommentStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableCommentStep.java",
+      "Symbol": "org.jooq.CreateTableCommentStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "CreateTableStorageStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateTableElementListStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableElementListStep.java",
+      "Symbol": "org.jooq.CreateTableElementListStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "CreateTableAsStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateTableFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableFinalStep.java",
+      "Symbol": "org.jooq.CreateTableFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateTableOnCommitStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableOnCommitStep.java",
+      "Symbol": "org.jooq.CreateTableOnCommitStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "CreateTableCommentStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.CreateTableWithDataStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/CreateTableWithDataStep.java",
+      "Symbol": "org.jooq.CreateTableWithDataStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "CreateTableOnCommitStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DropTableFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DropTableFinalStep.java",
+      "Symbol": "org.jooq.DropTableFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.DropTableStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/DropTableStep.java",
+      "Symbol": "org.jooq.DropTableStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DropTableFinalStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.TableOptions",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/TableOptions.java",
+      "Symbol": "org.jooq.TableOptions",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Serializable"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Truncate",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Truncate.java",
+      "Symbol": "org.jooq.Truncate",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.TruncateCascadeStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/TruncateCascadeStep.java",
+      "Symbol": "org.jooq.TruncateCascadeStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "TruncateFinalStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.TruncateFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/TruncateFinalStep.java",
+      "Symbol": "org.jooq.TruncateFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "Truncate<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.TruncateIdentityStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/TruncateIdentityStep.java",
+      "Symbol": "org.jooq.TruncateIdentityStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "TruncateCascadeStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
       "Id": "qom.CreateTable",
       "Kind": "qom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.CreateTable",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "qom.DropTable",
@@ -17091,7 +18055,11 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.DropTable",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "qom.Truncate",
@@ -17099,7 +18067,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.Truncate",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
     },
     {
       "Id": "renderer.AlterTableImpl",

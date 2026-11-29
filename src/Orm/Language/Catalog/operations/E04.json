@@ -9476,6 +9476,446 @@
       "Disposition": "required-planned"
     },
     {
+      "Id": "org.jooq.impl.QOM.BinaryBitLength.$bytes.413959c1bf60a347f26dabed",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryBitLength",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryBitLength $bytes(Field<byte[]> newBytes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryBitLength.$bytes.c8d72fca1113efb8274415c5",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryBitLength",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $bytes()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryConcat.$bytes1.5f8dbbc66aad973cead81dca",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryConcat",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $bytes1()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryConcat.$bytes1.dd586050f9d660e3199ec741",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryConcat",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryConcat $bytes1(Field<byte[]> newBytes1)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryConcat.$bytes2.5fc303112c4dcd3f32a23393",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryConcat",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $bytes2()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryConcat.$bytes2.ab9eeadf00440286c4445a6b",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryConcat",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryConcat $bytes2(Field<byte[]> newBytes2)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLength.$bytes.c8d72fca1113efb8274415c5",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLength",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $bytes()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLength.$bytes.cf8b42f36deca02a85d69f3f",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLength",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryLength $bytes(Field<byte[]> newBytes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLtrim.$bytes.c8d72fca1113efb8274415c5",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLtrim",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $bytes()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLtrim.$bytes.ea80cff5bd998b3ae04412b5",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLtrim",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryLtrim $bytes(Field<byte[]> newBytes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLtrim.$characters.1bd84e0b82bd695fbe5c9c48",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLtrim",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $characters()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryLtrim.$characters.b3351d31a9460a9cbc798b13",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryLtrim",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryLtrim $characters(Field<byte[]> newCharacters)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryMd5.$bytes.c8d72fca1113efb8274415c5",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryMd5",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $bytes()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryMd5.$bytes.c9bc81106d3541b33e46c8b9",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryMd5",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryMd5 $bytes(Field<byte[]> newBytes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryOctetLength.$bytes.75bcc2dd4bbc8c1fcd7ca88f",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryOctetLength",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryOctetLength $bytes(Field<byte[]> newBytes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryOctetLength.$bytes.c8d72fca1113efb8274415c5",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryOctetLength",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $bytes()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryOverlay.$in.027ade2eda0d19f5ebd247b9",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryOverlay",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryOverlay $in(Field<byte[]> newIn)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryOverlay.$in.670253111ef32b841e90367e",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryOverlay",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $in()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryOverlay.$length.66909e1b9afac885ee2b0832",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryOverlay",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $length()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryOverlay.$length.ff38d8813fa0f3507de26741",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryOverlay",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryOverlay $length(Field<? extends Number> newLength)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryOverlay.$placing.9cab2ca3abcb6df95d23a9a6",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryOverlay",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $placing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryOverlay.$placing.f6e58d8dc52cd26c8b4d368e",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryOverlay",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryOverlay $placing(Field<byte[]> newPlacing)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryOverlay.$startIndex.0ab3bd076da044c670c46e45",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryOverlay",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryOverlay $startIndex(Field<? extends Number> newStartIndex)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryOverlay.$startIndex.a5fa753ba30fefd10e4a114e",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryOverlay",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $startIndex()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryPosition.$in.1bdf7234a3a73bd5de78828d",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryPosition",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryPosition $in(Field<byte[]> newIn)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryPosition.$in.670253111ef32b841e90367e",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryPosition",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $in()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryPosition.$search.0f6d01cbe1d94431fee807f8",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryPosition",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $search()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryPosition.$search.74bb5378a72116e918f95ff4",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryPosition",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryPosition $search(Field<byte[]> newSearch)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryPosition.$startIndex.6567df8f24e416d09c490a37",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryPosition",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryPosition $startIndex(Field<? extends Number> newStartIndex)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryPosition.$startIndex.a5fa753ba30fefd10e4a114e",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryPosition",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $startIndex()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryRtrim.$bytes.c8d72fca1113efb8274415c5",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryRtrim",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $bytes()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryRtrim.$bytes.e5e4f05fd088aef8e37e2fc3",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryRtrim",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryRtrim $bytes(Field<byte[]> newBytes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryRtrim.$characters.1bd84e0b82bd695fbe5c9c48",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryRtrim",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $characters()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryRtrim.$characters.dda588bd82e7a658629ae91e",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryRtrim",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryRtrim $characters(Field<byte[]> newCharacters)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinarySubstring.$length.4781459dd111b4ebaab7be05",
+      "DeclaringType": "org.jooq.impl.QOM.BinarySubstring",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinarySubstring $length(Field<? extends Number> newLength)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinarySubstring.$length.66909e1b9afac885ee2b0832",
+      "DeclaringType": "org.jooq.impl.QOM.BinarySubstring",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $length()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinarySubstring.$startingPosition.dccf8782e2ca56ff1128d1e6",
+      "DeclaringType": "org.jooq.impl.QOM.BinarySubstring",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<? extends Number> $startingPosition()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinarySubstring.$startingPosition.de4ce02269a06d029be2ed2e",
+      "DeclaringType": "org.jooq.impl.QOM.BinarySubstring",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinarySubstring $startingPosition(Field<? extends Number> newStartingPosition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinarySubstring.$string.46d0eecdc8be9475165c872e",
+      "DeclaringType": "org.jooq.impl.QOM.BinarySubstring",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinarySubstring $string(Field<byte[]> newString)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinarySubstring.$string.9a6f867d1ce9f2eb13fd0bdd",
+      "DeclaringType": "org.jooq.impl.QOM.BinarySubstring",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $string()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryTrim.$bytes.7937f0bb2a76cdb7efcd929b",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryTrim",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryTrim $bytes(Field<byte[]> newBytes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryTrim.$bytes.c8d72fca1113efb8274415c5",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryTrim",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $bytes()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryTrim.$characters.1bd84e0b82bd695fbe5c9c48",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryTrim",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $characters()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinaryTrim.$characters.8b2f2eace510c36a1239e287",
+      "DeclaringType": "org.jooq.impl.QOM.BinaryTrim",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinaryTrim $characters(Field<byte[]> newCharacters)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
       "Id": "org.jooq.util.mariadb.MariaDBDSL.aesDecrypt.4688f0161685c8e75dd147c9",
       "DeclaringType": "org.jooq.util.mariadb.MariaDBDSL",
       "File": "jOOQ/src/main/java/org/jooq/util/mariadb/MariaDBDSL.java",
@@ -12911,7 +13351,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinaryBitLength",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<byte[]>, BinaryBitLength>",
+        "org.jooq.Field<Integer>"
+      ]
     },
     {
       "Id": "qom.BinaryConcat",
@@ -12919,7 +13365,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinaryConcat",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<byte[]>, Field<byte[]>, BinaryConcat>",
+        "org.jooq.Field<byte[]>"
+      ]
     },
     {
       "Id": "qom.BinaryLength",
@@ -12927,7 +13379,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinaryLength",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<byte[]>, BinaryLength>",
+        "org.jooq.Field<Integer>"
+      ]
     },
     {
       "Id": "qom.BinaryLtrim",
@@ -12935,7 +13393,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinaryLtrim",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<byte[]>, Field<byte[]>, BinaryLtrim>",
+        "org.jooq.Field<byte[]>"
+      ]
     },
     {
       "Id": "qom.BinaryMd5",
@@ -12943,7 +13407,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinaryMd5",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<byte[]>, BinaryMd5>",
+        "org.jooq.Field<byte[]>"
+      ]
     },
     {
       "Id": "qom.BinaryOctetLength",
@@ -12951,7 +13421,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinaryOctetLength",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<byte[]>, BinaryOctetLength>",
+        "org.jooq.Field<Integer>"
+      ]
     },
     {
       "Id": "qom.BinaryOverlay",
@@ -12959,7 +13435,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinaryOverlay",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator4<Field<byte[]>, Field<byte[]>, Field<? extends Number>, Field<? extends Number>, BinaryOverlay>",
+        "org.jooq.Field<byte[]>"
+      ]
     },
     {
       "Id": "qom.BinaryPosition",
@@ -12967,7 +13449,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinaryPosition",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<byte[]>, Field<byte[]>, Field<? extends Number>, BinaryPosition>",
+        "org.jooq.Field<Integer>"
+      ]
     },
     {
       "Id": "qom.BinaryRtrim",
@@ -12975,7 +13463,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinaryRtrim",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<byte[]>, Field<byte[]>, BinaryRtrim>",
+        "org.jooq.Field<byte[]>"
+      ]
     },
     {
       "Id": "qom.BinarySubstring",
@@ -12983,7 +13477,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinarySubstring",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator3<Field<byte[]>, Field<? extends Number>, Field<? extends Number>, BinarySubstring>",
+        "org.jooq.Field<byte[]>"
+      ]
     },
     {
       "Id": "qom.BinaryTrim",
@@ -12991,7 +13491,13 @@
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Symbol": "org.jooq.impl.QOM.BinaryTrim",
       "Disposition": "required-planned",
-      "RelatedFamilies": []
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator2<Field<byte[]>, Field<byte[]>, BinaryTrim>",
+        "org.jooq.Field<byte[]>"
+      ]
     },
     {
       "Id": "renderer.BinaryBitLength",
