@@ -48,8 +48,15 @@ public static partial class TableAliases
 
     private static TableView Filter(TableLike source, Condition? predicate)
     {
-        var query = new TableProjectionNode(source.Node, predicate?.Node is NoConditionNode ? null : predicate?.Node);
+        var filter = predicate?.Node is NoConditionNode ? null : predicate?.Node;
         var captures = predicate is null ? source.Captured : ParameterValues.MergeCaptured(source.Captured, predicate.Captured);
+        if (source.Node is JoinedRelationNode group)
+        {
+            if (filter is not null && group.Filter is not null)
+                filter = SqlSemanticBuilder.Junction(BooleanKind.And, group.Filter, filter);
+            return new(group with { Filter = filter ?? group.Filter }, source.Id, captures);
+        }
+        var query = new TableProjectionNode(source.Node, filter);
         return new(new(query, source.Id, RelationName(source)), SourceShape(source), captures);
     }
 }

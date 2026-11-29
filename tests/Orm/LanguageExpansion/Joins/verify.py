@@ -15,6 +15,8 @@ skills(worker,skill) AS (SELECT 1,1 UNION ALL SELECT 1,2 UNION ALL SELECT 1,2 UN
 flags(id,flag) AS (SELECT 1,NULL UNION ALL SELECT 2,TRUE UNION ALL SELECT 3,FALSE),
 needed(skill) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 2) """
 expected = {
+    "late-physical-alias": ["1", "2"], "group-local-where": ["1|NULL"], "open-group-filter": ["1|NULL"],
+    "group-where-null-extension": ["1|1|NULL", "2|NULL|NULL"], "group-where-alias": ["1|NULL"],
     "path-omitted-join": ["1", "2"], "path-omitted-group": ["2"], "path-omitted-empty": ["9"],
     "path-omitted-using": ["1", "2"], "path-omitted-key": ["1", "2"], "path-omitted-from-list": ["1", "2"],
     "alias-prefix": ["1|1","1|2","1|2","2|1","3|NULL","NULL|1","NULL|2"],

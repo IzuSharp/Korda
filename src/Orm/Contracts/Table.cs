@@ -82,12 +82,20 @@ public sealed class Table : TableLike
         }
         if (declaration.Count == 0)
             throw new KordaOrmException("KORM-QUERY-002", nameof(WithColumns), "A complete column declaration must be nonempty.");
-        return new(Node with { DeclaredColumns = declaration.MoveToImmutable() }) { AliasSource = AliasSource };
+        return WithDeclaration(Node with { DeclaredColumns = declaration.MoveToImmutable() });
     }
 
     /// <summary>Declares schema evidence that AFTER triggers or rules for the given events cannot change or remove the returned row.</summary>
     public Table WithFinalRowImage(bool afterInsert, bool afterUpdate) =>
-        new(Node with { InsertImageIsFinal = afterInsert, UpdateImageIsFinal = afterUpdate }) { AliasSource = AliasSource };
+        WithDeclaration(Node with { InsertImageIsFinal = afterInsert, UpdateImageIsFinal = afterUpdate });
+
+    private Table WithDeclaration(TableNode updated)
+    {
+        if (updated.DeclarationRelation is not { } original) return new(updated);
+        var declaration = new Table(updated with { Relation = original, Alias = null, DeclarationRelation = null,
+            DeclaredColumns = [.. updated.DeclaredColumns.Select(c => c with { Relation = original })] });
+        return new(updated) { AliasSource = declaration };
+    }
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<T> Column<T>(string name, SqlType<T> type) => Column(name, type, null);
     /// <summary>Gets a typed column bound to this relation instance.</summary>

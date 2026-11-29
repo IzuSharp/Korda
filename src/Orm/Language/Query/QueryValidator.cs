@@ -138,7 +138,13 @@ internal static partial class QueryValidator
     {
         if (source is not JoinedRelationNode group) return [ValidateSource(source, outer, ctes, path)];
         var left = ValidateSourceBindings(group.Left, outer, ctes, path + ".Left");
-        return ValidateJoin(left, group.Join, outer, ctes, path + ".Join");
+        var result = ValidateJoin(left, group.Join, outer, ctes, path + ".Join");
+        if (group.Filter is { } predicate)
+        {
+            ValidateExpression(predicate, outer.Union(result.Select(i => i.Relation)), ctes, path + ".Where");
+            CheckContext(predicate, path + ".Where", aggregate: false, window: false);
+        }
+        return result;
     }
 
     private static ImmutableArray<(RelationId Relation, string Alias)> ValidateJoin(
