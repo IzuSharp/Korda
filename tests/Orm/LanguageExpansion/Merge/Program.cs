@@ -43,7 +43,7 @@ internal static partial class Program
         Check(deleteFirst.Merge.Clauses.Length == 3, "immutable clauses");
         Fail("KORM-QUERY-002", () => Write(start));
         Fail("KORM-QUERY-002", () => matched.WhenMatched().ThenDelete());
-        Fail("KORM-QUERY-002", () => start.WhenMatched().ThenUpdate());
+        Fail("KORM-QUERY-002", () => start.WhenMatched().ThenUpdate(Array.Empty<Assignment>()));
         Fail("KORM-SCOPE-001", () => Write(start.WhenNotMatchedBySource().ThenUpdate(Sql.Set(Price, SourcePrice))));
         Fail("KORM-SCOPE-001", () => Write(start.WhenNotMatchedByTarget().ThenInsert(Id).Values(Id)));
         Fail("KORM-SCOPE-001", () => Write(start.WhenNotMatchedByTarget(Id.Eq(SourceId)).ThenDoNothing()));
@@ -54,6 +54,29 @@ internal static partial class Program
         foreach (var family in new[] { DatabaseFamily.Sqlite, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
             Fail("KORM-DIALECT-001", () => Write(upsert, Postgres with { Family = family }));
         Fail("KORM-DIALECT-001", () => Write(upsert, Postgres with { MinimumVersion = new(17, 0) }));
+        var assigned = Start().WhenMatchedThenUpdate().Set(Price, SourcePrice);
+        var shortcut = assigned.WhenNotMatchedThenInsert(Id, Price).Values(SourceId, SourcePrice);
+        Check(Write(shortcut) == Write(upsert), "typed INSERT shortcut uses the same SQL");
+        var incremental = assigned.WhenNotMatchedThenInsert().Set(Id, SourceId).Set(Price, SourcePrice);
+        Check(Write(incremental) == Write(upsert), "assignment-form INSERT retains the source columns");
+        var changedFilter = assigned.Where(Id.Eq(SourceId));
+        Check(changedFilter.Merge.Clauses[0].Condition is CompareNode && assigned.Merge.Clauses[0].Condition is null,
+            "post-action predicate is an immutable replacement");
+        var filtered = start.WhenMatched(Id.Eq(SourceId)).ThenDelete().Where(Price.Gt(SourcePrice));
+        Check(filtered.Merge.Clauses[0].Condition is CompareNode { Comparison: ComparisonKind.Gt },
+            "a later WHERE replaces the original candidate condition");
+        Fail("KORM-QUERY-002", () => assigned.Set(Price, 7L));
+        Fail("KORM-QUERY-002", () => assigned.Or(Id.Eq(SourceId)));
+        Fail("KORM-QUERY-002", () => start.WhenMatched().ThenUpdate().SetNull(Id));
+        var nullablePrice = Books.Column("price", SqlTypes.NullableInt64);
+        Check(start.WhenMatched().ThenUpdate().SetNull(nullablePrice).Merge.Clauses[0].Action is
+            MergeUpdate { Assignments: [{ Value: LiteralNode { Value: TypedLiteral.NullValue } }] }, "typed NULL assignment");
+        Check(Start().AndNot(Price.Gt(SourcePrice)).Merge.On is JunctionNode { Operation: BooleanKind.And },
+            "negated conjunction is part of ON");
+        var dual = Sql.MergeInto(Books).UsingDual().On(Sql.True()).WhenMatched().ThenDelete();
+        DmlValidator.Validate(dual.Merge, [], "Merge.UsingDual");
+        var correlated = Sql.Select(SourceId).From(Incoming);
+        DmlValidator.Validate(Start().AndExists(correlated).WhenMatchedThenDelete().Merge, [], "Merge.Exists");
         var projection = Sql.Project<PriceRow>(Id, Price);
         var returning = upsert.Returning(projection);
         var removeReturning = remove.Returning(projection);
