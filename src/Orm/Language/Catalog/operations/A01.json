@@ -15150,6 +15150,9 @@
           "Parameters": [],
           "ReturnType": "Korda.Orm.TableLike"
         }
+      ],
+      "Fixtures": [
+        "Joins/verify.py"
       ]
     }
   ],
