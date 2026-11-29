@@ -60,14 +60,14 @@
     {
       "OperationId": "aggregate.approxPercentileCont",
       "AvailabilityId": "aggregate.approxPercentileCont",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
         "aggregate.within-group"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ordered-set.sqlite-integral-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -75,14 +75,14 @@
     {
       "OperationId": "aggregate.approxPercentileDisc",
       "AvailabilityId": "aggregate.approxPercentileDisc",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
         "aggregate.within-group"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ordered-set.sqlite-integral-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -300,13 +300,13 @@
     {
       "OperationId": "aggregate.corr",
       "AvailabilityId": "aggregate.corr",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -520,13 +520,13 @@
     {
       "OperationId": "aggregate.covarPop",
       "AvailabilityId": "aggregate.covarPop",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -534,13 +534,13 @@
     {
       "OperationId": "aggregate.covarSamp",
       "AvailabilityId": "aggregate.covarSamp",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -548,14 +548,14 @@
     {
       "OperationId": "aggregate.cumeDist.hypothetical",
       "AvailabilityId": "aggregate.cumeDist.hypothetical",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
         "aggregate.within-group"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "rank.hypothetical-single-key",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -563,14 +563,14 @@
     {
       "OperationId": "aggregate.denseRank.hypothetical",
       "AvailabilityId": "aggregate.denseRank.hypothetical",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
         "aggregate.within-group"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "rank.hypothetical-single-key",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -730,13 +730,13 @@
     {
       "OperationId": "aggregate.maxBy",
       "AvailabilityId": "aggregate.maxBy",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ordered-set.sqlite-integral-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -772,13 +772,13 @@
     {
       "OperationId": "aggregate.median",
       "AvailabilityId": "aggregate.median",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ordered-set.sqlite-integral-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -800,13 +800,13 @@
     {
       "OperationId": "aggregate.minBy",
       "AvailabilityId": "aggregate.minBy",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ordered-set.sqlite-integral-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -842,13 +842,13 @@
     {
       "OperationId": "aggregate.mode",
       "AvailabilityId": "aggregate.mode",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ordered-set.sqlite-integral-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -856,13 +856,13 @@
     {
       "OperationId": "aggregate.mode.builder",
       "AvailabilityId": "aggregate.mode.builder",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ordered-set.sqlite-integral-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -910,14 +910,14 @@
     {
       "OperationId": "aggregate.percentRank.hypothetical",
       "AvailabilityId": "aggregate.percentRank.hypothetical",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
         "aggregate.within-group"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "rank.hypothetical-single-key",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -925,14 +925,14 @@
     {
       "OperationId": "aggregate.percentileCont",
       "AvailabilityId": "aggregate.percentileCont",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
         "aggregate.within-group"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ordered-set.sqlite-integral-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -940,14 +940,14 @@
     {
       "OperationId": "aggregate.percentileDisc",
       "AvailabilityId": "aggregate.percentileDisc",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
         "aggregate.within-group"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "ordered-set.sqlite-integral-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -983,14 +983,14 @@
     {
       "OperationId": "aggregate.rank.hypothetical",
       "AvailabilityId": "aggregate.rank.hypothetical",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
         "aggregate.within-group"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "rank.hypothetical-single-key",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -1040,13 +1040,13 @@
     {
       "OperationId": "aggregate.regrIntercept",
       "AvailabilityId": "aggregate.regrIntercept",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -1054,13 +1054,13 @@
     {
       "OperationId": "aggregate.regrR2",
       "AvailabilityId": "aggregate.regrR2",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -1068,13 +1068,13 @@
     {
       "OperationId": "aggregate.regrSXX",
       "AvailabilityId": "aggregate.regrSXX",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -1082,13 +1082,13 @@
     {
       "OperationId": "aggregate.regrSXY",
       "AvailabilityId": "aggregate.regrSXY",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -1096,13 +1096,13 @@
     {
       "OperationId": "aggregate.regrSYY",
       "AvailabilityId": "aggregate.regrSYY",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -1110,13 +1110,13 @@
     {
       "OperationId": "aggregate.regrSlope",
       "AvailabilityId": "aggregate.regrSlope",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -1152,13 +1152,13 @@
     {
       "OperationId": "aggregate.stddevPop",
       "AvailabilityId": "aggregate.stddevPop",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -1180,13 +1180,13 @@
     {
       "OperationId": "aggregate.stddevSamp",
       "AvailabilityId": "aggregate.stddevSamp",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -1278,13 +1278,13 @@
     {
       "OperationId": "aggregate.varPop",
       "AvailabilityId": "aggregate.varPop",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -1306,13 +1306,13 @@
     {
       "OperationId": "aggregate.varSamp",
       "AvailabilityId": "aggregate.varSamp",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "statistics.sqlite-centered-group",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -1334,13 +1334,13 @@
     {
       "OperationId": "aggregate.withinGroupOrderBy.deferred",
       "AvailabilityId": "combined-aggregate",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.modifier"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "aggregate.modifier-profile-combination",
+      "LoweringRuleId": "ordered-set.sqlite-integral-group",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

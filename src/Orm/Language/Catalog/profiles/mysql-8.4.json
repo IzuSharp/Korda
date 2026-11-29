@@ -557,14 +557,14 @@
     {
       "OperationId": "aggregate.cumeDist.hypothetical",
       "AvailabilityId": "aggregate.cumeDist.hypothetical",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
         "aggregate.within-group"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "rank.hypothetical-single-key",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -572,14 +572,14 @@
     {
       "OperationId": "aggregate.denseRank.hypothetical",
       "AvailabilityId": "aggregate.denseRank.hypothetical",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
         "aggregate.within-group"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "rank.hypothetical-single-key",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -919,14 +919,14 @@
     {
       "OperationId": "aggregate.percentRank.hypothetical",
       "AvailabilityId": "aggregate.percentRank.hypothetical",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
         "aggregate.within-group"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "rank.hypothetical-single-key",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -992,14 +992,14 @@
     {
       "OperationId": "aggregate.rank.hypothetical",
       "AvailabilityId": "aggregate.rank.hypothetical",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "aggregate.operand-type",
         "aggregate.modifier",
         "aggregate.within-group"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "rank.hypothetical-single-key",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
