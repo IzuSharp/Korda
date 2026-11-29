@@ -39,12 +39,15 @@ def check(checkout):
     recorded_qom = set()
     recorded_renderers = set()
     recorded_empty = set()
+    boundaries = []
     for family in FAMILIES:
         data = json.loads((ROOT / "operations" / f"{family}.json").read_text())
         for row in data["Signatures"]:
             by_owner[row["DeclaringType"]].add((row["Id"], row["Signature"]))
         for row in data["SourceEntries"]:
-            if row["Kind"] == "qom":
+            if row["Kind"] == "documented-boundary":
+                boundaries.append(row)
+            elif row["Kind"] == "qom":
                 recorded_qom.add(row["Id"])
             elif row["Kind"] == "renderer-candidate":
                 recorded_renderers.add((row["Id"], row["File"]))
@@ -60,6 +63,20 @@ def check(checkout):
              for p in (checkout / directory).glob("*.java")}
     if recorded_qom != qom or recorded_renderers != renderers or recorded_empty != paths - classes:
         raise ValueError("The QOM, renderer or no-type source classification differs from the Java AST.")
+    for row in boundaries:
+        path = row["File"]
+        if path not in paths:
+            raise ValueError(f"Missing pinned evidence file for {row['Id']}.")
+        if row["Disposition"] == "source-unavailable":
+            if row["Id"].startswith("boundary.transform."):
+                text = (checkout / path).read_text()
+                method = row["Symbol"].rsplit(".", 1)[-1]
+                if method + "(" not in text or "configuration.requireCommercial(" not in text:
+                    raise ValueError(f"Missing commercial transform evidence for {method}.")
+            elif path not in recorded_empty:
+                raise ValueError(f"Expected a placeholder without a type for {row['Id']}.")
+        if row["Id"] == "boundary.unpivot" and "TODO UNPIVOT" not in (checkout / path).read_text():
+            raise ValueError("The pinned UNPIVOT absence evidence has changed.")
     print(f"javac verified {sum(map(len, by_owner.values()))} complete signatures, {len(qom)} QOM interfaces, "
           f"{len(set(p for _, p in renderers))} renderer files and {len(recorded_empty)} no-type files.")
 

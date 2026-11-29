@@ -4560,6 +4560,23 @@
   ],
   "SourceEntries": [
     {
+      "Id": "boundary.execution",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DefaultDSLContext.java",
+      "Symbol": "org.jooq.impl.DefaultDSLContext",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "Evidence": "Java execution and JDBC services are outside the pure SQL graph.",
+      "Owner": "ORM-EXECUTION",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
       "Id": "no-type.impl.SQLExceptionLoggerListener",
       "Kind": "no-type-file",
       "File": "jOOQ/src/main/java/org/jooq/impl/SQLExceptionLoggerListener.java",

@@ -285,6 +285,57 @@
   ],
   "SourceEntries": [
     {
+      "Id": "boundary.schema.diff",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Diff.java",
+      "Symbol": "org.jooq.impl.Diff",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "Evidence": "Migration planning is a separate tool and does not execute in Fluent compilation.",
+      "Owner": "ORM-SCHEMA-TOOL",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.schema.inspect",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/Meta.java",
+      "Symbol": "org.jooq.Meta",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "Evidence": "Building from a frozen schema snapshot has no live acquisition side effects.",
+      "Owner": "ORM-SCHEMA-TOOL",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "boundary.schema.interpret",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Interpreter.java",
+      "Symbol": "org.jooq.impl.Interpreter",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "Evidence": "A live or interpreted metadata service is outside the SQL renderer.",
+      "Owner": "ORM-SCHEMA-TOOL",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
       "Id": "no-type.impl.AuditGenerator",
       "Kind": "no-type-file",
       "File": "jOOQ/src/main/java/org/jooq/impl/AuditGenerator.java",
