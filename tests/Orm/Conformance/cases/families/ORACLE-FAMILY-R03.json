@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-R03",
+  "family": "R03",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "BlockImpl",
+    "path": "jOOQ/src/main/java/org/jooq/impl/BlockImpl.java"
+  },
+  "construction": "family-r03",
+  "parameters": [],
+  "result": [],
+  "expectedSql": {
+    "postgres-18": null,
+    "sqlite-3.45": null,
+    "mysql-8.4": null,
+    "mariadb-11.8": null
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": null,
+  "difference": {
+    "reason": "The selected procedural IF/LOOP branch has no portable open-source lowering in the four-profile corpus.",
+    "ruleId": "SOURCE_UNAVAILABLE",
+    "expectedKorda": "Report the unavailable procedural operation; no empty SQL block is substituted.",
+    "upstreamBehavior": "The available BlockImpl supports statement composition without supplying every procedural grammar body."
+  }
+}

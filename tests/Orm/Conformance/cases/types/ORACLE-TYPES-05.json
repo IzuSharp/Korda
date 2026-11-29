@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-TYPES-05",
+  "family": "types",
+  "profiles": [
+    "postgres-18"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "DefaultBinding",
+    "path": "jOOQ/src/main/java/org/jooq/impl/DefaultBinding.java"
+  },
+  "construction": "types-05",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "decimal",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT CAST(100000000000000000000000000000 AS NUMERIC) AS \"Value\""
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": "KORM-TYPE-005",
+  "difference": {
+    "reason": "10^29 exceeds the largest CLR decimal.",
+    "ruleId": "checked-decimal-read",
+    "expectedKorda": "Fail checked conversion when reading the row.",
+    "upstreamBehavior": "BigDecimal can represent the database value."
+  }
+}

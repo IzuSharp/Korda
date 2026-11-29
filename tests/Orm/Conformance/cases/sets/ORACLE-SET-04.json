@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-SET-04",
+  "family": "sets",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "SelectQueryImpl.union",
+    "path": "jOOQ/src/main/java/org/jooq/impl/SelectQueryImpl.java"
+  },
+  "construction": "set-04",
+  "parameters": [],
+  "result": [],
+  "expectedSql": {
+    "postgres-18": null,
+    "sqlite-3.45": null,
+    "mysql-8.4": null,
+    "mariadb-11.8": null
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": "KORM-QUERY-002",
+  "difference": {
+    "reason": "The left SELECT has one column and the right SELECT has two.",
+    "ruleId": "KORM-QUERY-002",
+    "expectedKorda": "Reject before rendering or dispatch.",
+    "upstreamBehavior": "The erased query model can retain incompatible SELECT operands."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-M02",
+  "family": "M02",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "UpdateQueryImpl",
+    "path": "jOOQ/src/main/java/org/jooq/impl/UpdateQueryImpl.java"
+  },
+  "construction": "family-m02",
+  "parameters": [],
+  "result": [],
+  "expectedSql": {
+    "postgres-18": "UPDATE \"users\" SET \"age\" = 33 WHERE \"id\" = 1",
+    "sqlite-3.45": "UPDATE \"users\" SET \"age\" = 33 WHERE \"id\" = 1",
+    "mysql-8.4": "UPDATE `users` SET `age` = 33 WHERE `id` = 1",
+    "mariadb-11.8": "UPDATE `users` SET `age` = 33 WHERE `id` = 1"
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": null,
+  "difference": null
+}

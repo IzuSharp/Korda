@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-N02",
+  "family": "N02",
+  "profiles": [
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "JSONTable",
+    "path": "jOOQ/src/main/java/org/jooq/impl/JSONTable.java"
+  },
+  "construction": "family-n02",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int32",
+      "nullable": false,
+      "nested": null
+    },
+    {
+      "ordinal": 1,
+      "alias": "Ordinal",
+      "sqlType": "int64",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "mysql-8.4": "SELECT `t`.`id` AS `Id`, `t`.`ord` AS `Ordinal` FROM JSON_TABLE('[{\"id\":1},{\"id\":2}]', '$[*]' COLUMNS (`id` INTEGER PATH '$.id', `ord` FOR ORDINALITY)) AS `t` ORDER BY `t`.`ord` ASC",
+    "mariadb-11.8": "SELECT `t`.`id` AS `Id`, `t`.`ord` AS `Ordinal` FROM JSON_TABLE('[{\"id\":1},{\"id\":2}]', '$[*]' COLUMNS (`id` INTEGER PATH '$.id', `ord` FOR ORDINALITY)) AS `t` ORDER BY `t`.`ord` ASC"
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "1"
+      },
+      {
+        "kind": "int64",
+        "value": "1"
+      }
+    ],
+    [
+      {
+        "kind": "int64",
+        "value": "2"
+      },
+      {
+        "kind": "int64",
+        "value": "2"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null,
+  "rowComparison": {
+    "mode": "ordered",
+    "keyOrdinals": [
+      1
+    ]
+  }
+}

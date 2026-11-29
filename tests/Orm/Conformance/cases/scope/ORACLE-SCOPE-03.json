@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-SCOPE-03",
+  "family": "scope",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "DerivedTable",
+    "path": "jOOQ/src/main/java/org/jooq/impl/DerivedTable.java"
+  },
+  "construction": "scope-03",
+  "parameters": [],
+  "result": [],
+  "expectedSql": {
+    "postgres-18": null,
+    "sqlite-3.45": null,
+    "mysql-8.4": null,
+    "mariadb-11.8": null
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": "KORM-SCOPE-001",
+  "difference": {
+    "reason": "The right derived SELECT captures its preceding sibling u.id without LATERAL.",
+    "ruleId": "KORM-SCOPE-001",
+    "expectedKorda": "Reject before rendering or dispatch.",
+    "upstreamBehavior": "Dialect support for correlated derived tables varies."
+  }
+}

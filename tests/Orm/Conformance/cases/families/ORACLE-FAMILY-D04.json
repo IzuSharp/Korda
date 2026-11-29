@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-D04",
+  "family": "D04",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "CreateIndexImpl",
+    "path": "jOOQ/src/main/java/org/jooq/impl/CreateIndexImpl.java"
+  },
+  "construction": "family-d04",
+  "parameters": [],
+  "result": [],
+  "expectedSql": {
+    "postgres-18": "CREATE INDEX \"oracle_book_author\" ON \"book\" (\"author_id\")",
+    "sqlite-3.45": "CREATE INDEX \"oracle_book_author\" ON \"book\" (\"author_id\")",
+    "mysql-8.4": "CREATE INDEX `oracle_book_author` ON `book` (`author_id`)",
+    "mariadb-11.8": "CREATE INDEX `oracle_book_author` ON `book` (`author_id`)"
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": null,
+  "difference": null
+}

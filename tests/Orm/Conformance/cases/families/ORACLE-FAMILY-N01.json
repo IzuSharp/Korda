@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-N01",
+  "family": "N01",
+  "profiles": [
+    "postgres-18"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "RowEq",
+    "path": "jOOQ/src/main/java/org/jooq/impl/RowEq.java"
+  },
+  "construction": "family-n01",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "boolean",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT ROW(1, 2) = ROW(1, 2) AS \"Value\""
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "boolean",
+        "value": true
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null
+}

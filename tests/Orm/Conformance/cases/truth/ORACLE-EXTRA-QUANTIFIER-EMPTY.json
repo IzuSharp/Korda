@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-EXTRA-QUANTIFIER-EMPTY",
+  "family": "truth",
+  "profiles": [
+    "postgres-18"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "QuantifiedSelect",
+    "path": "jOOQ/src/main/java/org/jooq/QuantifiedSelect.java"
+  },
+  "construction": "extra-quantifier-empty",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Any",
+      "sqlType": "boolean",
+      "nullable": false,
+      "nested": null
+    },
+    {
+      "ordinal": 1,
+      "alias": "All",
+      "sqlType": "boolean",
+      "nullable": false,
+      "nested": null
+    },
+    {
+      "ordinal": 2,
+      "alias": "NotIn",
+      "sqlType": "boolean",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT (1 = ANY (SELECT 1 AS \"n\" WHERE FALSE)) AS \"Any\", (1 = ALL (SELECT 1 AS \"n\" WHERE FALSE)) AS \"All\", (1 NOT IN (SELECT 1 AS \"n\" WHERE FALSE)) AS \"NotIn\""
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "boolean",
+        "value": false
+      },
+      {
+        "kind": "boolean",
+        "value": true
+      },
+      {
+        "kind": "boolean",
+        "value": true
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null
+}

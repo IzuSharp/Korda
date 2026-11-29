@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-D08",
+  "family": "D08",
+  "profiles": [
+    "postgres-18"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "CommentOnImpl",
+    "path": "jOOQ/src/main/java/org/jooq/impl/CommentOnImpl.java"
+  },
+  "construction": "family-d08",
+  "parameters": [],
+  "result": [],
+  "expectedSql": {
+    "postgres-18": "COMMENT ON TABLE \"book\" IS 'reader''s notes'"
+  },
+  "expectedRows": [],
+  "expectedDiagnostic": null,
+  "difference": null
+}

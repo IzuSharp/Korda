@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-Q09",
+  "family": "Q09",
+  "profiles": [
+    "postgres-18",
+    "sqlite-3.45",
+    "mysql-8.4",
+    "mariadb-11.8"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "SelectQueryImpl.getSeekCondition",
+    "path": "jOOQ/src/main/java/org/jooq/impl/SelectQueryImpl.java"
+  },
+  "construction": "family-q09",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int64",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT \"id\" AS \"Id\" FROM \"book\" WHERE \"id\" > 11 ORDER BY \"id\" ASC LIMIT 1",
+    "sqlite-3.45": "SELECT \"id\" AS \"Id\" FROM \"book\" WHERE \"id\" > 11 ORDER BY \"id\" ASC LIMIT 1",
+    "mysql-8.4": "SELECT `id` AS `Id` FROM `book` WHERE `id` > 11 ORDER BY `id` ASC LIMIT 1",
+    "mariadb-11.8": "SELECT `id` AS `Id` FROM `book` WHERE `id` > 11 ORDER BY `id` ASC LIMIT 1"
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "12"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": {
+    "reason": "Seek compares the single ordered book id against the last key 11.",
+    "ruleId": "seek-tail-limit",
+    "expectedKorda": "Preserve the strict key comparison, ascending order and final LIMIT 1.",
+    "upstreamBehavior": "The pinned PostgreSQL renderer uses FETCH NEXT 1 ROWS ONLY."
+  },
+  "rowComparison": {
+    "mode": "ordered",
+    "keyOrdinals": [
+      0
+    ]
+  }
+}

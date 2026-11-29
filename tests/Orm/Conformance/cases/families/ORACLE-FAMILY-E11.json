@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "ORACLE-FAMILY-E11",
+  "family": "E11",
+  "profiles": [
+    "postgres-18"
+  ],
+  "upstream": {
+    "commit": "3c58109e7ab69772de75e640852935ee7e284177",
+    "symbol": "Cardinality",
+    "path": "jOOQ/src/main/java/org/jooq/impl/Cardinality.java"
+  },
+  "construction": "family-e11",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Value",
+      "sqlType": "int32",
+      "nullable": false,
+      "nested": null
+    }
+  ],
+  "expectedSql": {
+    "postgres-18": "SELECT CARDINALITY(ARRAY[1, 2, CAST(NULL AS INTEGER)]) AS \"Value\""
+  },
+  "expectedRows": [
+    [
+      {
+        "kind": "int64",
+        "value": "3"
+      }
+    ]
+  ],
+  "expectedDiagnostic": null,
+  "difference": null
+}
