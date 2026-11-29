@@ -122,13 +122,17 @@ def pack_archive(root, env, *, commit=HEAD, override=None, extra_files=None):
             for family, file in PROFILE_FILES.items():
                 entries["tools/net11.0/any/catalog/profiles/" + file] = family.encode()
             if (root / "leak-host.dll").exists():
-                entries["tools/net11.0/any/Korda.Orm.Compiler.dll"] = (root / "leak-host.dll").read_bytes()
+                leaked = (root / "leak-host.dll").read_bytes()
+                entries["tools/net11.0/any/Korda.Orm.Compiler.dll"] = leaked
+                # A separate source path prevents MSBuild from coalescing the
+                # content-copy item with the private managed reference.
+                entries["tools/copied-host.bin"] = leaked
                 entries[f"buildTransitive/{name}.props"] = b"""<Project><ItemGroup>
   <Reference Include="Korda.Orm.Compiler">
     <HintPath>$(MSBuildThisFileDirectory)../tools/net11.0/any/Korda.Orm.Compiler.dll</HintPath>
     <Private>true</Private>
   </Reference>
-  <None Include="$(MSBuildThisFileDirectory)../tools/net11.0/any/Korda.Orm.Compiler.dll"
+  <None Include="$(MSBuildThisFileDirectory)../tools/copied-host.bin"
         Link="RenamedPayload.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
 </ItemGroup></Project>"""
     elif name in [PG, LITE, MYSQL]:

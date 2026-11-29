@@ -152,6 +152,12 @@ if (args.Length != 2 || mapping != bool.Parse(args[0]) || auto != bool.Parse(arg
                 subprocess.run(
                     [binary, str(bool(providers)), str(bool(providers) and mode == "Auto")], check=True
                 )
+                if (Path.cwd() / "leak-host.dll").is_file():
+                    copied = binary.parent / "RenamedPayload.dll"
+                    if copied.read_bytes() != (Path.cwd() / "leak-host.dll").read_bytes():
+                        raise AssertionError(
+                            "The adversarial fixture did not actually publish the host assembly"
+                        )
                 if providers:
                     args = [
                         "dotnet",
