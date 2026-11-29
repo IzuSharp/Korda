@@ -23,6 +23,7 @@ class Catalog:
         self.rules = []
         self.closures = {}
         self.shared_inputs = {}
+        self.shared_tests = {}
         self.packages = {}
         self.targets = {}
         for name, spec in modules.items():
@@ -32,6 +33,7 @@ class Catalog:
                 "sources",
                 "metadata",
                 "shared_inputs",
+                "shared_tests",
                 "tests",
                 "depends",
                 "api_checks",
@@ -54,6 +56,7 @@ class Catalog:
                 "sources",
                 "metadata",
                 "shared_inputs",
+                "shared_tests",
                 "tests",
                 "depends",
                 "api_checks",
@@ -87,15 +90,16 @@ class Catalog:
             }
             if unsupported:
                 raise ValueError(f"{name}: unknown runner resources {sorted(unsupported)}")
-            for path in spec.get("shared_inputs", []):
-                if (
-                    not path
-                    or not re.fullmatch(r"[A-Za-z0-9._/-]+", path)
-                    or path.startswith("/")
-                    or ".." in Path(path).parts
-                ):
-                    raise ValueError(f"{name}: expected an exact shared input path, got {path!r}")
-                self.shared_inputs.setdefault(path, set()).add(name)
+            for field, owners in (("shared_inputs", self.shared_inputs), ("shared_tests", self.shared_tests)):
+                for path in spec.get(field, []):
+                    if (
+                        not path
+                        or not re.fullmatch(r"[A-Za-z0-9._/-]+", path)
+                        or path.startswith("/")
+                        or ".." in Path(path).parts
+                    ):
+                        raise ValueError(f"{name}: expected an exact shared input path, got {path!r}")
+                    owners.setdefault(path, set()).add(name)
             manifest = spec.get("package_manifest")
             if name.startswith("orm-package-") and "package" in spec:
                 expected = f"packaging/orm/{spec['package']}.json"

@@ -165,6 +165,18 @@ class OrmImpactTests(unittest.TestCase):
             self.assertEqual(actions(p), {f"orm.{family}.driver"})
             self.profile(p, family)
 
+    def test_reused_consumer_fixtures_select_only_their_test_suites(self):
+        for path, module in [
+            ("tests/Orm/Contracts/ValueChecks.cs", "orm-types"),
+            ("tests/Orm/Contracts/Surface.Reference/Language/Operators.cs", "orm-types"),
+            ("tests/Orm/Contracts/Surface.Reference/Consumer/Negative/TypedInsertWrongField.cs", "orm-dml"),
+        ]:
+            with self.subTest(path=path):
+                p = self.plan(path)
+                self.assertEqual(set(p["modules"]), {"orm-foundation-tests", module})
+                self.assertFalse(p["module_packages"] or p["packages"] or actions(p))
+                self.assertEqual(set(p["module_resources"][module]), {"dotnet", "native"})
+
     def test_foundation_and_shared_inputs(self):
         paths = [
             "src/Orm/Compiler/Model/CompiledSitePlan.cs",
