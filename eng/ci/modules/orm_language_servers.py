@@ -2,13 +2,13 @@
 
 AGGREGATE_SERVERS = ("aggregates.postgres", "aggregates.mysql", "aggregates.mariadb")
 _AGGREGATE_MY = AGGREGATE_SERVERS[1:]
+ATOM_SERVERS = ("atoms.postgres", "atoms.mysql", "atoms.mariadb")
 NESTED_SERVERS = ("nested.mysql", "nested.mariadb")
 
 TABLE_SERVERS = ("tables.postgres", "tables.mysql", "tables.mariadb")
 
 SERVER_SUITES = {
-    **{suite: suite.partition(".")[2] for suite in TABLE_SERVERS},
-    **{suite: suite.partition(".")[2] for suite in AGGREGATE_SERVERS},
+    **{suite: suite.partition(".")[2] for suite in (*TABLE_SERVERS, *AGGREGATE_SERVERS, *ATOM_SERVERS)},
     **{suite: suite.partition(".")[2] for suite in NESTED_SERVERS},
     "documents.mariadb": "mariadb",
     "documents.mysql": "mysql",
@@ -34,12 +34,16 @@ _FIXTURES = {
         "OrderedGroupCases.cs", "ordered_group_cases.py", "CheckedConcatCases.cs", "checked_concat.py",
     )},
     "Aggregates/server_cases.py": AGGREGATE_SERVERS,
+    **{"Atoms/" + file: ("atoms", *ATOM_SERVERS) for file in (
+        "Atoms.csproj", "packages.linux-x64.aot.lock.json", "packages.lock.json",
+        "Program.cs", "DeclarationProfiles.cs", "server_cases.py",
+    )},
     **{"Nested/" + file: ("nested", *NESTED_SERVERS) for file in (
         "Program.cs", "Nested.csproj", "packages.linux-x64.aot.lock.json", "packages.lock.json", "CollectionCases.cs",
     )},
     "Nested/DistinctMultisetCases.cs": NESTED_SERVERS,
     "Nested/server_cases.py": NESTED_SERVERS,
-    "native_fixture.py": ("aggregates", "nested", "tables", *SERVER_SUITES),
+    "native_fixture.py": ("aggregates", "atoms", "nested", "tables", *SERVER_SUITES),
     "verify_aggregates.py": ("aggregates", "aggregates.postgres"),
     "Documents/MariaJsonCases.cs": ("documents.mariadb",),
     "Documents/maria_json.py": ("documents.mariadb",),
@@ -72,6 +76,10 @@ _SOURCES = {
     _RENDER + "ValuesSqlWriter.cs": TABLE_SERVERS,
     _RENDER + "ExpansionSqlWriter.cs": tuple(SERVER_SUITES),
     "src/Orm/Language/Expressions/ExpressionValidator.cs": TABLE_SERVERS,
+    **{_LANG + "Atoms/" + file: ATOM_SERVERS for file in (
+        "Sql.CaseFunctions.cs", "Sql.TypeWitnesses.cs", "Sql.Conditions.cs",
+    )},
+    **{_RENDER + "Atoms/" + file: ATOM_SERVERS for file in ("AtomFunctions.cs", "AtomSqlWriter.cs")},
     **{_RENDER + file: AGGREGATE_SERVERS for file in (
         "AggregateFilterLowering.cs", "AggregateSqlWriter.cs", "BitAggregateSqlWriter.cs",
         "DecimalProductFold.cs", "HypotheticalRankWriter.cs", "ProductSqlWriter.cs",

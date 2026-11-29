@@ -4,7 +4,7 @@ import json
 from pathlib import PurePosixPath
 
 from catalog import git
-from modules.orm_language_servers import AGGREGATE_SERVERS, NESTED_SERVERS, TABLE_SERVERS, SERVER_SUITES, fixture_suites, source_servers
+from modules.orm_language_servers import AGGREGATE_SERVERS, ATOM_SERVERS, NESTED_SERVERS, TABLE_SERVERS, SERVER_SUITES, fixture_suites, source_servers
 
 MODULE = "orm-language-expansion-tests"
 TESTS = "tests/Orm/LanguageExpansion/"
@@ -34,6 +34,7 @@ FAMILIES = {
     **{f"E{i:02}": "scalar" for i in range(1, 7)}, **{f"E{i:02}": "documents" for i in range(11, 16)},
     "N01": "nested rows lowering", **{f"N{i:02}": "nested" for i in range(2, 6)},
 }
+ATOM_DECLARATIONS = {"atom.a01.collate", "atom.a01.collation", "atom.a01.field.position", "atom.a01.field.condition"}
 AGGREGATE_FAMILIES = {"E00", "E07", "E08", "E09", "E10"}
 
 TEST_DIRS = {key.lower(): key for key in COMMANDS}
@@ -101,6 +102,8 @@ def profile_suites(path, entries, old_entries):
                              for op, key in changed):
         suites.add("tables." + engine)
     remaining = {operation for operation, _ in changed}
+    if atoms and remaining.intersection(ATOM_DECLARATIONS):
+        suites.add("atoms." + engine)
     for tree in (entries, old_entries):
         for family in FAMILIES:
             if not remaining:
@@ -157,6 +160,15 @@ def select(paths, entries, old_entries):
             suites = {"api"} | family_suites({PurePosixPath(path).stem})
             if PurePosixPath(path).stem == "Q03" and values_changed(path, entries, old_entries):
                 suites.update(TABLE_SERVERS)
+            if path == CATALOG + "operations/A01.json":
+                def declarations(tree):
+                    entry = tree and tree.get(path)
+                    if entry:
+                        return [r for key in ("Operations", "Signatures") for r in blob(entry)[key]
+                                if r.get("OperationId") in ATOM_DECLARATIONS]
+                    return []
+                if declarations(entries) != declarations(old_entries):
+                    suites.update(ATOM_SERVERS)
         elif path.startswith(CATALOG + "profiles/"):
             suites = profile_suites(path, entries, old_entries)
         elif path == CATALOG + "catalog.json" and old_entries and path in old_entries and path in entries:

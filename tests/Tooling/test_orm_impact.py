@@ -414,6 +414,16 @@ class OrmImpactTests(unittest.TestCase):
                 file.write_text(json.dumps(family))
                 suites = {a for a in actions(self.plan(path)) if a.startswith("orm.language.tables.")}
                 self.assertEqual(suites, {"orm.language.tables." + family for family in ("mysql", "mariadb", "postgres")} if expected else set())
+    def test_field_position_capability_runs_only_its_server(self):
+        path = "src/Orm/Language/Catalog/profiles/mysql-8.4.json"
+        target = self.repo / path
+        profile = json.loads(target.read_text())
+        next(row for row in profile["Entries"] if row["OperationId"] == "atom.a01.field.position")["ReasonId"] = "fixture"
+        target.write_text(json.dumps(profile))
+        plan = self.plan(path)
+        servers = {a for a in actions(plan) if a.startswith("orm.language.") and a.count(".") == 3}
+        self.assertEqual(servers, {"orm.language.atoms.mysql"})
+        self.assertEqual(set(plan["resources"]["orm.language.atoms.mysql"]), set(FAMILIES["mysql"][2]))
 
     def test_mysql_json_value_profile_routes_prepared_fixture(self):
         path = "src/Orm/Language/Catalog/profiles/mysql-8.4.json"
@@ -435,7 +445,8 @@ class OrmImpactTests(unittest.TestCase):
         self.commit(target)
         self.commit("tests/Orm/LanguageExpansion/Rows/Program.cs")
         plan = json.loads(self.output(self.base).stdout)
-        self.assertEqual(actions(plan), {"orm.language.atoms", "orm.language.rows"})
+        self.assertEqual(actions(plan), {"orm.language.atoms", "orm.language.rows", "orm.language.atoms.postgres",
+                                         "orm.language.atoms.mysql", "orm.language.atoms.mariadb"})
         self.assertIn(source, plan["language_action_reasons"]["orm.language.atoms"])
         self.assertIn(target, plan["language_action_reasons"]["orm.language.rows"])
         self.no_legacy(plan)
@@ -464,6 +475,8 @@ class OrmImpactTests(unittest.TestCase):
             ([user+"Tables/verify.py"], {"tables"}),
             (["src/Orm/Rendering/Expansion/ValuesSqlWriter.cs"],
              {"tables", "lowering", "tables.postgres", "tables.mysql", "tables.mariadb"}),
+            ([user+"Atoms/DeclarationProfiles.cs"], {"atoms", "atoms.postgres", "atoms.mysql", "atoms.mariadb"}),
+            ([user+"Atoms/ColumnTypeCases.cs"], {"atoms"}),
             ([user+"Aggregates/WindowStatisticCases.cs"], {"aggregates"}),
             ([user+"Aggregates/OrderedGroupCases.cs", user+"Aggregates/checked_concat.py"], {"aggregates.mysql", "aggregates.mariadb"}),
             ([user+"Aggregates/ProductCases.cs"], {"aggregates", "aggregates.postgres", "aggregates.mysql", "aggregates.mariadb"}),
