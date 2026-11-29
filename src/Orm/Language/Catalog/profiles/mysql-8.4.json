@@ -20445,6 +20445,34 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "reference.children",
+      "AvailabilityId": "reference.children",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "reference.key",
+        "reference.record-scope"
+      ],
+      "LoweringRuleId": "reference.filtered-table",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "reference.parents",
+      "AvailabilityId": "reference.parents",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "reference.key",
+        "reference.record-scope"
+      ],
+      "LoweringRuleId": "reference.filtered-table",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "relation.generate-series",
       "AvailabilityId": "default",
       "State": "Unimplemented",

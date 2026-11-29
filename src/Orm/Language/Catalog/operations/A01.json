@@ -8535,6 +8535,254 @@
         "STAR-SHAPE",
         "STAR-EXCLUDE"
       ]
+    },
+    {
+      "OperationId": "reference.children",
+      "FamilyId": "A01",
+      "NodeKind": "DerivedTable",
+      "OrderedChildRoles": [
+        "targetProjection",
+        "foreignKey",
+        "recordKeyCells"
+      ],
+      "BuilderTransition": "Freeze the supplied records and construct a fresh scoped derived table.",
+      "TypeRule": "Require a completed typed foreign key, compatible SQL descriptors and a uniquely identified referenced key.",
+      "NullRule": "SQL equality propagates NULL. Empty collections produce the empty relation.",
+      "ConversionRule": "Check physical key read conversions and preserve target projection conversion identities.",
+      "ScopeRule": "Bind source records and target columns to the declared physical relationship endpoints.",
+      "ResultShapeRule": "Retain the target table’s declared projection and assign a fresh result relation identity.",
+      "SemanticConstructor": "Korda.Orm.SqlRecordReference`2.Children",
+      "Renderer": "Ordinary SELECT, derived table and scalar comparisons after Korda.Orm.NavigationSide`1.Filter",
+      "AvailabilityId": "reference.children",
+      "ValidatorIds": [
+        "reference.key",
+        "reference.record-scope"
+      ],
+      "ValuePolicy": "Inspect participating record fields in key order. Reuse captured slots; preserve occurrences per source record.",
+      "Upstream": "org.jooq.impl.ReferenceImpl.table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+          "MethodName": "Children",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.SqlTableRecord`1<!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+          "MethodName": "Children",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "Korda.Orm.SqlTableRecord`1<!1>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+          "MethodName": "Children",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+          "MethodName": "Children",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlRecordReference`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+          "MethodName": "Children",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.SqlTableRecord`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlRecordReference`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "ForeignKeyNavigation"
+      ]
+    },
+    {
+      "OperationId": "reference.parents",
+      "FamilyId": "A01",
+      "NodeKind": "DerivedTable",
+      "OrderedChildRoles": [
+        "targetProjection",
+        "foreignKey",
+        "recordKeyCells"
+      ],
+      "BuilderTransition": "Freeze the supplied records and construct a fresh scoped derived table.",
+      "TypeRule": "Require a completed typed foreign key, compatible SQL descriptors and a uniquely identified referenced key.",
+      "NullRule": "SQL equality propagates NULL. Empty collections produce the empty relation.",
+      "ConversionRule": "Check physical key read conversions and preserve target projection conversion identities.",
+      "ScopeRule": "Bind source records and target columns to the declared physical relationship endpoints.",
+      "ResultShapeRule": "Retain the target table’s declared projection and assign a fresh result relation identity.",
+      "SemanticConstructor": "Korda.Orm.SqlRecordReference`2.Parents",
+      "Renderer": "Ordinary SELECT, derived table and scalar comparisons after Korda.Orm.NavigationSide`1.Filter",
+      "AvailabilityId": "reference.parents",
+      "ValidatorIds": [
+        "reference.key",
+        "reference.record-scope"
+      ],
+      "ValuePolicy": "Inspect participating record fields in key order. Reuse captured slots; preserve occurrences per source record.",
+      "Upstream": "org.jooq.impl.ReferenceImpl.table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+          "MethodName": "Parent",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.SqlTableRecord`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+          "MethodName": "Parents",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+          "MethodName": "Parents",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "Korda.Orm.SqlTableRecord`1<!0>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+          "MethodName": "Parents",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlRecordReference`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+          "MethodName": "Parent",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.SqlTableRecord`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlRecordReference`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "ForeignKeyNavigation"
+      ]
     }
   ],
   "Signatures": [
@@ -11507,27 +11755,81 @@
       "DeclaringType": "org.jooq.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
       "Signature": "Table<CHILD> children(PARENT record)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "reference.children",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+          "MethodName": "Children",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.SqlTableRecord`1<!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
       "Id": "org.jooq.ForeignKey.children.a49c74d364f32627aa11b646",
       "DeclaringType": "org.jooq.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
       "Signature": "Table<CHILD> children(PARENT... records)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "reference.children",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+          "MethodName": "Children",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "Korda.Orm.SqlTableRecord`1<!1>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
       "Id": "org.jooq.ForeignKey.children.cc261555ae20c5f89ed3a656",
       "DeclaringType": "org.jooq.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
       "Signature": "Table<CHILD> children(Collection<? extends PARENT> records)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "reference.children",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+          "MethodName": "Children",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
       "Id": "org.jooq.ForeignKey.getDeleteRule.3606cddceb0a4fff22f25201",
@@ -11588,27 +11890,81 @@
       "DeclaringType": "org.jooq.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
       "Signature": "Table<PARENT> parent(CHILD record)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "reference.parents",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+          "MethodName": "Parent",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.SqlTableRecord`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!1>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
       "Id": "org.jooq.ForeignKey.parents.7a84956658e0f2a352f8f1ee",
       "DeclaringType": "org.jooq.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
       "Signature": "Table<PARENT> parents(Collection<? extends CHILD> records)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "reference.parents",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+          "MethodName": "Parents",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!1>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
       "Id": "org.jooq.ForeignKey.parents.8ff646e50bc3ae1088f421b8",
       "DeclaringType": "org.jooq.ForeignKey",
       "File": "jOOQ/src/main/java/org/jooq/ForeignKey.java",
       "Signature": "Table<PARENT> parents(CHILD... records)",
-      "OperationId": null,
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "OperationId": "reference.parents",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+          "MethodName": "Parents",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "Korda.Orm.SqlTableRecord`1<!0>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!1>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
       "Id": "org.jooq.ForeignKey.unique.be95ff9fd4e51d4cbbb29897",
@@ -17203,20 +17559,68 @@
       "DeclaringType": "org.jooq.Result",
       "File": "jOOQ/src/main/java/org/jooq/Result.java",
       "Signature": "<O extends TableRecord<O>> Table<O> children(ForeignKey<O, R> key)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "reference.children",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+          "MethodName": "Children",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!!1>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlRecordReference`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "The record or result supplies frozen foreign-key values to construct a composable filtered table. Renderer and compiler coverage follow the corresponding ForeignKey navigation overload."
+      "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
       "Id": "org.jooq.Result.parents.2165531f2bda0f37beaf8229",
       "DeclaringType": "org.jooq.Result",
       "File": "jOOQ/src/main/java/org/jooq/Result.java",
       "Signature": "<O extends UpdatableRecord<O>> Table<O> parents(ForeignKey<R, O> key)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "reference.parents",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+          "MethodName": "Parents",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "records",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlRecordReference`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "The record or result supplies frozen foreign-key values to construct a composable filtered table. Renderer and compiler coverage follow the corresponding ForeignKey navigation overload."
+      "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
       "Id": "org.jooq.RowId.value.5af9145fbe081fddd7a1615b",
@@ -17725,10 +18129,34 @@
       "DeclaringType": "org.jooq.TableRecord",
       "File": "jOOQ/src/main/java/org/jooq/TableRecord.java",
       "Signature": "<O extends UpdatableRecord<O>> Table<O> parent(ForeignKey<R, O> key)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "reference.parents",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+          "MethodName": "Parent",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.SqlTableRecord`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlRecordReference`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "The record or result supplies frozen foreign-key values to construct a composable filtered table. Renderer and compiler coverage follow the corresponding ForeignKey navigation overload."
+      "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
       "Id": "org.jooq.Typed.$dataType.897b54c644bd12fad2559ff3",
@@ -17807,10 +18235,34 @@
       "DeclaringType": "org.jooq.UpdatableRecord",
       "File": "jOOQ/src/main/java/org/jooq/UpdatableRecord.java",
       "Signature": "<O extends TableRecord<O>> Table<O> children(ForeignKey<O, R> key)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "reference.children",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+          "MethodName": "Children",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "record",
+              "Type": "Korda.Orm.SqlTableRecord`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlRecordReference`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DerivedTable`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "The record or result supplies frozen foreign-key values to construct a composable filtered table. Renderer and compiler coverage follow the corresponding ForeignKey navigation overload."
+      "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
       "Id": "org.jooq.impl.DSL.asterisk.ba9cce06a9d67846b0a7dd64",

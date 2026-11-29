@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "8fe15da09ae0b83858f252c84b362d8b4caf869b8d91ae1adf041598b9de4c8a";
+    internal const string Hash = "378d3c4702c57dcfebfd20841575d487a107cb9447b21acb0c8a66f83bd51fca";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -2933,6 +2933,10 @@ internal static class ExpansionCatalog
             ["ddl.r03.shape", "ddl.r03.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("r03.entry.begin", "r03.entry.begin", SqlCapabilityState.Unimplemented,
             ["ddl.r03.shape", "ddl.r03.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("reference.children", "reference.children", SqlCapabilityState.Emulated,
+            ["reference.key", "reference.record-scope"], "reference.filtered-table", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("reference.parents", "reference.parents", SqlCapabilityState.Emulated,
+            ["reference.key", "reference.record-scope"], "reference.filtered-table", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.generate-series", "default", SqlCapabilityState.Native,
             ["table-function.shape", "scope.lexical"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.generate-series", "unit-step", SqlCapabilityState.Native,
@@ -6500,6 +6504,10 @@ internal static class ExpansionCatalog
             ["ddl.r03.shape", "ddl.r03.scope"], null, ExpansionPhase.None, "sqlite.no-anonymous-block", [], CommandTransportRequirement.Any),
         new("r03.entry.begin", "r03.entry.begin", SqlCapabilityState.Unsupported,
             ["ddl.r03.shape", "ddl.r03.scope"], null, ExpansionPhase.None, "sqlite.no-anonymous-block", [], CommandTransportRequirement.Any),
+        new("reference.children", "reference.children", SqlCapabilityState.Emulated,
+            ["reference.key", "reference.record-scope"], "reference.filtered-table", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("reference.parents", "reference.parents", SqlCapabilityState.Emulated,
+            ["reference.key", "reference.record-scope"], "reference.filtered-table", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.generate-series", "default", SqlCapabilityState.Unimplemented,
             ["table-function.shape", "scope.lexical"], null, ExpansionPhase.None, "relation.recursive-or-ordinality", [], CommandTransportRequirement.Any),
         new("relation.generate-series", "unit-step", SqlCapabilityState.Emulated,
@@ -10072,6 +10080,10 @@ internal static class ExpansionCatalog
             ["ddl.r03.shape", "ddl.r03.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("r03.entry.begin", "r03.entry.begin", SqlCapabilityState.Unimplemented,
             ["ddl.r03.shape", "ddl.r03.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("reference.children", "reference.children", SqlCapabilityState.Emulated,
+            ["reference.key", "reference.record-scope"], "reference.filtered-table", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("reference.parents", "reference.parents", SqlCapabilityState.Emulated,
+            ["reference.key", "reference.record-scope"], "reference.filtered-table", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.generate-series", "default", SqlCapabilityState.Unimplemented,
             ["table-function.shape", "scope.lexical"], null, ExpansionPhase.None, "relation.recursive-or-ordinality", [], CommandTransportRequirement.Any),
         new("relation.generate-series", "unit-step", SqlCapabilityState.Unimplemented,
@@ -13647,6 +13659,10 @@ internal static class ExpansionCatalog
             ["ddl.r03.shape", "ddl.r03.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("r03.entry.begin", "r03.entry.begin", SqlCapabilityState.Unimplemented,
             ["ddl.r03.shape", "ddl.r03.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("reference.children", "reference.children", SqlCapabilityState.Emulated,
+            ["reference.key", "reference.record-scope"], "reference.filtered-table", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("reference.parents", "reference.parents", SqlCapabilityState.Emulated,
+            ["reference.key", "reference.record-scope"], "reference.filtered-table", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.generate-series", "default", SqlCapabilityState.Unimplemented,
             ["table-function.shape", "scope.lexical"], null, ExpansionPhase.None, "relation.recursive-or-ordinality", [], CommandTransportRequirement.Any),
         new("relation.generate-series", "unit-step", SqlCapabilityState.Unimplemented,
