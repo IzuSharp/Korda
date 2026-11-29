@@ -63,7 +63,8 @@ internal static partial class Program
         Fail("KORM-BIND-001", () => blank.Captured.GetCaptured(Slot(second)));
         Check(blank.Captured.GetCaptured(Slot(first)).Value == 3);
         var sort = MutationSort.From(replacement.Desc(NullOrder.Last));
-        Check(sort.Nulls == NullOrder.Last && sort.Field.AsField(SqlTypes.Int64).Node == replacement.Node);
+        Check(sort.Nulls == NullOrder.Last && sort.Field.Type == SqlTypes.Int64.Descriptor &&
+            sort.Field.AsField(SqlTypes.Int64).Node == replacement.Node && replaced.GetValues()[0].Fields.Length == 2);
         var changed = update.WithOrderBy(update.GetOrderBy()).WithLimit(MutationField.From(second))
             .WithSet([MutationAssignment.From(Sql.Set(Price, replacement))]);
         Check(changed.GetOrderBy()[0].Nulls == NullOrder.Last && changed.GetSet()[0].Targets[0].ColumnName!.Segments[0] == "price");

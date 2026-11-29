@@ -16861,6 +16861,14 @@
             }
           ],
           "ReturnType": "Korda.Orm.MutationField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationField",
+          "MethodName": "get_Type",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
       "Fixtures": [
@@ -16904,6 +16912,14 @@
             }
           ],
           "ReturnType": "Korda.Orm.MutationRow"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationRow",
+          "MethodName": "get_Fields",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationField>"
         }
       ],
       "Fixtures": [
@@ -16990,6 +17006,14 @@
             }
           ],
           "ReturnType": "Korda.Orm.MutationSort"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationSort",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.MutationField"
         }
       ],
       "Fixtures": [

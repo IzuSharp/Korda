@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "3d26645a642ccacdf0f32716ab3d677bef0d5467fb9793bafe8c0c75d04996c7";
+    internal const string Hash = "0b0acc3e7a60fa9491ee57c250528120f9160b08ebead0f8e1d341d80b029a50";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -2305,6 +2305,8 @@ internal static class ExpansionCatalog
             ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.collation.getname", "metadata.collation.getname", SqlCapabilityState.Native,
             ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("metadata.domain.base-type", "metadata.domain.base-type", SqlCapabilityState.Native,
+            ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.domain.getchecks", "metadata.domain.getchecks", SqlCapabilityState.Native,
             ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.domain.replace-checks", "metadata.domain.replace-checks", SqlCapabilityState.Native,
@@ -2454,6 +2456,8 @@ internal static class ExpansionCatalog
         new("metadata.table-record", "metadata.table-record", SqlCapabilityState.Native,
             ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.table-row", "metadata.table-row", SqlCapabilityState.Native,
+            ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("metadata.table.declaration", "metadata.table.declaration", SqlCapabilityState.Native,
             ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.table.describe", "metadata.table.describe", SqlCapabilityState.Native,
             ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -7352,6 +7356,8 @@ internal static class ExpansionCatalog
             ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.collation.getname", "metadata.collation.getname", SqlCapabilityState.Native,
             ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("metadata.domain.base-type", "metadata.domain.base-type", SqlCapabilityState.Native,
+            ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.domain.getchecks", "metadata.domain.getchecks", SqlCapabilityState.Native,
             ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.domain.replace-checks", "metadata.domain.replace-checks", SqlCapabilityState.Native,
@@ -7501,6 +7507,8 @@ internal static class ExpansionCatalog
         new("metadata.table-record", "metadata.table-record", SqlCapabilityState.Native,
             ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.table-row", "metadata.table-row", SqlCapabilityState.Native,
+            ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("metadata.table.declaration", "metadata.table.declaration", SqlCapabilityState.Native,
             ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.table.describe", "metadata.table.describe", SqlCapabilityState.Native,
             ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -12510,6 +12518,8 @@ internal static class ExpansionCatalog
             ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.collation.getname", "metadata.collation.getname", SqlCapabilityState.Native,
             ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("metadata.domain.base-type", "metadata.domain.base-type", SqlCapabilityState.Native,
+            ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.domain.getchecks", "metadata.domain.getchecks", SqlCapabilityState.Native,
             ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.domain.replace-checks", "metadata.domain.replace-checks", SqlCapabilityState.Native,
@@ -12659,6 +12669,8 @@ internal static class ExpansionCatalog
         new("metadata.table-record", "metadata.table-record", SqlCapabilityState.Native,
             ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.table-row", "metadata.table-row", SqlCapabilityState.Native,
+            ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("metadata.table.declaration", "metadata.table.declaration", SqlCapabilityState.Native,
             ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.table.describe", "metadata.table.describe", SqlCapabilityState.Native,
             ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -17589,6 +17601,8 @@ internal static class ExpansionCatalog
             ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.collation.getname", "metadata.collation.getname", SqlCapabilityState.Native,
             ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("metadata.domain.base-type", "metadata.domain.base-type", SqlCapabilityState.Native,
+            ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.domain.getchecks", "metadata.domain.getchecks", SqlCapabilityState.Native,
             ["metadata.declared-shape", "metadata.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.domain.replace-checks", "metadata.domain.replace-checks", SqlCapabilityState.Native,
@@ -17738,6 +17752,8 @@ internal static class ExpansionCatalog
         new("metadata.table-record", "metadata.table-record", SqlCapabilityState.Native,
             ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.table-row", "metadata.table-row", SqlCapabilityState.Native,
+            ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("metadata.table.declaration", "metadata.table.declaration", SqlCapabilityState.Native,
             ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("metadata.table.describe", "metadata.table.describe", SqlCapabilityState.Native,
             ["model.operand-identity"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),

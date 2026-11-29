@@ -11676,6 +11676,41 @@
       ]
     },
     {
+      "OperationId": "metadata.domain.base-type",
+      "FamilyId": "A01",
+      "NodeKind": "SqlDomain",
+      "OrderedChildRoles": [
+        "receiver"
+      ],
+      "BuilderTransition": "Read the optional base descriptor of the typed domain.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.SqlDomain.get_BaseType",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.domain.base-type",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda immutable declaration accessor for SqlDomain.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDomain",
+          "MethodName": "get_BaseType",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
       "OperationId": "metadata.domain.getchecks",
       "FamilyId": "A01",
       "NodeKind": "SqlDomain",
@@ -15902,6 +15937,14 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.SqlComment"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
+          "MethodName": "get_Comment",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlComment"
         }
       ],
       "Fixtures": [
@@ -15973,6 +16016,14 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
           "MethodName": "GetQualifiedName",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
+          "MethodName": "get_Name",
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.SqlName"
@@ -17439,6 +17490,41 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlTableRow`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "metadata.table.declaration",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTableMetadata",
+      "OrderedChildRoles": [
+        "receiver"
+      ],
+      "BuilderTransition": "Return the physical table bound to the declaration.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.SqlTableMetadata.get_Table",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.table.declaration",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda immutable declaration accessor for SqlTableMetadata.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableMetadata",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Table"
         }
       ],
       "Fixtures": [
@@ -28893,6 +28979,14 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.SqlComment"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
+          "MethodName": "get_Comment",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlComment"
         }
       ],
       "Disposition": "required-planned",
@@ -28928,6 +29022,14 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
           "MethodName": "GetQualifiedName",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
+          "MethodName": "get_Name",
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.SqlName"
