@@ -31,7 +31,9 @@ public static partial class DdlOperations
 
     internal static DdlBuilder<V, O> Initial<V, O>(DdlVerb verb, DdlObject kind, SqlName? name,
         DdlExistence existence, ImmutableArray<DdlAction> actions) =>
-        new(SqlSemanticBuilder.DdlCommand(verb, kind, name, existence, actions, DdlCommandRequirement.Native), ParameterValues.Empty);
+        new(SqlSemanticBuilder.DdlCommand(verb, kind, name, existence, actions, DdlCommandRequirement.Native), ParameterValues.Empty,
+            sourceDeclaration: name is not null && kind is DdlObject.Table or DdlObject.View or DdlObject.MaterializedView
+                ? new DdlModel.RelationSource(actions is [TruncateTables t] ? [.. t.Tables.Select(n => Table.Define(n))] : [Table.Define(name)]) : null);
 
     internal static DdlBuilder<V, O> Start<V, O>(DdlVerb verb, DdlObject kind, SqlName? name, DdlExistence existence,
         DdlTableScope scope = DdlTableScope.Persistent, bool unique = false, SqlName[]? columns = null)
@@ -153,6 +155,7 @@ public static partial class DdlOperations
         switch (complete)
         {
             case DefineTable t:
+                Require(t.OnCommit == DdlCommitMode.Default || t.Scope != DdlTableScope.Persistent, "ON COMMIT requires a temporary table.");
                 var names = t.Elements.Select(e => e switch { TableColumnElement c => c.Column.Name,
                     TableOutputName n => n.Name, _ => null }).OfType<SqlName>().ToArray();
                 DistinctNames(names);

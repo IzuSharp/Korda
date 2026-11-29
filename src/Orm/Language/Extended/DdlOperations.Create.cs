@@ -190,7 +190,7 @@ public static partial class DdlOperations
             elements.Add(new TableIndexElement(index.Node.Name, definition));
             captures = ParameterValues.MergeCaptured(captures, index.Captured);
         }
-        return new(b.Node with { Actions = [table with { Elements = elements.ToImmutable() }] }, captures);
+        return new(b.Node with { Actions = [table with { Elements = elements.ToImmutable() }] }, captures, sourceDeclaration: b.SourceDeclaration);
     }
 
     /// <summary>Appends a single inline index.</summary>

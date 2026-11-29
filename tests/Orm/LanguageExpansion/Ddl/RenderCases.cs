@@ -275,9 +275,53 @@ internal static class RenderCases
         catch (FormatException e) when (e.Message == "render") { }
     }
 
+    private static void TableModel()
+    {
+        var physical = Table.Define(N("book"), [new(["a"], true, true)]);
+        var key = physical.Column("a", SqlTypes.Int64, "book.id");
+        var table = Sql.CreateTable(physical).Columns([key]).WithTableScope(SqlTableScope.LocalTemporary)
+            .WithOnCommit(SqlTableCommitAction.Drop).WithComment(Sql.Comment("label"));
+        if (!ReferenceEquals(table.GetTable(), physical) || table.GetTableScope() != SqlTableScope.LocalTemporary ||
+            !table.GetTemporary() || table.GetComment()?.Text != "label" || table.GetOnCommit() != SqlTableCommitAction.Drop ||
+            table.GetTableElements()[0] is not SqlColumnDefinition { SourceField.ConversionId: "book.id" } ||
+            table.WithTemporary(true).GetTableScope() != SqlTableScope.Temporary || table.WithComment(null).GetComment() is not null)
+            throw new InvalidOperationException("Table options or bound physical column changed.");
+        RejectQuery(() => table.WithTemporary(false).ToCommand(), "KORM-QUERY-002");
+        var pg = new Writer(DatabaseFamily.PostgreSql).Profile;
+        var cap = Sql.Value(77);
+        var data = table.WithOnCommit(null).WithTemporary(false).WithComment(null);
+        var inline = new SqlInlineIndex(Sql.CreateIndex("ix").On(physical, key));
+        var inlineTable = data.WithTableElements([table.GetTableElements()[0], Sql.PrimaryKey(key), inline]);
+        if (inlineTable.GetTableElements() is not [SqlColumnDefinition, SqlConstraint, SqlInlineIndex { Index: { } ix }] ||
+            ix.GetIndex()?.Name.Segments[0] != "ix" || !ReferenceEquals(ix.GetTable()?.Node, physical.Node))
+            throw new InvalidOperationException("Inline index declaration or table element order changed.");
+        var storage = data.WithStorage(Sql.Fragment(pg, "WITH (fillfactor = {0})", SqlTemplatePart.From(cap)));
+        if (storage.GetStorage() is null || ReferenceEquals(storage.ToCommand().Captured, ParameterValues.Empty) ||
+            !ReferenceEquals(storage.WithStorage(null).ToCommand().Captured, ParameterValues.Empty))
+            throw new InvalidOperationException("Storage slot was lost or retained after removal.");
+        Reject(DatabaseFamily.PostgreSql, storage.ToCommand().Node);
+        var restored = data.WithStorage(storage.GetStorage());
+        if (ReferenceEquals(restored.ToCommand().Captured, ParameterValues.Empty)) throw new InvalidOperationException("Storage readback lost a capture.");
+        var query = Sql.Select(Sql.Literal(7L).As("n"));
+        var ctas = data.WithTableElements([new SqlTableOutput(N("out"))]).WithSelect(query).WithDataMode(SqlTableData.WithNoData);
+        if (ctas.GetSelect()?.Columns.Length != 1 || ctas.GetWithData() != SqlTableData.WithNoData ||
+            ctas.GetTableElements() is not [SqlTableOutput { Name.Segments: ["out"] }] || ctas.WithSelect<long>(null).GetSelect() is not null)
+            throw new InvalidOperationException("CTAS lost an independent declaration.");
+        RejectQuery(() => ctas.WithSelect<long>(null).ToCommand(), "KORM-QUERY-002");
+        var drop = Sql.DropTemporaryTable(physical).WithTableScope(SqlTableScope.GlobalTemporary).WithIfExists(true);
+        var other = Table.Define(N("archive"));
+        var truncate = Sql.TruncateTable(physical, other).WithRestartIdentity(SqlIdentityRestart.Continue).WithCascade(SqlDependencyMode.Restrict);
+        if (!ReferenceEquals(drop.GetTable(), physical) || !drop.GetTemporary() || drop.WithTemporary(false).GetTableScope() is not null ||
+            truncate.GetTable() is not [var first, var second] || !ReferenceEquals(first, physical) || !ReferenceEquals(second, other) ||
+            truncate.GetRestartIdentity() != SqlIdentityRestart.Continue || truncate.GetCascade() != SqlDependencyMode.Restrict ||
+            truncate.WithTable([other]).GetTable().Length != 1)
+            throw new InvalidOperationException("Drop or truncate operands changed.");
+    }
+
     internal static void Run()
     {
         TableOptionDeclarations();
+        TableModel();
         SequenceModel();
         var tableA = Table.Define(N("a"));
         var tableB = Table.Define(N("b"));
@@ -440,6 +484,12 @@ internal static class RenderCases
                      Sql.AlterSequence(sequence).WithRenameTo(N("ddl_renamed_seq")).ToCommand().Node], family);
             }
             WriteOperations(directory, family + ".index-model.sql", IndexModel(family), family);
+            var storageText = family switch { DatabaseFamily.PostgreSql => "WITH (fillfactor = 75)",
+                DatabaseFamily.Sqlite => "WITHOUT ROWID", _ => "ENGINE = InnoDB" };
+            var storeTable = Table.Define(N("ddl_model_storage"));
+            var storageCommand = Sql.CreateTable(storeTable).Column(N("n"), SqlTypes.Int64).PrimaryKey(N("n"))
+                .WithStorage(Sql.Fragment(new Writer(family).Profile, storageText)).ToCommand().Node;
+            WriteOperations(directory, family + ".table-model.sql", [storageCommand, Sql.DropTable(storeTable).ToCommand().Node], family);
             var parent = Table.Define(N("ddl_parent"));
             var child = Table.Define(N("ddl_child"));
             var fk = Sql.ForeignKey(child.Column("pid", SqlTypes.Int64)).References(parent, parent.Column("id", SqlTypes.Int64))
@@ -523,6 +573,7 @@ internal static class RenderCases
                 case SqlFragmentQueryNode query: SqlFragmentWriter.WriteQuery(query, this); break;
                 case ParameterNode parameter:
                     Write(NextParameter(parameter.Slot, -1, parameter.Type, ParameterValueConstraint.None)); break;
+                case SqlFragmentStorageNode storage: SqlFragmentWriter.WriteComplete(storage.Fragment, this); break;
                 case SqlFragmentNode fragment: SqlFragmentWriter.Write(fragment, this); break;
                 case CompareNode { Comparison: ComparisonKind.Gt or ComparisonKind.Lt } c:
                     Visit(c.Left, 0); Write(c.Comparison == ComparisonKind.Gt ? " > " : " < "); Visit(c.Right, 0); break;

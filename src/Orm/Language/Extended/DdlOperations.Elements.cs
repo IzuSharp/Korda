@@ -246,7 +246,7 @@ public static partial class DdlOperations
             elements.Add(new TableColumnElement(c.Column));
             captures = ParameterValues.MergeCaptured(captures, c.Captured);
         }
-        return new(b.Node with { Actions = [table with { Elements = elements.ToImmutable() }] }, captures);
+        return new(b.Node with { Actions = [table with { Elements = elements.ToImmutable() }] }, captures, sourceDeclaration: b.SourceDeclaration);
     }
 
     /// <summary>Appends output names to a CREATE TABLE AS declaration.</summary>
@@ -268,7 +268,7 @@ public static partial class DdlOperations
             elements.Add(new TableConstraintElement(c.Node));
             captures = ParameterValues.MergeCaptured(captures, c.Captured);
         }
-        return new(b.Node with { Actions = [table with { Elements = elements.ToImmutable() }] }, captures);
+        return new(b.Node with { Actions = [table with { Elements = elements.ToImmutable() }] }, captures, sourceDeclaration: b.SourceDeclaration);
     }
 
     /// <summary>Appends one constraint.</summary>
