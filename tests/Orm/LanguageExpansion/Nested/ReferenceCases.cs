@@ -77,6 +77,11 @@ internal static class ReferenceCases
             Emit("null-parent",key.Parents(cNull)); Emit("empty",key.Parents(Array.Empty<SqlTableRecord<DynamicRecord>>()));
             Emit("one-child",p2.Children(key)); Emit("many-children",manyChildren);
             Emit("parent-params",key.Parents(c1,c2)); Emit("child-params",key.Children(p1,p2));
+            var schema = Sql.Schema("fixture").WithContents([parentRows.Describe(),childRows.Describe([constraint])]);
+            var physical = schema.GetTable("parent_rows")!;
+            var typedId = physical.RecordType.Field<int>(Sql.Name("parent_rows","id"))!;
+            var lookup = Sql.SelectDynamic(typedId).From(physical.Table).Where(typedId.Eq(Sql.Value(2))).AsTable("metadata_result");
+            Emit("schema-lookup",lookup);
             Emit("large-list",shorter.Parents(Enumerable.Repeat(c1,1100)));
             Emit("short-key",shorter.Parent(c1)); Emit("referenced-order",reverse.Parent(c1));
             File.WriteAllLines(Path.Combine(output,"references-"+family+".tsv"),lines);

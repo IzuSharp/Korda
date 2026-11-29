@@ -53,12 +53,13 @@ public sealed class SqlComposite<T> : SqlCompositeDeclaration
 }
 
 /// <summary>A statically named SQL sequence. Its values are obtained by database execution.</summary>
-public sealed class SqlSequence<T> : IDdlSourceDeclaration
+public sealed class SqlSequence<T> : IDdlSourceDeclaration, ISqlSequenceDeclaration
 {
     /// <summary>The qualified database sequence name.</summary>
     public SqlName Name { get; }
     /// <summary>The SQL type of each sequence result.</summary>
     public SqlType<T> Type { get; }
+    SqlTypeDescriptor ISqlSequenceDeclaration.Descriptor => Type.Descriptor;
     /// <summary>The schema-declared initial value, when specified.</summary>
     public Field<T>? StartWith { get; }
     /// <summary>The schema-declared increment.</summary>

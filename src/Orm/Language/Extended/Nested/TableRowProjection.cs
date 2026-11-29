@@ -6,6 +6,7 @@ namespace Korda.Orm;
 public sealed class SqlTableRow<T>
 {
     private readonly TableLike table;
+    internal TableLike Relation => table;
     private readonly Projection<T> fields;
     private readonly RowExpressionN row;
     internal SqlTableRow(TableLike table, Projection<T> fields)

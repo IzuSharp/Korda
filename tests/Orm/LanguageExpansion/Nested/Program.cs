@@ -88,6 +88,8 @@ File.WriteAllText(Path.Combine(output, "udt-sequence.sql"), "CREATE TEMP TABLE \
     pgWriter.Render(sequence.NextVal().Node) + "; " + pgWriter.Render(sequence.NextVals(two).Node) + ";");
 CollectionCases.Run(output);
 ReferenceCases.Run(output);
+RecordTypeCases.Run();
+SchemaCases.Run();
 TypeCases.Run(output);
 RowCases.Run(output);
 OptionalCases.Run(output);
