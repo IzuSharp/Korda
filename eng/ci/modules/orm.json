@@ -88,9 +88,31 @@
   },
   "orm-language-expansion-tests": {
     "tests": ["tests/Orm/LanguageExpansion/"],
+    "shared_tests": ["eng/ci/modules/orm_language.py"],
     "depends": ["orm-language-expansion", "orm-render", "orm-render-expansion"],
-    "run": ["python3", "tests/Orm/LanguageExpansion/verify.py"],
-    "resources": ["dotnet", "native"]
+    "run": ["python3", "tests/Orm/LanguageExpansion/verify.py", "--catalog-only"],
+    "checks": [
+      "orm.language.aggregates",
+      "orm.language.api",
+      "orm.language.atoms",
+      "orm.language.compounds",
+      "orm.language.ddl",
+      "orm.language.documents",
+      "orm.language.fetch",
+      "orm.language.grouping",
+      "orm.language.insert",
+      "orm.language.joins",
+      "orm.language.lowering",
+      "orm.language.merge",
+      "orm.language.nested",
+      "orm.language.operands",
+      "orm.language.returning",
+      "orm.language.rows",
+      "orm.language.scalar",
+      "orm.language.tables",
+      "orm.language.templates",
+      "orm.language.update"
+    ]
   },
   "orm-postgres-dialect": {
     "sources": ["src/Orm/Dialects/PostgreSql/"],

@@ -21,6 +21,13 @@ def run(*args, env=None):
     subprocess.run(args, cwd=ROOT, check=True, env=env)
 
 
+def verify_operands():
+    with tempfile.TemporaryDirectory(prefix="korda-operand-models-") as output:
+        run("dotnet", "publish", HERE / "Operands/Operands.csproj", "-c", "Release", "-r", "linux-x64",
+            "-p:PublishAot=true", "-p:RestoreLockedMode=true", "-o", output)
+        run(Path(output) / "Korda.Orm.LanguageExpansion.Tests")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--generated-api", action="store_true")
@@ -28,23 +35,27 @@ def main():
                         help="Require completed semantic bindings for every upstream language signature")
     parser.add_argument("--lowerings", action="store_true")
     parser.add_argument("--truth-tables", action="store_true")
+    parser.add_argument("--catalog-only", action="store_true")
+    parser.add_argument("--operands-only", action="store_true")
     args = parser.parse_args()
     if (platform.system(), platform.machine()) != ("Linux", "x86_64"):
         raise SystemExit("Language expansion verification requires Linux x64.")
+    if args.operands_only:
+        verify_operands()
+        return
     states = verify()
     for file, expected in emit().items():
         if file.read_bytes() != expected:
             raise ValueError(f"{file.name} differs from the canonical source catalogue")
     print(f"62 family inventories, {sum(states.values())} source signatures, "
           f"{states['required-planned']} source signatures awaiting full semantics/bindings.", flush=True)
+    if args.catalog_only:
+        return
     only_lowerings = args.lowerings or args.truth_tables
     if not only_lowerings or args.generated_api:
         for verifier in ["verify_rows.py", "verify_atoms.py", "verify_ddl.py", "verify_merge.py", "verify_update_rows.py", "Scalar/verify.py", "verify_aggregates.py", "verify_grouping.py", "Documents/verify.py", "Templates/verify.py", "Nested/verify.py", "Compounds/verify.py", "Insert/verify.py", "verify_returning.py", "Fetch/verify.py", "Joins/verify.py", "Tables/verify.py"]:
             run(sys.executable, HERE / verifier)
-        with tempfile.TemporaryDirectory(prefix="korda-operand-models-") as output:
-            run("dotnet", "publish", HERE / "Operands/Operands.csproj", "-c", "Release", "-r", "linux-x64",
-                "-p:PublishAot=true", "-p:RestoreLockedMode=true", "-o", output)
-            run(Path(output) / "Korda.Orm.LanguageExpansion.Tests")
+        verify_operands()
     with tempfile.TemporaryDirectory(prefix="korda-expansion-") as output:
         run("dotnet", "publish", PROJECT, "-c", "Release", "-r", "linux-x64", "-p:PublishAot=true", "-o", output)
         run(Path(output) / "Korda.Orm.LanguageExpansion.Tests", env={**os.environ, "KORDA_EXPANSION_SQLITE_TABLES": output})

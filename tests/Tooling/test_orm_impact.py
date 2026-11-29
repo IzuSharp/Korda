@@ -51,6 +51,7 @@ class OrmImpactTests(unittest.TestCase):
             "database_plan.py",
             "worker.py",
             "modules/orm.py",
+            "modules/orm_language.py",
             "modules/orm.json",
         ):
             shutil.copyfile(ROOT / "eng/ci" / name, cls.repo / "eng/ci" / name)
@@ -331,13 +332,47 @@ class OrmImpactTests(unittest.TestCase):
         self.assertIn("orm.precompile.coverage", actions(p))
         self.assertTrue({f"orm.precompile.{f}.native" for f in FAMILIES} <= actions(p))
 
-    def test_expansion_consumer_changes_select_only_the_expansion_verifier(self):
-        for path in ["tests/Orm/LanguageExpansion/verify.py", "tests/Orm/LanguageExpansion/Templates/Program.cs"]:
-            with self.subTest(path=path):
-                plan = self.plan(path)
-                self.assertEqual(plan["modules"], ["orm-language-expansion-tests"])
-                self.assertEqual(plan["module_resources"]["orm-language-expansion-tests"], sorted(NATIVE))
-                self.assertFalse(plan["module_packages"] or plan["packages"] or actions(plan))
+    def test_expansion_fixture_and_family_selection(self):
+        plan = self.plan("tests/Orm/LanguageExpansion/Templates/Program.cs")
+        self.assertEqual(plan["modules"], ["orm-language-expansion-tests"])
+        self.assertEqual(actions(plan), {"orm.language.templates"})
+        self.assertEqual(plan["module_resources"]["orm-language-expansion-tests"], [])
+        self.assertEqual(plan["resources"]["orm.language.templates"], sorted(NATIVE))
+        self.assertFalse(plan["module_packages"] or plan["packages"])
+        path = "src/Orm/Language/Catalog/operations/E01.json"
+        plan = self.plan(path, "src/Orm/Language/Extended/Scalar/Sql.E01.cs")
+        self.assertEqual({a for a in actions(plan) if a.startswith("orm.language.")},
+                         {"orm.language.api", "orm.language.scalar"})
+        self.assertIn(path, plan["language_action_reasons"]["orm.language.scalar"])
+        self.no_legacy(plan)
+
+    def test_expansion_profile_only_change_routes_the_actual_operation(self):
+        path = "src/Orm/Language/Catalog/profiles/postgresql-18.json"
+        file = self.repo / path
+        profile = json.loads(file.read_text())
+        next(row for row in profile["Entries"] if row["OperationId"] == "arithmetic.add")["ReasonId"] = "fixture"
+        file.write_text(json.dumps(profile))
+        plan = self.plan(path, "src/Orm/Language/Extended/ExpansionCatalog.cs", "src/Orm/Language/Catalog/catalog.json")
+        self.assertEqual({a for a in actions(plan) if a.startswith("orm.language.")}, {"orm.language.scalar"})
+        self.assertEqual(plan["language_action_reasons"]["orm.language.scalar"], [path])
+        self.assertEqual(plan["resources"]["orm.language.scalar"], sorted(NATIVE))
+
+    def test_expansion_rename_runs_both_fixtures_across_commits(self):
+        source = "tests/Orm/LanguageExpansion/Atoms/Program.cs"
+        target = "tests/Orm/LanguageExpansion/Rows/RenamedCase.cs"
+        git(self.repo, "mv", source, target)
+        self.commit(target)
+        self.commit("tests/Orm/LanguageExpansion/Rows/Program.cs")
+        plan = json.loads(self.output(self.base).stdout)
+        self.assertEqual(actions(plan), {"orm.language.atoms", "orm.language.rows"})
+        self.assertIn(source, plan["language_action_reasons"]["orm.language.atoms"])
+        self.assertIn(target, plan["language_action_reasons"]["orm.language.rows"])
+        self.no_legacy(plan)
+
+    def test_expansion_shared_verifier_runs_every_registered_suite(self):
+        plan = self.plan("tests/Orm/LanguageExpansion/verify.py")
+        self.assertEqual(actions(plan), set(self.spec["orm-language-expansion-tests"]["checks"]))
+        self.assertFalse(plan["module_packages"] or plan["packages"])
 
     def test_execution_leaves_and_host_only_fixtures(self):
         p = self.plan("src/Orm/Execution/Korda.Orm.Execution.csproj")
