@@ -19,7 +19,7 @@ public static partial class DdlModel
     private static DdlBuilder<V, D.Sequence> SequenceCopy<V>(DdlBuilder<V, D.Sequence> b, DefineSequence s, ParameterValues? captured = null)
     {
         var inputs = captured is null ? b.Captured : ParameterValues.MergeCaptured(b.Captured, captured);
-        return new(b.Node with { Actions = [s] }, ModelCaptures.From(inputs, SequenceInputs(s)), sequenceSource: b.SequenceSource);
+        return new(b.Node with { Actions = [s] }, ModelCaptures.From(inputs, SequenceInputs(s)), sourceDeclaration: b.SourceDeclaration);
     }
 
     internal static DdlCommand CompleteAlterSequence(DdlCommandNode node, DefineSequence state, ParameterValues captured)
@@ -44,7 +44,7 @@ public static partial class DdlModel
         ArgumentNullException.ThrowIfNull(type);
         if (type.Descriptor != (b.Node.DeclaredSequenceType ?? SqlTypes.Int64.Descriptor))
             throw DdlOperations.Invalid("The requested type differs from the sequence declaration.");
-        return b.SequenceSource is SqlSequence<T> declared ? declared : Sql.Sequence(b.Node.Name!, type);
+        return b.SourceDeclaration is SqlSequence<T> declared ? declared : Sql.Sequence(b.Node.Name!, type);
     }
 
     /// <summary>Replaces the sequence declaration while retaining the statement's independently selected options.</summary>
@@ -55,7 +55,7 @@ public static partial class DdlModel
         if (command.Verb == DdlVerb.Alter)
             foreach (var field in SequenceInputs(SequenceState(b)))
                 DdlOperations.SequenceOperand(command, SqlSemanticBuilder.RelationalFieldType(field)!, field);
-        return new(command, b.Captured, sequenceSource: sequence);
+        return new(command, b.Captured, sourceDeclaration: sequence);
     }
 
     private static SqlFieldOperand? ReadOption<V>(DdlBuilder<V, D.Sequence> b, SqlNode? node) =>

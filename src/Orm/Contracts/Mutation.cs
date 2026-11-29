@@ -75,8 +75,8 @@ public sealed class DdlCommand : IStatementPart
     internal DdlCommand(DdlCommandNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
 }
 
-// Transient schema declaration for inspecting a sequence builder. Its fields are never statement parameters.
-internal interface IDdlSequenceDeclaration { }
+// Transient source metadata for inspecting a DDL builder. Only active grammar enters DdlCommand.
+internal interface IDdlSourceDeclaration { }
 
 /// <summary>An immutable data-definition builder for a closed verb and object pair.</summary>
 public sealed class DdlBuilder<TVerb, TObject>
@@ -85,8 +85,8 @@ public sealed class DdlBuilder<TVerb, TObject>
     internal ParameterValues Captured { get; }
     // Runtime-only callback of the source's dynamic view-naming overload. Never carried by DdlCommand.
     internal Func<IField, int, SqlName>? ViewOutputName { get; }
-    internal IDdlSequenceDeclaration? SequenceSource { get; }
+    internal IDdlSourceDeclaration? SourceDeclaration { get; }
     internal DdlBuilder(DdlCommandNode node, ParameterValues captured, Func<IField, int, SqlName>? viewOutputName = null,
-        IDdlSequenceDeclaration? sequenceSource = null) =>
-        (Node, Captured, ViewOutputName, SequenceSource) = (node, captured, viewOutputName, sequenceSource);
+        IDdlSourceDeclaration? sourceDeclaration = null) =>
+        (Node, Captured, ViewOutputName, SourceDeclaration) = (node, captured, viewOutputName, sourceDeclaration);
 }

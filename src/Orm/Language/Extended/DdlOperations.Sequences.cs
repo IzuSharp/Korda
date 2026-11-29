@@ -6,7 +6,7 @@ namespace Korda.Orm;
 public static partial class Sql
 {
     private static DdlBuilder<V, D.Sequence> SequenceTarget<V, T>(DdlBuilder<V, D.Sequence> command, SqlSequence<T> target) =>
-        new(command.Node with { DeclaredSequenceType = target.Type.Descriptor }, command.Captured, sequenceSource: target);
+        new(command.Node with { DeclaredSequenceType = target.Type.Descriptor }, command.Captured, sourceDeclaration: target);
 
     /// <summary>Targets the declared sequence and retains the type of its numeric options.</summary>
     public static DdlBuilder<D.Create, D.Sequence> CreateSequence<T>(SqlSequence<T> sequence) =>

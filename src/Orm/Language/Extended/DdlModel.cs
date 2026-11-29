@@ -17,7 +17,7 @@ public enum SqlDependencyMode
 public static partial class DdlModel
 {
     private static DdlBuilder<V, O> Copy<V, O>(DdlBuilder<V, O> b, DdlCommandNode node) =>
-        new(node, b.Captured, b.ViewOutputName, b.SequenceSource);
+        new(node, b.Captured, b.ViewOutputName, b.SourceDeclaration);
 
     private static DdlBuilder<V, O> Target<V, O>(DdlBuilder<V, O> b, SqlName name)
     {
@@ -112,18 +112,18 @@ public static partial class DdlModel
         RenameTarget(b, name);
 
     /// <summary>Gets the optional destination of this type rename.</summary>
-    public static SqlName? GetRenameTo(this DdlBuilder<D.Alter, D.Type> b) => RenameTarget(b);
+    public static SqlName? GetRenameTo(this DdlBuilder<D.Alter, D.Type> b) => AlterTypeOptions(b).RenameTo;
 
     /// <summary>Replaces or clears the destination of this type rename.</summary>
     public static DdlBuilder<D.Alter, D.Type> WithRenameTo(this DdlBuilder<D.Alter, D.Type> b, SqlName? name) =>
-        RenameTarget(b, name);
+        TypeCopy(b, AlterTypeOptions(b) with { RenameTo = name });
 
     /// <summary>Gets the optional destination of this domain rename.</summary>
-    public static SqlName? GetRenameTo(this DdlBuilder<D.Alter, D.Domain> b) => RenameTarget(b);
+    public static SqlName? GetRenameTo(this DdlBuilder<D.Alter, D.Domain> b) => DomainOptions(b).RenameTo;
 
     /// <summary>Replaces or clears the destination of this domain rename.</summary>
     public static DdlBuilder<D.Alter, D.Domain> WithRenameTo(this DdlBuilder<D.Alter, D.Domain> b, SqlName? name) =>
-        RenameTarget(b, name);
+        DomainCopy(b, DomainOptions(b) with { RenameTo = name });
 
     /// <summary>Gets the optional destination of this view rename.</summary>
     public static SqlName? GetRenameTo(this DdlBuilder<D.Alter, D.View> b) => RenameTarget(b);

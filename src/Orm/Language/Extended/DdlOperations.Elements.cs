@@ -50,6 +50,13 @@ public abstract class SqlTableElement
 /// <summary>A declared column with a closed SQL descriptor and structural definition.</summary>
 public sealed class SqlColumnDefinition : SqlTableElement
 {
+    /// <summary>The unqualified declared column name.</summary>
+    public SqlName Name => Column.Name;
+    /// <summary>The SQL descriptor of the declared column.</summary>
+    public SqlTypeDescriptor DataType => Column.Type;
+    /// <summary>The original relation-bound column when the declaration came from a typed field.</summary>
+    public SqlFieldOperand? SourceField => Column.SourceField is { } declaration ? new(declaration, ParameterValues.Empty) : null;
+
     internal override TableElement Definition => new TableColumnElement(Column);
     internal DdlColumn Column { get; }
     internal override ParameterValues Captured { get; }

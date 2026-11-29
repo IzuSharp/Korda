@@ -274,8 +274,11 @@ public static partial class DdlOperations
         FinishRename(b, name);
 
     /// <summary>Applies the To transition.</summary>
-    public static DdlBuilder<D.Alter, D.Domain> To(this DdlBuilder<D.Alter, D.Domain> b, SqlName name) =>
-        FinishRename(b, name);
+    public static DdlBuilder<D.Alter, D.Domain> To(this DdlBuilder<D.Alter, D.Domain> b, SqlName name)
+    {
+        _ = State<PendingDdlSelection>(b.Node);
+        return b.WithRenameConstraintTo(new SqlConstraintReference(name));
+    }
 
     /// <summary>Applies the DropConstraint transition.</summary>
     public static DdlBuilder<D.Alter, D.Table> DropConstraint(this DdlBuilder<D.Alter, D.Table> b, SqlName name) =>

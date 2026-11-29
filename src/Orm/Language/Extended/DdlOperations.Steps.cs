@@ -251,7 +251,7 @@ public static partial class DdlOperations
             nodes.Add(EnumLabel(label));
             captures = ParameterValues.MergeCaptured(captures, label.Captured);
         }
-        return new(b.Node with { Actions = [new DefineEnumExpressions(nodes.ToImmutable())] }, captures);
+        return new(b.Node with { Actions = [new DefineEnumExpressions(nodes.ToImmutable())] }, captures, sourceDeclaration: b.SourceDeclaration);
     }
 
     private static SqlNode EnumLabel(Field<string> label)

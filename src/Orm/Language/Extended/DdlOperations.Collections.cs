@@ -196,7 +196,7 @@ public static partial class DdlOperations
     private static SqlColumnDefinition DeclaredColumn(IField field)
     {
         var column = ColumnNodeOf(field);
-        return new(new(column.Name, column.Type, null, DdlIdentity.Default, DdlGeneration.Default, null), ParameterValues.Empty);
+        return new(new(column.Name, column.Type, null, DdlIdentity.Default, DdlGeneration.Default, null) { SourceField = column }, ParameterValues.Empty);
     }
 
     /// <summary>Adds the supplied constraints in declaration order.</summary>
