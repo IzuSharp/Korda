@@ -15,6 +15,7 @@ internal static class Program
         Require(!RuntimeFeature.IsDynamicCodeSupported, "Expected native execution");
         Descriptors();
         OffsetTimes();
+        DayToSecondIntervals();
         Snapshots();
         Conversions();
         Literals();
@@ -124,6 +125,56 @@ internal static class Program
         var nanoType = SqlTypes.Define(descriptor with { Facets = new(Precision: 9) }, type);
         Require(Bytes(new SqlOffsetTime(0x010203040506L, 0x0102), nanoType) == "0f060504030201000002010000",
             "Little-endian nanoseconds and offset");
+    }
+
+    private static void DayToSecondIntervals()
+    {
+        var type = SqlTypes.DayToSecond;
+        var nullable = SqlTypes.NullableDayToSecond;
+        Require(type.Descriptor.Id.Value == "interval-day-second" && type.Descriptor.Facets.Precision == 6 &&
+            type.Descriptor.ClrType == typeof(TimeSpan) && nullable.Descriptor.ClrType == typeof(TimeSpan?),
+            "Signed day-to-second interval identity");
+        foreach (var invalid in new[] { new TypeFacets(Precision: 8), new TypeFacets(Length: 3), new TypeFacets(Precision: 2, Scale: 1) })
+            Fails("KORM-TYPE-001", () => SqlTypes.Define(type.Descriptor with { Facets = invalid }, type));
+        Fails("KORM-TYPE-001", () => SqlTypes.Define<long>(SqlTypes.Int64.Descriptor with { Id = type.Descriptor.Id }));
+
+        long quantum = TimeSpan.TicksPerSecond;
+        for (int p = 0; p <= 7; p++, quantum /= 10)
+        {
+            var declared = SqlTypes.Define(type.Descriptor with { Facets = new(Precision: p) }, type);
+            foreach (long ticks in new[] { -quantum, 0, quantum })
+            {
+                var value = TimeSpan.FromTicks(ticks);
+                Require(ParameterCapture.Capture(declared, value).Value == value &&
+                    LiteralValue.Create(value, declared) == new TypedLiteral.IntervalValue(value), "Exact signed interval");
+            }
+            if (p < 7)
+            {
+                Fails("KORM-BIND-005", () => ParameterCapture.Capture(declared, TimeSpan.FromTicks(1 - quantum)));
+                Fails("KORM-BIND-005", () => LiteralValue.Create(TimeSpan.FromTicks(quantum - 1), declared));
+            }
+        }
+        var ticksType = SqlTypes.Define(type.Descriptor with { Facets = new(Precision: 7) }, type);
+        Require(ParameterCapture.Capture(ticksType, TimeSpan.MinValue).Value == TimeSpan.MinValue &&
+            ParameterCapture.Capture(ticksType, TimeSpan.MaxValue).Value == TimeSpan.MaxValue, "Full signed tick range");
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(type, TimeSpan.MinValue));
+
+        int copies = 0;
+        var changed = SqlTypes.Define<TimeSpan>(type.Descriptor with { Facets = new() }, value =>
+        {
+            copies++;
+            return value.Add(TimeSpan.FromTicks(1));
+        });
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(changed, TimeSpan.FromTicks(-1)));
+        Require(copies == 0, "Validate input at default microsecond precision before snapshot");
+        Fails("KORM-BIND-005", () => ParameterCapture.Capture(changed, TimeSpan.Zero));
+        Require(copies == 1, "Recheck snapshot precision");
+        Require(ParameterCapture.Capture(nullable, null).Value is null, "Optional duration NULL");
+        static string Bytes<T>(T value, SqlType<T> declared) =>
+            Convert.ToHexStringLower(LiteralValue.CanonicalBytes(LiteralValue.Create(value, declared)));
+        Require(Bytes(TimeSpan.Zero, type) == "0c0000000000000000" &&
+            Bytes(TimeSpan.FromTicks(-1), ticksType) == "0cffffffffffffffff" && Bytes(null, nullable) == "00",
+            "Little-endian tag 12 distinguishes signed ticks, zero and NULL");
     }
 
     private static void Snapshots()
