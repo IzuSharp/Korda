@@ -3623,6 +3623,1145 @@
       ]
     },
     {
+      "OperationId": "scalar.toChar",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "formatMask"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(date, text) -> text; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.toChar",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility StablePerStatement.",
+      "Upstream": "org.jooq.impl.DSL.toChar",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToChar",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToChar",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToCharNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToCharNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToChar",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToChar",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToChar",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToChar",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToCharNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToCharNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToCharNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToCharNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
+      "OperationId": "scalar.toDate",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "formatMask"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(text, text) -> date; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.toDate",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility StablePerStatement.",
+      "Upstream": "org.jooq.impl.DSL.toDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
+      "OperationId": "scalar.toLocalDate",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "formatMask"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(text, text) -> date; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.toLocalDate",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility StablePerStatement.",
+      "Upstream": "org.jooq.impl.DSL.toLocalDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
+      "OperationId": "scalar.toLocalDateTime",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "formatMask"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(text, text) -> timestamp; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.toLocalDateTime",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility StablePerStatement.",
+      "Upstream": "org.jooq.impl.DSL.toLocalDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTimeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTimeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTimeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTimeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
+      "OperationId": "scalar.toTimestamp",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value",
+        "formatMask"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(text, text) -> timestamp; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.toTimestamp",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility StablePerStatement.",
+      "Upstream": "org.jooq.impl.DSL.toTimestamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestamp",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestamp",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestamp",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestamp",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestampNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestampNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestampNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestampNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E05"
+      ]
+    },
+    {
       "OperationId": "scalar.week",
       "FamilyId": "E05",
       "NodeKind": "Function",
@@ -8571,8 +9710,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<String> toChar(Object value, Field<String> formatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toChar",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToChar",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToCharNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8580,8 +9766,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<String> toChar(Field<?> value, Field<String> formatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toChar",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToChar",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToCharNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8589,8 +9822,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<String> toChar(Field<?> value, String formatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toChar",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToChar",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToCharNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8598,8 +9878,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<String> toChar(Field<?> value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toChar",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToChar",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToCharNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8607,8 +9920,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<String> toChar(Object value, String formatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toChar",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToChar",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToCharNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8616,8 +9976,41 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<String> toChar(Object value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toChar",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToChar",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.DateOnly",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToCharNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.DateOnly>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8625,8 +10018,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Date> toDate(String value, String formatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8634,8 +10074,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Date> toDate(Field<String> value, Field<String> formatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8643,8 +10130,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Date> toDate(Field<String> value, String formatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8652,8 +10186,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Date> toDate(String value, Field<String> formatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8661,8 +10242,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDate> toLocalDate(Field<String> value, String format)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toLocalDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8670,8 +10298,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDate> toLocalDate(String value, String format)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toLocalDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8679,8 +10354,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDate> toLocalDate(Field<String> value, Field<String> format)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toLocalDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8688,8 +10410,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDate> toLocalDate(String value, Field<String> format)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toLocalDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDate",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8697,8 +10466,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDateTime> toLocalDateTime(String value, String format)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toLocalDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTimeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8706,8 +10522,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDateTime> toLocalDateTime(String value, Field<String> format)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toLocalDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTimeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8715,8 +10578,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDateTime> toLocalDateTime(Field<String> value, Field<String> format)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toLocalDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTimeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8724,8 +10634,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDateTime> toLocalDateTime(Field<String> value, String format)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toLocalDateTime",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTime",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToLocalDateTimeNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8733,8 +10690,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Timestamp> toTimestamp(Field<String> value, String formatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toTimestamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestamp",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestampNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8742,8 +10746,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Timestamp> toTimestamp(String value, Field<String> formatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toTimestamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestamp",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestampNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8751,8 +10802,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Timestamp> toTimestamp(String value, String formatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toTimestamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestamp",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestampNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8760,8 +10858,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Timestamp> toTimestamp(Field<String> value, Field<String> formatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "scalar.toTimestamp",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestamp",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ToTimestampNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "formatMask",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

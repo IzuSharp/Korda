@@ -150,6 +150,11 @@ internal static class ScalarFunctions
         [FunctionId.Instant] = new(ScalarType.TimestampTz, [ScalarType.TimestampTz], 1, false, SqlVolatility.Immutable),
         [FunctionId.CurrentOffsetTime] = new(ScalarType.OffsetTime, [], 0, false, SqlVolatility.StablePerStatement),
         [FunctionId.OffsetTime] = new(ScalarType.OffsetTime, [ScalarType.OffsetTime], 1, false, SqlVolatility.Immutable),
+        [FunctionId.ToDate] = new(ScalarType.Date, [ScalarType.Text, ScalarType.Text], 2, false, SqlVolatility.StablePerStatement),
+        [FunctionId.ToLocalDate] = new(ScalarType.Date, [ScalarType.Text, ScalarType.Text], 2, false, SqlVolatility.StablePerStatement),
+        [FunctionId.ToTimestamp] = new(ScalarType.Timestamp, [ScalarType.Text, ScalarType.Text], 2, false, SqlVolatility.StablePerStatement),
+        [FunctionId.ToLocalDateTime] = new(ScalarType.Timestamp, [ScalarType.Text, ScalarType.Text], 2, false, SqlVolatility.StablePerStatement),
+        [FunctionId.ToChar] = new(ScalarType.Text, [ScalarType.Date, ScalarType.Text], 1, false, SqlVolatility.StablePerStatement),
     }.ToFrozenDictionary();
 
     internal static ScalarFunctionSignature? Signature(FunctionId operation) => Signatures.GetValueOrDefault(operation);
