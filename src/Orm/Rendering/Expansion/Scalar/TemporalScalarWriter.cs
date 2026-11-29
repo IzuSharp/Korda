@@ -71,6 +71,38 @@ internal static class TemporalScalarWriter
                 }
                 else return false;
                 return true;
+            case FunctionId.Epoch when postgres:
+                Wrap("CAST(EXTRACT(EPOCH FROM CAST(", " AS TIMESTAMP)) AS INTEGER)");
+                return true;
+            case FunctionId.Epoch when sqlite:
+                Text("(WITH epoch_value(n) AS MATERIALIZED (SELECT UNIXEPOCH("); Argument();
+                Text(")) SELECT CASE WHEN n IS NULL OR n BETWEEN -2147483648 AND 2147483647 THEN n ELSE ABS(-9223372036854775808) END FROM epoch_value)");
+                return true;
+            case FunctionId.Microsecond or FunctionId.Millisecond when postgres:
+                string fractionUnit = node.Function == FunctionId.Microsecond ? "MICROSECONDS" : "MILLISECONDS";
+                Wrap("CAST(TRUNC(EXTRACT(" + fractionUnit + " FROM ", ")) AS INTEGER)");
+                return true;
+            case FunctionId.Microsecond when mysql:
+                Wrap("MICROSECOND(", ")");
+                return true;
+            case FunctionId.Timezone or FunctionId.TimezoneHour or FunctionId.TimezoneMinute:
+                string zone = node.Function switch { FunctionId.Timezone => "TIMEZONE", FunctionId.TimezoneHour => "TIMEZONE_HOUR", _ => "TIMEZONE_MINUTE" };
+                string id = node.Function switch { FunctionId.Timezone => "scalar.timezone", FunctionId.TimezoneHour => "scalar.timezoneHour", _ => "scalar.timezoneMinute" };
+                var input = SqlSemanticBuilder.RelationalFieldType(node.Arguments[0]);
+                if (!postgres || writer.Profile.MinimumVersion.Major != 18 || input?.Id.Value != "timetz" || input.Facets.Precision > 6 ||
+                    writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(id, id) is not { State: SqlCapabilityState.Native } zoneRow ||
+                    !zoneRow.RequiredCodecIds.Contains("postgresql.timetz.exact.v1"))
+                    throw OffsetTimeUnavailable(writer.Profile);
+                Wrap("CAST(EXTRACT(" + zone + " FROM ", ") AS INTEGER)");
+                return true;
+            case FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime:
+                string clockId = node.Function == FunctionId.CurrentOffsetDateTime ? "scalar.currentOffsetDateTime" : "scalar.offsetDateTime";
+                if (!postgres || writer.Profile.MinimumVersion.Major != 18 || !writer.Profile.Settings.TryGetValue("TimeZone", out string? timeZone) ||
+                    timeZone != "UTC" || writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(clockId, clockId) is not { State: SqlCapabilityState.Native })
+                    throw new KordaOrmException("KORM-DIALECT-001", "OffsetDateTime", "The UTC-only constructor requires a PostgreSQL UTC session.");
+                if (node.Function == FunctionId.CurrentOffsetDateTime) Text("CURRENT_TIMESTAMP");
+                else Argument();
+                return true;
             case FunctionId.EpochLarge when postgres:
                 Wrap("CAST(EXTRACT(EPOCH FROM CAST(", " AS TIMESTAMP)) AS BIGINT)");
                 return true;
