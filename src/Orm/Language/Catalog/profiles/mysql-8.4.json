@@ -18477,6 +18477,34 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "view.check-option",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "view.access.context",
+        "view.access.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "view.read-only",
+      "AvailabilityId": "default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "view.access.context",
+        "view.access.profile"
+      ],
+      "LoweringRuleId": "view.temptable",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "window.cumeDist",
       "AvailabilityId": "window.cumeDist",
       "State": "Native",

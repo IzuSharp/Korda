@@ -18468,6 +18468,34 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "view.check-option",
+      "AvailabilityId": "default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "view.access.context",
+        "view.access.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "view.check-option.sqlite",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "view.read-only",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "view.access.context",
+        "view.access.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "window.cumeDist",
       "AvailabilityId": "window.cumeDist",
       "State": "Native",

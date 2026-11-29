@@ -6,6 +6,8 @@ import sqlite3
 import subprocess
 import tempfile
 
+from view_cases import sqlite_views, server_views
+
 here = Path(__file__).resolve().parent
 root = here.parents[3]
 expected = {
@@ -21,7 +23,8 @@ def execute(out):
         db.executescript(setup)
         for name, rows in expected.items():
             assert [r[0] for r in db.execute((out / "Sqlite" / (name + ".sql")).read_text())] == rows, name
-    print(f"SQLite {sqlite3.sqlite_version} executed {len(expected)} FETCH cases.")
+    sqlite_views(out / "Sqlite")
+    print(f"SQLite {sqlite3.sqlite_version} executed {len(expected)} FETCH cases and verified view write policies.")
     for family in ["PostgreSql", "MySql", "MariaDb"]:
         client = os.getenv("KORDA_COMPOUND_" + family.upper())
         if client:
@@ -30,7 +33,8 @@ def execute(out):
                 result = subprocess.run(json.loads(client), input=setup + sql + ";\n", text=True, capture_output=True)
                 if result.returncode or [int(v) for v in result.stdout.splitlines()] != rows:
                     raise RuntimeError((family, name, sql, result.stdout, result.stderr))
-            print(f"{family} executed {len(expected)} FETCH cases.")
+            server_views(family, json.loads(client), out / family)
+            print(f"{family} executed {len(expected)} FETCH cases and verified view write policies.")
 
 
 if __name__ == "__main__":

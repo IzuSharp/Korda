@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "0671475e014110aef18b6699e0727a9b440708528f0782eab02befb2e67cf57b";
+    internal const string Hash = "a4584b96de9538374691e18f149c7a29becdc6128ba255f285867c360684e401";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -2663,6 +2663,10 @@ internal static class ExpansionCatalog
             ["mutation.guard", "mutation.scope", "mutation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("update.where-not-exists", "update.structure", SqlCapabilityState.Native,
             ["mutation.guard", "mutation.scope", "mutation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("view.check-option", "default", SqlCapabilityState.Native,
+            ["view.access.context", "view.access.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("view.read-only", "default", SqlCapabilityState.Emulated,
+            ["view.access.context", "view.access.profile"], "view.pg-offset-zero", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("window.cumeDist", "window.cumeDist", SqlCapabilityState.Native,
             ["window.function-arguments"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.definition", "default", SqlCapabilityState.Native,
@@ -5348,6 +5352,10 @@ internal static class ExpansionCatalog
             ["mutation.guard", "mutation.scope", "mutation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("update.where-not-exists", "update.structure", SqlCapabilityState.Native,
             ["mutation.guard", "mutation.scope", "mutation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("view.check-option", "default", SqlCapabilityState.Unsupported,
+            ["view.access.context", "view.access.profile"], null, ExpansionPhase.None, "view.check-option.sqlite", [], CommandTransportRequirement.Any),
+        new("view.read-only", "default", SqlCapabilityState.Native,
+            ["view.access.context", "view.access.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.cumeDist", "window.cumeDist", SqlCapabilityState.Native,
             ["window.function-arguments"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.definition", "default", SqlCapabilityState.Native,
@@ -8038,6 +8046,10 @@ internal static class ExpansionCatalog
             ["mutation.guard", "mutation.scope", "mutation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("update.where-not-exists", "update.structure", SqlCapabilityState.Native,
             ["mutation.guard", "mutation.scope", "mutation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("view.check-option", "default", SqlCapabilityState.Native,
+            ["view.access.context", "view.access.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("view.read-only", "default", SqlCapabilityState.Emulated,
+            ["view.access.context", "view.access.profile"], "view.temptable", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("window.cumeDist", "window.cumeDist", SqlCapabilityState.Native,
             ["window.function-arguments"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.definition", "default", SqlCapabilityState.Native,
@@ -10731,6 +10743,10 @@ internal static class ExpansionCatalog
             ["mutation.guard", "mutation.scope", "mutation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("update.where-not-exists", "update.structure", SqlCapabilityState.Native,
             ["mutation.guard", "mutation.scope", "mutation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("view.check-option", "default", SqlCapabilityState.Native,
+            ["view.access.context", "view.access.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("view.read-only", "default", SqlCapabilityState.Emulated,
+            ["view.access.context", "view.access.profile"], "view.temptable", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("window.cumeDist", "window.cumeDist", SqlCapabilityState.Native,
             ["window.function-arguments"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.definition", "default", SqlCapabilityState.Native,

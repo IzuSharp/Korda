@@ -29,13 +29,13 @@ internal static class SeekLowering
         var order = select.OrderBy.Select(sort => sort with { Expression = Project(sort.Expression) }).ToImmutableArray();
         var keys = seek.Keys.Select(value => QueryExpressions.Children(value).Any() || value is ColumnNode ?
             Project(value) : value).ToImmutableArray();
-        var inner = select with { Projection = items.ToImmutable(), Seek = null, Ctes = [], Limit = null, Offset = null, LimitPercent = false, LimitWithTies = false,
+        var inner = select with { Projection = items.ToImmutable(), Seek = null, Ctes = [], Limit = null, Offset = null, ViewAccess = ViewAccess.Default, LimitPercent = false, LimitWithTies = false,
             OrderBy = select.Distinct.Kind == SelectDistinctKind.On ? select.OrderBy : [] };
         var visible = select.Projection.Select(p => p with { Expression = ExpansionSelect.Column(relation, p) }).ToImmutableArray();
         var derived = new DerivedTableNode(inner, relation, names.Take("__korda_page"));
         return ExpansionSelect.From(derived, visible, Predicate(order, keys)) with
         { OrderBy = order, Ctes = select.Ctes, Limit = select.Limit, Offset = select.Offset,
-            LimitPercent = select.LimitPercent, LimitWithTies = select.LimitWithTies };
+            ViewAccess = select.ViewAccess, LimitPercent = select.LimitPercent, LimitWithTies = select.LimitWithTies };
 
         SqlNode Project(SqlNode value)
         {
