@@ -40,7 +40,17 @@ public sealed class SqlQueries : IReadOnlyList<IStatementPart>
     }
 
     /// <summary>Appends another collection, preserving each command's own captures and row contract.</summary>
-    public SqlQueries Concat(SqlQueries other) => new(Statements.AddRange(other.Statements));
+    public SqlQueries Concat(SqlQueries other)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+        return new(Statements.AddRange(other.Statements));
+    }
+
+    /// <summary>Copies the statement handles into a fresh array in execution order.</summary>
+    public IStatementPart[] Queries() => Statements.ToArray();
+
+    /// <summary>Enumerates the frozen handles in their original order.</summary>
+    public IEnumerable<IStatementPart> QueryStream() => Statements;
 
     /// <summary>Enumerates command handles in their declared order.</summary>
     public IEnumerator<IStatementPart> GetEnumerator() => ((IEnumerable<IStatementPart>)Statements).GetEnumerator();
@@ -51,8 +61,14 @@ public sealed class SqlQueries : IReadOnlyList<IStatementPart>
     {
         var controls = new SqlStatement[Count];
         for (int i = 0; i < Count; i++)
-            controls[i] = Statements[i] as SqlStatement ?? throw new KordaOrmException("KORM-QUERY-002", "Queries.Block",
-                "Every entry of a procedural control block must be a block-compatible statement.") { ExpressionPath = $"Queries[{i}]" };
+            controls[i] = Statements[i] switch
+            {
+                SqlStatement original => original,
+                DdlCommand ddl => Sql.Statement(ddl),
+                Mutation mutation => Sql.Statement(mutation),
+                _ => throw new KordaOrmException("KORM-QUERY-002", "Queries.Block",
+                    "A block entry must be a nonreturning mutation, DDL or control statement.") { ExpressionPath = $"Queries[{i}]" }
+            };
         return Sql.Begin(controls);
     }
 }

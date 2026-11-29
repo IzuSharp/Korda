@@ -8,7 +8,8 @@ internal static class ExpansionLowering
     internal static SqlNode BeforeDialect(SqlNode root, SqlProfile profile, DialectCapabilitySet capabilities)
     {
         Validate(profile, capabilities);
-        var paged = new SeekPass(profile, capabilities).Visit(root);
+        var withChanges = DataChangeDeltaLowering.Apply(root, profile);
+        var paged = new SeekPass(profile, capabilities).Visit(withChanges);
         var selected = new Before(profile, capabilities, paged).Visit(paged);
         var joined = new JoinPass(profile, capabilities).Visit(selected);
         return new AggregatePass(profile, capabilities, ExpansionPhase.BeforeDialect).Visit(joined);

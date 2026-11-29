@@ -74,9 +74,25 @@ internal sealed record ExcludedNode(RelationId Target, SqlName Column,
     SqlTypeDescriptor Type) : SqlNode(NodeKind.Excluded);
 internal sealed record ProjectionItem(SqlNode Expression, string Alias,
     SqlTypeDescriptor Type);
+/// <summary>The requested image of each row affected by a data change.</summary>
+public enum DataChangeImage
+{
+    /// <summary>The row before DELETE or UPDATE.</summary>
+    Old,
+    /// <summary>The row produced by INSERT or UPDATE.</summary>
+    New,
+    /// <summary>The final row after trigger effects have completed.</summary>
+    Final
+}
+internal sealed record DataChangeDeltaNode(CteId Change, RelationId Relation, string Alias, DataChangeImage Image,
+    DmlNode Mutation, ResultShape Shape) : SqlNode(NodeKind.DataChangeDelta);
+
 internal sealed record ReturningProjectionNode(RelationId Target,
     ImmutableArray<ProjectionItem> Items) : SqlNode(NodeKind.ReturningProjection)
 {
+    internal DataChangeImage? Image { get; init; }
+    internal string? ImageAlias { get; init; }
+    internal string? MergeActionAlias { get; init; }
     public ImmutableArray<ProjectionItem> Items { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Items);
 }
 

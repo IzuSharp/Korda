@@ -109,6 +109,7 @@ internal class ExpansionTree
     internal SqlNode Children(SqlNode node) => node switch
     {
         QualifiedAsteriskNode or NoConditionNode => node,
+        DataChangeDeltaNode n => Visit(n.Mutation) is DmlNode body && !ReferenceEquals(body, n.Mutation) ? n with { Mutation = body } : n,
         DefaultNode n => n,
         TryCastNode n => RewriteTryCast(n),
         CollatedNode n => RewriteCollated(n),

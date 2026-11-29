@@ -1,5 +1,8 @@
 namespace Korda.Orm;
 
+/// <summary>A scalar expression or asterisk accepted in a returning projection.</summary>
+public interface IFieldOrAsterisk { }
+
 /// <summary>A SQL field or row expression accepted as a grouping element.</summary>
 public interface IFieldOrRow { }
 
@@ -7,7 +10,7 @@ public interface IFieldOrRow { }
 public interface IGroupField { }
 
 /// <summary>A SQL field whose type remains available in a variable-degree projection.</summary>
-public interface IField : IFieldOrRow, IGroupField
+public interface IField : IFieldOrRow, IGroupField, IFieldOrAsterisk
 {
     /// <summary>The SQL descriptor of the expression.</summary>
     SqlTypeDescriptor TypeDescriptor { get; }

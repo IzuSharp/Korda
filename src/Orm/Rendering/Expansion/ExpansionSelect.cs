@@ -66,6 +66,7 @@ internal sealed class ExpansionNames : ExpansionTree
             case ColumnNode col:
                 foreach (var segment in col.Name.Segments) used.Add(segment);
                 break;
+            case DataChangeDeltaNode t: used.Add(t.Alias); break;
             case TableNode t: used.Add(t.Alias ?? t.Name.Segments[^1]); break;
             case DerivedTableNode t: used.Add(t.Alias); break;
             case CteDefinitionNode t: used.Add(t.Name); break;
