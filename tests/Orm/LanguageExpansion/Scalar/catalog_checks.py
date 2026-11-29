@@ -79,6 +79,34 @@ def generate_consumer(root, target):
             name = op["OperationId"].split(".", 1)[1]
             name = name[0].upper() + name[1:]
             for m in op["CSharpMethods"]:
+                params = m["Parameters"]
+                last = params[-1]["Type"] if params else ""
+                variadic = m["MethodName"] in ("Concat", "ConcatWs") and (
+                    not params or params[-1]["Params"] or last.startswith("System.Collections.Generic.IReadOnlyCollection"))
+                if variadic:
+                    tail = []
+                    roles = ""
+                    if len(params) > 1:
+                        lead, _, is_field = argument(params[0]["Type"], last != "System.Char[]")
+                        tail.append(lead)
+                        roles += "F" if is_field else "V"
+                    if last == "System.Char[]":
+                        tail.append("new char[] { 'a', 'b' }")
+                        roles += "V"
+                    elif last == "System.String[]":
+                        tail.append('new string?[] { "a", "b" }')
+                        roles += "VV"
+                    elif last:
+                        item = 'Sql.Literal((string?)"x", SqlTypes.NullableText)'
+                        array = f"new Field<string?>[] {{ {item}, {item} }}"
+                        if last.startswith("System.Collections.Generic.IReadOnlyCollection"):
+                            array = "(IReadOnlyCollection<Field<string?>>)" + array
+                        tail.append(array)
+                        roles += "FF"
+                    result = "Text" if last == "System.Char[]" else "NullableText"
+                    call = f"Sql.{m['MethodName']}(" + ", ".join(tail) + ")"
+                    source.append(f'        CheckBinding({call}, FunctionId.{name}, "{roles}", SqlTypes.{result}, ref total);')
+                    continue
                 nullable = m["MethodName"].endswith("Nullable")
                 parts = [argument(p["Type"], nullable) for p in m["Parameters"]]
                 if name == "OffsetTime" and m["Parameters"][0]["Type"] == "System.String":

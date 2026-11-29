@@ -37,6 +37,8 @@ def main():
             "sunday": 1, "iso-sunday": 7, "leap-day-number": 60, "iso-week-previous-year": 53, "iso-week-next-year": 1,
             "quarter": 4, "century-boundary": 20, "millennium-boundary": 2, "decade": 202,
             "epoch-negative": -86400, "epoch-large": 4102444800, "last-hour": 23, "last-minute": 59, "last-second": 59,
+            "ws-frozen": "a::b", "ws-null-separator": None, "ws-null-values": "",
+            "empty-concat": None, "concat-many": "a😀b", "concat-only-null": None, "concat-characters": "A😀",
             "digits": "0000000043", "digits-null": None, "digits-min": "2147483648", "length-alias": 3,
             "trim-chars": "inner", "ltrim-chars": "inner..", "rtrim-chars": "..inner",
             "format-date-text": "2000-02-29",
@@ -76,7 +78,9 @@ def main():
                 results[name] = connection.execute("SELECT " + case["sql"], values).fetchone()[0]
             new_uuid = results.pop("new-uuid")
             if str(UUID(new_uuid)) != new_uuid or results != expected:
-                raise AssertionError(f"Scalar execution mismatch: {results!r}")
+                mismatch = {k: (results.get(k), expected.get(k)) for k in results.keys() | expected.keys()
+                            if k not in results or k not in expected or results[k] != expected[k]}
+                raise AssertionError(f"Scalar execution mismatch: {mismatch!r}, UUID: {new_uuid!r}")
         print(f"Validated frozen native scalar output on SQLite {sqlite3.sqlite_version}.", flush=True)
         if use_servers:
             server_checks.verify(server)

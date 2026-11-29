@@ -5,7 +5,7 @@ namespace Korda.Orm;
 
 internal enum ScalarType { Float64, Int32, Int64, Text, Binary, Date, Time, Timestamp, TimestampTz, OffsetTime, Uuid }
 internal sealed record ScalarFunctionSignature(ScalarType Result, ImmutableArray<ScalarType> Inputs,
-    int MinimumArguments, bool MayReturnNull, SqlVolatility Volatility);
+    int MinimumArguments, bool MayReturnNull, SqlVolatility Volatility, bool Variadic = false);
 
 internal static class ScalarFunctions
 {
@@ -102,7 +102,8 @@ internal static class ScalarFunctions
         [FunctionId.Lower] = new(ScalarType.Text, [ScalarType.Text], 1, false, SqlVolatility.Immutable),
         [FunctionId.Upper] = new(ScalarType.Text, [ScalarType.Text], 1, false, SqlVolatility.Immutable),
         [FunctionId.Md5] = new(ScalarType.Text, [ScalarType.Text], 1, false, SqlVolatility.Immutable),
-        [FunctionId.Concat] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text], 2, false, SqlVolatility.Immutable),
+        [FunctionId.Concat] = new(ScalarType.Text, [ScalarType.Text], 0, false, SqlVolatility.Immutable, Variadic: true),
+        [FunctionId.ConcatWs] = new(ScalarType.Text, [ScalarType.Text], 2, false, SqlVolatility.Immutable, Variadic: true),
         [FunctionId.SplitPart] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text, ScalarType.Int32], 3, false, SqlVolatility.Immutable),
         [FunctionId.SubstringIndex] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text, ScalarType.Int32], 3, false, SqlVolatility.Immutable),
         [FunctionId.Position] = new(ScalarType.Int32, [ScalarType.Text, ScalarType.Text, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
@@ -167,6 +168,22 @@ internal static class ScalarFunctions
     private static int CheckedShift(int count) => count is >= 0 and < 32 ? count :
         throw Diagnostics.Range("KORM-QUERY-002", nameof(count), "A 32-bit shift requires an offset from 0 through 31.");
 
+    internal static Field<string?> VariadicText(FunctionId operation, Field<string?>? first, IReadOnlyCollection<string?> values)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        return VariadicText(operation, first, values.Select(v => ExpressionOperand.Capture(v, SqlTypes.NullableText)).ToArray());
+    }
+
+    internal static Field<string?> VariadicText(FunctionId operation, Field<string?>? first, IReadOnlyCollection<Field<string?>> values)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        var fields = new List<IField>(values.Count + (first is null ? 0 : 1));
+        if (first is not null) fields.Add(first);
+        foreach (var field in values)
+            fields.Add(field ?? throw new ArgumentException("A SQL field handle is required.", nameof(values)));
+        return Create(operation, SqlTypes.NullableText, fields.ToArray());
+    }
+
     internal static Field<T> Create<T>(FunctionId operation, SqlType<T> result, params IField[] arguments)
     {
         var values = ParameterValues.Empty;
@@ -214,13 +231,13 @@ internal static partial class SqlSemanticBuilder
     {
         var spec = ScalarFunctions.Signature(operation);
         if (spec is null || types.IsDefault || arguments.IsDefault || arguments.Length != types.Length ||
-            types.Length < spec.MinimumArguments || types.Length > spec.Inputs.Length)
+            types.Length < spec.MinimumArguments || !spec.Variadic && types.Length > spec.Inputs.Length)
             throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "Unknown function or invalid scalar function arity.");
-        bool nullable = spec.MayReturnNull;
+        bool nullable = spec.MayReturnNull || operation == FunctionId.Concat && arguments.IsEmpty;
         for (int i = 0; i < types.Length; ++i)
         {
             var type = types[i];
-            var expected = ScalarFunctions.Descriptor(spec.Inputs[i], type.Nullability == SqlNullability.Nullable);
+            var expected = ScalarFunctions.Descriptor(spec.Inputs[spec.Variadic ? 0 : i], type.Nullability == SqlNullability.Nullable);
             if (operation == FunctionId.OffsetTime && (type.Id != expected.Id || type.ClrIdentity != expected.ClrIdentity ||
                     type.Facets is not { Domain: null, ElementType: null, Scale: null, Length: null } || type.Facets.Precision > 9))
                 throw new KordaOrmException("KORM-TYPE-001", "OffsetTime", "The field requires the portable timetz identity and valid precision.");
@@ -228,11 +245,12 @@ internal static partial class SqlSemanticBuilder
                 type.Facets.Domain is not null || type.Facets.ElementType is not null)
                 throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "A scalar operand has an incompatible SQL type.")
                     { ExpressionPath = $"Arguments[{i}]" };
-            nullable |= type.Nullability == SqlNullability.Nullable;
+            nullable |= (operation != FunctionId.ConcatWs || i == 0) && type.Nullability == SqlNullability.Nullable;
         }
         if (operation is FunctionId.Date or FunctionId.LocalDate or FunctionId.Time or FunctionId.LocalTime
                 or FunctionId.Timestamp or FunctionId.LocalDateTime or FunctionId.Instant && types[0] != result)
             throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "A temporal identity constructor must preserve its operand's exact descriptor.");
+        if (spec.Variadic && result.Nullability == SqlNullability.Nullable) nullable = true;
         var expectedResult = operation == FunctionId.OffsetTime ? types[0] : ScalarFunctions.Descriptor(spec.Result, nullable);
         if (result != expectedResult)
             throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "The declared result differs from the scalar function type rule.");

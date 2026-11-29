@@ -1963,4 +1963,55 @@ public static partial class Sql
     public static Field<int?> LengthNullable(Field<string?> value) =>
         ScalarFunctions.Create(FunctionId.CharLength, SqlTypes.NullableInt32,
             value);
+
+    /// <summary>Creates the empty concatenation, which evaluates to SQL NULL.</summary>
+    public static Field<string?> Concat() =>
+        ScalarFunctions.Create(FunctionId.Concat, SqlTypes.NullableText);
+
+    /// <summary>Concatenates the captured strings in source order, propagating SQL NULL.</summary>
+    public static Field<string?> Concat(params string?[] values) =>
+        ScalarFunctions.VariadicText(FunctionId.Concat, null, values);
+
+    /// <summary>Concatenates the supplied SQL fields in order.</summary>
+    public static Field<string?> Concat(params Field<string?>[] values) =>
+        ScalarFunctions.VariadicText(FunctionId.Concat, null, values);
+
+    /// <summary>Appends a frozen list of string values to the first SQL field.</summary>
+    public static Field<string?> Concat(Field<string?> first, params string?[] values) =>
+        ScalarFunctions.VariadicText(FunctionId.Concat, first ?? throw new ArgumentNullException(nameof(first)), values);
+
+    /// <summary>Appends a frozen list of text fields to the first SQL field.</summary>
+    public static Field<string?> Concat(Field<string?> first, params Field<string?>[] values) =>
+        ScalarFunctions.VariadicText(FunctionId.Concat, first ?? throw new ArgumentNullException(nameof(first)), values);
+
+    /// <summary>Captures the characters as one suffix, preserving UTF-16 surrogate pairs.</summary>
+    public static Field<string> Concat(Field<string> first, params char[] characters)
+    {
+        ArgumentNullException.ThrowIfNull(characters);
+        return Concat(first, new string(characters));
+    }
+
+    /// <summary>Joins non-null strings using the captured separator.</summary>
+    public static Field<string?> ConcatWs(string? separator, params string?[] values) =>
+        ScalarFunctions.VariadicText(FunctionId.ConcatWs, ExpressionOperand.Capture(separator, SqlTypes.NullableText), values);
+
+    /// <summary>Joins non-null fields using the captured separator.</summary>
+    public static Field<string?> ConcatWs(string? separator, params Field<string?>[] values) =>
+        ScalarFunctions.VariadicText(FunctionId.ConcatWs, ExpressionOperand.Capture(separator, SqlTypes.NullableText), values);
+
+    /// <summary>Freezes the ordered field collection for a separated concatenation.</summary>
+    public static Field<string?> ConcatWs(string? separator, IReadOnlyCollection<Field<string?>> values) =>
+        ScalarFunctions.VariadicText(FunctionId.ConcatWs, ExpressionOperand.Capture(separator, SqlTypes.NullableText), values);
+
+    /// <summary>Joins non-null strings using a SQL separator expression.</summary>
+    public static Field<string?> ConcatWs(Field<string?> separator, params string?[] values) =>
+        ScalarFunctions.VariadicText(FunctionId.ConcatWs, separator ?? throw new ArgumentNullException(nameof(separator)), values);
+
+    /// <summary>Joins text fields using a SQL separator expression.</summary>
+    public static Field<string?> ConcatWs(Field<string?> separator, params Field<string?>[] values) =>
+        ScalarFunctions.VariadicText(FunctionId.ConcatWs, separator ?? throw new ArgumentNullException(nameof(separator)), values);
+
+    /// <summary>Freezes the ordered field collection and preserves the separator's captures.</summary>
+    public static Field<string?> ConcatWs(Field<string?> separator, IReadOnlyCollection<Field<string?>> values) =>
+        ScalarFunctions.VariadicText(FunctionId.ConcatWs, separator ?? throw new ArgumentNullException(nameof(separator)), values);
 }
