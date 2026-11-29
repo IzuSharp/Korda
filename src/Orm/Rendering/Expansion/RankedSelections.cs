@@ -1,0 +1,124 @@
+using System.Collections.Immutable;
+
+namespace Korda.Orm;
+
+// DISTINCT ON follows jOOQ 3.21.10 SelectQueryImpl.distinctOnEmulation.
+// QUALIFY is independently implemented from the SQL phase ordering. Its predicate
+// and final projection run above the window block; no commercial rule is used.
+internal static class RankedSelections
+{
+    internal static SelectNode DistinctOn(SelectNode source, SqlProfile profile)
+    {
+        if (source.Distinct.Keys.IsEmpty)
+            throw new KordaOrmException("KORM-QUERY-002", "DistinctOn", "DISTINCT ON requires a key.");
+        var keys = source.Distinct.Keys;
+        var seen = new HashSet<int>();
+        foreach (var order in source.OrderBy)
+        {
+            int i = 0;
+            while (i < keys.Length && !QueryExpressions.Equivalent(keys[i], order.Expression)) i++;
+            if (i < keys.Length) seen.Add(i);
+            else if (seen.Count < keys.Length)
+                throw new KordaOrmException("KORM-QUERY-002", "DistinctOn", "The initial ordering must cover the DISTINCT ON keys.");
+            else break;
+        }
+        if (profile.Family == DatabaseFamily.PostgreSql) return source;
+        RequireMovable(source, profile);
+        foreach (var key in keys.Concat(source.OrderBy.Select(key => key.Expression)))
+            SqlSemanticBuilder.RequireDuplicable(key, "distinct-on.unsafe-ordering", profile);
+
+        var layers = new Layers(source);
+        var window = new WindowNode(keys, source.OrderBy, null);
+        var rank = new OverNode(new FunctionNode(FunctionId.RowNumber, [], ExpansionSelect.Long, null, false),
+            window, null, ExpansionSelect.Long, null);
+        var number = layers.Add(rank, ExpansionSelect.Long, "__korda_rank");
+        var result = layers.Final(layers.InnerId);
+        var inner = layers.Inner();
+        return result with { From = new DerivedTableNode(inner, layers.InnerId, layers.Names.Take("__korda_ranked")),
+            Where = new CompareNode(ComparisonKind.Eq, ExpansionSelect.Column(layers.InnerId, number),
+                new LiteralNode(new TypedLiteral.IntegerValue(1), ExpansionSelect.Long)), Distinct = ExpansionSelect.All };
+    }
+
+    internal static SelectNode Qualify(SelectNode source, SqlProfile profile)
+    {
+        RequireMovable(source, profile);
+        var layers = new Layers(source);
+        var test = layers.Translate(source.Qualify!, layers.InnerId);
+        var predicateRelation = RelationId.Allocate();
+        var outer = layers.Final(predicateRelation);
+        if (layers.Items.Count == 0)
+            layers.Add(ExpansionSelect.Number(1), ExpansionSelect.Int, "__korda_unit");
+        var inner = new DerivedTableNode(layers.Inner(), layers.InnerId, layers.Names.Take("__korda_window"));
+        var predicate = new ProjectionItem(test, layers.Names.Take("__korda_qualify"), ExpansionSelect.Bool);
+        var fields = layers.Items.Select(item => item with { Expression = ExpansionSelect.Column(layers.InnerId, item) })
+            .Append(predicate).ToImmutableArray();
+        var tested = ExpansionSelect.From(inner, fields);
+        return outer with { From = new DerivedTableNode(tested, predicateRelation, layers.Names.Take("__korda_predicate")),
+            Where = new CompareNode(ComparisonKind.IsNotDistinctFrom,
+                ExpansionSelect.Column(predicateRelation, predicate), new TruthNode(true)) };
+    }
+
+    private static void RequireMovable(SelectNode source, SqlProfile profile)
+    {
+        if (source.LockClause is not null) throw ExpansionSelect.Unsupported(profile, "select.lock-through-derived");
+        if (source.Seek is not null) throw ExpansionSelect.Unsupported(profile, "select.seek-through-derived");
+    }
+
+    private sealed class Layers(SelectNode source)
+    {
+        internal readonly ExpansionNames Names = new(source);
+        internal readonly RelationId InnerId = RelationId.Allocate();
+        internal readonly List<ProjectionItem> Items = [];
+        private readonly Dictionary<SqlNode, ProjectionItem> byOccurrence = new(ReferenceEqualityComparer.Instance);
+        private readonly ImmutableHashSet<RelationId> local = ExpansionSelect.Locals(source);
+
+        internal ProjectionItem Add(SqlNode node, SqlTypeDescriptor type, string stem)
+        {
+            if (byOccurrence.TryGetValue(node, out var item)) return item;
+            item = new ProjectionItem(node, Names.Take(stem), type);
+            byOccurrence.Add(node, item);
+            Items.Add(item);
+            return item;
+        }
+
+        internal SqlNode Translate(SqlNode expression, RelationId relation) =>
+            new Lift(this, relation, local, true).Visit(expression);
+
+        internal SelectNode Final(RelationId relation)
+        {
+            var rewriter = new Lift(this, relation, local, true);
+            return ExpansionSelect.From(null, [.. source.Projection.Select(p => p with { Expression = rewriter.Visit(p.Expression) })]) with
+            {
+                Distinct = source.Distinct with { Keys = [.. source.Distinct.Keys.Select(rewriter.Visit)] },
+                OrderBy = [.. source.OrderBy.Select(sort => sort with { Expression = rewriter.Visit(sort.Expression) })],
+                Limit = source.Limit, Offset = source.Offset, Ctes = source.Ctes
+            };
+        }
+
+        internal SelectNode Inner() => source with
+        {
+            Projection = [.. Items], Qualify = null, Distinct = ExpansionSelect.All,
+            OrderBy = [], Limit = null, Offset = null, Ctes = [], LockClause = null
+        };
+
+        private sealed class Lift(Layers layers, RelationId into, ImmutableHashSet<RelationId> locals, bool phase) : ExpansionTree
+        {
+            protected override SqlNode RewriteNode(SqlNode node)
+            {
+                if (node is SelectNode nested)
+                    return new Lift(layers, into, locals.Except(ExpansionSelect.Locals(nested)), false).Children(nested);
+                if (node is SetNode set)
+                    return new Lift(layers, into, locals, false).Children(set);
+                if (node is ColumnNode column && locals.Contains(column.Relation))
+                    return ExpansionSelect.Column(into, layers.Add(column, column.Type, "__korda_column"));
+                if (phase && (QueryExpressions.IsAggregate(node) || QueryExpressions.IsWindow(node)))
+                {
+                    var type = SqlSemanticBuilder.RelationalFieldType(node) ??
+                        throw new KordaOrmException("KORM-QUERY-002", "WindowProjection", "Missing result type.");
+                    return ExpansionSelect.Column(into, layers.Add(node, type, "__korda_value"));
+                }
+                return Children(node);
+            }
+        }
+    }
+}

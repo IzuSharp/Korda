@@ -1,0 +1,51 @@
+"""Check the canonical SQL catalogue, public construction and shared lowering on Linux."""
+import argparse
+import platform
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+from generate_capabilities import emit
+from source_catalog import verify
+
+
+HERE = Path(__file__).resolve().parent
+PROJECT = HERE / "Korda.Orm.LanguageExpansion.Tests.csproj"
+ROOT = HERE.parents[2]
+
+
+def run(*args):
+    subprocess.run(args, cwd=ROOT, check=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--generated-api", action="store_true")
+    parser.add_argument("--all-families", action="store_true",
+                        help="Require completed semantic bindings for every upstream language signature")
+    parser.add_argument("--lowerings", action="store_true")
+    parser.add_argument("--truth-tables", action="store_true")
+    args = parser.parse_args()
+    if (platform.system(), platform.machine()) != ("Linux", "x86_64"):
+        raise SystemExit("Language expansion verification requires Linux x64.")
+    states = verify()
+    for file, expected in emit().items():
+        if file.read_bytes() != expected:
+            raise ValueError(f"{file.name} differs from the canonical source catalogue")
+    print(f"62 family inventories, {sum(states.values())} source signatures, "
+          f"{states['required-planned']} source signatures awaiting full semantics/bindings.", flush=True)
+    only_lowerings = args.lowerings or args.truth_tables
+    if not only_lowerings or args.generated_api:
+        for verifier in ["verify_rows.py", "verify_ddl.py", "verify_merge.py", "Scalar/verify.py", "verify_aggregates.py"]:
+            run(sys.executable, HERE / verifier)
+    with tempfile.TemporaryDirectory(prefix="korda-expansion-") as output:
+        run("dotnet", "publish", PROJECT, "-c", "Release", "-r", "linux-x64", "-p:PublishAot=true", "-o", output)
+        run(Path(output) / "Korda.Orm.LanguageExpansion.Tests")
+    if args.all_families and states["required-planned"]:
+        raise SystemExit(f"Full-language acceptance pending: {states['required-planned']} required source signatures remain.")
+    print("Implemented expansion checks passed.", flush=True)
+
+
+if __name__ == "__main__":
+    main()

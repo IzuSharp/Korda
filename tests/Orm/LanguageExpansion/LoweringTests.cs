@@ -1,0 +1,207 @@
+using System.Collections.Immutable;
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+
+static class LoweringTests
+{
+    private static readonly Table Book = Table.Define(new SqlName(["Book"]));
+    private static readonly Field<int> Id = Book.Column("Id", SqlTypes.Int32);
+    private static readonly Field<int> Author = Book.Column("AuthorId", SqlTypes.Int32);
+    private static readonly Field<int> Price = Book.Column("Price", SqlTypes.Int32);
+    private static readonly Table AuthorTable = Table.Define(new SqlName(["Author"]));
+    private static readonly Field<int> AuthorId = AuthorTable.Column("Id", SqlTypes.Int32);
+    private static readonly SqlProfile Sqlite = Profile(DatabaseFamily.Sqlite);
+    private static readonly SqlProfile Pg = Profile(DatabaseFamily.PostgreSql);
+    private static readonly SqlProfile Maria = Profile(DatabaseFamily.MariaDb);
+
+    private static SqlProfile Profile(DatabaseFamily family)
+    {
+        var settings = new Dictionary<string, string> { ["rules_version"] = "0.3.0", ["max_parameters"] = "65535" };
+        if (family == DatabaseFamily.PostgreSql) settings["standard_conforming_strings"] = "on";
+        if (family == DatabaseFamily.Sqlite)
+        {
+            settings["max_parameters"] = "32766";
+            settings["json"] = "required";
+            settings["returning"] = "required";
+            settings["double_quoted_string_literals"] = "disallowed";
+        }
+        if (family == DatabaseFamily.MariaDb)
+        {
+            settings["command_transport"] = "mysqlconnector.text";
+            settings["character_set_connection"] = "utf8mb4";
+            settings["time_zone"] = "+00:00";
+            settings["lower_case_table_names"] = "0";
+            foreach (var name in new[] {"NO_BACKSLASH_ESCAPES", "ONLY_FULL_GROUP_BY", "STRICT_TRANS_TABLES"}) settings[name] = "on";
+            foreach (var name in new[] {"HIGH_NOT_PRECEDENCE", "EMPTY_STRING_IS_NULL", "SIMULTANEOUS_ASSIGNMENT", "ORACLE"}) settings[name] = "off";
+        }
+        var (min,max) = family switch
+        {
+            DatabaseFamily.Sqlite => (new Version(3,45), new Version(4,0)),
+            DatabaseFamily.MariaDb => (new Version(11,8), new Version(11,9)),
+            _ => (new Version(18,0), new Version(19,0))
+        };
+        return new(family, min, max, family == DatabaseFamily.PostgreSql ? PlaceholderStyle.Numbered : PlaceholderStyle.Named,
+            settings.ToImmutableDictionary());
+    }
+
+    static void Main()
+    {
+        Expect(!RuntimeFeature.IsDynamicCodeSupported, "Native AOT is required.");
+        WindowAndDistinct();
+        JoinsAndLocks();
+        Quantifiers();
+        ProfileAndStages();
+        Console.WriteLine("Native SQL expansion checks passed.");
+    }
+
+    static void Expect(bool test, string description)
+    {
+        if (!test) throw new Exception(description);
+    }
+
+    static void Reject(Action act, string code)
+    {
+        try { act(); }
+        catch (KordaOrmException e) when (e.Code == code) { return; }
+        throw new Exception($"Expected {code}");
+    }
+
+    static SqlNode Before(SqlNode node, SqlProfile profile) => ExpansionLowering.BeforeDialect(node, profile, ExpansionCatalog.Describe(profile));
+
+    static void WindowAndDistinct()
+    {
+        var rank = Sql.RowNumber().Over(Sql.Window().PartitionBy(Author).OrderBy(Price.Desc(), Id.Asc()));
+        var bound = Sql.Value(2L, SqlTypes.Int64);
+        var query = Sql.Select(Id.As("__korda_qualify")).From(Book).Qualify(rank.Le(bound))
+            .DistinctOn(Author).OrderBy(Author.Asc(), Price.Desc(), Id.Asc()).Limit(2);
+        QueryValidator.Validate(query.Node);
+        var outer = (SelectNode)Before(query.Node, Sqlite);
+        QueryValidator.Validate(outer);
+        Expect(outer.Projection.Length == 1 && outer.Projection[0].Alias == "__korda_qualify" && outer.Limit is not null,
+            "Hidden ranking/ordering expressions must stay outside the visible projection and query tail.");
+        var ranked = (SelectNode)((DerivedTableNode)outer.From!).Query;
+        Expect(outer.Where is CompareNode { Comparison: ComparisonKind.Eq } && ranked.Limit is null &&
+            ranked.Projection.Any(p => p.Expression is OverNode), "DISTINCT ON must rank the QUALIFY-filtered input.");
+        Expect(ranked.Where is CompareNode { Comparison: ComparisonKind.IsNotDistinctFrom }, "QUALIFY must precede ranking.");
+        var predicate = (SelectNode)((DerivedTableNode)ranked.From!).Query;
+        var p = predicate.Projection.Single(i => i.Expression is CompareNode);
+        Expect(p.Alias != "__korda_qualify", "Generated aliases must avoid colliding with visible aliases.");
+        var phase = (SelectNode)((DerivedTableNode)predicate.From!).Query;
+        Expect(phase.Projection.Any(i => i.Expression == rank.Node) && phase.Qualify is null && phase.OrderBy.IsEmpty,
+            "The source window is evaluated in its original SELECT block.");
+        var nativeDistinct = (SelectNode)Before(query.Node, Pg);
+        Expect(nativeDistinct.Distinct.Kind == SelectDistinctKind.On, "Native PostgreSQL DISTINCT ON was lost.");
+        var locked = ((SelectNode)query.Node) with { LockClause = new(LockStrength.Share, [], LockWait.Wait) };
+        Reject(() => Before(locked, Sqlite), "KORM-DIALECT-001");
+    }
+
+    static void JoinsAndLocks()
+    {
+        var filter = AuthorId.Eq(Author);
+        var anti = Sql.Select(AuthorId).From(AuthorTable).Join(Book, filter, JoinKind.LeftAnti);
+        var outer = (SelectNode)Before(anti.Node, Sqlite);
+        Expect(outer.Joins.IsEmpty && outer.Where is NotNode { Expression: ExistsNode e } &&
+            ((SelectNode)e.Query).Where == filter.Node, "An anti join must preserve left multiplicity and its correlation.");
+        QueryValidator.Validate(outer);
+        var other = Book.As("second");
+        var chain = anti.Join(other, AuthorId.Eq(other.Column("AuthorId", SqlTypes.Int32)), JoinKind.Right);
+        var barrier = (SelectNode)Before(chain.Node, Sqlite);
+        Expect(barrier.From is DerivedTableNode { Query: SelectNode { Where: NotNode } } && barrier.Where is null &&
+            barrier.Joins.Single().JoinKind == JoinKind.Right, "The anti filter moved across a preserving outer join.");
+        QueryValidator.Validate(barrier);
+
+        var locked = Sql.Select(Id).From(Book).ForKeyShareOfFields(Id, Price, Id).WaitFor(0).WaitFor(0);
+        var spec = ((SelectNode)locked.Node).LockClause!;
+        Expect(spec.Strength == LockStrength.KeyShare && spec.Of.SequenceEqual([Book.Id]) && spec.WaitSeconds == 0,
+            "Field targets must deduplicate relation identities in first occurrence order.");
+        Reject(() => locked.WaitFor(1), "KORM-QUERY-002");
+        Reject(() => Sql.Select(Id).From(Book).ForUpdateOfFields(AuthorId), "KORM-QUERY-002");
+        Reject(() => Sql.Select(Id).From(Book).ForShareOfFields(), "KORM-QUERY-002");
+        var pg = new LockWriter(Pg);
+        ExpansionSqlWriter.WriteLock((SelectNode)locked.ForKeyShareOfFields(Id).SkipLocked().Node, pg);
+        Expect(pg.Text == " FOR KEY SHARE OF \"Book\" SKIP LOCKED", "Key-share lock/targets/skip syntax changed.");
+        var wait = Sql.Select(Id).From(Book).ForShare().WaitFor(0);
+        var maria = new LockWriter(Maria);
+        ExpansionSqlWriter.WriteLock((SelectNode)wait.Node, maria);
+        Expect(maria.Text == " LOCK IN SHARE MODE WAIT 0", "MariaDB bounded shared lock grammar changed.");
+        Reject(() => ExpansionSqlWriter.WriteLock((SelectNode)wait.Node, new LockWriter(Pg)), "KORM-DIALECT-001");
+        var left = Sql.Select(AuthorId).From(AuthorTable).Join(Book, filter, JoinKind.Left).ForUpdate(Book);
+        Reject(() => ExpansionSqlWriter.WriteLock((SelectNode)left.Node, new LockWriter(Pg)), "KORM-DIALECT-001");
+    }
+
+    static void Quantifiers()
+    {
+        var right = Sql.Select(Price).From(Book);
+        var predicate = AuthorId.Gt(Sql.Any(right));
+        var scalar = (ScalarSubqueryNode)Before(predicate.Node, Sqlite);
+        var select = (SelectNode)scalar.Query;
+        var relation = (DerivedTableNode)select.From!;
+        var compare = (SelectNode)relation.Query;
+        Expect(compare.Projection.Single().Expression is CompareNode { Comparison: ComparisonKind.Gt } &&
+            compare.From is DerivedTableNode d && ReferenceEquals(right.Node, d.Query),
+            "Quantification must use one RHS and one comparison stream.");
+        foreach (bool any in new[] { true,false })
+        {
+            var test = any ? AuthorId.Gt(Sql.Any(right)) : AuthorId.Gt(Sql.All(right));
+            var reduced = (SelectNode)((ScalarSubqueryNode)Before(test.Node, Sqlite)).Query;
+            foreach (bool?[] cases in new bool?[][] { [], [true], [false], [null], [true,null], [false,null], [true,false,null] })
+            {
+                bool? want = cases.Contains(any) ? any : cases.Contains(null) ? null : !any;
+                object? actual = Eval(reduced.Projection[0].Expression, cases, null);
+                Expect(Equals(actual, want), "ANY/ALL lost UNKNOWN or the empty-set identity.");
+            }
+        }
+        var simple = right.Where(Author.Eq(AuthorId));
+        var mariadb = (SelectNode)((ScalarSubqueryNode)Before(AuthorId.Eq(Sql.All(simple)).Node, Maria)).Query;
+        Expect(mariadb.From is TableNode && mariadb.Where is CompareNode, "MariaDB correlation must remain in the aggregate SELECT.");
+        Reject(() => Before(AuthorId.Eq(Sql.All(simple.Limit(1))).Node, Maria), "KORM-DIALECT-001");
+    }
+
+    // Evaluate only the scalar aggregation generated by quantified reduction
+    // over a supplied stream of SQL comparison results (true/false/unknown).
+    static object? Eval(SqlNode node, bool?[] stream, bool? cell) => node switch
+    {
+        ColumnNode => cell,
+        LiteralNode { Value: TypedLiteral.BooleanValue b } => b.Value,
+        LiteralNode { Value: TypedLiteral.IntegerValue i } => i.Value,
+        LiteralNode { Value: TypedLiteral.NullValue } => null,
+        NotNode n => !(bool?)Eval(n.Expression, stream, cell),
+        CompareNode c => Equals(Eval(c.Left, stream, cell), Eval(c.Right, stream, cell)),
+        CaseNode c => Eval(c.Branches.FirstOrDefault(b => Eval(b.Test, stream, cell) is true)?.Result ?? c.Else!, stream, cell),
+        FunctionNode { Function: FunctionId.Coalesce } f => f.Arguments.Select(a => Eval(a, stream, cell)).FirstOrDefault(v => v is not null),
+        FunctionNode { Function: FunctionId.Max } f => stream.Select(c => (long?)Eval(f.Arguments.Single(), stream, c)).Max(),
+        _ => throw new Exception($"Unexpected generated scalar {node.Kind}")
+    };
+
+    static void ProfileAndStages()
+    {
+        var caps = ExpansionCatalog.Describe(Sqlite);
+        Reject(() => ExpansionLowering.AfterDialect(new TruthNode(true), Pg, caps), "KORM-DIALECT-001");
+        Reject(() => ExpansionLowering.BeforeDialect(new TruthNode(true), Sqlite, caps with { CatalogHash = "0" }), "KORM-DIALECT-001");
+        var changed = caps.Entries.Select(row => row.OperationId == "comparison.quantified" ?
+            row with { State = SqlCapabilityState.Native, Phase = ExpansionPhase.None, LoweringRuleId = null } : row).ToImmutableArray();
+        var wrong = new DialectCapabilitySet(caps.CatalogHash, caps.RulesVersion, Sqlite, changed);
+        Reject(() => ExpansionLowering.BeforeDialect(new TruthNode(true), Sqlite, wrong), "KORM-DIALECT-001");
+        Reject(() => ExpansionCatalog.Describe(Maria with { Settings = Maria.Settings.Remove("command_transport") }), "KORM-DIALECT-001");
+        var filtered = new AggregateCallNode(AggregateId.Count, [], false, new TruthNode(false), [], SqlTypes.Int64.Descriptor, null);
+        var lower = ExpansionLowering.BeforeDialect(filtered, Maria, ExpansionCatalog.Describe(Maria));
+        Expect(lower is AggregateCallNode { Filter: null, Arguments.Length: 1 } a && a.Arguments[0] is CaseNode,
+            "MySQL-family FILTER must lower to an operand CASE.");
+        var post = ExpansionLowering.AfterDialect(filtered, Maria, ExpansionCatalog.Describe(Maria));
+        Expect(post is AggregateCallNode { Filter: null }, "A dialect-emitted FILTER did not reach the finite after-pass.");
+        Expect(ReferenceEquals(ExpansionLowering.AfterDialect(post, Maria, ExpansionCatalog.Describe(Maria)),post),
+            "A completed post-dialect expansion was applied again.");
+    }
+
+    private sealed class LockWriter(SqlProfile profile) : ISqlWriter
+    {
+        private readonly System.Text.StringBuilder buffer = new();
+        public SqlProfile Profile => profile;
+        internal string Text => buffer.ToString();
+        public void Write(string sql) => buffer.Append(sql);
+        public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
+        public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint) => throw new InvalidOperationException("WAIT cannot allocate a parameter.");
+        public void Visit(SqlNode child, int precedence) => throw new InvalidOperationException();
+        public void VisitCore(SqlNode child, int precedence) => throw new InvalidOperationException();
+    }
+}

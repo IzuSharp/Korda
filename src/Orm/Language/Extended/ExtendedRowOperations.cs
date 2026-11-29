@@ -13,7 +13,7 @@ public static partial class Sql
 }
 
 /// <summary>Predicates for SQL rows whose component count is known at construction time.</summary>
-public static class ExtendedRowOperations
+public static partial class ExtendedRowOperations
 {
     /// <summary>Tests SQL row equality.</summary>
     public static Condition Eq(this RowExpressionN left, RowExpressionN right) =>

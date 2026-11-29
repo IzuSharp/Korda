@@ -1,7 +1,39 @@
 {
   "FormatVersion": 1,
   "FamilyId": "Q02",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "join.membership",
+      "Upstream": "impl.JoinTable.accept (left semi/anti)",
+      "CSharpMethods": [],
+      "ArgumentBindings": [
+        "left",
+        "right",
+        "on"
+      ],
+      "SemanticConstructor": {
+        "NodeKind": "Join",
+        "RecipeId": "join.membership",
+        "ResultRule": "Preserve left multiplicity and return no right-side columns"
+      },
+      "Renderer": {
+        "LoweringRuleId": "join.correlated-exists"
+      },
+      "ValuePolicy": {
+        "Captures": "existing-slots",
+        "SqlEffects": "derived-from-operands"
+      },
+      "Acceptance": {
+        "Positive": [
+          "LANGX-06"
+        ],
+        "Negative": [
+          "LANGX-06"
+        ]
+      },
+      "Disposition": "required-planned"
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.DivideByOnConditionStep.and.02a2689f794552fd4031765d",

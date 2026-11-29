@@ -1,7 +1,39 @@
 {
   "FormatVersion": 1,
   "FamilyId": "A05",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "comparison.quantified",
+      "Upstream": "impl.RowSubqueryCondition.emulationUsingExists (reference); independent nullable reduction",
+      "CSharpMethods": [],
+      "ArgumentBindings": [
+        "left",
+        "right",
+        "quantifier"
+      ],
+      "SemanticConstructor": {
+        "NodeKind": "QuantifiedComparison",
+        "RecipeId": "comparison.quantified",
+        "ResultRule": "Three-valued ANY/ALL, with false/true on the empty input respectively"
+      },
+      "Renderer": {
+        "LoweringRuleId": "quantifier.indicators"
+      },
+      "ValuePolicy": {
+        "Captures": "existing-slots",
+        "SqlEffects": "derived-from-operands"
+      },
+      "Acceptance": {
+        "Positive": [
+          "LANGX-06"
+        ],
+        "Negative": [
+          "LANGX-06"
+        ]
+      },
+      "Disposition": "required-planned"
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.BetweenAndStep.and.451c71fe346aef41b8bcb436",

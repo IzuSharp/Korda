@@ -1,7 +1,39 @@
 {
   "FormatVersion": 1,
   "FamilyId": "E00",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "aggregate.filter",
+      "Upstream": "impl.AbstractAggregateFunction.acceptArguments3",
+      "CSharpMethods": [],
+      "ArgumentBindings": [
+        "arguments",
+        "filter",
+        "withinGroup"
+      ],
+      "SemanticConstructor": {
+        "NodeKind": "AggregateCall",
+        "RecipeId": "aggregate.filter",
+        "ResultRule": "Keep the aggregate result descriptor and empty-set/NULL policy"
+      },
+      "Renderer": {
+        "LoweringRuleId": "aggregate.filter.case"
+      },
+      "ValuePolicy": {
+        "Captures": "existing-slots",
+        "SqlEffects": "derived-from-operands"
+      },
+      "Acceptance": {
+        "Positive": [
+          "LANGX-03"
+        ],
+        "Negative": [
+          "LANGX-03"
+        ]
+      },
+      "Disposition": "required-planned"
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.AggregateFilterStep.filterWhere.0b30eaa0a7e0355193d2f9cd",

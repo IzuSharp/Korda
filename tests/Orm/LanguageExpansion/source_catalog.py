@@ -80,6 +80,16 @@ def verify(root=ROOT):
             keys(data, "FormatVersion", "RuleSetId", "ProfileDomain", "Entries")
             require(data["RuleSetId"] == path.stem, f"Misplaced capability profile {path}")
             keys(data["ProfileDomain"], "Family", "MinimumVersion", "MaximumExclusive", "Placeholders", "RequiredSettings")
+            for row in data["Entries"]:
+                keys(row, "OperationId", "AvailabilityId", "State", "ValidatorIds", "LoweringRuleId",
+                     "Phase", "ReasonId", "RequiredCodecIds", "Transport")
+                state, phase = row["State"], row["Phase"]
+                require(state in {"Native", "Emulated", "Unsupported", "Unimplemented"} and
+                        row["Transport"] in {"Any", "MySqlConnectorText"}, f"Invalid capability in {path}")
+                require((state == "Emulated" and phase in {"BeforeDialect", "Dialect", "AfterDialect"} and
+                         row["LoweringRuleId"]) or (state != "Emulated" and phase == "None" and
+                         row["LoweringRuleId"] is None), f"Invalid lowering state in {path}")
+                require(state != "Unsupported" or row["ReasonId"], f"Missing capability restriction in {path}")
             pairs = [(r["OperationId"], r["AvailabilityId"]) for r in data["Entries"]]
             require(pairs == sorted(set(pairs)), f"Invalid capability order or duplicate in {path}")
             require(all(op in operations for op, _ in pairs), f"Unknown capability operation in {path}")

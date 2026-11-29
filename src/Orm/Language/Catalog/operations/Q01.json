@@ -1,7 +1,70 @@
 {
   "FormatVersion": 1,
   "FamilyId": "Q01",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "query.distinct-on",
+      "Upstream": "impl.SelectQueryImpl.distinctOnEmulation",
+      "CSharpMethods": [],
+      "ArgumentBindings": [
+        "keys",
+        "selectionOrder",
+        "visibleProjection"
+      ],
+      "SemanticConstructor": {
+        "NodeKind": "SELECT",
+        "RecipeId": "select.distinct-on",
+        "ResultRule": "One row per key, preserving the visible projection and final sort/pagination"
+      },
+      "Renderer": {
+        "LoweringRuleId": "distinct-on.row-number"
+      },
+      "ValuePolicy": {
+        "Captures": "existing-slots",
+        "SqlEffects": "derived-from-operands"
+      },
+      "Acceptance": {
+        "Positive": [
+          "LANGX-05"
+        ],
+        "Negative": [
+          "LANGX-05"
+        ]
+      },
+      "Disposition": "required-planned"
+    },
+    {
+      "OperationId": "query.qualify",
+      "Upstream": "impl.SelectQueryImpl.transformQualify (commercial-gated); independent Korda lowering",
+      "CSharpMethods": [],
+      "ArgumentBindings": [
+        "input",
+        "condition",
+        "visibleProjection"
+      ],
+      "SemanticConstructor": {
+        "NodeKind": "SELECT",
+        "RecipeId": "select.qualify",
+        "ResultRule": "Apply a nullable condition after windows and before DISTINCT and query tails"
+      },
+      "Renderer": {
+        "LoweringRuleId": "qualify.window-filter"
+      },
+      "ValuePolicy": {
+        "Captures": "existing-slots",
+        "SqlEffects": "derived-from-operands"
+      },
+      "Acceptance": {
+        "Positive": [
+          "LANGX-05"
+        ],
+        "Negative": [
+          "LANGX-05"
+        ]
+      },
+      "Disposition": "required-planned"
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.DSLContext.select.00eb8118da67861eedda71f4",

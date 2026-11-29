@@ -1,0 +1,84 @@
+namespace Korda.Orm;
+
+// Additive dispatch for the common renderer. All operands and parameter markers
+// continue through the active ISqlWriter so numbering follows the final SQL.
+internal static class ExpansionSqlWriter
+{
+    internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence)
+    {
+        if (node is MergeNode merge)
+        {
+            MergeRenderer.Write(merge, writer);
+            return true;
+        }
+        if (node is FunctionNode function && ScalarFunctionWriter.TryWrite(function, writer)) return true;
+        return AggregateSqlWriter.TryWrite(node, writer);
+    }
+
+    // The SELECT writer appends this tail to the owning query block.
+    internal static void WriteLock(SelectNode select, ISqlWriter writer)
+    {
+        if (select.LockClause is not { } clause) return;
+        var profile = writer.Profile;
+        if (profile.Family == DatabaseFamily.Sqlite) throw ExpansionSelect.Unsupported(profile, "lock.sqlite");
+        bool pg = profile.Family == DatabaseFamily.PostgreSql;
+        bool maria = profile.Family == DatabaseFamily.MariaDb;
+        if (!pg && clause.Strength is LockStrength.NoKeyUpdate or LockStrength.KeyShare)
+            throw ExpansionSelect.Unsupported(profile, "lock.strength");
+        if (maria && !clause.Of.IsEmpty) throw ExpansionSelect.Unsupported(profile, "lock.of");
+        if (!maria && clause.Wait == LockWait.WaitFor)
+            throw ExpansionSelect.Unsupported(profile, "lock.wait.multiple-statements");
+        if ((clause.Wait == LockWait.WaitFor) != clause.WaitSeconds.HasValue || clause.WaitSeconds is < 0)
+            throw new KordaOrmException("KORM-QUERY-002", "Lock", "WAIT seconds are inconsistent with the lock mode.");
+        var tables = new Dictionary<RelationId, TableNode>();
+        var nullable = new HashSet<RelationId>();
+        if (select.From is TableNode first) tables.Add(first.Relation, first);
+        foreach (var join in select.Joins)
+        {
+            if (join.JoinKind is JoinKind.Right or JoinKind.NaturalRight or JoinKind.Full or JoinKind.NaturalFull)
+                nullable.UnionWith(tables.Keys);
+            if (join.Right is not TableNode table || join.JoinKind is JoinKind.LeftSemi or JoinKind.LeftAnti) continue;
+            tables.Add(table.Relation, table);
+            if (join.JoinKind is JoinKind.Left or JoinKind.LateralLeft or JoinKind.NaturalLeft or JoinKind.Full or JoinKind.NaturalFull)
+                nullable.Add(table.Relation);
+        }
+        if (clause.Of.Any(id => !tables.ContainsKey(id)))
+            throw new KordaOrmException("KORM-SCOPE-001", "Lock.Of", "The OF table must be physical and local to the locked query.");
+        if (pg)
+        {
+            if (select.Distinct.Kind != SelectDistinctKind.All || !select.GroupBy.IsEmpty || select.Having is not null ||
+                QueryExpressions.Children(select).Any(n => QueryExpressions.ContainsAggregate(n) || QueryExpressions.ContainsWindow(n)))
+                throw ExpansionSelect.Unsupported(profile, "lock.grouped-or-windowed-select");
+            if ((clause.Of.IsEmpty && nullable.Count != 0) || clause.Of.Any(nullable.Contains))
+                throw ExpansionSelect.Unsupported(profile, "lock.nullable-side");
+        }
+
+        writer.Write(clause.Strength switch
+        {
+            LockStrength.Update => " FOR UPDATE",
+            LockStrength.Share when maria => " LOCK IN SHARE MODE",
+            LockStrength.Share => " FOR SHARE",
+            LockStrength.NoKeyUpdate => " FOR NO KEY UPDATE",
+            LockStrength.KeyShare => " FOR KEY SHARE",
+            _ => throw ExpansionSelect.Unsupported(profile, "lock.strength")
+        });
+        if (!clause.Of.IsEmpty)
+        {
+            writer.Write(" OF ");
+            for (int i = 0; i < clause.Of.Length; i++)
+            {
+                if (i > 0) writer.Write(", ");
+                var table = tables[clause.Of[i]];
+                writer.Write(writer.Quote(new SqlName([table.Alias ?? table.Name.Segments[^1]])));
+            }
+        }
+        writer.Write(clause.Wait switch
+        {
+            LockWait.Wait => "",
+            LockWait.NoWait => " NOWAIT",
+            LockWait.SkipLocked => " SKIP LOCKED",
+            LockWait.WaitFor => " WAIT " + clause.WaitSeconds!.Value.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            _ => throw ExpansionSelect.Unsupported(profile, "lock.wait")
+        });
+    }
+}
