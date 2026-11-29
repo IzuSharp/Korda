@@ -9,7 +9,7 @@ internal static class ExpansionLowering
     {
         Validate(profile, capabilities);
         var paged = new SeekPass(profile, capabilities).Visit(root);
-        var selected = new Before(profile, capabilities).Visit(paged);
+        var selected = new Before(profile, capabilities, paged).Visit(paged);
         var joined = new JoinPass(profile, capabilities).Visit(selected);
         return new AggregatePass(profile, capabilities, ExpansionPhase.BeforeDialect).Visit(joined);
     }
@@ -70,11 +70,26 @@ internal static class ExpansionLowering
         }
     }
 
-    private sealed class Before(SqlProfile profile, DialectCapabilitySet capabilities) : ExpansionTree
+    private sealed class Before(SqlProfile profile, DialectCapabilitySet capabilities, SqlNode root) : ExpansionTree
     {
+        private ExpansionNames? names;
         protected override SqlNode RewriteNode(SqlNode node)
         {
             var result = Children(node);
+            if (result is FunctionNode function)
+            {
+                var operation = function.Function switch
+                {
+                    FunctionId.ArrayMap => "array.map",
+                    FunctionId.ArrayFilter => "array.filter",
+                    FunctionId.ArrayAllMatch => "array.all-match",
+                    FunctionId.ArrayAnyMatch => "array.any-match",
+                    FunctionId.ArrayNoneMatch => "array.none-match",
+                    _ => null
+                };
+                if (operation is not null && Emulated(capabilities, operation, "default", "array.ordered-unnest", ExpansionPhase.BeforeDialect))
+                    return ArrayLambdaLowering.Lower(function, names ??= new ExpansionNames(root), profile);
+            }
             if (result is QuantifiedComparisonNode { Source: ComparisonSource.Query } quantifier &&
                 Emulated(capabilities, quantifier.Left is RowValueNode ? "row.quantified" : "comparison.quantified", "subquery", "quantifier.indicators", ExpansionPhase.BeforeDialect))
                 return QuantifiedComparisons.Lower(quantifier, profile);

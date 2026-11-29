@@ -52,7 +52,7 @@ def activate(repo):
         ["python3", "tests/Orm/LanguageExpansion/verify.py", "--lowerings", "--truth-tables"],
         HOST,
     )
-    run("language-expansion-tests", ["python3", "tests/Orm/LanguageExpansion/verify.py"], HOST)
+    run("language-expansion-tests", ["python3", "tests/Orm/LanguageExpansion/verify.py"])
     run("precompile-emit", ["python3", "tests/Orm/Precompile/Emission/verify.py", "--all"], HOST)
     run(
         "performance",

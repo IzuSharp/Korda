@@ -108,6 +108,7 @@ internal class ExpansionTree
 
     internal SqlNode Children(SqlNode node) => node switch
     {
+        QualifiedAsteriskNode or NoConditionNode => node,
         DefaultNode n => n,
         TryCastNode n => RewriteTryCast(n),
         SqlFragmentNode n => RewriteFragment(n),
@@ -209,6 +210,22 @@ internal class ExpansionTree
     };
 
     private AssignmentNode Rewrite(AssignmentNode n) => RewriteAssignmentNode(n);
+
+    private UpdateAssignment Rewrite(UpdateAssignment n) => n switch
+    {
+        AssignmentNode scalar => Rewrite(scalar),
+        RowAssignmentNode row => RewriteRowAssignment(row),
+        _ => throw new KordaOrmException("KORM-MODEL-001", "UpdateAssignment", "Unknown assignment kind.")
+    };
+
+    private RowAssignmentNode RewriteRowAssignment(RowAssignmentNode row)
+    {
+        var target = (RowValueNode)Visit(row.Target);
+        var value = Visit(row.Value);
+        return ReferenceEquals(target, row.Target) && ReferenceEquals(value, row.Value) ? row :
+            row with { Target = target, Value = value };
+    }
+
 
     private CaseBranchNode Rewrite(CaseBranchNode n) => RewriteCaseBranchNode(n);
 

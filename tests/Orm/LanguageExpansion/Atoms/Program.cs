@@ -19,6 +19,12 @@ Fail("KORM-QUERY-001", () => DmlValidator.Validate(Sql.Update(author).Set(age, S
 var q = Sql.Select(age.As("v")).From(author);
 QueryValidator.Validate(Sql.Select(Sql.Field(Sql.Unique(q)).As("unique")).Node);
 Check(Sql.Unique(q).Node is NotNode { Expression: ExistsNode }, "Null-excluding grouped uniqueness");
+Check(Sql.NoCondition().Or(Sql.False()).Node is TruthNode { Value: false }, "NoCondition is neutral in OR");
+Check(q.Where(Sql.NoCondition()).Node is SelectNode { Where: null }, "NoCondition omits optional SELECT predicate");
+Fail("KORM-QUERY-003", () => DmlValidator.Validate(Sql.Update(author).Set(age, def).Where(Sql.NoCondition()).Node, [], "Update"));
+Check(Sql.Field(Sql.NoCondition()).Node is LiteralNode { Value: TypedLiteral.NullValue }, "NoCondition as field is NULL");
+Check(age.Lt(q).Node is CompareNode { Right: ScalarSubqueryNode sq } && sq.ResultType == SqlTypes.NullableInt32.Descriptor,
+    "Scalar comparisons preserve nullable result carrier for empty SELECT");
 string[] names = ["schema", "order"];
 var name = Sql.Name(names); names[1] = "changed";
 Check(name.Segments[1] == "order", "Names snapshot the segment sequence");

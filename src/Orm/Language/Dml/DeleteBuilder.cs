@@ -15,7 +15,7 @@ public static partial class DmlOperations
     {
         ArgumentNullException.ThrowIfNull(command);
         ArgumentNullException.ThrowIfNull(predicate);
-        return new(((DeleteNode)command.Node) with { Where = predicate.Node, AllowAllRows = false },
+        return new(((DeleteNode)command.Node) with { Where = predicate.Node is NoConditionNode ? null : predicate.Node, AllowAllRows = false },
             ParameterValues.MergeCaptured(command.Captured, predicate.Captured));
     }
 

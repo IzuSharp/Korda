@@ -7,6 +7,7 @@ internal static partial class AtomSqlWriter
     internal static bool TryWrite(SqlNode node, ISqlWriter w)
     {
         if (WriteFunction(node, w) || WriteRange(node, w)) return true;
+        if (node is NoConditionNode) { w.Write("TRUE"); return true; }
         if (node is DefaultNode)
         {
             if (w.Profile.Family == DatabaseFamily.Sqlite) throw Unsupported(w, "value.default");

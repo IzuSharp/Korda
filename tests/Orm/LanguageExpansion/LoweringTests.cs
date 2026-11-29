@@ -52,6 +52,7 @@ static class LoweringTests
             0, ExpansionCatalog.Describe(Pg)) && templateWriter.Text == "(1)", "Trusted fragment dispatch failed.");
         WindowAndDistinct();
         JoinsAndLocks();
+        TableFunctions();
         StarAndPaging();
         Quantifiers();
         ProfileAndStages();
@@ -67,6 +68,7 @@ static class LoweringTests
     {
         try { act(); }
         catch (KordaOrmException e) when (e.Code == code) { return; }
+        catch (ArgumentException e) when (e.Data["KordaCode"] as string == code) { return; }
         throw new Exception($"Expected {code}");
     }
 
@@ -131,6 +133,63 @@ static class LoweringTests
         Reject(() => ExpansionSqlWriter.WriteLock((SelectNode)wait.Node, new LockWriter(Pg)), "KORM-DIALECT-001");
         var left = Sql.Select(AuthorId).From(AuthorTable).Join(Book, filter, JoinKind.Left).ForUpdate(Book);
         Reject(() => ExpansionSqlWriter.WriteLock((SelectNode)left.Node, new LockWriter(Pg)), "KORM-DIALECT-001");
+    }
+
+    static void TableFunctions()
+    {
+        var series = Sql.GenerateSeries(3, -1, -2).WithOrdinality().As("Series", "value", "position");
+        var value = series.Column("value", SqlTypes.Int32);
+        var ordinal = series.Column("position", SqlTypes.Int64);
+        QueryValidator.Validate(Sql.Select(value, ordinal).From(series).Node);
+        Reject(() => series.Column("position", SqlTypes.Int32), "KORM-QUERY-002");
+        Reject(() => series.WithOrdinality(), "KORM-QUERY-002");
+        Reject(() => series.As("same", "a", "a"), "KORM-SCOPE-002");
+        var correlated = Sql.GenerateSeries(Id, 5);
+        Reject(() => QueryValidator.Validate(Sql.Select(Id).From(Book).CrossJoin(correlated).Node), "KORM-SCOPE-001");
+        QueryValidator.Validate(Sql.Select(Id).From(Book).CrossJoin(correlated.Lateral()).Node);
+
+        var writer = new SeriesWriter(Pg);
+        Expect(ExpansionSqlWriter.TryWrite(series.Node, writer, 0, ExpansionCatalog.Describe(Pg)) &&
+            writer.Slots.SequenceEqual(series.Node.Arguments.Cast<ParameterNode>().Select(p => p.Slot)),
+            "Series arguments lost physical parameter occurrence order.");
+        Expect(writer.Text == "pg_catalog.generate_series($1, $2, $3) WITH ORDINALITY AS \"Series\"(\"value\", \"position\")",
+            "Unexpected series table or alias syntax.");
+        if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_SERIES_SQL") is { } path)
+            File.WriteAllText(path, "PREPARE seq(int,int,int) AS SELECT value, position FROM " + writer.Text +
+                " ORDER BY position; EXECUTE seq(3,-1,-2); EXECUTE seq(9,1,1); EXECUTE seq(2,2,1);");
+        Reject(() => TableFunctionWriter.TryWrite(series.Node, new SeriesWriter(Sqlite)), "KORM-DIALECT-001");
+
+        var integers = Sql.ArrayType(SqlTypes.Int32);
+        var input = Sql.Array(integers, Sql.Value(2, SqlTypes.Int32));
+        var table = Sql.Unnest(integers, input).WithOrdinality();
+        Expect(table.Shape.Columns.Length == 2 && table.Column("unnest", SqlTypes.Int32).Type == SqlTypes.Int32,
+            "UNNEST did not retain element and ordinal types.");
+        var any = Sql.ArrayAnyMatch(integers, input, Sql.Lambda("x", SqlTypes.Int32, x => x.Gt(0)));
+        var lowered = Before(any.Node, Pg);
+        Expect(lowered is ScalarSubqueryNode && ReferenceEquals(lowered, Before(lowered, Pg)),
+            "Array match must lower in the shared before-dialect stage exactly once.");
+        Reject(() => Before(any.Node, Sqlite), "KORM-DIALECT-001");
+    }
+
+    private sealed class SeriesWriter(SqlProfile profile) : ISqlWriter
+    {
+        private readonly System.Text.StringBuilder text = new();
+        internal string Text => text.ToString();
+        internal List<SlotId> Slots { get; } = [];
+        public SqlProfile Profile => profile;
+        public void Write(string value) => text.Append(value);
+        public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
+        public void Visit(SqlNode node, int precedence)
+        {
+            var p = (ParameterNode)node;
+            Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None));
+        }
+        public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+        {
+            Slots.Add(slot);
+            return "$" + Slots.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+        public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
     }
 
     static void StarAndPaging()
