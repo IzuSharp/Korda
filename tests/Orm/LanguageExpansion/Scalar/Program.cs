@@ -27,6 +27,7 @@ internal static partial class Program
         Expect("KORM-QUERY-002", () => Sql.ExtractNullable((DateOnly?)null, SqlDatePart.Day, SqlTypes.Int32));
         Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new TimeOnly(1, 0), SqlDatePart.Nanosecond), DatabaseFamily.Sqlite));
         Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new DateOnly(2024, 1, 1), SqlDatePart.Year, SqlTypes.Decimal), DatabaseFamily.Sqlite));
+        VerifyScalarModelEdges();
         VerifyOffsetTimes();
         VerifyDurations();
         if (args.Length > 1) WriteServerCases(args[1]);
@@ -249,6 +250,51 @@ internal static partial class Program
     }
 
     static partial void CheckDeclarations(ref int total);
+
+    private static void VerifyScalarModelEdges()
+    {
+        string[] tokens = ["year", "month", "day", "hour", "minute", "second", "millisecond", "microsecond", "nanosecond",
+            "millennium", "century", "decade", "epoch", "quarter", "week", "day_of_year", "day_of_week", "iso_day_of_week",
+            "timezone", "timezone_hour", "timezone_minute"];
+        foreach (var part in Enum.GetValues<SqlDatePart>())
+            Check(part.ToSql() == tokens[(int)part] && part.ToKeyword().Text == part.ToSql() && part.ToName().Segment == part.ToSql() &&
+                part.ToKeyword().Part == part && part.ToName().Part == part, "Date-part lexical identity");
+        Expect("KORM-QUERY-002", () => ((SqlDatePart)21).ToKeyword());
+        var first = ExpressionOperand.Capture(2D, SqlTypes.Float64);
+        var other = ExpressionOperand.Capture(3D, SqlTypes.Float64);
+        var repeated = Sql.Power(first, first);
+        var changed = repeated.WithPowerBase(other);
+        VerifyRole(changed.GetPowerBase(), other);
+        VerifyRole(changed.GetPowerExponent(), first);
+        Check(changed.Captured.SelectCaptured([((ParameterNode)first.Node).Slot]) != ParameterValues.Empty, "Retain repeated sibling input");
+        Expect("KORM-QUERY-002", () => repeated.GetAtan2Y());
+        Expect("KORM-QUERY-002", () => repeated.WithPowerBase(Sql.Literal("wrong", SqlTypes.Text)));
+        Expect("KORM-TYPE-003", () => repeated.GetPowerBase().AsField(SqlTypes.Int32));
+        var now = new DateTime(2024, 2, 29);
+        var noUnit = Sql.TimestampAdd(now, 1);
+        Check(noUnit.GetDateAddDatePart() is null && noUnit.WithDateAddDatePart(SqlDatePart.Day).GetDateAddDatePart() == SqlDatePart.Day &&
+            noUnit.WithDateAddDatePart(SqlDatePart.Month).WithDateAddDatePart(null).GetDateAddDatePart() is null,
+            "Omitted and stated timestamp shift unit remain independently inspectable");
+        Check(Sql.Year(new DateOnly(2024, 1, 1)).GetExtractDatePart() == SqlDatePart.Year, "Canonical extraction aliases retain their unit");
+    }
+
+    private static void VerifyRole<T>(SqlFieldOperand? operand, Field<T> expected)
+    {
+        if (operand is null || operand.Type != expected.TypeDescriptor || operand.AsField(expected.Type).Node != expected.Node)
+            throw new InvalidOperationException("Named getter returned the wrong scalar operand or descriptor.");
+        var slots = QueryExpressions.CapturedSlots(expected.Node);
+        foreach (var slot in slots)
+            Check(operand.Captured.SelectCaptured([slot]) != ParameterValues.Empty, "Getter must preserve the child's captures.");
+    }
+
+    private static void VerifyModelCaptures<TResult, TValue>(Field<TResult> original, Field<TResult> rebuilt, Field<TValue> removed, Field<TValue> added)
+    {
+        var oldSlot = ((ParameterNode)removed.Node).Slot;
+        var newSlot = ((ParameterNode)added.Node).Slot;
+        Check(original.Captured.SelectCaptured([oldSlot]) != ParameterValues.Empty && original.Captured.SelectCaptured([newSlot]) == ParameterValues.Empty &&
+            rebuilt.Captured.SelectCaptured([newSlot]) != ParameterValues.Empty && rebuilt.Captured.SelectCaptured([oldSlot]) == ParameterValues.Empty,
+            "Immutable replacement prunes removed captures and adds precisely the new field.");
+    }
 
     private static void CheckBinding<T>(Field<T> value, FunctionId operation, string roles, SqlType<T> type, ref int total)
     {

@@ -19,6 +19,11 @@ internal static class TemporalPartWriter
             WriteDifference(node, writer, RequireUnit(node));
             return true;
         }
+        if (node.Arguments.Length == 2 && node.Function is FunctionId.TimestampAdd or FunctionId.TimestampSub or FunctionId.LocalDateTimeAdd or FunctionId.LocalDateTimeSub)
+        {
+            WriteShift(node, writer, SqlDatePart.Day);
+            return true;
+        }
         if (TemporalParts.IsShift(node.Function) && node.Arguments.Length == 3)
         {
             WriteShift(node, writer, RequireUnit(node));

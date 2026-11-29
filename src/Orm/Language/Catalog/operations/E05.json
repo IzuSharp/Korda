@@ -779,6 +779,1197 @@
       ]
     },
     {
+      "OperationId": "model.scalar.datePartToKeyword",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "datePart"
+      ],
+      "BuilderTransition": "A closed date part -> its immutable source metadata.",
+      "TypeRule": "Return the canonical lowercase spelling, typed keyword or unquoted single name segment.",
+      "NullRule": "The structural input is required.",
+      "ConversionRule": "No provider conversion is involved.",
+      "ScopeRule": "Structural metadata has no relation scope.",
+      "ResultShapeRule": "One metadata value.",
+      "SemanticConstructor": "Korda.Orm.DatePartNames.ToKeyword",
+      "Renderer": "Korda.Orm.DatePartNames.ToSql",
+      "AvailabilityId": "model.scalar.datePartToKeyword",
+      "ValidatorIds": [
+        "datepart.closed-value"
+      ],
+      "ValuePolicy": "Return a fixed token without a parameter or SQL expression.",
+      "Upstream": "org.jooq.DatePart.toKeyword",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DatePartNames",
+          "MethodName": "ToKeyword",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDatePartKeyword"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-DATEPART-VOCABULARY"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.datePartToName",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "datePart"
+      ],
+      "BuilderTransition": "A closed date part -> its immutable source metadata.",
+      "TypeRule": "Return the canonical lowercase spelling, typed keyword or unquoted single name segment.",
+      "NullRule": "The structural input is required.",
+      "ConversionRule": "No provider conversion is involved.",
+      "ScopeRule": "Structural metadata has no relation scope.",
+      "ResultShapeRule": "One metadata value.",
+      "SemanticConstructor": "Korda.Orm.DatePartNames.ToName",
+      "Renderer": "Korda.Orm.DatePartNames.ToSql",
+      "AvailabilityId": "model.scalar.datePartToName",
+      "ValidatorIds": [
+        "datepart.closed-value"
+      ],
+      "ValuePolicy": "Return a fixed token without a parameter or SQL expression.",
+      "Upstream": "org.jooq.DatePart.toName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DatePartNames",
+          "MethodName": "ToName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDatePartName"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-DATEPART-VOCABULARY"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.datePartToSql",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "datePart"
+      ],
+      "BuilderTransition": "A closed date part -> its immutable source metadata.",
+      "TypeRule": "Return the canonical lowercase spelling, typed keyword or unquoted single name segment.",
+      "NullRule": "The structural input is required.",
+      "ConversionRule": "No provider conversion is involved.",
+      "ScopeRule": "Structural metadata has no relation scope.",
+      "ResultShapeRule": "One metadata value.",
+      "SemanticConstructor": "Korda.Orm.DatePartNames.ToSql",
+      "Renderer": "Korda.Orm.DatePartNames.ToSql",
+      "AvailabilityId": "model.scalar.datePartToSql",
+      "ValidatorIds": [
+        "datepart.closed-value"
+      ],
+      "ValuePolicy": "Return a fixed token without a parameter or SQL expression.",
+      "Upstream": "org.jooq.DatePart.toSQL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DatePartNames",
+          "MethodName": "ToSql",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-DATEPART-VOCABULARY"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getDateAddDate",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the DateAdd model and source operand date at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getDateAddDate",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.DateAdd.$date",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetDateAddDate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-DateAdd-date-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getDateAddDatePart",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the DateAdd model and source operand datePart at QOM ordinal 3. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The optional operand can be omitted. A typed SQL NULL remains a present field.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.DatePart",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getDateAddDatePart",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.DateAdd.$datePart",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetDateAddDatePart",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlDatePart>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-DateAdd-datePart-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getDateAddInterval",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the DateAdd model and source operand interval at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getDateAddInterval",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.DateAdd.$interval",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetDateAddInterval",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-DateAdd-interval-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getExtractDatePart",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the Extract model and source operand datePart at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.DatePart",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getExtractDatePart",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.Extract.$datePart",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetExtractDatePart",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDatePart"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-Extract-datePart-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getExtractField",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the Extract model and source operand field at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getExtractField",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.Extract.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetExtractField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-Extract-field-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getTimestampDiffMinuend",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the TimestampDiff model and source operand minuend at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getTimestampDiffMinuend",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.TimestampDiff.$minuend",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetTimestampDiffMinuend",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-TimestampDiff-minuend-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getTimestampDiffSubtrahend",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the TimestampDiff model and source operand subtrahend at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getTimestampDiffSubtrahend",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.TimestampDiff.$subtrahend",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetTimestampDiffSubtrahend",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-TimestampDiff-subtrahend-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getToCharFormatMask",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the ToChar model and source operand formatMask at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The optional operand can be omitted. A typed SQL NULL remains a present field.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getToCharFormatMask",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.ToChar.$formatMask",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetToCharFormatMask",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-ToChar-formatMask-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getToCharValue",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the ToChar model and source operand value at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getToCharValue",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.ToChar.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetToCharValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-ToChar-value-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getToDateFormatMask",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the ToDate model and source operand formatMask at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getToDateFormatMask",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.ToDate.$formatMask",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetToDateFormatMask",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-ToDate-formatMask-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getToDateValue",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the ToDate model and source operand value at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getToDateValue",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.ToDate.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetToDateValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-ToDate-value-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getToTimestampFormatMask",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the ToTimestamp model and source operand formatMask at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getToTimestampFormatMask",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.ToTimestamp.$formatMask",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetToTimestampFormatMask",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-ToTimestamp-formatMask-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getToTimestampValue",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Typed scalar model -> declared operand",
+      "TypeRule": "Validate the ToTimestamp model and source operand value at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.getToTimestampValue",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.ToTimestamp.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetToTimestampValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-ToTimestamp-value-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.withDateAddDate",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model",
+        "replacement"
+      ],
+      "BuilderTransition": "Immutable scalar model + typed replacement -> rebuilt model",
+      "TypeRule": "Validate the DateAdd model and source operand date at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Replace",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "model.scalar.withDateAddDate",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.DateAdd.$date",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithDateAddDate",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-DateAdd-date-replace"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.withDateAddDatePart",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model",
+        "replacement"
+      ],
+      "BuilderTransition": "Immutable scalar model + typed replacement -> rebuilt model",
+      "TypeRule": "Validate the DateAdd model and source operand datePart at QOM ordinal 3. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The optional operand can be omitted. A typed SQL NULL remains a present field.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.WithDatePart",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "model.scalar.withDateAddDatePart",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.DateAdd.$datePart",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithDateAddDatePart",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "System.Nullable`1<Korda.Orm.SqlDatePart>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-DateAdd-datePart-replace"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.withDateAddInterval",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model",
+        "replacement"
+      ],
+      "BuilderTransition": "Immutable scalar model + typed replacement -> rebuilt model",
+      "TypeRule": "Validate the DateAdd model and source operand interval at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Replace",
+      "Renderer": "Korda.Orm.TemporalPartWriter.TryWrite",
+      "AvailabilityId": "model.scalar.withDateAddInterval",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.DateAdd.$interval",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithDateAddInterval",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-DateAdd-interval-replace"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.withToCharFormatMask",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model",
+        "replacement"
+      ],
+      "BuilderTransition": "Immutable scalar model + typed replacement -> rebuilt model",
+      "TypeRule": "Validate the ToChar model and source operand formatMask at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The optional operand can be omitted. A typed SQL NULL remains a present field.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Replace",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.withToCharFormatMask",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.ToChar.$formatMask",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithToCharFormatMask",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-ToChar-formatMask-replace"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.withToCharValue",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model",
+        "replacement"
+      ],
+      "BuilderTransition": "Immutable scalar model + typed replacement -> rebuilt model",
+      "TypeRule": "Validate the ToChar model and source operand value at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Replace",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.withToCharValue",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.ToChar.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithToCharValue",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-ToChar-value-replace"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.withToDateFormatMask",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model",
+        "replacement"
+      ],
+      "BuilderTransition": "Immutable scalar model + typed replacement -> rebuilt model",
+      "TypeRule": "Validate the ToDate model and source operand formatMask at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Replace",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.withToDateFormatMask",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.ToDate.$formatMask",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithToDateFormatMask",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-ToDate-formatMask-replace"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.withToDateValue",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model",
+        "replacement"
+      ],
+      "BuilderTransition": "Immutable scalar model + typed replacement -> rebuilt model",
+      "TypeRule": "Validate the ToDate model and source operand value at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Replace",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.withToDateValue",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.ToDate.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithToDateValue",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-ToDate-value-replace"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.withToTimestampFormatMask",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model",
+        "replacement"
+      ],
+      "BuilderTransition": "Immutable scalar model + typed replacement -> rebuilt model",
+      "TypeRule": "Validate the ToTimestamp model and source operand formatMask at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Replace",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.withToTimestampFormatMask",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.ToTimestamp.$formatMask",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithToTimestampFormatMask",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-ToTimestamp-formatMask-replace"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.withToTimestampValue",
+      "FamilyId": "E05",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model",
+        "replacement"
+      ],
+      "BuilderTransition": "Immutable scalar model + typed replacement -> rebuilt model",
+      "TypeRule": "Validate the ToTimestamp model and source operand value at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Replace",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.withToTimestampValue",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.ToTimestamp.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithToTimestampValue",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-ToTimestamp-value-replace"
+      ]
+    },
+    {
       "OperationId": "scalar.century",
       "FamilyId": "E05",
       "NodeKind": "Function",
@@ -12115,30 +13306,81 @@
       "DeclaringType": "org.jooq.DatePart",
       "File": "jOOQ/src/main/java/org/jooq/DatePart.java",
       "Signature": "Keyword toKeyword()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.datePartToKeyword",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DatePartNames",
+          "MethodName": "ToKeyword",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDatePartKeyword"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Datetime part is a structural SQL operand."
+      "DispositionReason": "Finite date-part source spelling, keyword or explicitly unquoted name. General arbitrary identifier handling is separate."
     },
     {
       "Id": "org.jooq.DatePart.toName.06281ecedfbb07032066e6bb",
       "DeclaringType": "org.jooq.DatePart",
       "File": "jOOQ/src/main/java/org/jooq/DatePart.java",
       "Signature": "Name toName()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.datePartToName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DatePartNames",
+          "MethodName": "ToName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDatePartName"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Datetime part is a structural SQL operand."
+      "DispositionReason": "Finite date-part source spelling, keyword or explicitly unquoted name. General arbitrary identifier handling is separate."
     },
     {
       "Id": "org.jooq.DatePart.toSQL.a8f6f182c2778d48d6d5baad",
       "DeclaringType": "org.jooq.DatePart",
       "File": "jOOQ/src/main/java/org/jooq/DatePart.java",
       "Signature": "String toSQL()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.datePartToSql",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DatePartNames",
+          "MethodName": "ToSql",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Datetime part is a structural SQL operand."
+      "DispositionReason": "Finite date-part source spelling, keyword or explicitly unquoted name. General arbitrary identifier handling is separate."
     },
     {
       "Id": "org.jooq.Field.extract.6f1aed3835a4baaad2129bf1",
@@ -25685,220 +26927,657 @@
       "DeclaringType": "org.jooq.impl.QOM.DateAdd",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DateAdd<T> $date(Field<T> newDate)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.withDateAddDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithDateAddDate",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named DateAdd date replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.DateAdd.$date.e4b52d75d73375c7a88c5985",
       "DeclaringType": "org.jooq.impl.QOM.DateAdd",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $date()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getDateAddDate",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetDateAddDate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named DateAdd date accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.DateAdd.$datePart.07951a823859f976513c9a07",
       "DeclaringType": "org.jooq.impl.QOM.DateAdd",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DatePart $datePart()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getDateAddDatePart",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetDateAddDatePart",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SqlDatePart>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named DateAdd datePart accessor, QOM ordinal 3. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.DateAdd.$datePart.eaf06d75346bf1dafeaa6d8f",
       "DeclaringType": "org.jooq.impl.QOM.DateAdd",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DateAdd<T> $datePart(DatePart newDatePart)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.withDateAddDatePart",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithDateAddDatePart",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "System.Nullable`1<Korda.Orm.SqlDatePart>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named DateAdd datePart replacement, QOM ordinal 3. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.DateAdd.$interval.1c5a92faf3331ae458bd8009",
       "DeclaringType": "org.jooq.impl.QOM.DateAdd",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DateAdd<T> $interval(Field<? extends Number> newInterval)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.withDateAddInterval",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithDateAddInterval",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named DateAdd interval replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.DateAdd.$interval.3d383c8fb6cc4d01ef7d8b85",
       "DeclaringType": "org.jooq.impl.QOM.DateAdd",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<? extends Number> $interval()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getDateAddInterval",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetDateAddInterval",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named DateAdd interval accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.Extract.$datePart.07951a823859f976513c9a07",
       "DeclaringType": "org.jooq.impl.QOM.Extract",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DatePart $datePart()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getExtractDatePart",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetExtractDatePart",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDatePart"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named Extract datePart accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.Extract.$field.82a443b4a0aa10349a8be634",
       "DeclaringType": "org.jooq.impl.QOM.Extract",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $field()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getExtractField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetExtractField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named Extract field accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.TimestampDiff.$minuend.571eec250acfc003c0a20a9e",
       "DeclaringType": "org.jooq.impl.QOM.TimestampDiff",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $minuend()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getTimestampDiffMinuend",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetTimestampDiffMinuend",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named TimestampDiff minuend accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.TimestampDiff.$subtrahend.c3b20abdd069592eb9167708",
       "DeclaringType": "org.jooq.impl.QOM.TimestampDiff",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $subtrahend()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getTimestampDiffSubtrahend",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetTimestampDiffSubtrahend",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named TimestampDiff subtrahend accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.ToChar.$formatMask.979240495f2c981c7a7c4f47",
       "DeclaringType": "org.jooq.impl.QOM.ToChar",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $formatMask()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getToCharFormatMask",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetToCharFormatMask",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named ToChar formatMask accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.ToChar.$formatMask.ede975b06aee84e048a844d0",
       "DeclaringType": "org.jooq.impl.QOM.ToChar",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ToChar $formatMask(Field<String> newFormatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.withToCharFormatMask",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithToCharFormatMask",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named ToChar formatMask replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.ToChar.$value.19e3ea40a5cb0000bcdf1b02",
       "DeclaringType": "org.jooq.impl.QOM.ToChar",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ToChar $value(Field<?> newValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.withToCharValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithToCharValue",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named ToChar value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.ToChar.$value.eb993d3a66d1cda5844eef9c",
       "DeclaringType": "org.jooq.impl.QOM.ToChar",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $value()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getToCharValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetToCharValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named ToChar value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.ToDate.$formatMask.115bf9b0c3f0646d0ef5791c",
       "DeclaringType": "org.jooq.impl.QOM.ToDate",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ToDate $formatMask(Field<String> newFormatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.withToDateFormatMask",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithToDateFormatMask",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named ToDate formatMask replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.ToDate.$formatMask.979240495f2c981c7a7c4f47",
       "DeclaringType": "org.jooq.impl.QOM.ToDate",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $formatMask()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getToDateFormatMask",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetToDateFormatMask",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named ToDate formatMask accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.ToDate.$value.9048bc182e0611095ffa017b",
       "DeclaringType": "org.jooq.impl.QOM.ToDate",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ToDate $value(Field<String> newValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.withToDateValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithToDateValue",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named ToDate value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.ToDate.$value.db7cd70cb00b8a94b46fe187",
       "DeclaringType": "org.jooq.impl.QOM.ToDate",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $value()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getToDateValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetToDateValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named ToDate value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.ToTimestamp.$formatMask.6326b0c3933ac7cbee734d1f",
       "DeclaringType": "org.jooq.impl.QOM.ToTimestamp",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ToTimestamp $formatMask(Field<String> newFormatMask)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.withToTimestampFormatMask",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithToTimestampFormatMask",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named ToTimestamp formatMask replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.ToTimestamp.$formatMask.979240495f2c981c7a7c4f47",
       "DeclaringType": "org.jooq.impl.QOM.ToTimestamp",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $formatMask()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getToTimestampFormatMask",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetToTimestampFormatMask",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named ToTimestamp formatMask accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.ToTimestamp.$value.120af10a76894625dbaab530",
       "DeclaringType": "org.jooq.impl.QOM.ToTimestamp",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ToTimestamp $value(Field<String> newValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.withToTimestampValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithToTimestampValue",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named ToTimestamp value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
       "Id": "org.jooq.impl.QOM.ToTimestamp.$value.db7cd70cb00b8a94b46fe187",
       "DeclaringType": "org.jooq.impl.QOM.ToTimestamp",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $value()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.scalar.getToTimestampValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetToTimestampValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "DispositionReason": "Named ToTimestamp value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     }
   ],
   "SourceEntries": [

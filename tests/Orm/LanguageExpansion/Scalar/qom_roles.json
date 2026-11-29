@@ -1,0 +1,925 @@
+{
+  "E01": {
+    "Abs": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Acos": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Acosh": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Acot": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Acoth": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Asin": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Asinh": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Atan": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Atan2": {
+      "x": [
+        1,
+        false,
+        "field"
+      ],
+      "y": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Atanh": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Cbrt": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Ceil": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Cos": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Cosh": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Cot": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Coth": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Degrees": {
+      "radians": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Exp": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Floor": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Ln": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Log": {
+      "base": [
+        1,
+        false,
+        "field"
+      ],
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Log10": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Mod": {
+      "dividend": [
+        0,
+        false,
+        "field"
+      ],
+      "divisor": [
+        1,
+        false,
+        "field"
+      ]
+    },
+    "Power": {
+      "base": [
+        0,
+        false,
+        "field"
+      ],
+      "exponent": [
+        1,
+        false,
+        "field"
+      ]
+    },
+    "Radians": {
+      "degrees": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Root": {
+      "degree": [
+        1,
+        false,
+        "field"
+      ],
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Round": {
+      "decimals": [
+        1,
+        true,
+        "field"
+      ],
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Sign": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Sin": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Sinh": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Sqrt": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Square": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Tan": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Tanh": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Trunc": {
+      "decimals": [
+        1,
+        false,
+        "field"
+      ],
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "WidthBucket": {
+      "buckets": [
+        3,
+        false,
+        "field"
+      ],
+      "field": [
+        0,
+        false,
+        "field"
+      ],
+      "high": [
+        2,
+        false,
+        "field"
+      ],
+      "low": [
+        1,
+        false,
+        "field"
+      ]
+    }
+  },
+  "E02": {
+    "BitCount": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "BitGet": {
+      "bit": [
+        1,
+        false,
+        "field"
+      ],
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "BitSet": {
+      "bit": [
+        1,
+        false,
+        "field"
+      ],
+      "newValue": [
+        2,
+        true,
+        "field"
+      ],
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Shl": {
+      "count": [
+        1,
+        false,
+        "field"
+      ],
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Shr": {
+      "count": [
+        1,
+        false,
+        "field"
+      ],
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    }
+  },
+  "E03": {
+    "Ascii": {
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "BitLength": {
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "CharLength": {
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Chr": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "ConcatWs": {
+      "separator": [
+        0,
+        false,
+        "field"
+      ],
+      "values": [
+        1,
+        false,
+        "list"
+      ]
+    },
+    "Digits": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Left": {
+      "length": [
+        1,
+        false,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Lower": {
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Lpad": {
+      "character": [
+        2,
+        true,
+        "field"
+      ],
+      "length": [
+        1,
+        false,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Ltrim": {
+      "characters": [
+        1,
+        true,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Md5": {
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "OctetLength": {
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Overlay": {
+      "in": [
+        0,
+        false,
+        "field"
+      ],
+      "length": [
+        3,
+        true,
+        "field"
+      ],
+      "placing": [
+        1,
+        false,
+        "field"
+      ],
+      "startIndex": [
+        2,
+        false,
+        "field"
+      ]
+    },
+    "Position": {
+      "in": [
+        0,
+        false,
+        "field"
+      ],
+      "search": [
+        1,
+        false,
+        "field"
+      ],
+      "startIndex": [
+        2,
+        true,
+        "field"
+      ]
+    },
+    "Repeat": {
+      "count": [
+        1,
+        false,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Replace": {
+      "replace": [
+        2,
+        true,
+        "field"
+      ],
+      "search": [
+        1,
+        false,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Reverse": {
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Right": {
+      "length": [
+        1,
+        false,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Rpad": {
+      "character": [
+        2,
+        true,
+        "field"
+      ],
+      "length": [
+        1,
+        false,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Rtrim": {
+      "characters": [
+        1,
+        true,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Space": {
+      "count": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "SplitPart": {
+      "delimiter": [
+        1,
+        false,
+        "field"
+      ],
+      "n": [
+        2,
+        false,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Substring": {
+      "length": [
+        2,
+        true,
+        "field"
+      ],
+      "startingPosition": [
+        1,
+        false,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "SubstringIndex": {
+      "delimiter": [
+        1,
+        false,
+        "field"
+      ],
+      "n": [
+        2,
+        false,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "ToHex": {
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Translate": {
+      "from": [
+        1,
+        false,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ],
+      "to": [
+        2,
+        false,
+        "field"
+      ]
+    },
+    "Trim": {
+      "characters": [
+        1,
+        true,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "Upper": {
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    }
+  },
+  "E04": {
+    "BinaryBitLength": {
+      "bytes": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "BinaryConcat": {
+      "bytes1": [
+        0,
+        false,
+        "field"
+      ],
+      "bytes2": [
+        1,
+        false,
+        "field"
+      ]
+    },
+    "BinaryLength": {
+      "bytes": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "BinaryLtrim": {
+      "bytes": [
+        0,
+        false,
+        "field"
+      ],
+      "characters": [
+        1,
+        false,
+        "field"
+      ]
+    },
+    "BinaryMd5": {
+      "bytes": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "BinaryOctetLength": {
+      "bytes": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "BinaryOverlay": {
+      "in": [
+        0,
+        false,
+        "field"
+      ],
+      "length": [
+        3,
+        true,
+        "field"
+      ],
+      "placing": [
+        1,
+        false,
+        "field"
+      ],
+      "startIndex": [
+        2,
+        false,
+        "field"
+      ]
+    },
+    "BinaryPosition": {
+      "in": [
+        0,
+        false,
+        "field"
+      ],
+      "search": [
+        1,
+        false,
+        "field"
+      ],
+      "startIndex": [
+        2,
+        true,
+        "field"
+      ]
+    },
+    "BinaryRtrim": {
+      "bytes": [
+        0,
+        false,
+        "field"
+      ],
+      "characters": [
+        1,
+        false,
+        "field"
+      ]
+    },
+    "BinarySubstring": {
+      "length": [
+        2,
+        true,
+        "field"
+      ],
+      "startingPosition": [
+        1,
+        false,
+        "field"
+      ],
+      "string": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "BinaryTrim": {
+      "bytes": [
+        0,
+        false,
+        "field"
+      ],
+      "characters": [
+        1,
+        false,
+        "field"
+      ]
+    }
+  },
+  "E05": {
+    "DateAdd": {
+      "date": [
+        0,
+        false,
+        "field"
+      ],
+      "datePart": [
+        2,
+        true,
+        "part"
+      ],
+      "interval": [
+        1,
+        false,
+        "field"
+      ]
+    },
+    "Extract": {
+      "datePart": [
+        1,
+        false,
+        "part"
+      ],
+      "field": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "TimestampDiff": {
+      "minuend": [
+        0,
+        false,
+        "field"
+      ],
+      "subtrahend": [
+        1,
+        false,
+        "field"
+      ]
+    },
+    "ToChar": {
+      "formatMask": [
+        1,
+        true,
+        "field"
+      ],
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "ToDate": {
+      "formatMask": [
+        1,
+        false,
+        "field"
+      ],
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "ToTimestamp": {
+      "formatMask": [
+        1,
+        false,
+        "field"
+      ],
+      "value": [
+        0,
+        false,
+        "field"
+      ]
+    }
+  },
+  "E06": {
+    "BinToUuid": {
+      "bytes": [
+        0,
+        false,
+        "field"
+      ]
+    },
+    "UuidToBin": {
+      "uuid": [
+        0,
+        false,
+        "field"
+      ]
+    }
+  }
+}
