@@ -369,8 +369,18 @@ time.sleep(120)
             proc.join(10)
             self.assertEqual(proc.exitcode, 128 + signal.SIGTERM)
             state = Path("/proc") / started.read_text() / "stat"
-            # A killed orphan may remain a zombie briefly until init reaps it.
-            self.assertTrue(not state.exists() or state.read_text().split()[2] == "Z")
+            # SIGKILL delivery to the orphan can finish after the group leader exits.
+            deadline = time.monotonic() + 5
+            while True:
+                try:
+                    process_state = state.read_text().split()[2]
+                except FileNotFoundError:
+                    break
+                if process_state == "Z":
+                    break
+                if time.monotonic() >= deadline:
+                    self.fail(f"Owned consumer is still running after cancellation (state {process_state})")
+                time.sleep(0.01)
             self.assertEqual(list(output.parent.iterdir()), [])
         finally:
             if proc.is_alive():
