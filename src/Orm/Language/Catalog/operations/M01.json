@@ -16980,6 +16980,146 @@
       ]
     },
     {
+      "OperationId": "mutation.model-assignment.select",
+      "FamilyId": "M01",
+      "NodeKind": "MutationField",
+      "OrderedChildRoles": [
+        "mutation assignment"
+      ],
+      "BuilderTransition": "Recover the typed SELECT and its reachable inputs, or return null for expression assignments.",
+      "TypeRule": "Recover the typed SELECT and its reachable inputs, or return null for expression assignments.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Recover the typed SELECT and its reachable inputs, or return null for expression assignments.",
+      "SemanticConstructor": "Korda.Orm.MutationAssignment.get_Select",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-assignment.select",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed SQL model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationAssignment",
+          "MethodName": "get_Select",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.MutationSelect"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-assignment.targets",
+      "FamilyId": "M01",
+      "NodeKind": "MutationField",
+      "OrderedChildRoles": [
+        "mutation assignment"
+      ],
+      "BuilderTransition": "Read the ordered target column expressions from the assignment.",
+      "TypeRule": "Read the ordered target column expressions from the assignment.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Read the ordered target column expressions from the assignment.",
+      "SemanticConstructor": "Korda.Orm.MutationAssignment.get_Targets",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-assignment.targets",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed SQL model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationAssignment",
+          "MethodName": "get_Targets",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationField>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-assignment.uses-select",
+      "FamilyId": "M01",
+      "NodeKind": "MutationField",
+      "OrderedChildRoles": [
+        "mutation assignment"
+      ],
+      "BuilderTransition": "Return whether a SELECT supplies the right-hand side.",
+      "TypeRule": "Return whether a SELECT supplies the right-hand side.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Return whether a SELECT supplies the right-hand side.",
+      "SemanticConstructor": "Korda.Orm.MutationAssignment.get_UsesSelect",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-assignment.uses-select",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed SQL model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationAssignment",
+          "MethodName": "get_UsesSelect",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-assignment.values",
+      "FamilyId": "M01",
+      "NodeKind": "MutationField",
+      "OrderedChildRoles": [
+        "mutation assignment"
+      ],
+      "BuilderTransition": "Return the direct scalar or row expressions in target order; a SELECT assignment returns no scalar values.",
+      "TypeRule": "Return the direct scalar or row expressions in target order; a SELECT assignment returns no scalar values.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Return the direct scalar or row expressions in target order; a SELECT assignment returns no scalar values.",
+      "SemanticConstructor": "Korda.Orm.MutationAssignment.get_Values",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-assignment.values",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed SQL model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationAssignment",
+          "MethodName": "get_Values",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationField>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Insert/verify.py"
+      ]
+    },
+    {
       "OperationId": "mutation.model-field",
       "FamilyId": "M01",
       "NodeKind": "MutationField",
@@ -17064,6 +17204,41 @@
       ],
       "Fixtures": [
         "Insert/ModelCases.cs#ConstructorCases"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-field.column-name",
+      "FamilyId": "M01",
+      "NodeKind": "MutationField",
+      "OrderedChildRoles": [
+        "mutation field"
+      ],
+      "BuilderTransition": "Read the physical column name, or return null when the expression has no column identity.",
+      "TypeRule": "Read the physical column name, or return null when the expression has no column identity.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Read the physical column name, or return null when the expression has no column identity.",
+      "SemanticConstructor": "Korda.Orm.MutationField.get_ColumnName",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-field.column-name",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed SQL model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationField",
+          "MethodName": "get_ColumnName",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Insert/verify.py"
       ]
     },
     {
@@ -17223,6 +17398,76 @@
       ]
     },
     {
+      "OperationId": "mutation.model-select.aliases",
+      "FamilyId": "M01",
+      "NodeKind": "MutationField",
+      "OrderedChildRoles": [
+        "mutation select"
+      ],
+      "BuilderTransition": "Read the result column names in projection order.",
+      "TypeRule": "Read the result column names in projection order.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Read the result column names in projection order.",
+      "SemanticConstructor": "Korda.Orm.MutationSelect.get_Aliases",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-select.aliases",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed SQL model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationSelect",
+          "MethodName": "get_Aliases",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<System.String>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-select.fields",
+      "FamilyId": "M01",
+      "NodeKind": "MutationField",
+      "OrderedChildRoles": [
+        "mutation select"
+      ],
+      "BuilderTransition": "Return the projection expressions retaining each declared type and its reachable captured values.",
+      "TypeRule": "Return the projection expressions retaining each declared type and its reachable captured values.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Return the projection expressions retaining each declared type and its reachable captured values.",
+      "SemanticConstructor": "Korda.Orm.MutationSelect.get_Fields",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-select.fields",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed SQL model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationSelect",
+          "MethodName": "get_Fields",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationField>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Insert/verify.py"
+      ]
+    },
+    {
       "OperationId": "mutation.model-sort",
       "FamilyId": "M01",
       "NodeKind": "MutationSort",
@@ -17266,6 +17511,41 @@
       ]
     },
     {
+      "OperationId": "mutation.model-sort.direction",
+      "FamilyId": "M01",
+      "NodeKind": "MutationField",
+      "OrderedChildRoles": [
+        "mutation sort"
+      ],
+      "BuilderTransition": "Read the declared ordering direction from this sort key.",
+      "TypeRule": "Read the declared ordering direction from this sort key.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Read the declared ordering direction from this sort key.",
+      "SemanticConstructor": "Korda.Orm.MutationSort.get_Direction",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-sort.direction",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed SQL model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationSort",
+          "MethodName": "get_Direction",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SortDirection"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Insert/verify.py"
+      ]
+    },
+    {
       "OperationId": "mutation.model-sort.field",
       "FamilyId": "M01",
       "NodeKind": "MutationSort",
@@ -17298,6 +17578,41 @@
       ],
       "Fixtures": [
         "Insert/ModelCases.cs#ConstructorCases"
+      ]
+    },
+    {
+      "OperationId": "mutation.model-sort.nulls",
+      "FamilyId": "M01",
+      "NodeKind": "MutationField",
+      "OrderedChildRoles": [
+        "mutation sort"
+      ],
+      "BuilderTransition": "Read the declared NULL placement from this sort key.",
+      "TypeRule": "Read the declared NULL placement from this sort key.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Read the declared NULL placement from this sort key.",
+      "SemanticConstructor": "Korda.Orm.MutationSort.get_Nulls",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "mutation.model-sort.nulls",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed SQL model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationSort",
+          "MethodName": "get_Nulls",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.NullOrder"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Insert/verify.py"
       ]
     }
   ],

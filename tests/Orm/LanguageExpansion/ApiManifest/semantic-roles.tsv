@@ -402,3 +402,12 @@ A07	atom.a07.coalesce	ordered arguments
 Q02	join.append join.cross join.cross-apply join.full join.inner	left|right|join-kind|qualification
 Q02	join.stage.full join.stage.inner join.stage.left join.stage.left-anti join.stage.left-semi join.stage.right join.stage.straight	left relation or query prefix|right relation
 Q02	join.by-kind	left relation or query prefix|right relation|join kind|optional join hint
+A01	metadata.constraint.name	constraint metadata
+A01	metadata.enum-label.value	enum label
+A01	metadata.record.ordered-fields	field collection
+A01	metadata.domain.base-type metadata.table.declaration	receiver
+A01	metadata.domain.typed-type	typed domain
+M01	mutation.model-assignment.select mutation.model-assignment.targets mutation.model-assignment.uses-select mutation.model-assignment.values	mutation assignment
+M01	mutation.model-field.column-name	mutation field
+M01	mutation.model-select.aliases mutation.model-select.fields	mutation select
+M01	mutation.model-sort.direction mutation.model-sort.nulls	mutation sort

@@ -115,6 +115,15 @@ internal static partial class Program
         var changed = update.WithOrderBy(update.GetOrderBy()).WithLimit(MutationField.From(second))
             .WithSet([MutationAssignment.From(Sql.Set(Price, replacement))]);
         Check(changed.GetOrderBy()[0].Nulls == NullOrder.Last && changed.GetSet()[0].Targets[0].ColumnName!.Segments[0] == "price");
+        var directAssignment = changed.GetSet().Single();
+        Check(!directAssignment.UsesSelect && directAssignment.Select is null &&
+            directAssignment.Values.Single().AsField(SqlTypes.Int64).Node == replacement.Node &&
+            directAssignment.Values.Single().ColumnName is null && sort.Direction == SortDirection.Descending);
+        var assignedQuery = Sql.Update(Books).Set(Sql.Row(Id, Sku),
+            Sql.Select(replacement.As("first"), second.As("second"))).GetSet().Single();
+        Check(assignedQuery.UsesSelect && assignedQuery.Values.IsEmpty && assignedQuery.Select is { } rhs &&
+            rhs.Aliases.SequenceEqual(["first", "second"]) && assignedQuery.Targets.Length == 2 &&
+            rhs.Fields[0].Captured.GetCaptured(Slot(replacement)).Value == 9);
         DmlValidator.Validate(changed.Node, [], "Update");
         var returned = update.Returning(Sql.Project<long>(replacement));
         var body = returned.GetUpdate();

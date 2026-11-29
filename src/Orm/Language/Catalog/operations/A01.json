@@ -6288,22 +6288,6 @@
               "RefKind": "none",
               "Params": false,
               "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ProjectionMetadata",
-          "MethodName": "Fields",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "projection",
-              "Type": "Korda.Orm.Projection`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
             },
             {
               "Name": "selected",
@@ -15706,6 +15690,41 @@
       ]
     },
     {
+      "OperationId": "metadata.constraint.name",
+      "FamilyId": "A01",
+      "NodeKind": "SqlDomain",
+      "OrderedChildRoles": [
+        "constraint metadata"
+      ],
+      "BuilderTransition": "Read its optional SQL constraint name, retaining anonymous declarations.",
+      "TypeRule": "Read its optional SQL constraint name, retaining anonymous declarations.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Read its optional SQL constraint name, retaining anonymous declarations.",
+      "SemanticConstructor": "Korda.Orm.SqlConstraintMetadata.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.constraint.name",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed SQL model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlConstraintMetadata",
+          "MethodName": "get_Name",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
       "OperationId": "metadata.domain.base-type",
       "FamilyId": "A01",
       "NodeKind": "SqlDomain",
@@ -15818,6 +15837,41 @@
       ],
       "Fixtures": [
         "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "metadata.domain.typed-type",
+      "FamilyId": "A01",
+      "NodeKind": "SqlDomain",
+      "OrderedChildRoles": [
+        "typed domain"
+      ],
+      "BuilderTransition": "Return the original typed SQL descriptor of the declared domain.",
+      "TypeRule": "Return the original typed SQL descriptor of the declared domain.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Return the original typed SQL descriptor of the declared domain.",
+      "SemanticConstructor": "Korda.Orm.SqlDomain`1.get_Type",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.domain.typed-type",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed SQL model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDomain`1",
+          "MethodName": "get_Type",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlType`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
       ]
     },
     {
@@ -18271,6 +18325,41 @@
       ]
     },
     {
+      "OperationId": "metadata.enum-label.value",
+      "FamilyId": "A01",
+      "NodeKind": "SqlDomain",
+      "OrderedChildRoles": [
+        "enum label"
+      ],
+      "BuilderTransition": "Read the declared CLR enum value associated with this SQL enum label.",
+      "TypeRule": "Read the declared CLR enum value associated with this SQL enum label.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Read the declared CLR enum value associated with this SQL enum label.",
+      "SemanticConstructor": "Korda.Orm.SqlEnumLabel`1.get_Value",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.enum-label.value",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed SQL model",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlEnumLabel`1",
+          "MethodName": "get_Value",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "!0"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
       "OperationId": "metadata.enum-labels.declare",
       "FamilyId": "A01",
       "NodeKind": "SqlEnumLabels",
@@ -19336,7 +19425,7 @@
       "ConversionRule": "Retain original column conversions, key order and captured expression inputs.",
       "ScopeRule": "Resolve declared fields and relationships by physical relation identity. Reject mismatched field types or conversion witnesses and ambiguous referenced keys.",
       "ResultShapeRule": "Retain primary-before-ordinary key order, foreign column registration order, index key direction, and original typed predicates.",
-      "SemanticConstructor": "Korda.Orm.SqlIdentity.get_Field",
+      "SemanticConstructor": "Korda.Orm.SqlIdentity.get_Field | Korda.Orm.TableIdentity`1.get_Field",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "metadata.identity.getfield",
       "ValidatorIds": [
@@ -19353,6 +19442,14 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.IField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableIdentity`1",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
       "Fixtures": [
@@ -19373,7 +19470,7 @@
       "ConversionRule": "Retain original column conversions, key order and captured expression inputs.",
       "ScopeRule": "Resolve declared fields and relationships by physical relation identity. Reject mismatched field types or conversion witnesses and ambiguous referenced keys.",
       "ResultShapeRule": "Retain primary-before-ordinary key order, foreign column registration order, index key direction, and original typed predicates.",
-      "SemanticConstructor": "Korda.Orm.SqlIdentity.get_Table",
+      "SemanticConstructor": "Korda.Orm.SqlIdentity.get_Table | Korda.Orm.TableIdentity`1.get_Table",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "metadata.identity.gettable",
       "ValidatorIds": [
@@ -19386,6 +19483,14 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlIdentity",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Table"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableIdentity`1",
           "MethodName": "get_Table",
           "GenericArity": 0,
           "Parameters": [],
@@ -20274,6 +20379,57 @@
       "Fixtures": [
         "SchemaCases",
         "RecordTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.record.ordered-fields",
+      "FamilyId": "A01",
+      "NodeKind": "SqlDomain",
+      "OrderedChildRoles": [
+        "field collection"
+      ],
+      "BuilderTransition": "Read the ordered declaration handles, preserving duplicate SQL names and field identity.",
+      "TypeRule": "Read the ordered declaration handles, preserving duplicate SQL names and field identity.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Read the ordered declaration handles, preserving duplicate SQL names and field identity.",
+      "SemanticConstructor": "Korda.Orm.ProjectionMetadata.Fields | Korda.Orm.SqlRecordType`1.get_Fields",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.record.ordered-fields",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "org.jooq.Fields.fields()",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ProjectionMetadata",
+          "MethodName": "Fields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordType`1",
+          "MethodName": "get_Fields",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
       ]
     },
     {
@@ -28060,7 +28216,7 @@
       "DeclaringType": "org.jooq.Fields",
       "File": "jOOQ/src/main/java/org/jooq/Fields.java",
       "Signature": "Field<?> @NotNull [] fields()",
-      "OperationId": "atom.a01.fields.projection",
+      "OperationId": "metadata.record.ordered-fields",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -28076,6 +28232,14 @@
               "Optional": false
             }
           ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlRecordType`1",
+          "MethodName": "get_Fields",
+          "GenericArity": 0,
+          "Parameters": [],
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
@@ -28773,6 +28937,14 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.IField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableIdentity`1",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
       "Disposition": "required-planned",
@@ -28788,6 +28960,14 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlIdentity",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Table"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableIdentity`1",
           "MethodName": "get_Table",
           "GenericArity": 0,
           "Parameters": [],

@@ -62,6 +62,12 @@ internal static class SchemaCases
             named.Name != originalName || named.Comment.Text != comment.Text || typedDomain.BaseType != SqlTypes.Int32.Descriptor ||
             untyped.BaseType is not null || p.Table != parent)
             throw new Exception("Explicit named object lost its identifier or comment.");
+        var typedIdentity = parent.Identity(pid);
+        var unnamed = Sql.TableRow(child,Sql.SelectDynamic(cid).Projection).Describe([Sql.Unique([cid])]);
+        if (!ReferenceEquals(typedIdentity.Table, parent) || !ReferenceEquals(typedIdentity.Field, pid) ||
+            typedDomain.Type != SqlTypes.Int32 || key.Name?.Segments[^1] != "parent_ref" ||
+            unnamed.GetKeys().Single().Name is not null)
+            throw new Exception("Typed identity, domain or constraint metadata changed its declaration.");
         var start = Sql.Value(3);
         var options = seq.WithOptions(start: start, max: Sql.Literal(19), cycle: true);
         if (options.StartWith != start || !options.Cycle || seq.Cycle || seq.StartWith is not null || options.MaxValue is null)
