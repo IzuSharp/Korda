@@ -1,8 +1,12 @@
 namespace Korda.Orm;
 
 /// <summary>A nonreturning SQL mutation.</summary>
-public abstract class Mutation
+public abstract class Mutation : IStatementPart
 {
+    SqlNode IStatementPart.StatementNode => Node;
+    ParameterValues IStatementPart.StatementCaptures => Captured;
+    ResultShape? IStatementPart.DeclaredResult => null;
+
     internal DmlNode Node { get; }
     internal ParameterValues Captured { get; }
     internal Mutation(DmlNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
@@ -27,8 +31,12 @@ public sealed class DeleteBuilder : Mutation
 }
 
 /// <summary>A SQL mutation with a typed result projection.</summary>
-public sealed class ReturningMutation<T>
+public sealed class ReturningMutation<T> : IStatementPart
 {
+    SqlNode IStatementPart.StatementNode => Node;
+    ParameterValues IStatementPart.StatementCaptures => Captured;
+    ResultShape? IStatementPart.DeclaredResult => Projection.Shape;
+
     internal DmlNode Node { get; }
     internal ParameterValues Captured { get; }
     /// <summary>The fields and shape produced by this operation.</summary>
@@ -56,8 +64,12 @@ public sealed class ConflictBuilder
 }
 
 /// <summary>A completed SQL data-definition command.</summary>
-public sealed class DdlCommand
+public sealed class DdlCommand : IStatementPart
 {
+    SqlNode IStatementPart.StatementNode => Node;
+    ParameterValues IStatementPart.StatementCaptures => Captured;
+    ResultShape? IStatementPart.DeclaredResult => null;
+
     internal DdlCommandNode Node { get; }
     internal ParameterValues Captured { get; }
     internal DdlCommand(DdlCommandNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
