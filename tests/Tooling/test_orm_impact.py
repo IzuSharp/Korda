@@ -161,7 +161,9 @@ class OrmImpactTests(unittest.TestCase):
         self.assertIn("orm-multiresult", p["reasons"])
         git(self.repo, "rm", "--quiet", "src/Orm/Execution/MultipleResults/BatchPlan.Results.cs")
         self.assertIn("orm-multiresult", self.plan()["reasons"])
-        for kind, expected in [("project", "missing referenced project"), ("unknown", "Unregistered CI path"),
+        for kind, expected in [("project", "missing referenced project"), ("fixture-ref", "missing referenced project"),
+                               ("solution", "missing referenced project"), ("identity", "registered package identity"),
+                               ("unknown", "Unregistered CI path"),
                                ("ambiguous", "Ambiguous ownership"), ("cycle", "Invalid module dependency"),
                                ("stale", "Invalid CI action")]:
             with self.subTest(kind=kind):
@@ -169,6 +171,17 @@ class OrmImpactTests(unittest.TestCase):
                 spec = json.loads(self.registry.read_bytes())
                 if kind == "project":
                     git(self.repo, "rm", "--quiet", "src/Orm/Contracts/Korda.Orm.Contracts.csproj")
+                elif kind == "fixture-ref":
+                    fixture = self.repo / "tests/Orm/Contracts/Bad.csproj"
+                    fixture.write_text('<Project><ItemGroup><ProjectReference Include="missing.csproj" /></ItemGroup></Project>')
+                elif kind == "solution":
+                    sln = self.repo / "Korda.slnx"
+                    sln.write_text(sln.read_text().replace("</Solution>", '<Project Path="tests/Orm/Gone.csproj" /></Solution>'))
+                elif kind == "identity":
+                    manifest = self.repo / "packaging/orm/Korda.Orm.json"
+                    data = json.loads(manifest.read_text())
+                    data["module"] = "orm-package-wrong"
+                    manifest.write_text(json.dumps(data))
                 elif kind == "unknown":
                     (self.repo / "src/Orm/unregistered.cs").touch()
                 elif kind == "ambiguous":
@@ -327,13 +340,20 @@ class OrmImpactTests(unittest.TestCase):
              "--output", "artifacts/precompile-catalog"],
             ["--case", "precompile-policy", "--profile", "sqlite-3.45"],
         ]
-        runner = (
-            "import json,sys\nfrom pathlib import Path\n"
-            "sys.path.insert(0,'eng/ci')\nfrom database_plan import catalog_steps\nfrom runner import Context\n"
-            "Context(Path('plan.json')).execute(catalog_steps('linux'),json.loads(sys.argv[1]))\n"
-        )
+        cases = ["tests/Orm/RawSql/Native/Postgres/Case.cs", "tests/Orm/Batch/Native/Postgres/Case.cs",
+                 "tests/Orm/Providers/MySql/MariaDb/Case.cs", "tests/Orm/Precompile/Frontend/Case.cs",
+                 "tests/Orm/Precompile/Conformance/Case.cs", "samples/orm/14-precompile-policy/config.json",
+                 "tests/Orm/Providers/Sqlite/Case.cs"]
+        plan = self.plan(*cases)
         with tempfile.TemporaryDirectory() as tmp:
             log = Path(tmp) / "args.jsonl"
-            subprocess.run([sys.executable, "-c", runner, json.dumps(selected)], cwd=self.repo,
-                           env=os.environ | {"ORM_ARGV_LOG": str(log)}, check=True, capture_output=True)
-            self.assertEqual([json.loads(line) for line in log.read_text().splitlines()], expected)
+            path = Path(tmp) / "plan.json"
+            path.write_text(json.dumps(plan))
+            env = os.environ | {"ORM_ARGV_LOG": str(log), "KORDA_TEST_POSTGRES": "borrowed-route-fixture",
+                                "KORDA_TEST_MARIADB": "borrowed-route-fixture"}
+            for action in selected:
+                subprocess.run([sys.executable, "eng/ci/worker.py", "run", str(path), action], cwd=self.repo,
+                               env=env, check=True, capture_output=True)
+            subprocess.run([sys.executable, "eng/ci/worker.py", "module-check", str(path), "orm-sqlite-driver"],
+                           cwd=self.repo, env=env, check=True, capture_output=True)
+            self.assertEqual([json.loads(line) for line in log.read_text().splitlines()], expected + [["--mode", "native"]])

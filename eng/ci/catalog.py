@@ -163,8 +163,6 @@ class Catalog:
         # Relative source roots cover linked files and dynamically loaded native assets.
         for path, xml in projects:
             module, kind = self.owner(path)
-            if kind != "sources":
-                continue
             for node in ET.fromstring(xml).iter("ProjectReference"):
                 include = node.get("Include", "").replace("\\", "/")
                 if not include or "$" in include:
@@ -172,6 +170,8 @@ class Catalog:
                 target = posixpath.normpath(posixpath.join(posixpath.dirname(path), include))
                 if tracked is not None and target not in tracked:
                     raise ValueError(f"{path}: missing referenced project {target}")
+                if kind != "sources":
+                    continue  # Test references never change a production assembly's dependencies.
                 other, _ = self.owner(target)
                 deps = self.modules[module].setdefault("depends", [])
                 if other != module and other not in deps:
@@ -211,11 +211,20 @@ def load_catalog(tree=None, *, historical=False):
         projects = git("ls-tree", "-r", "--name-only", tree).decode().splitlines()
         tracked = set(projects)
         for module, spec in modules.items():
-            if spec.get("package_manifest") and spec["package_manifest"] not in tracked:
-                raise ValueError(f"{module}: missing registered manifest {spec['package_manifest']}")
-        catalog.add_project_references(
-            ((p, git("show", tree + ":" + p)) for p in projects
-             if p.endswith(".csproj") and catalog.owner(p)[1] == "sources"),
-            tracked=tracked,
-        )
+            path = spec.get("package_manifest")
+            if path:
+                if path not in tracked:
+                    raise ValueError(f"{module}: missing registered manifest {path}")
+                manifest = json.loads(git("show", f"{tree}:{path}"))
+                if (manifest.get("module"), manifest.get("id")) != (module, spec["package"]):
+                    raise ValueError(f"{path}: registered package identity or module does not match {module}")
+        project_inputs = (p for p in projects if p.endswith(".csproj") and
+                          (catalog.owner(p)[1] == "sources" or p.startswith(("tests/Orm/", "samples/orm/", "packaging/orm/"))))
+        catalog.add_project_references(((p, git("show", tree + ":" + p)) for p in project_inputs), tracked=tracked)
+        if "Korda.slnx" in tracked and not historical:
+            solution = ET.fromstring(git("show", tree + ":Korda.slnx"))
+            for item in solution.iter("Project"):
+                path = posixpath.normpath(item.attrib["Path"].replace("\\", "/"))
+                if path not in tracked:
+                    raise ValueError(f"Korda.slnx: missing referenced project {path}")
     return catalog

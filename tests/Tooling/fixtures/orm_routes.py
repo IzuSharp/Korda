@@ -94,8 +94,6 @@ def activate(repo):
     commands = ordinary | {a.commands[0][1]: a.commands[0][0] for a in actions.values()}
     for path, interpreter in commands.items():
         target = repo / path
-        if target.is_file():
-            continue
         target.parent.mkdir(parents=True, exist_ok=True)
         # These scripts observe actual worker argv in the temporary repository; product commands stay untouched.
         script = (
