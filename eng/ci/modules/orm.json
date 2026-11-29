@@ -655,7 +655,9 @@
   "orm-packaging-tests": {
     "tests": ["tests/Tooling/fixtures/orm_packages/", "tests/Tooling/test_orm_packages.py"],
     "shared_inputs": ["eng/ci/module_job.py", "eng/ci/validate_public.py", "eng/ci/orm_package_graph.py", "eng/ci/orm_package_contexts.py", "eng/ci/orm_package_archives.py", "eng/ci/orm_package_restore.py", "eng/ci/orm_package_job.py", "src/Packaging.Linux/packages.py", "src/Verification.Compatibility/compatibility.py"],
-    "depends": ["orm-packaging-tools"]
+    "depends": ["orm-packaging-tools"],
+    "run": ["python3", "tests/Tooling/fixtures/orm_packages/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-packaging-tools": {
     "sources": ["eng/orm-package/"]
