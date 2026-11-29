@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "platform": "linux-x64",
+  "archives": {
+    "mysql": {
+      "id": "mysql-8.4.11",
+      "version": "8.4.11",
+      "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.11-linux-glibc2.28-x86_64-minimal.tar.xz",
+      "bytes": 79777440,
+      "sha256": "383f54e124d5f325d67f0c6912a8f96814eedc761a17ea30112e52fa4cc6b143"
+    },
+    "mariadb": {
+      "id": "mariadb-11.8.10",
+      "version": "11.8.10",
+      "url": "https://archive.mariadb.org/mariadb-11.8.10/bintar-linux-systemd-x86_64/mariadb-11.8.10-linux-systemd-x86_64.tar.gz",
+      "bytes": 413068258,
+      "sha256": "15ca40274597af84fa8f89f8248b37740c5a712c003df80b4c7b32a4486e2027"
+    },
+    "libaio": {
+      "id": "libaio1_0.3.113-4",
+      "url": "https://deb.debian.org/debian/pool/main/liba/libaio/libaio1_0.3.113-4_amd64.deb",
+      "bytes": 13360,
+      "sha256": "d1476e4beab3d85f8a7d31de94c27472711ed3ef399ce70708e24b259426125b"
+    }
+  }
+}
