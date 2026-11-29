@@ -129,6 +129,7 @@ internal static class ExpansionLowering
         protected override SqlNode RewriteNode(SqlNode node)
         {
             var current = Children(node);
+            current = GroupedMembership.PrepareFilters(current, profile);
             if (current is DmlNode mutation && GroupedMembership.Contains(mutation) &&
                 Emulated(capabilities, "join.membership", "default", "join.correlated-exists", ExpansionPhase.BeforeDialect))
                 return GroupedMembership.Prepare(mutation, profile);

@@ -74,7 +74,7 @@ internal static class MariaJsonAggregateWriter
         {
             var key = node.Arguments[0];
             if (SqlSemanticBuilder.RelationalFieldType(key)?.Id.Value != "text") throw Unsupported(writer.Profile, "key-encoding");
-            WriteObject(() => writer.Visit(key, 0), Value, writer);
+            WriteObject(() => Utf8Text(() => writer.Visit(key, 0), writer), Value, writer);
         }
         else WriteArray(Value, Order, writer);
 
@@ -98,13 +98,24 @@ internal static class MariaJsonAggregateWriter
 
     internal static void WriteValue(string kind, Action operand, ISqlWriter writer)
     {
-        if (kind == "json") { writer.Write("JSON_EXTRACT("); operand(); writer.Write(", '$')"); }
+        if (kind == "text") Utf8Text(operand, writer);
+        else if (kind == "json") { writer.Write("JSON_EXTRACT("); Utf8Text(operand, writer); writer.Write(", '$')"); }
         else if (kind == "boolean")
         {
             writer.Write("JSON_EXTRACT(CASE WHEN "); operand(); writer.Write(" IS NULL THEN 'null' WHEN ");
             operand(); writer.Write(" THEN 'true' ELSE 'false' END, '$')");
         }
         else operand();
+    }
+
+    // UTF-16 and UTF-32 SQL strings store the structural punctuation in multiple
+    // bytes. Serialize both the guard and its result in UTF-8. Binary-backed text
+    // must round-trip as strict UTF-8 before the server may transcode it.
+    private static void Utf8Text(Action operand, ISqlWriter w)
+    {
+        void Utf8() { w.Write("CONVERT("); operand(); w.Write(" USING utf8mb4)"); }
+        w.Write("CASE WHEN CHARSET("); operand(); w.Write(") = 'binary' AND BINARY ");
+        Utf8(); w.Write(" <> BINARY "); operand(); Overflow(w); w.Write(" "); Utf8(); w.Write(" END");
     }
 
     internal static void WriteArray(Action value, Action order, ISqlWriter w)

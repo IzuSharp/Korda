@@ -28,6 +28,15 @@ internal static class AtomModels
         var coerce=Sql.Coerce(a,SqlTypes.NullableInt32);
         Check(coerce.WithCastField(b).GetCastField().Node==b.Node && coerce.Node is NullabilityNode,"Coercion remains metadata only");
 
+        var lifted=a.Nullable();
+        var liftedText=text.NullableReference();
+        Check(lifted.TypeDescriptor.Nullability==SqlNullability.Nullable && liftedText.TypeDescriptor.Nullability==SqlNullability.Nullable &&
+            ReferenceEquals(lifted.Captured,a.Captured) && ReferenceEquals(liftedText.Captured,text.Captured),"Nullable lifts keep captures");
+        var omitted=Sql.Case(SqlTypes.Int32).When(a.Lt(b),a).End();
+        var simpleOmitted=Sql.Case(a,SqlTypes.Text).When(1,text).EndReference();
+        Check(omitted.Node is CaseNode { Else:null } && simpleOmitted.Node is CaseNode { Else:null } &&
+            omitted.TypeDescriptor.Nullability==SqlNullability.Nullable && simpleOmitted.TypeDescriptor.Nullability==SqlNullability.Nullable,
+            "Closing a CASE omits ELSE and admits SQL NULL");
         var first=Sql.Case(SqlTypes.Int32).When(a.Lt(b),a).Else(b);
         var pairs=first.GetSearchedBranches();
         var reordered=first.WithSearchedBranches(pairs.Concat(pairs).RemoveFirst());
@@ -41,6 +50,9 @@ internal static class AtomModels
         Check(Sql.DecodeReference(1,1,"one",2,"two","other").GetValueBranches().Count==2,"Raw positional DECODE");
         var iif=Sql.Iif(a.Eq(b),a,b);
         Check(iif.WithIfTrue(b).GetIfTrue().Node==b.Node && iif.WithIfCondition(a.Ne(b)).GetIfCondition().Node is CompareNode,"IIF branches");
+        var nextIif=iif.WithIfFalse(b);
+        Check(nextIif.GetIfFalse().Node==b.Node && ReferenceEquals(nextIif.GetIfTrue().Node,iif.GetIfTrue().Node),
+            "Replacing an IIF fallback preserves its prior true branch");
         var nvl=Sql.Nvl(a,b);
         Check(nvl.WithNvlDefault(a).GetNvlDefault().Node==a.Node && nvl.WithNullFunctionValue(b).GetNullFunctionValue().Node==b.Node,"NVL operand");
         Check(Sql.Nvl2(a,b,a).WithNvl2Value(b).GetNvl2Value().Node==b.Node,"NVL2 input");
@@ -75,6 +87,10 @@ internal static class AtomModels
         var coerced=rows.Coerce(a.As("mapped"));
         Check(ReferenceEquals(coerced.Node,rows.Node) && ReferenceEquals(coerced.Captured,rows.Captured) &&
             coerced.Projection.Shape.Members[0].Name=="mapped" && coerced.Projection.Shape.Columns[0].Alias=="a","Result mapping preserves physical SQL");
+        var typedProjection=Sql.Select(a.As("typed_member")).Projection;
+        var remapped=rows.Coerce(typedProjection);
+        Check(ReferenceEquals(remapped.Node,rows.Node) && remapped.Projection.Shape.Columns[0].Alias=="a" &&
+            remapped.Projection.Shape.Members[0].Name=="typed_member","Typed result coercion preserves physical output");
         var observed=new DynamicRecord(coerced.Projection.Shape,[DynamicCells.Create(SqlTypes.Int32,5)]);
         Check(observed.GetMember("mapped",SqlTypes.Int32)==5 && observed.Get("a",SqlTypes.Int32)==5,"Logical and physical output names");
         Check(a.In(new[]{observed,observed}).GetInList().Count==2 && a.NotIn(Array.Empty<DynamicRecord>()).Node is TruthNode {Value:true},"Materialized membership");

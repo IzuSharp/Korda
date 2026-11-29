@@ -15,17 +15,17 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "ANY over empty input is false; ALL over empty input is true. A decisive true/false precedes UNKNOWN.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.Sql.All",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite; Korda.Orm.QuantifiedComparisons.Lower; Korda.Orm.AtomSqlWriter.WriteRange",
       "AvailabilityId": "atom.a05.all",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
-      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "ValuePolicy": "Keep array parameters as one slot, fixed array elements in source order, and each input query as one relation.",
       "Upstream": "org.jooq.impl.DSL.all",
       "CSharpMethods": [
         {
@@ -99,27 +99,28 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
     {
       "OperationId": "atom.a05.and.upper",
       "FamilyId": "A05",
-      "NodeKind": "Compare",
+      "NodeKind": "Between",
       "OrderedChildRoles": [
         "upper"
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.BetweenAndStep`1.And",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.and.upper",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.BetweenAndStep.and",
@@ -158,6 +159,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -174,17 +176,17 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "ANY over empty input is false; ALL over empty input is true. A decisive true/false precedes UNKNOWN.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.Sql.Any",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite; Korda.Orm.QuantifiedComparisons.Lower; Korda.Orm.AtomSqlWriter.WriteRange",
       "AvailabilityId": "atom.a05.any",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
-      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "ValuePolicy": "Keep array parameters as one slot, fixed array elements in source order, and each input query as one relation.",
       "Upstream": "org.jooq.impl.DSL.any",
       "CSharpMethods": [
         {
@@ -258,6 +260,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -272,15 +275,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Between",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.between",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.between",
@@ -393,13 +396,14 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
     {
       "OperationId": "atom.a05.betweenSymmetric",
       "FamilyId": "A05",
-      "NodeKind": "Between",
+      "NodeKind": "Predicate",
       "OrderedChildRoles": [
         "value",
         "lower",
@@ -407,15 +411,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.ExtendedRowOperations.BetweenSymmetric",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.WriteRange",
       "AvailabilityId": "atom.a05.betweenSymmetric",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.betweenSymmetric",
@@ -528,6 +532,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -542,16 +547,16 @@
         "right"
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
-      "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "TypeRule": "Validate the compatible degree-one operand and effective conversion, then select the comparator grammar available for this scalar, subquery or quantified role.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
-      "SemanticConstructor": "Korda.Orm.FieldOperations.Compare",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.Compare, Korda.Orm.FieldOperations.CompareWith",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite, Korda.Orm.AtomSqlWriter.TryWrite, Korda.Orm.QuantifiedPatterns.Lower",
       "AvailabilityId": "atom.a05.compare",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.compare",
@@ -615,9 +620,70 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CompareWith",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparator",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CompareWith",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparator",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -631,18 +697,18 @@
         "query"
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
-      "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "TypeRule": "Validate the compatible degree-one operand and effective conversion, then select the comparator grammar available for this scalar, subquery or quantified role.",
+      "NullRule": "ANY over empty input is false; ALL over empty input is true. A decisive true/false precedes UNKNOWN.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
-      "SemanticConstructor": "Korda.Orm.FieldOperations.Compare",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.Compare, Korda.Orm.FieldOperations.CompareWith",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite, Korda.Orm.AtomSqlWriter.TryWrite, Korda.Orm.QuantifiedPatterns.Lower",
       "AvailabilityId": "atom.a05.compare.quantified",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
-      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "ValuePolicy": "Keep array parameters as one slot, fixed array elements in source order, and each input query as one relation.",
       "Upstream": "org.jooq.Field.compare",
       "CSharpMethods": [
         {
@@ -674,9 +740,70 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CompareWith",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparator",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CompareWith",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparator",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -690,16 +817,16 @@
         "query"
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
-      "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "TypeRule": "Validate the compatible degree-one operand and effective conversion, then select the comparator grammar available for this scalar, subquery or quantified role.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
-      "SemanticConstructor": "Korda.Orm.FieldOperations.Compare",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.Compare, Korda.Orm.FieldOperations.CompareWith",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite, Korda.Orm.AtomSqlWriter.TryWrite, Korda.Orm.QuantifiedPatterns.Lower",
       "AvailabilityId": "atom.a05.compare.subquery",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.compare",
@@ -733,9 +860,40 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CompareWith",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparator",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -749,15 +907,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Eq",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.eq",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.eq, org.jooq.Field.equal",
@@ -810,6 +968,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -823,17 +982,17 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "ANY over empty input is false; ALL over empty input is true. A decisive true/false precedes UNKNOWN.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.ExtendedRowOperations.Eq",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite; Korda.Orm.QuantifiedComparisons.Lower; Korda.Orm.AtomSqlWriter.WriteRange",
       "AvailabilityId": "atom.a05.eq.quantified",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
-      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "ValuePolicy": "Keep array parameters as one slot, fixed array elements in source order, and each input query as one relation.",
       "Upstream": "org.jooq.Field.equal",
       "CSharpMethods": [
         {
@@ -858,9 +1017,33 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Eq",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -874,15 +1057,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Eq",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.eq.subquery",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.eq, org.jooq.Field.equal",
@@ -912,6 +1095,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -924,15 +1108,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.Sql.Exists",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.SubqueryWriter.Exists",
       "AvailabilityId": "atom.a05.exists",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.impl.DSL.exists",
@@ -955,6 +1139,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -968,15 +1153,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Ge",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.ge",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.ge, org.jooq.Field.greaterOrEqual",
@@ -1029,6 +1214,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1042,17 +1228,17 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "ANY over empty input is false; ALL over empty input is true. A decisive true/false precedes UNKNOWN.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.ExtendedRowOperations.Ge",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite; Korda.Orm.QuantifiedComparisons.Lower; Korda.Orm.AtomSqlWriter.WriteRange",
       "AvailabilityId": "atom.a05.ge.quantified",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
-      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "ValuePolicy": "Keep array parameters as one slot, fixed array elements in source order, and each input query as one relation.",
       "Upstream": "org.jooq.Field.greaterOrEqual",
       "CSharpMethods": [
         {
@@ -1077,9 +1263,33 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Ge",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1093,15 +1303,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Ge",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.ge.subquery",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.ge, org.jooq.Field.greaterOrEqual",
@@ -1131,6 +1341,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1144,15 +1355,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Gt",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.gt",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.greaterThan, org.jooq.Field.gt",
@@ -1205,6 +1416,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1218,17 +1430,17 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "ANY over empty input is false; ALL over empty input is true. A decisive true/false precedes UNKNOWN.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.ExtendedRowOperations.Gt",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite; Korda.Orm.QuantifiedComparisons.Lower; Korda.Orm.AtomSqlWriter.WriteRange",
       "AvailabilityId": "atom.a05.gt.quantified",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
-      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "ValuePolicy": "Keep array parameters as one slot, fixed array elements in source order, and each input query as one relation.",
       "Upstream": "org.jooq.Field.greaterThan",
       "CSharpMethods": [
         {
@@ -1253,9 +1465,33 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Gt",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1269,15 +1505,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Gt",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.gt.subquery",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.greaterThan, org.jooq.Field.gt",
@@ -1307,6 +1543,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1320,15 +1557,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Empty input is false for IN and true for NOT IN. A NULL member yields UNKNOWN when there is no matching member.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.In",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.in",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.in",
@@ -1358,6 +1595,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1371,15 +1609,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Empty input is false for IN and true for NOT IN. A NULL member yields UNKNOWN when there is no matching member.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.In",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.WriteRange",
       "AvailabilityId": "atom.a05.in.fields",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.in",
@@ -1409,28 +1647,29 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
     {
       "OperationId": "atom.a05.in.subquery",
       "FamilyId": "A05",
-      "NodeKind": "In",
+      "NodeKind": "InSubquery",
       "OrderedChildRoles": [
         "value",
         "values"
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Empty input is false for IN and true for NOT IN. A NULL member yields UNKNOWN when there is no matching member.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.In",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.SubqueryWriter.Membership",
       "AvailabilityId": "atom.a05.in.subquery",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.in",
@@ -1460,6 +1699,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1473,15 +1713,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.IsDistinctFrom",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.isDistinctFrom",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.isDistinctFrom",
@@ -1534,6 +1774,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1547,15 +1788,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.IsDistinctFrom",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.isDistinctFrom.subquery",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.isDistinctFrom",
@@ -1585,6 +1826,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1598,15 +1840,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.IsNotDistinctFrom",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.isNotDistinctFrom",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.isNotDistinctFrom",
@@ -1659,6 +1901,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1672,15 +1915,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.IsNotDistinctFrom",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.isNotDistinctFrom.subquery",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.isNotDistinctFrom",
@@ -1710,6 +1953,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1722,15 +1966,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.IsNotNull",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.isNotNull",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.isNotNull",
@@ -1753,6 +1997,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1765,15 +2010,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.IsNull",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.isNull",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.isNull",
@@ -1796,6 +2041,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1809,15 +2055,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Le",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.le",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.le, org.jooq.Field.lessOrEqual",
@@ -1870,6 +2116,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1883,17 +2130,17 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "ANY over empty input is false; ALL over empty input is true. A decisive true/false precedes UNKNOWN.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.ExtendedRowOperations.Le",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite; Korda.Orm.QuantifiedComparisons.Lower; Korda.Orm.AtomSqlWriter.WriteRange",
       "AvailabilityId": "atom.a05.le.quantified",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
-      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "ValuePolicy": "Keep array parameters as one slot, fixed array elements in source order, and each input query as one relation.",
       "Upstream": "org.jooq.Field.lessOrEqual",
       "CSharpMethods": [
         {
@@ -1918,9 +2165,33 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Le",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1934,15 +2205,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Le",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.le.subquery",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.le, org.jooq.Field.lessOrEqual",
@@ -1972,6 +2243,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -1985,15 +2257,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Lt",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.lt",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.lessThan, org.jooq.Field.lt",
@@ -2046,6 +2318,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -2059,17 +2332,17 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "ANY over empty input is false; ALL over empty input is true. A decisive true/false precedes UNKNOWN.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.ExtendedRowOperations.Lt",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite; Korda.Orm.QuantifiedComparisons.Lower; Korda.Orm.AtomSqlWriter.WriteRange",
       "AvailabilityId": "atom.a05.lt.quantified",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
-      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "ValuePolicy": "Keep array parameters as one slot, fixed array elements in source order, and each input query as one relation.",
       "Upstream": "org.jooq.Field.lessThan",
       "CSharpMethods": [
         {
@@ -2094,9 +2367,33 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Lt",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -2110,15 +2407,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Lt",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.lt.subquery",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.lessThan, org.jooq.Field.lt",
@@ -2148,6 +2445,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -2161,15 +2459,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Ne",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.ne",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.ne, org.jooq.Field.notEqual",
@@ -2222,6 +2520,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -2235,17 +2534,17 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "ANY over empty input is false; ALL over empty input is true. A decisive true/false precedes UNKNOWN.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.ExtendedRowOperations.Ne",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite; Korda.Orm.QuantifiedComparisons.Lower; Korda.Orm.AtomSqlWriter.WriteRange",
       "AvailabilityId": "atom.a05.ne.quantified",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
-      "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
+      "ValuePolicy": "Keep array parameters as one slot, fixed array elements in source order, and each input query as one relation.",
       "Upstream": "org.jooq.Field.notEqual",
       "CSharpMethods": [
         {
@@ -2270,9 +2569,33 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Ne",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -2286,15 +2609,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Ne",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.ne.subquery",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.ne, org.jooq.Field.notEqual",
@@ -2324,6 +2647,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -2338,15 +2662,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.NotBetween",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.notBetween",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.notBetween",
@@ -2459,13 +2783,14 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
     {
       "OperationId": "atom.a05.notBetweenSymmetric",
       "FamilyId": "A05",
-      "NodeKind": "Between",
+      "NodeKind": "Predicate",
       "OrderedChildRoles": [
         "value",
         "lower",
@@ -2473,15 +2798,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.ExtendedRowOperations.NotBetweenSymmetric",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.WriteRange",
       "AvailabilityId": "atom.a05.notBetweenSymmetric",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.notBetweenSymmetric",
@@ -2594,6 +2919,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -2606,15 +2932,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Use SQL three-valued comparison semantics. Null-safe comparators always return true or false.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.Sql.NotExists",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.SubqueryWriter.Exists",
       "AvailabilityId": "atom.a05.notExists",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.impl.DSL.notExists",
@@ -2637,6 +2963,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -2650,15 +2977,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Empty input is false for IN and true for NOT IN. A NULL member yields UNKNOWN when there is no matching member.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.NotIn",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.ScalarPredicateWriter.TryWrite",
       "AvailabilityId": "atom.a05.notIn",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.notIn",
@@ -2688,6 +3015,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -2701,15 +3029,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Empty input is false for IN and true for NOT IN. A NULL member yields UNKNOWN when there is no matching member.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.NotIn",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.WriteRange",
       "AvailabilityId": "atom.a05.notIn.fields",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.notIn",
@@ -2739,28 +3067,29 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
     {
       "OperationId": "atom.a05.notIn.subquery",
       "FamilyId": "A05",
-      "NodeKind": "In",
+      "NodeKind": "InSubquery",
       "OrderedChildRoles": [
         "value",
         "values"
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Empty input is false for IN and true for NOT IN. A NULL member yields UNKNOWN when there is no matching member.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.NotIn",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.SubqueryWriter.Membership",
       "AvailabilityId": "atom.a05.notIn.subquery",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.Field.notIn",
@@ -2790,6 +3119,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -2802,15 +3132,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Exclude rows containing any SQL NULL before grouping all columns to find duplicate rows.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.Sql.NotUnique",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.SubqueryWriter.Exists",
       "AvailabilityId": "atom.a05.notUnique",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.impl.DSL.notUnique",
@@ -2833,6 +3163,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -2845,15 +3176,15 @@
       ],
       "BuilderTransition": "Freeze typed operands in declaration order.",
       "TypeRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
-      "NullRule": "Use typed compatible operands, retain SQL three-valued comparison, and check subquery degree and retained conversion.",
+      "NullRule": "Exclude rows containing any SQL NULL before grouping all columns to find duplicate rows.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
       "SemanticConstructor": "Korda.Orm.Sql.Unique",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.SubqueryWriter.Exists",
       "AvailabilityId": "atom.a05.unique",
       "ValidatorIds": [
-        "atom.operand-context"
+        "comparison.type-scope"
       ],
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.impl.DSL.unique",
@@ -2876,6 +3207,7 @@
         }
       ],
       "Fixtures": [
+        "ComparisonCases.Verify",
         "ATOM-A05"
       ]
     },
@@ -3046,6 +3378,144 @@
             {
               "Name": "right",
               "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Eq",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Ge",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Gt",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Le",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Lt",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Ne",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -5070,6 +5540,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CompareWith",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparator",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Disposition": "required-planned"
@@ -5110,6 +5610,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CompareWith",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparator",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Disposition": "required-planned"
@@ -5137,6 +5667,36 @@
             {
               "Name": "operation",
               "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CompareWith",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparator",
+              "Type": "Korda.Orm.SqlComparator",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -5190,6 +5750,66 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CompareWith",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparator",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "CompareWith",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comparator",
+              "Type": "Korda.Orm.SqlComparator",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Disposition": "required-planned"
@@ -5217,6 +5837,29 @@
             {
               "Name": "right",
               "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Eq",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -5349,6 +5992,29 @@
             {
               "Name": "right",
               "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Eq",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -5524,6 +6190,29 @@
             {
               "Name": "right",
               "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Ge",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -5728,6 +6417,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Ge",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Disposition": "required-planned"
@@ -5827,6 +6539,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Gt",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Disposition": "required-planned"
@@ -5920,6 +6655,29 @@
             {
               "Name": "right",
               "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Gt",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -6539,6 +7297,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Le",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Disposition": "required-planned"
@@ -6599,6 +7380,29 @@
             {
               "Name": "right",
               "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Le",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -6803,6 +7607,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Lt",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Disposition": "required-planned"
@@ -6830,6 +7657,29 @@
             {
               "Name": "right",
               "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Lt",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -6962,6 +7812,29 @@
             {
               "Name": "right",
               "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Ne",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -7485,6 +8358,29 @@
             {
               "Name": "right",
               "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "MethodName": "Ne",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedArray`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false

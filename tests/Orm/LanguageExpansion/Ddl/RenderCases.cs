@@ -350,7 +350,7 @@ internal static partial class RenderCases
             alter.GetAs()?.Columns.Length != 1 || !ReferenceEquals(alter.GetView(), physicalView) ||
             alter.ToCommand().Node.Requirement != DdlCommandRequirement.Emulation)
             throw new InvalidOperationException("The independent ALTER VIEW actions were lost.");
-        Reject(family, alter.ToCommand().Node);
+        if (family is DatabaseFamily.MySql or DatabaseFamily.Sqlite) Reject(family, alter.ToCommand().Node);
         var materialized = view.WithMaterialized(true);
         if (!materialized.GetMaterialized() || materialized.WithMaterialized(false).GetMaterialized() ||
             !ReferenceEquals(materialized.ToCommand().Node, materialized.Node) || materialized.Node.Object != DdlObject.MaterializedView)
@@ -370,6 +370,7 @@ internal static partial class RenderCases
 
     internal static void Run()
     {
+        CheckTableOperands();
         TableOptionDeclarations();
         TableModel();
         SequenceModel();
@@ -514,6 +515,12 @@ internal static partial class RenderCases
     {
         Directory.CreateDirectory(directory);
         WriteControlProfileFixtures(directory);
+        WriteTableCapabilities(directory);
+        WriteCommentPrivilegeFixtures(directory);
+        WriteSequenceProfileFixtures(directory);
+        WriteViewProfileFixtures(directory);
+        WriteConstraintProfileFixtures(directory);
+        WritePublicProfileFixtures(directory);
         WriteOperations(directory, "PostgreSql.domain-type-model.sql", DomainTypeModel(), DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.routine.sql", [RoutineComment()], DatabaseFamily.PostgreSql);
         WriteOperations(directory, "PostgreSql.domain.sql", DomainCommands(), DatabaseFamily.PostgreSql);
@@ -596,12 +603,12 @@ internal static partial class RenderCases
         throw new InvalidOperationException("Unsupported grammar reached the writer.");
     }
 
-    private sealed class Writer(DatabaseFamily family, bool allowParameters = false) : ISqlWriter
+    private sealed class Writer(DatabaseFamily family, bool allowParameters = false, SqlProfile? active = null, bool dollarLiteral = false) : ISqlWriter, IStaticSqlBuffer
     {
         private readonly StringBuilder sql = new();
         internal List<SlotId> Occurrences { get; } = [];
         public string Sql => sql.ToString();
-        public SqlProfile Profile { get; } = new(family, family switch
+        public SqlProfile Profile { get; } = active ?? new(family, family switch
         {
             DatabaseFamily.PostgreSql => new Version(18, 0), DatabaseFamily.Sqlite => new Version(3, 45),
             DatabaseFamily.MySql => new Version(8, 4), _ => new Version(11, 8)
@@ -610,6 +617,12 @@ internal static partial class RenderCases
             DatabaseFamily.PostgreSql => new Version(19, 0), DatabaseFamily.Sqlite => new Version(4, 0),
             DatabaseFamily.MySql => new Version(8, 5), _ => new Version(11, 9)
         }, family == DatabaseFamily.PostgreSql ? PlaceholderStyle.Numbered : PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
+        public string RenderWithoutParameters(SqlNode node)
+        {
+            var isolated = new Writer(Profile.Family, false, Profile, dollarLiteral);
+            isolated.Visit(node, 0);
+            return isolated.Sql;
+        }
         public void Write(string s) => sql.Append(s);
         public string Quote(SqlName name)
         {
@@ -620,6 +633,10 @@ internal static partial class RenderCases
         {
             switch (node)
             {
+                case SelectNode { From: TableNode table, Projection: [{ Expression: ColumnNode column }] }:
+                    Write("SELECT "); Write(Quote(column.Name)); Write(" FROM "); Write(Quote(table.Name)); break;
+                case InsertNode insert: InsertStatementRenderer.Write(insert, this); break;
+                case TableNode table: Write(Quote(table.Name)); break;
                 case SelectNode { From: null, Projection: [{ Expression: LiteralNode literal }] }:
                     Write("SELECT "); Visit(literal, 0); break;
                 case SqlFragmentQueryNode query: SqlFragmentWriter.WriteQuery(query, this); break;
@@ -632,6 +649,8 @@ internal static partial class RenderCases
                 case JunctionNode { Operation: BooleanKind.And } j:
                     Visit(j.Left, 0); Write(" AND "); Visit(j.Right, 0); break;
                 case LiteralNode { Value: TypedLiteral.IntegerValue i }: Write(i.Value.ToString(CultureInfo.InvariantCulture)); break;
+                case LiteralNode { Value: TypedLiteral.TextValue s } when dollarLiteral && !s.Value.Contains("$$", StringComparison.Ordinal):
+                    Write("$$" + s.Value + "$$"); break;
                 case LiteralNode { Value: TypedLiteral.TextValue s }: Write("'" + s.Value.Replace("'", "''", StringComparison.Ordinal) + "'"); break;
                 default: throw new InvalidOperationException("Unexpected dialect operand " + node.Kind);
             }

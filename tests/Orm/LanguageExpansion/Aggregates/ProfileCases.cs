@@ -140,6 +140,38 @@ internal static class ProfileCases
             Emit("aggregate.ignoreNulls", Sql.FirstValue(id).IgnoreNulls().Over(window), "1", true);
             Emit("aggregate.fromFirst", Sql.NthValue(id,one).FromFirst().Over(window), "1", true);
             Emit("aggregate.fromLast", Sql.NthValue(id,one).FromLast().Over(window), "1", true);
+            var nullableTwo = Sql.Literal<int?>(2, SqlTypes.NullableInt32);
+            var absent = Sql.Literal<int?>(null, SqlTypes.NullableInt32);
+            Emit("proof.rank-nulls-first", Sql.Rank(nullableTwo).WithinGroupOrderBy(b.Asc(NullOrder.First)), "5", false);
+            Emit("proof.rank-nulls-last", Sql.Rank(absent).WithinGroupOrderBy(b.Desc(NullOrder.Last)), "4", false);
+            Emit("proof.dense-nulls-first", Sql.DenseRank(nullableTwo).WithinGroupOrderBy(b.Asc(NullOrder.First)), "4", false);
+            Emit("proof.cume-null", Sql.CumeDist(absent).WithinGroupOrderBy(b.Asc(NullOrder.First)), "0.5", false);
+            Emit("proof.rank-empty", Sql.Rank(two).WithinGroupOrderBy(id.Asc()).FilterWhere(Sql.False()), "1", false);
+            Emit("proof.percent-empty", Sql.PercentRank(two).WithinGroupOrderBy(id.Asc()).FilterWhere(Sql.False()), "0", false);
+            Emit("proof.cume-empty", Sql.CumeDist(two).WithinGroupOrderBy(id.Asc()).FilterWhere(Sql.False()), "1", false);
+            if (family is DatabaseFamily.Sqlite or DatabaseFamily.PostgreSql)
+            {
+                var quarter = Sql.Literal(0.25m, SqlTypes.Decimal);
+                Emit("proof.percentile-asc", Sql.PercentileCont(quarter).WithinGroupOrderBy(b.Asc()), "-0.5", false);
+                Emit("proof.percentile-desc", Sql.PercentileCont(quarter).WithinGroupOrderBy(b.Desc()), "4", false);
+                Emit("proof.percentile-discrete-zero", Sql.PercentileDisc(Sql.Literal(0m)).WithinGroupOrderBy(b.Asc()), "-2", false);
+                Emit("proof.percentile-discrete-last", Sql.PercentileDisc(Sql.Literal(1m)).WithinGroupOrderBy(b.Asc()), "7", false);
+                Emit("proof.median-empty", Sql.Median(b).FilterWhere(Sql.False()), "NULL", false);
+                Emit("proof.mode-empty", Sql.Mode(x).FilterWhere(Sql.False()), "NULL", false);
+            }
+            if (family == DatabaseFamily.Sqlite)
+            {
+                var high = table.Column("high", SqlTypes.NullableInt64);
+                Emit("proof.large-int-variance", Sql.VarPop(high), "0.6666666666667", false);
+                Emit("proof.large-int-stddev", Sql.StddevSamp(high), "1", false);
+                Emit("proof.cov-empty", Sql.CovarPop(y,x).FilterWhere(Sql.False()), "NULL", false);
+                Emit("proof.slope-horizontal", Sql.RegrSlope(one,x), "0", false);
+                Emit("proof.r2-horizontal", Sql.RegrR2(one,x), "1", false);
+                Emit("proof.r2-vertical", Sql.RegrR2(y,one), "NULL", false);
+                Emit("proof.constant-covariance", Sql.CovarSamp(one,two), "0", false);
+                Emit("proof.constant-variance-empty", Sql.VarPop(one).FilterWhere(Sql.False()), "NULL", false);
+                Emit("proof.constant-samp-singleton", Sql.StddevSamp(one).FilterWhere(id.Ge(Sql.Literal(5))), "NULL", false);
+            }
             Emit("proof.regr-filter", Sql.RegrAvgX(y, x).FilterWhere(id.Ge(two)), "0.5", false);
             Emit("proof.regr-window", Sql.RegrSXX(y, x).Over(Sql.Window()), "16.6666666667", true);
             Emit("proof.bits-window", Sql.BitNandAgg(b).Over(window), "-8", true);

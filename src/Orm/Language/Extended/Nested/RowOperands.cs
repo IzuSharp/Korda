@@ -38,9 +38,7 @@ public sealed class SqlMultisetSource<T>
     {
         node = source.Query;
         captured = ModelCaptures.From(captures, [node]);
-        var left = node;
-        while (left is SetNode set) left = set.Left;
-        items = ((SelectNode)left).Projection;
+        items = SqlSemanticBuilder.QueryOutputs(node);
         Fields = new([.. items.Select(x => x.Expression)], [.. items.Select(x => x.Type)], captured);
     }
 

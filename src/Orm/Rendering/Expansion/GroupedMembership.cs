@@ -13,6 +13,7 @@ internal static class GroupedMembership
 
     internal static SelectNode Prepare(SelectNode select, SqlProfile profile)
     {
+        select = (SelectNode)PrepareFilters(select, profile);
         if (Contains(select.From))
             while (select.From is JoinedRelationNode group)
                 select = select with { From = group.Left, Joins = select.Joins.Insert(0, group.Join) };
@@ -28,6 +29,27 @@ internal static class GroupedMembership
         while (Sources(mutation).FirstOrDefault(Contains) is JoinedRelationNode group)
             mutation = Materialize(mutation, group, profile);
         return mutation;
+    }
+
+    internal static SqlNode PrepareFilters(SqlNode owner, SqlProfile profile)
+    {
+        if (owner is not (SelectNode or TableProjectionNode or UpdateNode or DeleteNode)) return owner;
+        while (true)
+        {
+            IEnumerable<SqlNode?> sources = owner switch
+            {
+                SelectNode s => s.Joins.Select(j => j.Right).Prepend(s.From),
+                TableProjectionNode p => [p.Source],
+                DmlNode d => Sources(d),
+                _ => []
+            };
+            var target = sources.Select(Filtered).FirstOrDefault(g => g is not null);
+            if (target is null) return owner;
+            owner = Materialize(owner, target, profile);
+        }
+
+        static JoinedRelationNode? Filtered(SqlNode? node) => node is not JoinedRelationNode g ? null :
+            g.Filter is not null ? g : Filtered(g.Left) ?? Filtered(g.Join.Right);
     }
 
     private static ImmutableArray<SqlNode> Sources(DmlNode owner) => owner switch
@@ -47,21 +69,38 @@ internal static class GroupedMembership
         {
             SqlNode exposed = target;
             while (exposed is JoinedRelationNode g && IsMembership(g.Join)) exposed = g.Left;
-            if (exposed is not TableNode { DeclaredColumns.IsEmpty: false } table)
+            var columns = TableAliases.SourceColumns(MutationModel.ModelSource(exposed, ParameterValues.Empty));
+            if (columns.IsDefault)
                 throw ExpansionSelect.Unsupported(profile, "join.membership.implicit-columns-through-derived");
-            foreach (var column in table.DeclaredColumns) Ship(column);
+            foreach (var column in columns) Ship(column);
         }
         var tail = new Columns(target, locals, Ship, profile).Children(owner);
         if (items.Count == 0) items.Add(new(ExpansionSelect.Number(1), names.Take("__korda_unit"), ExpansionSelect.Int));
-        var input = MembershipJoins.Lower(ExpansionSelect.From(target, [.. items]), profile);
+        var source = target.Filter is null ? target : target with { Filter = null };
+        var input = MembershipJoins.Lower(ExpansionSelect.From(source, [.. items], target.Filter), profile);
         var derived = new DerivedTableNode(input, id, names.Take("__korda_members"));
         return (T)new Substitute(target, derived).Visit(tail);
+
+        bool ExposesTarget(SqlNode? relation) => ReferenceEquals(relation, target) ||
+            relation is JoinedRelationNode group && (ExposesTarget(group.Left) || ExposesTarget(group.Join.Right));
+
+        bool Implicit(JoinNode j) => SqlSemanticBuilder.NaturalJoinKind(j.JoinKind) ||
+            j.Constraint?.Constraint == RelationJoinConstraint.Using;
 
         bool HasImplicit(SqlNode node)
         {
             if (ReferenceEquals(node, target)) return false;
-            if (node is JoinNode j && (SqlSemanticBuilder.NaturalJoinKind(j.JoinKind) ||
-                    j.Constraint?.Constraint == RelationJoinConstraint.Using)) return true;
+            if (node is TableProjectionNode star && ExposesTarget(star.Source)) return true;
+            if (node is JoinedRelationNode group && ExposesTarget(group) && Implicit(group.Join)) return true;
+            if (node is SelectNode select)
+            {
+                bool present = ExposesTarget(select.From);
+                foreach (var join in select.Joins)
+                {
+                    present |= ExposesTarget(join.Right);
+                    if (present && Implicit(join)) return true;
+                }
+            }
             return QueryExpressions.Children(node).Any(HasImplicit);
         }
 

@@ -94,6 +94,7 @@ internal static partial class Program
             var folder = Path.Combine(args[0], family.ToString());
             Directory.CreateDirectory(folder);
             var isMysql = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+            StoreReturning(family, folder);
             Emit("sparse", sparse);
             var batch = Emit("multi", multi);
             var rows = ((ValuesSource)((InsertNode)multi.Node).Source!).Rows;

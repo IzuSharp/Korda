@@ -130,7 +130,7 @@ internal class ExpansionTree
         PhysicalLocatorNode n => RewriteLocator(n),
         ColumnNode n => n,
         CompareNode n => RewriteCompareNode(n),
-        ControlStatementNode n => n,
+        ControlStatementNode n => RewriteControl(n),
         CteDefinitionNode n => RewriteCteDefinitionNode(n),
         CteReferenceNode n => n,
         DdlCommandNode n => RewriteDdlCommandNode(n),
@@ -185,7 +185,7 @@ internal class ExpansionTree
         SequenceValueNode n => n,
         SetNode n => RewriteSetNode(n),
         SqlVariableNode n => n,
-        StatementBlockNode n => n,
+        StatementBlockNode n => RewriteBlock(n),
         StatementSequenceNode n => RewriteStatementSequenceNode(n),
         TableFunctionNode n => RewriteTableFunctionNode(n),
         TableNode n => n,
@@ -516,6 +516,18 @@ internal class ExpansionTree
         return n with { Default = newDefault, GeneratedExpression = newGeneratedExpression };
     }
 
+    private ControlStatementNode RewriteControl(ControlStatementNode node)
+    {
+        var value = Optional(node.Value);
+        return ReferenceEquals(node.Value, value) ? node : new(node.Operation, node.Name, value);
+    }
+
+    private StatementBlockNode RewriteBlock(StatementBlockNode node)
+    {
+        var statements = Map(node.Statements, Visit);
+        return statements == node.Statements ? node : new(statements);
+    }
+
     private DdlCommandNode RewriteDdlCommandNode(DdlCommandNode n)
     {
         var newActions = Map(n.Actions, item => Rewrite(item));
@@ -735,8 +747,9 @@ internal class ExpansionTree
     {
         var left = Visit(node.Left);
         var join = (JoinNode)Visit(node.Join);
-        return ReferenceEquals(left, node.Left) && ReferenceEquals(join, node.Join)
-            ? node : node with { Left = left, Join = join };
+        var filter = Optional(node.Filter);
+        return ReferenceEquals(left, node.Left) && ReferenceEquals(join, node.Join) && ReferenceEquals(filter, node.Filter)
+            ? node : node with { Left = left, Join = join, Filter = filter };
     }
 
     private JoinNode RewriteJoinNode(JoinNode n)

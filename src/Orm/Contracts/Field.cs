@@ -44,6 +44,7 @@ public sealed class Field<T> : IField, IFieldPayload, IOrderField<T>
     public SqlType<T> Type { get; }
     /// <summary>The SQL descriptor of the expression.</summary>
     public SqlTypeDescriptor TypeDescriptor => Type.Descriptor;
+    internal string? DeclaredComment { get; init; }
     internal Condition? SourceCondition { get; init; }
     internal SqlNode Node { get; }
     internal ParameterValues Captured { get; }

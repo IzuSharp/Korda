@@ -7,7 +7,7 @@ internal static partial class AtomSqlWriter
     internal static bool TryWrite(SqlNode node, ISqlWriter w)
     {
         if (node is LiteralNode literal && (IntegerLiteralWriter.TryWrite(literal, w) || DocumentLiteralWriter.TryWrite(literal, w) || TemporalLiteralWriter.TryWrite(literal, w))) return true;
-        if (WriteFunction(node, w) || WriteRange(node, w)) return true;
+        if (ScalarPredicateWriter.TryWrite(node, w) || WriteConditional(node, w) || WriteFunction(node, w) || WriteRange(node, w)) return true;
         if (node is NoConditionNode) { w.Write("TRUE"); return true; }
         if (node is CollatedNode collation)
         {
@@ -41,7 +41,7 @@ internal static partial class AtomSqlWriter
         switch (p.Operation)
         {
             case PredicateOperation.Xor:
-                w.Write("(("); w.Visit(p.Arguments[0], 0); w.Write(") <> ("); w.Visit(p.Arguments[1], 0); w.Write("))");
+                w.Write("((NOT ("); w.Visit(p.Arguments[0], 0); w.Write(")) <> (NOT ("); w.Visit(p.Arguments[1], 0); w.Write(")))");
                 return true;
             case PredicateOperation.Like:
             case PredicateOperation.NotLike:
@@ -84,7 +84,20 @@ internal static partial class AtomSqlWriter
             throw Unsupported(w, "pattern.regex");
         bool quantified = p.Quantifier != PatternQuantifier.One;
         if (quantified && (!postgres || p.Escape.HasValue || op is PredicateOperation.Similar or PredicateOperation.NotSimilar))
-            throw Unsupported(w, "pattern.quantified");
+        {
+            if (p.Arguments[1] is QueryNode) w.Visit(QuantifiedPatterns.Lower(p, w.Profile), 0);
+            else if (p.Arguments[1] is FunctionNode { Function: FunctionId.Array } array)
+            {
+                if (array.Arguments is [QueryNode query])
+                    w.Visit(QuantifiedPatterns.Lower(p with { Arguments = [p.Arguments[0], query] }, w.Profile), 0);
+                else
+                    WriteFixedQuantifier(p.Arguments[0], array, p.Quantifier == PatternQuantifier.Any,
+                        element => p with { Arguments = [p.Arguments[0], element], Quantifier = PatternQuantifier.One }, w);
+            }
+            else if (postgres) w.Visit(QuantifiedPatterns.LowerArray(p, w.Profile), 0);
+            else throw Unsupported(w, "comparison.quantified-array.storage");
+            return;
+        }
 
         string token = op switch
         {

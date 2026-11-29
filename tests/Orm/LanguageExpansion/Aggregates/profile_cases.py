@@ -8,10 +8,11 @@ import subprocess
 
 
 SCHEMA = """
-CREATE TEMPORARY TABLE samples(id INT PRIMARY KEY, bits INT, xx INT, yy INT, flag BOOLEAN, title VARCHAR(10), missing BIGINT);
+CREATE TEMPORARY TABLE samples(id INT PRIMARY KEY, bits INT, xx INT, yy INT, flag BOOLEAN, title VARCHAR(10), missing BIGINT, high BIGINT);
 INSERT INTO samples VALUES
- (1, 7,-2,4,TRUE,'b',NULL), (2,-2,-2,4,FALSE,'a',NULL), (3,1,3,-6,TRUE,'a',NULL),
- (4,NULL,NULL,88,NULL,NULL,NULL), (5,NULL,99,NULL,NULL,NULL,NULL);
+ (1, 7,-2,4,TRUE,'b',NULL,9223372036854775804), (2,-2,-2,4,FALSE,'a',NULL,9223372036854775805),
+ (3,1,3,-6,TRUE,'a',NULL,9223372036854775806),
+ (4,NULL,NULL,88,NULL,NULL,NULL,NULL), (5,NULL,99,NULL,NULL,NULL,NULL,NULL);
 """
 
 
@@ -23,19 +24,17 @@ def expected_guard(family, operation):
         return None
     if name in {"countDistinct.asterisk", "countLargeDistinct.asterisk"}:
         return "aggregate.qualified-asterisk"
-    if name in {"minBy", "maxBy"}:
+    if family != "Sqlite" and name in {"minBy", "maxBy"}:
         return "arg-by-ordered-array"
-    if name in {"mode", "mode.builder", "withinGroupOrderBy.deferred", "percentileCont", "percentileDisc",
-                "approxPercentileCont", "approxPercentileDisc"} or name.endswith(".hypothetical"):
+    if family != "Sqlite" and name in {"mode", "mode.builder", "withinGroupOrderBy.deferred", "percentileCont", "percentileDisc",
+                "approxPercentileCont", "approxPercentileDisc"}:
         return "ordered-set"
-    if name in {"arrayAgg", "arrayAggDistinct", "corr", "covarPop", "covarSamp", "regrIntercept",
-                "regrR2", "regrSXY", "regrSlope", "median"}:
+    if name in {"arrayAgg", "arrayAggDistinct"} or (family != "Sqlite" and name in {
+            "corr", "covarPop", "covarSamp", "regrIntercept", "regrR2", "regrSXY", "regrSlope", "median"}):
         return "aggregate.grammar"
     if family == "Sqlite":
-        if name in {"stddevPop", "stddevSamp", "varPop", "varSamp", "stddevPopOver.alias",
-                    "stddevSampOver.alias", "varPopOver.alias", "varSampOver.alias", "regrSXX",
-                    "regrSYY", "proof.regr-window"}:
-            return "aggregate.grammar"
+        if name in {"stddevPopOver.alias", "stddevSampOver.alias", "varPopOver.alias", "varSampOver.alias", "proof.regr-window"}:
+            return "statistics.window-materialization"
         if name in {"countDistinct.row", "countLargeDistinct.row"}:
             return "count.distinct-tuple"
         if name.startswith("binaryListAgg"):

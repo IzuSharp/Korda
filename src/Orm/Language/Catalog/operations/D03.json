@@ -45,7 +45,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -91,7 +93,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -190,7 +194,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -243,7 +249,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -342,7 +350,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -441,7 +451,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -487,7 +499,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -533,7 +547,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -632,7 +648,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -731,7 +749,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -807,7 +827,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -883,7 +905,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -929,7 +953,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1005,7 +1031,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1081,7 +1109,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1157,7 +1187,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1233,7 +1265,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1309,7 +1343,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1378,7 +1414,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1451,10 +1489,35 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Constraint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "constraint",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1527,10 +1590,42 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Default",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1603,10 +1698,35 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "attributes",
+              "Type": "Korda.Orm.SqlColumnDefinition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1702,10 +1822,42 @@
             }
           ],
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AsEnum",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "rest",
+              "Type": "Korda.Orm.Field`1<System.String>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1751,7 +1903,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1797,7 +1951,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1843,7 +1999,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1889,7 +2047,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -1974,7 +2134,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2059,7 +2221,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2121,7 +2285,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2183,7 +2349,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2245,7 +2413,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2307,7 +2477,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2369,7 +2541,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2431,7 +2605,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2493,7 +2669,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2555,7 +2733,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2665,7 +2845,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2775,7 +2957,9 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/LanguageExpansion/Ddl/CapabilityCases.Table.cs",
+        "tests/Orm/LanguageExpansion/table_profile_checks.py"
       ]
     },
     {
@@ -2793,7 +2977,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetAddConstraint",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetAddConstraint",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -2820,7 +3004,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -2838,7 +3023,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetCascade",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetCascade",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -2865,7 +3050,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -2883,7 +3069,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetDomain",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetDomain",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -2910,7 +3096,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -2928,7 +3115,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetDropConstraint",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetDropConstraint",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -2955,7 +3142,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -2973,7 +3161,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetDropConstraintIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetDropConstraintIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3000,7 +3188,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3018,7 +3207,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetDropDefault",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetDropDefault",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3045,7 +3234,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3063,7 +3253,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetDropNotNull",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetDropNotNull",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3090,7 +3280,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3108,7 +3299,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3135,7 +3326,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3153,7 +3345,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetRenameConstraint",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetRenameConstraint",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3180,7 +3372,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3198,7 +3391,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetRenameConstraintIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetRenameConstraintIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3225,7 +3418,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3243,7 +3437,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetRenameConstraintTo",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetRenameConstraintTo",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3270,7 +3464,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3288,7 +3483,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetRenameTo",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetRenameTo",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3315,7 +3510,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3333,7 +3529,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetSetDefault",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetSetDefault",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3360,7 +3556,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3378,7 +3575,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetSetNotNull",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.GetSetNotNull",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3405,7 +3602,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3423,7 +3621,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithAddConstraint",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithAddConstraint",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3457,7 +3655,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3475,7 +3674,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithCascade",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithCascade",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3509,7 +3708,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3527,7 +3727,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithDomain",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithDomain",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3561,7 +3761,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3579,7 +3780,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithDropConstraint",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithDropConstraint",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3613,7 +3814,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3631,7 +3833,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithDropConstraintIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithDropConstraintIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3665,7 +3867,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3683,7 +3886,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithDropDefault",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithDropDefault",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3717,7 +3920,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3735,7 +3939,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithDropNotNull",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithDropNotNull",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3769,7 +3973,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3787,7 +3992,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3821,7 +4026,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3839,7 +4045,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithRenameConstraint",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithRenameConstraint",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3873,7 +4079,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3891,7 +4098,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithRenameConstraintIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithRenameConstraintIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3925,7 +4132,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3943,7 +4151,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithRenameConstraintTo",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithRenameConstraintTo",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -3977,7 +4185,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -3995,7 +4204,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithRenameTo",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithRenameTo",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4029,7 +4238,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4047,7 +4257,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithSetDefault",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithSetDefault",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4081,7 +4291,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4099,7 +4310,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithSetNotNull",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.alterdomain.WithSetNotNull",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4133,7 +4344,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4151,7 +4363,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetAddValue",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.GetAddValue",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4178,7 +4390,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4196,7 +4409,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.GetIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4223,7 +4436,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4241,7 +4455,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetNamedType",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.GetNamedType",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4268,7 +4482,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4286,7 +4501,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetRenameTo",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.GetRenameTo",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4313,7 +4528,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4331,7 +4547,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetRenameValue",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.GetRenameValue",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4358,7 +4574,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4376,7 +4593,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetRenameValueTo",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.GetRenameValueTo",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4403,7 +4620,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4421,7 +4639,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetSetSchema",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.GetSetSchema",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4448,7 +4666,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4466,7 +4685,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithAddValue",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.WithAddValue",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4500,7 +4719,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4518,7 +4738,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.WithIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4552,7 +4772,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4570,7 +4791,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithRenameTo",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.WithRenameTo",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4604,7 +4825,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4622,7 +4844,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithRenameValue",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.WithRenameValue",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4656,7 +4878,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4674,7 +4897,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithRenameValueTo",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.WithRenameValueTo",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4708,7 +4931,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4726,7 +4950,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithSetSchema",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.WithSetSchema",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4760,7 +4984,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4778,7 +5003,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithType",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.altertype.WithType",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4812,7 +5037,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4830,7 +5056,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetConstraints",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createdomain.GetConstraints",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4857,7 +5083,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4875,7 +5102,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetDataType",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createdomain.GetDataType",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4902,7 +5129,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4920,7 +5148,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetDefault",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createdomain.GetDefault",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4947,7 +5175,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -4965,7 +5194,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetDomain",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createdomain.GetDomain",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -4992,7 +5221,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5010,7 +5240,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetIfNotExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createdomain.GetIfNotExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5037,7 +5267,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5055,7 +5286,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithConstraints",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createdomain.WithConstraints",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5089,7 +5320,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5107,7 +5339,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithDataType",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createdomain.WithDataType",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5141,7 +5373,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5159,7 +5392,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithDefault",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createdomain.WithDefault",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5193,7 +5426,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5211,7 +5445,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithDomain",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createdomain.WithDomain",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5245,7 +5479,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5263,7 +5498,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithIfNotExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createdomain.WithIfNotExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5297,7 +5532,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5315,7 +5551,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetAttributes",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createtype.GetAttributes",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5342,7 +5578,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5360,7 +5597,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetIfNotExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createtype.GetIfNotExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5387,7 +5624,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5405,7 +5643,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetNamedType",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createtype.GetNamedType",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5432,7 +5670,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5450,7 +5689,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetValues",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createtype.GetValues",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5477,7 +5716,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5495,7 +5735,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithAttributes",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createtype.WithAttributes",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5529,7 +5769,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5547,7 +5788,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithIfNotExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createtype.WithIfNotExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5581,7 +5822,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5599,7 +5841,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithType",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createtype.WithType",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5633,7 +5875,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5651,7 +5894,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithValues",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.createtype.WithValues",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5685,7 +5928,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5703,7 +5947,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetCascade",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.dropdomain.GetCascade",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5730,7 +5974,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5748,7 +5993,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetDomain",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.dropdomain.GetDomain",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5775,7 +6020,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5793,7 +6039,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.dropdomain.GetIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5820,7 +6066,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5838,7 +6085,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithCascade",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.dropdomain.WithCascade",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5872,7 +6119,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5890,7 +6138,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithDomain",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.dropdomain.WithDomain",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5924,7 +6172,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5942,7 +6191,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.dropdomain.WithIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -5976,7 +6225,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -5994,7 +6244,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetCascade",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.droptype.GetCascade",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -6021,7 +6271,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -6039,7 +6290,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.droptype.GetIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -6066,7 +6317,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -6084,7 +6336,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.GetTypes",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.droptype.GetTypes",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -6111,7 +6363,8 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -6129,7 +6382,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithCascade",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.droptype.WithCascade",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -6163,7 +6416,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -6181,7 +6435,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithIfExists",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.droptype.WithIfExists",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -6215,7 +6469,8 @@
         }
       ],
       "Fixtures": [
-        "DDL-IMMUTABLE-OPERANDS"
+        "DDL-IMMUTABLE-OPERANDS",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
       ]
     },
     {
@@ -6233,7 +6488,7 @@
       "ScopeRule": "The accessor requires its declared statement variant.",
       "ResultShapeRule": "The declaration retains its statement result shape.",
       "SemanticConstructor": "Korda.Orm.DdlModel.WithTypes",
-      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d03.droptype.WithTypes",
       "ValidatorIds": [
         "ddl.model-variant",
@@ -6267,7 +6522,52 @@
         }
       ],
       "Fixtures": [
-        "D03-DOMAIN-TYPE-MODEL"
+        "D03-DOMAIN-TYPE-MODEL",
+        "tests/Orm/LanguageExpansion/Ddl/TableOperandCases.cs"
+      ]
+    },
+    {
+      "OperationId": "public.d03.domain.checks",
+      "FamilyId": "D03",
+      "NodeKind": "SqlDomain",
+      "OrderedChildRoles": [
+        "constraints"
+      ],
+      "BuilderTransition": "Replace the static domain checks and preserve the declared type identity.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Replace the static domain checks and preserve the declared type identity.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.SqlDomain`1.WithChecks",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d03.domain.checks",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDomain`1",
+          "MethodName": "WithChecks",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "constraints",
+              "Type": "Korda.Orm.SqlConstraint[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDomain`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
       ]
     }
   ],

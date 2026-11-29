@@ -41,6 +41,13 @@ internal static class CollectionCases
         foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.Sqlite, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
             var writer = new Leaf(family);
+            var declaration = Sql.Project<int>(Sql.Literal(0).As("cell"));
+            var typed = Sql.ResultQuery(writer.Profile, "SELECT 17 AS cell", declaration);
+            var combined = typed.UnionAll(Sql.Select(Sql.Literal(18).As("cell")));
+            var bag = Sql.Multiset(combined);
+            var recovered = bag.GetMultisetSource().AsQuery(combined.Projection);
+            Check(ReferenceEquals(recovered.Node, combined.Node), "declared set source changed during multiset replay");
+            File.WriteAllText(Path.Combine(directory, "declared-set-" + family + ".sql"), "SELECT " + writer.Render(bag.Node));
             File.WriteAllLines(Path.Combine(directory, "collection-" + family + ".sql"),
                 [writer.Render(outer.Node) + ";", "SELECT " + writer.Render(limited.Node) + ";",
                  "SELECT " + writer.Render(Sql.Multiset(empty).Node) + ";", "SELECT " + writer.Render(set.Node) + ";", "SELECT " + writer.Render(compound.Node) + ";"]);
@@ -88,6 +95,8 @@ internal sealed partial class Leaf
         switch(node)
         {
             case NestedRowNode r: MultisetAggregateWriter.WriteRow(r, this); return true;
+            case SqlFragmentQueryNode declared: SqlFragmentWriter.WriteQuery(declared, this); return true;
+            case SqlFragmentNode fragment: SqlFragmentWriter.Write(fragment, this); return true;
             case NestedMultisetNode c: MultisetQueryWriter.Write(c, this); return true;
             case AggregateCallNode a: MultisetAggregateWriter.Write(a, this); return true;
             case OverNode o when MultisetQueryWriter.TryWriteWindow(o, this): return true;

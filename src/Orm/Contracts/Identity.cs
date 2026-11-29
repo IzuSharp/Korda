@@ -39,6 +39,17 @@ public sealed record SqlName(ImmutableArray<string> Segments)
     /// <summary>Ordered, unquoted SQL identifier segments.</summary>
     public ImmutableArray<string> Segments { get; init => field = Validate(value); } = Validate(Segments);
 
+    /// <summary>Compares complete, case-sensitive identifier segments.</summary>
+    public bool Equals(SqlName? other) => other is not null && Segments.AsSpan().SequenceEqual(other.Segments.AsSpan());
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        var result = new HashCode();
+        foreach (var segment in Segments) result.Add(segment, StringComparer.Ordinal);
+        return result.ToHashCode();
+    }
+
     private static ImmutableArray<string> Validate(ImmutableArray<string> segments)
     {
         if (segments.IsDefaultOrEmpty)

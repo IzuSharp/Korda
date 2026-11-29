@@ -10,7 +10,13 @@ import subprocess
 import tempfile
 
 from control_profiles import verify_controls
+from privilege_profiles import verify_comments_and_privileges
+from sequence_profiles import verify_sequence_options
+from view_profiles import verify_view_options
+from constraint_profiles import verify_constraints
+from ddl_public_profiles import verify_public_adapters
 
+import table_profile_checks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -101,7 +107,11 @@ def server_cases(family, client, statements, controls, domain_statements, routin
         scope = "DATABASE()"
         kind = "bigint"
     try:
+        verify_public_adapters(family, fixture_directory, execute, prefix, namespace)
+        verify_constraints(family, fixture_directory, execute, prefix)
+        verify_view_options(family, fixture_directory, execute, prefix)
         verify_controls(family, fixture_directory, namespace, execute, prefix)
+        verify_comments_and_privileges(family, fixture_directory, namespace, execute, prefix)
         metadata = ("SELECT concat(column_name, '/', lower(data_type), '/', is_nullable) "
                     f"FROM information_schema.columns WHERE table_schema={scope} AND table_name='ddl_book' ORDER BY ordinal_position;")
         sql = [prefix, *(stmt + ";" for stmt in statements[:3]), metadata, indexes,
@@ -153,6 +163,7 @@ def server_cases(family, client, statements, controls, domain_statements, routin
                    "SELECT (ROW(7)::model_pair).x;", drop_types + ";", drop_domain + ";", "ROLLBACK;"]
             assert execute("\n".join(sql)) == ["5", "-1", "a", "c", "7"]
         if sequence_statements:
+            verify_sequence_options(family, fixture_directory, execute, prefix)
             create, restart, rename = sequence_statements
             next_value = "SELECT nextval('ddl_seq');" if postgres else "SELECT NEXT VALUE FOR ddl_seq;"
             sql = [prefix, create + ";", next_value, next_value, restart + ";", next_value, rename + ";",
@@ -203,6 +214,9 @@ def main():
                         "-p:PublishAot=true", "-o", publish], cwd=ROOT, check=True)
         directory = Path(publish) / "fixtures"
         subprocess.run([Path(publish) / "Korda.Orm.LanguageExpansion.Tests", directory], cwd=ROOT, check=True)
+        verify_view_options("Sqlite", directory)
+        verify_constraints("Sqlite", directory)
+        verify_public_adapters("Sqlite", directory)
         sqlite_cases((directory / "Sqlite.sql").read_text().splitlines(),
                      (directory / "Sqlite.tx.sql").read_text().splitlines(),
                      (directory / "Sqlite.raw-view.sql").read_text().splitlines(),
@@ -210,6 +224,7 @@ def main():
                      (directory / "Sqlite.index-model.sql").read_text().splitlines(),
                      (directory / "Sqlite.table-model.sql").read_text().splitlines(),
                      (directory / "Sqlite.view-model.sql").read_text().splitlines())
+        table_profile_checks.verify(directory / "table-capabilities.json")
         for family, variable in (("PostgreSql", "KORDA_DDL_PSQL"), ("MySql", "KORDA_DDL_MYSQL"),
                                  ("MariaDb", "KORDA_DDL_MARIADB")):
             if client := os.getenv(variable):

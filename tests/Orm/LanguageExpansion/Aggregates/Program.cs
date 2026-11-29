@@ -112,6 +112,7 @@ internal sealed class LeafWriter(DatabaseFamily family) : ISqlWriter
         if (AggregateSqlWriter.TryWrite(node, this)) return;
         switch (node)
         {
+            case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); return;
             case ColumnNode c: Write(Quote(c.Name)); return;
             case LiteralNode { Value: TypedLiteral.IntegerValue n }: Write(n.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)); return;
             case LiteralNode { Value: TypedLiteral.DecimalValue n }: Write(n.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)); return;

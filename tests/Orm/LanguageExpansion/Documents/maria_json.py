@@ -53,7 +53,7 @@ def verify(client, run, directory):
 
     duplicate = ("SELECT 'dup', 'first' UNION ALL SELECT NULL, 'skip' UNION ALL SELECT 'dup','second' " +
                  "UNION ALL SELECT 'n',NULL UNION ALL SELECT CONCAT('雪q',CHAR(34)),CONCAT('v',CHAR(10),'é')")
-    size = int(run(query(4096, duplicate, "SELECT OCTET_LENGTH(JSON_OBJECTAGG(k,v)) FROM matrix_json")))
+    size = int(run(query(4096, duplicate, "SELECT OCTET_LENGTH(JSON_OBJECTAGG(CONVERT(k USING utf8mb4),CONVERT(v USING utf8mb4))) FROM matrix_json")))
     guarded = "SELECT " + expr("object") + " AS j FROM matrix_json"
     result = run(query(size, duplicate, "SELECT j,JSON_VALUE(j,'$.dup') FROM (" + guarded + ") AS d")).split("\t")
     assert json.loads(result[0], object_pairs_hook=list) == [("dup", "first"), ("dup", "second"), ("n", None), ('雪q"', "v\né")]
@@ -63,6 +63,23 @@ def verify(client, run, directory):
              "UNION ALL SELECT 3,NULL,'null') SELECT " + expr("bool") + ", " + expr("json") + " FROM matrix_json")
     values = [json.loads(v) for v in run(kinds).split("\t")]
     assert values == [[True, False, None], [{"x": [0]}, [1], None]], values
+
+    for encoding in ("latin1", "utf8mb4", "utf16", "utf32"):
+        # Use an explicit code point and source charset independent of the client.
+        item = f"CONVERT(_utf8mb4 0xC3A9 USING {encoding})"
+        enc = f"SELECT {item},{item} UNION ALL SELECT 'z','z'"
+        for name, expected in [("array", ["z", "é"]), ("object", {"é": "é", "z": "z"})]:
+            normalized = "CONVERT(v USING utf8mb4)"
+            cost = ("SUM(OCTET_LENGTH(JSON_ARRAY(" + normalized + "))-1)-1" if name == "array" else
+                    "OCTET_LENGTH(JSON_OBJECTAGG(CONVERT(k USING utf8mb4)," + normalized + "))")
+            limit = int(run(query(1024, enc, "SELECT " + cost + " FROM matrix_json")))
+            select = "SELECT " + expr(name) + " AS j FROM matrix_json"
+            value = json.loads(run(query(limit, enc, "SELECT j FROM (" + select + ") AS d")))
+            assert (sorted(value) == sorted(expected) if name == "array" else value == expected), (encoding, name, value)
+            cardinality(query(limit - 1, enc, select))
+    invalid = "SELECT 'k',_binary 0xFF"
+    for name in ("array", "object"):
+        cardinality(query(1024, invalid, "SELECT " + expr(name) + " FROM matrix_json"))
 
     volatile = ("CREATE DATABASE IF NOT EXISTS korda_e15_fixture; " +
                 "CREATE FUNCTION IF NOT EXISTS korda_e15_fixture.tick() RETURNS INT NOT DETERMINISTIC NO SQL RETURN (@korda_ticks := @korda_ticks+1); " +

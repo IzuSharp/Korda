@@ -8,6 +8,9 @@ if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Run this fixture
 var directory = args.Single();
 ValueCarrierCases.Verify(directory);
 ParameterModeCases.Verify();
+ComparisonCases.Verify(directory);
+MetadataCases.Verify(directory);
+ProfileCases.Write(directory);
 Field<string> S(string s) => Sql.Literal(s, SqlTypes.Text);
 Field<int> I(int n) => Sql.Literal(n, SqlTypes.Int32);
 var author = Table.Define(new(["order"]));
@@ -172,6 +175,7 @@ static void Fail(string code, Action action)
 internal sealed class FixtureWriter(DatabaseFamily family, IDialectRules? rules = null) : ISqlWriter
 {
     private readonly StringBuilder result = new();
+    private readonly Dictionary<RelationId, string> names = [];
     public SqlProfile Profile { get; } = new(family, family switch
     {
         DatabaseFamily.MySql => new(8,4), DatabaseFamily.MariaDb => new(11,8),
@@ -189,14 +193,39 @@ internal sealed class FixtureWriter(DatabaseFamily family, IDialectRules? rules 
     public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
     public void Visit(SqlNode node, int precedence)
     {
+        if (node is NestedRowNode row) { MultisetAggregateWriter.WriteRow(row, this); return; }
         if (AtomSqlWriter.TryWrite(node, this) || AggregateSqlWriter.TryWrite(node, this)) return;
+        if (node is FunctionNode { Function: FunctionId.Replace } replace && ScalarFunctionWriter.TryWrite(replace, this)) return;
         switch (node)
         {
+            case NullTestNode n: Write("("); Visit(n.Expression, 0); Write(n.Negated ? " IS NOT NULL)" : " IS NULL)"); break;
             case FunctionNode { Function: FunctionId.Count, Arguments.Length: 0 }: Write("count(*)"); break;
-            case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", _ => "NULL" }); break;
+            case SelectNode q:
+                if (q.From is DerivedTableNode derived) names[derived.Relation] = derived.Alias;
+                if (q.From is TableNode table) names[table.Relation] = table.Alias ?? table.Name.Segments[^1];
+                Write("SELECT ");
+                for (int i = 0; i < q.Projection.Length; i++)
+                {
+                    if (i != 0) Write(", ");
+                    Visit(q.Projection[i].Expression, 0); Write(" AS " + Quote(Sql.Name(q.Projection[i].Alias)));
+                }
+                if (q.From is not null) { Write(" FROM "); Visit(q.From, 0); }
+                if (q.Where is not null) { Write(" WHERE "); Visit(q.Where, 0); }
+                break;
+            case TableNode t: Write(Quote(t.Name)); break;
+            case ColumnNode c: Write(Quote(Sql.Name(names[c.Relation], c.Name.Segments[^1]))); break;
+            case DerivedTableNode d: Write("("); Visit(d.Query, 0); Write(") AS " + Quote(Sql.Name(d.Alias))); break;
+            case ScalarSubqueryNode q: SubqueryWriter.Scalar(q, this); break;
+            case ExistsNode e: SubqueryWriter.Exists(e, this); break;
+            case FunctionNode { Function: FunctionId.Min or FunctionId.Max } fn:
+                Write(fn.Function == FunctionId.Min ? "MIN(" : "MAX("); Visit(fn.Arguments[0], 0); Write(")"); break;
+            case CompareNode { Comparison: ComparisonKind.Eq } c:
+                Write("("); Visit(c.Left, 0); Write(" = "); Visit(c.Right, 0); Write(")"); break;
             case LiteralNode { Value: TypedLiteral.IntegerValue i }: Write(i.Value.ToString(CultureInfo.InvariantCulture)); break;
             case LiteralNode { Value: TypedLiteral.TextValue t }: Write("'" + t.Value.Replace("'", "''") + "'"); break;
-            case LiteralNode { Value: TypedLiteral.BytesValue bytes }: Write("decode('" + Convert.ToHexString(bytes.Value.AsSpan()) + "', 'hex')"); break;
+            case LiteralNode { Value: TypedLiteral.BytesValue bytes }:
+                var hex = Convert.ToHexString(bytes.Value.AsSpan());
+                Write(family == DatabaseFamily.PostgreSql ? "decode('" + hex + "', 'hex')" : "X'" + hex + "'"); break;
             case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); break;
             case RowValueNode r:
                 Write("(");
@@ -207,12 +236,6 @@ internal sealed class FixtureWriter(DatabaseFamily family, IDialectRules? rules 
             case CompareNode { Comparison: ComparisonKind.IsNotDistinctFrom } c:
                 Write("("); Visit(c.Left, 0); Write(family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? " <=> " : " IS NOT DISTINCT FROM ");
                 Visit(c.Right, 0); Write(")"); break;
-            case CaseNode c:
-                Write("CASE ");
-                if (c.Operand is not null) Visit(c.Operand, 0);
-                foreach (var branch in c.Branches) { Write(" WHEN "); Visit(branch.Test, 0); Write(" THEN "); Visit(branch.Result, 0); }
-                if (c.Else is not null) { Write(" ELSE "); Visit(c.Else, 0); }
-                Write(" END"); break;
             default: throw new Exception($"Unexpected test leaf {node.Kind}");
         }
     }

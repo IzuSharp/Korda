@@ -115,7 +115,7 @@ public static partial class FieldOperations
 
     /// <summary>Declares an output alias while preserving type, conversion and captured values.</summary>
     public static Field<T> As<T>(this Field<T> value, string alias) =>
-        new(value.Type, SqlSemanticBuilder.Alias(value.Node, alias), value.Captured);
+        new(value.Type, SqlSemanticBuilder.Alias(value.Node, alias), value.Captured) { DeclaredComment = value.DeclaredComment };
 
     /// <summary>Defines a sort key with explicit NULL positioning.</summary>
     public static SortField Asc<T>(this Field<T> value, NullOrder nulls = NullOrder.Unspecified) =>

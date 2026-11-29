@@ -23,6 +23,12 @@ internal static class AggregateSqlWriter
         if (node is OverNode { Function: AggregateCallNode aggregate } windowed)
         {
             var lowered = AggregateFilterLowering.LowerFilter(aggregate, writer.Profile);
+            if (SqlSemanticBuilder.Hypothetical(lowered.Operation))
+                throw Unsupported(lowered.Operation, writer, "rank.window-ordered-set");
+            if (writer.Profile.Family == DatabaseFamily.Sqlite && SqliteOrderedAggregateWriter.Handles(lowered.Operation))
+                throw Unsupported(lowered.Operation, writer, "ordered-set.window-materialization");
+            if (SqliteStatisticsWriter.RequiresGroupedInput(lowered, writer.Profile))
+                throw Unsupported(lowered.Operation, writer, "statistics.window-materialization");
             if (RegressionSqlWriter.TryWrite(lowered, writer, windowed) || BitAggregateSqlWriter.TryWrite(lowered, writer, windowed))
                 return true;
         }
@@ -51,7 +57,9 @@ internal static class AggregateSqlWriter
         if (node.Arguments is [QualifiedAsteriskNode] && profile != DatabaseFamily.PostgreSql)
             throw Unsupported(node.Operation, w, "aggregate.qualified-asterisk");
         node = AggregateFilterLowering.LowerFilter(node, w.Profile);
-        if (RegressionSqlWriter.TryWrite(node, w) || BitAggregateSqlWriter.TryWrite(node, w)) return;
+        if (RegressionSqlWriter.TryWrite(node, w) || BitAggregateSqlWriter.TryWrite(node, w) ||
+            SqliteStatisticsWriter.TryWrite(node, w) || HypotheticalRankWriter.TryWrite(node, w) ||
+            SqliteOrderedAggregateWriter.TryWrite(node, w)) return;
         if (SqlSemanticBuilder.Concatenating(node.Operation))
         {
             Concat(node, w);
@@ -297,7 +305,7 @@ internal static class AggregateSqlWriter
         }
     }
 
-    private static void WriteOrder(ImmutableArray<SortNode> fields, ISqlWriter w)
+    internal static void WriteOrder(ImmutableArray<SortNode> fields, ISqlWriter w)
     {
         for (int i = 0; i < fields.Length; i++)
         {

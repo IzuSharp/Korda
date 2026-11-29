@@ -11,10 +11,22 @@ public sealed class TableView : TableLike
     internal TableView(DerivedTableNode node, ResultShape? shape, ParameterValues captured)
         : base(node.Relation, node with { Columns = shape }, captured) => ProjectedShape = shape;
 
+    internal TableView(JoinedRelationNode group, RelationId id, ParameterValues captured) : base(id, group, captured) { }
+
     /// <summary>Resolves a column against its declared output type, or supplies the type for an open physical schema.</summary>
-    public Field<T> Column<T>(string name, SqlType<T> type) => ProjectedShape is { } shape
-        ? ProjectedColumn.Create(this, Alias, shape, name, type)
-        : new(type, new ColumnNode(Id, new SqlName([name]), type.Descriptor), Captured, null, this, new SqlName([Alias]));
+    public Field<T> Column<T>(string name, SqlType<T> type)
+    {
+        if (Node is JoinedRelationNode)
+        {
+            var columns = TableAliases.SourceColumns(this);
+            if (!columns.IsDefault && columns.Where(c => c.Name.Segments[^1] == name).ToArray() is [var column] &&
+                column.Type == type.Descriptor) return new(type, column, Captured);
+            throw new KordaOrmException("KORM-QUERY-002", "TableFilter.Column", "A grouped column requires a unique declared name and matching SQL type.");
+        }
+        return ProjectedShape is { } shape
+            ? ProjectedColumn.Create(this, Alias, shape, name, type)
+            : new(type, new ColumnNode(Id, new SqlName([name]), type.Descriptor), Captured, null, this, new SqlName([Alias]));
+    }
 }
 
 /// <summary>Table aliases and their ordered column declarations.</summary>
@@ -99,14 +111,14 @@ public static partial class TableAliases
     };
 
     // JoinTable.fields0 exports both sides in source order, including USING keys. A semi-join exposes its left side.
-    private static ImmutableArray<ColumnNode> SourceColumns(TableLike source, bool nullable = false)
+    internal static ImmutableArray<ColumnNode> SourceColumns(TableLike source, bool nullable = false)
     {
-        if (source is JoinedTable join)
+        if (source.Node is JoinedRelationNode join)
         {
-            var kind = join.Group.Join.JoinKind;
-            var left = SourceColumns(join.GetTable1(), nullable || kind is JoinKind.Right or JoinKind.Full or JoinKind.NaturalRight or JoinKind.NaturalFull);
+            var kind = join.Join.JoinKind;
+            var left = SourceColumns(MutationModel.ModelSource(join.Left, source.Captured), nullable || kind is JoinKind.Right or JoinKind.Full or JoinKind.NaturalRight or JoinKind.NaturalFull);
             if (kind is JoinKind.LeftSemi or JoinKind.LeftAnti || left.IsDefault) return left;
-            var right = SourceColumns(join.GetTable2(), nullable || kind is JoinKind.Left or JoinKind.Full or JoinKind.LateralLeft or JoinKind.NaturalLeft or JoinKind.NaturalFull);
+            var right = SourceColumns(MutationModel.ModelSource(join.Join.Right, source.Captured), nullable || kind is JoinKind.Left or JoinKind.Full or JoinKind.LateralLeft or JoinKind.NaturalLeft or JoinKind.NaturalFull);
             return right.IsDefault ? default : left.AddRange(right);
         }
         if (SourceShape(source) is not { } shape) return default;
@@ -121,7 +133,7 @@ public static partial class TableAliases
         var original = Original(source) ?? source;
         var shape = SourceShape(original);
         QueryNode query = new TableProjectionNode(original.Node, null);
-        if (!names.IsEmpty || mapper is not null || original is JoinedTable)
+        if (!names.IsEmpty || mapper is not null || original.Node is JoinedRelationNode)
         {
             var fields = SourceColumns(original);
             if (fields.IsDefault || names.Length > fields.Length)

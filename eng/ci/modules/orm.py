@@ -1,6 +1,7 @@
 """ORM actions used by independently registered modules, through the common Command runner."""
 
 from runner import Command
+from modules.orm_language import COMMANDS as LANGUAGE_CHECKS
 
 
 HOST = ("dotnet",)
@@ -57,6 +58,8 @@ def recipes():
     def shell(entry, *args):
         return ["bash", "tests/Orm/" + entry, *args]
 
+    for suite, (entry, *args) in LANGUAGE_CHECKS.items():
+        add("language." + suite, HOST if suite == "api" else NATIVE, py("LanguageExpansion/" + entry, *args))
     add("precompile.coverage", HOST, py("Precompile/Coverage/verify.py"))
     add("schema.offline", HOST, shell("SchemaTool/check.sh", "--offline"))
     add("batch.contracts.native", NATIVE, py("Batch/check.py", "--mode", "native"))

@@ -7,6 +7,7 @@ internal static class AggregateFilterLowering
     internal static AggregateCallNode LowerFilter(AggregateCallNode node, SqlProfile profile)
     {
         if (node.Filter is null || profile.Family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite) return node;
+        if (SqlSemanticBuilder.Hypothetical(node.Operation)) return node;
         if (RegressionSqlWriter.IsPair(node.Operation))
         {
             // A row contributes only when both coordinates survive. Guard the predicate

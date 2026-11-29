@@ -16,9 +16,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.And",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.and",
       "ValidatorIds": [
         "atom.operand-context"
@@ -113,7 +113,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -129,9 +131,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.AndExists",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.andExists",
       "ValidatorIds": [
         "atom.operand-context"
@@ -164,7 +166,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -180,9 +184,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.AndNot",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.andNot",
       "ValidatorIds": [
         "atom.operand-context"
@@ -261,7 +265,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -277,9 +283,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.AndNotExists",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.andNotExists",
       "ValidatorIds": [
         "atom.operand-context"
@@ -312,7 +318,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -331,9 +339,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.Sql.Condition",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.condition",
       "ValidatorIds": [
         "atom.operand-context"
@@ -453,7 +461,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -466,9 +476,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.Sql.False",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.false",
       "ValidatorIds": [
         "atom.operand-context"
@@ -486,7 +496,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -501,9 +513,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.IsFalse",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.isFalse",
       "ValidatorIds": [
         "atom.operand-context"
@@ -529,7 +541,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -544,9 +558,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.IsTrue",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.isTrue",
       "ValidatorIds": [
         "atom.operand-context"
@@ -572,7 +586,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -585,9 +601,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.Sql.NoCondition",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.noCondition",
       "ValidatorIds": [
         "atom.operand-context"
@@ -605,7 +621,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -620,9 +638,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.Not",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.not",
       "ValidatorIds": [
         "atom.operand-context"
@@ -680,7 +698,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -697,9 +717,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.Or",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.or",
       "ValidatorIds": [
         "atom.operand-context"
@@ -794,7 +814,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -810,9 +832,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.OrExists",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.orExists",
       "ValidatorIds": [
         "atom.operand-context"
@@ -845,7 +867,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -861,9 +885,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.OrNot",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.orNot",
       "ValidatorIds": [
         "atom.operand-context"
@@ -942,7 +966,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -958,9 +984,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.OrNotExists",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.orNotExists",
       "ValidatorIds": [
         "atom.operand-context"
@@ -993,7 +1019,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1006,9 +1034,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.Sql.True",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.true",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1026,7 +1054,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1039,9 +1069,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.Sql.Unknown",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.unknown",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1059,7 +1089,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1076,7 +1108,7 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.Xor",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.xor",
@@ -1173,7 +1205,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1189,9 +1223,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.XorExists",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.xorExists",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1224,7 +1258,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1240,9 +1276,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.XorNot",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.xorNot",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1321,7 +1357,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1337,9 +1375,9 @@
       "NullRule": "Keep SQL UNKNOWN and optional-condition identity through the Boolean operation.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
       "SemanticConstructor": "Korda.Orm.ConditionOperations.XorNotExists",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.xorNotExists",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1372,7 +1410,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A04"
+        "ATOM-A04",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {

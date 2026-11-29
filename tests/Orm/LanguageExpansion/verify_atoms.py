@@ -10,6 +10,8 @@ import tempfile
 
 from Atoms.carrier_cases import verify as verify_carriers
 from parameter_modes import verify_negative_cases
+from Atoms.comparison_cases import verify as verify_comparisons
+from Atoms.profile_cases import verify as verify_profiles
 
 
 def server_query(container, client, query):
@@ -35,7 +37,30 @@ def main():
                         "-r", "linux-x64", "-p:PublishAot=true", "-o", out], check=True)
         subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", out], check=True)
 
+        verify_comparisons(out, args.postgres_container, args.mysql_container, args.mariadb_container)
+        for family, container, client in (
+            ("Sqlite", None, []),
+            ("PostgreSql", args.postgres_container, ["psql", "-U", "postgres", "-XqAt", "-F", "\t", "-v", "ON_ERROR_STOP=1"]),
+            ("MySql", args.mysql_container, ["mysql", "-uroot", "-BN"]),
+            ("MariaDb", args.mariadb_container, ["mariadb", "-uroot", "-BN"]),
+        ):
+            expressions = (out / (family + ".nested-atoms.sql")).read_text().splitlines()
+            sql = "SELECT " + ", ".join(expressions) + ";"
+            if family == "Sqlite":
+                with sqlite3.connect(":memory:") as connection:
+                    cells = connection.execute(sql).fetchone()
+            elif container:
+                cells = server_query(container, client, sql)[0].split("\t")
+            else:
+                continue
+            decoded = [json.loads(cell) for cell in cells]
+            if decoded != [[1, "a", None], [None, "a", 1], [1]]:
+                raise AssertionError((family, "rowField", decoded))
+            print(f"{family} returned positional JSON for fixed and variable SQL rows.")
+
         verify_carriers(out, args.postgres_container, args.mysql_container, args.mariadb_container)
+
+        verify_profiles(out, args.postgres_container, args.mysql_container, args.mariadb_container, server_query)
 
         negative = subprocess.run(["dotnet", "build", here / "Atoms" / "Atoms.csproj", "-c", "Release",
                                    "--no-dependencies", "-p:NegativeCase=DerivedDegree"],
