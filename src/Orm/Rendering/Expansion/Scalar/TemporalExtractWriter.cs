@@ -23,7 +23,7 @@ internal static class TemporalExtractWriter
         if (input.Id.Value == "timestamptz" && (!pg || !writer.Profile.Settings.TryGetValue("TimeZone", out var zone) || zone != "UTC"))
             throw Unsupported();
         bool integer = node.ResultType.Id.Value is "int16" or "int32" or "int64" or "uint64";
-        string sqlType = NumericCastType.Name(node.ResultType, family) ?? throw Unsupported();
+        string sqlType = SqlTypeSpellings.NumericCast(node.ResultType, family) ?? throw Unsupported();
         string expression = pg ? PostgreSql(part) : sqlite ? Sqlite(part, input.Id.Value) : MySql(part, input.Id.Value);
         string rounded = integer ? pg ? $"TRUNC({expression})" : sqlite ? expression : $"TRUNCATE({expression}, 0)" : expression;
         string cast = $"CAST({rounded} AS {sqlType})";

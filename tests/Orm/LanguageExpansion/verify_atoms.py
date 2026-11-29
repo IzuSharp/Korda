@@ -44,6 +44,21 @@ def main():
             ("MySql", args.mysql_container, ["mysql", "-uroot", "-BN"]),
             ("MariaDb", args.mariadb_container, ["mariadb", "-uroot", "-BN"]),
         ):
+            type_ddl, cast, null_cast, zero, one, two = (out / (family + ".type-names.sql")).read_text().splitlines()
+            insert_value = "INSERT INTO type_spelling VALUES (" + cast + ");"
+            actual_types = f"SELECT n, {null_cast} IS NULL, {zero}, {one}, {two} FROM type_spelling;"
+            if family == "Sqlite":
+                with sqlite3.connect(":memory:") as connection:
+                    connection.executescript(type_ddl + ";" + insert_value)
+                    values = connection.execute(actual_types).fetchone()
+                    if values != (4, 1, 0, 1, 2):
+                        raise AssertionError((family, "type spelling", values))
+            elif container:
+                prefix = "USE mysql;" if family in ("MySql", "MariaDb") else ""
+                values = server_query(container, client, prefix + type_ddl + ";" + insert_value + actual_types)
+                expected = "4\tt\t0\t1\t2" if family == "PostgreSql" else "4\t1\t0\t1\t2"
+                if values != [expected]:
+                    raise AssertionError((family, "type spelling", values))
             ddl = (out / (family + ".column-metadata.sql")).read_text()
             insert = "INSERT INTO typed_metadata (title) VALUES ('ok');"
             select = "SELECT x, g, title FROM typed_metadata;"

@@ -12,6 +12,7 @@ ComparisonCases.Verify(directory);
 MetadataCases.Verify(directory);
 ColumnTypeCases.Verify(directory);
 LogicalTypeCases.Verify();
+DialectTypeCases.Verify(directory);
 ProfileCases.Write(directory);
 Field<string> S(string s) => Sql.Literal(s, SqlTypes.Text);
 Field<int> I(int n) => Sql.Literal(n, SqlTypes.Int32);

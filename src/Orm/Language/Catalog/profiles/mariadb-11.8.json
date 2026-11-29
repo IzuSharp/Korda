@@ -2849,7 +2849,7 @@
     {
       "OperationId": "atom.a02.castNull",
       "AvailabilityId": "atom.a02.castNull",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2968,7 +2968,7 @@
     {
       "OperationId": "atom.a02.one",
       "AvailabilityId": "atom.a02.one",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2981,7 +2981,7 @@
     {
       "OperationId": "atom.a02.param",
       "AvailabilityId": "atom.a02.param",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2994,7 +2994,7 @@
     {
       "OperationId": "atom.a02.two",
       "AvailabilityId": "atom.a02.two",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3020,7 +3020,7 @@
     {
       "OperationId": "atom.a02.zero",
       "AvailabilityId": "atom.a02.zero",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -15920,6 +15920,84 @@
       "State": "Native",
       "ValidatorIds": [
         "atom.metadata-context"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.dialect.getCastTypeName",
+      "AvailabilityId": "metadata.a01.dialect.getCastTypeName",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.dialect-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.dialect.getDataType",
+      "AvailabilityId": "metadata.a01.dialect.getDataType",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.dialect-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.dialect.getDdlTypeName",
+      "AvailabilityId": "metadata.a01.dialect.getDdlTypeName",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.dialect-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.dialect.getDialect",
+      "AvailabilityId": "metadata.a01.dialect.getDialect",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.dialect-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.dialect.getSqlDataType",
+      "AvailabilityId": "metadata.a01.dialect.getSqlDataType",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.dialect-type"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.a01.dialect.getTypeName",
+      "AvailabilityId": "metadata.a01.dialect.getTypeName",
+      "State": "Native",
+      "ValidatorIds": [
+        "metadata.dialect-type"
       ],
       "LoweringRuleId": null,
       "Phase": "None",

@@ -10924,6 +10924,408 @@
       ]
     },
     {
+      "OperationId": "metadata.a01.dialect.getCastTypeName",
+      "FamilyId": "A01",
+      "NodeKind": "Cast",
+      "OrderedChildRoles": [
+        "type",
+        "profile"
+      ],
+      "BuilderTransition": "Resolve a declared type on an explicit immutable profile.",
+      "TypeRule": "Retain the original SQL descriptor and apply the selected profile grammar for base names, table declarations and CAST targets, including facets.",
+      "NullRule": "Type lookup does not remove SQL NULL or change the result carrier.",
+      "ConversionRule": "Preserve the logical type and its static conversion.",
+      "ScopeRule": "Enforce vendor ownership before rendering.",
+      "ResultShapeRule": "Retain the original SQL descriptor and apply the selected profile grammar for base names, table declarations and CAST targets, including facets.",
+      "SemanticConstructor": "Korda.Orm.DialectDataType`1.GetCastTypeName|Korda.Orm.DialectDataTypes.GetCastTypeName",
+      "Renderer": "Korda.Orm.SqlTypeSpellings.Get",
+      "AvailabilityId": "metadata.a01.dialect.getCastTypeName",
+      "ValidatorIds": [
+        "metadata.dialect-type"
+      ],
+      "ValuePolicy": "Resolved spellings contain only structural type information.",
+      "Upstream": "org.jooq.DataType.getCastTypeName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataType`1",
+          "MethodName": "GetCastTypeName",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetCastTypeName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetCastTypeName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "DialectTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.dialect.getDataType",
+      "FamilyId": "A01",
+      "NodeKind": "Cast",
+      "OrderedChildRoles": [
+        "field",
+        "profile",
+        "type"
+      ],
+      "BuilderTransition": "Resolve a declared type on an explicit immutable profile.",
+      "TypeRule": "Retain the original SQL descriptor and apply the selected profile grammar for base names, table declarations and CAST targets, including facets.",
+      "NullRule": "Type lookup does not remove SQL NULL or change the result carrier.",
+      "ConversionRule": "Preserve the logical type and its static conversion.",
+      "ScopeRule": "Enforce vendor ownership before rendering.",
+      "ResultShapeRule": "Retain the original SQL descriptor and apply the selected profile grammar for base names, table declarations and CAST targets, including facets.",
+      "SemanticConstructor": "Korda.Orm.DialectDataTypes.GetDataType",
+      "Renderer": "Korda.Orm.SqlTypeSpellings.Get",
+      "AvailabilityId": "metadata.a01.dialect.getDataType",
+      "ValidatorIds": [
+        "metadata.dialect-type"
+      ],
+      "ValuePolicy": "Resolved spellings contain only structural type information.",
+      "Upstream": "org.jooq.DataType.getDataType, org.jooq.Typed.getDataType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetDataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DialectDataType`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetDataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DialectDataType`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "DialectTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.dialect.getDdlTypeName",
+      "FamilyId": "A01",
+      "NodeKind": "Cast",
+      "OrderedChildRoles": [
+        "type",
+        "profile"
+      ],
+      "BuilderTransition": "Resolve a declared type on an explicit immutable profile.",
+      "TypeRule": "Retain the original SQL descriptor and apply the selected profile grammar for base names, table declarations and CAST targets, including facets.",
+      "NullRule": "Type lookup does not remove SQL NULL or change the result carrier.",
+      "ConversionRule": "Preserve the logical type and its static conversion.",
+      "ScopeRule": "Enforce vendor ownership before rendering.",
+      "ResultShapeRule": "Retain the original SQL descriptor and apply the selected profile grammar for base names, table declarations and CAST targets, including facets.",
+      "SemanticConstructor": "Korda.Orm.DialectDataType`1.GetDdlTypeName|Korda.Orm.DialectDataTypes.GetDdlTypeName",
+      "Renderer": "Korda.Orm.SqlTypeSpellings.Get",
+      "AvailabilityId": "metadata.a01.dialect.getDdlTypeName",
+      "ValidatorIds": [
+        "metadata.dialect-type"
+      ],
+      "ValuePolicy": "Resolved spellings contain only structural type information.",
+      "Upstream": "org.jooq.DataType.getDDLTypeName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataType`1",
+          "MethodName": "GetDdlTypeName",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetDdlTypeName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetDdlTypeName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "DialectTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.dialect.getDialect",
+      "FamilyId": "A01",
+      "NodeKind": "Cast",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Resolve a declared type on an explicit immutable profile.",
+      "TypeRule": "Retain the original SQL descriptor and apply the selected profile grammar for base names, table declarations and CAST targets, including facets.",
+      "NullRule": "Type lookup does not remove SQL NULL or change the result carrier.",
+      "ConversionRule": "Preserve the logical type and its static conversion.",
+      "ScopeRule": "Enforce vendor ownership before rendering.",
+      "ResultShapeRule": "Retain the original SQL descriptor and apply the selected profile grammar for base names, table declarations and CAST targets, including facets.",
+      "SemanticConstructor": "Korda.Orm.DialectDataType`1.GetDialect|Korda.Orm.DialectDataTypes.GetDialect",
+      "Renderer": "Korda.Orm.SqlTypeSpellings.Get",
+      "AvailabilityId": "metadata.a01.dialect.getDialect",
+      "ValidatorIds": [
+        "metadata.dialect-type"
+      ],
+      "ValuePolicy": "Resolved spellings contain only structural type information.",
+      "Upstream": "org.jooq.DataType.getDialect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataType`1",
+          "MethodName": "GetDialect",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.DatabaseFamily"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetDialect",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.DatabaseFamily>"
+        }
+      ],
+      "Fixtures": [
+        "DialectTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.dialect.getSqlDataType",
+      "FamilyId": "A01",
+      "NodeKind": "Cast",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Resolve a declared type on an explicit immutable profile.",
+      "TypeRule": "Retain the original SQL descriptor and apply the selected profile grammar for base names, table declarations and CAST targets, including facets.",
+      "NullRule": "Type lookup does not remove SQL NULL or change the result carrier.",
+      "ConversionRule": "Preserve the logical type and its static conversion.",
+      "ScopeRule": "Enforce vendor ownership before rendering.",
+      "ResultShapeRule": "Retain the original SQL descriptor and apply the selected profile grammar for base names, table declarations and CAST targets, including facets.",
+      "SemanticConstructor": "Korda.Orm.DialectDataType`1.GetSqlDataType|Korda.Orm.DialectDataTypes.GetSqlDataType",
+      "Renderer": "Korda.Orm.SqlTypeSpellings.Get",
+      "AvailabilityId": "metadata.a01.dialect.getSqlDataType",
+      "ValidatorIds": [
+        "metadata.dialect-type"
+      ],
+      "ValuePolicy": "Resolved spellings contain only structural type information.",
+      "Upstream": "org.jooq.DataType.getSQLDataType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataType`1",
+          "MethodName": "GetSqlDataType",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlType`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetSqlDataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "DialectTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.a01.dialect.getTypeName",
+      "FamilyId": "A01",
+      "NodeKind": "Cast",
+      "OrderedChildRoles": [
+        "type",
+        "profile"
+      ],
+      "BuilderTransition": "Resolve a declared type on an explicit immutable profile.",
+      "TypeRule": "Retain the original SQL descriptor and apply the selected profile grammar for base names, table declarations and CAST targets, including facets.",
+      "NullRule": "Type lookup does not remove SQL NULL or change the result carrier.",
+      "ConversionRule": "Preserve the logical type and its static conversion.",
+      "ScopeRule": "Enforce vendor ownership before rendering.",
+      "ResultShapeRule": "Retain the original SQL descriptor and apply the selected profile grammar for base names, table declarations and CAST targets, including facets.",
+      "SemanticConstructor": "Korda.Orm.DialectDataType`1.GetTypeName|Korda.Orm.DialectDataTypes.GetTypeName",
+      "Renderer": "Korda.Orm.SqlTypeSpellings.Get",
+      "AvailabilityId": "metadata.a01.dialect.getTypeName",
+      "ValidatorIds": [
+        "metadata.dialect-type"
+      ],
+      "ValuePolicy": "Resolved spellings contain only structural type information.",
+      "Upstream": "org.jooq.DataType.getTypeName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataType`1",
+          "MethodName": "GetTypeName",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetTypeName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetTypeName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "DialectTypeCases"
+      ]
+    },
+    {
       "OperationId": "metadata.a01.field.aliasFunction",
       "FamilyId": "A01",
       "NodeKind": "Column",
@@ -21744,8 +22146,33 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "String getCastTypeName()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.dialect.getCastTypeName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetCastTypeName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataType`1",
+          "MethodName": "GetCastTypeName",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21753,8 +22180,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "String getCastTypeName(Configuration configuration)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.dialect.getCastTypeName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetCastTypeName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21762,8 +22213,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "String getDDLTypeName(Configuration configuration)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.dialect.getDdlTypeName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetDdlTypeName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21771,8 +22246,33 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "String getDDLTypeName()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.dialect.getDdlTypeName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetDdlTypeName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataType`1",
+          "MethodName": "GetDdlTypeName",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21780,8 +22280,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> getDataType(Configuration configuration)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.dialect.getDataType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetDataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DialectDataType`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21789,8 +22313,33 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "SQLDialect getDialect()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.dialect.getDialect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetDialect",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<Korda.Orm.DatabaseFamily>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataType`1",
+          "MethodName": "GetDialect",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.DatabaseFamily"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -21918,8 +22467,33 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "DataType<T> getSQLDataType()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.dialect.getSqlDataType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetSqlDataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataType`1",
+          "MethodName": "GetSqlDataType",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlType`1<!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -22054,8 +22628,32 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "String getTypeName(Configuration configuration)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.dialect.getTypeName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetTypeName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -22063,8 +22661,33 @@
       "DeclaringType": "org.jooq.DataType",
       "File": "jOOQ/src/main/java/org/jooq/DataType.java",
       "Signature": "String getTypeName()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.dialect.getTypeName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetTypeName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataType`1",
+          "MethodName": "GetTypeName",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -33187,8 +33810,32 @@
       "DeclaringType": "org.jooq.Typed",
       "File": "jOOQ/src/main/java/org/jooq/Typed.java",
       "Signature": "DataType<T> getDataType(Configuration configuration)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "metadata.a01.dialect.getDataType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DialectDataTypes",
+          "MethodName": "GetDataType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DialectDataType`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

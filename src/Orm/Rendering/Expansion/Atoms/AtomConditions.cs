@@ -52,18 +52,9 @@ internal static partial class AtomSqlWriter
         var type = cast.ResultType;
         // Registered domains and provider extension types use their own type renderer.
         if (type.Facets.Domain is not null || type.Facets.ElementType is not null) return false;
-        bool pg = writer.Profile.Family == DatabaseFamily.PostgreSql, sqlite = writer.Profile.Family == DatabaseFamily.Sqlite;
-        bool mysql = writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
-        string? sql = type.Id.Value switch
-        {
-            "int16" or "int32" or "int64" or "uint64" or "float32" or "float64" or "decimal" =>
-                NumericCastType.Name(type, writer.Profile.Family) ?? throw Unsupported(writer, "cast.numeric-target"),
-            "text" when type.Facets.Length is null => mysql ? "CHAR" : "TEXT",
-            "binary" when type.Facets.Length is null => pg ? "BYTEA" : sqlite ? "BLOB" : "BINARY",
-            "boolean" when pg => "BOOLEAN",
-            "boolean" when sqlite => "INTEGER",
-            _ => null
-        };
+        string? sql = SqlTypeSpellings.Cast(type, writer.Profile.Family);
+        if (sql is null && type.Id.Value is ("int16" or "int32" or "int64" or "uint64" or "float32" or "float64" or "decimal"))
+            throw Unsupported(writer, "cast.numeric-target");
         if (sql is null) return false;
         writer.Write("CAST("); writer.Visit(cast.Value, 0); writer.Write(" AS " + sql + ")");
         return true;

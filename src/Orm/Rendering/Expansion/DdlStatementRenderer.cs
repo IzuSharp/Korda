@@ -293,29 +293,7 @@ internal sealed partial class DdlStatementRenderer
         if (f.Domain is not null || f.ElementType is not null) Missing("ddl.custom-type-name");
         if (Pg && type.Id.Value is "time" or "timestamp" or "timestamptz" && f.Precision > 6)
             Need(false, "postgresql.time.precision");
-        string? sql = type.Id.Value switch
-        {
-            "int16" => Lite ? "INTEGER" : "SMALLINT",
-            "int32" => "INTEGER", "int64" => Lite ? "INTEGER" : "BIGINT",
-            "uint64" when Mysql => "BIGINT UNSIGNED",
-            "boolean" => Lite ? "INTEGER" : "BOOLEAN",
-            "float32" => Lite || Pg ? "REAL" : "FLOAT",
-            "float64" => Pg ? "DOUBLE PRECISION" : Lite ? "REAL" : "DOUBLE",
-            "text" when f.Length is null => "TEXT",
-            "text" when !Lite => "VARCHAR(" + f.Length!.Value.ToString(CultureInfo.InvariantCulture) + ")",
-            "binary" when f.Length is null => Pg ? "BYTEA" : "BLOB",
-            "binary" when Mysql => "VARBINARY(" + f.Length!.Value.ToString(CultureInfo.InvariantCulture) + ")",
-            "uuid" when Pg => "UUID",
-
-            "decimal" when f.Precision is int p => FormattableString.Invariant($"DECIMAL({p},{f.Scale ?? 0})"),
-            "decimal" when Pg => "NUMERIC",
-            "date" when !Lite => "DATE",
-            "time" or "timestamp" or "timestamptz" when Pg =>
-                (type.Id.Value == "time" ? "TIME" : "TIMESTAMP") +
-                (f.Precision is int precision ? FormattableString.Invariant($"({precision})") : "") +
-                (type.Id.Value == "timestamptz" ? " WITH TIME ZONE" : ""),
-            _ => null
-        };
+        string? sql = SqlTypeSpellings.Declaration(type, family);
         if (sql is null) Missing("ddl.type." + type.Id.Value);
         Text(sql!);
     }
