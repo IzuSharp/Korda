@@ -1,0 +1,89 @@
+using System.Collections.Immutable;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Korda.Orm;
+
+if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Native AOT required.");
+var sqlite = Profile(DatabaseFamily.Sqlite);
+var postgres = Profile(DatabaseFamily.PostgreSql);
+var mysql = Profile(DatabaseFamily.MySql);
+var first = Sql.Value(2, SqlTypes.Int32);
+var second = Sql.Value(11, SqlTypes.Int32);
+var firstSlot = ((ParameterNode)first.Node).Slot;
+var secondSlot = ((ParameterNode)second.Node).Slot;
+var children = new[] { SqlTemplatePart.From(first), SqlTemplatePart.From(second) };
+var declared = Sql.Fragment(sqlite, "{1} - ({0} + {0}) + length('?{9}') /* ? {4} */", children);
+children[0] = children[1];
+var scalar = declared.AsField(SqlTypes.Int32);
+var writer = new FixtureWriter(sqlite);
+writer.Visit(scalar.Node, 0);
+Check(writer.Slots.SequenceEqual([secondSlot, firstSlot, firstSlot]), "Physical occurrences lost lexical order or repeated slot identity.");
+Check(scalar.Type == SqlTypes.Int32 && ReferenceEquals(new ExpansionTree().Visit(scalar.Node), scalar.Node), "Rewriting an unchanged fragment changed its identity.");
+Check(writer.ToString() == "(?1 - (?2 + ?3) + length('?{9}') /* ? {4} */)", "Changed quoted text or token order.");
+if (args is [var path]) File.WriteAllText(path, "SELECT " + writer);
+Check(QueryExpressions.Children(scalar.Node).Select(n => ((ParameterNode)n).Slot).SequenceEqual(writer.Slots), "Traversal and SQL order differ.");
+var nested = Sql.Fragment(sqlite, "{0} > :min", SqlTemplatePart.From(scalar)).AsCondition();
+var nestedWriter = new FixtureWriter(sqlite);
+nestedWriter.Visit(nested.Node, 0);
+Check(nestedWriter.Slots.SequenceEqual(writer.Slots.Concat(writer.Slots)), "Nested holes failed to use the active writer.");
+Reject("KORM-DIALECT-001", () => new FixtureWriter(postgres).Visit(scalar.Node, 0));
+Reject("KORM-DIALECT-001", () => new FixtureWriter(sqlite with { MinimumVersion = new(4, 0) }).Visit(scalar.Node, 0));
+var table = Table.Define(new SqlName(["data"]));
+var foreign = Sql.Fragment(sqlite, "{0}", SqlTemplatePart.From(table.Column("number", SqlTypes.Int32))).AsField(SqlTypes.Int32);
+QueryValidator.Validate(Sql.Select(foreign).From(table).Node);
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(foreign).Node));
+AssertSubstitution(postgres, "E'can\\'t ?' || $tag${90}?$tag$ || 'it''s ?' || {0}::text",
+    "E'can\\'t ?' || $tag${90}?$tag$ || 'it''s ?' || ?1::text");
+AssertSubstitution(postgres, "{0} ?| ARRAY['a'] /* nested /* {1} */ ? */", "?1 ?| ARRAY['a'] /* nested /* {1} */ ? */");
+AssertSubstitution(postgres, "{0} @? '$.a'", "?1 @? '$.a'");
+AssertSubstitution(sqlite, ":123", "?1");
+AssertSubstitution(postgres, "?<>1", "?1<>1");
+AssertSubstitution(sqlite, "\"doubled\"\"?\" || [braces{7}] || \u0060q?\u0060 || :value", "\"doubled\"\"?\" || [braces{7}] || \u0060q?\u0060 || ?1");
+AssertSubstitution(sqlite, "{0} -- ? {7}", "?1 -- ? {7}\n");
+AssertSubstitution(mysql, "{0} + length('a\\'?') # {9}\n", "?1 + length('a\\'?') # {9}\n");
+var strict = mysql with { Settings = mysql.Settings.Add("sql_mode", "NO_BACKSLASH_ESCAPES,ANSI_QUOTES") };
+AssertSubstitution(strict, "length('\\') + {0}", "length('\\') + ?1");
+AssertSubstitution(sqlite, "{cast}({0} AS INTEGER)", "cast(?1 AS INTEGER)");
+foreach (var bad in new[] { "{2}", "1", "{-1}", "{unknown-token}", "'unterminated ?", "/* unterminated", "{", "1; SELECT ?", "@native", "?12" })
+    Reject("KORM-MODEL-001", () => Sql.Fragment(sqlite, bad, SqlTemplatePart.From(first)));
+Reject("KORM-MODEL-001", () => Sql.Fragment(postgres, "$x$ ?", SqlTemplatePart.From(first)));
+Reject("KORM-MODEL-001", () => Sql.Fragment(mysql, "/*! {0} */", SqlTemplatePart.From(first)));
+Reject("KORM-MODEL-001", () => Sql.Fragment(sqlite, "?"));
+Console.WriteLine("Declared SQL preserved literal text, physical parameter order, typed scope and exact profile.");
+
+void AssertSubstitution(SqlProfile profile, string sql, string expected)
+{
+    var output = new FixtureWriter(profile);
+    output.Visit(Sql.Fragment(profile, sql, SqlTemplatePart.From(first)).AsField(SqlTypes.Text).Node, 0);
+    Check(output.ToString() == "(" + expected + ")" && output.Slots.SequenceEqual([firstSlot]), "Lexical case failed: " + sql);
+}
+static SqlProfile Profile(DatabaseFamily family) => new(family, new(1, 0), new(2, 0), PlaceholderStyle.Numbered, ImmutableDictionary<string, string>.Empty);
+static void Check(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
+static void Reject(string code, Action action)
+{
+    try { action(); }
+    catch (KordaOrmException error) when (error.Code == code) { return; }
+    throw new InvalidOperationException("Missing diagnostic " + code);
+}
+
+internal sealed class FixtureWriter(SqlProfile profile) : ISqlWriter
+{
+    private readonly StringBuilder buffer = new();
+    internal List<SlotId> Slots { get; } = [];
+    public SqlProfile Profile => profile;
+    public void Write(string sql) => buffer.Append(sql);
+    public void Visit(SqlNode node, int precedence)
+    {
+        if (node is ParameterNode p) Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None));
+        else if (node is SqlFragmentNode fragment) SqlFragmentWriter.Write(fragment, this);
+        else throw new InvalidOperationException("Unrecognised fixture node.");
+    }
+    public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
+    public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+    {
+        Slots.Add(slot);
+        return "?" + Slots.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+    public string Quote(SqlName name) => throw new NotSupportedException();
+    public override string ToString() => buffer.ToString();
+}

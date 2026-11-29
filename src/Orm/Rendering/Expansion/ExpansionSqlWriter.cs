@@ -6,6 +6,11 @@ internal static class ExpansionSqlWriter
 {
     internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence, DialectCapabilitySet capabilities)
     {
+        if (node is SqlFragmentNode fragment)
+        {
+            SqlFragmentWriter.Write(fragment, writer);
+            return true;
+        }
         if (DdlStatementRenderer.TryWrite(node, writer) || AtomSqlWriter.TryWrite(node, writer)) return true;
         if (node is KeyedMergeNode keyed)
         {
@@ -58,7 +63,7 @@ internal static class ExpansionSqlWriter
             if (function.Function is FunctionId.Array or FunctionId.ArrayGet or FunctionId.ArrayContains or
                 FunctionId.ArrayOverlap or FunctionId.ArrayConcat or FunctionId.ArrayAppend or FunctionId.ArrayPrepend or
                 FunctionId.Cardinality or FunctionId.ArrayRemove or FunctionId.ArrayReplace or
-                FunctionId.ArrayToString or FunctionId.StringToArray or FunctionId.ArrayLength or FunctionId.ArrayFill)
+                FunctionId.ArrayToString or FunctionId.StringToArray or FunctionId.ArrayLength or FunctionId.ArrayFill or FunctionId.ArrayReverse)
             {
                 ArrayFunctionWriter.Write(function, writer);
                 return true;

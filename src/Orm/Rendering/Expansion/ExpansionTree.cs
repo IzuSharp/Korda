@@ -108,6 +108,9 @@ internal class ExpansionTree
 
     internal SqlNode Children(SqlNode node) => node switch
     {
+        DefaultNode n => n,
+        TryCastNode n => RewriteTryCast(n),
+        SqlFragmentNode n => RewriteFragment(n),
         AggregateCallNode n => RewriteAggregateCallNode(n),
         AliasNode n => RewriteAliasNode(n),
         ArithmeticNode n => RewriteArithmeticNode(n),
@@ -183,6 +186,18 @@ internal class ExpansionTree
         XmlTableNode n => RewriteXmlTableNode(n),
         _ => throw new KordaOrmException("KORM-MODEL-001", "Expansion", "Unrecognised SqlNode variant.")
     };
+
+    private TryCastNode RewriteTryCast(TryCastNode node)
+    {
+        var value = Visit(node.Value);
+        return ReferenceEquals(value, node.Value) ? node : node with { Value = value };
+    }
+
+    private SqlFragmentNode RewriteFragment(SqlFragmentNode node)
+    {
+        var children = Map(node.Children, Visit);
+        return children == node.Children ? node : node with { Children = children };
+    }
 
     private TableElement Rewrite(TableElement node) => node switch
     {

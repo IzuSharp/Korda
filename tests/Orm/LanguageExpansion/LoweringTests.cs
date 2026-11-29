@@ -47,6 +47,9 @@ static class LoweringTests
     static void Main()
     {
         Expect(!RuntimeFeature.IsDynamicCodeSupported, "Native AOT is required.");
+        var templateWriter = new LockWriter(Pg);
+        Expect(ExpansionSqlWriter.TryWrite(Sql.Fragment(Pg, "1").AsField(SqlTypes.Int32).Node, templateWriter,
+            0, ExpansionCatalog.Describe(Pg)) && templateWriter.Text == "(1)", "Trusted fragment dispatch failed.");
         WindowAndDistinct();
         JoinsAndLocks();
         StarAndPaging();
