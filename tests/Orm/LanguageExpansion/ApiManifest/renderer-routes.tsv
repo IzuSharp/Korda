@@ -9,9 +9,9 @@ A01	Cast	metadata.a01.dialect.getCastTypeName metadata.a01.dialect.getDdlTypeNam
 A01	Cast	metadata.a01.dialect.getDataType metadata.a01.dialect.getDialect metadata.a01.dialect.getSqlDataType	none (static metadata)
 A01	Collated	*	Korda.Orm.SqlSemanticBuilder
 A01	Column	atom.a01.append atom.a01.equalsIgnoreCase atom.a01.first atom.a01.last atom.a01.name atom.a01.parts atom.a01.partsCount atom.a01.qualified atom.a01.qualifier atom.a01.qualifierQualified atom.a01.quotedName atom.a01.unqualifiedName	Korda.Orm.SqlSemanticBuilder
+A01	Column	identifier.named-field metadata.a01.array.declaration metadata.a01.asterisk.qualifier metadata.a01.asterisk.table metadata.a01.collated.collation metadata.a01.collated.field metadata.a01.datatype.getarraybasedatatype metadata.a01.datatype.getarraybasetype metadata.a01.datatype.getarraycomponentdatatype metadata.a01.datatype.getarraycomponenttype metadata.a01.datatype.getarraytype metadata.a01.datatype.getfromtype metadata.a01.datatype.gettotype metadata.a01.datatype.gettype metadata.a01.datatype.hasfixedlength metadata.a01.datatype.isassociativearray metadata.a01.datatype.isenum metadata.a01.datatype.islob metadata.a01.datatype.ismultiset metadata.a01.datatype.isnstring metadata.a01.datatype.isother metadata.a01.datatype.isqualifiedrecord metadata.a01.datatype.isrecord metadata.a01.datatype.isrowid metadata.a01.datatype.isspatial metadata.a01.datatype.isudt metadata.a01.datatype.isudtrecord metadata.a01.field.aliasFunction metadata.a01.field.as metadata.a01.field.carrier metadata.a01.field.comment metadata.a01.field.getcomment metadata.a01.field.getname metadata.a01.field.record metadata.a01.logical.asEnumDataType metadata.a01.logical.domainDeclaration metadata.a01.logical.getDomain metadata.a01.logical.getRecordType metadata.a01.logical.getRow metadata.a01.logical.getSQLType metadata.a01.logical.nullability metadata.a01.logical.nullable metadata.a01.name.compareto metadata.a01.name.empty metadata.a01.name.equals metadata.a01.name.fieldsFunction metadata.a01.name.getname metadata.a01.name.parts metadata.a01.name.segments metadata.a01.nullability.nullable metadata.a01.nullability.of metadata.a01.type.closed metadata.a01.type.named	<semantic accessor>
 A01	Column	metadata.a01.alias.getalias	Korda.Orm.NamedFieldOperations.GetAlias
 A01	Column	metadata.a01.alias.getaliased	Korda.Orm.NamedFieldOperations.GetAliased
-A01	Column	metadata.a01.array.declaration metadata.a01.asterisk.qualifier metadata.a01.asterisk.table metadata.a01.collated.collation metadata.a01.collated.field metadata.a01.datatype.getarraybasedatatype metadata.a01.datatype.getarraybasetype metadata.a01.datatype.getarraycomponentdatatype metadata.a01.datatype.getarraycomponenttype metadata.a01.datatype.getarraytype metadata.a01.datatype.getfromtype metadata.a01.datatype.gettotype metadata.a01.datatype.gettype metadata.a01.datatype.hasfixedlength metadata.a01.datatype.isassociativearray metadata.a01.datatype.isenum metadata.a01.datatype.islob metadata.a01.datatype.ismultiset metadata.a01.datatype.isnstring metadata.a01.datatype.isother metadata.a01.datatype.isqualifiedrecord metadata.a01.datatype.isrecord metadata.a01.datatype.isrowid metadata.a01.datatype.isspatial metadata.a01.datatype.isudt metadata.a01.datatype.isudtrecord metadata.a01.field.aliasFunction metadata.a01.field.as metadata.a01.field.carrier metadata.a01.field.comment metadata.a01.field.getcomment metadata.a01.field.getname metadata.a01.field.record metadata.a01.logical.asEnumDataType metadata.a01.logical.domainDeclaration metadata.a01.logical.getDomain metadata.a01.logical.getRecordType metadata.a01.logical.getRow metadata.a01.logical.getSQLType metadata.a01.logical.nullability metadata.a01.logical.nullable metadata.a01.name.compareto metadata.a01.name.empty metadata.a01.name.equals metadata.a01.name.fieldsFunction metadata.a01.name.getname metadata.a01.name.parts metadata.a01.name.segments metadata.a01.nullability.nullable metadata.a01.nullability.of metadata.a01.type.closed metadata.a01.type.named	<semantic accessor>
 A01	Column	metadata.a01.asterisk.except	Korda.Orm.Asterisk.Except
 A01	Column	metadata.a01.asterisk.projection	Korda.Orm.Asterisk.get_Fields
 A01	Column	metadata.a01.field.dataType	Korda.Orm.DataTypeOperations.GetDataType
@@ -23,6 +23,11 @@ A01	DdlCommand	*	Korda.Orm.DdlStatementRenderer.TryWrite
 A01	DdlModel	*	none (static metadata)
 A01	DerivedTable	*	Ordinary SELECT, derived table and scalar comparisons after Korda.Orm.NavigationSide`1.Filter
 A01	Function	*	Korda.Orm.AtomSqlWriter.TryWrite
+A01	IdentifierPart	identifier.quoted identifier.system identifier.unquoted	Korda.Orm.ISqlWriter.Identifier
+A01	IdentifierPart	identifier.quoting	<semantic accessor>
+A01	IdentifierPart	identifier.template-part	Korda.Orm.ExpansionSqlWriter.TryWrite
+A01	KeywordPart	identifier.keyword identifier.keyword-part	Korda.Orm.ExpansionSqlWriter.TryWrite
+A01	Literal	identifier.no-field	Korda.Orm.Sql.Omitted
 A01	NamedWindow	*	Korda.Orm.SqlSemanticBuilder
 A01	NestedRow	*	Korda.Orm.MultisetAggregateWriter.WriteRow
 A01	NoTable	*	Normalize via Korda.Orm.SqlSemanticBuilder.OmitAbsentSources before rendering SELECT.
@@ -48,12 +53,6 @@ A01	SqlTableRecord	*	none (static metadata)
 A01	SqlTableRow	*	none (static metadata)
 A01	SqlTypeDescriptor	*	Korda.Orm.SqlSemanticBuilder
 A01	TableIdentity	*	none (static metadata)
-A01	Column	identifier.named-field	<semantic accessor>
-A01	IdentifierPart	identifier.quoted identifier.system identifier.unquoted	Korda.Orm.ISqlWriter.Identifier
-A01	IdentifierPart	identifier.quoting	<semantic accessor>
-A01	IdentifierPart	identifier.template-part	Korda.Orm.ExpansionSqlWriter.TryWrite
-A01	KeywordPart	identifier.keyword identifier.keyword-part	Korda.Orm.ExpansionSqlWriter.TryWrite
-A01	Literal	identifier.no-field	Korda.Orm.Sql.Omitted
 A02	Cast	*	Korda.Orm.SqlSemanticBuilder
 A02	Default	*	Korda.Orm.AtomSqlWriter.TryWrite
 A02	DomainValue	*	Korda.Orm.DdlStatementRenderer.TryWrite
@@ -323,8 +322,9 @@ Q04	Compare	subquery.compare	Korda.Orm.SubqueryWriter.Scalar
 Q04	Compare	subquery.membership	Korda.Orm.SubqueryWriter.Membership
 Q04	QuantifiedComparison	*	Korda.Orm.SelectComparisonWriter.TryWrite
 Q04	ScalarSubquery	*	Korda.Orm.SubqueryWriter.Scalar
-Q05	CteDefinition	cte.append cte.as cte.as-materialized cte.as-not-materialized cte.change-recursive cte.recursive cte.replace-definitions cte.start	Korda.Orm.CteClauseWriter.Write
+Q05	CteDefinition	cte.append cte.as cte.as-materialized cte.as-not-materialized cte.change-recursive cte.recursive cte.recursive-definition cte.replace-definitions cte.replace-materialization cte.start	Korda.Orm.CteClauseWriter.Write
 Q05	CteDefinition	cte.model-body cte.model-columns cte.model-definitions cte.model-materialization cte.model-name cte.model-names cte.model-recursive	none (static metadata)
+Q05	CteReference	cte.reference-alias	Korda.Orm.ISqlWriter.VisitCore
 Q05	Delete	*	Korda.Orm.MutationStatementRenderer.Write
 Q05	Insert	*	Korda.Orm.InsertStatementRenderer.Write
 Q05	KeyedMerge	*	Korda.Orm.KeyedMergeRenderer.Write

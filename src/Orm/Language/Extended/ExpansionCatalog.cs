@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "f6853a9ab6b3bd60a223510e5cab1a76ae2f6840f6151bbc438046b121c27b54";
+    internal const string Hash = "0d1f12f0d63d74d81c0371606f403e6503ed9664c0217c9876426748ada2b4e2";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -887,7 +887,13 @@ internal static class ExpansionCatalog
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.recursive", "cte.recursive", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.recursive-definition", "cte.recursive-definition", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.reference-alias", "cte.reference-alias", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.replace-definitions", "cte.replace-definitions", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.replace-materialization", "cte.replace-materialization", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.select", "cte.select", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -7020,7 +7026,13 @@ internal static class ExpansionCatalog
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.recursive", "cte.recursive", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.recursive-definition", "cte.recursive-definition", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.reference-alias", "cte.reference-alias", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.replace-definitions", "cte.replace-definitions", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.replace-materialization", "cte.replace-materialization", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.select", "cte.select", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -13194,8 +13206,14 @@ internal static class ExpansionCatalog
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.recursive", "cte.recursive", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.recursive-definition", "cte.recursive-definition", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.reference-alias", "cte.reference-alias", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.replace-definitions", "cte.replace-definitions", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.replace-materialization", "cte.replace-materialization", SqlCapabilityState.Unsupported,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, "cte.materialization.mysql-8.4", [], CommandTransportRequirement.Any),
         new("cte.select", "cte.select", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.select-count", "cte.select-count", SqlCapabilityState.Native,
@@ -19369,8 +19387,14 @@ internal static class ExpansionCatalog
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.recursive", "cte.recursive", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.recursive-definition", "cte.recursive-definition", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.reference-alias", "cte.reference-alias", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.replace-definitions", "cte.replace-definitions", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.replace-materialization", "cte.replace-materialization", SqlCapabilityState.Unsupported,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, "cte.materialization.mariadb-11.8", [], CommandTransportRequirement.Any),
         new("cte.select", "cte.select", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.select-count", "cte.select-count", SqlCapabilityState.Native,

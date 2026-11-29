@@ -153,14 +153,10 @@
       "FamilyId": "A07",
       "NodeKind": "Case",
       "OrderedChildRoles": [
-        "index",
-        "source",
-        "result",
-        "values",
-        "nullableResult",
-        "choices"
+        "one-based index",
+        "ordered choices"
       ],
-      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "BuilderTransition": "Evaluate the index once and select the matching one-based choice in declaration order. An out-of-range or NULL index yields SQL NULL.",
       "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
@@ -485,14 +481,9 @@
       "FamilyId": "A07",
       "NodeKind": "Function",
       "OrderedChildRoles": [
-        "value",
-        "alternative",
-        "rest",
-        "fallback",
-        "first",
-        "second"
+        "ordered arguments"
       ],
-      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "BuilderTransition": "Preserve each argument in source order and return the first non-NULL argument.",
       "TypeRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",

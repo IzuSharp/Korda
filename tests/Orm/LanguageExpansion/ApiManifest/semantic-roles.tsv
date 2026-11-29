@@ -395,3 +395,8 @@ Q02	join.using-column-pair	left field|right field
 A00	model.a00.inspect-sample	sample|size type|seed type
 A00	model.a00.inspect-json-query	value|base type|document type|path type
 A00	model.a00.inspect-json-value	value|base type|document type|path type
+Q05	cte.replace-materialization	CTE definition|materialization policy
+Q05	cte.recursive-definition	CTE name|declared columns|anchor|recursive term
+Q05	cte.reference-alias	CTE identity|relation alias
+A07	atom.a07.choose	one-based index|ordered choices
+A07	atom.a07.coalesce	ordered arguments

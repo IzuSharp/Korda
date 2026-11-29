@@ -10,7 +10,9 @@ import tempfile
 import uuid
 
 here = Path(__file__).resolve().parent
-expected = {"select-native-hint": ["3"], "select-hint-option": ["1", "2"], "select-local-option": ["1"], "select-set-option": ["1"], "select-cleared-modifiers": ["1"],
+expected = {"select-aliased-start": ["1", "2", "2", "3"], "select-table-start": ["1", "2", "2", "3"],
+            "recursive-definition": ["1"], "materialization-cleared": ["2"], "not-materialized": ["2"],
+            "select-native-hint": ["3"], "select-hint-option": ["1", "2"], "select-local-option": ["1"], "select-set-option": ["1"], "select-cleared-modifiers": ["1"],
             "null-one-match": ["1"], "null-two-matches": [], "notnull-one-match": ["1"],
             "notnull-mixed": [], "null-empty-scalar": ["1"], "select-restored-from": ["8"], "select-repeat": ["2", "2"], "select-distinct": ["2"], "select-count": ["4"],
             "select-count-empty": ["0"], "select-named-fragment": ["9"], "cte-fragment-source": ["23"], "cte-named-source": ["31"], "cte-star": ["8"], "ordered-named-ctes": ["8"], "named-by-callback": ["5"], "intersect-left": ["2"], "except-right": [], "local-limit": ["2"], "root-order": ["2"],

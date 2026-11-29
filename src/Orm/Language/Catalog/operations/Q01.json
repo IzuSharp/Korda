@@ -8341,7 +8341,7 @@
         "where, grouping, having, window and qualify",
         "distinct policy"
       ],
-      "BuilderTransition": "Begin a SELECT and defer the unknown row type until the consumer supplies a shape.",
+      "BuilderTransition": "Begin a SELECT over a table with its explicitly supplied ordered output columns.",
       "TypeRule": "Keep the exact scalar descriptors of projected fields and each closed predicate.",
       "NullRule": "WHERE, HAVING and QUALIFY keep only SQL TRUE; COUNT is non-null Int64 under the Korda contract.",
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
@@ -8358,22 +8358,6 @@
       "ValuePolicy": "Snapshot collections; structural readback and replacement preserve only surviving input slots.",
       "Upstream": "org.jooq.impl.SelectImpl; org.jooq.impl.SelectQueryImpl; org.jooq.impl.DSL",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "Select",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.SelectQueryStart"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "SelectQuery",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.SelectQueryStart"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -8460,7 +8444,7 @@
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
       "ResultShapeRule": "The incomplete builder has no result shape until its projection is supplied.",
-      "SemanticConstructor": "Korda.Orm.Sql.SelectQuery",
+      "SemanticConstructor": "Korda.Orm.SelectQueryStart..ctor",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "select.start-unspecified",
       "ValidatorIds": [
@@ -8471,6 +8455,14 @@
       "ValuePolicy": "Snapshot collections; structural readback and replacement preserve only surviving input slots.",
       "Upstream": "org.jooq.impl.SelectImpl; org.jooq.impl.SelectQueryImpl; org.jooq.impl.DSL",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Select",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SelectQueryStart"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",

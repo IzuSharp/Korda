@@ -5830,6 +5830,38 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "cte.recursive-definition",
+      "AvailabilityId": "cte.recursive-definition",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.reference-alias",
+      "AvailabilityId": "cte.reference-alias",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "cte.replace-definitions",
       "AvailabilityId": "cte.replace-definitions",
       "State": "Native",
@@ -5842,6 +5874,22 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.replace-materialization",
+      "AvailabilityId": "cte.replace-materialization",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "cte.materialization.mariadb-11.8",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
