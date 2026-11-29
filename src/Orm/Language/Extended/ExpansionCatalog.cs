@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "2754acb9da8a78cd405303eb9a8736045c8fa57d2f72a33f3bd7451e543d6f2d";
+    internal const string Hash = "25f0f37f2e544fdf332793ece9bb3e28bf1254ef5c2ef9760ad2e554f391ac13";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -5470,6 +5470,8 @@ internal static class ExpansionCatalog
         new("scalar.dateSub", "scalar.dateSub", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.datepart-token", "scalar.datepart-token", SqlCapabilityState.Native,
+            ["datepart.closed-value"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("scalar.datepart-token.part", "scalar.datepart-token.part", SqlCapabilityState.Native,
             ["datepart.closed-value"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.day", "scalar.day", SqlCapabilityState.Emulated,
             ["scalar.arity", "scalar.operands", "scalar.result"], "scalar.day.postgresql", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
@@ -11481,6 +11483,8 @@ internal static class ExpansionCatalog
         new("scalar.dateSub", "scalar.dateSub", SqlCapabilityState.Emulated,
             ["scalar.arity", "scalar.operands", "scalar.result"], "scalar.dateSub.sqlite", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("scalar.datepart-token", "scalar.datepart-token", SqlCapabilityState.Native,
+            ["datepart.closed-value"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("scalar.datepart-token.part", "scalar.datepart-token.part", SqlCapabilityState.Native,
             ["datepart.closed-value"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.day", "scalar.day", SqlCapabilityState.Emulated,
             ["scalar.arity", "scalar.operands", "scalar.result"], "scalar.day.sqlite", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
@@ -17544,6 +17548,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.datepart-token", "scalar.datepart-token", SqlCapabilityState.Native,
             ["datepart.closed-value"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("scalar.datepart-token.part", "scalar.datepart-token.part", SqlCapabilityState.Native,
+            ["datepart.closed-value"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.day", "scalar.day", SqlCapabilityState.Emulated,
             ["scalar.arity", "scalar.operands", "scalar.result"], "scalar.day.mysql", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("scalar.dayOfWeek", "scalar.dayOfWeek", SqlCapabilityState.Emulated,
@@ -23576,6 +23582,8 @@ internal static class ExpansionCatalog
         new("scalar.dateSub", "scalar.dateSub", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.datepart-token", "scalar.datepart-token", SqlCapabilityState.Native,
+            ["datepart.closed-value"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("scalar.datepart-token.part", "scalar.datepart-token.part", SqlCapabilityState.Native,
             ["datepart.closed-value"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.day", "scalar.day", SqlCapabilityState.Emulated,
             ["scalar.arity", "scalar.operands", "scalar.result"], "scalar.day.mariadb", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),

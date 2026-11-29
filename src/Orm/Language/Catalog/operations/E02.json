@@ -9,21 +9,21 @@
       "OrderedChildRoles": [
         "model"
       ],
-      "BuilderTransition": "Typed scalar model -> declared operand",
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
       "TypeRule": "Validate the BitCount model and source operand value at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
       "NullRule": "The operand is required. Retain its own SQL nullability.",
       "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
       "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
-      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
       "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
-      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.scalar.getBitCountValue",
       "ValidatorIds": [
         "model.scalar.opcode",
         "model.scalar.role",
         "model.scalar.type"
       ],
-      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
       "Upstream": "org.jooq.impl.QOM.BitCount.$value",
       "CSharpMethods": [
         {
@@ -54,21 +54,21 @@
       "OrderedChildRoles": [
         "model"
       ],
-      "BuilderTransition": "Typed scalar model -> declared operand",
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
       "TypeRule": "Validate the BitGet model and source operand bit at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
       "NullRule": "The operand is required. Retain its own SQL nullability.",
       "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
       "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
-      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
       "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
-      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.scalar.getBitGetBit",
       "ValidatorIds": [
         "model.scalar.opcode",
         "model.scalar.role",
         "model.scalar.type"
       ],
-      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
       "Upstream": "org.jooq.impl.QOM.BitGet.$bit",
       "CSharpMethods": [
         {
@@ -99,21 +99,21 @@
       "OrderedChildRoles": [
         "model"
       ],
-      "BuilderTransition": "Typed scalar model -> declared operand",
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
       "TypeRule": "Validate the BitGet model and source operand value at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
       "NullRule": "The operand is required. Retain its own SQL nullability.",
       "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
       "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
-      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
       "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
-      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.scalar.getBitGetValue",
       "ValidatorIds": [
         "model.scalar.opcode",
         "model.scalar.role",
         "model.scalar.type"
       ],
-      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
       "Upstream": "org.jooq.impl.QOM.BitGet.$value",
       "CSharpMethods": [
         {
@@ -144,21 +144,21 @@
       "OrderedChildRoles": [
         "model"
       ],
-      "BuilderTransition": "Typed scalar model -> declared operand",
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
       "TypeRule": "Validate the BitSet model and source operand bit at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
       "NullRule": "The operand is required. Retain its own SQL nullability.",
       "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
       "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
-      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
       "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
-      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.scalar.getBitSetBit",
       "ValidatorIds": [
         "model.scalar.opcode",
         "model.scalar.role",
         "model.scalar.type"
       ],
-      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
       "Upstream": "org.jooq.impl.QOM.BitSet.$bit",
       "CSharpMethods": [
         {
@@ -189,21 +189,21 @@
       "OrderedChildRoles": [
         "model"
       ],
-      "BuilderTransition": "Typed scalar model -> declared operand",
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
       "TypeRule": "Validate the BitSet model and source operand newValue at QOM ordinal 3. Preserve exact child SQL descriptors and conversions.",
       "NullRule": "The optional operand can be omitted. A typed SQL NULL remains a present field.",
       "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
       "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
-      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
       "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
-      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.scalar.getBitSetNewValue",
       "ValidatorIds": [
         "model.scalar.opcode",
         "model.scalar.role",
         "model.scalar.type"
       ],
-      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
       "Upstream": "org.jooq.impl.QOM.BitSet.$newValue",
       "CSharpMethods": [
         {
@@ -234,21 +234,21 @@
       "OrderedChildRoles": [
         "model"
       ],
-      "BuilderTransition": "Typed scalar model -> declared operand",
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
       "TypeRule": "Validate the BitSet model and source operand value at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
       "NullRule": "The operand is required. Retain its own SQL nullability.",
       "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
       "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
-      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
       "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
-      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.scalar.getBitSetValue",
       "ValidatorIds": [
         "model.scalar.opcode",
         "model.scalar.role",
         "model.scalar.type"
       ],
-      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
       "Upstream": "org.jooq.impl.QOM.BitSet.$value",
       "CSharpMethods": [
         {
@@ -279,21 +279,21 @@
       "OrderedChildRoles": [
         "model"
       ],
-      "BuilderTransition": "Typed scalar model -> declared operand",
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
       "TypeRule": "Validate the Shl model and source operand count at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
       "NullRule": "The operand is required. Retain its own SQL nullability.",
       "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
       "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
-      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
       "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
-      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.scalar.getShlCount",
       "ValidatorIds": [
         "model.scalar.opcode",
         "model.scalar.role",
         "model.scalar.type"
       ],
-      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
       "Upstream": "org.jooq.impl.QOM.Shl.$count",
       "CSharpMethods": [
         {
@@ -324,21 +324,21 @@
       "OrderedChildRoles": [
         "model"
       ],
-      "BuilderTransition": "Typed scalar model -> declared operand",
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
       "TypeRule": "Validate the Shl model and source operand value at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
       "NullRule": "The operand is required. Retain its own SQL nullability.",
       "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
       "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
-      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
       "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
-      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.scalar.getShlValue",
       "ValidatorIds": [
         "model.scalar.opcode",
         "model.scalar.role",
         "model.scalar.type"
       ],
-      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
       "Upstream": "org.jooq.impl.QOM.Shl.$value",
       "CSharpMethods": [
         {
@@ -369,21 +369,21 @@
       "OrderedChildRoles": [
         "model"
       ],
-      "BuilderTransition": "Typed scalar model -> declared operand",
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
       "TypeRule": "Validate the Shr model and source operand count at QOM ordinal 2. Preserve exact child SQL descriptors and conversions.",
       "NullRule": "The operand is required. Retain its own SQL nullability.",
       "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
       "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
-      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
       "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
-      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.scalar.getShrCount",
       "ValidatorIds": [
         "model.scalar.opcode",
         "model.scalar.role",
         "model.scalar.type"
       ],
-      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
       "Upstream": "org.jooq.impl.QOM.Shr.$count",
       "CSharpMethods": [
         {
@@ -414,21 +414,21 @@
       "OrderedChildRoles": [
         "model"
       ],
-      "BuilderTransition": "Typed scalar model -> declared operand",
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
       "TypeRule": "Validate the Shr model and source operand value at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
       "NullRule": "The operand is required. Retain its own SQL nullability.",
       "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
       "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
-      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
       "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
-      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.scalar.getShrValue",
       "ValidatorIds": [
         "model.scalar.opcode",
         "model.scalar.role",
         "model.scalar.type"
       ],
-      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
       "Upstream": "org.jooq.impl.QOM.Shr.$value",
       "CSharpMethods": [
         {

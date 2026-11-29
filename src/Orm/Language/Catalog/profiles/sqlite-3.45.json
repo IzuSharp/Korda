@@ -37776,6 +37776,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "scalar.datepart-token.part",
+      "AvailabilityId": "scalar.datepart-token.part",
+      "State": "Native",
+      "ValidatorIds": [
+        "datepart.closed-value"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "scalar.day",
       "AvailabilityId": "scalar.day",
       "State": "Emulated",

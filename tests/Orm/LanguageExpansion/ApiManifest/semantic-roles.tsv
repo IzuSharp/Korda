@@ -362,3 +362,4 @@ R02	r02.model.setcommand.name.replace	control statement|setting name
 R02	r02.model.setcommand.value.replace	control statement|setting value
 R02	r02.model.setschema.schema.replace	control statement|schema name
 X01	declared.template-child	typed expression or condition
+E05	scalar.datepart-token.part	date-part-token
