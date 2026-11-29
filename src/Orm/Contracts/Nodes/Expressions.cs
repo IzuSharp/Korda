@@ -112,6 +112,7 @@ internal sealed record FunctionNode(FunctionId Function, ImmutableArray<SqlNode>
     SqlTypeDescriptor ResultType, string? ConversionId, bool Distinct)
     : SqlNode(NodeKind.Function)
 {
+    internal bool DecodeHasImplicitElse { get; init; }
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
 }
 internal sealed record CastNode(SqlNode Value, SqlTypeDescriptor ResultType,

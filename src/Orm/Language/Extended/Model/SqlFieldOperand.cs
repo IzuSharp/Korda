@@ -11,10 +11,17 @@ public sealed class SqlFieldOperand
     /// <summary>The logical conversion of the operand, when declared.</summary>
     public string? ConversionId => SqlSemanticBuilder.EffectiveConversion(Node);
 
-    internal SqlFieldOperand(SqlNode node, ParameterValues source)
+    /// <summary>Freezes the typed expression and its captures for use in an immutable model replacement.</summary>
+    public static SqlFieldOperand From(IField field)
+    {
+        var payload = QueryProjection.Payload(field);
+        return new(payload.Node, payload.Captured, field.TypeDescriptor);
+    }
+
+    internal SqlFieldOperand(SqlNode node, ParameterValues source, SqlTypeDescriptor? declared = null)
     {
         Node = node;
-        Type = SqlSemanticBuilder.RelationalFieldType(node) ?? throw new KordaOrmException("KORM-TYPE-003",
+        Type = declared ?? SqlSemanticBuilder.RelationalFieldType(node) ?? throw new KordaOrmException("KORM-TYPE-003",
             "Operand", "This operand is not a scalar SQL field with a declared type.");
         Captured = ModelCaptures.From(source, [node]);
     }

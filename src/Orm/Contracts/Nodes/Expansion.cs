@@ -38,7 +38,14 @@ public enum WindowValueOrigin
     /// <summary>Count from the end.</summary>
     Last
 }
-internal enum Quantifier { Any, All }
+/// <summary>The comparison quantifier of a SQL set.</summary>
+public enum Quantifier
+{
+    /// <summary>At least one input must match.</summary>
+    Any,
+    /// <summary>Every input must match.</summary>
+    All
+}
 internal enum GroupingKind { Empty, Rollup, Cube, GroupingSets }
 internal enum SeekDirection { Before, After }
 internal enum ComparisonSource { Query, Array }

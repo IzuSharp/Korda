@@ -171,6 +171,7 @@ public abstract class DynamicCell
 {
     /// <summary>The declared SQL type of the value.</summary>
     public SqlTypeDescriptor Type { get; }
+    internal abstract bool IsNull { get; }
     internal DynamicCell(SqlTypeDescriptor type) => Type = type;
 }
 
@@ -179,6 +180,7 @@ public sealed class DynamicCell<T> : DynamicCell
 {
     /// <summary>The value represented by this handle.</summary>
     public T Value { get; }
+    internal override bool IsNull => Value is null;
     internal DynamicCell(SqlType<T> type, T value) : base(type.Descriptor) => Value = value;
 }
 

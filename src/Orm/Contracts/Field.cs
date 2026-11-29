@@ -33,6 +33,7 @@ public sealed class Field<T> : IField, IFieldPayload
     public SqlType<T> Type { get; }
     /// <summary>The SQL descriptor of the expression.</summary>
     public SqlTypeDescriptor TypeDescriptor => Type.Descriptor;
+    internal Condition? SourceCondition { get; init; }
     internal SqlNode Node { get; }
     internal ParameterValues Captured { get; }
     SqlNode IFieldPayload.Node => Node;
