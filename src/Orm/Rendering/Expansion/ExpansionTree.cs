@@ -139,6 +139,7 @@ internal class ExpansionTree
         JsonTextNode n => RewriteJsonTextNode(n),
         JsonValueNode n => RewriteJsonValueNode(n),
         JunctionNode n => RewriteJunctionNode(n),
+        KeyedMergeNode n => RewriteKeyedMergeNode(n),
         LikeNode n => RewriteLikeNode(n),
         LiteralNode n => n,
         MergeNode n => RewriteMergeNode(n),
@@ -681,6 +682,19 @@ internal class ExpansionTree
         if (ReferenceEquals(newLeft, n.Left) &&
             ReferenceEquals(newRight, n.Right)) return n;
         return n with { Left = newLeft, Right = newRight };
+    }
+
+    private KeyedMergeNode RewriteKeyedMergeNode(KeyedMergeNode n)
+    {
+        var newTarget = (TableNode)Visit(n.Target);
+        var newColumns = Map(n.Columns, item => (ColumnNode)Visit(item));
+        var newKeys = Map(n.Keys, item => (ColumnNode)Visit(item));
+        var newSource = Rewrite(n.Source);
+        if (ReferenceEquals(newTarget, n.Target) &&
+            newColumns == n.Columns &&
+            newKeys == n.Keys &&
+            ReferenceEquals(newSource, n.Source)) return n;
+        return n with { Target = newTarget, Columns = newColumns, Keys = newKeys, Source = newSource };
     }
 
     private LikeNode RewriteLikeNode(LikeNode n)

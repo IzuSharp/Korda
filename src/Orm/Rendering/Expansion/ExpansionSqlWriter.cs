@@ -4,14 +4,35 @@ namespace Korda.Orm;
 // continue through the active ISqlWriter so numbering follows the final SQL.
 internal static class ExpansionSqlWriter
 {
-    internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence)
+    internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence, DialectCapabilitySet capabilities)
     {
         if (node is MergeNode merge)
         {
             MergeRenderer.Write(merge, writer);
             return true;
         }
-        if (node is FunctionNode function && ScalarFunctionWriter.TryWrite(function, writer)) return true;
+        if (node is NamedFunctionNode named)
+        {
+            NamedFunctionWriter.Write(named, capabilities, writer);
+            return true;
+        }
+        if (node is FunctionNode function)
+        {
+            if (function.Function == FunctionId.Grouping)
+            {
+                GroupingRenderer.WriteIndicator(function, writer);
+                return true;
+            }
+            if (function.Function is FunctionId.Array or FunctionId.ArrayGet or FunctionId.ArrayContains or
+                FunctionId.ArrayOverlap or FunctionId.ArrayConcat or FunctionId.ArrayAppend or FunctionId.ArrayPrepend or
+                FunctionId.Cardinality or FunctionId.ArrayRemove or FunctionId.ArrayReplace or
+                FunctionId.ArrayToString or FunctionId.StringToArray)
+            {
+                ArrayFunctionWriter.Write(function, writer);
+                return true;
+            }
+            if (ScalarFunctionWriter.TryWrite(function, writer)) return true;
+        }
         return AggregateSqlWriter.TryWrite(node, writer);
     }
 

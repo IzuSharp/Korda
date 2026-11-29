@@ -1,7 +1,117 @@
 {
   "FormatVersion": 1,
   "FamilyId": "A01",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "query.asterisk",
+      "FamilyId": "A01",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "relation",
+        "columns",
+        "excluded"
+      ],
+      "BuilderTransition": "Korda.Orm.AsteriskOperations.Create",
+      "TypeRule": "Fixed projection preserves declaration order, SQL types and captures. An unresolved star cannot produce a typed row.",
+      "NullRule": "Fixed projection preserves declaration order, SQL types and captures. An unresolved star cannot produce a typed row.",
+      "ConversionRule": "Retain the operands' declared SQL descriptors and read conversions.",
+      "ScopeRule": "Preserve lexical relation identity and declared projection aliases.",
+      "ResultShapeRule": "Fixed projection preserves declaration order, SQL types and captures. An unresolved star cannot produce a typed row.",
+      "SemanticConstructor": "Korda.Orm.AsteriskOperations.Create",
+      "Renderer": "Korda.Orm.Sql.Select",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical"
+      ],
+      "ValuePolicy": "Preserve empty input, fixed SQL shape and original parameter occurrences; request values remain on their captured sidecar.",
+      "Upstream": "org.jooq.impl.AsteriskImpl, org.jooq.impl.QualifiedAsteriskImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Asterisk",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Asterisk"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Asterisk",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Asterisk"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Select",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.Asterisk",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AsteriskOperations",
+          "MethodName": "Asterisk",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaredColumns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Asterisk"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Asterisk",
+          "MethodName": "Except",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Asterisk"
+        }
+      ],
+      "Fixtures": [
+        "STAR-SHAPE",
+        "STAR-EXCLUDE"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.Asterisk.$except.dd6b01dfbfd75090d5be253b",
@@ -3113,8 +3223,32 @@
       "DeclaringType": "org.jooq.Table",
       "File": "jOOQ/src/main/java/org/jooq/Table.java",
       "Signature": "QualifiedAsterisk asterisk()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.asterisk",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AsteriskOperations",
+          "MethodName": "Asterisk",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "declaredColumns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Asterisk"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3329,8 +3463,33 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Asterisk asterisk()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.asterisk",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Asterisk",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Asterisk"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Asterisk",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Asterisk"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
