@@ -94,6 +94,19 @@ internal static class SelectCases
         }
         catch (KordaOrmException e) when (e.Code == "KORM-BIND-001") { }
 
+        var reused = new Param<int>(dropped, "same", SqlTypes.Int32);
+        var rebound = new Field<int>(SqlTypes.Int32, remove.Node, ParameterValues.Empty.With(reused, 17));
+        var replacementProjection = Sql.Select(remove).WithSelect(Sql.Project<int>(rebound));
+        var replacementFilter = Sql.SelectOne().Where(remove.Eq(Sql.Literal(7))).WithWhere(rebound.Eq(Sql.Literal(17)));
+        if (replacementProjection.Captured.GetCaptured(reused).Value != 17 || replacementFilter.Captured.GetCaptured(reused).Value != 17)
+            throw new InvalidOperationException("A removed clause prevented reusing the same logical slot with its new value.");
+        try
+        {
+            Sql.Select(remove).Where(remove.Eq(Sql.Literal(7))).WithSelect(Sql.Project<int>(rebound));
+            throw new InvalidOperationException("A remaining clause accepted contradictory frozen values for the same slot.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-BIND-002") { }
+
         var expanded = Sql.Select(new ISelectFieldOrAsterisk[] { table.Asterisk(key) }).From(table)
             .AddSelect(Sql.Literal(44).As("c")).GetQuery();
         if (!expanded.Projection.Shape.Columns.Select(c => c.Alias).SequenceEqual(["k", "c"]) || supplied.GetSelect().Length != 1)
