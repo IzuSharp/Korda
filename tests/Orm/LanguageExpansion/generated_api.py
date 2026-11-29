@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 
 from source_catalog import FAMILIES, ROOT, public_method_key
+from generated_api_fixtures import fixture
 
 HERE = Path(__file__).resolve().parent
 
@@ -83,10 +84,19 @@ def validate(manifest, families, *, complete, host=()):
     unresolved = []
     symbols = set(manifest["Symbols"])
     symbols.update(re.sub(r"`[0-9]+", "", s) for s in manifest["Symbols"])
+    owners = {o["OperationId"]: {public_method_key(m): m for m in o["CSharpMethods"]} for f in families for o in f["Operations"]}
     for family in families:
         for row in family["Signatures"]:
             if row["OperationId"] is not None:
-                sources[row["OperationId"]].append(row["Id"])
+                op = row["OperationId"]
+                sources[op].append(row["Id"])
+                claimed = row["CSharpMethods"]
+                if complete and row["Disposition"] in {"accepted", "alias", "required-planned"} and not claimed:
+                    unresolved.append("missing source overloads: " + row["Id"])
+                for method in claimed:
+                    key = public_method_key(method)
+                    if owners.get(op, {}).get(key) != method or methods.get(key) != method:
+                        raise ValueError(f"{row['Id']} names an absent, mismatched or unrelated method on {op}")
             elif complete and row["Disposition"] in {"accepted", "alias", "required-planned"}:
                 unresolved.append("unbound source: " + row["Id"])
     for family in families:
@@ -107,18 +117,25 @@ def validate(manifest, families, *, complete, host=()):
             evidence = operation.get("Fixtures") or operation.get("Acceptance")
             if not isinstance(evidence, (list, dict)) or not evidence:
                 unresolved.append("missing acceptance fixture: " + op)
+            else:
+                labels = [label for group in evidence.values() for label in group] if isinstance(evidence, dict) else evidence
+                for label in labels:
+                    if not fixture(label):
+                        unresolved.append(f"{op}: unknown executable fixture {label}")
             for field in ("SemanticConstructor", "Renderer"):
                 ref = operation.get(field)
                 if not resolve_symbol(op, field, ref, symbols):
                     unresolved.append(f"{op}: missing {field} {ref}")
+    host_seen = set()
     for row in host:
         key = public_method_key(row["Method"])
         if methods.get(key) != row["Method"] or not row.get("Reason", "").strip():
             raise ValueError("Unknown or unjustified host boundary: " + str(key))
         if key in referenced:
             raise ValueError("A host boundary also maps to a SQL operation: " + str(key))
-        if key in metadata_only:
+        if key in host_seen:
             raise ValueError("Redundant host boundary: " + str(key))
+        host_seen.add(key)
         metadata_only.add(key)
     if complete:
         for key in methods.keys() - referenced - metadata_only:

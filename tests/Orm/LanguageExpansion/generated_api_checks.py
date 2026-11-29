@@ -14,7 +14,7 @@ def verify_rejections(manifest, families):
     method = copy.deepcopy(operation["CSharpMethods"][0])
     surface = {"Methods": [method], "Symbols": manifest["Symbols"], "ClrMetadata": []}
     reference = {**operation, "CSharpMethods": [method]}
-    source = {"Id": "compiled fixture", "Disposition": "required-planned", "OperationId": operation["OperationId"]}
+    source = {"Id": "compiled fixture", "Disposition": "required-planned", "OperationId": operation["OperationId"], "CSharpMethods": [method]}
 
     def exercise(op, expected=None, sources=None):
         captured = io.StringIO()
@@ -34,15 +34,17 @@ def verify_rejections(manifest, families):
                        ("ReturnType", "System.Void"), ("GenericArity", method["GenericArity"] + 1)):
         changed = {**method, key: value}
         if public_method_key(changed) != public_method_key(method):
-            exercise({**reference, "CSharpMethods": [changed]}, "claims absent or mismatched CLR method")
+            exercise({**reference, "CSharpMethods": [changed]}, "claims absent or mismatched CLR method", sources=[])
     for key, value in (("RefKind", "ref" if method["Parameters"][0]["RefKind"] != "ref" else "out"),
                        ("Params", not method["Parameters"][0]["Params"]), ("Optional", not method["Parameters"][0]["Optional"])):
         changed = copy.deepcopy(method)
         changed["Parameters"][0][key] = value
-        exercise({**reference, "CSharpMethods": [changed]}, "claims absent or mismatched CLR method")
-    exercise({**reference, "CSharpMethods": []}, "undeclared public language method")
+        exercise({**reference, "CSharpMethods": [changed]}, "claims absent or mismatched CLR method", sources=[])
+    exercise({**reference, "CSharpMethods": []}, "undeclared public language method", sources=[])
+    exercise(reference, "missing source overloads", sources=[{**source, "CSharpMethods": []}])
     exercise({**reference, "SemanticConstructor": "Korda.Orm.Missing.Recipe"}, "missing SemanticConstructor")
     exercise({**reference, "Renderer": "Korda.Orm.Missing.Renderer"}, "missing Renderer")
     exercise({**reference, "OrderedChildRoles": [""]}, "missing ordered semantic operand roles")
     exercise({**reference, "Fixtures": []}, "missing acceptance fixture")
+    exercise({**reference, "Fixtures": ["NoSuchSuite/InventedCases.cs#Run"]}, "unknown executable fixture")
     exercise(reference, "unbound source", sources=[{**source, "OperationId": None}])

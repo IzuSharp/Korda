@@ -1,12 +1,13 @@
 // Build-time inspection of the actual reference surface. The shipping ORM does not load reflection metadata.
 using System.Reflection;
 using System.Text.Json;
-using System.Runtime.CompilerServices;
 
 if (args.Length != 1) throw new ArgumentException("Expected an output JSON path.");
 var names = new[] { "Korda.Orm.Contracts", "Korda.Orm.Types", "Korda.Orm.Language", "Korda.Orm.Rendering" };
 var assemblies = names.Select(name => Assembly.Load(new AssemblyName(name))).ToArray();
 var methods = new List<object>();
+var graph = new CompiledCalls(assemblies);
+var publicCalls = new List<int>();
 var symbols = new HashSet<string>(StringComparer.Ordinal);
 var hostMethods = new List<int>();
 foreach (var assembly in assemblies)
@@ -22,6 +23,7 @@ foreach (var assembly in assemblies)
             symbols.Add(qualified + "." + method.Name);
             if (!method.IsPublic || !owner.IsVisible) continue;
             if (IsClrMetadata(method, owner)) hostMethods.Add(methods.Count);
+            publicCalls.Add(graph.Id(method));
             methods.Add(new
             {
                 Assembly = assembly.FullName,
@@ -45,7 +47,8 @@ foreach (var assembly in assemblies)
     }
 }
 using var file = File.Create(args[0]);
-JsonSerializer.Serialize(file, new { Methods = methods, ClrMetadata = hostMethods, Symbols = symbols.Order(StringComparer.Ordinal) });
+JsonSerializer.Serialize(file, new { Methods = methods, ClrMetadata = hostMethods, Symbols = symbols.Order(StringComparer.Ordinal),
+    PublicCalls = publicCalls, CallNames = graph.Names, CallChildren = graph.Children });
 
 static string MetadataType(Type type)
 {
@@ -67,15 +70,5 @@ static bool IsClrMetadata(MethodInfo method, Type owner)
     if (valueEquality && method.ReturnType == typeof(bool) &&
         method.Name is nameof(object.Equals) or "op_Equality" or "op_Inequality") return true;
 
-    // Release direct auto-property load. Computed properties, even one-line expression
-    // bodies, remain ordinary language methods unless their exact identity is reviewed.
-    if (!method.IsSpecialName || !method.Name.StartsWith("get_", StringComparison.Ordinal) ||
-        !method.IsDefined(typeof(CompilerGeneratedAttribute))) return false;
-    var body = method.GetMethodBody()?.GetILAsByteArray();
-    if (body is null || body.Length != (method.IsStatic ? 6 : 7) || body[^1] != 0x2a) return false;
-    int load = method.IsStatic ? 0 : 1;
-    if ((!method.IsStatic && body[0] != 0x02) || body[load] != (method.IsStatic ? 0x7e : 0x7b)) return false;
-    var storage = owner.GetField("<" + method.Name[4..] + ">k__BackingField",
-        BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance | BindingFlags.DeclaredOnly);
-    return storage is not null && storage.MetadataToken == BitConverter.ToInt32(body, load + 1);
+    return false;
 }
