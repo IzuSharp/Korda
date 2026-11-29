@@ -55,6 +55,20 @@ internal sealed partial class DdlStatementRenderer
                 Words("ALTER CONSTRAINT ", enforcement.Constraint);
                 Text(enforcement.Enforced ? " ENFORCED" : " NOT ENFORCED");
                 return true;
+            case ChangeColumnDefinition change when Pg:
+                var column = change.Column;
+                if (change.Existence != DdlExistence.Default || change.OldName != column.Name ||
+                    column is not { Identity: DdlIdentity.Default, Generation: DdlGeneration.Default,
+                        Default: null, GeneratedExpression: null, CharacterSet: null, Collation: null })
+                    Missing("alter.change-column.multi-action-plan");
+                Words("ALTER COLUMN ", column.Name);
+                Text(" TYPE "); TypeName(column.Type);
+                if (column.Type.Nullability != SqlNullability.Unknown)
+                {
+                    Words(", ALTER COLUMN ", column.Name);
+                    Text(column.Type.Nullability == SqlNullability.NonNull ? " SET NOT NULL" : " DROP NOT NULL");
+                }
+                return true;
             case ChangeColumnDefinition change:
                 if (!Mysql) Missing("alter.change-column.multi-action-plan");
                 Text("CHANGE COLUMN ");

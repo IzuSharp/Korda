@@ -104,8 +104,66 @@ def observations(key, sql, family):
     return []
 
 
+def postgres_column_changes(trace):
+    cases = {entry["id"]: entry for entry in trace if entry["family"] == "PostgreSql"}
+
+    def sql(key):
+        entry = cases["d01." + key]
+        if entry["diagnostic"]:
+            raise AssertionError(entry)
+        return entry["sql"]
+
+    required = sql("alter-table.change.same-name-required")
+    nullable = sql("alter-table.change-column.same-name-nullable")
+    type_only = sql("alter-table-change.set.same-name-type-only")
+    for key in ("alter-table.change", "alter-table.change-if-exists.same-name"):
+        rejected = cases["d01." + key]
+        assert (rejected["sql"], rejected["reason"]) == ("", "alter.change-column.multi-action-plan"), rejected
+    assert " TYPE " in required and required.endswith(" SET NOT NULL"), required
+    assert " TYPE " in nullable and nullable.endswith(" DROP NOT NULL"), nullable
+    assert " TYPE " in type_only and "NOT NULL" not in type_only, type_only
+    assert all(";" not in statement for statement in (required, nullable, type_only))
+    return required, nullable, type_only
+
+
+def verify_postgres_column_change(statements, execute):
+    required, nullable, type_only = statements
+    # Inspect the stored type and nullability. A failed NOT NULL change must roll back its type change too.
+    state = ("SELECT format_type(atttypid,atttypmod), attnotnull FROM pg_attribute "
+             "WHERE attrelid='matrix_t'::regclass AND attname='a';")
+    result = execute(f"""
+        CREATE TEMP TABLE matrix_t(a integer DEFAULT 7);
+        INSERT INTO matrix_t VALUES (NULL);
+        DO $fixture$
+        BEGIN
+            BEGIN
+                {required};
+                RAISE EXCEPTION 'accepted existing NULL';
+            EXCEPTION WHEN not_null_violation THEN
+                NULL;
+            END;
+        END $fixture$;
+        {state}
+        DELETE FROM matrix_t;
+        INSERT INTO matrix_t DEFAULT VALUES;
+        {required};
+        {state}
+        SELECT a FROM matrix_t;
+        {nullable};
+        {state}
+        INSERT INTO matrix_t VALUES (NULL);
+        SELECT count(*) FROM matrix_t;
+        DROP TABLE matrix_t;
+        CREATE TEMP TABLE matrix_t(a varchar(12) NOT NULL);
+        {type_only};
+        {state}
+    """)
+    assert result == ["integer|f", "bigint|t", "7", "bigint|f", "2", "text|t"], result
+
+
 def verify(path):
     trace=json.loads(Path(path).read_text())
+    same_name_changes = postgres_column_changes(trace)
     comment = next(r for r in trace if r["family"] == "Sqlite" and r["id"] == "d01.create-table-comment.comment")
     if (comment["diagnostic"], comment["reason"], comment["sql"]) != ("KORM-DIALECT-004", "sqlite.table-comment.no-catalog-metadata", ""):
         raise AssertionError(f"SQLite table comment must fail before SQL emission: {comment}")
@@ -140,6 +198,8 @@ def verify(path):
             if proc.returncode:
                 raise AssertionError(proc.stderr.strip())
             return proc.stdout.splitlines()
+        if pg:
+            verify_postgres_column_change(same_name_changes, execute)
         count=0
         seen=set()
         for entry in (e for e in trace if e["family"]==family):

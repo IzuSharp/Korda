@@ -1162,7 +1162,7 @@
         "definition elements",
         "AS source or ALTER action"
       ],
-      "BuilderTransition": "AlterTableChangeStep -> DdlBuilder`2<Ddl.Alter,Ddl.Table>",
+      "BuilderTransition": "Complete CHANGE COLUMN with the selected names and replacement type. The same-name-type variant keeps the column name, requires an unconditional column selection and emits its type and declared nullability in one statement.",
       "TypeRule": "Columns, keys and defaults retain their descriptors and declaration order.",
       "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
       "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
@@ -2870,7 +2870,7 @@
         "definition elements",
         "AS source or ALTER action"
       ],
-      "BuilderTransition": "AlterTableStep -> DdlBuilder`2<Ddl.Alter,Ddl.Table>",
+      "BuilderTransition": "Complete CHANGE COLUMN with the selected names and replacement type. The same-name-type variant keeps the column name, requires an unconditional column selection and emits its type and declared nullability in one statement.",
       "TypeRule": "Columns, keys and defaults retain their descriptors and declaration order.",
       "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
       "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
@@ -2991,7 +2991,7 @@
         "definition elements",
         "AS source or ALTER action"
       ],
-      "BuilderTransition": "AlterTableStep -> DdlBuilder`2<Ddl.Alter,Ddl.Table>",
+      "BuilderTransition": "Complete CHANGE COLUMN with the selected names and replacement type. The same-name-type variant keeps the column name, requires an unconditional column selection and emits its type and declared nullability in one statement.",
       "TypeRule": "Columns, keys and defaults retain their descriptors and declaration order.",
       "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
       "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",

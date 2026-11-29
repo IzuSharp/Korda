@@ -6359,6 +6359,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d01.alter-table-change.set",
+      "AvailabilityId": "d01.alter-table-change.set.same-name-type",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "sqlite.alter.action",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d01.alter-table-drop.cascade",
       "AvailabilityId": "d01.alter-table-drop.cascade",
       "State": "Unsupported",
@@ -6611,8 +6625,36 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d01.alter-table.change",
+      "AvailabilityId": "d01.alter-table.change.same-name-type",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "sqlite.alter.action",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d01.alter-table.change-column",
       "AvailabilityId": "d01.alter-table.change-column",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "sqlite.alter.action",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.alter-table.change-column",
+      "AvailabilityId": "d01.alter-table.change-column.same-name-type",
       "State": "Unsupported",
       "ValidatorIds": [
         "ddl.d01.shape",

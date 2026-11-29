@@ -6564,6 +6564,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d01.alter-table-change.set",
+      "AvailabilityId": "d01.alter-table-change.set.same-name-type",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d01.alter-table-drop.cascade",
       "AvailabilityId": "d01.alter-table-drop.cascade",
       "State": "Unsupported",
@@ -6816,8 +6830,36 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d01.alter-table.change",
+      "AvailabilityId": "d01.alter-table.change.same-name-type",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d01.alter-table.change-column",
       "AvailabilityId": "d01.alter-table.change-column",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d01.alter-table.change-column",
+      "AvailabilityId": "d01.alter-table.change-column.same-name-type",
       "State": "Native",
       "ValidatorIds": [
         "ddl.d01.shape",

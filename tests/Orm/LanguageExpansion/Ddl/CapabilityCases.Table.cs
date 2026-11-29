@@ -94,6 +94,11 @@ internal static partial class RenderCases
             Case("alter-table-alter-constraint.not-enforced",alter.AlterConstraint(N("matrix_chk")).NotEnforced());
             Case("alter-table.change alter-table.change-column alter-table-change.set",alter.ChangeColumn(a,b).Set(SqlTypes.Int64));
             Case("alter-table.change-column-if-exists alter-table.change-if-exists",alter.ChangeColumnIfExists(a,b).Set(SqlTypes.Int64));
+            Case("alter-table.change.same-name-required", alter.Change(a, N("a")).Set(SqlTypes.Int64));
+            Case("alter-table.change-column.same-name-nullable", alter.ChangeColumn(a, N("a")).Set(SqlTypes.NullableInt64));
+            var typeOnly = SqlTypes.Define<string>(SqlTypes.Text.Descriptor with { Nullability = SqlNullability.Unknown });
+            Case("alter-table-change.set.same-name-type-only", alter.ChangeColumn(a, N("a")).Set(typeOnly));
+            Case("alter-table.change-if-exists.same-name", alter.ChangeColumnIfExists(a, a).Set(SqlTypes.Int64));
             Case("alter-table.comment",alter.Comment("matrix"));
             Case("alter-table.drop alter-table.drop-column",alter.DropColumn(a));
             Case("alter-table.drop-column-if-exists alter-table.drop-if-exists",alter.DropColumnIfExists(a));
