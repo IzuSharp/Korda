@@ -10,4 +10,7 @@
     <Compile Include="LoweringTests.cs" />
     <ProjectReference Include="../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
   </ItemGroup>
+  <Target Name="RunNativeLanguageExpansionTests" AfterTargets="VSTest">
+    <Exec Command="python3 &quot;$(MSBuildProjectDirectory)/verify.py&quot; --lowerings --truth-tables" />
+  </Target>
 </Project>
