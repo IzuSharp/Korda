@@ -240,8 +240,44 @@ internal static class RenderCases
             change.WithSetSchema(null).WithAddValue(null).ToCommand().Node, dropTypes.ToCommand().Node, Sql.DropDomain("model_amount").WithDomain(target).ToCommand().Node];
     }
 
+    private static void TableOptionDeclarations()
+    {
+        var value = Sql.Value(23L);
+        var original = Sql.Select(value.As("amount"));
+        var other = Sql.Select(Sql.Literal(2L).As("amount"));
+        int calls = 0;
+        var view = SqlTableOptions.View(original, query =>
+        {
+            calls++;
+            if (!ReferenceEquals(query, original)) throw new InvalidOperationException("Incorrect view rendering scope.");
+            return " SELECT 23 AS amount ";
+        });
+        if (calls != 1 || view.Type != SqlTableType.View || view.Source != " SELECT 23 AS amount " ||
+            !ReferenceEquals(view.GetSelect<long>(), original) || view.Select?.Columns[0].Alias != "amount" ||
+            view.OnCommit is not null || SqlTableOptions.MaterializedView(other, "select 2").GetSelect<long>() != other ||
+            SqlTableOptions.View("").Source != "" || SqlTableOptions.Function().Source is not null ||
+            SqlTableOptions.Function("body").Source != "body" || SqlTableOptions.Table().Select is not null ||
+            SqlTableOptions.Of(SqlTableType.Unknown).Type != SqlTableType.Table ||
+            SqlTableOptions.Of(SqlTableType.Temporary).Type != SqlTableType.GlobalTemporary ||
+            SqlTableOptions.TemporaryTable(SqlTableCommitAction.DeleteRows).OnCommit != SqlTableCommitAction.DeleteRows ||
+            SqlTableOptions.GlobalTemporaryTable(null).OnCommit is not null ||
+            SqlTableOptions.LocalTemporaryTable().Type != SqlTableType.LocalTemporary ||
+            SqlTableOptions.Expression().Type != SqlTableType.Expression)
+            throw new InvalidOperationException("Table kind, frozen source text, typed projection or commit metadata changed.");
+        RejectQuery(() => view.GetSelect<int>(), "KORM-QUERY-002");
+        RejectQuery(() => SqlTableOptions.Of((SqlTableType)999), "KORM-QUERY-002");
+        RejectQuery(() => SqlTableOptions.TemporaryTable((SqlTableCommitAction)999), "KORM-QUERY-002");
+        try
+        {
+            SqlTableOptions.MaterializedView(original, _ => throw new FormatException("render"));
+            throw new InvalidOperationException("A table source callback exception was deferred.");
+        }
+        catch (FormatException e) when (e.Message == "render") { }
+    }
+
     internal static void Run()
     {
+        TableOptionDeclarations();
         SequenceModel();
         var tableA = Table.Define(N("a"));
         var tableB = Table.Define(N("b"));
