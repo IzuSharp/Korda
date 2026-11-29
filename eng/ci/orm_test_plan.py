@@ -79,7 +79,4 @@ def workflow_plan(plan):
         result["build_scopes"].append(scope)
         result["resources"][scope] = sorted(resources)
     result["orm_outputs"] = any(m in plan["artifacts"] for m in orm_checks(plan, "orm")[1])
-    if any(plan["publication_stages"]):
-        for key in ("inputs", "payload_inputs", "module_metadata_only"):
-            result[key] = plan[key]
     return result

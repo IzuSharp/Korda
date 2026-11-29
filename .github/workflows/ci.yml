@@ -123,7 +123,6 @@ jobs:
       module: ${{ matrix.module }}
       database: ${{ matrix.database }}
       version: ${{ fromJSON(needs.plan.outputs.plan).versions[matrix.module] }}
-      plan: ${{ needs.plan.outputs.plan }}
   publish-execution:
     needs: [plan, verify, publish]
     if: >-
@@ -144,7 +143,6 @@ jobs:
       module: ${{ matrix.module }}
       database: ${{ matrix.database }}
       version: ${{ fromJSON(needs.plan.outputs.plan).versions[matrix.module] }}
-      plan: ${{ needs.plan.outputs.plan }}
   publish-providers:
     needs: [plan, verify, publish, publish-execution]
     if: >-
@@ -165,4 +163,3 @@ jobs:
       module: ${{ matrix.module }}
       database: ${{ matrix.database }}
       version: ${{ fromJSON(needs.plan.outputs.plan).versions[matrix.module] }}
-      plan: ${{ needs.plan.outputs.plan }}
