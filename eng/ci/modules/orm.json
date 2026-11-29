@@ -88,7 +88,9 @@
   },
   "orm-language-expansion-tests": {
     "tests": ["tests/Orm/LanguageExpansion/"],
-    "depends": ["orm-language-expansion", "orm-render", "orm-render-expansion"]
+    "depends": ["orm-language-expansion", "orm-render", "orm-render-expansion"],
+    "run": ["python3", "tests/Orm/LanguageExpansion/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-postgres-dialect": {
     "sources": ["src/Orm/Dialects/PostgreSql/"],
