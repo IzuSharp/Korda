@@ -1704,6 +1704,38 @@ public static partial class Sql
     public static Field<DateTimeOffset> CurrentOffsetDateTime() =>
         ScalarFunctions.Create(FunctionId.CurrentOffsetDateTime, SqlTypes.TimestampTz);
 
+    /// <summary>Converts invariant temporal text into a captured nullable DateOnly value.</summary>
+    public static Field<DateOnly?> Date(string? value) =>
+        DateNullable(TemporalText.Date(value));
+
+    /// <summary>Converts invariant temporal text into a captured nullable DateOnly value.</summary>
+    public static Field<DateOnly?> LocalDate(string? value) =>
+        LocalDateNullable(TemporalText.Date(value));
+
+    /// <summary>Converts invariant temporal text into a captured nullable TimeOnly value.</summary>
+    public static Field<TimeOnly?> Time(string? value) =>
+        TimeNullable(TemporalText.Time(value, legacy: true));
+
+    /// <summary>Converts invariant temporal text into a captured nullable TimeOnly value.</summary>
+    public static Field<TimeOnly?> LocalTime(string? value) =>
+        LocalTimeNullable(TemporalText.Time(value, legacy: false));
+
+    /// <summary>Converts invariant temporal text into a captured nullable DateTime value.</summary>
+    public static Field<DateTime?> Timestamp(string? value) =>
+        TimestampNullable(TemporalText.Timestamp(value, legacy: true));
+
+    /// <summary>Converts invariant temporal text into a captured nullable DateTime value.</summary>
+    public static Field<DateTime?> LocalDateTime(string? value) =>
+        LocalDateTimeNullable(TemporalText.Timestamp(value, legacy: false));
+
+    /// <summary>Converts invariant temporal text into a captured nullable DateTimeOffset value.</summary>
+    public static Field<DateTimeOffset?> Instant(string? value) =>
+        InstantNullable(TemporalText.Zoned(value, instant: true));
+
+    /// <summary>Converts invariant temporal text into a captured nullable DateTimeOffset value.</summary>
+    public static Field<DateTimeOffset?> OffsetDateTime(string? value) =>
+        OffsetDateTimeNullable(TemporalText.Zoned(value, instant: false));
+
     /// <summary>Returns the signed elapsed duration of the first local timestamp minus the second.</summary>
     public static Field<TimeSpan> TimestampDiff(DateTime first, DateTime second) =>
         TemporalParts.Duration(FunctionId.TimestampDiff, ExpressionOperand.Capture(first, SqlTypes.Timestamp), ExpressionOperand.Capture(second, SqlTypes.Timestamp), SqlTypes.DayToSecond);

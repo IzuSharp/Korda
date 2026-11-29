@@ -81,6 +81,9 @@ internal static partial class Program
             Add("trunc-timestamp-null", Sql.TruncNullable((DateTime?)null, SqlDatePart.Minute), null);
             var fractional = new TimeOnly(1, 2, 3).Add(TimeSpan.FromTicks(4_567_890));
             Add("microsecond", Sql.Microsecond(fractional), family == DatabaseFamily.PostgreSql ? "3456789" : "456789");
+            Add("text-date", Sql.Date("2024-2-29"), "2024-02-29");
+            Add("text-clock", Sql.LocalTime("23:59:59.123456000"), "23:59:59.123456");
+            Add("text-invalid", Sql.LocalDateTime("not-a-timestamp"), null);
             Add("date-add", Sql.DateAdd(origin, 1), "2024-02-29");
             Add("date-diff", Sql.DateDiff(origin, origin.AddDays(1)), "-1");
             Add("iso-week", Sql.Week(new DateOnly(2019, 12, 30)), "1");
@@ -107,6 +110,8 @@ internal static partial class Program
                 Add("timetz-clock", Sql.CurrentOffsetTime(), "true");
                 Add("epoch32", Sql.Epoch(new DateOnly(1969, 12, 31)), "-86400");
                 Add("millisecond", Sql.Millisecond(fractional), "3456");
+                Add("text-offset-date-time-utc", Sql.OffsetDateTime("2024-02-29T12:34:56.123456Z"), "2024-02-29 12:34:56.123456+00");
+                Add("text-offset-date-time-null", Sql.OffsetDateTime("not-a-date"), null);
                 Add("offset-date-time-utc", Sql.OffsetDateTime(DateTimeOffset.UnixEpoch), "1970-01-01 00:00:00+00");
                 Add("current-offset-date-time-utc", Sql.CurrentOffsetDateTime(), "true");
                 var offsetClock = new SqlOffsetTime(123_456_000, -3_723);
