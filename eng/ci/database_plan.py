@@ -3,7 +3,6 @@
 from runner import Command, ordered
 from modules.database import PROVIDERS, py, recipes as database_recipes
 from modules.orm import recipes as orm_recipes
-from language import purpose
 
 
 def all_recipes():
@@ -62,7 +61,7 @@ def catalog_steps(scope):
 
 
 def plan_actions(
-    catalog, reasons, direct, touched, package_checks, api_packages, *, previous, entries, full, images=False
+    catalog, reasons, direct, touched, package_checks, api_packages, *, roles_by_module, full, images=False
 ):
     desired = set()
     deferred = set()
@@ -70,8 +69,7 @@ def plan_actions(
     for module in catalog.modules if full else direct:
         actions = set(catalog.modules[module].get("checks", ()))
         paths = reasons.get(module, ())
-        roles = {purpose(path, (catalog if path in entries else previous).owner(path)[1]) for path in paths}
-        roles.difference_update(("documentation", "metadata"))
+        roles = roles_by_module.get(module, set()) - {"documentation", "metadata"}
         if not full and roles == {"api"}:
             actions = set(catalog.modules[module].get("api_checks", actions))
         if module in PROVIDERS and not full and roles == {"tests"}:

@@ -38,41 +38,58 @@ def solution_projects(path, entry):
     return projects, ET.canonicalize(ET.tostring(root, encoding="unicode"), strip_text=True)
 
 
-def classify(paths, catalog, entries, previous, old_entries=None):
-    direct, affected_packages, affected_modules, reasons = set(), set(), set(), {}
-    owners, payload_changes, product_changes = set(), set(), set()
+def ownership_events(paths, catalog, entries, previous, old_entries):
+    def assignments(graph, path):
+        return {graph.owner(path)} | {(name, "sources") for name in graph.shared_inputs.get(path, ())}
+
+    changed = set(paths)
     for path in paths:
         graph = catalog if path in entries else previous
-        module, kind = graph.owner(path)
+        for module, kind in sorted(assignments(graph, path)):
+            yield path, graph, module, kind
+
+    if old_entries is None or (previous.rules == catalog.rules and previous.shared_inputs == catalog.shared_inputs):
+        return
+    # A rule can move an unchanged file between modules, or convert a test into a shipped source.
+    # Apply only the old and new assignments that changed, avoiding unrelated owners of shared inputs.
+    for path in sorted(old_entries.keys() & entries.keys()):
+        old, new = assignments(previous, path), assignments(catalog, path)
+        for module, kind in sorted(old - new):
+            yield path, previous, module, kind
+        if path not in changed:  # The actual diff has already supplied this file's new assignments.
+            for module, kind in sorted(new - old):
+                yield path, catalog, module, kind
+
+
+def classify(paths, catalog, entries, previous, old_entries=None):
+    direct, affected_packages, affected_modules, reasons = set(), set(), set(), {}
+    owners, payload_changes, product_changes, roles = set(), set(), set(), {}
+    for path, graph, module, kind in ownership_events(paths, catalog, entries, previous, old_entries):
         if (path not in entries and path.endswith(".cs") and module.startswith("orm-")
                 and path in catalog.modules.get(module, {}).get("sources", ())):
             raise ValueError(f"{module}: deleted explicitly registered source {path}; update its registration")
         role = purpose(path, kind)
         if (old_entries is not None and path in old_entries and path in entries
+                and old_entries[path] != entries[path] and previous.owner(path) == catalog.owner(path)
                 and path == graph.modules[module].get("package_manifest")
                 and manifest_payload_entry(old_entries[path]) == manifest_payload_entry(entries[path])):
             role = "metadata"
-        reasons.setdefault(module, []).append(path)
+        reasons.setdefault(module, {})[path] = None
+        roles.setdefault(module, set()).add(role)
         if role == "documentation":
             continue
         if role == "metadata":
             if graph.modules[module].get("package_manifest"):
-                affected_packages.add(module)
+                affected_packages.update({module} & catalog.packages.keys())
             else:
                 affected_packages.update(graph.consumers({module}) & catalog.packages.keys())
             continue
         if module in catalog.modules:
             direct.add(module)
-        shared = graph.shared_inputs.get(path, set()) & catalog.modules.keys()
-        direct.update(shared)
-        owners.update(shared)
-        if role == "sources" or shared:
-            changed_sources = set(shared)
-            if role == "sources":
-                changed_sources.add(module)
-                if module in catalog.modules:
-                    owners.add(module)
-            consumers = graph.consumers(changed_sources)
+        if role == "sources":
+            if module in catalog.modules:
+                owners.add(module)
+            consumers = graph.consumers({module})
             affected_modules.update(consumers & catalog.modules.keys())
             packages = consumers & catalog.packages.keys()
             affected_packages.update(packages)
@@ -100,7 +117,7 @@ def classify(paths, catalog, entries, previous, old_entries=None):
         else:
             for child in children:
                 affected_modules.update(catalog.dependencies(child))
-    return direct, affected_modules, affected_packages, payload_changes, product_changes, reasons
+    return direct, affected_modules, affected_packages, payload_changes, product_changes, {m: list(p) for m, p in reasons.items()}, roles
 
 
 def make_plan(
@@ -114,7 +131,7 @@ def make_plan(
     images=False,
     reconcile=False,
 ):
-    direct, consumers, touched, payload_changes, product_changes, reasons = classify(
+    direct, consumers, touched, payload_changes, product_changes, reasons, roles = classify(
         paths, catalog, entries, previous, old_entries
     )
     if old_entries is not None:
@@ -153,8 +170,7 @@ def make_plan(
         product_changes & db,
         package_checks & db,
         payload_changes & db,
-        previous=previous,
-        entries=entries,
+        roles_by_module=roles,
         full=full,
         images=images,
     )

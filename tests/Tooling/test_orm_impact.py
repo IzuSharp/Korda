@@ -331,6 +331,31 @@ class OrmImpactTests(unittest.TestCase):
         self.assertEqual(actions(p), {"orm.docs.precompile-fixed.postgres"})
         self.profile(p, "postgres")
 
+    def test_ownership_transfer_without_a_file_edit(self):
+        path = "tests/Orm/Providers/MySql/Common.cs"
+        self.commit(path)
+        spec = json.loads(self.registry.read_bytes())
+        spec["orm-rawsql-native-mysql"]["tests"].append(path)
+        self.registry.write_text(json.dumps(spec))
+        p = self.plan()
+        self.assertEqual(actions(p), {"orm.mysql.driver", "orm.mariadb.driver", "orm.rawsql.mysql.native"})
+        self.assertEqual(p["reasons"]["orm-rawsql-native-mysql"], [path])
+        self.assertEqual(p["reasons"]["orm-mysql-driver"], [path])
+        self.assertFalse(p["module_packages"])
+        spec["orm-rawsql-native-postgres"]["tests"].append("tests/Orm/Providers/MySql/NotYetImplemented.cs")
+        self.registry.write_text(json.dumps(spec))
+        p = self.plan()
+        self.assertFalse(actions(p))
+        self.assertFalse(p["module_packages"])
+        # Reclassifying an existing test as a source must reach its actual consumers and packages.
+        spec["orm-rawsql-native-mysql"]["tests"].remove(path)
+        spec["orm-mysql-driver"]["sources"].append(path)
+        self.registry.write_text(json.dumps(spec))
+        p = self.plan()
+        self.assertIn("orm-package-mysql", p["module_packages"])
+        self.assertNotIn("orm-package-postgres", p["module_packages"])
+        self.assertIn("orm.rawsql.mysql.native", actions(p))
+
     def test_changed_registry_edges_and_invalid_resources(self):
         s = json.loads(self.registry.read_bytes())
         s["orm-precompile-native-sqlite"]["checks"] = ["orm.precompile.postgres.native"]
