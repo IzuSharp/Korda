@@ -6,6 +6,27 @@ internal static class ExpansionSqlWriter
 {
     internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence, DialectCapabilitySet capabilities)
     {
+        switch (node)
+        {
+            case UpdateNode or DeleteNode:
+                MutationStatementRenderer.Write((DmlNode)node, writer);
+                return true;
+            case JsonTableNode jsonTable:
+                DocumentTableWriter.Write(jsonTable, writer);
+                return true;
+            case XmlTableNode xmlTable:
+                DocumentTableWriter.Write(xmlTable, writer);
+                return true;
+            case UdtConstructorNode constructor:
+                CompositeWriter.Write(constructor, writer);
+                return true;
+            case UdtMemberNode member:
+                CompositeWriter.Write(member, writer);
+                return true;
+            case SequenceValueNode sequence:
+                CompositeWriter.Write(sequence, writer);
+                return true;
+        }
         if (node is SqlFragmentTableNode tableFragment)
         {
             SqlFragmentWriter.WriteTable(tableFragment, writer);
@@ -46,6 +67,11 @@ internal static class ExpansionSqlWriter
         if (node is MergeNode merge)
         {
             MergeRenderer.Write(merge, writer);
+            return true;
+        }
+        if (node is JoinNode join)
+        {
+            JoinClauseWriter.Write(join, writer);
             return true;
         }
         if (node is TableFunctionNode tableFunction) return TableFunctionWriter.TryWrite(tableFunction, writer);

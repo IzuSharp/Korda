@@ -42,6 +42,66 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "LeftSemiJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "on",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "LeftAntiJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "on",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
       "ArgumentBindings": [
@@ -70,6 +130,156 @@
         ]
       },
       "Disposition": "required-planned"
+    },
+    {
+      "OperationId": "join.natural",
+      "FamilyId": "Q02",
+      "NodeKind": "Join",
+      "OrderedChildRoles": [
+        "left",
+        "right",
+        "join-kind"
+      ],
+      "BuilderTransition": "SqlSemanticBuilder.AppendJoin",
+      "TypeRule": "Use the database-defined common column names and requested outer join; NATURAL cannot carry an ON clause.",
+      "NullRule": "Use the database-defined common column names and requested outer join; NATURAL cannot carry an ON clause.",
+      "ConversionRule": "Retain the input SQL descriptors and declared read conversions in their original order.",
+      "ScopeRule": "Sources bind fresh relation identities; left, right and nested lexical scopes remain distinct.",
+      "ResultShapeRule": "Use the database-defined common column names and requested outer join; NATURAL cannot carry an ON clause.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AppendJoin",
+      "Renderer": "Korda.Orm.JoinClauseWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Structure is fixed and expressions retain captured slots and occurrence order.",
+      "Upstream": "org.jooq.impl.JoinTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NaturalJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "JOIN-NATURAL"
+      ]
+    },
+    {
+      "OperationId": "join.using",
+      "FamilyId": "Q02",
+      "NodeKind": "Join",
+      "OrderedChildRoles": [
+        "left",
+        "right",
+        "ordered-columns"
+      ],
+      "BuilderTransition": "SqlSemanticBuilder.JoinUsing",
+      "TypeRule": "The same name must occur on both sides with a compatible SQL descriptor; retain the profile’s normal outer join null extension and USING semantics.",
+      "NullRule": "The same name must occur on both sides with a compatible SQL descriptor; retain the profile’s normal outer join null extension and USING semantics.",
+      "ConversionRule": "Retain the input SQL descriptors and declared read conversions in their original order.",
+      "ScopeRule": "Sources bind fresh relation identities; left, right and nested lexical scopes remain distinct.",
+      "ResultShapeRule": "The same name must occur on both sides with a compatible SQL descriptor; retain the profile’s normal outer join null extension and USING semantics.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.JoinUsing",
+      "Renderer": "Korda.Orm.JoinClauseWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "scope.lexical",
+        "relation.shape"
+      ],
+      "ValuePolicy": "Structure is fixed and expressions retain captured slots and occurrence order.",
+      "Upstream": "org.jooq.impl.JoinTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JoinColumns",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.JoinColumnPair"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "JoinUsing",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.JoinColumnPair[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "JOIN-USING"
+      ]
     }
   ],
   "Signatures": [
@@ -766,8 +976,8 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "Join",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "LeftAntiJoin",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -778,7 +988,7 @@
               "Optional": false
             },
             {
-              "Name": "table",
+              "Name": "right",
               "Type": "Korda.Orm.TableLike",
               "RefKind": "none",
               "Params": false,
@@ -790,13 +1000,6 @@
               "RefKind": "none",
               "Params": false,
               "Optional": false
-            },
-            {
-              "Name": "kind",
-              "Type": "Korda.Orm.JoinKind",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<!!0>"
@@ -939,8 +1142,8 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.QueryOperations",
-          "MethodName": "Join",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "LeftSemiJoin",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -951,7 +1154,7 @@
               "Optional": false
             },
             {
-              "Name": "table",
+              "Name": "right",
               "Type": "Korda.Orm.TableLike",
               "RefKind": "none",
               "Params": false,
@@ -963,13 +1166,6 @@
               "RefKind": "none",
               "Params": false,
               "Optional": false
-            },
-            {
-              "Name": "kind",
-              "Type": "Korda.Orm.JoinKind",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<!!0>"
@@ -1027,8 +1223,39 @@
       "DeclaringType": "org.jooq.SelectJoinStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
       "Signature": "SelectJoinStep<R> naturalFullOuterJoin(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.natural",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NaturalJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1045,8 +1272,39 @@
       "DeclaringType": "org.jooq.SelectJoinStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
       "Signature": "SelectJoinStep<R> naturalJoin(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.natural",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NaturalJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1144,8 +1402,39 @@
       "DeclaringType": "org.jooq.SelectJoinStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
       "Signature": "SelectJoinStep<R> naturalLeftOuterJoin(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.natural",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NaturalJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1153,8 +1442,39 @@
       "DeclaringType": "org.jooq.SelectJoinStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectJoinStep.java",
       "Signature": "SelectJoinStep<R> naturalRightOuterJoin(TableLike<?> table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.natural",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "NaturalJoin",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1720,8 +2040,69 @@
       "DeclaringType": "org.jooq.SelectOnStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
       "Signature": "SelectJoinStep<R> using(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.using",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JoinColumns",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.JoinColumnPair"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "JoinUsing",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.JoinColumnPair[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1729,8 +2110,69 @@
       "DeclaringType": "org.jooq.SelectOnStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectOnStep.java",
       "Signature": "SelectJoinStep<R> using(Collection<? extends Field<?>> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "join.using",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JoinColumns",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.JoinColumnPair"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "JoinUsing",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "kind",
+              "Type": "Korda.Orm.JoinKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.JoinColumnPair[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

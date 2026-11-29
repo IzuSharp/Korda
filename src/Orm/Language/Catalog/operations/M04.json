@@ -20878,6 +20878,66 @@
             }
           ],
           "ReturnType": "Korda.Orm.MergeAssigned"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeOperations",
+          "MethodName": "SetReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "step",
+              "Type": "Korda.Orm.MergeAssignmentStep",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeAssigned"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MergeOperations",
+          "MethodName": "SetReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "step",
+              "Type": "Korda.Orm.MergeAssigned",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "column",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeAssigned"
         }
       ],
       "Fixtures": [
