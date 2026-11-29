@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Globalization;
+using System.Numerics;
 using System.Text;
 
 namespace Korda.Orm;
@@ -130,11 +131,16 @@ public static partial class Sql
         return index > 0 && index <= labels.Count ? labels[index - 1] : null;
     }
 
+    /// <summary>Declares a named sequence whose integral results use the exact BigInteger carrier.</summary>
+    public static SqlSequence<BigInteger> Sequence(SqlName name) => Sequence(name, SqlTypes.DecimalInteger);
+
     /// <summary>Declares an integer sequence without accessing the database.</summary>
     public static SqlSequence<T> Sequence<T>(SqlName name, SqlType<T> type)
     {
         ArgumentNullException.ThrowIfNull(name);
-        if (type.Descriptor != SqlTypes.Int16.Descriptor && type.Descriptor != SqlTypes.Int32.Descriptor && type.Descriptor != SqlTypes.Int64.Descriptor &&
+        ArgumentNullException.ThrowIfNull(type);
+        if (type.Descriptor != SqlTypes.DecimalInteger.Descriptor && type.Descriptor != SqlTypes.NullableDecimalInteger.Descriptor &&
+            type.Descriptor != SqlTypes.Int16.Descriptor && type.Descriptor != SqlTypes.Int32.Descriptor && type.Descriptor != SqlTypes.Int64.Descriptor &&
             type.Descriptor != SqlTypes.NullableInt16.Descriptor && type.Descriptor != SqlTypes.NullableInt32.Descriptor && type.Descriptor != SqlTypes.NullableInt64.Descriptor)
             throw SqlSemanticBuilder.TypeMismatch("Sequence.Type");
         return new(name, type);
