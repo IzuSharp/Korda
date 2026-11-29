@@ -31,6 +31,7 @@ internal static partial class Program
         VerifyOffsetTimes();
         VerifyDurations();
         if (args.Length > 1) WriteServerCases(args[1]);
+        WriteSqliteMathCases(Path.Combine(Path.GetDirectoryName(args[0])!, "sqlite-math.json"));
         using var stream = File.Create(args[0]);
         using var output = new Utf8JsonWriter(stream);
         output.WriteStartArray();
@@ -403,15 +404,15 @@ internal static partial class Program
         return writer;
     }
 
-    private sealed class Writer(DatabaseFamily family, bool numbered = false, IDialectRules? rules = null, bool vendorSettings = false) : ISqlWriter
+    private sealed class Writer(DatabaseFamily family, bool numbered = false, IDialectRules? rules = null, bool vendorSettings = false, bool math = false) : ISqlWriter
     {
         private readonly StringBuilder output = new();
         public string Sql => output.ToString();
         public List<ParameterOccurrence> Parameters { get; } = [];
         public SqlProfile Profile { get; } = new(family,
             family switch { DatabaseFamily.PostgreSql => new(18, 0), DatabaseFamily.MySql => new(8, 4), DatabaseFamily.MariaDb => new(11, 8), _ => new(3, 45) },
-            family == DatabaseFamily.PostgreSql ? new(19, 0) : new(99, 0),
-            PlaceholderStyle.Named, vendorSettings
+            family == DatabaseFamily.PostgreSql ? new(19, 0) : math ? new(4, 0) : new(99, 0),
+            PlaceholderStyle.Named, math ? ImmutableDictionary<string,string>.Empty.Add(SqliteMathWriter.Setting, "1") : vendorSettings
                 ? ImmutableDictionary<string, string>.Empty.Add("TimeZone", "UTC").Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0").Add("have_compress", "YES")
                 : ImmutableDictionary<string, string>.Empty) { Rules = rules };
         public void Write(string sql) => output.Append(sql);

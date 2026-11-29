@@ -86,7 +86,7 @@ internal static class PortableScalarWriter
     private static bool HasRelation(SqlNode node) => node is ColumnNode or SqlFragmentNode or QueryNode ||
         QueryExpressions.Children(node).Any(HasRelation);
 
-    private static void WithArgs(FunctionNode field, ISqlWriter writer, string formula, string materialization, bool preventMerge = false)
+    internal static void WithArgs(FunctionNode field, ISqlWriter writer, string formula, string materialization, bool preventMerge = false)
     {
         var names = "abcd"[..field.Arguments.Length];
         writer.Write("(WITH scalar_args(" + string.Join(",", names.AsEnumerable()) + ") " + materialization + " (SELECT ");

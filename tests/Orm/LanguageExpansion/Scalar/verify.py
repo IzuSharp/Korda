@@ -32,6 +32,12 @@ def main():
         use_servers = any(os.getenv(key) for key, _ in server_checks.ENGINES.values())
         native = [str(work / "publish/Korda.Orm.LanguageExpansion.Tests"), str(cases)]
         subprocess.run([*native, str(server)] if use_servers else native, cwd=ROOT, check=True)
+        math_env = os.environ.copy()
+        math_lib = math_env.get("KORDA_SQLITE_MATH_LIBDIR")
+        if math_lib:
+            math_env["LD_LIBRARY_PATH"] = math_lib + os.pathsep + math_env.get("LD_LIBRARY_PATH", "")
+        subprocess.run(["python3", HERE / "sqlite_math_checks.py", work / "sqlite-math.json",
+                        *(["require"] if math_lib else [])], env=math_env, check=True)
         expected = {
             "portable-pi": 3.141592653589793, "portable-e": 2.718281828459045, "portable-tau": 6.283185307179586,
             "portable-deg": 0.0, "portable-rad": 3.141592653589793, "portable-sign": -1, "portable-ceil": -1.0,
