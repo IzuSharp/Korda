@@ -117,6 +117,9 @@ internal static partial class RenderCases
             Case("entry.create-database",Sql.CreateDatabase(ns));
             Case("entry.create-database-if-not-exists",Sql.CreateDatabaseIfNotExists(ns));
             Case("entry.create-schema",Sql.CreateSchema(ns));
+            group = "public.d02";
+            Case("schema.authorization", Sql.CreateSchema(ns).Authorization(N("postgres")));
+            group = "d02";
             Case("entry.create-schema-if-not-exists",Sql.CreateSchemaIfNotExists(ns));
             Case("entry.alter-database alter-database.rename-to",Sql.AlterDatabase(ns).RenameTo(nsNew));
             Case("entry.alter-database-if-exists",Sql.AlterDatabaseIfExists(ns).RenameTo(nsNew));

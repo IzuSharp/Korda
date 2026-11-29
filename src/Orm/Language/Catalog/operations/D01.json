@@ -10697,17 +10697,14 @@
       "FamilyId": "D01",
       "NodeKind": "SqlTableOptions",
       "OrderedChildRoles": [
-        "relation kind",
-        "optional commit action",
-        "optional original SELECT",
-        "optional exact source text"
+        "table options"
       ],
-      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "BuilderTransition": "Read the immutable query operand of a view declaration, when present.",
       "TypeRule": "Preserve the exact operand declaration and SQL type.",
       "NullRule": "Only an optional source operand may be cleared.",
       "ConversionRule": "Retain the original conversion for surviving scalar operands.",
       "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
-      "ResultShapeRule": "Static table options or their declared property value. Query properties retain the original ordered output contract.",
+      "ResultShapeRule": "Return the non-generic SqlQueryOperand including its original ordered columns.",
       "SemanticConstructor": "Korda.Orm.SqlTableOptions.get_Select",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "model.d01.tableoptions.get_Select.default",
@@ -10725,18 +10722,10 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.SqlQueryOperand"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlTableOptions",
-          "MethodName": "GetSelect",
-          "GenericArity": 1,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
       "Fixtures": [
-        "D01-TABLE-OPTIONS-MODEL"
+        "Ddl/RenderCases.cs#TableOptionDeclarations"
       ]
     },
     {
@@ -11517,6 +11506,42 @@
       ],
       "Fixtures": [
         "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
+      ]
+    },
+    {
+      "OperationId": "public.d01.table-options.get-typed-select",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOptions",
+      "OrderedChildRoles": [
+        "table options"
+      ],
+      "BuilderTransition": "Return the original Query<T> and its captures for the exact row carrier, or absence when no query was declared.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "Self-contained relation metadata; a typed SELECT keeps its original scope and projection.",
+      "ResultShapeRule": "Retain original projection order and row type. A different requested carrier is rejected.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOptions.GetSelect",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.table-options.get-typed-select",
+      "ValidatorIds": [
+        "ddl.table-options.kind",
+        "ddl.table-options.source"
+      ],
+      "ValuePolicy": "Preserve the original query handle. Preserve supplied source or evaluate a caller-selected renderer once at construction.",
+      "Upstream": "Korda typed recovery of the original view query. The source TableOptions.select() reader is catalogued separately.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOptions",
+          "MethodName": "GetSelect",
+          "GenericArity": 1,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/RenderCases.cs#TableOptionDeclarations"
       ]
     },
     {

@@ -5720,18 +5720,18 @@
     {
       "OperationId": "d07.constraint-type.foreign-key",
       "FamilyId": "D07",
-      "NodeKind": "DdlCommand",
+      "NodeKind": "DdlConstraint",
       "OrderedChildRoles": [
-        "ordered key columns",
-        "referenced key columns or check predicate"
+        "optional constraint name",
+        "ordered source columns"
       ],
-      "BuilderTransition": "ConstraintTypeStep -> SqlConstraint, SqlForeignKey`1<Row`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>>, SqlForeignKey`1<Row`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>>, SqlForeignKey`1<Row`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>>, SqlForeignKey`1<Row`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>>, SqlForeignKey`1<Row`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>>, SqlForeignKey`1<Row`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>>, SqlForeignKey`1<Row`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>>, SqlForeignKey`1<Row`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>>, SqlForeignKey`1<Row`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>>, SqlForeignKey`1<Row`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>>, SqlForeignKey`1<Row`1<!!0>>, SqlForeignKey`1<Row`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>>, SqlForeignKey`1<Row`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>>, SqlForeignKey`1<Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>, SqlForeignKey`1<Row`2<!!0,!!1>>, SqlForeignKey`1<Row`3<!!0,!!1,!!2>>, SqlForeignKey`1<Row`4<!!0,!!1,!!2,!!3>>, SqlForeignKey`1<Row`5<!!0,!!1,!!2,!!3,!!4>>, SqlForeignKey`1<Row`6<!!0,!!1,!!2,!!3,!!4,!!5>>, SqlForeignKey`1<Row`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>>, SqlForeignKey`1<Row`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>>, SqlForeignKey`1<Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>",
+      "BuilderTransition": "Declare the ordered source columns of a named or unnamed foreign key. Its REFERENCES step supplies the target.",
       "TypeRule": "Typed foreign keys preserve degree and positional SQL descriptors; names and table scope are validated.",
       "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
       "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
       "ScopeRule": "Typed foreign keys preserve degree and positional SQL descriptors; names and table scope are validated.",
-      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
-      "SemanticConstructor": "Korda.Orm.DdlOperations.ForeignKey",
+      "ResultShapeRule": "An immutable key constraint declaration that can be attached to a table.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Key",
       "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
       "AvailabilityId": "d07.constraint-type.foreign-key",
       "ValidatorIds": [
@@ -7951,24 +7951,25 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "Ddl/ConstructorProfileCases.cs#KeyConstructionPaths",
+        "Ddl/ConstraintProfileCases.cs#WriteConstraintProfileFixtures"
       ]
     },
     {
       "OperationId": "d07.constraint-type.primary-key",
       "FamilyId": "D07",
-      "NodeKind": "DdlCommand",
+      "NodeKind": "DdlConstraint",
       "OrderedChildRoles": [
-        "ordered key columns",
-        "referenced key columns or check predicate"
+        "optional constraint name",
+        "ordered source columns"
       ],
-      "BuilderTransition": "ConstraintTypeStep -> SqlConstraint",
+      "BuilderTransition": "Declare an optional constraint name and its ordered key columns.",
       "TypeRule": "Typed foreign keys preserve degree and positional SQL descriptors; names and table scope are validated.",
       "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
       "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
       "ScopeRule": "Typed foreign keys preserve degree and positional SQL descriptors; names and table scope are validated.",
-      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
-      "SemanticConstructor": "Korda.Orm.DdlOperations.PrimaryKey",
+      "ResultShapeRule": "An immutable key constraint declaration that can be attached to a table.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Key",
       "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
       "AvailabilityId": "d07.constraint-type.primary-key",
       "ValidatorIds": [
@@ -8065,24 +8066,25 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "Ddl/ConstructorProfileCases.cs#KeyConstructionPaths",
+        "Ddl/ConstraintProfileCases.cs#WriteConstraintProfileFixtures"
       ]
     },
     {
       "OperationId": "d07.constraint-type.unique",
       "FamilyId": "D07",
-      "NodeKind": "DdlCommand",
+      "NodeKind": "DdlConstraint",
       "OrderedChildRoles": [
-        "ordered key columns",
-        "referenced key columns or check predicate"
+        "optional constraint name",
+        "ordered source columns"
       ],
-      "BuilderTransition": "ConstraintTypeStep -> SqlConstraint",
+      "BuilderTransition": "Declare an optional constraint name and its ordered key columns.",
       "TypeRule": "Typed foreign keys preserve degree and positional SQL descriptors; names and table scope are validated.",
       "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
       "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
       "ScopeRule": "Typed foreign keys preserve degree and positional SQL descriptors; names and table scope are validated.",
-      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
-      "SemanticConstructor": "Korda.Orm.DdlOperations.Unique",
+      "ResultShapeRule": "An immutable key constraint declaration that can be attached to a table.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Key",
       "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
       "AvailabilityId": "d07.constraint-type.unique",
       "ValidatorIds": [
@@ -8179,7 +8181,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "Ddl/ConstructorProfileCases.cs#KeyConstructionPaths",
+        "Ddl/ConstraintProfileCases.cs#WriteConstraintProfileFixtures"
       ]
     },
     {
