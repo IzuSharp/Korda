@@ -4,6 +4,13 @@ namespace Korda.Orm;
 // Emit one complete join using the active writer's bindings for both relations and predicates.
 internal static class JoinClauseWriter
 {
+    internal static void CheckOptions(JoinNode join, SqlProfile profile)
+    {
+        if (join.Hint is not null) throw ExpansionSelect.Unsupported(profile, "join.requested-algorithm");
+        if (!join.LeftPartition.IsEmpty || !join.RightPartition.IsEmpty)
+            throw ExpansionSelect.Unsupported(profile, "join.partitioned-outer");
+    }
+
     internal static void WriteGroup(JoinedRelationNode group, ISqlWriter writer)
     {
         writer.Write("(");
@@ -15,6 +22,7 @@ internal static class JoinClauseWriter
     internal static void Write(JoinNode join, ISqlWriter writer)
     {
         var profile = writer.Profile;
+        CheckOptions(join, profile);
         bool mysql = profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
         bool natural = SqlSemanticBuilder.NaturalJoinKind(join.JoinKind);
         if (join.JoinKind is JoinKind.NaturalFull or JoinKind.Full && mysql)

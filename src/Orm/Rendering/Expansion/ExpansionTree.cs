@@ -687,10 +687,12 @@ internal class ExpansionTree
         var newRight = Visit(n.Right);
         var newOn = Optional(n.On);
         var newConstraint = n.Constraint is null ? null : Rewrite(n.Constraint);
-        if (ReferenceEquals(newRight, n.Right) &&
-            ReferenceEquals(newOn, n.On) &&
-            ReferenceEquals(newConstraint, n.Constraint)) return n;
-        return n with { Right = newRight, On = newOn, Constraint = newConstraint };
+        var leftPartition = Map(n.LeftPartition, Visit);
+        var rightPartition = Map(n.RightPartition, Visit);
+        if (ReferenceEquals(newRight, n.Right) && ReferenceEquals(newOn, n.On) &&
+            ReferenceEquals(newConstraint, n.Constraint) && leftPartition == n.LeftPartition && rightPartition == n.RightPartition) return n;
+        return n with { Right = newRight, On = newOn, Constraint = newConstraint,
+            LeftPartition = leftPartition, RightPartition = rightPartition };
     }
 
     private JsonConstructionNode RewriteJsonConstructionNode(JsonConstructionNode n)

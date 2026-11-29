@@ -148,17 +148,28 @@ internal static partial class SqlSemanticBuilder
         var visible = VisibleJoinRelations(select);
         if (visible.Contains(right.Relation))
             throw new KordaOrmException("KORM-SCOPE-002", "Join.OnKey", "The right relation is already bound.");
+        var physical = PhysicalJoinPrefix(select).ToArray();
         DdlConstraint? relationship = null;
+        RelationId foreignId = default, primaryId = default;
         foreach (var candidate in candidates)
         {
             ArgumentNullException.ThrowIfNull(candidate);
             var key = candidate.Node;
             if (key.Kind != DdlConstraintKind.ForeignKey || key.SourceRelation is not { } foreign || key.ReferencedRelation is not { } primary)
                 throw new KordaOrmException("KORM-QUERY-002", "Join.OnKey", "Key resolution requires typed foreign and referenced column metadata.");
-            if (!(foreign == right.Relation && visible.Contains(primary) || primary == right.Relation && visible.Contains(foreign))) continue;
-            if (relationship is not null)
-                throw new KordaOrmException("KORM-QUERY-002", "Join.OnKey", "More than one declared key connects these relations.");
-            relationship = key;
+            bool Matches(TableNode table, RelationId declaration) =>
+                table.Relation == declaration || table.DeclarationRelation == declaration;
+            foreach (var left in physical)
+            {
+                bool rightForeign = Matches(right, foreign) && Matches(left, primary);
+                bool leftForeign = Matches(left, foreign) && Matches(right, primary);
+                if (!rightForeign && !leftForeign) continue;
+                if (rightForeign && leftForeign || relationship is not null)
+                    throw new KordaOrmException("KORM-QUERY-002", "Join.OnKey", "More than one declared key orientation connects these relations.");
+                relationship = key;
+                foreignId = rightForeign ? right.Relation : left.Relation;
+                primaryId = rightForeign ? left.Relation : right.Relation;
+            }
         }
         if (relationship is not { } selected || selected.Columns.IsEmpty || selected.Columns.Length != selected.ReferencedColumns.Length ||
             selected.ColumnTypes.Length != selected.Columns.Length || selected.ReferencedTypes.Length != selected.Columns.Length)
@@ -167,14 +178,31 @@ internal static partial class SqlSemanticBuilder
         SqlNode? predicate = null;
         for (int i = 0; i < selected.Columns.Length; i++)
         {
-            var foreign = Column(selected.SourceRelation!.Value, selected.Columns[i], selected.ColumnTypes[i]);
-            var primary = Column(selected.ReferencedRelation!.Value, selected.ReferencedColumns[i], selected.ReferencedTypes[i]);
+            var foreign = Column(foreignId, selected.Columns[i], selected.ColumnTypes[i], selected.ForeignFields.IsEmpty ? null : selected.ForeignFields[i].ConversionId);
+            var primary = Column(primaryId, selected.ReferencedColumns[i], selected.ReferencedTypes[i], selected.ReferencedFields.IsEmpty ? null : selected.ReferencedFields[i].ConversionId);
             var comparison = Compare(ComparisonKind.Eq, foreign, primary);
             keys.Add(new(foreign, primary));
             predicate = predicate is null ? comparison : CombineTruth(BooleanKind.And, predicate, comparison);
         }
         var relation = Join(kind, right, null) with { Constraint = new(RelationJoinConstraint.Key, predicate, [], keys.MoveToImmutable()) };
         return select with { Joins = select.Joins.Add(relation) };
+    }
+
+    internal static IEnumerable<TableNode> PhysicalJoinPrefix(SelectNode select)
+    {
+        if (select.From is not null)
+            foreach (var table in Walk(select.From)) yield return table;
+        foreach (var join in select.Joins)
+            if (join.JoinKind is not (JoinKind.LeftSemi or JoinKind.LeftAnti))
+                foreach (var table in Walk(join.Right)) yield return table;
+
+        static IEnumerable<TableNode> Walk(SqlNode source) => source switch
+        {
+            TableNode t => [t],
+            JoinedRelationNode { Join.JoinKind: JoinKind.LeftSemi or JoinKind.LeftAnti } g => Walk(g.Left),
+            JoinedRelationNode g => Walk(g.Left).Concat(Walk(g.Join.Right)),
+            _ => []
+        };
     }
 
     private static HashSet<RelationId> VisibleJoinRelations(SelectNode select)

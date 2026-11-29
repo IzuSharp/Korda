@@ -15,6 +15,7 @@ needed(skill) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 2) """
 expected = {
     "grouped": ["1|NULL|NULL", "2|2|2"], "flat": ["2|2|2"], "grouped-using": ["2"], "aliased": ["1", "2"],
     "before-extension": ["1", "2"], "after-extension": ["1"], "using": ["1", "2"],
+    "key-path": ["1", "2"], "key-fields": ["1", "2"], "model-using": ["1", "2"],
     "division": ["1"], "division-empty": ["1", "2", "3", "NULL"], "division-impossible": [],
     "root-semi": ["2"], "right-semi": ["1|NULL", "2|2"], "right-anti": ["1|1", "2|NULL"], "natural-semi": ["2"],
     "natural": ["1", "2"], "filtered": ["1", "2"]
@@ -44,4 +45,12 @@ with tempfile.TemporaryDirectory(prefix="korda-joins-") as directory:
                 raise RuntimeError((family, name, query, proc.stderr))
             actual = sorted(row.replace("\t", "|") for row in proc.stdout.splitlines())
             assert actual == sorted(wanted), (family, name, query, actual, wanted)
-        print(family, len(expected), "joined-table cases")
+        hints = sorted((output / family).glob("hint-*.sql"))
+        assert len(hints) == (0 if family == "PostgreSql" else 12)
+        if hints:
+            setup = "CREATE TEMPORARY TABLE q02_hint(id INTEGER PRIMARY KEY); INSERT INTO q02_hint VALUES (2),(5);"
+            for path in hints:
+                query = path.read_text()
+                proc = subprocess.run(json.loads(client), input=setup + query + ";\n", text=True, capture_output=True)
+                assert proc.returncode == 0 and sorted(proc.stdout.splitlines()) == ["2", "5"], (path.name, query, proc.stderr)
+        print(family, len(expected), "joined-table cases and", len(hints), "physical index hints")

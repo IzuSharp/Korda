@@ -21,22 +21,35 @@ public sealed class JoinOnStep<TResult>
     private readonly JoinKind kind;
     private readonly Func<SelectNode, ParameterValues, TResult> complete;
     private readonly ImmutableArray<SqlConstraint> keys;
+    private readonly JoinHint? hint;
 
     internal JoinOnStep(SelectNode prefix, TableLike right, JoinKind kind,
-        Func<SelectNode, ParameterValues, TResult> complete, ImmutableArray<SqlConstraint> keys = default)
+        Func<SelectNode, ParameterValues, TResult> complete, ImmutableArray<SqlConstraint> keys = default, JoinHint? hint = null)
     {
         ArgumentNullException.ThrowIfNull(right);
+        JoinModel.ValidateHint(hint);
+        this.hint = hint;
         (this.prefix, this.right, this.kind, this.complete) = (prefix, right, kind, complete);
         this.keys = keys.IsDefault ? [] : keys;
     }
 
-    internal TResult Unqualified() => complete(SqlSemanticBuilder.AppendJoin(prefix, right.Node, kind, null), right.Captured);
+    private TResult Finish(SelectNode select, ParameterValues captured)
+    {
+        if (hint.HasValue) select = select with { Joins = select.Joins.SetItem(select.Joins.Length - 1, select.Joins[^1] with { Hint = hint }) };
+        return complete(select, captured);
+    }
+
+    /// <summary>Completes an optional qualification using the declared key, APPLY policy, or unconditional match.</summary>
+    public TResult Complete() => kind.Correlated() ? On(Sql.True()) : !kind.Qualified() ? Unqualified() :
+        keys.IsEmpty ? On(Sql.True()) : OnKey();
+
+    internal TResult Unqualified() => Finish(SqlSemanticBuilder.AppendJoin(prefix, right.Node, kind, null), right.Captured);
 
     /// <summary>Completes the join with a predicate in the combined left and right scopes.</summary>
     public TResult On(Condition predicate)
     {
         ArgumentNullException.ThrowIfNull(predicate);
-        return complete(SqlSemanticBuilder.AppendJoin(prefix, right.Node, kind, predicate.Node),
+        return Finish(SqlSemanticBuilder.AppendJoin(prefix, right.Node, kind, predicate.Node),
             ParameterValues.MergeCaptured(right.Captured, predicate.Captured));
     }
 
@@ -58,7 +71,7 @@ public sealed class JoinOnStep<TResult>
 
     /// <summary>Uses an ordered list of corresponding columns from the two operands.</summary>
     public TResult Using(params JoinColumnPair[] columns) =>
-        complete(SqlSemanticBuilder.JoinUsing(prefix, right, kind, columns), right.Captured);
+        Finish(SqlSemanticBuilder.JoinUsing(prefix, right, kind, columns), right.Captured);
 
     /// <summary>Freezes the ordered collection of corresponding columns.</summary>
     public TResult Using(IEnumerable<JoinColumnPair> columns) => Using(columns.ToArray());
@@ -68,7 +81,7 @@ public sealed class JoinOnStep<TResult>
     {
         if (right.Node is not TableNode table)
             throw new KordaOrmException("KORM-QUERY-002", "Join.OnKey", "Key resolution requires a physical right table.");
-        return complete(SqlSemanticBuilder.JoinOnKey(prefix, table, kind, [.. keys, .. candidates]), right.Captured);
+        return Finish(SqlSemanticBuilder.JoinOnKey(prefix, table, kind, [.. keys, .. candidates]), right.Captured);
     }
 
     /// <summary>Resolves a declared key by its foreign-key column identities.</summary>
@@ -77,12 +90,16 @@ public sealed class JoinOnStep<TResult>
         var fields = columns.Select(AsteriskOperations.Column).ToArray();
         if (fields.Length == 0 || fields.Select(f => (f.Relation, f.Name.Segments[^1])).Distinct().Count() != fields.Length)
             throw new KordaOrmException("KORM-QUERY-002", "Join.OnKey", "Supply distinct foreign-key columns.");
-        var selected = keys.Where(candidate => candidate.Node.Columns.Length == fields.Length &&
-            fields.All(field => field.Relation == candidate.Node.SourceRelation &&
-                candidate.Node.Columns.Any(name => name.Segments[^1] == field.Name.Segments[^1]))).ToArray();
         if (right.Node is not TableNode rightTable)
             throw new KordaOrmException("KORM-QUERY-002", "Join.OnKey", "Key resolution requires a physical right table.");
-        return complete(SqlSemanticBuilder.JoinOnKey(prefix, rightTable, kind, selected), right.Captured);
+        var sources = SqlSemanticBuilder.PhysicalJoinPrefix(prefix).Append(rightTable).ToArray();
+        var matching = keys.Where(candidate => fields.All(field =>
+            sources.Any(table => table.Relation == field.Relation && (table.Relation == candidate.Node.SourceRelation ||
+                table.DeclarationRelation == candidate.Node.SourceRelation)) &&
+            candidate.Node.Columns.Any(name => name.Segments[^1] == field.Name.Segments[^1]))).ToArray();
+        var exact = matching.Where(key => key.Node.Columns.Length == fields.Length).ToArray();
+        var selected = exact.Length > 0 ? exact : matching;
+        return Finish(SqlSemanticBuilder.JoinOnKey(prefix, rightTable, kind, selected), right.Captured);
     }
 }
 
@@ -99,7 +116,9 @@ public sealed class JoinPath
         ArgumentNullException.ThrowIfNull(endpoint);
         ArgumentNullException.ThrowIfNull(keys);
         if (keys.Length == 0 || keys.Any(key => key is null || key.Node.Kind != DdlConstraintKind.ForeignKey ||
-                (key.Node.SourceRelation != endpoint.Id && key.Node.ReferencedRelation != endpoint.Id)))
+                (key.Node.SourceRelation != endpoint.Id && key.Node.ReferencedRelation != endpoint.Id &&
+                    key.Node.SourceRelation != (endpoint.Node.DeclarationRelation ?? endpoint.Id) &&
+                    key.Node.ReferencedRelation != (endpoint.Node.DeclarationRelation ?? endpoint.Id))))
             throw new KordaOrmException("KORM-QUERY-002", "Join.Path", "Each declared foreign key must connect to the endpoint.");
         (Endpoint, Keys) = (endpoint, [.. keys]);
     }
@@ -109,16 +128,16 @@ public sealed class JoinPath
 public static partial class JoinOperations
 {
     private static JoinOnStep<Query<T>> Step<T>(Query<T> query, TableLike right, JoinKind kind,
-        ImmutableArray<SqlConstraint> keys = default) => new(QueryOperations.RequireSelect(query.Node, "Join"), right, kind,
-            (node, added) => QueryOperations.Replace(query, node, added), keys);
+        ImmutableArray<SqlConstraint> keys = default, JoinHint? hint = null) => new(QueryOperations.RequireSelect(query.Node, "Join"), right, kind,
+            (node, added) => QueryOperations.Replace(query, node, added), keys, hint);
 
     private static JoinOnStep<JoinedTable> Step(TableLike left, TableLike right, JoinKind kind,
-        ImmutableArray<SqlConstraint> keys = default)
+        ImmutableArray<SqlConstraint> keys = default, JoinHint? hint = null)
     {
         ArgumentNullException.ThrowIfNull(left);
         var prefix = SqlSemanticBuilder.Select([], left.Node, [], null, [], null, [], null, [], null, null, new(SelectDistinctKind.All, []), [], null);
         return new(prefix, right, kind, (node, added) =>
-            new(new(left.Node, node.Joins[^1]), ParameterValues.MergeCaptured(left.Captured, added)), keys);
+            new(new(left.Node, node.Joins[^1]), ParameterValues.MergeCaptured(left.Captured, added)), keys, hint);
     }
 
     private static Query<T> Append<T>(Query<T> query, Condition predicate, bool disjoin)

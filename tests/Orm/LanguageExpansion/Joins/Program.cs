@@ -44,6 +44,41 @@ var emptyNeed = Sql.Select(required).From(need).Where(Sql.False()).AsTable("no_n
 var emptyDivision = skills.DivideBy(emptyNeed).On(skill.Eq(emptyNeed.Column("skill", SqlTypes.NullableInt32)))
     .Returning("q_empty", [worker]);
 var impossible = div.And(Sql.False()).Returning("q_none", [worker]);
+var key = Sql.ForeignKey(y).References(a, x);
+var inverse = key.Inverse();
+if (!ReferenceEquals(key, inverse.GetForeignKey()) || inverse.GetForeignKeyFields() is not [var field] ||
+    !QueryExpressions.Equivalent(field.AsField(SqlTypes.Int32).Node, y.Node) ||
+    ReferenceEquals(inverse.GetForeignKeyFieldsArray(), inverse.GetForeignKeyFieldsArray()))
+    throw new InvalidOperationException("Inverse key did not preserve the child identity and array ownership.");
+var aliasedB = b.As("child");
+var byPath = Sql.Select(x).From(a).InnerJoin(new JoinPath(aliasedB, key));
+var byKeyFields = Sql.Select(x).From(a).AddJoinOnKeyFields(new JoinPath(aliasedB, key), JoinKind.Inner,
+    aliasedB.Column("id", SqlTypes.Int32));
+var changed = captured.WithOn(x.Eq(y));
+if (changed.GetOn() is null || changed.GetHint() is not null || !changed.GetUsing().IsEmpty ||
+    QueryExpressions.CapturedSlots(changed.Node).Any() || !ReferenceEquals(changed.Captured.SelectCaptured(QueryExpressions.CapturedSlots(memo.Node)), ParameterValues.Empty) ||
+    changed.GetTable1().Id != a.Id || changed.GetTable2().Id != b.Id ||
+    changed.WithUsing([Sql.JoinColumns(x,y)]).GetUsing().Length != 1)
+    throw new InvalidOperationException("Rebuilt join lost its sources, qualification, or captured-value ownership.");
+var partitioned = a.LeftJoin(b).On(x.Eq(y)).WithPartitionBy2([y]);
+if (partitioned.GetPartitionBy2().Length != 1 || !partitioned.WithPartitionBy2([]).GetPartitionBy2().IsEmpty ||
+    !partitioned.GetPartitionBy1().IsEmpty) throw new InvalidOperationException("Partition operands changed.");
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(x).From(partitioned.WithPartitionBy2([x])).Node));
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(x).From(changed.WithTable2(c)).Node));
+if (JoinKind.Inner.ToSql() != "join" || JoinKind.Inner.ToKeyword(true).Text != "inner join" ||
+    JoinKind.NaturalFull.ToKeyword(false).Text != "natural full join" || JoinKind.NaturalFull.ToKeyword().Text != "natural full outer join" ||
+    JoinKind.LateralLeft.Qualified() || !JoinKind.LateralLeft.Correlated() || !JoinKind.LeftSemi.Qualified())
+    throw new InvalidOperationException("Join grammar metadata changed.");
+var indexed = Table.Define(Sql.Name("q02_hint"));
+var indexField = indexed.Column("id", SqlTypes.Int32);
+var indexVariants = new (string Name, Table Table)[]{
+    ("use", indexed.UseIndex("PRIMARY")), ("use-join", indexed.UseIndexForJoin("PRIMARY")),
+    ("use-order", indexed.UseIndexForOrderBy("PRIMARY")), ("use-group", indexed.UseIndexForGroupBy("PRIMARY")),
+    ("force", indexed.ForceIndex("PRIMARY")), ("force-join", indexed.ForceIndexForJoin("PRIMARY")),
+    ("force-order", indexed.ForceIndexForOrderBy("PRIMARY")), ("force-group", indexed.ForceIndexForGroupBy("PRIMARY")),
+    ("ignore", indexed.IgnoreIndex("PRIMARY")), ("ignore-join", indexed.IgnoreIndexForJoin("PRIMARY")),
+    ("ignore-order", indexed.IgnoreIndexForOrderBy("PRIMARY")), ("ignore-group", indexed.IgnoreIndexForGroupBy("PRIMARY"))
+};
 foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb})
 {
     var dir = Path.Combine(args[0], family.ToString());
@@ -55,6 +90,17 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     Emit("division", Sql.Select(quotient.Column("worker", SqlTypes.NullableInt32)).From(quotient).Node);
     Emit("division-empty", Sql.Select(emptyDivision.Column("worker", SqlTypes.NullableInt32)).From(emptyDivision).Node);
     Emit("division-impossible", Sql.Select(impossible.Column("worker", SqlTypes.NullableInt32)).From(impossible).Node);
+    Emit("key-path", byPath.Node);
+    Emit("key-fields", byKeyFields.Node);
+    Emit("model-using", Sql.Select(x).From(changed.WithUsing([Sql.JoinColumns(x,y)])).Node);
+    Reject("KORM-DIALECT-001", () => Emit("partition", Sql.Select(x).From(partitioned).Node));
+    Reject("KORM-DIALECT-001", () => Emit("algorithm", Sql.Select(x).From(a.Join(b, JoinKind.Inner, JoinHint.Hash).On(x.Eq(y))).Node));
+    foreach (var (label, table) in indexVariants)
+    {
+        var query = Sql.Select(indexField).From(table);
+        if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb) Emit("hint-" + label, query.Node);
+        else Reject("KORM-DIALECT-001", () => Emit("hint-" + label, query.Node));
+    }
     Emit("root-semi", Sql.Select(y).From(semi).Node);
     Emit("right-semi", rightSemi.Node);
     Emit("right-anti", rightAnti.Node);
@@ -119,6 +165,7 @@ sealed class Fixture(DatabaseFamily family) : ISqlWriter
                 break;
             case JoinedRelationNode g: JoinClauseWriter.WriteGroup(g, this); break;
             case JoinNode j: JoinClauseWriter.Write(j, this); break;
+            case TableNode { IndexHints.IsEmpty: false } t: TableIndexWriter.Write(t, this); break;
             case TableNode t: Write(Quote(t.Name)); if (t.Alias is not null) Write(" AS " + Q(t.Alias)); break;
             case DerivedTableNode d: Write("("); Visit(d.Query, 0); Write(") AS " + Q(d.Alias)); break;
             case ColumnNode c: Write(Q(aliases[c.Relation]) + "." + Quote(c.Name)); break;

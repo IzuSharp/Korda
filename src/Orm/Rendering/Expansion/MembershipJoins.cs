@@ -16,6 +16,7 @@ internal static class MembershipJoins
         for (int i = 0; i < select.Joins.Length; i++)
         {
             var join = select.Joins[i];
+            JoinClauseWriter.CheckOptions(join, profile);
             if (join.JoinKind is JoinKind.LeftSemi or JoinKind.LeftAnti)
             {
                 var on = join.On ?? join.Constraint?.Predicate ??

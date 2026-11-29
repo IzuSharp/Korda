@@ -104,7 +104,7 @@ public static partial class MutationModel
         return values;
     }
 
-    private static Table Physical(TableNode n) => new(n.Relation, n.Name, n.Alias, n.Keys);
+    private static Table Physical(TableNode n) => new(n);
     private sealed class Source(RelationId id, SqlNode n, ParameterValues v) : TableLike(id, n, v);
     private sealed class Definition(CteDefinitionNode n, ParameterValues v) : Cte(n, v);
 

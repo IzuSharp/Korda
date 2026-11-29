@@ -120,7 +120,7 @@ internal static partial class QueryExpressions
         CteDefinitionNode n => [n.Body],
         DerivedTableNode n => [n.Query],
         JoinedRelationNode n => [n.Left, n.Join],
-        JoinNode n => Present(n.Right, n.On, n.Constraint?.Predicate)
+        JoinNode n => Present(n.Right, n.On, n.Constraint?.Predicate).Concat(n.LeftPartition).Concat(n.RightPartition)
             .Concat(n.Constraint?.Using ?? []).Concat(n.Constraint?.Keys.SelectMany(k => Present(k.Target, k.Value)) ?? []),
         AggregateCallNode n => n.Arguments.Concat(Present(n.Filter)).Concat(Order(n.WithinGroup)),
         WindowCallNode n => Present(n.Function, n.InlineWindow, n.Offset, n.Default),

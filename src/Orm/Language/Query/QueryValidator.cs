@@ -133,6 +133,10 @@ internal static partial class QueryValidator
         foreach (var binding in right)
             if (!ids.Add(binding.Relation) || !aliases.Add(SqlName.Segment(binding.Alias)))
                 throw Failure("KORM-SCOPE-002", path + ".Right", "A relation alias is already bound in this scope.");
+        foreach (var field in join.LeftPartition)
+            ValidateExpression(field, left.Select(b => b.Relation).ToImmutableHashSet(), ctes, path + ".PartitionBy1");
+        foreach (var field in join.RightPartition)
+            ValidateExpression(field, right.Select(b => b.Relation).ToImmutableHashSet(), ctes, path + ".PartitionBy2");
         var visible = outer.Union(ids);
         if (join.On is { } on) Check(on, ".On");
         if (join.Constraint is { } constraint)
