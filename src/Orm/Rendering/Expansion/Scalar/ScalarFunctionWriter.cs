@@ -254,6 +254,15 @@ internal static class ScalarFunctionWriter
                 if (args.Length == 3) Call("REPLACE");
                 else { Sql("REPLACE("); Arg(0); Sql(", "); Arg(1); Sql(", '')"); }
                 break;
+            case FunctionId.Digits when sqlite:
+                Materialized("CASE WHEN a IS NOT NULL THEN PRINTF('%010d', ABS(a)) END"); break;
+            case FunctionId.Digits:
+                Sql("LPAD(CAST(ABS(CAST("); Arg(0);
+                Sql(postgres ? " AS BIGINT)) AS TEXT), 10, '0')" : " AS SIGNED)) AS CHAR), 10, '0')"); break;
+            case FunctionId.Trim or FunctionId.Ltrim or FunctionId.Rtrim when args.Length == 2 && mysql:
+                Sql(node.Function switch { FunctionId.Trim => "TRIM(BOTH ", FunctionId.Ltrim => "TRIM(LEADING ", _ => "TRIM(TRAILING " });
+                Arg(1); Sql(" FROM "); Arg(0); Sql(")"); break;
+            case FunctionId.Trim when postgres && args.Length == 2: Call("BTRIM"); break;
             case FunctionId.Trim: Call("TRIM"); break;
             case FunctionId.Ltrim: Call("LTRIM"); break;
             case FunctionId.Rtrim: Call("RTRIM"); break;

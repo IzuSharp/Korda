@@ -28,6 +28,13 @@ internal static partial class Program
             Add("concat-null", Sql.ConcatNullable("x", (string?)null), null);
             Add("position", Sql.Position("abcabc", "b", 4), "5");
             Add("overlay", Sql.Overlay("abc", "z", 2), "azc");
+            Add("digits", Sql.Digits(-43), "0000000043");
+            Add("digits-min", Sql.Digits(int.MinValue), "2147483648");
+            Add("digits-null", Sql.DigitsNullable((int?)null), null);
+            Add("length-alias", Sql.Length("a😀c"), "3");
+            Add("trim-chars", Sql.Trim("..inner..", "."), "inner");
+            Add("ltrim-chars", Sql.Ltrim("..inner..", "."), "inner..");
+            Add("rtrim-chars", Sql.Rtrim("..inner..", "."), "..inner");
             Add("octets", Sql.OctetLength("😀"), "4");
             Add("binary-length", Sql.BinaryLength(bytes), "4");
             Add("binary-slice", Sql.BinarySubstring(bytes, 2, 2), "ff41");
