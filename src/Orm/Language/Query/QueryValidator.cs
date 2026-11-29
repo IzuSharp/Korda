@@ -195,6 +195,8 @@ internal static partial class QueryValidator
                     return;
                 case DefaultNode:
                     throw Failure("KORM-QUERY-001", location, "DEFAULT must be the complete value of a mutation column.");
+                case QualifiedAsteriskNode star when !visibleRelations.Contains(star.Relation):
+                    throw Failure("KORM-SCOPE-001", location, "A qualified asterisk refers to an unbound relation.");
                 case ColumnNode column when !visibleRelations.Contains(column.Relation):
                     throw Failure("KORM-SCOPE-001", location, "A column refers to an unbound relation.");
                 case ExcludedNode excluded when excluded.Target != excludedTarget:

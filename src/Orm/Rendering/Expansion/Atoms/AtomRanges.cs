@@ -4,6 +4,16 @@ internal static partial class AtomSqlWriter
 {
     private static bool WriteRange(SqlNode node, ISqlWriter w)
     {
+        if (node is BetweenNode { Value: RowValueNode subject, Lower: RowValueNode lower, Upper: RowValueNode upper } range
+            && w.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+        {
+            SqlSemanticBuilder.RequireDuplicable(subject, "between.row.repeat", w.Profile);
+            w.Write(range.Negated ? "(NOT (" : "(");
+            w.Visit(subject, 0); w.Write(" >= "); w.Visit(lower, 0); w.Write(" AND ");
+            w.Visit(subject, 0); w.Write(" <= "); w.Visit(upper, 0);
+            w.Write(range.Negated ? "))" : ")");
+            return true;
+        }
         if (node is QuantifiedComparisonNode { Source: ComparisonSource.Array } q)
         {
             if (w.Profile.Family != DatabaseFamily.PostgreSql) throw Unsupported(w, "comparison.quantified-array");

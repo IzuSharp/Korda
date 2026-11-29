@@ -1,0 +1,148 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Korda.Orm;
+
+if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Run this fixture as a Native AOT executable.");
+var directory = args.Single();
+Field<string> S(string s) => Sql.Literal(s, SqlTypes.Text);
+Field<int> I(int n) => Sql.Literal(n, SqlTypes.Int32);
+var author = Table.Define(new(["order"]));
+var age = author.Column("age", SqlTypes.Int32);
+var def = Sql.DefaultValue(age);
+var update = Sql.Update(author).Set(age, def).AllRows();
+DmlValidator.Validate(update.Node, [], "Update");
+Fail("KORM-QUERY-001", () => QueryValidator.Validate(Sql.Select(def.As("illegal")).Node));
+Fail("KORM-QUERY-001", () => DmlValidator.Validate(Sql.Update(author).Set(age, Sql.One()).Where(age.Eq(def)).Node, [], "Update"));
+Fail("KORM-QUERY-001", () => DmlValidator.Validate(Sql.Update(author).Set(age, Sql.Coalesce(def, age)).AllRows().Node, [], "Update"));
+var q = Sql.Select(age.As("v")).From(author);
+QueryValidator.Validate(Sql.Select(Sql.Field(Sql.Unique(q)).As("unique")).Node);
+Check(Sql.Unique(q).Node is NotNode { Expression: ExistsNode }, "Null-excluding grouped uniqueness");
+string[] names = ["schema", "order"];
+var name = Sql.Name(names); names[1] = "changed";
+Check(name.Segments[1] == "order", "Names snapshot the segment sequence");
+var same = Sql.Param("pattern", SqlTypes.Text);
+var repeated = Sql.Value(same);
+Check(repeated.Like(repeated).Node is PredicateNode { Arguments: [ParameterNode a, ParameterNode b] } && a.Slot == b.Slot, "Repeated bind identity");
+Fail("KORM-QUERY-002", () => S("s").Like("s").Escape('\0'));
+Check(Sql.Escape("%!_", '!') == "!%!!!_", "Wildcard escape order");
+var n = Sql.Literal<int?>(null, SqlTypes.NullableInt32);
+var boolean = Sql.Field(Sql.Unknown());
+var comparisons = Sql.Row(I(3), I(4)).BetweenSymmetric(Sql.Row(I(5), I(6)), Sql.Row(I(1), I(2)));
+var emptyList = Sql.Row(I(1), I(2)).NotIn(Array.Empty<RowExpression<int,int>>());
+Check(emptyList.Node is TruthNode { Value: true }, "Empty NOT IN");
+var items = new[] { Sql.Row(I(1), I(2)), Sql.Row(I(3), I(4)) };
+var rows = Sql.Row(I(3), I(4)).In(items);
+items[1] = Sql.Row(I(7), I(9));
+Check(rows.Node is PredicateNode { Arguments.Length: 3 }, "Membership snapshots structural arrays");
+var quantified = I(4).Eq(Sql.Any(SqlTypes.Int32, 3, 4));
+Check(quantified.Node is QuantifiedComparisonNode { Degree: 1, Source: ComparisonSource.Array, Right: ParameterNode }, "Array is one bound slot");
+Fail("KORM-TYPE-003", () => Sql.Coerce(n, SqlTypes.Int32));
+Check(Sql.Coerce(I(2), SqlTypes.NullableInt32).Node is NullabilityNode, "Coerce has no SQL CAST");
+var typed = Sql.TryCast(S("junk"), SqlTypes.NullableInt32);
+Check(typed.TypeDescriptor == SqlTypes.NullableInt32.Descriptor, "TRY_CAST preserves nullable type");
+var blank = Table.Define(Sql.Name("blank"));
+var columnA = blank.Column("a", SqlTypes.NullableInt32);
+var columnB = blank.Column("b", SqlTypes.NullableInt32);
+var star = blank.Asterisk(columnA, columnB);
+var present = Sql.Count(star);
+var distinctStar = Sql.CountLargeDistinct(star);
+QueryValidator.Validate(Sql.Select(present.As("n")).From(blank).Node);
+Fail("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(present.As("n")).Node));
+Fail("KORM-QUERY-002", () => Sql.CountDistinct(Sql.Asterisk()));
+Fail("KORM-QUERY-002", () => Sql.Count(star.Except(columnB)));
+SqlNode[] ordinary =
+[
+    S("Ada").Like(S("A%")).Node,
+    S("A%_!da").Contains(S("%_!")).Node,
+    S("OpenAI").StartsWithIgnoreCase(S("OPEN")).Node,
+    S("100%").Like(S("100!%")).Escape('!').Node,
+    Sql.False().Xor(Sql.Unknown()).Node,
+    I(2).BetweenSymmetric( I(3)).And(I(1)).Node,
+    rows.Node, comparisons.Node, Sql.Field(n, n, n).Node,
+    Sql.Choose(I(1), I(7), I(9)).Node, Sql.Choose(I(7), I(1)).Node,
+    Sql.Iif(Sql.Unknown(), I(1), I(2)).Node,
+    Sql.Decode(n, n, I(7), I(8)).Node,
+    Sql.Greatest(I(2), I(1)).Node, Sql.Least(I(2), I(-1)).Node,
+    Sql.Row(I(1), I(4)).Overlaps(Sql.Row(I(4), I(9))).Node,
+    Sql.Condition(boolean).Node
+];
+foreach (var family in Enum.GetValues<DatabaseFamily>())
+{
+    var w = new FixtureWriter(family);
+    var expressions = ordinary.Select(w.Render).ToList();
+    if (family == DatabaseFamily.PostgreSql)
+    {
+        File.WriteAllLines(Path.Combine(directory, "stars.sql"),
+            new[] { Sql.CountLarge(Sql.Asterisk()), present, distinctStar }.Select(f => w.Render(f.Node)));
+        expressions.Add(w.Render(typed.Node));
+        expressions.Add(w.Render(Sql.TryCast(S("2147483648"), SqlTypes.NullableInt32).Node));
+        expressions.Add(w.Render(Sql.TryCast(S("-42"), SqlTypes.NullableInt32).Node));
+        expressions.Add(w.Render(S("Ada").LikeRegex(S("^Ad")).Node));
+        expressions.Add(w.Render(S("Ada").SimilarTo(S("(Ad)%")).Node));
+        expressions.Add(w.Render(Sql.Literal(new byte[] { 65, 66 }, SqlTypes.Binary)
+            .BinaryLike(Sql.Literal(new byte[] { 65, 37 }, SqlTypes.Binary)).Node));
+    }
+    else
+        Fail("KORM-DIALECT-001", () => w.Render(typed.Node));
+    if (family == DatabaseFamily.Sqlite)
+    {
+        Fail("KORM-DIALECT-001", () => w.Render(S("a").LikeRegex(S("a")).Node));
+        Fail("KORM-DIALECT-001", () => w.Render(def.Node));
+        Fail("KORM-DIALECT-001", () => w.Render(quantified.Node));
+    }
+    else Check(w.Render(def.Node) == "DEFAULT", "Contextual default emission");
+    File.WriteAllLines(Path.Combine(directory, family.ToString() + ".sql"), expressions);
+}
+Console.WriteLine("Native typed atom, scope, conversion, capture and profile checks passed.");
+
+static void Check(bool value, string detail) { if (!value) throw new Exception(detail); }
+static void Fail(string code, Action action)
+{
+    try { action(); } catch (KordaOrmException e) when (e.Code == code) { return; }
+    catch (ArgumentException e) when (Equals(e.Data["KordaCode"], code)) { return; }
+    throw new Exception($"Expected {code}.");
+}
+
+internal sealed class FixtureWriter(DatabaseFamily family) : ISqlWriter
+{
+    private readonly StringBuilder result = new();
+    public SqlProfile Profile { get; } = new(family, new(18, 0), new(19, 0), PlaceholderStyle.Numbered,
+        ImmutableDictionary<string,string>.Empty);
+    public string Render(SqlNode n) { result.Clear(); Visit(n, 0); return result.ToString(); }
+    public void Write(string text) => result.Append(text);
+    public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
+    public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint) =>
+        throw new Exception("Execution fixtures use structural literals.");
+    public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
+    public void Visit(SqlNode node, int precedence)
+    {
+        if (AtomSqlWriter.TryWrite(node, this) || AggregateSqlWriter.TryWrite(node, this)) return;
+        switch (node)
+        {
+            case FunctionNode { Function: FunctionId.Count, Arguments.Length: 0 }: Write("count(*)"); break;
+            case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", _ => "NULL" }); break;
+            case LiteralNode { Value: TypedLiteral.IntegerValue i }: Write(i.Value.ToString(CultureInfo.InvariantCulture)); break;
+            case LiteralNode { Value: TypedLiteral.TextValue t }: Write("'" + t.Value.Replace("'", "''") + "'"); break;
+            case LiteralNode { Value: TypedLiteral.BytesValue bytes }: Write("decode('" + Convert.ToHexString(bytes.Value.AsSpan()) + "', 'hex')"); break;
+            case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); break;
+            case RowValueNode r:
+                Write("(");
+                for (int i = 0; i < r.Items.Length; i++) { if (i != 0) Write(", "); Visit(r.Items[i], 0); }
+                Write(")"); break;
+            case BetweenNode b:
+                Write("("); Visit(b.Value, 0); Write(" BETWEEN "); Visit(b.Lower, 0); Write(" AND "); Visit(b.Upper, 0); Write(")"); break;
+            case CompareNode { Comparison: ComparisonKind.IsNotDistinctFrom } c:
+                Write("("); Visit(c.Left, 0); Write(family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? " <=> " : " IS NOT DISTINCT FROM ");
+                Visit(c.Right, 0); Write(")"); break;
+            case CaseNode c:
+                Write("CASE ");
+                if (c.Operand is not null) Visit(c.Operand, 0);
+                foreach (var branch in c.Branches) { Write(" WHEN "); Visit(branch.Test, 0); Write(" THEN "); Visit(branch.Result, 0); }
+                if (c.Else is not null) { Write(" ELSE "); Visit(c.Else, 0); }
+                Write(" END"); break;
+            default: throw new Exception($"Unexpected test leaf {node.Kind}");
+        }
+    }
+}

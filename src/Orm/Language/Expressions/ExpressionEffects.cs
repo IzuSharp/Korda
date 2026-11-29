@@ -31,7 +31,7 @@ internal static partial class SqlSemanticBuilder
     {
         FunctionId.Count or FunctionId.Sum or FunctionId.Avg or FunctionId.Min or FunctionId.Max => FunctionCategory.Aggregate,
         FunctionId.RowNumber or FunctionId.DenseRank or FunctionId.Rank => FunctionCategory.Window,
-        FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Concat or FunctionId.Lower or FunctionId.Upper or FunctionId.Length => FunctionCategory.Scalar,
+        FunctionId.FieldPosition or FunctionId.Greatest or FunctionId.Least or FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Concat or FunctionId.Lower or FunctionId.Upper or FunctionId.Length => FunctionCategory.Scalar,
         _ => RegisteredFunction(function).Category ?? throw UnsupportedType("Function.Context")
     };
 
@@ -56,7 +56,7 @@ internal static partial class SqlSemanticBuilder
             CastNode n => Effects(n.Value).With(new(SqlVolatility.Immutable, true)),
             ArithmeticNode n => Effects(n.Left).With(n.Right is null ? pure : Effects(n.Right)).With(new(SqlVolatility.Immutable, true)),
             CaseNode n => CaseEffects(n),
-            FunctionNode n when n.Function is FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length =>
+            FunctionNode n when n.Function is FunctionId.FieldPosition or FunctionId.Greatest or FunctionId.Least or FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length =>
                 Children(n.Arguments, pure),
             FunctionNode n when n.Function is FunctionId.Rand or FunctionId.Uuid => Children(n.Arguments, new(SqlVolatility.Volatile, false)),
             FunctionNode n => Children(n.Arguments, RegisteredFunction(n.Function).Effects),
