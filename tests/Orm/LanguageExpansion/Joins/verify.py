@@ -5,6 +5,7 @@ import sqlite3
 import subprocess
 import tempfile
 from pathlib import Path
+from source_calls import generate
 
 here = Path(__file__).resolve().parent
 with_rows = """WITH ja(id) AS (SELECT 1 UNION ALL SELECT 2),
@@ -25,8 +26,10 @@ expected = {
 
 with tempfile.TemporaryDirectory(prefix="korda-joins-") as directory:
     output = Path(directory)
+    generated = output / "JoinSourceCalls.cs"
+    print(generate(generated), "source-bound method identities", flush=True)
     subprocess.run(["dotnet", "publish", here / "Joins.csproj", "-c", "Release", "-r", "linux-x64",
-                    "-p:PublishAot=true", "-o", output], check=True)
+                    "-p:PublishAot=true", "-p:JoinSourceCalls=" + str(generated), "-o", output], check=True)
     subprocess.run([output / "Korda.Orm.LanguageExpansion.Tests", output], check=True)
     with sqlite3.connect(":memory:") as db:
         for name, wanted in dict(expected, full=["1|NULL", "2|2"], **{"natural-full": ["1|NULL", "2|2"]}).items():

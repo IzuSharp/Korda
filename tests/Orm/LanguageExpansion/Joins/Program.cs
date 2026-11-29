@@ -5,6 +5,9 @@ using System.Text;
 using Korda.Orm;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Native AOT required.");
+#if JOIN_SOURCE_CALLS
+JoinSourceCalls.Verify();
+#endif
 var a = Table.Define(Sql.Name("ja"));
 var b = Table.Define(Sql.Name("jb"));
 var c = Table.Define(Sql.Name("jc"));
