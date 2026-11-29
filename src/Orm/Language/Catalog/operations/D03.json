@@ -1,15 +1,2184 @@
 {
   "FormatVersion": 1,
   "FamilyId": "D03",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "d03.alter-domain-drop-constraint-cascade.cascade",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainDropConstraintCascadeStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Cascade",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain-drop-constraint-cascade.cascade",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainDropConstraintCascadeStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Cascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-domain-drop-constraint-cascade.restrict",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainDropConstraintCascadeStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Restrict",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain-drop-constraint-cascade.restrict",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainDropConstraintCascadeStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Restrict",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-domain-rename-constraint.to",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainRenameConstraintStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.To",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain-rename-constraint.to",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainRenameConstraintStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "To",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-domain.add",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Add",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain.add",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Add",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "constraint",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-domain.drop-constraint",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.DropConstraint",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain.drop-constraint",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "DropConstraint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-domain.drop-constraint-if-exists",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.DropConstraintIfExists",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain.drop-constraint-if-exists",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "DropConstraintIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-domain.drop-default",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.DropDefault",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain.drop-default",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "DropDefault",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-domain.drop-not-null",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.DropNotNull",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain.drop-not-null",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "DropNotNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-domain.rename-constraint",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.RenameConstraint",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain.rename-constraint",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameConstraint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-domain.rename-constraint-if-exists",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.RenameConstraintIfExists",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain.rename-constraint-if-exists",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameConstraintIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-domain.rename-to",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.RenameTo",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain.rename-to",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-domain.set-default",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.SetDefault",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain.set-default",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetDefault",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-domain.set-not-null",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterDomainStep -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.SetNotNull",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-domain.set-not-null",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterDomainStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetNotNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-type-rename-value-to.to",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterTypeRenameValueToStep -> DdlBuilder`2<Ddl.Alter,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.To",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-type-rename-value-to.to",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterTypeRenameValueToStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "To",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "label",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "To",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newLabel",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-type.add-value",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterTypeStep -> DdlBuilder`2<Ddl.Alter,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.AddValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-type.add-value",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterTypeStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AddValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "label",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AddValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-type.rename-to",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterTypeStep -> DdlBuilder`2<Ddl.Alter,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.RenameTo",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-type.rename-to",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterTypeStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-type.rename-value",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterTypeStep -> DdlBuilder`2<Ddl.Alter,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.RenameValue",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-type.rename-value",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterTypeStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "label",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "label",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.alter-type.set-schema",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "AlterTypeStep -> DdlBuilder`2<Ddl.Alter,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.SetSchema",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.alter-type.set-schema",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.AlterTypeStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "schema",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.create-domain-as.as",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "CreateDomainAsStep -> DdlBuilder`2<Ddl.Create,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.As",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.create-domain-as.as",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.CreateDomainAsStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.create-domain-constraint.constraints",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "CreateDomainConstraintStep -> DdlBuilder`2<Ddl.Create,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Constraints",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.create-domain-constraint.constraints",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.CreateDomainConstraintStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Constraints",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "constraints",
+              "Type": "Korda.Orm.SqlConstraint[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.create-domain-default.default",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "CreateDomainDefaultStep -> DdlBuilder`2<Ddl.Create,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Default",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.create-domain-default.default",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.CreateDomainDefaultStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Default",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.create-type.as-enum",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "CreateTypeStep -> DdlBuilder`2<Ddl.Create,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.AsEnum",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.create-type.as-enum",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.CreateTypeStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AsEnum",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "labels",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Field`1<System.String>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AsEnum",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "labels",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.drop-domain-cascade.cascade",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "DropDomainCascadeStep -> DdlBuilder`2<Ddl.Drop,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Cascade",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.drop-domain-cascade.cascade",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DropDomainCascadeStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Cascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.drop-domain-cascade.restrict",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "DropDomainCascadeStep -> DdlBuilder`2<Ddl.Drop,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Restrict",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.drop-domain-cascade.restrict",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DropDomainCascadeStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Restrict",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.drop-type.cascade",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "DropTypeStep -> DdlBuilder`2<Ddl.Drop,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Cascade",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.drop-type.cascade",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DropTypeStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Cascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.drop-type.restrict",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "DropTypeStep -> DdlBuilder`2<Ddl.Drop,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Restrict",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.drop-type.restrict",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DropTypeStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Restrict",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.entry.alter-domain",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.AlterDomain",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.entry.alter-domain",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.entry.alter-domain-if-exists",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Alter,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.AlterDomainIfExists",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.entry.alter-domain-if-exists",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.entry.alter-type",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Alter,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.AlterType",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.entry.alter-type",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.entry.alter-type-if-exists",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Alter,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.AlterTypeIfExists",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.entry.alter-type-if-exists",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.entry.create-domain",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Create,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.CreateDomain",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.entry.create-domain",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.entry.create-domain-if-not-exists",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Create,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.CreateDomainIfNotExists",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.entry.create-domain-if-not-exists",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomainIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomainIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.entry.create-type",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Create,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.CreateType",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.entry.create-type",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.entry.create-type-if-not-exists",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Create,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.CreateTypeIfNotExists",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.entry.create-type-if-not-exists",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateTypeIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateTypeIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.entry.drop-domain",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Drop,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.DropDomain",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.entry.drop-domain",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.entry.drop-domain-if-exists",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Drop,Ddl.Domain>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.DropDomainIfExists",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.entry.drop-domain-if-exists",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.entry.drop-type",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Drop,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.DropType",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.entry.drop-type",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "FamilyId": "D03",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "base type",
+        "ordered enum labels",
+        "composite attributes or ALTER action"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Drop,Ddl.Type>",
+      "TypeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "A domain retains the base SQL type. Enum labels are structural text and composite attributes require names and types.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.DropTypeIfExists",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d03.entry.drop-type-if-exists",
+      "ValidatorIds": [
+        "ddl.d03.shape",
+        "ddl.d03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.AlterDomainDropConstraintCascadeStep.cascade.b8a90f2b0f5dcec2b754223d",
       "DeclaringType": "org.jooq.AlterDomainDropConstraintCascadeStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainDropConstraintCascadeStep.java",
       "Signature": "AlterDomainFinalStep cascade()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain-drop-constraint-cascade.cascade",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Cascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17,8 +2186,25 @@
       "DeclaringType": "org.jooq.AlterDomainDropConstraintCascadeStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainDropConstraintCascadeStep.java",
       "Signature": "AlterDomainFinalStep restrict()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain-drop-constraint-cascade.restrict",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Restrict",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -26,8 +2212,32 @@
       "DeclaringType": "org.jooq.AlterDomainRenameConstraintStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainRenameConstraintStep.java",
       "Signature": "AlterDomainFinalStep to(Name renameConstraintTo)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain-rename-constraint.to",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "To",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -53,8 +2263,32 @@
       "DeclaringType": "org.jooq.AlterDomainStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
       "Signature": "AlterDomainFinalStep add(Constraint addConstraint)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain.add",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Add",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "constraint",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -80,8 +2314,32 @@
       "DeclaringType": "org.jooq.AlterDomainStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
       "Signature": "AlterDomainDropConstraintCascadeStep dropConstraint(Name dropConstraint)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain.drop-constraint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "DropConstraint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -98,8 +2356,32 @@
       "DeclaringType": "org.jooq.AlterDomainStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
       "Signature": "AlterDomainDropConstraintCascadeStep dropConstraintIfExists(Name dropConstraint)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain.drop-constraint-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "DropConstraintIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -116,8 +2398,25 @@
       "DeclaringType": "org.jooq.AlterDomainStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
       "Signature": "AlterDomainFinalStep dropDefault()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain.drop-default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "DropDefault",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -125,8 +2424,25 @@
       "DeclaringType": "org.jooq.AlterDomainStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
       "Signature": "AlterDomainFinalStep dropNotNull()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain.drop-not-null",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "DropNotNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -143,8 +2459,32 @@
       "DeclaringType": "org.jooq.AlterDomainStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
       "Signature": "AlterDomainRenameConstraintStep renameConstraint(Name renameConstraint)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain.rename-constraint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameConstraint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -161,8 +2501,32 @@
       "DeclaringType": "org.jooq.AlterDomainStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
       "Signature": "AlterDomainRenameConstraintStep renameConstraintIfExists(Name renameConstraint)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain.rename-constraint-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameConstraintIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -188,8 +2552,32 @@
       "DeclaringType": "org.jooq.AlterDomainStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
       "Signature": "AlterDomainFinalStep renameTo(Name renameTo)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain.rename-to",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -224,8 +2612,32 @@
       "DeclaringType": "org.jooq.AlterDomainStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
       "Signature": "AlterDomainFinalStep setDefault(Field<T> setDefault)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain.set-default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetDefault",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -233,8 +2645,25 @@
       "DeclaringType": "org.jooq.AlterDomainStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterDomainStep.java",
       "Signature": "AlterDomainFinalStep setNotNull()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-domain.set-not-null",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetNotNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -242,8 +2671,32 @@
       "DeclaringType": "org.jooq.AlterTypeRenameValueToStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTypeRenameValueToStep.java",
       "Signature": "AlterTypeFinalStep to(String renameValueTo)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-type-rename-value-to.to",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "To",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "newLabel",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -251,8 +2704,32 @@
       "DeclaringType": "org.jooq.AlterTypeRenameValueToStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTypeRenameValueToStep.java",
       "Signature": "AlterTypeFinalStep to(Field<String> renameValueTo)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-type-rename-value-to.to",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "To",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "label",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -260,8 +2737,32 @@
       "DeclaringType": "org.jooq.AlterTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
       "Signature": "AlterTypeFinalStep addValue(String addValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-type.add-value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AddValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "label",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -269,8 +2770,32 @@
       "DeclaringType": "org.jooq.AlterTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
       "Signature": "AlterTypeFinalStep addValue(Field<String> addValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-type.add-value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AddValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -278,8 +2803,32 @@
       "DeclaringType": "org.jooq.AlterTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
       "Signature": "AlterTypeFinalStep renameTo(Name renameTo)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-type.rename-to",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -305,8 +2854,32 @@
       "DeclaringType": "org.jooq.AlterTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
       "Signature": "AlterTypeRenameValueToStep renameValue(String renameValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-type.rename-value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "label",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -314,8 +2887,32 @@
       "DeclaringType": "org.jooq.AlterTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
       "Signature": "AlterTypeRenameValueToStep renameValue(Field<String> renameValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-type.rename-value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "RenameValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "label",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -332,8 +2929,32 @@
       "DeclaringType": "org.jooq.AlterTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/AlterTypeStep.java",
       "Signature": "AlterTypeFinalStep setSchema(Name setSchema)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.alter-type.set-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "schema",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -350,8 +2971,32 @@
       "DeclaringType": "org.jooq.CreateDomainAsStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateDomainAsStep.java",
       "Signature": "<T> CreateDomainDefaultStep<T> as(DataType<T> dataType)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.create-domain-as.as",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -368,8 +3013,32 @@
       "DeclaringType": "org.jooq.CreateDomainConstraintStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateDomainConstraintStep.java",
       "Signature": "CreateDomainConstraintStep constraints(Constraint... constraints)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.create-domain-constraint.constraints",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Constraints",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "constraints",
+              "Type": "Korda.Orm.SqlConstraint[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -395,8 +3064,32 @@
       "DeclaringType": "org.jooq.CreateDomainDefaultStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateDomainDefaultStep.java",
       "Signature": "CreateDomainConstraintStep default_(Field<T> default_)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.create-domain-default.default",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Default",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -422,8 +3115,32 @@
       "DeclaringType": "org.jooq.CreateTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTypeStep.java",
       "Signature": "CreateTypeFinalStep asEnum(String... values)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.create-type.as-enum",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AsEnum",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "labels",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -431,8 +3148,32 @@
       "DeclaringType": "org.jooq.CreateTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTypeStep.java",
       "Signature": "CreateTypeFinalStep asEnum(Collection<? extends Field<String>> values)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.create-type.as-enum",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AsEnum",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "labels",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Field`1<System.String>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -440,8 +3181,32 @@
       "DeclaringType": "org.jooq.CreateTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/CreateTypeStep.java",
       "Signature": "CreateTypeFinalStep asEnum()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.create-type.as-enum",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "AsEnum",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "labels",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -458,8 +3223,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "<T> AlterDomainStep<T> alterDomain(String domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -476,8 +3258,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "<T> AlterDomainStep<T> alterDomain(Name domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -485,8 +3284,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "<T> AlterDomainStep<T> alterDomainIfExists(Name domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-domain-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -503,8 +3319,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "<T> AlterDomainStep<T> alterDomainIfExists(String domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-domain-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -521,8 +3354,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "AlterTypeStep alterType(String type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -530,8 +3380,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "AlterTypeStep alterType(Name type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -539,8 +3406,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "AlterTypeStep alterTypeIfExists(Name type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -557,8 +3441,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "AlterTypeStep alterTypeIfExists(String type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -566,8 +3467,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateDomainAsStep createDomain(String domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -575,8 +3493,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateDomainAsStep createDomain(Name domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -593,8 +3528,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateDomainAsStep createDomainIfNotExists(String domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-domain-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomainIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -611,8 +3563,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateDomainAsStep createDomainIfNotExists(Name domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-domain-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomainIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -620,8 +3589,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateTypeStep createType(Name type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -629,8 +3615,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateTypeStep createType(String type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -656,8 +3659,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateTypeStep createTypeIfNotExists(String type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-type-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateTypeIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -665,8 +3685,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CreateTypeStep createTypeIfNotExists(Name type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-type-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateTypeIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -674,8 +3711,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropDomainCascadeStep dropDomain(String domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -692,8 +3746,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropDomainCascadeStep dropDomain(Name domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -701,8 +3772,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropDomainCascadeStep dropDomainIfExists(Name domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-domain-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -710,8 +3798,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropDomainCascadeStep dropDomainIfExists(String domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-domain-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -746,8 +3851,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropTypeStep dropType(Name types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -782,8 +3904,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropTypeStep dropType(String types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -827,8 +3966,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropTypeStep dropTypeIfExists(String types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -836,8 +3992,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "DropTypeStep dropTypeIfExists(Name types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -854,8 +4027,25 @@
       "DeclaringType": "org.jooq.DropDomainCascadeStep",
       "File": "jOOQ/src/main/java/org/jooq/DropDomainCascadeStep.java",
       "Signature": "DropDomainFinalStep cascade()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.drop-domain-cascade.cascade",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Cascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -863,8 +4053,25 @@
       "DeclaringType": "org.jooq.DropDomainCascadeStep",
       "File": "jOOQ/src/main/java/org/jooq/DropDomainCascadeStep.java",
       "Signature": "DropDomainFinalStep restrict()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.drop-domain-cascade.restrict",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Restrict",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -872,8 +4079,25 @@
       "DeclaringType": "org.jooq.DropTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/DropTypeStep.java",
       "Signature": "DropTypeFinalStep cascade()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.drop-type.cascade",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Cascade",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -881,8 +4105,25 @@
       "DeclaringType": "org.jooq.DropTypeStep",
       "File": "jOOQ/src/main/java/org/jooq/DropTypeStep.java",
       "Signature": "DropTypeFinalStep restrict()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.drop-type.restrict",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Restrict",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -890,8 +4131,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> org.jooq.AlterDomainStep<T> alterDomain(Name domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -908,8 +4166,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> org.jooq.AlterDomainStep<T> alterDomain(String domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -917,8 +4192,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> org.jooq.AlterDomainStep<T> alterDomainIfExists(String domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-domain-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -926,8 +4218,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> org.jooq.AlterDomainStep<T> alterDomainIfExists(Name domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-domain-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -944,8 +4253,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.AlterTypeStep alterType(Name type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -953,8 +4279,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.AlterTypeStep alterType(String type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -980,8 +4323,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.AlterTypeStep alterTypeIfExists(Name type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -989,8 +4349,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.AlterTypeStep alterTypeIfExists(String type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.alter-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "AlterTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1007,8 +4384,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateDomainAsStep createDomain(Name domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1016,8 +4410,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateDomainAsStep createDomain(String domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1025,8 +4436,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateDomainAsStep createDomainIfNotExists(Name domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-domain-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomainIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1034,8 +4462,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateDomainAsStep createDomainIfNotExists(String domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-domain-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateDomainIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1061,8 +4506,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateTypeStep createType(Name type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1070,8 +4532,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateTypeStep createType(String type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1079,8 +4558,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateTypeStep createTypeIfNotExists(Name type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-type-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateTypeIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1088,8 +4584,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CreateTypeStep createTypeIfNotExists(String type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.create-type-if-not-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CreateTypeIfNotExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1115,8 +4628,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropDomainCascadeStep dropDomain(String domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1124,8 +4654,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropDomainCascadeStep dropDomain(Name domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomain",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1133,8 +4680,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropDomainCascadeStep dropDomainIfExists(Name domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-domain-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1142,8 +4706,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropDomainCascadeStep dropDomainIfExists(String domain)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-domain-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropDomainIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Domain>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1160,8 +4741,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropTypeStep dropType(String types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1196,8 +4794,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropTypeStep dropType(Name types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1241,8 +4856,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropTypeStep dropTypeIfExists(Name types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1277,8 +4909,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.DropTypeStep dropTypeIfExists(String types)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d03.entry.drop-type-if-exists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DropTypeIfExists",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Type>"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],

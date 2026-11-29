@@ -1,15 +1,340 @@
 {
   "FormatVersion": 1,
   "FamilyId": "D08",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "d08.comment-on-is.is",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "target kind",
+        "routine argument types and comment"
+      ],
+      "BuilderTransition": "CommentOnIsStep -> DdlBuilder`2<Ddl.Comment,Ddl.CommentTarget>",
+      "TypeRule": "Removal and empty structural text are distinct comment states.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Removal and empty structural text are distinct comment states.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.Is",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d08.comment-on-is.is",
+      "ValidatorIds": [
+        "ddl.d08.shape",
+        "ddl.d08.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.CommentOnIsStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Is",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "Korda.Orm.SqlComment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Is",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d08.entry.comment",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "target kind",
+        "routine argument types and comment"
+      ],
+      "BuilderTransition": "entry -> SqlComment",
+      "TypeRule": "Removal and empty structural text are distinct comment states.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Removal and empty structural text are distinct comment states.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.Comment",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d08.entry.comment",
+      "ValidatorIds": [
+        "ddl.d08.shape",
+        "ddl.d08.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Comment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlComment"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d08.entry.comment-on-column",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "target kind",
+        "routine argument types and comment"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Comment,Ddl.CommentTarget>",
+      "TypeRule": "Removal and empty structural text are distinct comment states.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Removal and empty structural text are distinct comment states.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.CommentOnColumn",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d08.entry.comment-on-column",
+      "ValidatorIds": [
+        "ddl.d08.shape",
+        "ddl.d08.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CommentOnColumn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d08.entry.comment-on-materialized-view",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "target kind",
+        "routine argument types and comment"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Comment,Ddl.CommentTarget>",
+      "TypeRule": "Removal and empty structural text are distinct comment states.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Removal and empty structural text are distinct comment states.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.CommentOnMaterializedView",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d08.entry.comment-on-materialized-view",
+      "ValidatorIds": [
+        "ddl.d08.shape",
+        "ddl.d08.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CommentOnMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d08.entry.comment-on-table",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "target kind",
+        "routine argument types and comment"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Comment,Ddl.CommentTarget>",
+      "TypeRule": "Removal and empty structural text are distinct comment states.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Removal and empty structural text are distinct comment states.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.CommentOnTable",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d08.entry.comment-on-table",
+      "ValidatorIds": [
+        "ddl.d08.shape",
+        "ddl.d08.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CommentOnTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d08.entry.comment-on-view",
+      "FamilyId": "D08",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "target kind",
+        "routine argument types and comment"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Comment,Ddl.CommentTarget>",
+      "TypeRule": "Removal and empty structural text are distinct comment states.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Removal and empty structural text are distinct comment states.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.CommentOnView",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d08.entry.comment-on-view",
+      "ValidatorIds": [
+        "ddl.d08.shape",
+        "ddl.d08.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CommentOnView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.CommentOnIsStep.is.4ab2de303cc34ae0e4a31d63",
       "DeclaringType": "org.jooq.CommentOnIsStep",
       "File": "jOOQ/src/main/java/org/jooq/CommentOnIsStep.java",
       "Signature": "CommentOnFinalStep is(String comment)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d08.comment-on-is.is",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Is",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17,8 +342,32 @@
       "DeclaringType": "org.jooq.CommentOnIsStep",
       "File": "jOOQ/src/main/java/org/jooq/CommentOnIsStep.java",
       "Signature": "CommentOnFinalStep is(Comment comment)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d08.comment-on-is.is",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "Is",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "Korda.Orm.SqlComment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -62,8 +411,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CommentOnIsStep commentOnColumn(Name field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d08.entry.comment-on-column",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CommentOnColumn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -80,8 +446,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CommentOnIsStep commentOnMaterializedView(Name view)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d08.entry.comment-on-materialized-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CommentOnMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -98,8 +481,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CommentOnIsStep commentOnTable(Name table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d08.entry.comment-on-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CommentOnTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -143,8 +543,25 @@
       "DeclaringType": "org.jooq.DSLContext",
       "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
       "Signature": "CommentOnIsStep commentOnView(Name view)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d08.entry.comment-on-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CommentOnView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -152,8 +569,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Comment comment(String comment)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d08.entry.comment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Comment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlComment"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -161,8 +595,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CommentOnIsStep commentOnColumn(Name field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d08.entry.comment-on-column",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CommentOnColumn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -197,8 +648,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CommentOnIsStep commentOnMaterializedView(Name view)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d08.entry.comment-on-materialized-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CommentOnMaterializedView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -215,8 +683,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CommentOnIsStep commentOnTable(Name table)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d08.entry.comment-on-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CommentOnTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -251,8 +736,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "org.jooq.CommentOnIsStep commentOnView(Name view)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d08.entry.comment-on-view",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CommentOnView",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Comment,Korda.Orm.Ddl.CommentTarget>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

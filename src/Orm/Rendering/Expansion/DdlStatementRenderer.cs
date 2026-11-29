@@ -25,7 +25,7 @@ internal sealed class DdlStatementRenderer
         var (firstMajor, firstMinor, endMajor, endMinor) = profile.Family switch
         {
             DatabaseFamily.PostgreSql => (18, 0, 19, 0),
-            DatabaseFamily.Sqlite => (3, 45, 3, 46),
+            DatabaseFamily.Sqlite => (3, 45, 4, 0),
             DatabaseFamily.MySql => (8, 4, 8, 5),
             DatabaseFamily.MariaDb => (11, 8, 11, 9),
             _ => (0, 0, 0, 0)
@@ -499,6 +499,9 @@ internal sealed class DdlStatementRenderer
 
     private void Control(ControlStatementNode c)
     {
+        if (c.Operation is ControlStatementKind.Savepoint or ControlStatementKind.ReleaseSavepoint or
+            ControlStatementKind.RollbackToSavepoint)
+            Need(c.Name!.Segments.Length == 1, "savepoint.single-identifier");
         switch (c.Operation)
         {
             case ControlStatementKind.StartTransaction: Text(Lite ? "BEGIN TRANSACTION" : "START TRANSACTION"); break;

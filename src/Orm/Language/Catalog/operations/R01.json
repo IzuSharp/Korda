@@ -1,15 +1,287 @@
 {
   "FormatVersion": 1,
   "FamilyId": "R01",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "r01.entry.in",
+      "FamilyId": "R01",
+      "NodeKind": "RoutineParameter",
+      "OrderedChildRoles": [
+        "declared name",
+        "direction and type"
+      ],
+      "BuilderTransition": "entry -> RoutineParameter`1<!!0>",
+      "TypeRule": "Routine parameter metadata preserves the exact SQL descriptor and declared mode.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Routine parameter metadata preserves the exact SQL descriptor and declared mode.",
+      "ResultShapeRule": "Static parameter metadata.",
+      "SemanticConstructor": "Korda.Orm.Sql.In",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r01.entry.in",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "In",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "In",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-12"
+      ]
+    },
+    {
+      "OperationId": "r01.entry.in-out",
+      "FamilyId": "R01",
+      "NodeKind": "RoutineParameter",
+      "OrderedChildRoles": [
+        "declared name",
+        "direction and type"
+      ],
+      "BuilderTransition": "entry -> RoutineParameter`1<!!0>",
+      "TypeRule": "Routine parameter metadata preserves the exact SQL descriptor and declared mode.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Routine parameter metadata preserves the exact SQL descriptor and declared mode.",
+      "ResultShapeRule": "Static parameter metadata.",
+      "SemanticConstructor": "Korda.Orm.Sql.InOut",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r01.entry.in-out",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "InOut",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "InOut",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-12"
+      ]
+    },
+    {
+      "OperationId": "r01.entry.out",
+      "FamilyId": "R01",
+      "NodeKind": "RoutineParameter",
+      "OrderedChildRoles": [
+        "declared name",
+        "direction and type"
+      ],
+      "BuilderTransition": "entry -> RoutineParameter`1<!!0>",
+      "TypeRule": "Routine parameter metadata preserves the exact SQL descriptor and declared mode.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Routine parameter metadata preserves the exact SQL descriptor and declared mode.",
+      "ResultShapeRule": "Static parameter metadata.",
+      "SemanticConstructor": "Korda.Orm.Sql.Out",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r01.entry.out",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Out",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Out",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-12"
+      ]
+    },
+    {
+      "OperationId": "r01.parameter.get-param-mode",
+      "FamilyId": "R01",
+      "NodeKind": "RoutineParameter",
+      "OrderedChildRoles": [
+        "declared name",
+        "direction and type"
+      ],
+      "BuilderTransition": "Parameter -> RoutineParameterMode",
+      "TypeRule": "Routine parameter metadata preserves the exact SQL descriptor and declared mode.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Routine parameter metadata preserves the exact SQL descriptor and declared mode.",
+      "ResultShapeRule": "Static parameter metadata.",
+      "SemanticConstructor": "Korda.Orm.RoutineParameter`1.get_Mode",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r01.parameter.get-param-mode",
+      "ValidatorIds": [
+        "ddl.r01.shape",
+        "ddl.r01.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.Parameter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RoutineParameter`1",
+          "MethodName": "get_Mode",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.RoutineParameterMode"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-12"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.Parameter.getParamMode.ad196b6edadff9ff0d65f6e9",
       "DeclaringType": "org.jooq.Parameter",
       "File": "jOOQ/src/main/java/org/jooq/Parameter.java",
       "Signature": "ParamMode getParamMode()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "r01.parameter.get-param-mode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RoutineParameter`1",
+          "MethodName": "get_Mode",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.RoutineParameterMode"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -71,8 +343,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Parameter<T> in(String name, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "r01.entry.in",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "In",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -80,8 +376,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Parameter<T> in(Name name, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "r01.entry.in",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "In",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -89,8 +409,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Parameter<T> inOut(String name, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "r01.entry.in-out",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "InOut",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -98,8 +442,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Parameter<T> inOut(Name name, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "r01.entry.in-out",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "InOut",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -107,8 +475,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Parameter<T> out(Name name, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "r01.entry.out",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Out",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -116,8 +508,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Parameter<T> out(String name, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "r01.entry.out",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Out",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],

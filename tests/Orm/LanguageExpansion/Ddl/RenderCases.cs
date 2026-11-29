@@ -24,6 +24,8 @@ internal static class RenderCases
             Expect(f, Sql.Rollback().ToSavepoint("sp").Node, $"ROLLBACK TO SAVEPOINT {I("sp")}");
             Expect(f, Sql.StartTransaction().Node, f == DatabaseFamily.Sqlite ? "BEGIN TRANSACTION" : "START TRANSACTION");
             Expect(f, Sql.Commit().Node, "COMMIT");
+            Expect(f, Sql.Rollback().Node, "ROLLBACK");
+            Reject(f, Sql.Savepoint(new SqlName(["schema", "sp"])).Node);
             Expect(f, Sql.ReleaseSavepoint("sp").Node, $"RELEASE SAVEPOINT {I("sp")}");
         }
         const DatabaseFamily pg = DatabaseFamily.PostgreSql;
@@ -80,7 +82,7 @@ internal static class RenderCases
             DatabaseFamily.MySql => new Version(8, 4), _ => new Version(11, 8)
         }, family switch
         {
-            DatabaseFamily.PostgreSql => new Version(19, 0), DatabaseFamily.Sqlite => new Version(3, 46),
+            DatabaseFamily.PostgreSql => new Version(19, 0), DatabaseFamily.Sqlite => new Version(4, 0),
             DatabaseFamily.MySql => new Version(8, 5), _ => new Version(11, 9)
         }, family == DatabaseFamily.PostgreSql ? PlaceholderStyle.Numbered : PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
         public void Write(string s) => sql.Append(s);
