@@ -99,3 +99,19 @@ internal sealed record MergeNode(ImmutableArray<CteDefinitionNode> Ctes, TableNo
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
     public ImmutableArray<MergeClause> Clauses { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Clauses);
 }
+
+// The deprecated keyed input is distinct from the SQL-standard ordered-clause MERGE.
+// The supplied key list may be empty when the selected profile resolves the primary key.
+internal sealed record KeyedMergeNode(TableNode Target, ImmutableArray<ColumnNode> Columns,
+    ImmutableArray<ColumnNode> Keys, InsertSource Source) : DmlNode(NodeKind.KeyedMerge)
+{
+    public ImmutableArray<ColumnNode> Columns { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Columns);
+    public ImmutableArray<ColumnNode> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
+    public InsertSource Source { get; init => field = CheckSource(value); } = CheckSource(Source);
+
+    private static InsertSource CheckSource(InsertSource source) => source switch
+    {
+        ValuesSource { Rows: [{ IsEmpty: false }] } or QuerySource => source,
+        _ => throw new KordaOrmException("KORM-QUERY-002", "KeyedMerge", "Expected one nonempty value row or a source query.")
+    };
+}

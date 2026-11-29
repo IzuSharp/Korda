@@ -19,6 +19,20 @@
   "orm-types": {
     "sources": ["src/Orm/Types/"],
     "tests": ["tests/Orm/Types/"],
+    "shared_tests": [
+      "tests/Orm/Contracts/IdentityChecks.cs",
+      "tests/Orm/Contracts/ValueChecks.cs",
+      "tests/Orm/Contracts/Surface.Reference/SurfaceInputs.targets",
+      "tests/Orm/Contracts/Surface.Reference/fixtures.py",
+      "tests/Orm/Contracts/Surface.Reference/expression_fixtures.py",
+      "tests/Orm/Contracts/Surface.Reference/Language/CoverageExtensions.cs",
+      "tests/Orm/Contracts/Surface.Reference/Language/Dml.cs",
+      "tests/Orm/Contracts/Surface.Reference/Language/FoundationLanguage.cs",
+      "tests/Orm/Contracts/Surface.Reference/Language/Language.Reference.csproj",
+      "tests/Orm/Contracts/Surface.Reference/Language/Operators.cs",
+      "tests/Orm/Contracts/Surface.Reference/Language/Replay.cs",
+      "tests/Orm/Contracts/Surface.Reference/Language/packages.lock.json"
+    ],
     "run": ["python3", "tests/Orm/Types/verify.py"],
     "resources": ["dotnet", "native"]
   },
@@ -29,7 +43,9 @@
   "orm-query": {
     "sources": ["src/Orm/Language/Query/"],
     "tests": ["tests/Orm/Query/"],
-    "depends": ["orm-contracts", "orm-types"]
+    "depends": ["orm-contracts", "orm-types"],
+    "run": ["python3", "tests/Orm/Query/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-expressions": {
     "sources": ["src/Orm/Language/Expressions/"],
@@ -41,12 +57,21 @@
   "orm-dml": {
     "sources": ["src/Orm/Language/Dml/"],
     "tests": ["tests/Orm/Dml/"],
-    "depends": ["orm-query", "orm-types"]
+    "depends": ["orm-query", "orm-types"],
+    "shared_tests": [
+      "tests/Orm/Contracts/Surface.Reference/Consumer/Positive/TypedInsertValues.cs",
+      "tests/Orm/Contracts/Surface.Reference/Consumer/Negative/TypedInsertMissingField.cs",
+      "tests/Orm/Contracts/Surface.Reference/Consumer/Negative/TypedInsertWrongField.cs"
+    ],
+    "run": ["python3", "tests/Orm/Dml/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-relational": {
     "sources": ["src/Orm/Language/Relational/"],
     "tests": ["tests/Orm/Relational/"],
-    "depends": ["orm-query", "orm-expressions"]
+    "depends": ["orm-query", "orm-expressions"],
+    "run": ["python3", "tests/Orm/Relational/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-language-expansion": {
     "sources": ["src/Orm/Language/Catalog/", "src/Orm/Language/Extended/"],
