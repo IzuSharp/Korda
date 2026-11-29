@@ -27541,28 +27541,30 @@
     {
       "OperationId": "relation.generate-series",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "table-function.shape",
-        "scope.lexical"
+        "relation.series-closed-bounds",
+        "relation.series-safe-cardinality",
+        "relation.source"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "relation.recursive-or-ordinality",
+      "LoweringRuleId": "series.checked-recursion",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "relation.generate-series",
       "AvailabilityId": "unit-step",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "table-function.shape",
-        "scope.lexical"
+        "relation.series-closed-bounds",
+        "relation.series-safe-cardinality",
+        "relation.source"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "relation.recursive-or-ordinality",
+      "LoweringRuleId": "series.checked-recursion",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -27881,35 +27883,51 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "relation.values.compound-renderer",
+      "ReasonId": "values.parameter-result-wire",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "integral",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "relation.with-ordinality",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "table-function.shape",
-        "scope.lexical"
+        "relation.series-closed-bounds",
+        "relation.series-safe-cardinality",
+        "relation.source"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "relation.recursive-or-ordinality",
+      "LoweringRuleId": "series.checked-recursion",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "relation.with-ordinality",
       "AvailabilityId": "unit-step",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "table-function.shape",
-        "scope.lexical"
+        "relation.series-closed-bounds",
+        "relation.series-safe-cardinality",
+        "relation.source"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "relation.recursive-or-ordinality",
+      "LoweringRuleId": "series.checked-recursion",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
