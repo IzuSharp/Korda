@@ -8,6 +8,7 @@ internal sealed record SqlFragmentNode(SqlProfile Profile, ImmutableArray<string
     ImmutableArray<int> Slots, ImmutableArray<SqlNode> Children, SqlTypeDescriptor? ResultType)
     : SqlNode(NodeKind.SqlFragment)
 {
+    internal bool HasResultQueryRole { get; init; }
     public ImmutableArray<string> TextSegments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(TextSegments);
     public ImmutableArray<int> Slots { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Slots);
     public ImmutableArray<SqlNode> Children { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Children);
@@ -15,3 +16,6 @@ internal sealed record SqlFragmentNode(SqlProfile Profile, ImmutableArray<string
 
 internal sealed record SqlFragmentTableNode(SqlFragmentNode Fragment, RelationId Relation, string Alias, ResultShape Shape)
     : SqlNode(NodeKind.SqlFragmentTable);
+
+internal sealed record SqlFragmentQueryNode(SqlFragmentNode Fragment, RelationId OutputRelation, ResultShape Shape)
+    : QueryNode(NodeKind.SqlFragmentQuery);

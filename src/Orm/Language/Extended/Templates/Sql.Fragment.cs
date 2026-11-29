@@ -26,7 +26,7 @@ public sealed class SqlTemplatePart
 }
 
 /// <summary>A profile-specific SQL expression with explicit typed children.</summary>
-public sealed class SqlFragment
+public sealed partial class SqlFragment
 {
     private readonly SqlFragmentNode node;
     private readonly ParameterValues captured;
@@ -61,7 +61,10 @@ public sealed class SqlFragmentTable : TableLike
 public static partial class Sql
 {
     /// <summary>Composes trusted SQL expression text with indexed or sequential typed expression holes.</summary>
-    public static SqlFragment Fragment(SqlProfile profile, string text, params SqlTemplatePart[] children)
+    public static SqlFragment Fragment(SqlProfile profile, string text, params SqlTemplatePart[] children) =>
+        MakeFragment(profile, text, children, requireQuery: false);
+
+    internal static SqlFragment MakeFragment(SqlProfile profile, string text, SqlTemplatePart[] children, bool requireQuery)
     {
         ArgumentNullException.ThrowIfNull(children);
         var nodes = ImmutableArray.CreateBuilder<SqlNode>(children.Length);
@@ -72,7 +75,7 @@ public static partial class Sql
             nodes.Add(part.Node);
             captures = ParameterValues.MergeCaptured(captures, part.Captured);
         }
-        return new(SqlSemanticBuilder.Fragment(profile, text, nodes.MoveToImmutable()), captures);
+        return new(SqlSemanticBuilder.Fragment(profile, text, nodes.MoveToImmutable(), requireQuery), captures);
     }
 }
 
@@ -88,13 +91,13 @@ internal static partial class SqlSemanticBuilder
 
     internal static SqlFragmentNode FragmentResult(SqlFragmentNode node, SqlTypeDescriptor result) => node with { ResultType = result };
 
-    internal static SqlFragmentNode Fragment(SqlProfile profile, string text, ImmutableArray<SqlNode> children)
+    internal static SqlFragmentNode Fragment(SqlProfile profile, string text, ImmutableArray<SqlNode> children, bool requireQuery = false)
     {
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentException.ThrowIfNullOrWhiteSpace(text);
         if (text.Contains('\0')) throw new KordaOrmException("KORM-MODEL-001", "Sql.Fragment", "NUL is invalid in SQL text.");
         if (children.IsDefault || children.Any(n => n is null))
             throw new KordaOrmException("KORM-MODEL-001", "Sql.Fragment", "Every SQL hole must have a typed child.");
-        return SqlFragmentLexer.Parse(profile, text, children);
+        return SqlFragmentLexer.Parse(profile, text, children, requireQuery);
     }
 }

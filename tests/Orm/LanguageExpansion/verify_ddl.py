@@ -22,8 +22,12 @@ def transaction_sequence(controls):
             begin, "INSERT INTO ddl_tx VALUES (4)", rollback, "SELECT n FROM ddl_tx ORDER BY n"]
 
 
-def sqlite_cases(statements, controls):
+def sqlite_cases(statements, controls, raw_view):
     with sqlite3.connect(":memory:") as db:
+        create, drop = raw_view
+        db.execute(create)
+        assert db.execute("SELECT n FROM ddl_raw_view").fetchall() == [(7,), (7,)]
+        db.execute(drop)
         for statement in statements[:3]:
             db.execute(statement)
         assert list(db.execute("SELECT name, type, [notnull], pk FROM pragma_table_info('ddl_book') ORDER BY cid")) == [
@@ -43,7 +47,7 @@ def sqlite_cases(statements, controls):
     print(f"SQLite {sqlite3.sqlite_version} verified physical DDL metadata, query results and teardown.")
 
 
-def server_cases(family, client, statements, controls, domain_statements, routine_comment):
+def server_cases(family, client, statements, controls, domain_statements, routine_comment, sequence_statements, raw_view):
     # Each run uses a new namespace, including concurrent runs against the same fixture server.
     namespace = "korda_ddl_" + uuid.uuid4().hex
     postgres = family == "PostgreSql"
@@ -88,6 +92,18 @@ def server_cases(family, client, statements, controls, domain_statements, routin
                       "BEGIN PERFORM n::ddl_amount; RAISE EXCEPTION 'domain accepted %', n; "
                       "EXCEPTION WHEN check_violation THEN NULL; END; END LOOP; END $$;", "ROLLBACK;"]
             assert execute("\n".join(checks)) == ["5|t"]
+        create, drop = raw_view
+        sql = [prefix, create + ";", "SELECT n FROM ddl_raw_view;", drop + ";"]
+        if postgres:
+            sql.append("ROLLBACK;")
+        assert execute("\n".join(sql)) == ["7", "7"]
+        if sequence_statements:
+            create, restart = sequence_statements
+            next_value = "SELECT nextval('ddl_seq');" if postgres else "SELECT NEXT VALUE FOR ddl_seq;"
+            sql = [prefix, create + ";", next_value, next_value, restart + ";", next_value]
+            if postgres:
+                sql.append("ROLLBACK;")
+            assert execute("\n".join(sql)) == ["3", "5", "9"]
         tx = [stmt + ";" for stmt in transaction_sequence(controls)]
         if not postgres:
             tx.insert(0, prefix)
@@ -119,14 +135,18 @@ def main():
         directory = Path(publish) / "fixtures"
         subprocess.run([Path(publish) / "Korda.Orm.LanguageExpansion.Tests", directory], cwd=ROOT, check=True)
         sqlite_cases((directory / "Sqlite.sql").read_text().splitlines(),
-                     (directory / "Sqlite.tx.sql").read_text().splitlines())
+                     (directory / "Sqlite.tx.sql").read_text().splitlines(),
+                     (directory / "Sqlite.raw-view.sql").read_text().splitlines())
         for family, variable in (("PostgreSql", "KORDA_DDL_PSQL"), ("MySql", "KORDA_DDL_MYSQL"),
                                  ("MariaDb", "KORDA_DDL_MARIADB")):
             if client := os.getenv(variable):
                 server_cases(family, client, (directory / (family + ".sql")).read_text().splitlines(),
                              (directory / (family + ".tx.sql")).read_text().splitlines(),
                              (directory / "PostgreSql.domain.sql").read_text().splitlines() if family == "PostgreSql" else [],
-                             (directory / "PostgreSql.routine.sql").read_text().strip() if family == "PostgreSql" else "")
+                             (directory / "PostgreSql.routine.sql").read_text().strip() if family == "PostgreSql" else "",
+                             (directory / (family + ".sequence.sql")).read_text().splitlines()
+                             if family in {"PostgreSql", "MariaDb"} else [],
+                             (directory / (family + ".raw-view.sql")).read_text().splitlines())
 
 
 if __name__ == "__main__":

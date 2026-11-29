@@ -86,6 +86,7 @@ internal sealed class DdlStatementRenderer
     {
         // Durable object definitions cannot contain request parameters in place of stored SQL text.
         static bool HasSlot(SqlNode n) => n is ParameterNode or InNode || QueryExpressions.Children(n).Any(HasSlot);
+        SqlFragmentWriter.ValidateProfiles(node, writer.Profile);
         Need(!HasSlot(node), "ddl.stored-expression.parameter");
         parts.Add((null, node));
     }
@@ -403,7 +404,8 @@ internal sealed class DdlStatementRenderer
         if (Lite) Need(d.Object == DdlObject.Table && a is RenameObject or RenameColumn or AddColumn or DropColumn,
             "sqlite.alter.action");
         if (d.Object == DdlObject.Domain) Need(Pg, "alter.domain");
-        if (Mysql && d.Object != DdlObject.Table) Missing("mysql.alter.object");
+        if (Mysql && d.Object != DdlObject.Table && !(family == DatabaseFamily.MariaDb && d.Object == DdlObject.Sequence))
+            Missing("mysql.alter.object");
         if (d.Existence != DdlExistence.Default)
         {
             if (!Pg) Missing("alter.if-exists");
