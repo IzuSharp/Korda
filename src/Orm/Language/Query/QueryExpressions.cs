@@ -73,6 +73,7 @@ internal static partial class QueryExpressions
         ParameterNode or LiteralNode or ColumnNode or TruthNode or TableNode or CteReferenceNode or ExcludedNode
             or JsonPathNode or SqlVariableNode or SequenceValueNode or DefaultNode or QualifiedAsteriskNode or NoConditionNode => [],
         TryCastNode n => [n.Value],
+        CollatedNode n => [n.Value],
         AliasNode n => [n.Expression],
         CompareNode n => [n.Left, n.Right],
         JunctionNode n => [n.Left, n.Right],

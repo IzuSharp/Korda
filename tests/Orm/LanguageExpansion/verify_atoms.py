@@ -31,8 +31,13 @@ def main():
         def query(family):
             return "SELECT " + ", ".join((out / (family + ".sql")).read_text().splitlines()) + ";"
 
+        def case_sql(family):
+            return "SELECT " + ", ".join((out / (family + ".case.sql")).read_text().splitlines()) + ";"
+
         expected = (1, 1, 1, 1, None, 1, 1, 1, 1, 7, None, 2, 7, 2, -1, 1, None)
         with sqlite3.connect(":memory:") as db:
+            if db.execute(case_sql("Sqlite")).fetchone() != (20, 42, "A", 42):
+                raise ValueError("Unexpected deferred CASE/collation result on SQLite")
             actual = db.execute(query("Sqlite")).fetchone()
             if actual != expected:
                 raise ValueError(f"Unexpected SQLite result {actual}")
@@ -42,6 +47,9 @@ def main():
             actual = server_query(args.postgres_container, ["psql", "-U", "postgres", "-XqAt", "-v", "ON_ERROR_STOP=1"], query("PostgreSql"))
             if actual != ["t|t|t|t||t|t|t|1|7||2|7|2|-1|t||||-42|t|t|t"]:
                 raise ValueError(f"Unexpected PostgreSQL result {actual}")
+            case_result = server_query(args.postgres_container, ["psql", "-U", "postgres", "-XqAt", "-v", "ON_ERROR_STOP=1"], case_sql("PostgreSql"))
+            if case_result != ["20|42|A|42"]:
+                raise ValueError(f"Unexpected deferred CASE/collation result {case_result}")
             stars = ", ".join((out / "stars.sql").read_text().splitlines())
             statement = f"""WITH ids(id) AS (VALUES (1), (2), (3)),
                 blank(a, b) AS (VALUES (NULL::int, NULL::int), (NULL::int, NULL::int))
@@ -55,7 +63,11 @@ def main():
         for family, client, container in (("MySql", "mysql", args.mysql_container),
                                           ("MariaDb", "mariadb", args.mariadb_container)):
             if container:
-                actual = server_query(container, [client, "-uroot", "--batch", "--skip-column-names"], query(family))
+                command = [client, "-uroot", "--default-character-set=utf8mb4", "--batch", "--skip-column-names"]
+                case_result = server_query(container, command, case_sql(family))
+                if case_result != ["20\t42\tA\t42"]:
+                    raise ValueError(f"Unexpected {family} deferred CASE/collation {case_result}")
+                actual = server_query(container, command, query(family))
                 # Native FIELD(NULL, NULL, NULL) returns zero with multiple candidates.
                 expected_mysql = list(expected)
                 expected_mysql[8] = 0

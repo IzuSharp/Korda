@@ -14,6 +14,7 @@ internal static partial class SqlSemanticBuilder
         ExcludedNode n => n.Type,
         CastNode n => n.ResultType,
         TryCastNode n => n.ResultType,
+        CollatedNode n => n.Type,
         DefaultNode n => n.Type,
         NullabilityNode n => n.ResultType,
         ArithmeticNode n => n.ResultType,
