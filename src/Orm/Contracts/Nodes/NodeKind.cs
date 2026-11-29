@@ -9,5 +9,6 @@ internal enum NodeKind
     Not, NullTest, Nullability, Over, Parameter, Predicate, QuantifiedComparison, RangeContains,
     RelationDecoration, ReturningProjection, RowCompare, RowIn, RowNullTest, RowValue, SQLLambda,
     ScalarSubquery, Seek, Select, SequenceValue, Set, SqlVariable, StatementSequence, Table, TableFunction,
-    Truth, UdtConstructor, UdtMember, Update, Window, WindowCall, XmlConstruction, XmlTable
+    Truth, UdtConstructor, UdtMember, Update, Window, WindowCall, XmlConstruction, XmlTable,
+    ControlStatement, StatementBlock
 }
