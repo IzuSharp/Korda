@@ -754,6 +754,63 @@
         "X01-TABLE-LATERAL",
         "X01-TABLE-BARE"
       ]
+    },
+    {
+      "OperationId": "declared.template-child",
+      "FamilyId": "X01",
+      "NodeKind": "SqlFragment",
+      "OrderedChildRoles": [
+        "typed expression or condition"
+      ],
+      "BuilderTransition": "Korda.Orm.SqlTemplatePart.From",
+      "TypeRule": "Freeze one typed SQL child with its sidecars for use in a numbered template hole. The child is emitted at each actual occurrence.",
+      "NullRule": "Keep the nullability of each declared or wrapped operand.",
+      "ConversionRule": "Preserve the existing SQL descriptor and closed conversion identity.",
+      "ScopeRule": "Apply the declaring relation, query or slot scope when used.",
+      "ResultShapeRule": "Freeze one typed SQL child with its sidecars for use in a numbered template hole. The child is emitted at each actual occurrence.",
+      "SemanticConstructor": "Korda.Orm.SqlTemplatePart.From",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [],
+      "ValuePolicy": "Capture runtime values once. Existing SQL children retain their slot identities.",
+      "Upstream": "Korda typed construction and model adapter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTemplatePart",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTemplatePart"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTemplatePart",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTemplatePart"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Templates/Program.cs"
+      ]
     }
   ],
   "Signatures": [

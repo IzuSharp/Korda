@@ -7775,6 +7775,29 @@
           "GenericArity": 0,
           "Parameters": [
             {
+              "Name": "first",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "Korda.Orm.SqlName[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Name",
+          "GenericArity": 0,
+          "Parameters": [
+            {
               "Name": "segments",
               "Type": "System.String[]",
               "RefKind": "none",

@@ -1572,6 +1572,29 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Compilation.CompiledSqlValues",
+          "MethodName": "In",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "elements",
+              "Type": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.CapturedParameter`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.FieldOperations",
           "MethodName": "In",
           "GenericArity": 1,
@@ -1596,7 +1619,8 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Expressions/Program.cs"
       ]
     },
     {
@@ -2992,6 +3016,29 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Compilation.CompiledSqlValues",
+          "MethodName": "NotIn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "elements",
+              "Type": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.CapturedParameter`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.FieldOperations",
           "MethodName": "NotIn",
           "GenericArity": 1,
@@ -3016,7 +3063,8 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Expressions/Program.cs"
       ]
     },
     {

@@ -786,6 +786,22 @@
           "Parameters": [
             {
               "Name": "value",
+              "Type": "System.Nullable`1<System.TimeSpan>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Literal",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
               "Type": "System.Nullable`1<System.UInt16>",
               "RefKind": "none",
               "Params": false,
@@ -905,6 +921,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.TimeOnly>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Literal",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.TimeSpan",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1217,6 +1249,36 @@
               "Optional": false
             },
             {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Param",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
               "Name": "type",
               "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
@@ -1326,6 +1388,22 @@
       "ValuePolicy": "Capture runtime data once. Structural arguments retain immutable order and identity.",
       "Upstream": "org.jooq.impl.DSL.val, org.jooq.impl.DSL.value",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Compilation.CompiledSqlValues",
+          "MethodName": "FromCaptured",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.CapturedParameter`1<!!0>",
+              "RefKind": "in",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -1878,6 +1956,22 @@
           "Parameters": [
             {
               "Name": "value",
+              "Type": "System.Nullable`1<System.TimeSpan>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.TimeSpan>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
               "Type": "System.Nullable`1<System.UInt16>",
               "RefKind": "none",
               "Params": false,
@@ -2006,6 +2100,22 @@
           "Parameters": [
             {
               "Name": "value",
+              "Type": "System.TimeSpan",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.TimeSpan>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
               "Type": "System.UInt16",
               "RefKind": "none",
               "Params": false,
@@ -2111,6 +2221,22 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "ValueAs",
           "GenericArity": 1,
           "Parameters": [
@@ -2173,7 +2299,8 @@
       ],
       "Fixtures": [
         "ATOM-A02",
-        "tests/Orm/LanguageExpansion/Atoms/ValueCarrierCases.cs"
+        "tests/Orm/LanguageExpansion/Atoms/ValueCarrierCases.cs",
+        "tests/Orm/Expressions/Program.cs"
       ]
     },
     {
@@ -2207,6 +2334,55 @@
       ],
       "Fixtures": [
         "ATOM-A02"
+      ]
+    },
+    {
+      "OperationId": "atom.list-parameter",
+      "FamilyId": "A02",
+      "NodeKind": "ListParameter",
+      "OrderedChildRoles": [
+        "name",
+        "elementType"
+      ],
+      "BuilderTransition": "Korda.Orm.Sql.ListParam",
+      "TypeRule": "Declare a fresh list slot with its exact element descriptor. Bound values, order and count are provided independently.",
+      "NullRule": "Keep the nullability of each declared or wrapped operand.",
+      "ConversionRule": "Preserve the existing SQL descriptor and closed conversion identity.",
+      "ScopeRule": "Apply the declaring relation, query or slot scope when used.",
+      "ResultShapeRule": "Declare a fresh list slot with its exact element descriptor. Bound values, order and count are provided independently.",
+      "SemanticConstructor": "Korda.Orm.Sql.ListParam",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [],
+      "ValuePolicy": "Capture runtime values once. Existing SQL children retain their slot identities.",
+      "Upstream": "Korda typed construction and model adapter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ListParam",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "elementType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ListParam`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/Expressions/Program.cs"
       ]
     },
     {

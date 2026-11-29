@@ -5185,6 +5185,17 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.list-parameter",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "clock.currentLocalDateTime",
       "AvailabilityId": "clock.currentLocalDateTime",
       "State": "Emulated",
@@ -10761,6 +10772,17 @@
         "declared.exact-profile",
         "declared.typed-children"
       ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "declared.template-child",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [],
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": null,
@@ -29031,6 +29053,17 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "order.model-operand",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "order.preference",
       "AvailabilityId": "default",
       "State": "Native",
@@ -29813,6 +29846,17 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "query.page-count",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "query.qualify",
       "AvailabilityId": "default",
       "State": "Emulated",
@@ -30492,6 +30536,28 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "relation.output-field",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.output-shape",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "relation.physical",
       "AvailabilityId": "default",
       "State": "Native",
@@ -30500,6 +30566,17 @@
         "relation.output",
         "relation.profile"
       ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.physical-witness",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [],
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": null,
@@ -33974,6 +34051,17 @@
         "select.clause-scope",
         "select.captures"
       ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "select.projection-shape",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [],
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": null,

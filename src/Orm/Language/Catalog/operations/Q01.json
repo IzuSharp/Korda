@@ -5699,6 +5699,22 @@
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "Select",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Select",
           "GenericArity": 2,
           "Parameters": [
             {
@@ -7647,6 +7663,22 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<Korda.Orm.Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SelectDynamic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
         }
       ],
       "Fixtures": [
@@ -7654,6 +7686,48 @@
         "Q01-PREDICATE-SCOPE",
         "Q01-FROM-REPLAY",
         "Q01-DISTINCT-FLAGS"
+      ]
+    },
+    {
+      "OperationId": "select.projection-shape",
+      "FamilyId": "Q01",
+      "NodeKind": "Projection",
+      "OrderedChildRoles": [
+        "ordered fields",
+        "result carrier"
+      ],
+      "BuilderTransition": "Korda.Orm.QueryProjection.Create",
+      "TypeRule": "Validate the ordered labels, carriers and conversion identities of an explicit row projection. Preserve all captured fields.",
+      "NullRule": "Keep the nullability of each declared or wrapped operand.",
+      "ConversionRule": "Preserve the existing SQL descriptor and closed conversion identity.",
+      "ScopeRule": "Apply the declaring relation, query or slot scope when used.",
+      "ResultShapeRule": "Validate the ordered labels, carriers and conversion identities of an explicit row projection. Preserve all captured fields.",
+      "SemanticConstructor": "Korda.Orm.QueryProjection.Create",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [],
+      "ValuePolicy": "Capture runtime values once. Existing SQL children retain their slot identities.",
+      "Upstream": "Korda typed construction and model adapter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Project",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Projection`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Operands/AtomModels.cs"
       ]
     },
     {
@@ -7795,6 +7869,22 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Select",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SelectQueryStart"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SelectQuery",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SelectQueryStart"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "SelectQuery",
           "GenericArity": 0,
           "Parameters": [
@@ -7814,14 +7904,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "SelectQuery",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.SelectQueryStart"
         }
       ],
       "Fixtures": [

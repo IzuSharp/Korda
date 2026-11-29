@@ -915,7 +915,7 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.DmlOperations",
+          "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
           "MethodName": "Limit",
           "GenericArity": 0,
           "Parameters": [
@@ -928,8 +928,8 @@
             },
             {
               "Name": "count",
-              "Type": "System.Int32",
-              "RefKind": "none",
+              "Type": "Korda.Orm.CapturedParameter`1<System.Int32>",
+              "RefKind": "in",
               "Params": false,
               "Optional": false
             }
@@ -938,7 +938,7 @@
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.DmlOperations",
+          "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
           "MethodName": "Limit",
           "GenericArity": 0,
           "Parameters": [
@@ -951,8 +951,8 @@
             },
             {
               "Name": "count",
-              "Type": "System.Int64",
-              "RefKind": "none",
+              "Type": "Korda.Orm.CapturedParameter`1<System.Int64>",
+              "RefKind": "in",
               "Params": false,
               "Optional": false
             }
@@ -1050,11 +1050,58 @@
             }
           ],
           "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.UpdateBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.UpdateBuilder"
         }
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationTailCases"
+        "MutationTailCases",
+        "tests/Orm/LanguageExpansion/UpdateRows/Program.cs"
       ]
     },
     {

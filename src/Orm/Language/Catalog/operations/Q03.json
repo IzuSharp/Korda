@@ -871,6 +871,14 @@
             }
           ],
           "ReturnType": "Korda.Orm.ModifiedTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunction",
+          "MethodName": "Lateral",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
       "Fixtures": [
@@ -1031,6 +1039,220 @@
       ]
     },
     {
+      "OperationId": "relation.output-field",
+      "FamilyId": "Q03",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "relation",
+        "declared column",
+        "type witness"
+      ],
+      "BuilderTransition": "Korda.Orm.ProjectedColumn.Create",
+      "TypeRule": "Resolve a typed column against the current output aliases and descriptors. An unspecialized physical source retains physical-column resolution.",
+      "NullRule": "Keep the nullability of each declared or wrapped operand.",
+      "ConversionRule": "Preserve the existing SQL descriptor and closed conversion identity.",
+      "ScopeRule": "Apply the declaring relation, query or slot scope when used.",
+      "ResultShapeRule": "Resolve a typed column against the current output aliases and descriptors. An unspecialized physical source retains physical-column resolution.",
+      "SemanticConstructor": "Korda.Orm.ProjectedColumn.Create",
+      "Renderer": "Operand renderer",
+      "AvailabilityId": "default",
+      "ValidatorIds": [],
+      "ValuePolicy": "Capture runtime values once. Existing SQL children retain their slot identities.",
+      "Upstream": "Korda typed construction and model adapter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ModifiedTable",
+          "MethodName": "Column",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RecordTable",
+          "MethodName": "Column",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "Column",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragmentTable",
+          "MethodName": "Column",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunction",
+          "MethodName": "Column",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableView",
+          "MethodName": "Column",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Tables/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "relation.output-shape",
+      "FamilyId": "Q03",
+      "NodeKind": "ResultShape",
+      "OrderedChildRoles": [
+        "relation"
+      ],
+      "BuilderTransition": "Korda.Orm.ModifiedTable.Shape",
+      "TypeRule": "Read the ordered declared output descriptors and aliases of the existing relation. Preserve its current structural and conversion metadata.",
+      "NullRule": "Keep the nullability of each declared or wrapped operand.",
+      "ConversionRule": "Preserve the existing SQL descriptor and closed conversion identity.",
+      "ScopeRule": "Apply the declaring relation, query or slot scope when used.",
+      "ResultShapeRule": "Read the ordered declared output descriptors and aliases of the existing relation. Preserve its current structural and conversion metadata.",
+      "SemanticConstructor": "Korda.Orm.ModifiedTable.Shape",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [],
+      "ValuePolicy": "Capture runtime values once. Existing SQL children retain their slot identities.",
+      "Upstream": "Korda typed construction and model adapter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ModifiedTable",
+          "MethodName": "get_Shape",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.ResultShape"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "get_Shape",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.ResultShape"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragmentTable",
+          "MethodName": "get_Shape",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.ResultShape"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Tables/Program.cs"
+      ]
+    },
+    {
       "OperationId": "relation.physical",
       "FamilyId": "Q03",
       "NodeKind": "Table",
@@ -1082,6 +1304,71 @@
       "Fixtures": [
         "TABLE-OPERANDS",
         "TABLE-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "relation.physical-witness",
+      "FamilyId": "Q03",
+      "NodeKind": "Table",
+      "OrderedChildRoles": [
+        "physical table",
+        "row locator availability"
+      ],
+      "BuilderTransition": "Korda.Orm.PhysicalRowLocators",
+      "TypeRule": "Declare a physical table schema fact for qualified PostgreSQL heap or SQLite hidden rowid access. Preserve its lexical identity.",
+      "NullRule": "Keep the nullability of each declared or wrapped operand.",
+      "ConversionRule": "Preserve the existing SQL descriptor and closed conversion identity.",
+      "ScopeRule": "Apply the declaring relation, query or slot scope when used.",
+      "ResultShapeRule": "Declare a physical table schema fact for qualified PostgreSQL heap or SQLite hidden rowid access. Preserve its lexical identity.",
+      "SemanticConstructor": "Korda.Orm.PhysicalRowLocators",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [],
+      "ValuePolicy": "Capture runtime values once. Existing SQL children retain their slot identities.",
+      "Upstream": "Korda typed construction and model adapter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "WithPostgresHeap",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+          "MethodName": "WithSqliteRowId",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "present",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Tables/Program.cs"
       ]
     },
     {
@@ -2008,6 +2295,22 @@
       "Upstream": "org.jooq.impl.AbstractTable / TableAlias / InlineDerivedTable",
       "CSharpMethods": [
         {
+          "Assembly": "Korda.Orm.Contracts, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Table",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Table"
+        },
+        {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.TableAliases",
           "MethodName": "As",
@@ -2022,14 +2325,37 @@
             },
             {
               "Name": "alias",
-              "Type": "System.String",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableView"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableAliases",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "Korda.Orm.SqlName",
               "RefKind": "none",
               "Params": false,
               "Optional": false
             },
             {
               "Name": "columns",
-              "Type": "System.String[]",
+              "Type": "Korda.Orm.SqlName[]",
               "RefKind": "none",
               "Params": true,
               "Optional": false
@@ -2052,14 +2378,157 @@
             },
             {
               "Name": "alias",
-              "Type": "System.String",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlName>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableView"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableAliases",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "Korda.Orm.SqlName",
               "RefKind": "none",
               "Params": false,
               "Optional": false
             },
             {
               "Name": "mapper",
-              "Type": "System.Func`2<Korda.Orm.ResultColumn,System.String>",
+              "Type": "System.Func`2<Korda.Orm.ResultColumn,Korda.Orm.SqlName>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableView"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableAliases",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "mapper",
+              "Type": "System.Func`3<Korda.Orm.ResultColumn,System.Int32,Korda.Orm.SqlName>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableView"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableAliases",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableView"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableAliases",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableView"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableAliases",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -2118,10 +2587,33 @@
               "Optional": false
             },
             {
-              "Name": "columns",
-              "Type": "Korda.Orm.IField[]",
+              "Name": "mapper",
+              "Type": "System.Func`3<Korda.Orm.ResultColumn,System.Int32,Korda.Orm.IField>",
               "RefKind": "none",
-              "Params": true,
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableView"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableAliases",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
               "Optional": false
             }
           ],
@@ -2172,157 +2664,14 @@
             },
             {
               "Name": "alias",
-              "Type": "Korda.Orm.SqlName",
+              "Type": "System.String",
               "RefKind": "none",
               "Params": false,
               "Optional": false
             },
             {
               "Name": "mapper",
-              "Type": "System.Func`3<Korda.Orm.ResultColumn,System.Int32,Korda.Orm.SqlName>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.TableView"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.TableAliases",
-          "MethodName": "As",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "alias",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "columns",
-              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlName>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.TableView"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.TableAliases",
-          "MethodName": "As",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "alias",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "columns",
-              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.TableView"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.TableAliases",
-          "MethodName": "As",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "alias",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "mapper",
-              "Type": "System.Func`3<Korda.Orm.ResultColumn,System.Int32,Korda.Orm.IField>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.TableView"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.TableAliases",
-          "MethodName": "As",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "alias",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "mapper",
-              "Type": "System.Func`2<Korda.Orm.ResultColumn,Korda.Orm.SqlName>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.TableView"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.TableAliases",
-          "MethodName": "As",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "alias",
-              "Type": "Korda.Orm.TableLike",
+              "Type": "System.Func`2<Korda.Orm.ResultColumn,System.String>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -2375,6 +2724,36 @@
             },
             {
               "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableView"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableAliases",
+          "MethodName": "AsTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
               "Type": "Korda.Orm.SqlName",
               "RefKind": "none",
               "Params": false,
@@ -2386,7 +2765,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.TableAliases",
-          "MethodName": "As",
+          "MethodName": "AsTable",
           "GenericArity": 0,
           "Parameters": [
             {
@@ -2416,158 +2795,6 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.TableAliases",
-          "MethodName": "As",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "alias",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.TableView"
-        },
-        {
-          "Assembly": "Korda.Orm.Contracts, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Table",
-          "MethodName": "As",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "alias",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Table"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.TableAliases",
-          "MethodName": "AsTable",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "alias",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "mapper",
-              "Type": "System.Func`3<Korda.Orm.ResultColumn,System.Int32,System.String>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.TableView"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.TableAliases",
-          "MethodName": "AsTable",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "alias",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "columns",
-              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.TableView"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.TableAliases",
-          "MethodName": "AsTable",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "alias",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "columns",
-              "Type": "System.Collections.Generic.IEnumerable`1<System.String>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.TableView"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.TableAliases",
-          "MethodName": "AsTable",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "alias",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.TableView"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.TableAliases",
           "MethodName": "AsTable",
           "GenericArity": 0,
           "Parameters": [
@@ -2633,6 +2860,89 @@
             },
             {
               "Name": "alias",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableView"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableAliases",
+          "MethodName": "AsTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableView"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableAliases",
+          "MethodName": "AsTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableView"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableAliases",
+          "MethodName": "AsTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
               "Type": "System.String",
               "RefKind": "none",
               "Params": false,
@@ -2640,9 +2950,9 @@
             },
             {
               "Name": "columns",
-              "Type": "System.String[]",
+              "Type": "System.Collections.Generic.IEnumerable`1<System.String>",
               "RefKind": "none",
-              "Params": true,
+              "Params": false,
               "Optional": false
             }
           ],
@@ -2697,35 +3007,12 @@
               "RefKind": "none",
               "Params": false,
               "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.TableView"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.TableAliases",
-          "MethodName": "AsTable",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "source",
-              "Type": "Korda.Orm.TableLike",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
             },
             {
-              "Name": "alias",
-              "Type": "Korda.Orm.SqlName",
+              "Name": "mapper",
+              "Type": "System.Func`3<Korda.Orm.ResultColumn,System.Int32,System.String>",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "columns",
-              "Type": "Korda.Orm.SqlName[]",
-              "RefKind": "none",
-              "Params": true,
               "Optional": false
             }
           ],
@@ -2746,20 +3033,43 @@
             },
             {
               "Name": "alias",
-              "Type": "Korda.Orm.TableLike",
+              "Type": "System.String",
               "RefKind": "none",
               "Params": false,
               "Optional": false
             },
             {
               "Name": "columns",
-              "Type": "Korda.Orm.IField[]",
+              "Type": "System.String[]",
               "RefKind": "none",
               "Params": true,
               "Optional": false
             }
           ],
           "ReturnType": "Korda.Orm.TableView"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunction",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "System.String[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
       "Fixtures": [
@@ -3317,7 +3627,53 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "Unnest",
+          "MethodName": "TableFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "!!0[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TableFrom",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TableFrom",
           "GenericArity": 2,
           "Parameters": [
             {
@@ -3328,7 +3684,7 @@
               "Optional": false
             },
             {
-              "Name": "array",
+              "Name": "value",
               "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
               "Params": false,
@@ -3376,6 +3732,29 @@
             {
               "Name": "values",
               "Type": "System.Collections.Generic.IEnumerable`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "array",
+              "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false

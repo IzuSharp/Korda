@@ -818,6 +818,52 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.CapturedParameter`1<System.Int32>",
+              "RefKind": "in",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.CapturedParameter`1<System.Int64>",
+              "RefKind": "in",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.DmlOperations",
           "MethodName": "Limit",
           "GenericArity": 0,
@@ -957,7 +1003,8 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationTailCases"
+        "MutationTailCases",
+        "tests/Orm/LanguageExpansion/UpdateRows/Program.cs"
       ]
     },
     {
