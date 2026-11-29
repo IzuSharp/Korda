@@ -43,6 +43,7 @@ def recipes():
     def shell(entry, *args):
         return ["bash", "tests/Orm/" + entry, *args]
 
+    add("precompile.coverage", HOST, py("Precompile/Coverage/verify.py"))
     add("schema.offline", HOST, shell("SchemaTool/check.sh", "--offline"))
     add("batch.contracts.native", NATIVE, py("Batch/check.py", "--mode", "native"))
     add("multiresult.contracts.native", NATIVE, py("MultipleResults/check.py", "--mode", "native"))

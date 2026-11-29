@@ -39,6 +39,7 @@ class Catalog:
                 "run",
                 "package",
                 "package_manifest",
+                "run_on",
                 "pack",
                 "consume",
                 "artifacts",
@@ -68,6 +69,8 @@ class Catalog:
                 values = spec.get(field, [])
                 if not isinstance(values, list) or not all(isinstance(v, str) and v for v in values):
                     raise ValueError(f"{name}.{field} must be an array of strings")
+            if "run_on" in spec and spec["run_on"] != "direct":
+                raise ValueError(f"{name}: run_on must be direct when specified")
             resources = set(spec.get("resources", []))
             unsupported = resources - {
                 "dotnet",

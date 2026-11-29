@@ -76,15 +76,22 @@ def classify(paths, catalog, entries, previous):
     if previous is not catalog:
         for name, spec in catalog.modules.items():
             old = previous.modules.get(name, {})
-            if any(spec.get(k) != old.get(k) for k in ("run", "integration", "pack", "consume", "includes", "depends",
-                                                             "checks", "api_checks", "resources", "shared_inputs",
-                                                             "package_manifest")):
+            routing_fields = ("run", "run_on", "integration", "pack", "consume", "includes", "depends",
+                              "checks", "api_checks", "resources", "shared_inputs", "package_manifest")
+            if any(spec.get(k) != old.get(k) for k in routing_fields):
                 direct.add(name)
     # An aggregate source edit exercises its own included components. A test-only
     # edit, or an edit in one of its children, does not pull in its siblings.
     for owner in owners:
-        for child in catalog.modules[owner].get("includes", []):
-            affected_modules.update(catalog.dependencies(child))
+        children = list(catalog.modules[owner].get("includes", []))
+        if owner.startswith("orm-"):
+            while children:
+                child = children.pop()
+                affected_modules.add(child)
+                children.extend(catalog.modules[child].get("includes", []))
+        else:
+            for child in children:
+                affected_modules.update(catalog.dependencies(child))
     return direct, affected_modules, affected_packages, payload_changes, product_changes, reasons
 
 
@@ -150,6 +157,8 @@ def make_plan(
     run_steps = {}
     for name in selected:
         spec = catalog.modules[name]
+        if spec.get("run_on") == "direct" and name not in direct and not full:
+            continue
         step = "run" if name in direct or full or "package" not in spec else "integration"
         if spec.get(step):
             run_steps[name] = step

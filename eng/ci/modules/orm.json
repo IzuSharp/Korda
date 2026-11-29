@@ -345,6 +345,7 @@
     "depends": ["orm-contracts"]
   },
   "orm-performance": {
+    "run_on": "direct",
     "sources": ["benchmarks/Orm/"],
     "depends": ["orm-integration-sqlite", "orm-integration-postgres", "orm-integration-mysql", "orm-integration-mariadb"]
   },
