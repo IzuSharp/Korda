@@ -46,6 +46,7 @@ internal sealed record AggregateCallNode(AggregateId Operation, ImmutableArray<S
     bool Distinct, SqlNode? Filter, ImmutableArray<SortNode> WithinGroup,
     SqlTypeDescriptor ResultType, string? ConversionId) : SqlNode(NodeKind.AggregateCall)
 {
+    internal NestedShapeDescriptor? CollectionShape { get; init; }
     internal DocumentNullPolicy DocumentNulls { get; init; }
     internal SqlTypeDescriptor? Returning { get; init; }
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
