@@ -55,7 +55,11 @@ internal abstract record DdlAction
 {
     internal bool IfColumnExists { get; init; }
 }
-internal sealed record PendingDdlSelection(DdlSelection Selection, SqlName? Name, string? Label, DdlExistence Existence) : DdlAction;
+internal sealed record PendingDdlSelection(DdlSelection Selection, SqlName? Name, string? Label, DdlExistence Existence) : DdlAction
+{
+    internal SqlName? ReplacementName { get; init; }
+    internal SqlTypeDescriptor? SelectedType { get; init; }
+}
 internal sealed record AlterTableActions(ImmutableArray<DdlAction> Actions) : DdlAction
 {
     public ImmutableArray<DdlAction> Actions { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Actions);
@@ -70,6 +74,7 @@ internal sealed record DefineIndex(SqlName? Table, ImmutableArray<SortNode> Keys
     ImmutableArray<SqlName> Include, SqlNode? Predicate, bool Unique, bool ExcludeNullKeys) : DdlAction
 {
     public RelationId? TargetRelation { get; init; }
+    public ImmutableArray<SqlName> NamedKeys { get; init => field = Frozen.Copy(value); } = [];
     public ImmutableArray<SortNode> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
     public ImmutableArray<SqlName> Include { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Include);
 }
@@ -130,6 +135,7 @@ internal sealed record TruncateTables(ImmutableArray<SqlName> Tables, DdlIdentit
 internal sealed record CommentOn(DdlTargetKind Target, ImmutableArray<SqlTypeDescriptor> ParameterTypes,
     bool HasValue, string? Comment) : DdlAction
 {
+    public bool ParametersSpecified { get; init; }
     public ImmutableArray<SqlTypeDescriptor> ParameterTypes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(ParameterTypes);
 }
 internal sealed record Privileges(ImmutableArray<DdlPrivilege> PrivilegeList, DdlTargetKind Target,

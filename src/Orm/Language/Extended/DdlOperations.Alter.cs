@@ -37,11 +37,14 @@ public static partial class DdlOperations
 
     /// <summary>Changes the SQL type of the selected column.</summary>
     public static DdlBuilder<D.Alter, D.Table> Set<T>(this DdlBuilder<D.Alter, D.Table> b, SqlType<T> type) =>
-        FinishColumn(b, p => new ChangeColumnType(p.Name!, type.Descriptor, null));
+        State<PendingDdlSelection>(b.Node) is { Selection: DdlSelection.ChangeColumn, ReplacementName: { } newName } change
+            ? With(b, new ChangeColumnDefinition(change.Name!, Sql.Column(newName, type).Column, change.Existence))
+            : FinishColumn(b, p => new ChangeColumnType(p.Name!, type.Descriptor, null));
 
     /// <summary>Sets the default expression of the selected column.</summary>
     public static DdlBuilder<D.Alter, D.Table> SetDefault<T>(this DdlBuilder<D.Alter, D.Table> b, Field<T> value) =>
-        FinishColumn(b, p => new ChangeDefault(p.Name, value.Node), value.Captured);
+        FinishColumn(b, p => p.SelectedType is null || p.SelectedType == value.TypeDescriptor
+            ? new ChangeDefault(p.Name, value.Node) : throw Invalid("The column default has an incompatible SQL type."), value.Captured);
 
     /// <summary>Drops the selected column's default.</summary>
     public static DdlBuilder<D.Alter, D.Table> DropDefault(this DdlBuilder<D.Alter, D.Table> b) =>

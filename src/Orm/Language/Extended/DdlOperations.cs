@@ -48,7 +48,7 @@ public static partial class DdlOperations
         ArgumentNullException.ThrowIfNull(name);
         if (parameters.Any(p => p is null)) throw Invalid("A routine identity requires its declared parameter types.");
         return Initial<D.Comment, D.CommentTarget>(DdlVerb.Comment, DdlObject.CommentTarget, name, DdlExistence.Default,
-            [new CommentOn(kind, parameters, false, null)]);
+            [new CommentOn(kind, parameters, false, null) { ParametersSpecified = !parameters.IsEmpty }]);
     }
 
     internal static DdlBuilder<V, D.PrivilegeTarget> PrivilegeTarget<V>(DdlVerb verb, SqlPrivilege[] privileges, bool option)
@@ -112,11 +112,36 @@ public static partial class DdlOperations
 
     internal static void ValidateCompleted(DdlCommandNode node)
     {
+        if (node.Name is null && !(node.Verb == DdlVerb.Create && node.Object == DdlObject.Index))
+            throw Invalid("A complete DDL action requires its object identity.");
         if (node.Actions.Length != 1) throw Invalid("A complete DDL action is required.");
-        switch (node.Actions[0])
+        var complete = node.Actions[0];
+        bool valid = (node.Verb, node.Object) switch
         {
-            case PendingDdlSelection:
-                throw Invalid("The selected ALTER operation has an unfinished operand.");
+            (DdlVerb.Create, DdlObject.Table) => complete is DefineTable,
+            (DdlVerb.Create, DdlObject.Index) => complete is DefineIndex,
+            (DdlVerb.Create, DdlObject.View or DdlObject.MaterializedView) => complete is DefineView,
+            (DdlVerb.Create, DdlObject.Domain) => complete is DefineDomain,
+            (DdlVerb.Create, DdlObject.Type) => complete is DefineEnum or DefineComposite,
+            (DdlVerb.Create, DdlObject.Sequence) => complete is DefineSequence,
+            (DdlVerb.Create, DdlObject.Schema or DdlObject.Database) => complete is DefineNamespace,
+            (DdlVerb.Alter, DdlObject.Table) => complete is AlterTableActions or RenameObject || CompleteAlterTableAction(complete),
+            (DdlVerb.Alter, DdlObject.Index) => complete is RenameObject or AlterIndexOn,
+            (DdlVerb.Alter, DdlObject.View or DdlObject.MaterializedView) => complete is RenameObject or DefineView or ChangeTableComment,
+            (DdlVerb.Alter, DdlObject.Schema or DdlObject.Database) => complete is RenameObject,
+            (DdlVerb.Alter, DdlObject.Type) => complete is RenameObject or ChangeNamespace or ChangeEnumLabel or RenameEnumLabel,
+            (DdlVerb.Alter, DdlObject.Sequence) => complete is RenameObject or RestartSequence or DefineSequence,
+            (DdlVerb.Alter, DdlObject.Domain) => complete is RenameObject or ChangeDefault or AddConstraint or DropConstraint { }
+                or RenameConstraint { } or RenameConstraintIfExists { } or ChangeDomainNullability,
+            (DdlVerb.Drop, not (DdlObject.CommentTarget or DdlObject.PrivilegeTarget)) => complete is DropObject,
+            (DdlVerb.Truncate, DdlObject.Table) => complete is TruncateTables,
+            (DdlVerb.Comment, DdlObject.CommentTarget) => complete is CommentOn,
+            (DdlVerb.Grant or DdlVerb.Revoke, DdlObject.PrivilegeTarget) => complete is Privileges,
+            _ => false
+        };
+        if (!valid) throw Invalid("An incomplete or incompatible action cannot form this DDL command.");
+        switch (complete)
+        {
             case DefineTable t:
                 var names = t.Elements.Select(e => e switch { TableColumnElement c => c.Column.Name,
                     TableOutputName n => n.Name, _ => null }).OfType<SqlName>().ToArray();
@@ -143,8 +168,9 @@ public static partial class DdlOperations
                         Require(names.Any(n => n.Segments.SequenceEqual(column.Segments)), "A constraint column is absent from the table.");
                 break;
             case DefineIndex index:
-                Require(index.Table is not null && index.TargetRelation is not null && !index.Keys.IsEmpty, "An index needs a target and keys.");
+                Require(index.Table is not null && index.TargetRelation is not null && index.Keys.IsEmpty != index.NamedKeys.IsEmpty, "An index needs a target and keys.");
                 DistinctNames(index.Include);
+                DistinctNames(index.NamedKeys);
                 foreach (var key in index.Keys)
                     QueryValidator.ValidateExpression(key.Expression, [index.TargetRelation!.Value], [], "DDL.Index.Key");
                 if (index.Predicate is not null)
@@ -177,11 +203,16 @@ public static partial class DdlOperations
                     (p.PrincipalKind == DdlPrincipalKind.Public || p.Principal is not null), "An object and principal are required.");
                 break;
             case AlterTableActions list:
-                Require(!list.Actions.IsEmpty && list.Actions.All(a => a is not (PendingDdlSelection or AlterTableActions)),
+                Require(!list.Actions.IsEmpty && list.Actions.All(CompleteAlterTableAction),
                     "A multi-action ALTER requires complete actions.");
                 break;
         }
     }
+
+    private static bool CompleteAlterTableAction(DdlAction action) => action is AddColumn { } or AddConstraint or DropColumn { } or
+        DropConstraint { } or ChangeColumnType or ChangeNullability or ChangeDefault or RenameColumn { } or RenameConstraint { }
+        or ChangeConstraintEnforcement or ChangeColumnIdentity or ChangeGeneratedExpression or ChangeColumnDefinition
+        or ChangeTableComment or RenameIndex { } or DropKey;
 
     private static void ValidateAs(QueryNode? query, ResultShape? shape, int explicitDegree)
     {
@@ -213,7 +244,7 @@ internal static partial class SqlSemanticBuilder
     {
         if (verb == DdlVerb.Alter) return [];
         if (verb == DdlVerb.Drop) return [new DropObject(null, DdlDependencyMode.Default, scope)];
-        DdlAction initial = kind switch
+        DdlAction? initial = kind switch
         {
             DdlObject.Table => new DefineTable([], null, DdlDataMode.Default, DdlCommitMode.Default, null, scope),
             DdlObject.Index => new DefineIndex(null, [], [], null, unique, false),
@@ -221,7 +252,7 @@ internal static partial class SqlSemanticBuilder
             DdlObject.Domain => new DefineDomain(null, null, []),
             DdlObject.Sequence => DdlOperations.EmptySequence(),
             DdlObject.Database or DdlObject.Schema => new DefineNamespace(null),
-            DdlObject.Type => null!,
+            DdlObject.Type => null,
             _ => throw DdlOperations.Invalid("Unknown CREATE object.")
         };
         return initial is null ? [] : [initial];
