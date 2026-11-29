@@ -12,6 +12,18 @@ var two = Sql.Literal(2, SqlTypes.Int32);
 var input = Sql.JsonArray(Sql.JsonObject(Sql.Literal("id", SqlTypes.Text), one), Sql.JsonObject(Sql.Literal("id", SqlTypes.Text), two),
     Sql.JsonObject(Sql.Literal("unused", SqlTypes.Text), two));
 var key = Sql.DocumentColumn("id", SqlTypes.NullableInt32).Path("$.id").DefaultOnEmpty(Sql.Literal<int?>(-1, SqlTypes.NullableInt32));
+var slot = Sql.Param("default_cell", SqlTypes.NullableInt32);
+Field<int?> Bound(int n) => new(slot.Type, new ParameterNode(slot.Id, slot.Type.Descriptor), ParameterValues.Empty.With(slot, (int?)n));
+var initialDefault = Bound(4);
+var previous = key.DefaultOnEmpty(initialDefault);
+var rebound = previous.DefaultOnEmpty(Bound(5));
+Check(previous.Captured.GetCaptured(slot).Value == 4 && rebound.Captured.GetCaptured(slot).Value == 5, "immutable empty fallback rebinding");
+var bothDefaults = previous.DefaultOnError(initialDefault);
+Reject("KORM-BIND-002", () => bothDefaults.DefaultOnEmpty(Bound(5)));
+Reject("KORM-BIND-002", () => bothDefaults.DefaultOnError(Bound(5)));
+Check(bothDefaults.NullOnEmpty().DefaultOnError(Bound(6)).Captured.GetCaptured(slot).Value == 6 &&
+    bothDefaults.ErrorOnError().DefaultOnEmpty(Bound(7)).Captured.GetCaptured(slot).Value == 7,
+    "cleared document column outcomes release their old values");
 var ord = Sql.ForOrdinality("n");
 var fields = new SqlDocumentColumn[] { key, ord };
 var source = Sql.JsonTable(input, "$[*]");

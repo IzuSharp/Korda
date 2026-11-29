@@ -17,7 +17,7 @@
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Require the declared qualified type and closed CLR carrier; retain operator and volatility semantics.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.CompositeConstructor | Korda.Orm.SqlCompositeConstructor.get_Field",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.CompositeConstructor",
       "Renderer": "Korda.Orm.CompositeWriter.Write",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -57,7 +57,34 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlCompositeConstructor`1<!0>"
-        },
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "composite.construct.read-field",
+      "FamilyId": "N04",
+      "NodeKind": "Field",
+      "OrderedChildRoles": [
+        "declaration"
+      ],
+      "BuilderTransition": "Return the typed field stored on the original constructor or path, including its closed descriptor and captured values.",
+      "TypeRule": "Return the closed field type from the stored constructor or path.",
+      "NullRule": "Keep the source expression’s declared nullability.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Keep the original relation identity and path.",
+      "ResultShapeRule": "One typed field handle.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeConstructor`1.get_Field",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "composite.construct.read-field",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Retain the field and its existing capture snapshot.",
+      "Upstream": "org.jooq.UDT.construct",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
@@ -74,19 +101,19 @@
     {
       "OperationId": "composite.hierarchy",
       "FamilyId": "N04",
-      "NodeKind": "UdtMember",
+      "NodeKind": "SqlCompositeHierarchy",
       "OrderedChildRoles": [
         "declaration",
         "qualified-name"
       ],
-      "BuilderTransition": "SqlCompositeHierarchy.ParentOf",
+      "BuilderTransition": "Freeze a validated finite declaration hierarchy, or read a parent, ordered direct subtypes or ancestry relation.",
       "TypeRule": "Use immutable schema-declared metadata; preserve type, root relation and immediate parent.",
       "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
-      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
-      "ResultShapeRule": "Use immutable schema-declared metadata; preserve type, root relation and immediate parent.",
-      "SemanticConstructor": "Korda.Orm.SqlCompositeHierarchy.ParentOf | Korda.Orm.SqlCompositeDeclaration.get_IsSqlUsable | Korda.Orm.SqlCompositeDeclaration.get_IsSynthetic",
-      "Renderer": "Korda.Orm.CompositeWriter.Write",
+      "ScopeRule": "Every type and parent identity must resolve to its closed descriptor in this hierarchy.",
+      "ResultShapeRule": "Return the hierarchy, an optional parent, ordered direct children or an assignability flag.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeHierarchy.ParentOf",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "nested.closed-declaration"
@@ -94,22 +121,6 @@
       "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
       "Upstream": "org.jooq.UDT.getSubtypes",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
-          "MethodName": "get_IsSqlUsable",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "System.Boolean"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
-          "MethodName": "get_IsSynthetic",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "System.Boolean"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlCompositeHierarchy",
@@ -187,6 +198,49 @@
       ]
     },
     {
+      "OperationId": "composite.hierarchy.flags",
+      "FamilyId": "N04",
+      "NodeKind": "SqlCompositeDeclaration",
+      "OrderedChildRoles": [
+        "declaration"
+      ],
+      "BuilderTransition": "Read the SQL-usability and synthetic-origin flags of the original schema declaration.",
+      "TypeRule": "Read the flags of the exact declared composite type.",
+      "NullRule": "These flags are non-null Booleans.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "The flags belong to a schema declaration.",
+      "ResultShapeRule": "One Boolean flag.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeDeclaration.get_IsSqlUsable | Korda.Orm.SqlCompositeDeclaration.get_IsSynthetic",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "composite.hierarchy.flags",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Read immutable declaration metadata without binding SQL values.",
+      "Upstream": "org.jooq.UDT.isSQLUsable and org.jooq.UDT.isSynthetic",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_IsSqlUsable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_IsSynthetic",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
       "OperationId": "composite.member",
       "FamilyId": "N04",
       "NodeKind": "UdtMember",
@@ -251,7 +305,7 @@
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Use immutable schema-declared metadata; preserve type, root relation and immediate parent.",
-      "SemanticConstructor": "Korda.Orm.Sql.CompositePath | Korda.Orm.SqlCompositePath`1.Member | Korda.Orm.SqlCompositeQualifier.get_Table | Korda.Orm.SqlCompositeQualifier.get_Path | Korda.Orm.SqlCompositePath`1.get_Field",
+      "SemanticConstructor": "Korda.Orm.Sql.CompositePath | Korda.Orm.SqlCompositePath`1.Member",
       "Renderer": "Korda.Orm.CompositeWriter.Write",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -312,23 +366,34 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlCompositePath`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositeQualifier",
-          "MethodName": "get_Table",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.TableLike"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositeQualifier",
-          "MethodName": "get_Path",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.SqlCompositePath"
-        },
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "composite.path.read-field",
+      "FamilyId": "N04",
+      "NodeKind": "Field",
+      "OrderedChildRoles": [
+        "declaration"
+      ],
+      "BuilderTransition": "Return the typed field stored on the original constructor or path, including its closed descriptor and captured values.",
+      "TypeRule": "Return the closed field type from the stored constructor or path.",
+      "NullRule": "Keep the source expression’s declared nullability.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Keep the original relation identity and path.",
+      "ResultShapeRule": "One typed field handle.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath`1.get_Field",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "composite.path.read-field",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Retain the field and its existing capture snapshot.",
+      "Upstream": "org.jooq.QualifiedRecord.getQualifier",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlCompositePath`1",
@@ -336,6 +401,76 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "composite.path.read-path",
+      "FamilyId": "N04",
+      "NodeKind": "SqlCompositeQualifier",
+      "OrderedChildRoles": [
+        "declaration"
+      ],
+      "BuilderTransition": "Return the immediate containing path, or null when this qualifier refers directly to a table column.",
+      "TypeRule": "Return the actual parent path stored on the qualifier.",
+      "NullRule": "A root qualifier has no containing path.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Preserve the original parent and table identities.",
+      "ResultShapeRule": "One optional composite path.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeQualifier.get_Path",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "composite.path.read-path",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Reading an existing qualifier introduces no bind slots.",
+      "Upstream": "org.jooq.QualifiedRecord.getQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeQualifier",
+          "MethodName": "get_Path",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositePath"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "composite.path.read-table",
+      "FamilyId": "N04",
+      "NodeKind": "SqlCompositeQualifier",
+      "OrderedChildRoles": [
+        "declaration"
+      ],
+      "BuilderTransition": "Return the original table identity that declares this qualified composite path.",
+      "TypeRule": "Return the schema or query relation stored on the qualifier.",
+      "NullRule": "The original table is required.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Preserve the original relation identity.",
+      "ResultShapeRule": "One table handle.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeQualifier.get_Table",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "composite.path.read-table",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "The relation handle carries its existing captures.",
+      "Upstream": "org.jooq.QualifiedRecord.getQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeQualifier",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
         }
       ],
       "Fixtures": [
@@ -2341,7 +2476,7 @@
       "DeclaringType": "org.jooq.UDT",
       "File": "jOOQ/src/main/java/org/jooq/UDT.java",
       "Signature": "boolean isSQLUsable()",
-      "OperationId": "composite.hierarchy",
+      "OperationId": "composite.hierarchy.flags",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2359,7 +2494,7 @@
       "DeclaringType": "org.jooq.UDT",
       "File": "jOOQ/src/main/java/org/jooq/UDT.java",
       "Signature": "boolean isSynthetic()",
-      "OperationId": "composite.hierarchy",
+      "OperationId": "composite.hierarchy.flags",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

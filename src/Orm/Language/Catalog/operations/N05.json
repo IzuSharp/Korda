@@ -11,14 +11,14 @@
         "declared-codec",
         "captured-slot"
       ],
-      "BuilderTransition": "Sql.PostgresType",
+      "BuilderTransition": "Check an explicit parameter against the closed declaration or snapshot a CLR value into a new typed parameter.",
       "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
       "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "SemanticConstructor": "Korda.Orm.Sql.PostgresType",
-      "Renderer": "Korda.Orm.PostgresTypeDeclaration.Value",
+      "SemanticConstructor": "Korda.Orm.ExpressionOperand.Capture | Korda.Orm.ExpressionOperand.Parameter",
+      "Renderer": "Korda.Orm.ISqlWriter.NextParameter",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "nested.closed-declaration"
@@ -57,57 +57,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "PostgresType",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "family",
-              "Type": "Korda.Orm.PostgresTypeFamily",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "name",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "codecId",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "snapshot",
-              "Type": "System.Func`2<!!0,!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "nullability",
-              "Type": "Korda.Orm.SqlNullability",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            },
-            {
-              "Name": "facets",
-              "Type": "Korda.Orm.TypeFacets",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            }
-          ],
-          "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -123,14 +72,14 @@
         "declared-codec",
         "captured-slot"
       ],
-      "BuilderTransition": "Sql.PostgresType",
+      "BuilderTransition": "Check an explicit parameter against the closed declaration or snapshot a CLR value into a new typed parameter.",
       "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
       "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "SemanticConstructor": "Korda.Orm.Sql.PostgresType",
-      "Renderer": "Korda.Orm.PostgresTypeDeclaration.Value",
+      "SemanticConstructor": "Korda.Orm.ExpressionOperand.Capture | Korda.Orm.ExpressionOperand.Parameter",
+      "Renderer": "Korda.Orm.ISqlWriter.NextParameter",
       "AvailabilityId": "default",
       "ValidatorIds": [
         "nested.closed-declaration"
@@ -169,57 +118,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "PostgresType",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "family",
-              "Type": "Korda.Orm.PostgresTypeFamily",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "name",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "codecId",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "snapshot",
-              "Type": "System.Func`2<!!0,!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "nullability",
-              "Type": "Korda.Orm.SqlNullability",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            },
-            {
-              "Name": "facets",
-              "Type": "Korda.Orm.TypeFacets",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            }
-          ],
-          "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -227,621 +125,32 @@
       ]
     },
     {
-      "OperationId": "pg-type.domain",
+      "OperationId": "pg-type.declaration",
       "FamilyId": "N05",
-      "NodeKind": "Parameter",
+      "NodeKind": "PostgresTypeDeclaration",
       "OrderedChildRoles": [
-        "qualified-name",
-        "declared-codec",
-        "captured-slot"
+        "type family",
+        "qualified name",
+        "closed carrier",
+        "snapshot",
+        "codec identity",
+        "range subtype"
       ],
-      "BuilderTransition": "Sql.PostgresType",
-      "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "BuilderTransition": "Declare a named provider type or an explicitly typed range. Store its closed descriptor, codec identity and capture policy in immutable metadata.",
+      "TypeRule": "Store the SQL name, CLR carrier and facets, including a range’s closed subtype.",
+      "NullRule": "Record the requested SQL nullability.",
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
-      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
-      "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "SemanticConstructor": "Korda.Orm.Sql.PostgresType",
-      "Renderer": "Korda.Orm.PostgresTypeDeclaration.Value",
-      "AvailabilityId": "default",
+      "ScopeRule": "Qualify this declaration by its individual schema and type name segments.",
+      "ResultShapeRule": "One immutable PostgreSQL type declaration.",
+      "SemanticConstructor": "Korda.Orm.PostgresTypeDeclaration`1..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "pg-type.declaration",
       "ValidatorIds": [
         "nested.closed-declaration"
       ],
-      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
-      "Upstream": "org.jooq.Domain",
+      "ValuePolicy": "Keep the closed snapshot function and codec identity for deferred binding.",
+      "Upstream": "Korda closed PostgreSQL extension type and range declarations.",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
-          "MethodName": "Value",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "!0",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
-          "MethodName": "Value",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "Korda.Orm.Param`1<!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "PostgresType",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "family",
-              "Type": "Korda.Orm.PostgresTypeFamily",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "name",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "codecId",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "snapshot",
-              "Type": "System.Func`2<!!0,!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "nullability",
-              "Type": "Korda.Orm.SqlNullability",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            },
-            {
-              "Name": "facets",
-              "Type": "Korda.Orm.TypeFacets",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            }
-          ],
-          "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>"
-        }
-      ],
-      "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
-      ]
-    },
-    {
-      "OperationId": "pg-type.enum",
-      "FamilyId": "N05",
-      "NodeKind": "Parameter",
-      "OrderedChildRoles": [
-        "qualified-name",
-        "declared-codec",
-        "captured-slot"
-      ],
-      "BuilderTransition": "Sql.PostgresType",
-      "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
-      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
-      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
-      "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "SemanticConstructor": "Korda.Orm.Sql.PostgresType",
-      "Renderer": "Korda.Orm.PostgresTypeDeclaration.Value",
-      "AvailabilityId": "default",
-      "ValidatorIds": [
-        "nested.closed-declaration"
-      ],
-      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
-      "Upstream": "org.jooq.EnumType",
-      "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
-          "MethodName": "Value",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "!0",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
-          "MethodName": "Value",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "Korda.Orm.Param`1<!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "PostgresType",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "family",
-              "Type": "Korda.Orm.PostgresTypeFamily",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "name",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "codecId",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "snapshot",
-              "Type": "System.Func`2<!!0,!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "nullability",
-              "Type": "Korda.Orm.SqlNullability",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            },
-            {
-              "Name": "facets",
-              "Type": "Korda.Orm.TypeFacets",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            }
-          ],
-          "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>"
-        }
-      ],
-      "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
-      ]
-    },
-    {
-      "OperationId": "pg-type.hstore",
-      "FamilyId": "N05",
-      "NodeKind": "Parameter",
-      "OrderedChildRoles": [
-        "qualified-name",
-        "declared-codec",
-        "captured-slot"
-      ],
-      "BuilderTransition": "Sql.PostgresType",
-      "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
-      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
-      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
-      "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "SemanticConstructor": "Korda.Orm.Sql.PostgresType",
-      "Renderer": "Korda.Orm.PostgresTypeDeclaration.Value",
-      "AvailabilityId": "default",
-      "ValidatorIds": [
-        "nested.closed-declaration"
-      ],
-      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
-      "Upstream": "org.jooq.postgres.extensions.types.Hstore",
-      "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
-          "MethodName": "Value",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "!0",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
-          "MethodName": "Value",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "Korda.Orm.Param`1<!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "PostgresType",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "family",
-              "Type": "Korda.Orm.PostgresTypeFamily",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "name",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "codecId",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "snapshot",
-              "Type": "System.Func`2<!!0,!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "nullability",
-              "Type": "Korda.Orm.SqlNullability",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            },
-            {
-              "Name": "facets",
-              "Type": "Korda.Orm.TypeFacets",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            }
-          ],
-          "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>"
-        }
-      ],
-      "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
-      ]
-    },
-    {
-      "OperationId": "pg-type.inet",
-      "FamilyId": "N05",
-      "NodeKind": "Parameter",
-      "OrderedChildRoles": [
-        "qualified-name",
-        "declared-codec",
-        "captured-slot"
-      ],
-      "BuilderTransition": "Sql.PostgresType",
-      "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
-      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
-      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
-      "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "SemanticConstructor": "Korda.Orm.Sql.PostgresType",
-      "Renderer": "Korda.Orm.PostgresTypeDeclaration.Value",
-      "AvailabilityId": "default",
-      "ValidatorIds": [
-        "nested.closed-declaration"
-      ],
-      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
-      "Upstream": "org.jooq.postgres.extensions.types.Inet",
-      "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
-          "MethodName": "Value",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "!0",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
-          "MethodName": "Value",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "Korda.Orm.Param`1<!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "PostgresType",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "family",
-              "Type": "Korda.Orm.PostgresTypeFamily",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "name",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "codecId",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "snapshot",
-              "Type": "System.Func`2<!!0,!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "nullability",
-              "Type": "Korda.Orm.SqlNullability",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            },
-            {
-              "Name": "facets",
-              "Type": "Korda.Orm.TypeFacets",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            }
-          ],
-          "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>"
-        }
-      ],
-      "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
-      ]
-    },
-    {
-      "OperationId": "pg-type.ltree",
-      "FamilyId": "N05",
-      "NodeKind": "Parameter",
-      "OrderedChildRoles": [
-        "qualified-name",
-        "declared-codec",
-        "captured-slot"
-      ],
-      "BuilderTransition": "Sql.PostgresType",
-      "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
-      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
-      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
-      "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "SemanticConstructor": "Korda.Orm.Sql.PostgresType",
-      "Renderer": "Korda.Orm.PostgresTypeDeclaration.Value",
-      "AvailabilityId": "default",
-      "ValidatorIds": [
-        "nested.closed-declaration"
-      ],
-      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
-      "Upstream": "org.jooq.postgres.extensions.types.Ltree",
-      "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
-          "MethodName": "Value",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "!0",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
-          "MethodName": "Value",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "Korda.Orm.Param`1<!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "PostgresType",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "family",
-              "Type": "Korda.Orm.PostgresTypeFamily",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "name",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "codecId",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "snapshot",
-              "Type": "System.Func`2<!!0,!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "nullability",
-              "Type": "Korda.Orm.SqlNullability",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            },
-            {
-              "Name": "facets",
-              "Type": "Korda.Orm.TypeFacets",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            }
-          ],
-          "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>"
-        }
-      ],
-      "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
-      ]
-    },
-    {
-      "OperationId": "pg-type.range",
-      "FamilyId": "N05",
-      "NodeKind": "Parameter",
-      "OrderedChildRoles": [
-        "qualified-name",
-        "declared-codec",
-        "captured-slot"
-      ],
-      "BuilderTransition": "Sql.PostgresType",
-      "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
-      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
-      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
-      "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
-      "SemanticConstructor": "Korda.Orm.Sql.PostgresType",
-      "Renderer": "Korda.Orm.PostgresTypeDeclaration.Value",
-      "AvailabilityId": "default",
-      "ValidatorIds": [
-        "nested.closed-declaration"
-      ],
-      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
-      "Upstream": "org.jooq.postgres.extensions.types.Range",
-      "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
-          "MethodName": "Value",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "!0",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
-          "MethodName": "Value",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "Korda.Orm.Param`1<!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!0>"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -936,6 +245,372 @@
             }
           ],
           "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "pg-type.domain",
+      "FamilyId": "N05",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "qualified-name",
+        "declared-codec",
+        "captured-slot"
+      ],
+      "BuilderTransition": "Check an explicit parameter against the closed declaration or snapshot a CLR value into a new typed parameter.",
+      "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
+      "SemanticConstructor": "Korda.Orm.ExpressionOperand.Capture | Korda.Orm.ExpressionOperand.Parameter",
+      "Renderer": "Korda.Orm.ISqlWriter.NextParameter",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Domain",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "pg-type.enum",
+      "FamilyId": "N05",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "qualified-name",
+        "declared-codec",
+        "captured-slot"
+      ],
+      "BuilderTransition": "Check an explicit parameter against the closed declaration or snapshot a CLR value into a new typed parameter.",
+      "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
+      "SemanticConstructor": "Korda.Orm.ExpressionOperand.Capture | Korda.Orm.ExpressionOperand.Parameter",
+      "Renderer": "Korda.Orm.ISqlWriter.NextParameter",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.EnumType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "pg-type.hstore",
+      "FamilyId": "N05",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "qualified-name",
+        "declared-codec",
+        "captured-slot"
+      ],
+      "BuilderTransition": "Check an explicit parameter against the closed declaration or snapshot a CLR value into a new typed parameter.",
+      "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
+      "SemanticConstructor": "Korda.Orm.ExpressionOperand.Capture | Korda.Orm.ExpressionOperand.Parameter",
+      "Renderer": "Korda.Orm.ISqlWriter.NextParameter",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.postgres.extensions.types.Hstore",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "pg-type.inet",
+      "FamilyId": "N05",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "qualified-name",
+        "declared-codec",
+        "captured-slot"
+      ],
+      "BuilderTransition": "Check an explicit parameter against the closed declaration or snapshot a CLR value into a new typed parameter.",
+      "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
+      "SemanticConstructor": "Korda.Orm.ExpressionOperand.Capture | Korda.Orm.ExpressionOperand.Parameter",
+      "Renderer": "Korda.Orm.ISqlWriter.NextParameter",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.postgres.extensions.types.Inet",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "pg-type.ltree",
+      "FamilyId": "N05",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "qualified-name",
+        "declared-codec",
+        "captured-slot"
+      ],
+      "BuilderTransition": "Check an explicit parameter against the closed declaration or snapshot a CLR value into a new typed parameter.",
+      "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
+      "SemanticConstructor": "Korda.Orm.ExpressionOperand.Capture | Korda.Orm.ExpressionOperand.Parameter",
+      "Renderer": "Korda.Orm.ISqlWriter.NextParameter",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.postgres.extensions.types.Ltree",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "pg-type.range",
+      "FamilyId": "N05",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "qualified-name",
+        "declared-codec",
+        "captured-slot"
+      ],
+      "BuilderTransition": "Check an explicit parameter against the closed declaration or snapshot a CLR value into a new typed parameter.",
+      "TypeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Require a closed schema/provider codec; preserve qualified SQL type and CLR carrier through bound parameters.",
+      "SemanticConstructor": "Korda.Orm.ExpressionOperand.Capture | Korda.Orm.ExpressionOperand.Parameter",
+      "Renderer": "Korda.Orm.ISqlWriter.NextParameter",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.postgres.extensions.types.Range",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+          "MethodName": "Value",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
       "Fixtures": [

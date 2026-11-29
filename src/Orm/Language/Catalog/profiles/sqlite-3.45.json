@@ -5440,8 +5440,34 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "composite.construct.read-field",
+      "AvailabilityId": "composite.construct.read-field",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "composite.hierarchy",
       "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "composite.hierarchy.flags",
+      "AvailabilityId": "composite.hierarchy.flags",
       "State": "Native",
       "ValidatorIds": [
         "nested.closed-declaration"
@@ -5468,6 +5494,45 @@
     {
       "OperationId": "composite.path",
       "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "composite.path.read-field",
+      "AvailabilityId": "composite.path.read-field",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "composite.path.read-path",
+      "AvailabilityId": "composite.path.read-path",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "composite.path.read-table",
+      "AvailabilityId": "composite.path.read-table",
       "State": "Native",
       "ValidatorIds": [
         "nested.closed-declaration"
@@ -12300,6 +12365,19 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "function.declaration-required",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "function.scalar.read-arguments",
+      "AvailabilityId": "function.scalar.read-arguments",
+      "State": "Native",
+      "ValidatorIds": [
+        "function.signature"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -29771,6 +29849,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "model.n01.tableasfield.read-field",
+      "AvailabilityId": "model.n01.tableasfield.read-field",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "model.n01.tableasfield.read-table",
       "AvailabilityId": "model.n01.tableasfield.read-table",
       "State": "Native",
@@ -34719,6 +34810,71 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "nested.json-table.column-declaration",
+      "AvailabilityId": "nested.json-table.column-declaration",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "nested.json-table.column-outcome",
+      "AvailabilityId": "nested.json-table.column-outcome",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "nested.json-table.column-path",
+      "AvailabilityId": "nested.json-table.column-path",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "nested.json-table.column-reference",
+      "AvailabilityId": "nested.json-table.column-reference",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "nested.json-table.ordinality",
+      "AvailabilityId": "nested.json-table.ordinality",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "nested.multiset",
       "AvailabilityId": "default",
       "State": "Emulated",
@@ -34810,6 +34966,71 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "nested.postgresql-type",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "nested.xml-table.column-declaration",
+      "AvailabilityId": "nested.xml-table.column-declaration",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "nested.xml-table.column-outcome",
+      "AvailabilityId": "nested.xml-table.column-outcome",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "nested.xml-table.column-path",
+      "AvailabilityId": "nested.xml-table.column-path",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "nested.xml-table.column-reference",
+      "AvailabilityId": "nested.xml-table.column-reference",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "nested.xml-table.ordinality",
+      "AvailabilityId": "nested.xml-table.ordinality",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -34998,6 +35219,19 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "nested.postgresql-type",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "pg-type.declaration",
+      "AvailabilityId": "pg-type.declaration",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -41759,6 +41993,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "subquery.compare.quantified",
+      "AvailabilityId": "subquery.compare.quantified",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "scope.lexical",
+        "sql.stability.duplicate"
+      ],
+      "LoweringRuleId": "quantifier.indicators",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "subquery.distinct-quantified",
       "AvailabilityId": "default",
       "State": "Emulated",
@@ -41775,6 +42023,20 @@
     {
       "OperationId": "subquery.membership",
       "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "subquery.shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "subquery.membership.records",
+      "AvailabilityId": "subquery.membership.records",
       "State": "Native",
       "ValidatorIds": [
         "scope.lexical",

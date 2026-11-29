@@ -270,8 +270,6 @@ Q03	relation.sample	table|size|method|unit|seed
 Q03	relation.with-ordinality	table-function|ordinality-column
 Q03	relation.rows-from	table-functions
 Q04	subquery.distinct-quantified	scalar-subject|quantifier|candidate-query
-Q04	subquery.compare	scalar-subquery|operator|value-or-quantified-query
-Q04	subquery.membership	single-value-query|candidate-query-or-records
 Q04	subquery.scalar	source-query
 Q04	subquery.range	subject-query|lower|upper
 Q05	cte.*	ordered CTE definitions|declared columns|body statement
@@ -411,3 +409,25 @@ M01	mutation.model-assignment.select mutation.model-assignment.targets mutation.
 M01	mutation.model-field.column-name	mutation field
 M01	mutation.model-select.aliases mutation.model-select.fields	mutation select
 M01	mutation.model-sort.direction mutation.model-sort.nulls	mutation sort
+E15	function.scalar.read-arguments	routine expression
+N01	model.n01.tableasfield.read-field	table row declaration
+N02	nested.json-table.column-declaration	column name|declared type|optional path
+N02	nested.json-table.column-outcome	column declaration|outcome policy|typed fallback
+N02	nested.json-table.column-path	column declaration|path
+N02	nested.json-table.column-reference	document table|column name|declared type
+N02	nested.json-table.ordinality	column name
+N03	nested.xml-table.column-declaration	column name|declared type|optional path
+N03	nested.xml-table.column-outcome	column declaration|outcome policy|typed fallback
+N03	nested.xml-table.column-path	column declaration|path
+N03	nested.xml-table.column-reference	document table|column name|declared type
+N03	nested.xml-table.ordinality	column name
+N04	composite.construct.read-field	declaration
+N04	composite.hierarchy.flags	declaration
+N04	composite.path.read-field	declaration
+N04	composite.path.read-path	declaration
+N04	composite.path.read-table	declaration
+N05	pg-type.declaration	type family|qualified name|closed carrier|snapshot|codec identity|range subtype
+Q04	subquery.compare	scalar subject|comparison operator|candidate value
+Q04	subquery.compare.quantified	scalar subject|comparison operator|quantifier|candidate query
+Q04	subquery.membership	scalar subject|candidate query|negation
+Q04	subquery.membership.records	scalar subject|ordered record cells|negation

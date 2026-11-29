@@ -7,9 +7,9 @@
       "FamilyId": "Q04",
       "NodeKind": "Compare",
       "OrderedChildRoles": [
-        "scalar-subquery",
-        "operator",
-        "value-or-quantified-query"
+        "scalar subject",
+        "comparison operator",
+        "candidate value"
       ],
       "BuilderTransition": "Korda.Orm.ExtendedRelationalOperations.Compare",
       "TypeRule": "Each scalar operand has degree one, an empty result is NULL, compared SQL types and conversion identifiers must agree.",
@@ -17,7 +17,7 @@
       "ConversionRule": "Preserve source SQL descriptor and conversion metadata.",
       "ScopeRule": "Outer references must resolve in the containing query. Window definitions are lexical to the owning SELECT.",
       "ResultShapeRule": "Require exactly one scalar member; empty results become typed NULL and SQLite additionally requires proof of at most one output row.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.CheckedCompare",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Compare",
       "Renderer": "Korda.Orm.SubqueryWriter.Scalar",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -110,36 +110,6 @@
             {
               "Name": "right",
               "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
-          "MethodName": "Compare",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.Query`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "operation",
-              "Type": "Korda.Orm.ComparisonKind",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "right",
-              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -321,6 +291,67 @@
       ]
     },
     {
+      "OperationId": "subquery.compare.quantified",
+      "FamilyId": "Q04",
+      "NodeKind": "QuantifiedComparison",
+      "OrderedChildRoles": [
+        "scalar subject",
+        "comparison operator",
+        "quantifier",
+        "candidate query"
+      ],
+      "BuilderTransition": "Validate the degree-one select and its ordered comparison, then reduce ANY or ALL over compatible candidates.",
+      "TypeRule": "Require one scalar column with compatible SQL type and conversion identity for each candidate.",
+      "NullRule": "An empty candidate set makes ANY false and ALL true. Ordinary comparisons preserve UNKNOWN; null-safe comparators test both nullable scalar operands explicitly.",
+      "ConversionRule": "Preserve source SQL descriptor and conversion metadata.",
+      "ScopeRule": "Resolve the subject and candidate expressions against the lexical relation scope of their query.",
+      "ResultShapeRule": "One SQL predicate over a scalar select and a one-column candidate relation.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.QuantifiedSubquery",
+      "Renderer": "Korda.Orm.QuantifiedComparisons.Lower",
+      "AvailabilityId": "subquery.compare.quantified",
+      "ValidatorIds": [
+        "scope.lexical",
+        "subquery.shape"
+      ],
+      "ValuePolicy": "Preserve typed query parameters, frozen record cells and their order through the active dialect writer.",
+      "Upstream": "org.jooq.impl.SelectImpl, org.jooq.impl.ScalarSubquery, org.jooq.impl.RowSubqueryCondition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
+          "MethodName": "Compare",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "left",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "operation",
+              "Type": "Korda.Orm.ComparisonKind",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "right",
+              "Type": "Korda.Orm.QuantifiedQuery`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Compounds/verify.py"
+      ]
+    },
+    {
       "OperationId": "subquery.distinct-quantified",
       "FamilyId": "Q04",
       "NodeKind": "QuantifiedComparison",
@@ -433,8 +464,9 @@
       "FamilyId": "Q04",
       "NodeKind": "Compare",
       "OrderedChildRoles": [
-        "single-value-query",
-        "candidate-query-or-records"
+        "scalar subject",
+        "candidate query",
+        "negation"
       ],
       "BuilderTransition": "SqlSemanticBuilder.InSubquery / ExtendedRelationalOperations.RecordMembership",
       "TypeRule": "Each scalar operand has degree one, an empty result is NULL, compared SQL types and conversion identifiers must agree.",
@@ -497,7 +529,39 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
-        },
+        }
+      ],
+      "Fixtures": [
+        "Q04-RECORD-CELL",
+        "Q04-MEMBERSHIP",
+        "Q04-EMPTY-LIST"
+      ]
+    },
+    {
+      "OperationId": "subquery.membership.records",
+      "FamilyId": "Q04",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "scalar subject",
+        "ordered record cells",
+        "negation"
+      ],
+      "BuilderTransition": "Snapshot each record cell after checking its degree, conversion and SQL carrier. An empty list requires no scalar evaluation.",
+      "TypeRule": "Require one scalar column with compatible SQL type and conversion identity for each candidate.",
+      "NullRule": "Empty IN is false and empty NOT IN is true. A nonempty list containing NULL propagates UNKNOWN in the absence of a match.",
+      "ConversionRule": "Preserve source SQL descriptor and conversion metadata.",
+      "ScopeRule": "Resolve the subject and candidate expressions against the lexical relation scope of their query.",
+      "ResultShapeRule": "One nullable membership predicate.",
+      "SemanticConstructor": "Korda.Orm.ExtendedRelationalOperations.RecordMembership",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
+      "AvailabilityId": "subquery.membership.records",
+      "ValidatorIds": [
+        "scope.lexical",
+        "subquery.shape"
+      ],
+      "ValuePolicy": "Preserve typed query parameters, frozen record cells and their order through the active dialect writer.",
+      "Upstream": "org.jooq.impl.SelectImpl.in/notIn: degree-one subquery and checked Record cells.",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.ExtendedRelationalOperations",
@@ -546,9 +610,7 @@
         }
       ],
       "Fixtures": [
-        "Q04-RECORD-CELL",
-        "Q04-MEMBERSHIP",
-        "Q04-EMPTY-LIST"
+        "tests/Orm/LanguageExpansion/Compounds/verify.py"
       ]
     },
     {
@@ -560,13 +622,13 @@
         "lower",
         "upper"
       ],
-      "BuilderTransition": "ExtendedRelationalOperations.Between / BetweenSymmetric / NotBetween / NotBetweenSymmetric and SelectBetweenStep.And",
+      "BuilderTransition": "Store the checked lower endpoint in the pending range and finish the predicate with its checked upper endpoint.",
       "TypeRule": "One orderable SQL cell per query or record, with matching carrier, conversion and compatible nullability.",
       "NullRule": "Each empty scalar result is NULL. Preserve three-valued inclusive bounds, reversal and negation.",
       "ConversionRule": "Preserve source SQL descriptor and conversion metadata.",
       "ScopeRule": "Scalar subqueries retain lexical scope and cardinality checks. MariaDB rejects outer references through a materialization boundary.",
       "ResultShapeRule": "Nullable scalar predicate.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Between",
+      "SemanticConstructor": "Korda.Orm.SelectBetweenStep`1..ctor | Korda.Orm.SelectBetweenStep`1.Finish",
       "Renderer": "Korda.Orm.SelectComparisonWriter.TryWrite",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -2053,7 +2115,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition compare(Comparator comparator, QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2093,7 +2155,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition eq(QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2243,7 +2305,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition equal(QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2393,7 +2455,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition ge(QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2543,7 +2605,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition greaterOrEqual(QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2693,7 +2755,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition greaterThan(QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2953,7 +3015,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition gt(QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2993,7 +3055,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition in(R... records)",
-      "OperationId": "subquery.membership",
+      "OperationId": "subquery.membership.records",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -3263,7 +3325,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition le(QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -3523,7 +3585,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition lessOrEqual(QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -3673,7 +3735,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition lessThan(QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -3753,7 +3815,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition lt(QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -3973,7 +4035,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition ne(QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4377,7 +4439,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition notEqual(QuantifiedSelect<? extends R> select)",
-      "OperationId": "subquery.compare",
+      "OperationId": "subquery.compare.quantified",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4560,7 +4622,7 @@
       "DeclaringType": "org.jooq.SelectCorrelatedSubqueryStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectCorrelatedSubqueryStep.java",
       "Signature": "Condition notIn(R... records)",
-      "OperationId": "subquery.membership",
+      "OperationId": "subquery.membership.records",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

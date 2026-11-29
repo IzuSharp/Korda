@@ -249,22 +249,6 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.RoutineModelOperations",
-          "MethodName": "GetFunctionArguments",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "Function",
           "GenericArity": 1,
@@ -405,6 +389,49 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "function.scalar.read-arguments",
+      "FamilyId": "E15",
+      "NodeKind": "NamedFunction",
+      "OrderedChildRoles": [
+        "routine expression"
+      ],
+      "BuilderTransition": "Inspect a declared scalar routine and return its immutable ordered operands. Each operand retains only the referenced frozen slots.",
+      "TypeRule": "Use the routine declaration and its ordered argument descriptors.",
+      "NullRule": "Preserve SQL NULL in the type of each recovered operand.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "The recovered expressions retain their original relation and variable identities.",
+      "ResultShapeRule": "An immutable ordered list of typed argument handles.",
+      "SemanticConstructor": "Korda.Orm.RoutineModelOperations.GetFunctionArguments",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "function.scalar.read-arguments",
+      "ValidatorIds": [
+        "function.signature"
+      ],
+      "ValuePolicy": "Snapshot order and retain only slots referenced by each returned expression.",
+      "Upstream": "org.jooq.impl.QOM.Function.$args",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RoutineModelOperations",
+          "MethodName": "GetFunctionArguments",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
       "Fixtures": [
@@ -1058,7 +1085,7 @@
       "DeclaringType": "org.jooq.impl.QOM.Function",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $args()",
-      "OperationId": "function.scalar",
+      "OperationId": "function.scalar.read-arguments",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

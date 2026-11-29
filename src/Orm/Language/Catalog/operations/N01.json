@@ -5399,6 +5399,41 @@
       ]
     },
     {
+      "OperationId": "model.n01.tableasfield.read-field",
+      "FamilyId": "N01",
+      "NodeKind": "NestedRow",
+      "OrderedChildRoles": [
+        "table row declaration"
+      ],
+      "BuilderTransition": "Read the stored typed field of the table-row expression.",
+      "TypeRule": "Return the closed field type from the stored constructor or path.",
+      "NullRule": "Keep the source expression’s declared nullability.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Keep the original relation identity and path.",
+      "ResultShapeRule": "One typed field handle.",
+      "SemanticConstructor": "Korda.Orm.SqlNestedTableField`1.get_Field",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n01.tableasfield.read-field",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Retain the field and its existing capture snapshot.",
+      "Upstream": "Korda SQL table row field accessor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlNestedTableField`1",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
       "OperationId": "model.n01.tableasfield.read-table",
       "FamilyId": "N01",
       "NodeKind": "NestedRow",

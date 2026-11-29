@@ -43,10 +43,13 @@ public sealed class SqlDocumentColumn<T> : SqlDocumentColumn
     private SqlDocumentColumn<T> Outcome(bool empty, DocumentOnOutcome kind, Field<T>? fallback)
     {
         if (Node.Ordinality) throw SqlSemanticBuilder.DocumentTableError("An ordinality column has no path outcome.");
+        if (kind == DocumentOnOutcome.Value) ArgumentNullException.ThrowIfNull(fallback);
         if (fallback is not null) SqlSemanticBuilder.RequireMatch(Type.Descriptor, fallback.TypeDescriptor, "DocumentTable.Default");
         var outcome = new DocumentOutcome(kind, fallback?.Node);
-        return new(Type, empty ? Node with { OnEmpty = outcome } : Node with { OnError = outcome },
-            fallback is null ? Captured : ParameterValues.MergeCaptured(Captured, fallback.Captured));
+        var other = empty ? Node.OnError : Node.OnEmpty;
+        var retained = other.DefaultValue is { } value ? ModelCaptures.From(Captured, [value]) : ParameterValues.Empty;
+        var captures = fallback is null ? retained : ParameterValues.MergeCaptured(retained, fallback.Captured);
+        return new(Type, empty ? Node with { OnEmpty = outcome } : Node with { OnError = outcome }, captures);
     }
 }
 

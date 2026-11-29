@@ -372,3 +372,32 @@ X01	SqlFragmentQuery	*	Korda.Orm.SqlFragmentWriter.WriteQuery
 X01	SqlFragmentStorage	*	Korda.Orm.SqlFragmentWriter.WriteComplete
 X01	SqlFragmentTable	*	Korda.Orm.SqlFragmentWriter.WriteTable
 X01	SqlPartList	*	Korda.Orm.SqlFragmentWriter.WriteParts
+E15	NamedFunction	function.scalar.read-arguments	none (static metadata)
+N01	NestedRow	model.n01.tableasfield.read-field	none (static metadata)
+N02	Column	nested.json-table.column-reference	none (static metadata)
+N02	DocumentTableColumn	nested.json-table.column-declaration	none (static metadata)
+N02	DocumentTableColumn	nested.json-table.column-outcome	none (static metadata)
+N02	DocumentTableColumn	nested.json-table.column-path	none (static metadata)
+N02	DocumentTableColumn	nested.json-table.ordinality	none (static metadata)
+N03	Column	nested.xml-table.column-reference	none (static metadata)
+N03	DocumentTableColumn	nested.xml-table.column-declaration	none (static metadata)
+N03	DocumentTableColumn	nested.xml-table.column-outcome	none (static metadata)
+N03	DocumentTableColumn	nested.xml-table.column-path	none (static metadata)
+N03	DocumentTableColumn	nested.xml-table.ordinality	none (static metadata)
+N04	Field	composite.construct.read-field	none (static metadata)
+N04	Field	composite.path.read-field	none (static metadata)
+N04	SqlCompositeDeclaration	composite.hierarchy.flags	none (static metadata)
+N04	SqlCompositeHierarchy	composite.hierarchy	none (static metadata)
+N04	SqlCompositeQualifier	composite.path.read-path	none (static metadata)
+N04	SqlCompositeQualifier	composite.path.read-table	none (static metadata)
+N05	Parameter	pg-type.cidr	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.citext	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.domain	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.enum	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.hstore	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.inet	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.ltree	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.range	Korda.Orm.ISqlWriter.NextParameter
+N05	PostgresTypeDeclaration	pg-type.declaration	none (static metadata)
+Q04	Predicate	subquery.membership.records	Korda.Orm.AtomSqlWriter.TryWrite
+Q04	QuantifiedComparison	subquery.compare.quantified	Korda.Orm.QuantifiedComparisons.Lower

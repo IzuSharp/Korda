@@ -18,7 +18,7 @@
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Bind a fresh relation with statically typed columns, explicit ordinality and SQL documentation path outcomes.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.DocumentTableSource",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.DocumentTableSource | Korda.Orm.SqlSemanticBuilder.DocumentPath",
       "Renderer": "Korda.Orm.DocumentTableWriter.Write",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -50,6 +50,184 @@
           ],
           "ReturnType": "Korda.Orm.DocumentTable"
         },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "path",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.XmlTablePath"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "path",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.XmlTablePath"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlTablePath",
+          "MethodName": "Passing",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlTablePath",
+          "MethodName": "Passing",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlTablePath",
+          "MethodName": "PassingByRef",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlTablePath",
+          "MethodName": "PassingByRef",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlTablePath",
+          "MethodName": "PassingByValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlTablePath",
+          "MethodName": "PassingByValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "nested.xml-table.column-declaration",
+      "FamilyId": "N03",
+      "NodeKind": "DocumentTableColumn",
+      "OrderedChildRoles": [
+        "column name",
+        "declared type",
+        "optional path"
+      ],
+      "BuilderTransition": "Construct a typed document column or a pending ordinality declaration. Preserve the checked name, SQL descriptor and explicit path.",
+      "TypeRule": "Use the requested closed SQL type or infer it from the supplied named field.",
+      "NullRule": "Copy the declared nullability; leave the two path outcome policies at their defaults.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Column names are local to the eventual document table.",
+      "ResultShapeRule": "One typed document column or a pending ordinality column.",
+      "SemanticConstructor": "Korda.Orm.SqlDocumentColumn`1..ctor | Korda.Orm.SqlOrdinalityColumn..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "nested.xml-table.column-declaration",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "ValuePolicy": "Paths and names are structural and the initial declaration has no value slots.",
+      "Upstream": "org.jooq.impl.XMLTable.accept",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -173,219 +351,36 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "ForOrdinality",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "name",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<System.Int64>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "XmlTable",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "path",
-              "Type": "Korda.Orm.Field`1<System.String>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.XmlTablePath"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "XmlTable",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "path",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.XmlTablePath"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlDocumentColumn`1",
-          "MethodName": "Path",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "path",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlOrdinalityColumn",
-          "MethodName": "ForOrdinality",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<System.Int64>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlTablePath",
-          "MethodName": "Passing",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "input",
-              "Type": "!!0",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "type",
-              "Type": "Korda.Orm.SqlType`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.DocumentTableSource"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlTablePath",
-          "MethodName": "Passing",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "input",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.DocumentTableSource"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlTablePath",
-          "MethodName": "PassingByRef",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "input",
-              "Type": "!!0",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "type",
-              "Type": "Korda.Orm.SqlType`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.DocumentTableSource"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlTablePath",
-          "MethodName": "PassingByRef",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "input",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.DocumentTableSource"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlTablePath",
-          "MethodName": "PassingByValue",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "input",
-              "Type": "!!0",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "type",
-              "Type": "Korda.Orm.SqlType`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.DocumentTableSource"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlTablePath",
-          "MethodName": "PassingByValue",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "input",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.DocumentTableSource"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.DocumentTable",
-          "MethodName": "Column",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "name",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "type",
-              "Type": "Korda.Orm.SqlType`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!!0>"
-        },
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "nested.xml-table.column-outcome",
+      "FamilyId": "N03",
+      "NodeKind": "DocumentTableColumn",
+      "OrderedChildRoles": [
+        "column declaration",
+        "outcome policy",
+        "typed fallback"
+      ],
+      "BuilderTransition": "Replace the selected empty or error outcome on an immutable column declaration. Validate fallback type and preserve input values used by the surviving outcomes.",
+      "TypeRule": "An explicit fallback must match the column’s complete SQL descriptor.",
+      "NullRule": "Keep absent, ERROR, NULL and typed DEFAULT policies distinct.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Evaluate a fallback in the scope of the enclosing document row source.",
+      "ResultShapeRule": "One new immutable typed column declaration.",
+      "SemanticConstructor": "Korda.Orm.SqlDocumentColumn`1.Outcome",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "nested.xml-table.column-outcome",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "ValuePolicy": "Prune the replaced fallback, retain the other outcome’s slots and merge the new frozen values.",
+      "Upstream": "org.jooq.impl.XMLTable.accept",
+      "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlDocumentColumn`1",
@@ -430,6 +425,153 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Nested/verify.py"
       ]
+    },
+    {
+      "OperationId": "nested.xml-table.column-path",
+      "FamilyId": "N03",
+      "NodeKind": "DocumentTableColumn",
+      "OrderedChildRoles": [
+        "column declaration",
+        "path"
+      ],
+      "BuilderTransition": "Return a new column declaration with a validated path, preserving its original type and default-value captures.",
+      "TypeRule": "Preserve the column descriptor and replace only the structural path.",
+      "NullRule": "Preserve both path-outcome policies and their typed fallbacks.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Evaluate the path relative to the eventual document row.",
+      "ResultShapeRule": "One new immutable typed column declaration.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.DocumentPath",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "nested.xml-table.column-path",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "ValuePolicy": "Validate and store the literal path with the column’s existing captures.",
+      "Upstream": "org.jooq.impl.XMLTable.accept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDocumentColumn`1",
+          "MethodName": "Path",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "path",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "nested.xml-table.column-reference",
+      "FamilyId": "N03",
+      "NodeKind": "Column",
+      "OrderedChildRoles": [
+        "document table",
+        "column name",
+        "declared type"
+      ],
+      "BuilderTransition": "Resolve a previously declared output column against the table shape, preserving its relation identity and SQL type.",
+      "TypeRule": "Resolve the column name to exactly one matching SQL descriptor.",
+      "NullRule": "Return the nullability of the declared output column.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Retain the document table’s relation identity in the projected reference.",
+      "ResultShapeRule": "One typed field handle.",
+      "SemanticConstructor": "Korda.Orm.ProjectedColumn.Create",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "nested.xml-table.column-reference",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "ValuePolicy": "A column reference has no value slot of its own.",
+      "Upstream": "org.jooq.impl.XMLTable.accept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DocumentTable",
+          "MethodName": "Column",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "nested.xml-table.ordinality",
+      "FamilyId": "N03",
+      "NodeKind": "DocumentTableColumn",
+      "OrderedChildRoles": [
+        "column name"
+      ],
+      "BuilderTransition": "Declare a non-null Int64 ordinality column. Its row position starts at one when a document table is evaluated.",
+      "TypeRule": "The ordinal has the canonical Int64 descriptor.",
+      "NullRule": "An ordinality column is non-null.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Bind the declared column name when the document table receives its relation identity.",
+      "ResultShapeRule": "One 1-based Int64 column declaration.",
+      "SemanticConstructor": "Korda.Orm.Sql.ForOrdinality",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "nested.xml-table.ordinality",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "ValuePolicy": "Store an identifier; the ordinal is produced by the row source.",
+      "Upstream": "org.jooq.impl.XMLTable.accept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForOrdinality",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOrdinalityColumn",
+          "MethodName": "ForOrdinality",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<System.Int64>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
     }
   ],
   "Signatures": [
@@ -438,7 +580,7 @@
       "DeclaringType": "org.jooq.XMLTableColumnForOrdinalityStep",
       "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnForOrdinalityStep.java",
       "Signature": "XMLTableColumnsStep forOrdinality()",
-      "OperationId": "nested.xml-table",
+      "OperationId": "nested.xml-table.ordinality",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -456,7 +598,7 @@
       "DeclaringType": "org.jooq.XMLTableColumnPathStep",
       "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnPathStep.java",
       "Signature": "XMLTableColumnsStep path(String path)",
-      "OperationId": "nested.xml-table",
+      "OperationId": "nested.xml-table.column-path",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -482,7 +624,7 @@
       "DeclaringType": "org.jooq.XMLTableColumnsFirstStep",
       "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
       "Signature": "XMLTableColumnForOrdinalityStep column(Name name)",
-      "OperationId": "nested.xml-table",
+      "OperationId": "nested.xml-table.column-declaration",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -508,7 +650,7 @@
       "DeclaringType": "org.jooq.XMLTableColumnsFirstStep",
       "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
       "Signature": "XMLTableColumnPathStep column(Name name, DataType<?> type)",
-      "OperationId": "nested.xml-table",
+      "OperationId": "nested.xml-table.column-declaration",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -541,7 +683,7 @@
       "DeclaringType": "org.jooq.XMLTableColumnsFirstStep",
       "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
       "Signature": "XMLTableColumnForOrdinalityStep column(String name)",
-      "OperationId": "nested.xml-table",
+      "OperationId": "nested.xml-table.column-declaration",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -567,7 +709,7 @@
       "DeclaringType": "org.jooq.XMLTableColumnsFirstStep",
       "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
       "Signature": "XMLTableColumnPathStep column(Field<?> name, DataType<?> type)",
-      "OperationId": "nested.xml-table",
+      "OperationId": "nested.xml-table.column-declaration",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -600,7 +742,7 @@
       "DeclaringType": "org.jooq.XMLTableColumnsFirstStep",
       "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
       "Signature": "XMLTableColumnPathStep column(String name, DataType<?> type)",
-      "OperationId": "nested.xml-table",
+      "OperationId": "nested.xml-table.column-declaration",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -640,7 +782,7 @@
       "DeclaringType": "org.jooq.XMLTableColumnsFirstStep",
       "File": "jOOQ/src/main/java/org/jooq/XMLTableColumnsFirstStep.java",
       "Signature": "XMLTableColumnPathStep column(Field<?> name)",
-      "OperationId": "nested.xml-table",
+      "OperationId": "nested.xml-table.column-declaration",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
