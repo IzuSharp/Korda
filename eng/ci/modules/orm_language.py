@@ -1,0 +1,137 @@
+"""Select executable SQL language fixtures from the changed family, renderer or fixture."""
+from functools import lru_cache
+import json
+from pathlib import PurePosixPath
+
+from catalog import git
+
+MODULE = "orm-language-expansion-tests"
+TESTS = "tests/Orm/LanguageExpansion/"
+CATALOG = "src/Orm/Language/Catalog/"
+EXTENDED = "src/Orm/Language/Extended/"
+RENDER = "src/Orm/Rendering/Expansion/"
+COMMANDS = {
+    "rows": ("verify_rows.py",), "atoms": ("verify_atoms.py",), "ddl": ("verify_ddl.py",),
+    "merge": ("verify_merge.py",), "update": ("verify_update_rows.py",), "scalar": ("Scalar/verify.py",),
+    "aggregates": ("verify_aggregates.py",), "grouping": ("verify_grouping.py",),
+    "documents": ("Documents/verify.py",), "templates": ("Templates/verify.py",), "nested": ("Nested/verify.py",),
+    "compounds": ("Compounds/verify.py",), "insert": ("Insert/verify.py",), "returning": ("verify_returning.py",),
+    "fetch": ("Fetch/verify.py",), "joins": ("Joins/verify.py",), "tables": ("Tables/verify.py",),
+    "operands": ("verify.py", "--operands-only"), "lowering": ("verify.py", "--lowerings", "--truth-tables"),
+    "api": ("verify.py", "--generated-api", "--all-families"),
+}
+FAMILIES = {
+    "A00": "operands", "A01": "atoms nested joins", "A02": "atoms", "A03": "atoms operands",
+    "A04": "atoms operands", "A05": "atoms rows compounds operands", "A06": "atoms operands",
+    "A07": "atoms operands", "Q01": "compounds fetch", "Q02": "joins", "Q03": "tables joins lowering",
+    "Q04": "compounds rows lowering", "Q05": "compounds", "Q06": "grouping",
+    "Q07": "aggregates grouping operands", "Q08": "compounds", "Q09": "fetch operands", "Q10": "fetch",
+    "E00": "aggregates operands", "E07": "aggregates", "E08": "aggregates", "E09": "aggregates documents",
+    "E10": "aggregates", "M01": "insert", "M02": "update", "M03": "update", "M04": "merge",
+    "M05": "returning", "M06": "returning", "X01": "templates merge", "X02": "", "X03": "", "X04": "", "X05": "",
+    **{f"D{i:02}": "ddl" for i in range(1, 10)}, **{f"R{i:02}": "ddl" for i in range(1, 4)},
+    **{f"E{i:02}": "scalar" for i in range(1, 7)}, **{f"E{i:02}": "documents" for i in range(11, 16)},
+    **{f"N{i:02}": "nested" for i in range(1, 6)},
+}
+TEST_DIRS = {key.lower(): key for key in COMMANDS}
+TEST_DIRS.update(updaterows="update", atomcompilecases="atoms", apimanifest="api")
+TEST_FILES = {PurePosixPath(argv[0]).name: name for name, argv in COMMANDS.items() if "/" not in argv[0] and argv[0] != "verify.py"}
+TEST_FILES.update({
+    "parameter_modes.py": "atoms", "control_profiles.py": "ddl", "LoweringTests.cs": "lowering",
+    "SourceInventory.java": "api", "upstream_audit.py": "api", "generated_api.py": "api",
+    "generated_api_checks.py": "api", "generate_capabilities.py": "api", "source_catalog.py": "api",
+})
+# A rule can span several independent callers of the same operation, e.g. table aliases in SELECT and JOIN.
+SOURCE_PREFIXES = {
+    "Scalar/": "scalar", "Documents/": "documents", "Nested/": "nested", "Relationships/": "nested",
+    "Metadata/": "nested", "Joins/": "joins tables", "Ctes/": "compounds", "Select/": "compounds fetch",
+    "Returning/": "returning", "Templates/": "templates", "Atoms/": "atoms operands",
+    "Model/Scalar": "scalar operands", "Model/Aggregate": "aggregates operands", "Model/Window": "aggregates operands",
+    "Model/": "operands atoms", "MutationModel/": "insert update merge", "Ddl": "ddl", "Sql.Ddl": "ddl",
+    "Control": "ddl", "Sql.Control": "ddl", "RoutineMetadata": "ddl", "ViewQuery": "ddl fetch",
+    "Compound": "compounds", "SelectComparison": "compounds", "SelectModifier": "compounds", "SelectNull": "compounds",
+    "Correlated": "compounds lowering", "QuantifiedComparisons": "compounds rows", "Cte": "compounds",
+    "Subquery": "compounds lowering", "Grouping": "grouping", "Fetch": "fetch", "QueryTail": "fetch update",
+    "LockModel": "fetch", "Seek": "fetch", "SelectRanges": "compounds fetch", "RankedSelections": "fetch",
+    "Insert": "insert", "Update": "update", "Delete": "update", "KeyedMerge": "merge", "Merge": "merge",
+    "Sql.Merge": "merge", "Mutation": "update insert merge returning", "Join": "joins", "MembershipJoins": "joins lowering",
+    "Table": "tables joins lowering", "SqlTable": "tables", "SqliteTable": "tables lowering",
+    "RecursiveSeries": "tables lowering", "RelationModifiers": "tables", "Physical": "tables update",
+    "Aggregate": "aggregates", "Sql.Aggregates": "aggregates", "OrderedMode": "aggregates", "Window": "aggregates operands",
+    "BitAggregate": "aggregates", "Regression": "aggregates", "CollectionAggregate": "aggregates",
+    "Row": "rows nested", "ExtendedRow": "rows nested", "SqlFragment": "templates", "Asterisk": "atoms joins",
+}
+
+
+@lru_cache(maxsize=128)
+def blob(entry):
+    return json.loads(git("cat-file", "blob", entry.split(b"\t", 1)[0].split()[-1].decode()))
+
+
+def records(document):
+    return {(row["OperationId"], row["AvailabilityId"]): row for row in document["Entries"]}
+
+
+def profile_families(path, entries, old_entries):
+    if not old_entries or path not in old_entries or path not in entries:
+        return None
+    old, new = (blob(tree[path]) for tree in (old_entries, entries))
+    if {k: v for k, v in old.items() if k != "Entries"} != {k: v for k, v in new.items() if k != "Entries"}:
+        return None
+    left, right = records(old), records(new)
+    changed = {key[0] for key in left.keys() | right.keys() if left.get(key) != right.get(key)}
+    families = set()
+    for tree in (entries, old_entries):
+        for family in FAMILIES:
+            if not changed:
+                return families
+            entry = tree.get(f"{CATALOG}operations/{family}.json")
+            if entry:
+                owned = {op["OperationId"] for op in blob(entry)["Operations"]} & changed
+                if owned:
+                    families.add(family)
+                    changed -= owned
+    return None if changed else families
+
+
+def family_suites(families):
+    if families is None or any(f not in FAMILIES for f in families):
+        return set(COMMANDS)
+    return {suite for f in families for suite in FAMILIES[f].split()}
+
+
+def select(paths, entries, old_entries):
+    """Return suite names with their actual impacting paths, or all suites for a shared contract."""
+    reasons = {}
+    paths = set(paths)
+    for path in sorted(paths):
+        suites = set(COMMANDS)
+        if path.startswith(TESTS):
+            relative = path[len(TESTS):]
+            named = TEST_DIRS.get(relative.split("/")[0].lower()) or TEST_FILES.get(relative)
+            if named:
+                suites = {named}
+        elif path.startswith(CATALOG + "operations/"):
+            suites = {"api"} | family_suites({PurePosixPath(path).stem})
+        elif path.startswith(CATALOG + "profiles/"):
+            suites = family_suites(profile_families(path, entries, old_entries))
+        elif path == CATALOG + "catalog.json" and old_entries and path in old_entries and path in entries:
+            old, new = (blob(tree[path]) for tree in (old_entries, entries))
+            # The catalogue-only module always checks every checksum, including an isolated tamper.
+            def manifest(d):
+                return ({k: v for k, v in d.items() if k != "Files"}, [f["Path"] for f in d["Files"]])
+            if manifest(old) == manifest(new):
+                suites = set()
+        elif path == EXTENDED + "ExpansionCatalog.cs":
+            # The catalogue-only module byte-compares this generated file against the canonical inputs.
+            suites = set()
+        elif path.startswith((EXTENDED, RENDER)):
+            relative = path.split("Extended/", 1)[1] if path.startswith(EXTENDED) else path[len(RENDER):]
+            matches = next((value for prefix, value in SOURCE_PREFIXES.items() if relative.startswith(prefix)), None)
+            if matches is not None:
+                suites = set(matches.split())
+                if path.startswith(EXTENDED):
+                    suites.add("api")
+        for suite in suites:
+            reasons.setdefault("orm.language." + suite, []).append(path)
+    return reasons
