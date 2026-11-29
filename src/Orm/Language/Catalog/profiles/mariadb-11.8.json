@@ -14028,7 +14028,111 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "document.path.explicit-options",
+      "ReasonId": "document.path.unverified-return-or-sequence",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "json-value.singular-path.bound-json-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "json-value.singular-path.correlated-default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.default-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "json-value.singular-path.scalar-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.nonliteral-default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.default",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -14041,7 +14145,111 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "document.path.explicit-options",
+      "ReasonId": "document.path.unverified-return-or-sequence",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "json-value.singular-path.bound-json-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "json-value.singular-path.correlated-default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.default-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "json-value.singular-path.scalar-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.nonliteral-default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.default",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -14080,7 +14288,124 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "document.path.explicit-options",
+      "ReasonId": "document.path.unverified-return-or-sequence",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "json-query.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "json-query.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "json-query.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "json-query.singular-path.json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.query",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "json-value.singular-path.scalar-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "maria.json-value.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "maria.json-value.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "maria.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -14093,7 +14418,124 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "document.path.explicit-options",
+      "ReasonId": "document.path.unverified-return-or-sequence",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "json-query.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "json-query.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "json-query.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "json-query.singular-path.json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.query",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "json-value.singular-path.scalar-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "maria.json-value.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "maria.json-value.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "maria.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -14651,6 +15093,58 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "json-query.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "json-query.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "json-query.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "json-query.singular-path.json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.query",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "document.json-remove",
       "AvailabilityId": "default",
       "State": "Native",
@@ -14699,6 +15193,97 @@
       "LoweringRuleId": "document.path.json-extract",
       "Phase": "Dialect",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "json-value.singular-path.correlated-default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.default-scope",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "json-value.singular-path.scalar-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.singular-path.text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.unchecked-numeric",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.maria.json-value.conversion-warning",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -14997,7 +15582,124 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "document.path.explicit-options",
+      "ReasonId": "document.path.unverified-return-or-sequence",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "json-query.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "json-query.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "json-query.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "json-query.singular-path.json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.query",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "json-value.singular-path.scalar-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "maria.json-value.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "maria.json-value.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "maria.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -15010,7 +15712,124 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "document.path.explicit-options",
+      "ReasonId": "document.path.unverified-return-or-sequence",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "json-query.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "json-query.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "json-query.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "json-query.singular-path.json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.query",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "json-value.singular-path.scalar-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "maria.json-value.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "maria.json-value.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "maria.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -15036,7 +15855,137 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "document.path.explicit-options",
+      "ReasonId": "document.path.unverified-return-or-sequence",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-query.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-query.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-query.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-query.singular-path.json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.query",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-value.singular-path.scalar-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "maria.json-value.multiple-or-unverified-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-cardinality",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "maria.json-value.other-result",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "maria.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "maria.json-value.singular-path.text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "maria.json-value.unchecked-numeric",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.maria.json-value.conversion-warning",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

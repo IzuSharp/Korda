@@ -39,9 +39,17 @@ internal static class JsonFunctionWriter
             SqliteJsonPathWriter.Write(node, writer);
             return;
         }
-        if (options && mysql && op == FunctionId.JsonValue)
+        var pathResult = node.Returning ?? node.ResultType;
+        if (options && mysql && op == FunctionId.JsonValue &&
+            pathResult != Sql.NullableJsonType.Descriptor && pathResult != SqlTypes.NullableText.Descriptor)
         {
             MySqlJsonValueWriter.Write(node, writer);
+            return;
+        }
+        if (options && (family == DatabaseFamily.MariaDb && op is FunctionId.JsonValue or FunctionId.JsonQuery ||
+                        mysql && op is FunctionId.JsonValue or FunctionId.JsonQuery))
+        {
+            MySqlDocumentPathWriter.Write(node, writer);
             return;
         }
         if (options && (!pg || op is not (FunctionId.JsonValue or FunctionId.JsonbValue or FunctionId.JsonQuery or FunctionId.JsonbQuery)))

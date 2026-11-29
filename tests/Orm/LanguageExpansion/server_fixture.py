@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 
-from Documents import maria_json, mysql_json_value
+from Documents import maria_json, mysql_document_paths, mysql_json_value
 from native_fixture import published
 from Scalar import server_checks
 
@@ -164,10 +164,12 @@ def main():
                 if not version.startswith("8.4.") or "MariaDB" in version:
                     raise ValueError(f"Expected MySQL 8.4, found {version}")
                 mysql_json_value.verify(client, directory, env)
+                mysql_document_paths.verify(client, args.family, directory, env)
                 return
             if not version.startswith("11.8.") or "MariaDB" not in version:
                 raise ValueError(f"Expected MariaDB 11.8, found {version}")
             maria_json.verify(client, run, directory, env)
+            mysql_document_paths.verify(client, args.family, directory, env)
             print(f"MariaDB {version} verified guarded JSON aggregation and its cardinality errors.", flush=True)
 
 

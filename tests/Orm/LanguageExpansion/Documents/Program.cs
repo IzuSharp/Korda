@@ -9,11 +9,13 @@ if (args is ["--mysql-json-value", var mysqlDirectory])
 {
     Directory.CreateDirectory(mysqlDirectory);
     MySqlJsonValueCases.Run(mysqlDirectory);
+    MySqlDocumentPathCases.Run(mysqlDirectory, DatabaseFamily.MySql);
     return;
 }
 if (args is ["--maria-json", var directory])
 {
     Directory.CreateDirectory(directory);
+    MySqlDocumentPathCases.Run(directory, DatabaseFamily.MariaDb);
     MariaJsonCases.Run(directory, new SqlProfile(DatabaseFamily.MariaDb, new(11,8), new(11,9),
         PlaceholderStyle.Named, ImmutableDictionary<string,string>.Empty));
     return;
@@ -81,6 +83,7 @@ JsonModelCases.Run(args[0], pg, sqlite);
 DocumentProfileCases.Run(args[0], pg);
 MySqlJsonValueCases.Run(args[0]);
 SqliteJsonPathCases.Run(args[0]);
+MySqlDocumentPathCases.Run(args[0], DatabaseFamily.MySql, DatabaseFamily.MariaDb);
 DocumentInspectionCases.Run(args[0]);
 Console.WriteLine("Native declared routine, SQL array and lexical lambda checks passed.");
 

@@ -6,6 +6,7 @@ import maria_json
 import ordered_json_arrays
 import mysql_json_value
 import sqlite_json_paths
+import mysql_document_paths
 import os
 import platform
 import shlex
@@ -105,11 +106,16 @@ def verify_mysql(client, family, version, directory):
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], text=True, check=True,
                               stdout=subprocess.PIPE, input=sql).stdout.rstrip("\n")
 
+    prepared_client = client
+    if run("SELECT DATABASE()") == "NULL":
+        databases = set(run("SHOW DATABASES").splitlines()) - {"information_schema", "mysql", "performance_schema", "sys"}
+        if not databases:
+            raise RuntimeError(f"{family} document fixture requires an accessible test database")
+        prepared_client = [*client, "--database=" + sorted(databases)[0]]
     if family == "mysql":
-        # Standalone clients may omit their default schema. The prepared metadata case needs a temporary table.
-        prepared_client = [*client, "--database=mysql"] if run("SELECT DATABASE()") == "NULL" else client
         mysql_json_value.verify(prepared_client, directory)
-    ordered_json_arrays.verify(client,family,directory)
+    ordered_json_arrays.verify(client, family, directory)
+    mysql_document_paths.verify(prepared_client, family, directory)
     label = "MySql" if family == "mysql" else "MariaDb"
     assert run((directory / (label + "-inspection.sql")).read_text()).split("\t") == ["17", "23", "<r/>", "29"]
     assert run("SELECT VERSION();").startswith(version)

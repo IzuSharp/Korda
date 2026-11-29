@@ -1,0 +1,150 @@
+using System.Globalization;
+
+namespace Korda.Orm;
+
+// jOOQ JSONQuery.accept uses the local MySQL/MariaDB JSON path dialect. With
+// explicit outcomes, JSON_TABLE retains the empty/error distinction instead of dropping it.
+internal static class MySqlDocumentPathWriter
+{
+    internal static void Write(JsonConstructionNode node, ISqlWriter writer)
+    {
+        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
+        var version = mysql ? new Version(8, 4) : new Version(11, 8);
+        if (writer.Profile.MinimumVersion < version ||
+            writer.Profile.MaximumExclusive > new Version(version.Major, version.Minor + 1))
+            throw Guard("version", "Unverified JSON_TABLE path profile.");
+
+        bool query = node.Operation == FunctionId.JsonQuery;
+        var type = node.Returning ?? node.ResultType;
+        bool scalarJson = !query && type == Sql.NullableJsonType.Descriptor;
+        if (!mysql && !query && type.Id.Value is "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64" or "uint64" or "float32" or "float64" or "decimal")
+            throw new KordaOrmException("KORM-DIALECT-001", "document.maria.json-value.conversion-warning",
+                "MariaDB JSON_TABLE issues conversion warnings with a substituted number instead of applying the declared ON ERROR policy.");
+        if (query && type != Sql.NullableJsonType.Descriptor || !query && !scalarJson && type != SqlTypes.NullableText.Descriptor)
+            throw Guard("returning", "This path requires nullable JSON for JSON_QUERY or nullable JSON/LONGTEXT for JSON_VALUE.");
+        if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
+            throw Guard("path-parameter", "JSON_TABLE requires a fixed path at preparation.");
+        if (!Singular(path.Value))
+            throw Guard("path-cardinality", "An array wildcard, range or unverified path may select a sequence.");
+        string sqlPath = path.Value.Replace("'", "''", StringComparison.Ordinal);
+        string empty = scalarJson ? ScalarPolicy(node.OnEmpty) : Outcome(node.OnEmpty, query, writer.Profile);
+        string error = scalarJson ? ScalarPolicy(node.OnError) : Outcome(node.OnError, query, writer.Profile);
+
+        writer.Write("(SELECT ");
+        if (scalarJson)
+        {
+            // The text probe distinguishes a scalar from an object/array without changing its
+            // JSON spelling. Each SQL fallback remains lazy in its own CASE branch.
+            writer.Write("CASE WHEN j.scalar_value IS NULL THEN CASE WHEN j.present=0 THEN ");
+            WriteFallback(node.OnEmpty, mysql, writer);
+            writer.Write(" WHEN JSON_TYPE(j.v) IN ('ARRAY','OBJECT') THEN ");
+            WriteFallback(node.OnError, mysql, writer);
+            writer.Write(" ELSE NULL END ELSE j.v END");
+        }
+        else if (!query)
+            writer.Write("j.v");
+        else
+        {
+            // MySQL maps a present JSON null to SQL NULL in JSON_TABLE. The independent
+            // EXISTS column distinguishes it from a missing item. An SQL NULL document
+            // yields no rows, so the enclosing scalar subquery also returns SQL NULL.
+            writer.Write("CASE WHEN j.present=0 THEN j.v ELSE ");
+            if (node.Wrapper == JsonWrapper.Unconditional) writer.Write("JSON_ARRAY(JSON_EXTRACT(j.v, '$'))");
+            else if (mysql) writer.Write("COALESCE(j.v, CAST('null' AS JSON))");
+            else writer.Write("j.v");
+            writer.Write(" END");
+        }
+        writer.Write(" FROM JSON_TABLE(");
+        if (mysql) writer.Write("CAST(");
+        writer.Visit(document, 0);
+        if (mysql) writer.Write(" AS JSON)");
+        writer.Write(", '$' COLUMNS(");
+        if (query || scalarJson) writer.Write("present INT EXISTS PATH '" + sqlPath + "', ");
+        if (scalarJson)
+            writer.Write("v JSON PATH '" + sqlPath + "' NULL ON EMPTY NULL ON ERROR, scalar_value LONGTEXT");
+        else writer.Write(query ? "v JSON" : "v LONGTEXT");
+        writer.Write(" PATH '" + sqlPath + "' " + empty + " ON EMPTY " + error + " ON ERROR)) AS j)");
+    }
+
+    private static string ScalarPolicy(DocumentOutcome outcome) => outcome.Policy switch
+    {
+        DocumentOnOutcome.Error => "ERROR",
+        DocumentOnOutcome.Value when outcome.DefaultValue is not (LiteralNode or ParameterNode) =>
+            throw Guard("default-scope", "A correlated or effectful fallback cannot be moved into the private JSON_TABLE projection."),
+        _ => "NULL"
+    };
+
+    private static void WriteFallback(DocumentOutcome outcome, bool mysql, ISqlWriter writer)
+    {
+        if (outcome.Policy != DocumentOnOutcome.Value) { writer.Write("NULL"); return; }
+        writer.Write(mysql ? "CAST(" : "JSON_EXTRACT(");
+        writer.Visit(outcome.DefaultValue!, 0);
+        writer.Write(mysql ? " AS JSON)" : ", '$')");
+    }
+
+    private static string Outcome(DocumentOutcome value, bool query, SqlProfile profile) => value.Policy switch
+    {
+        DocumentOnOutcome.Default or DocumentOnOutcome.Null => "NULL",
+        DocumentOnOutcome.Error => "ERROR",
+        DocumentOnOutcome.EmptyArray when query => "DEFAULT '[]'",
+        DocumentOnOutcome.EmptyObject when query => "DEFAULT '{}'",
+        DocumentOnOutcome.Value when !query && value.DefaultValue is LiteralNode { Value: TypedLiteral.TextValue text } &&
+            !text.Value.Contains('\0') && (!text.Value.Contains('\\') || profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") == "on")
+            => TextDefault(text.Value, profile),
+        _ => throw Guard("default", "JSON_TABLE requires a literal outcome assignable to the declared column type.")
+    };
+
+    private static string TextDefault(string value, SqlProfile profile)
+    {
+        if (profile.Family == DatabaseFamily.MySql)
+        {
+            value = "\"" + System.Text.Json.JsonEncodedText.Encode(value).ToString() + "\"";
+            if (value.Contains('\\') && profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
+                throw Guard("default", "An escaped JSON default requires the declared SQL mode.");
+        }
+        return "DEFAULT '" + value.Replace("'", "''", StringComparison.Ordinal) + "'";
+    }
+
+    // A root followed by simple member/index steps yields at most one item in
+    // the local path grammar. Conditional wrapping therefore leaves that item intact.
+    private static bool Singular(string path)
+    {
+        if (!path.StartsWith('$')) return false;
+        for (int i = 1; i < path.Length;)
+        {
+            char step = path[i++];
+            int start = i;
+            if (step == '.')
+            {
+                if (i < path.Length && path[i] == '"')
+                {
+                    i++;
+                    while (i < path.Length && path[i] != '"')
+                    {
+                        if (path[i] == '\\' || char.IsControl(path[i]) ||
+                            !System.Text.Rune.TryGetRuneAt(path, i, out var rune)) return false;
+                        i += rune.Utf16SequenceLength;
+                    }
+                    if (i == path.Length) return false;
+                    i++;
+                }
+                else
+                {
+                    if (i >= path.Length || !(char.IsAsciiLetter(path[i]) || path[i] == '_')) return false;
+                    while (i < path.Length && (char.IsAsciiLetterOrDigit(path[i]) || path[i] == '_')) i++;
+                }
+            }
+            else if (step == '[')
+            {
+                while (i < path.Length && char.IsAsciiDigit(path[i])) i++;
+                if (!int.TryParse(path.AsSpan(start, i - start), NumberStyles.None, CultureInfo.InvariantCulture, out _) ||
+                    (i - start > 1 && path[start] == '0') || i >= path.Length || path[i++] != ']') return false;
+            }
+            else return false;
+        }
+        return true;
+    }
+
+    private static KordaOrmException Guard(string role, string reason) =>
+        new("KORM-DIALECT-001", "document.json-table-path." + role, reason);
+}

@@ -10,8 +10,19 @@ internal static class MySqlJsonValueWriter
             throw Unsupported("document.mysql.json-value.version", "The supported MySQL JSON_VALUE profile is 8.4.");
 
         // A JSON null or SQL NULL can return SQL NULL even with ERROR on both exceptional outcomes.
-        if (node.Wrapper != JsonWrapper.Default || node.Returning != SqlTypes.NullableInt64.Descriptor)
-            throw Unsupported("document.mysql.json-value.returning", "The proven JSON_VALUE result is a nullable signed BIGINT.");
+        var type = node.Returning;
+        string result = type == SqlTypes.NullableInt64.Descriptor ? "SIGNED" :
+            type == SqlTypes.NullableUInt64.Descriptor ? "UNSIGNED" :
+            type == SqlTypes.NullableFloat64.Descriptor ? "DOUBLE" :
+            type?.Facets is { Precision: >= 1 and <= 28, Scale: not null, Domain: null, Length: null, ElementType: null } facets &&
+                type == (SqlTypes.NullableDecimal.Descriptor with { Facets = facets })
+                ? FormattableString.Invariant($"DECIMAL({facets.Precision},{facets.Scale})") :
+            throw (type?.Id.Value switch
+            {
+                "decimal" => Unsupported("document.mysql.json-value.decimal-facets", "Native DECIMAL needs an explicit precision up to 28 and scale to retain the CLR decimal domain."),
+                "date" or "time" or "timestamp" or "timestamptz" => Unsupported("document.mysql.json-value.temporal-domain", "Native temporal results can expose zero dates, negative or multi-day times, or omit a time-zone offset."),
+                _ => Unsupported("document.mysql.json-value.returning", "JSON_VALUE requires a proven nullable native result with its exact numeric facets.")
+            });
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
             throw Unsupported("document.mysql.json-value.path", "MySQL requires a literal JSON_VALUE path during statement preparation.");
 
@@ -21,25 +32,31 @@ internal static class MySqlJsonValueWriter
         if (path.Value.IndexOf((char)0) >= 0 || (!noBackslashEscapes && path.Value.Contains((char)92)))
             throw Unsupported("document.mysql.json-value.path-spelling", "This path requires the declared NO_BACKSLASH_ESCAPES mode.");
 
-        var onEmpty = Outcome(node.OnEmpty);
-        var onError = Outcome(node.OnError);
+        var onEmpty = Outcome(node.OnEmpty, result, type!);
+        var onError = Outcome(node.OnError, result, type!);
         // PREPARE otherwise infers a generic document marker that JSON_VALUE rejects.
         writer.Write("JSON_VALUE(CAST(");
         writer.Visit(document, 0);
-        writer.Write(" AS JSON), '" + path.Value.Replace("'", "''", StringComparison.Ordinal) + "' RETURNING SIGNED");
+        writer.Write(" AS JSON), '" + path.Value.Replace("'", "''", StringComparison.Ordinal) + "' RETURNING " + result);
         if (onEmpty.Length != 0) writer.Write(" " + onEmpty + " ON EMPTY");
         if (onError.Length != 0) writer.Write(" " + onError + " ON ERROR");
         writer.Write(")");
     }
 
-    private static string Outcome(DocumentOutcome outcome) => outcome.Policy switch
+    private static string Outcome(DocumentOutcome outcome, string result, SqlTypeDescriptor type) => outcome.Policy switch
     {
         DocumentOnOutcome.Default => "",
         DocumentOnOutcome.Null => "NULL",
         DocumentOnOutcome.Error => "ERROR",
-        DocumentOnOutcome.Value when outcome.DefaultValue is LiteralNode { Value: TypedLiteral.IntegerValue integer } =>
+        DocumentOnOutcome.Value when result == "SIGNED" && outcome.DefaultValue is LiteralNode { Value: TypedLiteral.IntegerValue integer } =>
             "DEFAULT '" + integer.Value.ToString(CultureInfo.InvariantCulture) + "'",
-        _ => throw Unsupported("document.mysql.json-value.default", "MySQL requires a fixed signed integer literal for this JSON_VALUE default.")
+        DocumentOnOutcome.Value when result == "UNSIGNED" && outcome.DefaultValue is LiteralNode { Value: TypedLiteral.UnsignedValue integer } =>
+            "DEFAULT '" + integer.Value.ToString(CultureInfo.InvariantCulture) + "'",
+        DocumentOnOutcome.Value when result == "DOUBLE" && outcome.DefaultValue is LiteralNode { Value: TypedLiteral.DoubleValue number } && double.IsFinite(number.Value) =>
+            "DEFAULT '" + number.Value.ToString("R", CultureInfo.InvariantCulture) + "'",
+        DocumentOnOutcome.Value when type.Id.Value == "decimal" && outcome.DefaultValue is LiteralNode { Value: TypedLiteral.DecimalValue number } =>
+            "DEFAULT '" + number.Value.ToString(CultureInfo.InvariantCulture) + "'",
+        _ => throw Unsupported("document.mysql.json-value.default", "MySQL requires a finite fixed literal of the declared JSON_VALUE return type.")
     };
 
     private static KordaOrmException Unsupported(string operation, string message) => new("KORM-DIALECT-001", operation, message);
