@@ -27,6 +27,91 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayAllMatchArray",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayAllMatchPredicate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "argument",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPredicateLambda`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayAllMatchArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayAllMatchPredicate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlPredicateLambda`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "ArrayAllMatch",
           "GenericArity": 2,
@@ -173,6 +258,91 @@
       "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
       "Upstream": "org.jooq.impl.DSL.arrayAnyMatch",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayAnyMatchArray",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayAnyMatchPredicate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "argument",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPredicateLambda`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayAnyMatchArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayAnyMatchPredicate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlPredicateLambda`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -322,6 +492,84 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayAppendAppend",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayAppendArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayAppendAppend",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayAppendArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "ArrayAppend",
           "GenericArity": 2,
@@ -469,6 +717,45 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetCardinalityArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithCardinalityArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "Cardinality",
           "GenericArity": 2,
@@ -540,6 +827,84 @@
       "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
       "Upstream": "org.jooq.impl.DSL.arrayConcat",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayConcatArray1",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayConcatArray2",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayConcatArray1",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayConcatArray2",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -809,6 +1174,45 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayElements",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayQuery",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "Array",
           "GenericArity": 2,
@@ -926,6 +1330,84 @@
       "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
       "Upstream": "org.jooq.impl.DSL.arrayContains",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayContainsArray",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayContainsValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayContainsArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayContainsValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -1088,6 +1570,117 @@
             },
             {
               "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "dimensions",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bounds",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayFill",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "dimensions",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bounds",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayFill",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "dimensions",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bounds",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayFill",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
               "Type": "Korda.Orm.Field`1<!!1>",
               "RefKind": "none",
               "Params": false,
@@ -1103,6 +1696,43 @@
             {
               "Name": "lowerBound",
               "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayFill",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "dimensions",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bounds",
+              "Type": "System.Int32[]",
               "RefKind": "none",
               "Params": false,
               "Optional": true
@@ -1138,6 +1768,91 @@
       "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
       "Upstream": "org.jooq.impl.DSL.arrayFilter",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayFilterArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayFilterPredicate",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "argument",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPredicateLambda`1<!!1>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayFilterArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayFilterPredicate",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlPredicateLambda`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -1287,6 +2002,123 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetStringToArrayDelimiter",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetStringToArrayNullString",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetStringToArrayString",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithStringToArrayDelimiter",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithStringToArrayNullString",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithStringToArrayString",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "StringToArray",
           "GenericArity": 1,
@@ -1301,6 +2133,80 @@
             {
               "Name": "text",
               "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "delimiter",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "nullString",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StringToArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "delimiter",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "nullString",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StringToArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -1416,6 +2322,84 @@
       "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
       "Upstream": "org.jooq.impl.DSL.arrayGet",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayGetArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayGetIndex",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayGetArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayGetIndex",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -1591,6 +2575,98 @@
       "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
       "Upstream": "org.jooq.impl.DSL.arrayMap",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayMapArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayMapMapper",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "argument",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlLambda`2<!!1,!!2>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayMapArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayMapMapper",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlLambda`2<!!1,!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -1769,6 +2845,91 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayNoneMatchArray",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayNoneMatchPredicate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "argument",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPredicateLambda`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayNoneMatchArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayNoneMatchPredicate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlPredicateLambda`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "ArrayNoneMatch",
           "GenericArity": 2,
@@ -1914,6 +3075,84 @@
       "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
       "Upstream": "org.jooq.impl.DSL.arrayOverlap",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayOverlapArray1",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayOverlapArray2",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayOverlapArray1",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayOverlapArray2",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -2063,6 +3302,84 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayPrependArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayPrependPrepend",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayPrependArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayPrependPrepend",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "ArrayPrepend",
           "GenericArity": 2,
@@ -2210,6 +3527,84 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayRemoveArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayRemoveRemove",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayRemoveArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayRemoveRemove",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "ArrayRemove",
           "GenericArity": 2,
@@ -2355,6 +3750,123 @@
       "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
       "Upstream": "org.jooq.impl.DSL.arrayReplace",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayReplaceArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayReplaceReplace",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayReplaceSearch",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayReplaceArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayReplaceReplace",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayReplaceSearch",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -2680,6 +4192,45 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayReverseArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayReverseArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "ArrayReverse",
           "GenericArity": 2,
@@ -2751,6 +4302,153 @@
       "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
       "Upstream": "org.jooq.impl.DSL.arrayToString",
       "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayToStringArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayToStringDelimiter",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayToStringNullString",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayToStringArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayToStringDelimiter",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayToStringNullString",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayToString",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "array",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "delimiter",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -2851,6 +4549,36 @@
               "RefKind": "none",
               "Params": false,
               "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayToString",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "array",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "delimiter",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.String>"
@@ -5356,8 +7084,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Array",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<T>> $elements()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.construct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayElements",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5366,8 +7111,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayAllMatch",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayAllMatch<T> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.all-match",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayAllMatchArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5376,8 +7145,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayAllMatch",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.all-match",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayAllMatchArray",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5386,8 +7172,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayAllMatch",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayAllMatch<T> $predicate(Lambda1<Field<T>, Condition> newPredicate)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.all-match",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayAllMatchPredicate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlPredicateLambda`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5396,8 +7206,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayAllMatch",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Lambda1<Field<T>, Condition> $predicate()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.all-match",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayAllMatchPredicate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "argument",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPredicateLambda`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5406,8 +7240,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayAnyMatch",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayAnyMatch<T> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.any-match",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayAnyMatchArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5416,8 +7274,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayAnyMatch",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.any-match",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayAnyMatchArray",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5426,8 +7301,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayAnyMatch",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayAnyMatch<T> $predicate(Lambda1<Field<T>, Condition> newPredicate)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.any-match",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayAnyMatchPredicate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlPredicateLambda`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5436,8 +7335,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayAnyMatch",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Lambda1<Field<T>, Condition> $predicate()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.any-match",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayAnyMatchPredicate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "argument",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPredicateLambda`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5446,8 +7369,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayAppend",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $append()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.append",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayAppendAppend",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5456,8 +7396,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayAppend",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayAppend<T> $append(Field<T> newAppend)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.append",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayAppendAppend",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5466,8 +7430,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayAppend",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayAppend<T> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.append",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayAppendArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5476,8 +7464,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayAppend",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.append",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayAppendArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5486,8 +7491,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayConcat",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayConcat<T> $array1(Field<T[]> newArray1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.concat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayConcatArray1",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5496,8 +7525,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayConcat",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array1()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.concat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayConcatArray1",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5506,8 +7552,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayConcat",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array2()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.concat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayConcatArray2",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5516,8 +7579,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayConcat",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayConcat<T> $array2(Field<T[]> newArray2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.concat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayConcatArray2",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5526,8 +7613,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayContains",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayContains<T> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.contains",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayContainsArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5536,8 +7647,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayContains",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.contains",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayContainsArray",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5546,8 +7674,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayContains",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayContains<T> $value(Field<T> newValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.contains",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayContainsValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5556,8 +7708,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayContains",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $value()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.contains",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayContainsValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5566,8 +7735,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayFilter",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayFilter<T> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.filter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayFilterArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5576,8 +7769,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayFilter",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.filter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayFilterArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5586,8 +7796,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayFilter",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Lambda1<Field<T>, Condition> $predicate()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.filter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayFilterPredicate",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "argument",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPredicateLambda`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5596,8 +7830,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayFilter",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayFilter<T> $predicate(Lambda1<Field<T>, Condition> newPredicate)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.filter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayFilterPredicate",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlPredicateLambda`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5606,8 +7864,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayGet",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayGet<T> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayGetArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5616,8 +7898,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayGet",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayGetArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5626,8 +7925,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayGet",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<Integer> $index()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayGetIndex",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5636,8 +7952,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayGet",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayGet<T> $index(Field<Integer> newIndex)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.get",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayGetIndex",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5646,8 +7986,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayMap",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayMap<T, U> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.map",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayMapArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5656,8 +8020,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayMap",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.map",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayMapArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5666,8 +8047,39 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayMap",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Lambda1<Field<T>, Field<U>> $mapper()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.map",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayMapMapper",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "argument",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlLambda`2<!!1,!!2>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5676,8 +8088,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayMap",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayMap<T, U> $mapper(Lambda1<Field<T>, Field<U>> newMapper)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.map",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayMapMapper",
+          "GenericArity": 3,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlLambda`2<!!1,!!2>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5686,8 +8122,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayNoneMatch",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayNoneMatch<T> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.none-match",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayNoneMatchArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5696,8 +8156,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayNoneMatch",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.none-match",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayNoneMatchArray",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5706,8 +8183,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayNoneMatch",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Lambda1<Field<T>, Condition> $predicate()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.none-match",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayNoneMatchPredicate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "argument",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPredicateLambda`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5716,8 +8217,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayNoneMatch",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayNoneMatch<T> $predicate(Lambda1<Field<T>, Condition> newPredicate)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.none-match",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayNoneMatchPredicate",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlPredicateLambda`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5726,8 +8251,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayOverlap",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array1()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.overlap",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayOverlapArray1",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5736,8 +8278,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayOverlap",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayOverlap<T> $array1(Field<T[]> newArray1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.overlap",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayOverlapArray1",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5746,8 +8312,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayOverlap",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array2()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.overlap",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayOverlapArray2",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5756,8 +8339,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayOverlap",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayOverlap<T> $array2(Field<T[]> newArray2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.overlap",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayOverlapArray2",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5766,8 +8373,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayPrepend",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayPrepend<T> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.prepend",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayPrependArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5776,8 +8407,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayPrepend",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.prepend",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayPrependArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5786,8 +8434,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayPrepend",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayPrepend<T> $prepend(Field<T> newPrepend)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.prepend",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayPrependPrepend",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5796,8 +8468,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayPrepend",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $prepend()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.prepend",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayPrependPrepend",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5806,8 +8495,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayQuery",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Select<? extends Record1<T>> $query()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.construct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayQuery",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5816,8 +8529,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayRemove",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.remove",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayRemoveArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5826,8 +8556,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayRemove",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayRemove<T> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.remove",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayRemoveArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5836,8 +8590,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayRemove",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $remove()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.remove",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayRemoveRemove",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5846,8 +8617,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayRemove",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayRemove<T> $remove(Field<T> newRemove)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.remove",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayRemoveRemove",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5856,8 +8651,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayReplace",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayReplace<T> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayReplaceArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5866,8 +8685,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayReplace",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayReplaceArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5876,8 +8712,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayReplace",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $replace()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayReplaceReplace",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5886,8 +8739,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayReplace",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayReplace<T> $replace(Field<T> newReplace)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayReplaceReplace",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5896,8 +8773,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayReplace",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $search()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayReplaceSearch",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5906,8 +8800,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayReplace",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayReplace<T> $search(Field<T> newSearch)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayReplaceSearch",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5916,8 +8834,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayReverse",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.reverse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayReverseArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5926,8 +8861,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayReverse",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayReverse<T> $array(Field<T[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.reverse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayReverseArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5936,8 +8895,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayToString",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayToString<T> $array(Field<? extends Object[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.to-string",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayToStringArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5946,8 +8929,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayToString",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<? extends Object[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.to-string",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayToStringArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5956,8 +8956,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayToString",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $delimiter()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.to-string",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayToStringDelimiter",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5966,8 +8983,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayToString",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayToString<T> $delimiter(Field<String> newDelimiter)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.to-string",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayToStringDelimiter",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5976,8 +9017,25 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayToString",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $nullString()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.to-string",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetArrayToStringNullString",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5986,8 +9044,32 @@
       "DeclaringType": "org.jooq.impl.QOM.ArrayToString",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "ArrayToString<T> $nullString(Field<String> newNullString)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.to-string",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithArrayToStringNullString",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -5996,8 +9078,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Cardinality",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<? extends Object[]> $array()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.cardinality",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetCardinalityArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6006,8 +9105,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Cardinality",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Cardinality $array(Field<? extends Object[]> newArray)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.cardinality",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithCardinalityArray",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6016,8 +9139,32 @@
       "DeclaringType": "org.jooq.impl.QOM.StringToArray",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "StringToArray $delimiter(Field<String> newDelimiter)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.from-string",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithStringToArrayDelimiter",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6026,8 +9173,25 @@
       "DeclaringType": "org.jooq.impl.QOM.StringToArray",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $delimiter()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.from-string",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetStringToArrayDelimiter",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6036,8 +9200,25 @@
       "DeclaringType": "org.jooq.impl.QOM.StringToArray",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $nullString()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.from-string",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetStringToArrayNullString",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6046,8 +9227,32 @@
       "DeclaringType": "org.jooq.impl.QOM.StringToArray",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "StringToArray $nullString(Field<String> newNullString)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.from-string",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithStringToArrayNullString",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6056,8 +9261,25 @@
       "DeclaringType": "org.jooq.impl.QOM.StringToArray",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $string()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.from-string",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "GetStringToArrayString",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6066,8 +9288,32 @@
       "DeclaringType": "org.jooq.impl.QOM.StringToArray",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "StringToArray $string(Field<String> newString)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "array.from-string",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ArrayModelOperations",
+          "MethodName": "WithStringToArrayString",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -6397,8 +9643,47 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "<T> Field<T[]> arrayFill(Field<T> value, Integer[] dimensions, Integer[] bounds)",
       "OperationId": "array.fill",
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayFill",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "dimensions",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bounds",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "The approved CLR array is rank one. Captured size/bounds vectors and SQL constructors with proven cardinality one retain PostgreSQL subscript semantics. Arbitrary rank or unknown vector cardinality requires a separately declared codec or validation rule."
     },
     {
       "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.6d52b4f52493bdfd0c8797d3",
@@ -6406,8 +9691,47 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "<T> Field<T[]> arrayFill(Field<T> value, Integer[] dimensions)",
       "OperationId": "array.fill",
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayFill",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "dimensions",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bounds",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "The approved CLR array is rank one. Captured size/bounds vectors and SQL constructors with proven cardinality one retain PostgreSQL subscript semantics. Arbitrary rank or unknown vector cardinality requires a separately declared codec or validation rule."
     },
     {
       "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.7d54a02cfe2e056b483e37f2",
@@ -6415,8 +9739,47 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "<T> Field<T[]> arrayFill(T value, Field<Integer[]> dimensions)",
       "OperationId": "array.fill",
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayFill",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "dimensions",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bounds",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "The approved CLR array is rank one. Captured size/bounds vectors and SQL constructors with proven cardinality one retain PostgreSQL subscript semantics. Arbitrary rank or unknown vector cardinality requires a separately declared codec or validation rule."
     },
     {
       "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.990750a7f2b4b03347286971",
@@ -6424,8 +9787,47 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "<T> Field<T[]> arrayFill(T value, Integer[] dimensions)",
       "OperationId": "array.fill",
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayFill",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "dimensions",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bounds",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "The approved CLR array is rank one. Captured size/bounds vectors and SQL constructors with proven cardinality one retain PostgreSQL subscript semantics. Arbitrary rank or unknown vector cardinality requires a separately declared codec or validation rule."
     },
     {
       "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.b584d9e21b4f47a689e4bb52",
@@ -6433,8 +9835,47 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "<T> Field<T[]> arrayFill(Field<T> value, Field<Integer[]> dimensions, Field<Integer[]> bounds)",
       "OperationId": "array.fill",
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayFill",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "dimensions",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bounds",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "The approved CLR array is rank one. Captured size/bounds vectors and SQL constructors with proven cardinality one retain PostgreSQL subscript semantics. Arbitrary rank or unknown vector cardinality requires a separately declared codec or validation rule."
     },
     {
       "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.c6dc1146669d29163f5fd33c",
@@ -6442,8 +9883,47 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "<T> Field<T[]> arrayFill(T value, Integer[] dimensions, Integer[] bounds)",
       "OperationId": "array.fill",
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayFill",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "dimensions",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bounds",
+              "Type": "System.Int32[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "The approved CLR array is rank one. Captured size/bounds vectors and SQL constructors with proven cardinality one retain PostgreSQL subscript semantics. Arbitrary rank or unknown vector cardinality requires a separately declared codec or validation rule."
     },
     {
       "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.dd80e6a4805b98edd9212952",
@@ -6451,8 +9931,47 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "<T> Field<T[]> arrayFill(T value, Field<Integer[]> dimensions, Field<Integer[]> bounds)",
       "OperationId": "array.fill",
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayFill",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "dimensions",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bounds",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "The approved CLR array is rank one. Captured size/bounds vectors and SQL constructors with proven cardinality one retain PostgreSQL subscript semantics. Arbitrary rank or unknown vector cardinality requires a separately declared codec or validation rule."
     },
     {
       "Id": "org.jooq.util.postgres.PostgresDSL.arrayFill.fb690da3e4f887cc5d9eb708",
@@ -6460,8 +9979,47 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "<T> Field<T[]> arrayFill(Field<T> value, Field<Integer[]> dimensions)",
       "OperationId": "array.fill",
-      "CSharpMethods": [],
-      "Disposition": "required-planned"
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayFill",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "dimensions",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "bounds",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.SqlArray`1<System.Int32>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "The approved CLR array is rank one. Captured size/bounds vectors and SQL constructors with proven cardinality one retain PostgreSQL subscript semantics. Arbitrary rank or unknown vector cardinality requires a separately declared codec or validation rule."
     },
     {
       "Id": "org.jooq.util.postgres.PostgresDSL.arrayLength.ba2fba2b6cf17fd2506f2a21",
@@ -7203,7 +10761,38 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "Field<String> arrayToString(Object[] array, Field<String> delimiter)",
       "OperationId": "array.to-string",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayToString",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "array",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "delimiter",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7252,7 +10841,38 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "Field<String> arrayToString(Field<? extends Object[]> array, String delimiter)",
       "OperationId": "array.to-string",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ArrayToString",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "array",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "delimiter",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7355,7 +10975,45 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "Field<String[]> stringToArray(String string, Field<String> delimiter, Field<String> nullString)",
       "OperationId": "array.from-string",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StringToArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "delimiter",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "nullString",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7364,7 +11022,45 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "Field<String[]> stringToArray(String string, Field<String> delimiter)",
       "OperationId": "array.from-string",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StringToArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "delimiter",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "nullString",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7420,7 +11116,45 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "Field<String[]> stringToArray(Field<String> string, String delimiter)",
       "OperationId": "array.from-string",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StringToArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "delimiter",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "nullString",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7429,7 +11163,45 @@
       "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
       "Signature": "Field<String[]> stringToArray(Field<String> string, String delimiter, String nullString)",
       "OperationId": "array.from-string",
-      "CSharpMethods": [],
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StringToArray",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "delimiter",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "nullString",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

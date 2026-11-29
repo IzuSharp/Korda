@@ -41,6 +41,8 @@ def verify_postgres(psql, directory):
     assert aggregated == [[1], [], '<r id="1">&lt;&amp;</r><r id="1">&lt;&amp;</r>'], aggregated
     xml = json.loads(run((directory / "postgres-xml-model.sql").read_text()))
     assert xml == ['<r id="12">12</r>', '<?target 12?>', True, True, '12', '<text>new</text>'], xml
+    arrays = json.loads(run((directory / "postgres-array-model.sql").read_text()))
+    assert arrays == ['[-1:0]', 1, ['x', None, 'y'], [2, 1, 2], False], arrays
     print("PostgreSQL 18 verified document null policies, wrapping, XML escaping/passing, ordered aggregates and arrays.")
 
 
