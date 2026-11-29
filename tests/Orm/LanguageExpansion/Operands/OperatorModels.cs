@@ -38,6 +38,29 @@ internal static class OperatorModels
             throw new InvalidOperationException("An incorrect closed operand type was accepted.");
         }
         catch (KordaOrmException e) when (e.Code == "KORM-TYPE-003") { }
+        var source = Table.Define(Sql.Name("sampled"));
+        var five = source.TableSample(50L).GetSampleOperator(SqlTypes.Int64, SqlTypes.Int32);
+        if (five.GetArguments().Length != 5 || five.GetArg3() is not null || five.GetArg5() is not null ||
+            five.WithArg5(Sql.Literal(7)).GetSeed()!.AsField(SqlTypes.Int32).Node != Sql.Literal(7).Node)
+            throw new InvalidOperationException("The sample tuple lost an optional position.");
+
+        var doc = Sql.JsonObject(Sql.Literal(2).As("x"));
+        var docPath = Sql.Literal("$.missing", SqlTypes.Text);
+        var query = Sql.JsonQuery(doc, docPath);
+        var six = query.GetJsonQueryOperator(query.Type, doc.Type, SqlTypes.Text);
+        if (six.GetArguments().Length != 6 || six.WithArg4(JsonPathOutcome.EmptyArray).GetJsonOnEmpty() != JsonPathOutcome.EmptyArray ||
+            six.GetArg6() is not null)
+            throw new InvalidOperationException("The JSON query constructor mixed its empty, error or RETURNING operands.");
+        var originalValue = Sql.JsonValue(doc, docPath);
+        var value = originalValue.Returning(SqlTypes.Int32).DefaultOnEmpty(Sql.Literal(8));
+        var eight = value.GetJsonValueOperator(originalValue.Type, doc.Type, SqlTypes.Text);
+        var args = (eight.GetArg1(), eight.GetArg2(), eight.GetArg3(), JsonPathOutcome.Null, JsonPathOutcome.Value,
+            (Field<int>?)null, Sql.Value(12, SqlTypes.Int32), eight.GetArg8());
+        var changed = eight.GetConstructor()(args);
+        if (eight.GetArguments().Length != 8 || changed.GetJsonOnEmptyDefault() is not null ||
+            changed.GetJsonOnErrorDefault()!.AsField(SqlTypes.Int32).Node != args.Item7.Node ||
+            changed.GetJsonOnError() != JsonPathOutcome.Value || changed.GetJsonReturning() != SqlTypes.Int32.Descriptor)
+            throw new InvalidOperationException("JSON_VALUE did not change its policy and fallback atomically.");
         var compare = (CompareNode)x.Gt(y).Converse().Node;
         var eq = (CompareNode)x.Eq(y).Converse().Node;
         var both = (JunctionNode)x.Gt(y).And(y.Gt(x)).Swap().Node;

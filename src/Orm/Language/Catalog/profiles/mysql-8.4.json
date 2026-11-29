@@ -18750,6 +18750,96 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "model.operator-arguments",
+      "AvailabilityId": "model.operator-arguments",
+      "State": "Native",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.operator-constructor",
+      "AvailabilityId": "model.operator-constructor",
+      "State": "Native",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.operator-converse",
+      "AvailabilityId": "model.operator-converse",
+      "State": "Native",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.operator-get",
+      "AvailabilityId": "model.operator-get",
+      "State": "Native",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.operator-replace",
+      "AvailabilityId": "model.operator-replace",
+      "State": "Native",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "model.operator-swap",
+      "AvailabilityId": "model.operator-swap",
+      "State": "Native",
+      "ValidatorIds": [
+        "operator.arity",
+        "operator.operand-type",
+        "operator.registered-constructor"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "model.scalar.datePartToKeyword",
       "AvailabilityId": "model.scalar.datePartToKeyword",
       "State": "Native",
