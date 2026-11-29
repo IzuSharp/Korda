@@ -18,7 +18,7 @@ public static partial class CompiledSqlReplay
         if (count.Type.Descriptor != SqlTypes.Int32.Descriptor) throw Diagnostics.Conflict();
         if (count.Value < 0) throw Diagnostics.Range("KORM-QUERY-001", nameof(count), "Pagination requires a nonnegative count.");
         var slot = new Param<int>(offset ? "offset" : "limit", count.Type);
-        return QueryOperations.Replace(query, SqlSemanticBuilder.Page(query.Node,
+        return QueryOrderModel.Rebuild(query, SqlSemanticBuilder.Page(query.Node,
             SqlSemanticBuilder.Parameter(slot.Id, slot.Type.Descriptor), offset), ParameterValues.FromCaptured(slot, count));
     }
 }

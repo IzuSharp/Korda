@@ -64,7 +64,7 @@ internal static class SeekLowering
                 SqlSemanticBuilder.RequireDuplicable(field, "seek.duplicate-key", profile);
                 SqlSemanticBuilder.RequireDuplicable(cursor, "seek.duplicate-key", profile);
                 bool after = seek.Direction == SeekDirection.After;
-                bool asc = sort[i].Direction == SortDirection.Ascending;
+                bool asc = sort[i].Direction != SortDirection.Descending;
                 bool first = sort[i].Nulls switch
                 {
                     NullOrder.First => true, NullOrder.Last => false,

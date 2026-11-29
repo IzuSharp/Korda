@@ -103,7 +103,7 @@ internal static class WindowSpecificationWriter
     private static void Sort(SortNode sort, bool boundedRange, ISqlWriter writer)
     {
         bool mysql = writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
-        bool ascending = sort.Direction == SortDirection.Ascending;
+        bool ascending = sort.Direction != SortDirection.Descending;
         if (mysql && sort.Nulls != NullOrder.Unspecified && (sort.Nulls == NullOrder.First) != ascending)
         {
             if (boundedRange) throw ExpansionSelect.Unsupported(writer.Profile, "window.range.null-order");
@@ -112,7 +112,7 @@ internal static class WindowSpecificationWriter
             writer.Write(sort.Nulls == NullOrder.First ? " IS NULL) DESC, " : " IS NULL) ASC, ");
         }
         writer.Visit(sort.Expression, 0);
-        writer.Write(ascending ? " ASC" : " DESC");
+        writer.Write(sort.Direction.SqlSuffix());
         if (!mysql && sort.Nulls != NullOrder.Unspecified)
             writer.Write(sort.Nulls == NullOrder.First ? " NULLS FIRST" : " NULLS LAST");
     }

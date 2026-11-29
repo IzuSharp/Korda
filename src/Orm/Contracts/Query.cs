@@ -23,6 +23,8 @@ public enum SortDirection
     Ascending,
     /// <summary>The descending option.</summary>
     Descending,
+    /// <summary>Omit the direction keyword and use the SQL default.</summary>
+    Default,
 }
 /// <summary>The position of NULLs in an ordered result.</summary>
 public enum NullOrder

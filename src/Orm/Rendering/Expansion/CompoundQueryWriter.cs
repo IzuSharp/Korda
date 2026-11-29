@@ -56,7 +56,7 @@ internal static class CompoundQueryWriter
                 writer.Write("(" + name + " IS NULL)" + (key.Nulls == NullOrder.First ? " DESC, " : " ASC, "));
             }
             writer.Write(name);
-            writer.Write(key.Direction == SortDirection.Descending ? " DESC" : " ASC");
+            writer.Write(key.Direction.SqlSuffix());
             if (!mysql && key.Nulls != NullOrder.Unspecified)
                 writer.Write(key.Nulls == NullOrder.First ? " NULLS FIRST" : " NULLS LAST");
         }

@@ -268,7 +268,7 @@ internal static class AggregateSqlWriter
             if (i != 0) w.Write(", ");
             var field = fields[i];
             w.Visit(field.Expression, 0);
-            w.Write(field.Direction == SortDirection.Descending ? " DESC" : " ASC");
+            w.Write(field.Direction.SqlSuffix());
             if (field.Nulls != NullOrder.Unspecified) w.Write(field.Nulls == NullOrder.First ? " NULLS FIRST" : " NULLS LAST");
         }
     }
