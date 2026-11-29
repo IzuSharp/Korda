@@ -715,4 +715,37 @@ public static partial class Sql
     public static Field<DateTimeOffset?> InstantNullable(Field<DateTimeOffset?> value) =>
         ScalarFunctions.Create(FunctionId.Instant, SqlTypes.NullableTimestampTz,
             value);
+
+    /// <summary>Returns the database's transaction-stable wall time and UTC offset.</summary>
+    public static Field<SqlOffsetTime> CurrentOffsetTime() =>
+        ScalarFunctions.Create(FunctionId.CurrentOffsetTime, SqlTypes.OffsetTime);
+
+    /// <summary>Captures a date-less offset time at the default precision of six fractional digits.</summary>
+    public static Field<SqlOffsetTime> OffsetTime(SqlOffsetTime value) =>
+        OffsetTime(ExpressionOperand.Capture(value, SqlTypes.OffsetTime));
+
+    /// <summary>Parses an invariant clock with a mandatory numeric offset or Z and captures it.</summary>
+    public static Field<SqlOffsetTime> OffsetTime(string value) => OffsetTime(OffsetTimeOperand.Parse(value));
+
+    /// <summary>Preserves a timetz field's declared precision and frozen values.</summary>
+    public static Field<SqlOffsetTime> OffsetTime(Field<SqlOffsetTime> value)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        return ScalarFunctions.Create(FunctionId.OffsetTime, value.Type, value);
+    }
+
+    /// <summary>Captures a nullable offset time at the default precision of six fractional digits.</summary>
+    public static Field<SqlOffsetTime?> OffsetTimeNullable(SqlOffsetTime? value) =>
+        OffsetTimeNullable(ExpressionOperand.Capture(value, SqlTypes.NullableOffsetTime));
+
+    /// <summary>Parses a non-null invariant clock or captures SQL NULL.</summary>
+    public static Field<SqlOffsetTime?> OffsetTimeNullable(string? value) =>
+        OffsetTimeNullable(value is null ? (SqlOffsetTime?)null : OffsetTimeOperand.Parse(value));
+
+    /// <summary>Preserves the declared precision and SQL nullability of a timetz field.</summary>
+    public static Field<SqlOffsetTime?> OffsetTimeNullable(Field<SqlOffsetTime?> value)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        return ScalarFunctions.Create(FunctionId.OffsetTime, value.Type, value);
+    }
 }

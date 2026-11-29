@@ -31,6 +31,16 @@ internal static class TemporalScalarWriter
             case FunctionId.Now or FunctionId.CurrentTimestamp or FunctionId.CurrentLocalDateTime:
                 Text(postgres ? "LOCALTIMESTAMP" : "CURRENT_TIMESTAMP");
                 return true;
+            case FunctionId.OffsetTime or FunctionId.CurrentOffsetTime:
+                if (!postgres || writer.Profile.MinimumVersion.Major != 18 || node.ResultType.Facets.Precision > 6)
+                    throw OffsetTimeUnavailable(writer.Profile);
+                string operation = node.Function == FunctionId.OffsetTime ? "scalar.offsetTime" : "scalar.currentOffsetTime";
+                var row = writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(operation, operation);
+                if (row is not { State: SqlCapabilityState.Native } || !row.RequiredCodecIds.Contains("postgresql.timetz.exact.v1"))
+                    throw OffsetTimeUnavailable(writer.Profile);
+                if (node.Function == FunctionId.CurrentOffsetTime) Text("CURRENT_TIME");
+                else Argument();
+                return true;
             case FunctionId.CurrentInstant when postgres:
                 Text("CURRENT_TIMESTAMP");
                 return true;
@@ -114,4 +124,8 @@ internal static class TemporalScalarWriter
                 return false;
         }
     }
+
+    private static KordaOrmException OffsetTimeUnavailable(SqlProfile profile) =>
+        new("KORM-DIALECT-001", "OffsetTime", "The selected profile requires an exact PostgreSQL 18 timetz codec and precision at most six.")
+            { Profile = profile };
 }

@@ -45,6 +45,7 @@ def generate_consumer(root, target):
         "System.String": ("string", "Text", '"test"'),
         "System.Byte[]": ("byte[]", "Binary", "new byte[] { 0, 255 }"),
         "System.DateOnly": ("DateOnly", "Date", "new DateOnly(2024, 2, 29)"),
+        "Korda.Orm.SqlOffsetTime": ("SqlOffsetTime", "OffsetTime", "new SqlOffsetTime(1000, -1)"),
         "System.TimeOnly": ("TimeOnly", "Time", "new TimeOnly(12, 34, 56)"),
         "System.DateTime": ("DateTime", "Timestamp", "new DateTime(2024, 2, 29, 12, 34, 56)"),
         "System.DateTimeOffset": ("DateTimeOffset", "TimestampTz", "DateTimeOffset.UnixEpoch"),
@@ -80,6 +81,8 @@ def generate_consumer(root, target):
             for m in op["CSharpMethods"]:
                 nullable = m["MethodName"].endswith("Nullable")
                 parts = [argument(p["Type"], nullable) for p in m["Parameters"]]
+                if name == "OffsetTime" and m["Parameters"][0]["Type"] == "System.String":
+                    parts[0] = ('"01:02:03.123456+04:05:06"', "OffsetTime", False)
                 call = f"Sql.{m['MethodName']}(" + ", ".join(x[0] for x in parts) + ")"
                 roles = "".join("F" if x[2] else "V" for x in parts)
                 _, result, _ = argument(m["ReturnType"], nullable or op["NullRule"].startswith("Result may"))

@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 
 namespace Korda.Orm;
 
-internal enum ScalarType { Float64, Int32, Int64, Text, Binary, Date, Time, Timestamp, TimestampTz, Uuid }
+internal enum ScalarType { Float64, Int32, Int64, Text, Binary, Date, Time, Timestamp, TimestampTz, OffsetTime, Uuid }
 internal sealed record ScalarFunctionSignature(ScalarType Result, ImmutableArray<ScalarType> Inputs,
     int MinimumArguments, bool MayReturnNull, SqlVolatility Volatility);
 
@@ -148,6 +148,8 @@ internal static class ScalarFunctions
         [FunctionId.Timestamp] = new(ScalarType.Timestamp, [ScalarType.Timestamp], 1, false, SqlVolatility.Immutable),
         [FunctionId.LocalDateTime] = new(ScalarType.Timestamp, [ScalarType.Timestamp], 1, false, SqlVolatility.Immutable),
         [FunctionId.Instant] = new(ScalarType.TimestampTz, [ScalarType.TimestampTz], 1, false, SqlVolatility.Immutable),
+        [FunctionId.CurrentOffsetTime] = new(ScalarType.OffsetTime, [], 0, false, SqlVolatility.StablePerStatement),
+        [FunctionId.OffsetTime] = new(ScalarType.OffsetTime, [ScalarType.OffsetTime], 1, false, SqlVolatility.Immutable),
     }.ToFrozenDictionary();
 
     internal static ScalarFunctionSignature? Signature(FunctionId operation) => Signatures.GetValueOrDefault(operation);
@@ -186,6 +188,7 @@ internal static class ScalarFunctions
         ScalarType.Time => nullable ? SqlTypes.NullableTime.Descriptor : SqlTypes.Time.Descriptor,
         ScalarType.Timestamp => nullable ? SqlTypes.NullableTimestamp.Descriptor : SqlTypes.Timestamp.Descriptor,
         ScalarType.TimestampTz => nullable ? SqlTypes.NullableTimestampTz.Descriptor : SqlTypes.TimestampTz.Descriptor,
+        ScalarType.OffsetTime => nullable ? SqlTypes.NullableOffsetTime.Descriptor : SqlTypes.OffsetTime.Descriptor,
         ScalarType.Uuid => nullable ? SqlTypes.NullableUuid.Descriptor : SqlTypes.Uuid.Descriptor,
         _ => throw new ArgumentOutOfRangeException(nameof(type))
     };
@@ -212,6 +215,9 @@ internal static partial class SqlSemanticBuilder
         {
             var type = types[i];
             var expected = ScalarFunctions.Descriptor(spec.Inputs[i], type.Nullability == SqlNullability.Nullable);
+            if (operation == FunctionId.OffsetTime && (type.Id != expected.Id || type.ClrIdentity != expected.ClrIdentity ||
+                    type.Facets is not { Domain: null, ElementType: null, Scale: null, Length: null } || type.Facets.Precision > 9))
+                throw new KordaOrmException("KORM-TYPE-001", "OffsetTime", "The field requires the portable timetz identity and valid precision.");
             if (type.Id != expected.Id || type.ClrIdentity != expected.ClrIdentity || type.Nullability != expected.Nullability ||
                 type.Facets.Domain is not null || type.Facets.ElementType is not null)
                 throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "A scalar operand has an incompatible SQL type.")
@@ -221,7 +227,8 @@ internal static partial class SqlSemanticBuilder
         if (operation is FunctionId.Date or FunctionId.LocalDate or FunctionId.Time or FunctionId.LocalTime
                 or FunctionId.Timestamp or FunctionId.LocalDateTime or FunctionId.Instant && types[0] != result)
             throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "A temporal identity constructor must preserve its operand's exact descriptor.");
-        if (result != ScalarFunctions.Descriptor(spec.Result, nullable))
+        var expectedResult = operation == FunctionId.OffsetTime ? types[0] : ScalarFunctions.Descriptor(spec.Result, nullable);
+        if (result != expectedResult)
             throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "The declared result differs from the scalar function type rule.");
         if (operation is FunctionId.Shl or FunctionId.Shr or FunctionId.BitSet or FunctionId.BitGet && arguments[1] is LiteralNode { Value: TypedLiteral.IntegerValue { Value: < 0 or >= 32 } })
             throw Diagnostics.Range("KORM-QUERY-002", nameof(arguments), "A 32-bit shift requires an offset from 0 through 31.");
