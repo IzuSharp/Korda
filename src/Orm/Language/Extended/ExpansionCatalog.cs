@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "eddb7b6cb1bf359b9d00175ee8a658e0e137a7cf63fd6abe4fe08d768b90fa7e";
+    internal const string Hash = "0671475e014110aef18b6699e0727a9b440708528f0782eab02befb2e67cf57b";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -2060,6 +2060,8 @@ internal static class ExpansionCatalog
         new("query.lock", "wait.seconds", SqlCapabilityState.Unsupported,
             ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, "lock.wait.multiple-statements", [], CommandTransportRequirement.Any),
         new("query.lock", "wait.skip-locked", SqlCapabilityState.Native,
+            ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("query.lock-configuration", "default", SqlCapabilityState.Native,
             ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.offset", "default", SqlCapabilityState.Native,
             ["fetch.count", "fetch.order", "fetch.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -4744,6 +4746,8 @@ internal static class ExpansionCatalog
             ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, "lock.wait.multiple-statements", [], CommandTransportRequirement.Any),
         new("query.lock", "wait.skip-locked", SqlCapabilityState.Unsupported,
             ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, "lock.sqlite", [], CommandTransportRequirement.Any),
+        new("query.lock-configuration", "default", SqlCapabilityState.Native,
+            ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.offset", "default", SqlCapabilityState.Native,
             ["fetch.count", "fetch.order", "fetch.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.qualify", "default", SqlCapabilityState.Emulated,
@@ -7431,6 +7435,8 @@ internal static class ExpansionCatalog
         new("query.lock", "wait.seconds", SqlCapabilityState.Unsupported,
             ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, "lock.wait.multiple-statements", [], CommandTransportRequirement.Any),
         new("query.lock", "wait.skip-locked", SqlCapabilityState.Native,
+            ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("query.lock-configuration", "default", SqlCapabilityState.Native,
             ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.offset", "default", SqlCapabilityState.Native,
             ["fetch.count", "fetch.order", "fetch.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -10122,6 +10128,8 @@ internal static class ExpansionCatalog
         new("query.lock", "wait.seconds", SqlCapabilityState.Native,
             ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.lock", "wait.skip-locked", SqlCapabilityState.Native,
+            ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("query.lock-configuration", "default", SqlCapabilityState.Native,
             ["lock.local-table", "lock.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("query.offset", "default", SqlCapabilityState.Native,
             ["fetch.count", "fetch.order", "fetch.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),

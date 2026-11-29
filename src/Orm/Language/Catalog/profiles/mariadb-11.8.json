@@ -14049,6 +14049,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "query.lock-configuration",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "lock.local-table",
+        "lock.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "query.offset",
       "AvailabilityId": "default",
       "State": "Native",

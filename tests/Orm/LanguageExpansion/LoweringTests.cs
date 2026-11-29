@@ -54,6 +54,7 @@ static class LoweringTests
         WindowModels();
         WindowAndDistinct();
         JoinsAndLocks();
+        LockModel();
         ValuesAndJoins();
         TableFunctions();
         StarAndPaging();
@@ -77,6 +78,25 @@ static class LoweringTests
     }
 
     static SqlNode Before(SqlNode node, SqlProfile profile) => ExpansionLowering.BeforeDialect(node, profile, ExpansionCatalog.Describe(profile));
+
+    static void LockModel()
+    {
+        var source = Sql.Select(Id).From(Book);
+        var locked = source.Of(Book).NoWait().SetForShare(true);
+        var changed = locked.Of(new[] { Id, Price }.Cast<IField>()).SetForKeyShare(true);
+        var clause = ((SelectNode)changed.Node).LockClause!;
+        Expect(clause.Of.SequenceEqual([Book.Id]) && clause.Wait == LockWait.NoWait && clause.Strength == LockStrength.KeyShare,
+            "Replacing only lock targets or strength must preserve the other lock operands.");
+        Expect(((SelectNode)changed.SetForNoKeyUpdate(false).Node).LockClause is null &&
+            ((SelectNode)source.Of(Id).Node).LockClause?.Strength == LockStrength.Update &&
+            ((SelectNode)changed.Of().Node).LockClause!.Of.IsEmpty, "Lock enable/disable/default rules.");
+        Reject(() => locked.Of(AuthorTable), "KORM-QUERY-002");
+        Reject(() => locked.Of(Sql.Literal(1)), "KORM-QUERY-002");
+        var writer = new LockWriter(Pg);
+        ExpansionSqlWriter.WriteLock((SelectNode)changed.Node, writer);
+        Expect(writer.Text.Contains("FOR KEY SHARE", StringComparison.Ordinal) && writer.Text.EndsWith(" NOWAIT", StringComparison.Ordinal),
+            "The PostgreSQL lock did not retain the replacement strength and wait mode.");
+    }
 
     static void WindowModels()
     {
