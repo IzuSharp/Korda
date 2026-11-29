@@ -118,7 +118,7 @@ internal sealed record FunctionNode(FunctionId Function, ImmutableArray<SqlNode>
 internal sealed record CastNode(SqlNode Value, SqlTypeDescriptor ResultType,
     string? ConversionId) : SqlNode(NodeKind.Cast)
 {
-    internal bool ValuesIntegralType { get; init; }
+    internal bool ValuesParameterType { get; init; }
 }
 internal sealed record NullabilityNode(SqlNode Value, SqlTypeDescriptor ResultType,
     string? ConversionId) : SqlNode(NodeKind.Nullability);

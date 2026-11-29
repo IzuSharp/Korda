@@ -143,6 +143,34 @@ with tempfile.TemporaryDirectory(prefix="korda-tables-") as output:
             escaped = sql.replace("'", "''")
             return ("SET SESSION sql_mode=CONCAT_WS(',',@@sql_mode,'ANSI_QUOTES'); " + extra +
                     f"PREPARE q FROM '{escaped}'; SET {bindings}; EXECUTE q USING " + ",".join(variables) + ";")
+        if not postgres:
+            relation = (out / ("typed-values-" + family + ".sql")).read_text()
+            # The same prepared plan is rebound with NULL, empty text/bytes and both decimal endpoints.
+            projection = ("SELECT HEX(c1),CHARSET(c1),HEX(c2),CHARSET(c2),c3,c4,c5,c6 "
+                          f"FROM {relation} ORDER BY c1 IS NOT NULL")
+            null_row = "NULL\tutf8mb4\tNULL\tbinary\tNULL\tNULL\tNULL\tNULL"
+            largest = "79228162514264337593543950335"
+            smallest = "0." + "0" * 27 + "1"
+            session = ("SET SESSION sql_mode=CONCAT_WS(',',@@sql_mode,'ANSI_QUOTES'); "
+                       "PREPARE typed_rows FROM '" + projection.replace("'", "''") + "'; "
+                       "SET @n=NULL,@t=CONVERT(X'F09F9880' USING utf8mb4),@b=X'00FF0000',"
+                       "@d='2024-02-29',@c='23:59:59.123456',@ts='2024-02-29 23:59:59.999999',@x='" + largest + "'; ")
+            bindings = "EXECUTE typed_rows USING @n,@n,@n,@n,@n,@n,@t,@b,@d,@c,@ts,@x;"
+            session += bindings + "SET @t='',@b=X'',@x='" + smallest + "';" + bindings
+            result = subprocess.run(cmd,input=session,text=True,capture_output=True,check=True).stdout.splitlines()
+            temporal = "2024-02-29\t23:59:59.123456\t2024-02-29 23:59:59.999999\t"
+            assert result == [null_row, "F09F9880\tutf8mb4\t00FF0000\tbinary\t" + temporal + largest + "." + "0" * 28,
+                              null_row, "\tutf8mb4\t\tbinary\t" + temporal + smallest], (family,result)
+            declaration = "CREATE TEMPORARY TABLE wire_types AS SELECT * FROM " + relation
+            session += ("PREPARE wire_types_stmt FROM '" + declaration.replace("'", "''") + "'; "
+                        "SET @t=CONVERT(X'F09F9880' USING utf8mb4),@b=X'00FF0000'; "
+                        + bindings.replace("EXECUTE typed_rows", "EXECUTE wire_types_stmt") + "SHOW FULL COLUMNS FROM wire_types;")
+            info = subprocess.run(cmd,input=session,text=True,capture_output=True,check=True).stdout.splitlines()[-6:]
+            actual = [line.split("\t")[:4] for line in info]
+            types = (["text","blob"] if family == "MySql" else ["varchar(1)","varbinary(4)"]) + ["date","time(6)","datetime(6)","decimal(57,28)"]
+            assert [(row[0],row[1],row[3]) for row in actual] == [(f"c{i}",t,"YES") for i,t in enumerate(types,1)], (family,actual)
+            assert actual[0][2].startswith("utf8mb4_") and actual[1][2]=="NULL", (family,actual)
+            print(f"{family} preserved UTF-8, binary zeros, empty versus NULL, microseconds and 29-digit decimal range on rebind.")
         for params, rows in samples:
             p = subprocess.run(cmd,input=prepared(series,params),text=True,capture_output=True,check=True)
             actual = [tuple(map(int,r.replace("\t","|").split("|"))) for r in p.stdout.splitlines()]

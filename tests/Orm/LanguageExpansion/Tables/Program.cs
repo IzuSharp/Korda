@@ -135,6 +135,24 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
     if (valuesSql.Occurrences.Count != 6 || values.Shape.Columns[1].Type != SqlTypes.NullableInt32.Descriptor)
         throw new Exception("VALUES must preserve row order, repeated rows and nullable column descriptors.");
     File.WriteAllText(Path.Combine(args[0], "values-" + profile.Family + ".sql"), valuesSql.ToString());
+    if (profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+    {
+        var fields = Sql.Values(Sql.Row(Sql.Value((string?)null, SqlTypes.NullableText),
+            Sql.Value((byte[]?)null, SqlTypes.NullableBinary), Sql.Value((DateOnly?)null, SqlTypes.NullableDate),
+            Sql.Value((TimeOnly?)null, SqlTypes.NullableTime), Sql.Value((DateTime?)null, SqlTypes.NullableTimestamp),
+            Sql.Value((decimal?)null, SqlTypes.NullableDecimal)), Sql.Row(Sql.Value<string?>("😀", SqlTypes.NullableText),
+            Sql.Value<byte[]?>([0,255,0], SqlTypes.NullableBinary), Sql.Value<DateOnly?>(new DateOnly(2024,2,29), SqlTypes.NullableDate),
+            Sql.Value<TimeOnly?>(new TimeOnly(23,59,59), SqlTypes.NullableTime),
+            Sql.Value<DateTime?>(new DateTime(2024,2,29), SqlTypes.NullableTimestamp), Sql.Value<decimal?>(decimal.MaxValue, SqlTypes.NullableDecimal)));
+        var typedValuesWriter = new Writer(profile);
+        typedValuesWriter.Visit(fields.Node, 0);
+        if (typedValuesWriter.Occurrences.Count != 12 || fields.Shape.Columns.Length != 6 ||
+            !typedValuesWriter.Occurrences.Select(x => x.Type).SequenceEqual(fields.Shape.Columns.Select(c => c.Type).Concat(fields.Shape.Columns.Select(c => c.Type))))
+            throw new Exception("Typed VALUES changed the SQL bind occurrence order or the declared result type.");
+        File.WriteAllText(Path.Combine(args[0], "typed-values-" + profile.Family + ".sql"), typedValuesWriter.ToString());
+        var unregistered = Sql.Values(Sql.Row(Sql.Value(DateTimeOffset.UnixEpoch, SqlTypes.TimestampTz)));
+        Reject("KORM-DIALECT-001", () => new Writer(profile).Visit(unregistered.Node, 0));
+    }
     if (profile.Family == DatabaseFamily.Sqlite)
     {
         Save("rowid-qualified.sql", qualified.Node);

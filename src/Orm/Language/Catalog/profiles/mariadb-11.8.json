@@ -37779,6 +37779,48 @@
     },
     {
       "OperationId": "relation.values",
+      "AvailabilityId": "binary",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "date",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "decimal",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
       "AvailabilityId": "default",
       "State": "Unimplemented",
       "ValidatorIds": [
@@ -37794,6 +37836,48 @@
     {
       "OperationId": "relation.values",
       "AvailabilityId": "integral",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "time",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "timestamp",
       "State": "Emulated",
       "ValidatorIds": [
         "relation.output",

@@ -15,6 +15,38 @@ internal static class ExpansionSqlWriter
         }
     }
 
+    private static void WriteValuesParameter(CastNode cell, ISqlWriter writer, int parentPrecedence)
+    {
+        if (writer.Profile.Family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb))
+        {
+            writer.Visit(cell.Value, parentPrecedence);
+            return;
+        }
+
+        var type = cell.ResultType;
+        var facets = type.Facets;
+        if (facets.Domain is not null || facets.ElementType is not null || cell.ConversionId is not null)
+            throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+        var target = type.Id.Value switch
+        {
+            "int8" or "int16" or "int32" or "int64" => "SIGNED",
+            "uint8" or "uint16" or "uint32" or "uint64" => "UNSIGNED",
+            "text" => "CHAR CHARACTER SET utf8mb4",
+            "binary" => "BINARY",
+            "date" => "DATE",
+            "time" or "timestamp" => FormattableString.Invariant(
+                $"{(type.Id.Value == "time" ? "TIME" : "DATETIME")}({facets.Precision ?? 6})"),
+            // 29 integral digits plus 28 fractional digits cover the entire CLR Decimal domain.
+            "decimal" when facets.Precision is null && facets.Scale is null => "DECIMAL(57,28)",
+            "decimal" when facets.Precision is int precision && (facets.Scale ?? 0) <= 30 =>
+                FormattableString.Invariant($"DECIMAL({precision},{facets.Scale ?? 0})"),
+            _ => throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire")
+        };
+        writer.Write("CAST(");
+        writer.Visit(cell.Value, 0);
+        writer.Write(" AS " + target + ")");
+    }
+
     internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence, DialectCapabilitySet capabilities)
     {
         if (ProductSqlWriter.TryWrite(node, writer, parentPrecedence)) return true;
@@ -36,14 +68,8 @@ internal static class ExpansionSqlWriter
             case SetNode { ViewAccess: ViewAccess.ReadOnly } view:
                 writer.Visit(view with { ViewAccess = ViewAccess.Default }, parentPrecedence);
                 return true;
-            case CastNode { ValuesIntegralType: true } cell:
-                if (writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
-                {
-                    writer.Write("CAST(");
-                    writer.Visit(cell.Value, 0);
-                    writer.Write(cell.ResultType.Id.Value.StartsWith("uint", StringComparison.Ordinal) ? " AS UNSIGNED)" : " AS SIGNED)");
-                }
-                else writer.Visit(cell.Value, parentPrecedence);
+            case CastNode { ValuesParameterType: true } cell:
+                WriteValuesParameter(cell, writer, parentPrecedence);
                 return true;
             case PhysicalLocatorNode locator:
                 PhysicalLocatorWriter.Write(locator, writer, capabilities);

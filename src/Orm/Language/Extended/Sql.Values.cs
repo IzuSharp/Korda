@@ -128,11 +128,9 @@ public static partial class Sql
     }
     private static SqlNode ValuesCell(SqlNode expression, ResultColumn column)
     {
-        // A prepared NULL can determine the first UNION operand's field metadata.
-        // MariaDB otherwise pads later integer results with binary zero bytes.
-        if (expression is ParameterNode or LiteralNode { Value: TypedLiteral.NullValue } &&
-            column.Type.Id.Value is "int8" or "int16" or "int32" or "int64" or "uint8" or "uint16" or "uint32" or "uint64")
-            return new CastNode(expression, column.Type, column.ConversionId) { ValuesIntegralType = true };
+        // A NULL in the first prepared row must not determine the physical UNION column type.
+        if (expression is ParameterNode or LiteralNode { Value: TypedLiteral.NullValue })
+            return new CastNode(expression, column.Type, column.ConversionId) { ValuesParameterType = true };
         return expression;
     }
 
