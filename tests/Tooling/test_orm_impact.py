@@ -331,6 +331,14 @@ class OrmImpactTests(unittest.TestCase):
         self.assertIn("orm.precompile.coverage", actions(p))
         self.assertTrue({f"orm.precompile.{f}.native" for f in FAMILIES} <= actions(p))
 
+    def test_expansion_consumer_changes_select_only_the_expansion_verifier(self):
+        for path in ["tests/Orm/LanguageExpansion/verify.py", "tests/Orm/LanguageExpansion/Templates/Program.cs"]:
+            with self.subTest(path=path):
+                plan = self.plan(path)
+                self.assertEqual(plan["modules"], ["orm-language-expansion-tests"])
+                self.assertEqual(plan["module_resources"]["orm-language-expansion-tests"], sorted(NATIVE))
+                self.assertFalse(plan["module_packages"] or plan["packages"] or actions(plan))
+
     def test_execution_leaves_and_host_only_fixtures(self):
         p = self.plan("src/Orm/Execution/Korda.Orm.Execution.csproj")
         self.assertIn("orm-execution-core", p["modules"])
