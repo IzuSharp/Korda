@@ -5,6 +5,7 @@ import sqlite3
 import subprocess
 import tempfile
 from pathlib import Path
+from source_calls import generate
 
 here = Path(__file__).resolve().parent
 with_rows = """WITH ja(id) AS (SELECT 1 UNION ALL SELECT 2),
@@ -16,6 +17,7 @@ expected = {
     "grouped": ["1|NULL|NULL", "2|2|2"], "flat": ["2|2|2"], "grouped-using": ["2"], "aliased": ["1", "2"],
     "before-extension": ["1", "2"], "after-extension": ["1"], "using": ["1", "2"],
     "apply-table": ["1", "2"], "apply-independent": ["1", "2"],
+    "fragment": ["1", "2"], "right": ["1|NULL", "2|2"], "natural-right": ["1", "2"], "natural-left": ["1", "2"],
     "key-path": ["1", "2"], "key-fields": ["1", "2"], "model-using": ["1", "2"],
     "division": ["1"], "division-empty": ["1", "2", "3", "NULL"], "division-impossible": [],
     "root-semi": ["2"], "right-semi": ["1|NULL", "2|2"], "right-anti": ["1|1", "2|NULL"], "natural-semi": ["2"],
@@ -24,21 +26,27 @@ expected = {
 
 with tempfile.TemporaryDirectory(prefix="korda-joins-") as directory:
     output = Path(directory)
+    generated = output / "JoinSourceCalls.cs"
+    print(generate(generated), "source-bound method identities", flush=True)
     subprocess.run(["dotnet", "publish", here / "Joins.csproj", "-c", "Release", "-r", "linux-x64",
-                    "-p:PublishAot=true", "-o", output], check=True)
+                    "-p:PublishAot=true", "-p:JoinSourceCalls=" + str(generated), "-o", output], check=True)
     subprocess.run([output / "Korda.Orm.LanguageExpansion.Tests", output], check=True)
     with sqlite3.connect(":memory:") as db:
-        for name, wanted in expected.items():
+        for name, wanted in dict(expected, full=["1|NULL", "2|2"], **{"natural-full": ["1|NULL", "2|2"]}).items():
             query = (output / "Sqlite" / (name + ".sql")).read_text()
             actual = sorted("|".join("NULL" if v is None else str(v) for v in row)
                             for row in db.execute(with_rows + query))
             assert actual == sorted(wanted), (name, query, actual, wanted)
-        print("SQLite", sqlite3.sqlite_version, len(expected), "joined-table cases")
+        print("SQLite", sqlite3.sqlite_version, len(expected) + 2, "joined-table cases")
     for family in ("PostgreSql", "MySql", "MariaDb"):
         client = os.environ.get("KORDA_JOIN_" + family.upper())
         if not client:
             continue
         family_expected = dict(expected)
+        if family == "PostgreSql":
+            family_expected.update({"full": ["1|NULL", "2|2"], "natural-full": ["1|NULL", "2|2"]})
+        else:
+            family_expected["straight"] = ["2"]
         if family in ("PostgreSql", "MySql"):
             family_expected["lateral-correlated"] = ["1|NULL", "2|2"]
         for name, wanted in family_expected.items():
