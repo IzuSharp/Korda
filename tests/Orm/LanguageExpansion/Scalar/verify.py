@@ -2,12 +2,14 @@
 import json
 from pathlib import Path
 import platform
+import os
 import sqlite3
 import subprocess
 import tempfile
 from uuid import UUID
 
 from catalog_checks import generate_consumer, verify
+import server_checks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
@@ -26,7 +28,10 @@ def main():
                         "-r", "linux-x64", "-p:PublishAot=true", f"-p:ScalarConsumer={consumer}", "-o", str(work / "publish")], cwd=ROOT, check=True)
         verify(ROOT, ROOT / "src/Orm/Language/bin/Release/net11.0/Korda.Orm.Language.xml")
         cases = work / "cases.json"
-        subprocess.run([str(work / "publish/Korda.Orm.LanguageExpansion.Tests"), str(cases)], cwd=ROOT, check=True)
+        server = work / "server.json"
+        use_servers = any(os.getenv(key) for key, _ in server_checks.ENGINES.values())
+        native = [str(work / "publish/Korda.Orm.LanguageExpansion.Tests"), str(cases)]
+        subprocess.run([*native, str(server)] if use_servers else native, cwd=ROOT, check=True)
         expected = {
             "date-diff": -1, "local-date-diff-null": None, "local-date-add": "2000-03-01", "local-date-sub": "2000-02-28",
             "sunday": 1, "iso-sunday": 7, "leap-day-number": 60, "iso-week-previous-year": 53, "iso-week-next-year": 1,
@@ -69,7 +74,9 @@ def main():
             new_uuid = results.pop("new-uuid")
             if str(UUID(new_uuid)) != new_uuid or results != expected:
                 raise AssertionError(f"Scalar execution mismatch: {results!r}")
-        print(f"Validated frozen native scalar output on SQLite {sqlite3.sqlite_version}.")
+        print(f"Validated frozen native scalar output on SQLite {sqlite3.sqlite_version}.", flush=True)
+        if use_servers:
+            server_checks.verify(server)
 
 
 if __name__ == "__main__":

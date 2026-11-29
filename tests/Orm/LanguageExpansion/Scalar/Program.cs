@@ -12,6 +12,7 @@ internal static partial class Program
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Scalar tests must run as a native executable.");
         VerifyOffsetTimes();
+        if (args.Length > 1) WriteServerCases(args[1]);
         using var stream = File.Create(args[0]);
         using var output = new Utf8JsonWriter(stream);
         output.WriteStartArray();
@@ -178,6 +179,7 @@ internal static partial class Program
                 case TimeOnly time: writer.WriteString("value", time.ToString("HH:mm:ss.ffffff", CultureInfo.InvariantCulture)); break;
                 case DateTime timestamp: writer.WriteString("value", timestamp.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture)); break;
                 case DateTimeOffset instant: writer.WriteString("value", instant.ToString("O", CultureInfo.InvariantCulture)); break;
+                case SqlOffsetTime time: writer.WriteString("value", OffsetWireText(time)); break;
                 case byte[] bytes: writer.WriteString("value", Convert.ToHexString(bytes)); break;
                 case Guid guid: writer.WriteString("value", guid.ToString("D")); break;
                 default: throw new InvalidOperationException("Unexpected fixture carrier.");
@@ -193,12 +195,15 @@ internal static partial class Program
         return writer;
     }
 
-    private sealed class Writer(DatabaseFamily family) : ISqlWriter
+    private sealed class Writer(DatabaseFamily family, bool numbered = false, IDialectRules? rules = null) : ISqlWriter
     {
         private readonly StringBuilder output = new();
         public string Sql => output.ToString();
         public List<ParameterOccurrence> Parameters { get; } = [];
-        public SqlProfile Profile { get; } = new(family, new(1, 0), new(99, 0), PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
+        public SqlProfile Profile { get; } = new(family,
+            family == DatabaseFamily.PostgreSql ? new(18, 0) : new(1, 0),
+            family == DatabaseFamily.PostgreSql ? new(19, 0) : new(99, 0),
+            PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty) { Rules = rules };
         public void Write(string sql) => output.Append(sql);
         public void Visit(SqlNode node, int parentPrecedence)
         {
@@ -214,7 +219,7 @@ internal static partial class Program
         public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint)
         {
             Parameters.Add(new(slot, elementIndex, Parameters.Count, string.Empty, type) { Constraint = constraint });
-            return "?";
+            return numbered ? "$" + Parameters.Count.ToString(CultureInfo.InvariantCulture) : "?";
         }
     }
 

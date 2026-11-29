@@ -1,0 +1,85 @@
+"""Execute the native scalar renderer's prepared SQL with profile command-line clients."""
+from decimal import Decimal
+import json
+import os
+import shlex
+import subprocess
+
+ENGINES = {
+    "PostgreSql": ("KORDA_SCALAR_POSTGRES_CLIENT", "18."),
+    "MySql": ("KORDA_SCALAR_MYSQL_CLIENT", "8.4."),
+    "MariaDb": ("KORDA_SCALAR_MARIADB_CLIENT", "11.8."),
+}
+PG_TYPES = {
+    "int32": "integer", "int64": "bigint", "float64": "double precision", "text": "text",
+    "date": "date", "time": "time", "timestamp": "timestamp", "timestamptz": "timestamptz", "binary": "bytea", "uuid": "uuid", "timetz": "timetz",
+}
+
+
+def data(arg, pg):
+    value, sql_type = arg["value"], arg["type"]
+    if value is None:
+        return "NULL"
+    if sql_type in ("int32", "int64", "float64"):
+        assert type(value) in (int, float)
+        return str(value)
+    if sql_type == "binary":
+        raw = bytes.fromhex(value).hex()
+        return f"decode('{raw}', 'hex')" if pg else f"X'{raw}'"
+    raw = value.encode("utf-8").hex()
+    if pg:
+        return f"convert_from(decode('{raw}', 'hex'), 'UTF8')::{PG_TYPES[sql_type]}"
+    return f"CONVERT(X'{raw}' USING utf8mb4)"
+
+
+def verify(path):
+    cases = json.loads(path.read_text())
+    for engine, (variable, version) in ENGINES.items():
+        if not os.getenv(variable):
+            continue
+        pg = engine == "PostgreSql"
+        client = shlex.split(os.environ[variable])
+        client.extend(["-X", "-qAt", "-v", "ON_ERROR_STOP=1"] if pg else
+                      ["--batch", "--raw", "--skip-column-names", "--default-character-set=utf8mb4"])
+
+        def run(sql):
+            return subprocess.run(client, input=sql, text=True, stdout=subprocess.PIPE, check=True).stdout.splitlines()
+
+        actual_version = run("SHOW server_version;" if pg else "SELECT VERSION();")[0]
+        if not actual_version.startswith(version):
+            raise ValueError(f"Expected {engine} {version}, found {actual_version}")
+        owned = [case for case in cases if case["engine"] == engine]
+        if len(owned) < 25 or len({case["case"] for case in owned}) != len(owned):
+            raise ValueError("Incomplete or duplicated scalar server fixtures")
+        for case in owned:
+            sql, args = case["sql"], case["arguments"]
+            if case["case"] == "timetz-clock":
+                sql = f"(({sql}) = CURRENT_TIME)"
+            if case["type"] == "binary":
+                sql = f"encode(({sql}), 'hex')" if pg else f"LOWER(HEX(({sql})))"
+            sql = f"SELECT COALESCE(CAST(({sql}) AS " + ("text" if pg else "CHAR") + "), '<sql-null>')"
+            values = [data(arg, pg) for arg in args]
+            if pg:
+                types = ", ".join(PG_TYPES[arg["type"]] for arg in args)
+                decl = f"({types})" if args else ""
+                bound = "(" + ", ".join(values) + ")" if args else ""
+                command = f"PREPARE q{decl} AS {sql}; EXECUTE q{bound};"
+            else:
+                assignments = "".join(f"SET @p{i} = {value};\n" for i, value in enumerate(values))
+                using = " USING " + ", ".join(f"@p{i}" for i in range(len(args))) if args else ""
+                text = sql.encode("utf-8").hex()
+                command = f"{assignments}SET @stmt = CONVERT(X'{text}' USING utf8mb4); PREPARE q FROM @stmt; EXECUTE q{using};"
+            try:
+                output = run(command)
+            except subprocess.CalledProcessError as error:
+                raise AssertionError(f"{engine}.{case['case']}: {sql}") from error
+            expected = case["expected"] if case["expected"] is not None else "<sql-null>"
+            if len(output) != 1:
+                raise AssertionError(f"{engine}.{case['case']} returned {output}")
+            if case["type"] == "float64" and expected != "<sql-null>":
+                equal = abs(Decimal(output[0]) - Decimal(expected)) <= Decimal("0.000000000001")
+            else:
+                equal = output[0] == expected
+            if not equal:
+                raise AssertionError(f"{engine}.{case['case']} expected {expected}, got {output[0]} from {sql}")
+        print(f"{engine} {actual_version} verified {len(owned)} scalar prepared SQL cases.", flush=True)

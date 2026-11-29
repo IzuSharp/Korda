@@ -1,4 +1,3 @@
-
 namespace Korda.Orm.ScalarTests;
 
 internal static partial class Program
@@ -45,6 +44,27 @@ internal static partial class Program
         var visitor = new OffsetTimeVisitor();
         field.Captured.Accept(new ParameterOccurrence(p.Slot, -1, 0, "p0", p.Type), visitor);
         Check(visitor.Visited && Nullable.Equals(visitor.Value, expected), "Lossless timetz capture.");
+    }
+
+    // This row is an explicit test fixture for server grammar. The product provider
+    // must supply its own closed bind/read implementation before advertising it.
+    private sealed class OffsetTimeGrammarRules : IDialectRules
+    {
+        public DialectCapabilitySet DescribeCapabilities(SqlProfile profile) =>
+            new("fixture", "fixture", profile, [Row("scalar.currentOffsetTime"), Row("scalar.offsetTime")]);
+        private static DialectCapability Row(string id) =>
+            new(id, id, SqlCapabilityState.Native, [], null, ExpansionPhase.None, null,
+                ["postgresql.timetz.exact.v1"], CommandTransportRequirement.Any);
+        public SqlNode Lower(SqlNode root, SqlProfile profile) => throw new NotSupportedException();
+        public void Write(SqlNode node, ISqlWriter writer, int precedence) => throw new NotSupportedException();
+    }
+
+    private static string OffsetWireText(SqlOffsetTime time)
+    {
+        int clockSeconds = (int)(time.NanosecondsOfDay / 1_000_000_000);
+        int micros = (int)(time.NanosecondsOfDay % 1_000_000_000) / 1000;
+        int offset = Math.Abs(time.OffsetSeconds);
+        return FormattableString.Invariant($"{clockSeconds / 3600:00}:{clockSeconds / 60 % 60:00}:{clockSeconds % 60:00}.{micros:000000}{(time.OffsetSeconds < 0 ? "-" : "+")}{offset / 3600:00}:{offset / 60 % 60:00}:{offset % 60:00}");
     }
 
     private sealed class OffsetTimeVisitor : IParameterValueVisitor
