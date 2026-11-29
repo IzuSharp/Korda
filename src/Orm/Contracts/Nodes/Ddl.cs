@@ -161,8 +161,11 @@ internal sealed record Privileges(ImmutableArray<DdlPrivilege> PrivilegeList, Dd
 internal sealed record DdlCommandNode(DdlVerb Verb, DdlObject Object, SqlName? Name, DdlExistence Existence,
     ImmutableArray<DdlAction> Actions, DdlCommandRequirement Requirement) : SqlNode(NodeKind.DdlCommand)
 {
+    internal SqlTypeDescriptor? DeclaredDomainBaseType { get; init; }
     public ImmutableArray<DdlAction> Actions { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Actions);
 }
+internal sealed record DomainValueNode(SqlTypeDescriptor Type) : SqlNode(NodeKind.DomainValue);
+
 internal sealed record StatementSequenceNode(ImmutableArray<SqlNode> Statements, StatementResultEffect Result,
     StatementTransactionEffect Transaction, StatementPlanKind PlanKind) : SqlNode(NodeKind.StatementSequence)
 {

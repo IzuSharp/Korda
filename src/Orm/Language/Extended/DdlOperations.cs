@@ -140,6 +140,7 @@ public static partial class DdlOperations
             _ => false
         };
         if (!valid) throw Invalid("An incomplete or incompatible action cannot form this DDL command.");
+        ValidateDomainScope(complete, node.Object == DdlObject.Domain, node.DeclaredDomainBaseType);
         switch (complete)
         {
             case DefineTable t:

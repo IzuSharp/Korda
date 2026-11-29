@@ -72,7 +72,7 @@ internal static partial class QueryExpressions
 
     internal static IEnumerable<SqlNode> Children(SqlNode node) => node switch
     {
-        ParameterNode or LiteralNode or ColumnNode or TruthNode or TableNode or CteReferenceNode or ExcludedNode
+        ParameterNode or DomainValueNode or LiteralNode or ColumnNode or TruthNode or TableNode or CteReferenceNode or ExcludedNode
             or JsonPathNode or SqlVariableNode or SequenceValueNode or DefaultNode or QualifiedAsteriskNode or NoConditionNode => [],
         TryCastNode n => [n.Value],
         SqlFragmentTableNode n => [n.Fragment],
