@@ -1,0 +1,31 @@
+"""Execute the compound queries emitted by a Native AOT consumer."""
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import tempfile
+
+here = Path(__file__).resolve().parent
+expected = {"intersect-left": ["2"], "except-right": [], "local-limit": ["2"], "root-order": ["2"],
+            "cte": ["1", "2"], "except-all": ["1"], "intersect-all": ["1", "1"], "materialized": ["1", "2"]}
+with tempfile.TemporaryDirectory(prefix="korda-compound-") as output:
+    out = Path(output)
+    subprocess.run(["dotnet", "publish", here / "Compounds.csproj", "-c", "Release", "-r", "linux-x64",
+                    "-p:PublishAot=true", "-o", out], check=True)
+    subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", out], check=True)
+    with sqlite3.connect(":memory:") as db:
+        for file in (out / "Sqlite").glob("*.sql"):
+            actual = [str(result[0]) for result in db.execute(file.read_text())]
+            assert actual == expected[file.stem], (file.stem, actual)
+        assert sorted(db.execute((out / "bound.sql").read_text(), (2, 1, 2, 0)).fetchall()) == [(1,), (2,)]
+    for family in ("PostgreSql", "MySql", "MariaDb"):
+        client = os.getenv("KORDA_COMPOUND_" + family.upper())
+        if not client:
+            continue
+        for file in (out / family).glob("*.sql"):
+            result = subprocess.run(json.loads(client), input=file.read_text() + ";\n", text=True,
+                                    capture_output=True, check=True)
+            assert result.stdout.splitlines() == expected[file.stem], (family, file.stem, result.stdout)
+        print(f"{family} executed the emitted set, CTE, local/root paging and ALL multiplicity cases.")
+    print("SQLite executed local/root clause, precedence and typed parameter-order cases.")

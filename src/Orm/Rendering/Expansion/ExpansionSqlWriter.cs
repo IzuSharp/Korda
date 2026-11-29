@@ -8,6 +8,9 @@ internal static class ExpansionSqlWriter
     {
         switch (node)
         {
+            case SetNode set:
+                CompoundQueryWriter.Write(set, writer);
+                return true;
             case UpdateNode or DeleteNode:
                 MutationStatementRenderer.Write((DmlNode)node, writer);
                 return true;
