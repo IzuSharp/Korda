@@ -9,6 +9,7 @@ import tempfile
 
 from Atoms.carrier_cases import verify as verify_carriers
 from Atoms.comparison_cases import verify as verify_comparisons
+from Atoms.profile_cases import verify as verify_profiles
 
 
 def server_query(container, client, query):
@@ -34,6 +35,8 @@ def main():
 
         verify_comparisons(out, args.postgres_container, args.mysql_container, args.mariadb_container)
         verify_carriers(out, args.postgres_container, args.mysql_container, args.mariadb_container)
+
+        verify_profiles(out, args.postgres_container, args.mysql_container, args.mariadb_container, server_query)
 
         negative = subprocess.run(["dotnet", "build", here / "Atoms" / "Atoms.csproj", "-c", "Release",
                                    "--no-dependencies", "-p:NegativeCase=DerivedDegree"],

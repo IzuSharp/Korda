@@ -16,7 +16,7 @@
       "NullRule": "Preserve the target SQL facets and checked read contract; a failed supported TRY_CAST results in NULL.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Checked integer projections retain the target-width conversion ID; the active profile supplies its native CAST representation. Registered extension types delegate to their registered type writer.",
       "SemanticConstructor": "Korda.Orm.FieldOperations.Cast",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a03.cast",
@@ -175,7 +175,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A03"
+        "ATOM-A03",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -193,7 +195,7 @@
       "NullRule": "Preserve the target SQL facets and checked read contract; a failed supported TRY_CAST results in NULL.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Keep the original SQL value and its conversion. Only a compatible, non-narrowing nullability change is permitted.",
       "SemanticConstructor": "Korda.Orm.Sql.Coerce",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a03.coerce",
@@ -329,7 +331,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A03"
+        "ATOM-A03",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -347,7 +351,7 @@
       "NullRule": "Preserve the target SQL facets and checked read contract; a failed supported TRY_CAST results in NULL.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: PostgreSQL uses pg_input_is_valid for a repeatable text operand and a nullable signed integer target; reject profile conversions without a proven error-to-NULL rule.",
       "SemanticConstructor": "Korda.Orm.Sql.TryCast",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a03.tryCast",
@@ -412,7 +416,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A03"
+        "ATOM-A03",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {

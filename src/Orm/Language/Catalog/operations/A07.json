@@ -14,9 +14,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Case",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.case.deferred",
       "ValidatorIds": [
         "atom.operand-context"
@@ -50,7 +50,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -67,9 +69,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Case",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.case.operand",
       "ValidatorIds": [
         "atom.operand-context"
@@ -141,7 +143,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -161,9 +165,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Choose",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.choose",
       "ValidatorIds": [
         "atom.operand-context"
@@ -307,7 +311,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -320,9 +326,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Choose",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.choose.deferred",
       "ValidatorIds": [
         "atom.operand-context"
@@ -340,7 +346,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -356,9 +364,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Choose",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.choose.operand",
       "ValidatorIds": [
         "atom.operand-context"
@@ -407,7 +415,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -427,9 +437,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Coalesce",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.coalesce",
       "ValidatorIds": [
         "atom.operand-context"
@@ -575,7 +585,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -592,9 +604,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Decode",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.decode",
       "ValidatorIds": [
         "atom.operand-context"
@@ -784,7 +796,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -797,9 +811,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Decode",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.decode.deferred",
       "ValidatorIds": [
         "atom.operand-context"
@@ -817,7 +831,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -834,9 +850,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.CaseOperations.Else",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.else.searched",
       "ValidatorIds": [
         "atom.operand-context"
@@ -938,7 +954,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -954,9 +972,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.CaseOperations.Else",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.else.simple",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1012,7 +1030,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1030,7 +1050,7 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Greatest",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.greatest",
@@ -1118,7 +1138,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1136,9 +1158,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.If",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.if",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1275,7 +1297,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1292,9 +1316,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.IfNull",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.ifNull",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1403,7 +1427,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1421,9 +1447,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Iif",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.iif",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1560,7 +1586,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1577,9 +1605,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.IsNull",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.isNull",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1688,7 +1716,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1706,7 +1736,7 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Least",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.least",
@@ -1794,7 +1824,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1809,9 +1841,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.CaseValueStep`1.MapFields",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.mapFields.first",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1837,7 +1869,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1853,9 +1887,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.CaseOperations.MapFields",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.mapFields.simple",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1888,7 +1922,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1904,9 +1940,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.CaseValueStep`1.MapValues",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.mapValues.first",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1939,7 +1975,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1955,9 +1993,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.CaseOperations.MapValues",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.mapValues.simple",
       "ValidatorIds": [
         "atom.operand-context"
@@ -1990,7 +2028,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -2006,9 +2046,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.NullIf",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.nullIf",
       "ValidatorIds": [
         "atom.operand-context"
@@ -2248,7 +2288,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -2265,9 +2307,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Nvl",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.nvl",
       "ValidatorIds": [
         "atom.operand-context"
@@ -2376,7 +2418,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -2394,9 +2438,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.Nvl2",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.nvl2",
       "ValidatorIds": [
         "atom.operand-context"
@@ -2533,7 +2577,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -2549,9 +2595,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Case.Value",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.value.start",
       "ValidatorIds": [
         "atom.operand-context"
@@ -2600,7 +2646,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -2618,9 +2666,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Sql.When",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.when",
       "ValidatorIds": [
         "atom.operand-context"
@@ -2881,7 +2929,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -2898,9 +2948,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.CaseValueStep`1.When",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.when.first",
       "ValidatorIds": [
         "atom.operand-context"
@@ -3108,7 +3158,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -3126,9 +3178,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.CaseOperations.When",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.when.searched",
       "ValidatorIds": [
         "atom.operand-context"
@@ -3498,7 +3550,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -3515,9 +3569,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.CaseOperations.When",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.when.simple",
       "ValidatorIds": [
         "atom.operand-context"
@@ -3647,7 +3701,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -3664,9 +3720,9 @@
       "NullRule": "Preserve result type and conversion, evaluation order and operator-specific NULL rules.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Build the ordered simple or searched CASE, COALESCE or NULLIF expression. A simple CASE visits its input once. DECODE matches SQL NULL and guards repeated evaluation in expanded forms.",
       "SemanticConstructor": "Korda.Orm.Case.When",
-      "Renderer": "Korda.Orm.SqlSemanticBuilder",
+      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a07.when.start",
       "ValidatorIds": [
         "atom.operand-context"
@@ -3973,7 +4029,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A07"
+        "ATOM-A07",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
