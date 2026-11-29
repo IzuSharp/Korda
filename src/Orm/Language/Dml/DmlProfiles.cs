@@ -51,12 +51,12 @@ internal static partial class DmlValidator
                 (node is UpdateNode || node is DeleteNode { Using.IsEmpty: false });
             if (unsupported)
                 throw Unsupported(profile, "KORM-DIALECT-005", node.Kind + "Returning");
-            if (family == DatabaseFamily.Sqlite)
+            if (family is DatabaseFamily.Sqlite or DatabaseFamily.MariaDb)
                 foreach (var item in returning.Items)
                 {
                     if (QueryExpressions.ContainsAggregate(item.Expression) || QueryExpressions.ContainsWindow(item.Expression))
                         throw Unsupported(profile, "KORM-DIALECT-005", "AggregateOrWindowReturning");
-                    if (Descendants(item.Expression, enterQueries: false).Any(expression =>
+                    if (family == DatabaseFamily.Sqlite && Descendants(item.Expression, enterQueries: false).Any(expression =>
                         expression is ColumnNode column && column.Relation != returning.Target))
                         throw Unsupported(profile, "KORM-DIALECT-005", "NonTargetRelation");
                 }

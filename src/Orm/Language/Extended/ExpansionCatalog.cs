@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "9ea92ee9c33b05033db6f8306d571104c30a8a1e301164e8e8307a07f15eaf06";
+    internal const string Hash = "281366ddae440da3198abf324e1a533d0e66b502bc123e88ef7c8c1d7c4f9dee";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -18371,12 +18371,30 @@ internal static class ExpansionCatalog
             ["returning.projection"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("returning.insert.identity", "returning.insert.identity", SqlCapabilityState.Native,
             ["returning.projection"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("returning.store.all", "returning.store.all", SqlCapabilityState.Unimplemented,
-            ["returning.projection"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("returning.store.fields", "returning.store.fields", SqlCapabilityState.Unimplemented,
-            ["returning.projection"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("returning.store.identity", "returning.store.identity", SqlCapabilityState.Unimplemented,
-            ["returning.projection"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("returning.store.all", "maria.aggregate-window", SqlCapabilityState.Unsupported,
+            ["returning.target", "returning.shape", "returning.maria.single-target", "returning.maria.projection"], null, ExpansionPhase.None, "AggregateOrWindowReturning", [], CommandTransportRequirement.Any),
+        new("returning.store.all", "maria.joined-delete", SqlCapabilityState.Unsupported,
+            ["returning.target", "returning.shape", "returning.maria.single-target", "returning.maria.projection"], null, ExpansionPhase.None, "DeleteReturning", [], CommandTransportRequirement.Any),
+        new("returning.store.all", "maria.update", SqlCapabilityState.Unsupported,
+            ["returning.target", "returning.shape", "returning.maria.single-target", "returning.maria.projection"], null, ExpansionPhase.None, "UpdateReturning", [], CommandTransportRequirement.Any),
+        new("returning.store.all", "returning.store.all", SqlCapabilityState.Native,
+            ["returning.target", "returning.shape", "returning.maria.single-target", "returning.maria.projection"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("returning.store.fields", "maria.aggregate-window", SqlCapabilityState.Unsupported,
+            ["returning.target", "returning.shape", "returning.maria.single-target", "returning.maria.projection"], null, ExpansionPhase.None, "AggregateOrWindowReturning", [], CommandTransportRequirement.Any),
+        new("returning.store.fields", "maria.joined-delete", SqlCapabilityState.Unsupported,
+            ["returning.target", "returning.shape", "returning.maria.single-target", "returning.maria.projection"], null, ExpansionPhase.None, "DeleteReturning", [], CommandTransportRequirement.Any),
+        new("returning.store.fields", "maria.update", SqlCapabilityState.Unsupported,
+            ["returning.target", "returning.shape", "returning.maria.single-target", "returning.maria.projection"], null, ExpansionPhase.None, "UpdateReturning", [], CommandTransportRequirement.Any),
+        new("returning.store.fields", "returning.store.fields", SqlCapabilityState.Native,
+            ["returning.target", "returning.shape", "returning.maria.single-target", "returning.maria.projection"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("returning.store.identity", "maria.aggregate-window", SqlCapabilityState.Unsupported,
+            ["returning.target", "returning.shape", "returning.maria.single-target", "returning.maria.projection"], null, ExpansionPhase.None, "AggregateOrWindowReturning", [], CommandTransportRequirement.Any),
+        new("returning.store.identity", "maria.joined-delete", SqlCapabilityState.Unsupported,
+            ["returning.target", "returning.shape", "returning.maria.single-target", "returning.maria.projection"], null, ExpansionPhase.None, "DeleteReturning", [], CommandTransportRequirement.Any),
+        new("returning.store.identity", "maria.update", SqlCapabilityState.Unsupported,
+            ["returning.target", "returning.shape", "returning.maria.single-target", "returning.maria.projection"], null, ExpansionPhase.None, "UpdateReturning", [], CommandTransportRequirement.Any),
+        new("returning.store.identity", "returning.store.identity", SqlCapabilityState.Native,
+            ["returning.target", "returning.shape", "returning.maria.single-target", "returning.maria.projection"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("returning.update.all", "returning.update.all", SqlCapabilityState.Unsupported,
             ["returning.projection"], null, ExpansionPhase.None, "returning.update.all.unsupported", [], CommandTransportRequirement.Any),
         new("returning.update.fields", "returning.update.fields", SqlCapabilityState.Unsupported,

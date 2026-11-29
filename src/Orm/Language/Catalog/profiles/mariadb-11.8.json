@@ -28554,10 +28554,61 @@
     },
     {
       "OperationId": "returning.store.all",
-      "AvailabilityId": "returning.store.all",
-      "State": "Unimplemented",
+      "AvailabilityId": "maria.aggregate-window",
+      "State": "Unsupported",
       "ValidatorIds": [
-        "returning.projection"
+        "returning.target",
+        "returning.shape",
+        "returning.maria.single-target",
+        "returning.maria.projection"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "AggregateOrWindowReturning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "returning.store.all",
+      "AvailabilityId": "maria.joined-delete",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "returning.target",
+        "returning.shape",
+        "returning.maria.single-target",
+        "returning.maria.projection"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "DeleteReturning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "returning.store.all",
+      "AvailabilityId": "maria.update",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "returning.target",
+        "returning.shape",
+        "returning.maria.single-target",
+        "returning.maria.projection"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "UpdateReturning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "returning.store.all",
+      "AvailabilityId": "returning.store.all",
+      "State": "Native",
+      "ValidatorIds": [
+        "returning.target",
+        "returning.shape",
+        "returning.maria.single-target",
+        "returning.maria.projection"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -28567,10 +28618,61 @@
     },
     {
       "OperationId": "returning.store.fields",
-      "AvailabilityId": "returning.store.fields",
-      "State": "Unimplemented",
+      "AvailabilityId": "maria.aggregate-window",
+      "State": "Unsupported",
       "ValidatorIds": [
-        "returning.projection"
+        "returning.target",
+        "returning.shape",
+        "returning.maria.single-target",
+        "returning.maria.projection"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "AggregateOrWindowReturning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "returning.store.fields",
+      "AvailabilityId": "maria.joined-delete",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "returning.target",
+        "returning.shape",
+        "returning.maria.single-target",
+        "returning.maria.projection"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "DeleteReturning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "returning.store.fields",
+      "AvailabilityId": "maria.update",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "returning.target",
+        "returning.shape",
+        "returning.maria.single-target",
+        "returning.maria.projection"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "UpdateReturning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "returning.store.fields",
+      "AvailabilityId": "returning.store.fields",
+      "State": "Native",
+      "ValidatorIds": [
+        "returning.target",
+        "returning.shape",
+        "returning.maria.single-target",
+        "returning.maria.projection"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -28580,10 +28682,61 @@
     },
     {
       "OperationId": "returning.store.identity",
-      "AvailabilityId": "returning.store.identity",
-      "State": "Unimplemented",
+      "AvailabilityId": "maria.aggregate-window",
+      "State": "Unsupported",
       "ValidatorIds": [
-        "returning.projection"
+        "returning.target",
+        "returning.shape",
+        "returning.maria.single-target",
+        "returning.maria.projection"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "AggregateOrWindowReturning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "returning.store.identity",
+      "AvailabilityId": "maria.joined-delete",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "returning.target",
+        "returning.shape",
+        "returning.maria.single-target",
+        "returning.maria.projection"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "DeleteReturning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "returning.store.identity",
+      "AvailabilityId": "maria.update",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "returning.target",
+        "returning.shape",
+        "returning.maria.single-target",
+        "returning.maria.projection"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "UpdateReturning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "returning.store.identity",
+      "AvailabilityId": "returning.store.identity",
+      "State": "Native",
+      "ValidatorIds": [
+        "returning.target",
+        "returning.shape",
+        "returning.maria.single-target",
+        "returning.maria.projection"
       ],
       "LoweringRuleId": null,
       "Phase": "None",

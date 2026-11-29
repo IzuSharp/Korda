@@ -106,6 +106,14 @@ def run_servers(sql, args):
         if family == "MariaDb":
             expected = ["9",*expected,"9\t900"]
         assert rows == ["1\t-1","2\t5",*expected], rows
+        if family == "MariaDb":
+            for option, expected in [("all","11\t110\t1100"), ("fields","1100\t110"), ("identity","11")]:
+                statements = (SCHEMA + read(family,"store-insert-"+option) + "; " +
+                              read(family,"store-delete-"+option) + "; SELECT COUNT(*) FROM books;")
+                rows = subprocess.check_output(["docker","exec","-i",container,client,"-uroot","-BN","mysql"],
+                                               input=statements,text=True).splitlines()
+                assert rows == [expected,expected,"0"],(option,rows)
+            print("MariaDB verified INSERT and DELETE RETURNING all columns, ordered fields and declared identity.")
         print(f"{family} verified VALUES, its native incoming-row reference, defaults and returning policy.")
 
 
