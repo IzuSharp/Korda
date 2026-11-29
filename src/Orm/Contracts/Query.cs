@@ -11,6 +11,8 @@ public sealed class Query<TRow> : IStatementPart
     public Projection<TRow> Projection { get; }
     internal QueryNode Node { get; }
     internal ParameterValues Captured { get; }
+    // AND/OR immediately following an omitted join belong to its discarded qualification.
+    internal bool OmittedJoinCondition { get; init; }
 
     internal Query(Projection<TRow> projection, QueryNode node, ParameterValues captured) =>
         (Projection, Node, Captured) = (projection, node, captured);

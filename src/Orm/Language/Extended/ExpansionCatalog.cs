@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "0354117d3af5498053bd27ec345deddf6cd4a6e7be40ab92b8700598f3c97863";
+    internal const string Hash = "fdc2fb0a45a332425a3357c2b28ff1725ce927cbd3d5c40c2ed3a8d0ae3624fe";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -3965,6 +3965,8 @@ internal static class ExpansionCatalog
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, "table.index-hint", [], CommandTransportRequirement.Any),
         new("relation.lateral", "default", SqlCapabilityState.Native,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("relation.no-path", "relation.no-path", SqlCapabilityState.Native,
+            ["relation.optional-path"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.only", "default", SqlCapabilityState.Native,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.optional", "default", SqlCapabilityState.Emulated,
@@ -8584,6 +8586,8 @@ internal static class ExpansionCatalog
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, "table.index-hint", [], CommandTransportRequirement.Any),
         new("relation.lateral", "default", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.lateral-derived", [], CommandTransportRequirement.Any),
+        new("relation.no-path", "relation.no-path", SqlCapabilityState.Native,
+            ["relation.optional-path"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.only", "default", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.only.postgresql", [], CommandTransportRequirement.Any),
         new("relation.optional", "default", SqlCapabilityState.Emulated,
@@ -13258,6 +13262,8 @@ internal static class ExpansionCatalog
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.lateral", "default", SqlCapabilityState.Native,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("relation.no-path", "relation.no-path", SqlCapabilityState.Native,
+            ["relation.optional-path"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.only", "default", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.only.postgresql", [], CommandTransportRequirement.Any),
         new("relation.optional", "default", SqlCapabilityState.Emulated,
@@ -17885,6 +17891,8 @@ internal static class ExpansionCatalog
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.lateral", "default", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.lateral-derived", [], CommandTransportRequirement.Any),
+        new("relation.no-path", "relation.no-path", SqlCapabilityState.Native,
+            ["relation.optional-path"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.only", "default", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.only.postgresql", [], CommandTransportRequirement.Any),
         new("relation.optional", "default", SqlCapabilityState.Emulated,

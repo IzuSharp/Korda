@@ -65,6 +65,7 @@ public static class JoinModel
 
     private static JoinedTable Partition(JoinedTable table, IEnumerable<IField> fields, bool left)
     {
+        if (table.OmittedJoinCondition) return table;
         var join = table.Group.Join;
         bool allowed = join.JoinKind is JoinKind.Full or JoinKind.NaturalFull ||
             (left ? join.JoinKind is JoinKind.Right or JoinKind.NaturalRight : join.JoinKind is JoinKind.Left or JoinKind.NaturalLeft);

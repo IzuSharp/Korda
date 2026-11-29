@@ -14,6 +14,8 @@ skills(worker,skill) AS (SELECT 1,1 UNION ALL SELECT 1,2 UNION ALL SELECT 1,2 UN
     UNION ALL SELECT 3,NULL UNION ALL SELECT NULL,1 UNION ALL SELECT NULL,2),
 needed(skill) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 2) """
 expected = {
+    "path-omitted-join": ["1", "2"], "path-omitted-group": ["2"], "path-omitted-empty": ["9"],
+    "path-omitted-using": ["1", "2"], "path-omitted-key": ["1", "2"], "path-omitted-from-list": ["1", "2"],
     "grouped": ["1|NULL|NULL", "2|2|2"], "flat": ["2|2|2"], "grouped-using": ["2"], "aliased": ["1", "2"],
     "before-extension": ["1", "2"], "after-extension": ["1"], "using": ["1", "2"],
     "apply-table": ["1", "2"], "apply-independent": ["1", "2"],

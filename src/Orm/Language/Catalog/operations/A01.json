@@ -15105,6 +15105,36 @@
       "Fixtures": [
         "ForeignKeyNavigation"
       ]
+    },
+    {
+      "OperationId": "relation.no-path",
+      "FamilyId": "A01",
+      "NodeKind": "NoTable",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Omit the optional path when composing FROM and JOIN. Keep the other input when a join has one present side.",
+      "TypeRule": "Return an absent table path with no declared fields.",
+      "NullRule": "Absence contributes no relation or SQL NULL value.",
+      "ConversionRule": "Preserve the surviving relation and its existing read conversions.",
+      "ScopeRule": "Only present sources introduce relation bindings. Discard qualifications for an omitted join.",
+      "ResultShapeRule": "Retain the projection and the exact identity of any surviving table.",
+      "SemanticConstructor": "Korda.Orm.Sql.NoTable",
+      "Renderer": "Normalize via Korda.Orm.SqlSemanticBuilder.OmitAbsentSources before rendering SELECT.",
+      "AvailabilityId": "relation.no-path",
+      "ValidatorIds": [
+        "relation.optional-path"
+      ],
+      "ValuePolicy": "Keep values referenced by surviving sources and drop discarded ON, USING and key qualifications.",
+      "Upstream": "org.jooq.impl.DSL.noPath",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoPath",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ]
     }
   ],
   "Signatures": [
@@ -26789,8 +26819,17 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Path<?> noPath()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.no-path",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NoPath",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
