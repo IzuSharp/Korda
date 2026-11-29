@@ -8,6 +8,12 @@ import vendor_checks
 import qom_checks
 
 
+SCALAR_BUILDERS = {"Korda.Orm.SqlSemanticBuilder." + name for name in (
+    "ScalarFunction", "TemporalTrunc", "TemporalShift", "TemporalDifference", "TemporalDuration",
+    "TemporalClock", "TemporalExtract", "UnaryPlus",
+)}
+
+
 def doc_type(metadata):
     return re.sub(r"`\d+<", "{", metadata).replace(">", "}").replace("!!", "``")
 
@@ -28,7 +34,7 @@ def verify(root, xml):
                 if first in ("byte[]", "Field<T>") and not row["CSharpMethods"]:
                     raise ValueError(f"Missing maintained vendor binary source binding for {row['Id']}")
         for operation in catalogue["Operations"]:
-            if operation["SemanticConstructor"].rsplit(".", 1)[-1] not in ("ScalarFunction", "TemporalTrunc", "TemporalShift", "TemporalDifference", "TemporalDuration", "TemporalClock", "TemporalExtract", "UnaryPlus"):
+            if SCALAR_BUILDERS.isdisjoint(operation["SemanticConstructor"].split(" | ")):
                 continue
             for method in operation["CSharpMethods"]:
                 if method["DeclaringType"] != "Korda.Orm.Sql":
@@ -117,7 +123,7 @@ def generate_consumer(root, target):
         source += [f"    private static void Verify{family}(ref int total)", "    {"]
         path = root / "src/Orm/Language/Catalog/operations" / f"{family}.json"
         for op in json.loads(path.read_text())["Operations"]:
-            if op["SemanticConstructor"] != "Korda.Orm.SqlSemanticBuilder.ScalarFunction":
+            if "Korda.Orm.SqlSemanticBuilder.ScalarFunction" not in op["SemanticConstructor"].split(" | "):
                 continue
             name = op["OperationId"].split(".", 1)[1]
             name = name[0].upper() + name[1:]

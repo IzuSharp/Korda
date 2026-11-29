@@ -37,6 +37,7 @@ internal static partial class Program
         Expect("KORM-QUERY-002", () => Sql.ExtractNullable((DateOnly?)null, SqlDatePart.Day, SqlTypes.Int32));
         Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new TimeOnly(1, 0), SqlDatePart.Nanosecond), DatabaseFamily.Sqlite));
         Expect("KORM-DIALECT-001", () => Render(Sql.Extract(new DateOnly(2024, 1, 1), SqlDatePart.Year, SqlTypes.Decimal), DatabaseFamily.Sqlite));
+        VerifyTextFactories();
         VerifyScalarModelEdges();
         VerifyOffsetTimes();
         VerifyDurations();
@@ -440,6 +441,35 @@ internal static partial class Program
                 default: throw new InvalidOperationException("Unexpected fixture carrier.");
             }
             writer.WriteEndObject();
+        }
+    }
+
+    private static void VerifyTextFactories()
+    {
+        var left = Sql.Value("Ab", SqlTypes.Text);
+        var right = Sql.Value("Z", SqlTypes.Text);
+        var nullable = Sql.Value((string?)null, SqlTypes.NullableText);
+        var suffix = Sql.Value((string?)"z", SqlTypes.NullableText);
+        Same(left.Upper(), Sql.Upper(left), FunctionId.Upper);
+        Same(left.Lower(), Sql.Lower(left), FunctionId.Lower);
+        Same(left.Concat(right), Sql.Concat(left, right), FunctionId.Concat);
+        Same(nullable.UpperNullable(), Sql.UpperNullable(nullable), FunctionId.Upper);
+        Same(nullable.LowerNullable(), Sql.LowerNullable(nullable), FunctionId.Lower);
+        Same(nullable.ConcatNullable(suffix), Sql.ConcatNullable(nullable, suffix), FunctionId.Concat);
+
+        static void Same<T>(Field<T> receiver, Field<T> function, FunctionId operation)
+        {
+            Check(receiver.Node is FunctionNode r && function.Node is FunctionNode f && r.Function == operation &&
+                  f.Function == operation && r.Arguments.SequenceEqual(f.Arguments) &&
+                  r.ResultType == f.ResultType && receiver.TypeDescriptor == function.TypeDescriptor,
+                  "Text factories disagree on operation, argument order or type");
+            foreach (var family in Enum.GetValues<DatabaseFamily>())
+            {
+                var a = Render(receiver, family);
+                var b = Render(function, family);
+                Check(a.Sql == b.Sql && a.Parameters.SequenceEqual(b.Parameters) && a.Parameters.Count != 0,
+                      "Text factories disagree on SQL or ordered bindings");
+            }
         }
     }
 

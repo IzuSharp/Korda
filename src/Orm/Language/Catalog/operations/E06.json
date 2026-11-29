@@ -9,21 +9,21 @@
       "OrderedChildRoles": [
         "model"
       ],
-      "BuilderTransition": "Typed scalar model -> declared operand",
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
       "TypeRule": "Validate the BinToUuid model and source operand bytes at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
       "NullRule": "The operand is required. Retain its own SQL nullability.",
       "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
       "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
-      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
       "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
-      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.scalar.getBinToUuidBytes",
       "ValidatorIds": [
         "model.scalar.opcode",
         "model.scalar.role",
         "model.scalar.type"
       ],
-      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
       "Upstream": "org.jooq.impl.QOM.BinToUuid.$bytes",
       "CSharpMethods": [
         {
@@ -54,21 +54,21 @@
       "OrderedChildRoles": [
         "model"
       ],
-      "BuilderTransition": "Typed scalar model -> declared operand",
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
       "TypeRule": "Validate the UuidToBin model and source operand uuid at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
       "NullRule": "The operand is required. Retain its own SQL nullability.",
       "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
       "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
-      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
       "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
-      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.scalar.getUuidToBinUuid",
       "ValidatorIds": [
         "model.scalar.opcode",
         "model.scalar.role",
         "model.scalar.type"
       ],
-      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
       "Upstream": "org.jooq.impl.QOM.UuidToBin.$uuid",
       "CSharpMethods": [
         {
