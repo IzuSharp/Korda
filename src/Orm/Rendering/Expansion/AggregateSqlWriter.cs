@@ -37,6 +37,8 @@ internal static class AggregateSqlWriter
     internal static void Write(AggregateCallNode node, ISqlWriter w)
     {
         var profile = w.Profile.Family;
+        if (node.Arguments is [QualifiedAsteriskNode] && profile != DatabaseFamily.PostgreSql)
+            throw Unsupported(node.Operation, w, "aggregate.qualified-asterisk");
         node = AggregateFilterLowering.LowerFilter(node, w.Profile);
         if (SqlSemanticBuilder.Concatenating(node.Operation))
         {
@@ -79,6 +81,8 @@ internal static class AggregateSqlWriter
         w.Write(name + "(");
         if (node.Distinct || approximateCount) w.Write("DISTINCT ");
         if (node.Operation == AggregateId.Count && node.Arguments.IsEmpty) w.Write("*");
+        else if (node.Operation == AggregateId.Count && node.Arguments is [QualifiedAsteriskNode star])
+            w.Write(w.Quote(star.Name) + ".*");
         else if (node.Operation == AggregateId.Count && node.Arguments is [TableNode table])
             TableCount(table, node.Distinct, w);
         else if (node.Operation == AggregateId.Count && node.Arguments is [RowValueNode row])

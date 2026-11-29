@@ -42,6 +42,14 @@ def main():
             actual = server_query(args.postgres_container, ["psql", "-U", "postgres", "-XqAt", "-v", "ON_ERROR_STOP=1"], query("PostgreSql"))
             if actual != ["t|t|t|t||t|t|t|1|7||2|7|2|-1|t||||-42|t|t|t"]:
                 raise ValueError(f"Unexpected PostgreSQL result {actual}")
+            stars = ", ".join((out / "stars.sql").read_text().splitlines())
+            statement = f"""WITH ids(id) AS (VALUES (1), (2), (3)),
+                blank(a, b) AS (VALUES (NULL::int, NULL::int), (NULL::int, NULL::int))
+                SELECT {stars} FROM ids LEFT JOIN blank ON ids.id=1;"""
+            counts = server_query(args.postgres_container, ["psql", "-U", "postgres", "-XqAt", "-v", "ON_ERROR_STOP=1"], statement)
+            if counts != ["4|2|1"]:
+                raise ValueError(f"Qualified composite counts lost outer-join NULL semantics: {counts}")
+            print("PostgreSQL distinguished an absent joined record from an all-NULL present record.")
             print("PostgreSQL passed 23 emitted expressions including invalid input and overflow TRY_CAST.")
 
         for family, client, container in (("MySql", "mysql", args.mysql_container),

@@ -42,6 +42,16 @@ Fail("KORM-TYPE-003", () => Sql.Coerce(n, SqlTypes.Int32));
 Check(Sql.Coerce(I(2), SqlTypes.NullableInt32).Node is NullabilityNode, "Coerce has no SQL CAST");
 var typed = Sql.TryCast(S("junk"), SqlTypes.NullableInt32);
 Check(typed.TypeDescriptor == SqlTypes.NullableInt32.Descriptor, "TRY_CAST preserves nullable type");
+var blank = Table.Define(Sql.Name("blank"));
+var columnA = blank.Column("a", SqlTypes.NullableInt32);
+var columnB = blank.Column("b", SqlTypes.NullableInt32);
+var star = blank.Asterisk(columnA, columnB);
+var present = Sql.Count(star);
+var distinctStar = Sql.CountLargeDistinct(star);
+QueryValidator.Validate(Sql.Select(present.As("n")).From(blank).Node);
+Fail("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(present.As("n")).Node));
+Fail("KORM-QUERY-002", () => Sql.CountDistinct(Sql.Asterisk()));
+Fail("KORM-QUERY-002", () => Sql.Count(star.Except(columnB)));
 SqlNode[] ordinary =
 [
     S("Ada").Like(S("A%")).Node,
@@ -64,6 +74,8 @@ foreach (var family in Enum.GetValues<DatabaseFamily>())
     var expressions = ordinary.Select(w.Render).ToList();
     if (family == DatabaseFamily.PostgreSql)
     {
+        File.WriteAllLines(Path.Combine(directory, "stars.sql"),
+            new[] { Sql.CountLarge(Sql.Asterisk()), present, distinctStar }.Select(f => w.Render(f.Node)));
         expressions.Add(w.Render(typed.Node));
         expressions.Add(w.Render(Sql.TryCast(S("2147483648"), SqlTypes.NullableInt32).Node));
         expressions.Add(w.Render(Sql.TryCast(S("-42"), SqlTypes.NullableInt32).Node));
@@ -106,9 +118,10 @@ internal sealed class FixtureWriter(DatabaseFamily family) : ISqlWriter
     public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
     public void Visit(SqlNode node, int precedence)
     {
-        if (AtomSqlWriter.TryWrite(node, this)) return;
+        if (AtomSqlWriter.TryWrite(node, this) || AggregateSqlWriter.TryWrite(node, this)) return;
         switch (node)
         {
+            case FunctionNode { Function: FunctionId.Count, Arguments.Length: 0 }: Write("count(*)"); break;
             case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", _ => "NULL" }); break;
             case LiteralNode { Value: TypedLiteral.IntegerValue i }: Write(i.Value.ToString(CultureInfo.InvariantCulture)); break;
             case LiteralNode { Value: TypedLiteral.TextValue t }: Write("'" + t.Value.Replace("'", "''") + "'"); break;

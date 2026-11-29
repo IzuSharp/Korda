@@ -12,8 +12,10 @@ public sealed class Asterisk
     /// <summary>The relation qualifying this asterisk, when present.</summary>
     public TableLike? Qualifier { get; }
 
-    internal Asterisk(TableLike? qualifier, ImmutableArray<IField> fields, bool known) =>
-        (Qualifier, Fields, HasKnownShape) = (qualifier, fields, known);
+    internal bool HasExclusions { get; }
+
+    internal Asterisk(TableLike? qualifier, ImmutableArray<IField> fields, bool known, bool excluded = false) =>
+        (Qualifier, Fields, HasKnownShape, HasExclusions) = (qualifier, fields, known, excluded);
 
     /// <summary>Excludes declared columns by relation identity and SQL name.</summary>
     public Asterisk Except(params IField[] fields)
@@ -31,7 +33,7 @@ public sealed class Asterisk
         }
         if (remaining.Count == 0)
             throw new KordaOrmException("KORM-QUERY-002", "Asterisk.Except", "The exclusion removed every projected field.");
-        return new(Qualifier, remaining.ToImmutable(), true);
+        return new(Qualifier, remaining.ToImmutable(), true, HasExclusions || fields.Length != 0);
     }
 
     internal void RequireKnown()
