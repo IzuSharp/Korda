@@ -21859,6 +21859,100 @@
       ]
     },
     {
+      "OperationId": "merge.returning-get-body",
+      "FamilyId": "M04",
+      "NodeKind": "MergeNode",
+      "OrderedChildRoles": [
+        "command"
+      ],
+      "BuilderTransition": "Recover a MERGE body without its RETURNING projection and associated slots.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.GetMerge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "merge.returning-get-body",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for MergeNode. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "GetMerge",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeBuilder"
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
+      ]
+    },
+    {
+      "OperationId": "merge.returning-replace-body",
+      "FamilyId": "M04",
+      "NodeKind": "MergeNode",
+      "OrderedChildRoles": [
+        "command",
+        "body"
+      ],
+      "BuilderTransition": "Replace the MERGE body, retaining the existing typed RETURNING projection and its referenced inputs.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.MutationModel.WithMerge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "merge.returning-replace-body",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for MergeNode. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.MutationModel",
+          "MethodName": "WithMerge",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.ReturningMutation`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "body",
+              "Type": "Korda.Orm.MergeBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Insert/verify.py"
+      ]
+    },
+    {
       "OperationId": "merge.set",
       "FamilyId": "M04",
       "NodeKind": "Merge",
@@ -22651,6 +22745,22 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.MergeTarget",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithMergeTarget",
           "MethodName": "Using",
           "GenericArity": 0,
           "Parameters": [
@@ -43125,6 +43235,22 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.MergeTarget",
+          "MethodName": "Using",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.MergeSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.WithMergeTarget",
           "MethodName": "Using",
           "GenericArity": 0,
           "Parameters": [

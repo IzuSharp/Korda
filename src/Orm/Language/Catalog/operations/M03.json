@@ -748,6 +748,49 @@
       ]
     },
     {
+      "OperationId": "delete.confirm-all-rows",
+      "FamilyId": "M03",
+      "NodeKind": "DeleteNode",
+      "OrderedChildRoles": [
+        "command"
+      ],
+      "BuilderTransition": "Set the explicit full-table mutation guard on the immutable command.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.AllRows",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "delete.confirm-all-rows",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for DeleteNode. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "AllRows",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        }
+      ],
+      "Fixtures": [
+        "verify_update_rows.py"
+      ]
+    },
+    {
       "OperationId": "delete.limit",
       "FamilyId": "M03",
       "NodeKind": "Delete",
@@ -858,6 +901,52 @@
             {
               "Name": "count",
               "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Param`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Param`1<System.Int64>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -3957,6 +4046,52 @@
             {
               "Name": "count",
               "Type": "Korda.Orm.Field`1<System.Int64>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Param`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DeleteBuilder"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Limit",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DeleteBuilder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "count",
+              "Type": "Korda.Orm.Param`1<System.Int64>",
               "RefKind": "none",
               "Params": false,
               "Optional": false

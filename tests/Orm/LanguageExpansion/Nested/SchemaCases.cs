@@ -55,6 +55,15 @@ internal static class SchemaCases
             p.GetPrimaryKey()!.GetReferences(actual).Single() != key || p.GetCommentPart().Text != "parent" || p.GetComment() != "parent" ||
             p.GetSchema()?.GetName() != "library" || p.GetCatalog()?.GetName() != "catalog" || p.GetQualifiedName().Segments.Length != 3)
             throw new Exception("Catalog membership, declaration order, exact/fallback lookup and object identity.");
+        var originalName = Sql.Name("library", "named");
+        var comment = Sql.Comment("catalogue entry");
+        var named = Sql.Named(originalName, comment);
+        if (named.GetQualifiedName() != originalName || named.GetName() != "named" || named.GetCommentPart().Text != comment.Text)
+            throw new Exception("Explicit named object lost its identifier or comment.");
+        var start = Sql.Value(3);
+        var options = seq.WithOptions(start: start, max: Sql.Literal(19), cycle: true);
+        if (options.StartWith != start || !options.Cycle || seq.Cycle || seq.StartWith is not null || options.MaxValue is null)
+            throw new Exception("Sequence options changed the original declaration or lost an expression.");
         var labels = Sql.EnumLabels(Sql.Name("library","mood"),actual,(Mood.First,"happy"),(Mood.Second,"sad"));
         var label = labels.LookupLiteral("happy")!;
         if (label.Value != Mood.First || label.Literal != "happy" || label.GetSchema() != actual || label.GetCatalog() != catalog ||

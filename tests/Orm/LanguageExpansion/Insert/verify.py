@@ -30,6 +30,8 @@ def degrees(file):
         rows.extend([f"var d{n} = Sql.InsertInto(Books).Columns({fields});",
                      f"Verify(d{n}.Values({values}), {n}, true);",
                      f"Verify(d{n}.Values({exprs}), {n}, false);",
+                     f"Verify(Sql.InsertInto(Books, {fields}).Values({exprs}), {n}, false);",
+                     f"Verify(Sql.InsertInto(Books, {fields}).Values(new IField[] {{ {exprs} }}), {n}, false);",
                      f"Verify(Sql.InsertInto(Books, Sql.Row({fields})).Values(Sql.Row({exprs})), {n}, false);",
                      f"Verify(d{n}.ValuesOfRecords({record}).ValuesOfRecords(new[] {{ {record} }}.AsEnumerable()), {n}, true, 2);",
                      f"Verify(d{n}.ValuesOfRows(Sql.Row({exprs})).ValuesOfRows(new[] {{ Sql.Row({exprs}) }}.AsEnumerable()), {n}, false, 2);",

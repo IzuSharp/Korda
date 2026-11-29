@@ -11342,6 +11342,49 @@
       ]
     },
     {
+      "OperationId": "metadata.catalog.replace-schemas",
+      "FamilyId": "A01",
+      "NodeKind": "SqlCatalog",
+      "OrderedChildRoles": [
+        "definitions"
+      ],
+      "BuilderTransition": "Replace the catalog schema declarations in order and bind each to the new catalog.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.SqlCatalog.WithSchemas",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.catalog.replace-schemas",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for SqlCatalog. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCatalog",
+          "MethodName": "WithSchemas",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "definitions",
+              "Type": "Korda.Orm.SqlSchema[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCatalog"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
       "OperationId": "metadata.catalog.schemastream",
       "FamilyId": "A01",
       "NodeKind": "SqlCatalog",
@@ -11644,6 +11687,49 @@
       "Fixtures": [
         "SchemaCases",
         "RecordTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.domain.replace-checks",
+      "FamilyId": "A01",
+      "NodeKind": "SqlDomain",
+      "OrderedChildRoles": [
+        "constraints"
+      ],
+      "BuilderTransition": "Replace the ordered SQL check constraints of a typed domain declaration.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.SqlDomain`1.WithChecks",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.domain.replace-checks",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for SqlDomain. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDomain`1",
+          "MethodName": "WithChecks",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "constraints",
+              "Type": "Korda.Orm.SqlConstraint[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDomain`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
       ]
     },
     {
@@ -14097,6 +14183,65 @@
       ]
     },
     {
+      "OperationId": "metadata.enum-labels.declare",
+      "FamilyId": "A01",
+      "NodeKind": "SqlEnumLabels",
+      "OrderedChildRoles": [
+        "name",
+        "schema",
+        "values"
+      ],
+      "BuilderTransition": "Freeze exact SQL enum labels with a CLR value for each label and an optional schema-qualified name.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.Sql.EnumLabels",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.enum-labels.declare",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for SqlEnumLabels. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "EnumLabels",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "schema",
+              "Type": "Korda.Orm.SqlSchema",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.ValueTuple`2<!!0,System.String>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlEnumLabels`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
       "OperationId": "metadata.enumtype.getcatalog",
       "FamilyId": "A01",
       "NodeKind": "SqlEnumLabel",
@@ -14804,6 +14949,22 @@
           "GenericArity": 0,
           "Parameters": [],
           "ReturnType": "Korda.Orm.InverseForeignKey"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.JoinOperations",
+          "MethodName": "Inverse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.InverseForeignKey"
         }
       ],
       "Fixtures": [
@@ -15021,6 +15182,57 @@
       "Fixtures": [
         "SchemaCases",
         "RecordTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.identity.declare",
+      "FamilyId": "A01",
+      "NodeKind": "TableIdentity",
+      "OrderedChildRoles": [
+        "table",
+        "field"
+      ],
+      "BuilderTransition": "Validate and attach a generated identity column to its physical table for typed returning.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.DmlOperations.Identity",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.identity.declare",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for TableIdentity. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DmlOperations",
+          "MethodName": "Identity",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableIdentity`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
       ]
     },
     {
@@ -15547,6 +15759,57 @@
       "Fixtures": [
         "SchemaCases",
         "RecordTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.named.declare",
+      "FamilyId": "A01",
+      "NodeKind": "SqlNamedDeclaration",
+      "OrderedChildRoles": [
+        "name",
+        "comment"
+      ],
+      "BuilderTransition": "Declare an immutable SQL name and its explicit comment.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.Sql.Named",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.named.declare",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for SqlNamedDeclaration. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Named",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "comment",
+              "Type": "Korda.Orm.SqlComment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlNamedDeclaration"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
       ]
     },
     {
@@ -16768,6 +17031,73 @@
       ]
     },
     {
+      "OperationId": "metadata.schema.replace-contents",
+      "FamilyId": "A01",
+      "NodeKind": "SqlSchema",
+      "OrderedChildRoles": [
+        "tables",
+        "domains",
+        "sequences",
+        "udts"
+      ],
+      "BuilderTransition": "Replace and index the typed table, domain, sequence and composite collections of the schema.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.SqlSchema.WithContents",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.schema.replace-contents",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for SqlSchema. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSchema",
+          "MethodName": "WithContents",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "tables",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableMetadata>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "domains",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlDomain>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "sequences",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.ISqlSequenceDeclaration>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "udts",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlCompositeDeclaration>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlSchema"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
       "OperationId": "metadata.schema.sequencestream",
       "FamilyId": "A01",
       "NodeKind": "SqlSchema",
@@ -16913,6 +17243,282 @@
       "Fixtures": [
         "SchemaCases",
         "RecordTypeCases"
+      ]
+    },
+    {
+      "OperationId": "metadata.sequence.replace-options",
+      "FamilyId": "A01",
+      "NodeKind": "SqlSequence",
+      "OrderedChildRoles": [
+        "start",
+        "increment",
+        "min",
+        "max",
+        "cache",
+        "cycle"
+      ],
+      "BuilderTransition": "Replace the typed sequence start, increment, bounds, cache and cycle flag.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.SqlSequence`1.WithOptions",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.sequence.replace-options",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for SqlSequence. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "WithOptions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "increment",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "min",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "max",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "cache",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "cycle",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlSequence`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "metadata.table-record",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTableRecord",
+      "OrderedChildRoles": [
+        "values"
+      ],
+      "BuilderTransition": "Bind a result record to its declared table row by checking degree, ordinal types and row ownership.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.SqlTableRow`1.Record",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.table-record",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for SqlTableRecord. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRow`1",
+          "MethodName": "Record",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "values",
+              "Type": "Korda.Orm.DynamicRecord",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableRecord`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "metadata.table-row",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTableRow",
+      "OrderedChildRoles": [
+        "table",
+        "projection"
+      ],
+      "BuilderTransition": "Declare a closed table projection and verify that every physical column belongs to the same relation.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.Sql.TableRow",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.table-row",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for SqlTableRow. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TableRow",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableRow`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "metadata.table.describe",
+      "FamilyId": "A01",
+      "NodeKind": "SqlTableMetadata",
+      "OrderedChildRoles": [
+        "row",
+        "constraints",
+        "indexes",
+        "identity",
+        "recordVersion",
+        "recordTimestamp",
+        "options",
+        "comment"
+      ],
+      "BuilderTransition": "Validate and freeze table keys, indexes, optional identity, version, timestamp, options and comment.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.SchemaMetadata.Describe",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "metadata.table.describe",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for SqlTableMetadata. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SchemaMetadata",
+          "MethodName": "Describe",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "row",
+              "Type": "Korda.Orm.SqlTableRow`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "constraints",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlConstraint>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "indexes",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "identity",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "recordVersion",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "recordTimestamp",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "options",
+              "Type": "Korda.Orm.SqlTableOptions",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "comment",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableMetadata"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
       ]
     },
     {
@@ -17811,6 +18417,65 @@
       ],
       "Fixtures": [
         "ForeignKeyNavigation"
+      ]
+    },
+    {
+      "OperationId": "reference.declare",
+      "FamilyId": "A01",
+      "NodeKind": "SqlRecordReference",
+      "OrderedChildRoles": [
+        "key",
+        "child",
+        "parent"
+      ],
+      "BuilderTransition": "Bind a completed typed foreign key to its child and parent projections. Validate physical ownership, degree and ordered key descriptors.",
+      "TypeRule": "Retain declared SQL types, conversion identifiers and shape on the resulting model.",
+      "NullRule": "Keep the nullability declared on each input.",
+      "ConversionRule": "Preserve the surviving SQL operand descriptors and conversion identities.",
+      "ScopeRule": "Retain relation identity and validate physical column ownership where the operation requires it.",
+      "ResultShapeRule": "Preserve the shape of the declared model or the materialized statement.",
+      "SemanticConstructor": "Korda.Orm.ForeignKeyNavigation.RecordReference",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "reference.declare",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Freeze ordered declarations and retain only values used by the active model.",
+      "Upstream": "Korda typed model adapter for SqlRecordReference. No separate declaration in the pinned source.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+          "MethodName": "RecordReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "child",
+              "Type": "Korda.Orm.SqlTableRow`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parent",
+              "Type": "Korda.Orm.SqlTableRow`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlRecordReference`2<!!0,!!1>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
       ]
     },
     {
@@ -22223,6 +22888,22 @@
           "MethodName": "GetInverseKey",
           "GenericArity": 0,
           "Parameters": [],
+          "ReturnType": "Korda.Orm.InverseForeignKey"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.JoinOperations",
+          "MethodName": "Inverse",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.SqlConstraint",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
           "ReturnType": "Korda.Orm.InverseForeignKey"
         }
       ],

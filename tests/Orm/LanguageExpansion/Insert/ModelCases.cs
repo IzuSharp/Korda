@@ -62,6 +62,8 @@ internal static partial class Program
         Fail("KORM-QUERY-003", () => DmlValidator.Validate(blank.Node, [], "Update"));
         Fail("KORM-BIND-001", () => blank.Captured.GetCaptured(Slot(second)));
         Check(blank.Captured.GetCaptured(Slot(first)).Value == 3);
+        var sort = MutationSort.From(replacement.Desc(NullOrder.Last));
+        Check(sort.Nulls == NullOrder.Last && sort.Field.AsField(SqlTypes.Int64).Node == replacement.Node);
         var changed = update.WithOrderBy(update.GetOrderBy()).WithLimit(MutationField.From(second))
             .WithSet([MutationAssignment.From(Sql.Set(Price, replacement))]);
         Check(changed.GetOrderBy()[0].Nulls == NullOrder.Last && changed.GetSet()[0].Targets[0].ColumnName!.Segments[0] == "price");
@@ -90,6 +92,14 @@ internal static partial class Program
         Check(m.GetWhenMatched()[0].GetDelete() && m.GetWhenNotMatchedBySource()[0].GetDelete());
         Fail("KORM-BIND-001", () => m.Captured.GetCaptured(Slot(first)));
         Fail("KORM-BIND-001", () => m.Captured.GetCaptured(Slot(second)));
+        var projectedMerge = merge.Returning(Sql.Project<long>(replacement));
+        var bodyOnly = projectedMerge.GetMerge();
+        Check(bodyOnly.GetWhenMatched().Length == 1 && bodyOnly.Captured.GetCaptured(Slot(first)).Value == 3);
+        Fail("KORM-BIND-001", () => bodyOnly.Captured.GetCaptured(Slot(replacement)));
+        var replacedBody = projectedMerge.WithMerge(m);
+        Check(replacedBody.Captured.GetCaptured(Slot(replacement)).Value == 9 && replacedBody.GetMerge().GetWhenMatched()[0].GetDelete());
+        Fail("KORM-BIND-001", () => replacedBody.Captured.GetCaptured(Slot(first)));
+        Fail("KORM-QUERY-002", () => command.Returning(Sql.Project<long>(replacement)).GetMerge());
         var absent = merge.GetWhenNotMatched()[0];
         var repl = absent.WithValues([MutationRow.From(replacement)]);
         var newMerge = merge.WithWhenNotMatched([repl]);

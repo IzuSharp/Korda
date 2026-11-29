@@ -10222,6 +10222,32 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "data-change.alias",
+      "AvailabilityId": "data-change.alias",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "data-change.column",
+      "AvailabilityId": "data-change.column",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "data-change.command",
       "AvailabilityId": "data-change.command",
       "State": "Native",
@@ -10619,6 +10645,19 @@
       ],
       "LoweringRuleId": "mutation.sources-cross-join",
       "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "delete.confirm-all-rows",
+      "AvailabilityId": "delete.confirm-all-rows",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -12294,6 +12333,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "insert.any-key-target",
+      "AvailabilityId": "insert.any-key-target",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "insert.any-update",
       "AvailabilityId": "insert.any-update",
       "State": "Native",
@@ -12365,6 +12417,19 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "KORM-DIALECT-004",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "insert.conflict-options",
+      "AvailabilityId": "insert.conflict-options",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -12931,6 +12996,19 @@
         "mutation.scope",
         "mutation.profile",
         "insert.input"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "insert.source-options",
+      "AvailabilityId": "insert.source-options",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -14691,6 +14769,32 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "merge.returning-get-body",
+      "AvailabilityId": "merge.returning-get-body",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "merge.returning-replace-body",
+      "AvailabilityId": "merge.returning-replace-body",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "merge.set",
       "AvailabilityId": "merge.pg18",
       "State": "Unsupported",
@@ -15477,6 +15581,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "metadata.catalog.replace-schemas",
+      "AvailabilityId": "metadata.catalog.replace-schemas",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "metadata.catalog.schemastream",
       "AvailabilityId": "metadata.catalog.schemastream",
       "State": "Native",
@@ -15589,6 +15706,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "metadata.domain.replace-checks",
+      "AvailabilityId": "metadata.domain.replace-checks",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "metadata.dsl.catalog",
       "AvailabilityId": "metadata.dsl.catalog",
       "State": "Native",
@@ -15665,6 +15795,19 @@
       "ValidatorIds": [
         "metadata.declared-shape",
         "metadata.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.enum-labels.declare",
+      "AvailabilityId": "metadata.enum-labels.declare",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -15911,6 +16054,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "metadata.identity.declare",
+      "AvailabilityId": "metadata.identity.declare",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "metadata.identity.getfield",
       "AvailabilityId": "metadata.identity.getfield",
       "State": "Native",
@@ -16085,6 +16241,19 @@
       "ValidatorIds": [
         "metadata.declared-shape",
         "metadata.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.named.declare",
+      "AvailabilityId": "metadata.named.declare",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -16457,6 +16626,19 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "metadata.schema.replace-contents",
+      "AvailabilityId": "metadata.schema.replace-contents",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "metadata.schema.sequencestream",
       "AvailabilityId": "metadata.schema.sequencestream",
       "State": "Native",
@@ -16505,6 +16687,58 @@
       "ValidatorIds": [
         "metadata.declared-shape",
         "metadata.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.sequence.replace-options",
+      "AvailabilityId": "metadata.sequence.replace-options",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.table-record",
+      "AvailabilityId": "metadata.table-record",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.table-row",
+      "AvailabilityId": "metadata.table-row",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "metadata.table.describe",
+      "AvailabilityId": "metadata.table.describe",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
@@ -28315,6 +28549,84 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "mutation.model-assignment",
+      "AvailabilityId": "mutation.model-assignment",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "mutation.model-field",
+      "AvailabilityId": "mutation.model-field",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "mutation.model-row",
+      "AvailabilityId": "mutation.model-row",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "mutation.model-select",
+      "AvailabilityId": "mutation.model-select",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "mutation.model-sort",
+      "AvailabilityId": "mutation.model-sort",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "mutation.scalar-assignment",
+      "AvailabilityId": "mutation.scalar-assignment",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "nested.collect",
       "AvailabilityId": "default",
       "State": "Emulated",
@@ -29719,6 +30031,19 @@
       ],
       "LoweringRuleId": "reference.filtered-table",
       "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "reference.declare",
+      "AvailabilityId": "reference.declare",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -34363,6 +34688,19 @@
       ],
       "LoweringRuleId": "mutation.sources-cross-join",
       "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "update.confirm-all-rows",
+      "AvailabilityId": "update.confirm-all-rows",
+      "State": "Native",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
