@@ -7,7 +7,7 @@
     <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Program.cs;RenderCases.cs" />
+    <Compile Include="Program.cs;RenderCases.cs;StatementCases.cs" />
     <Compile Include="Rejected.cs" Condition="'$(CheckInvalidDdl)' == 'true'" />
     <ProjectReference Include="../../../../src/Orm/Language/Korda.Orm.Language.csproj" />
     <ProjectReference Include="../../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
