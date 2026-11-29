@@ -62,14 +62,7 @@ public static partial class DdlOperations
     {
         var view = State<DefineView>(b.Node);
         Require(view.As is null, "A SELECT body already exists.");
-        var names = view.OutputNames;
-        if (b.ViewOutputName is { } nameOf)
-        {
-            var outputs = ImmutableArray.CreateBuilder<SqlName>(query.Projection.Fields.Length);
-            foreach (var field in query.Projection.Fields) outputs.Add(One(nameOf(field, outputs.Count)));
-            names = outputs.MoveToImmutable();
-        }
-        return With(b, view with { As = query.Node, SourceShape = query.Projection.Shape, OutputNames = names }, query.Captured);
+        return DdlModel.ViewBody(b, query);
     }
 
     /// <summary>Sets the domain's underlying SQL descriptor.</summary>

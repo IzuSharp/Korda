@@ -77,6 +77,7 @@ public sealed class DdlCommand : IStatementPart
 
 // Transient source metadata for inspecting a DDL builder. Only active grammar enters DdlCommand.
 internal interface IDdlSourceDeclaration { }
+internal readonly record struct ViewOutputDeclaration(SqlName Name, IField? Field = null);
 
 /// <summary>An immutable data-definition builder for a closed verb and object pair.</summary>
 public sealed class DdlBuilder<TVerb, TObject>
@@ -84,9 +85,9 @@ public sealed class DdlBuilder<TVerb, TObject>
     internal DdlCommandNode Node { get; }
     internal ParameterValues Captured { get; }
     // Runtime-only callback of the source's dynamic view-naming overload. Never carried by DdlCommand.
-    internal Func<IField, int, SqlName>? ViewOutputName { get; }
+    internal Func<IField, int, ViewOutputDeclaration>? ViewOutputName { get; }
     internal IDdlSourceDeclaration? SourceDeclaration { get; }
-    internal DdlBuilder(DdlCommandNode node, ParameterValues captured, Func<IField, int, SqlName>? viewOutputName = null,
+    internal DdlBuilder(DdlCommandNode node, ParameterValues captured, Func<IField, int, ViewOutputDeclaration>? viewOutputName = null,
         IDdlSourceDeclaration? sourceDeclaration = null) =>
         (Node, Captured, ViewOutputName, SourceDeclaration) = (node, captured, viewOutputName, sourceDeclaration);
 }

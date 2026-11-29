@@ -145,51 +145,51 @@ public static partial class Sql
 
     /// <summary>Starts CreateView using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.View> CreateView(Table table, params IField[] output) =>
-        CreateView(DdlOperations.TableName(table), output.Select(f => DdlOperations.ColumnNodeOf(f).Name).ToArray());
+        CreateView(DdlOperations.TableName(table)).WithView(table).WithFields(output.Select(field => new SqlViewField(field)));
 
     /// <summary>Starts CreateViewIfNotExists using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.View> CreateViewIfNotExists(Table table, params IField[] output) =>
-        CreateViewIfNotExists(DdlOperations.TableName(table), output.Select(f => DdlOperations.ColumnNodeOf(f).Name).ToArray());
+        CreateViewIfNotExists(DdlOperations.TableName(table)).WithView(table).WithFields(output.Select(field => new SqlViewField(field)));
 
     /// <summary>Starts AlterView using a declared table identity.</summary>
     public static DdlBuilder<D.Alter, D.View> AlterView(Table table) =>
-        AlterView(DdlOperations.TableName(table));
+        AlterView(DdlOperations.TableName(table)).WithView(table);
 
     /// <summary>Starts AlterViewIfExists using a declared table identity.</summary>
     public static DdlBuilder<D.Alter, D.View> AlterViewIfExists(Table table) =>
-        AlterViewIfExists(DdlOperations.TableName(table));
+        AlterViewIfExists(DdlOperations.TableName(table)).WithView(table);
 
     /// <summary>Starts DropView using a declared table identity.</summary>
     public static DdlBuilder<D.Drop, D.View> DropView(Table table) =>
-        DropView(DdlOperations.TableName(table));
+        DropView(DdlOperations.TableName(table)).WithView(table);
 
     /// <summary>Starts DropViewIfExists using a declared table identity.</summary>
     public static DdlBuilder<D.Drop, D.View> DropViewIfExists(Table table) =>
-        DropViewIfExists(DdlOperations.TableName(table));
+        DropViewIfExists(DdlOperations.TableName(table)).WithView(table);
 
     /// <summary>Starts CreateMaterializedView using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.MaterializedView> CreateMaterializedView(Table table, params IField[] output) =>
-        CreateMaterializedView(DdlOperations.TableName(table), output.Select(f => DdlOperations.ColumnNodeOf(f).Name).ToArray());
+        CreateMaterializedView(DdlOperations.TableName(table)).WithView(table).WithFields(output.Select(field => new SqlViewField(field)));
 
     /// <summary>Starts CreateMaterializedViewIfNotExists using a declared table identity.</summary>
     public static DdlBuilder<D.Create, D.MaterializedView> CreateMaterializedViewIfNotExists(Table table, params IField[] output) =>
-        CreateMaterializedViewIfNotExists(DdlOperations.TableName(table), output.Select(f => DdlOperations.ColumnNodeOf(f).Name).ToArray());
+        CreateMaterializedViewIfNotExists(DdlOperations.TableName(table)).WithView(table).WithFields(output.Select(field => new SqlViewField(field)));
 
     /// <summary>Starts AlterMaterializedView using a declared table identity.</summary>
     public static DdlBuilder<D.Alter, D.MaterializedView> AlterMaterializedView(Table table) =>
-        AlterMaterializedView(DdlOperations.TableName(table));
+        AlterMaterializedView(DdlOperations.TableName(table)).WithView(table);
 
     /// <summary>Starts AlterMaterializedViewIfExists using a declared table identity.</summary>
     public static DdlBuilder<D.Alter, D.MaterializedView> AlterMaterializedViewIfExists(Table table) =>
-        AlterMaterializedViewIfExists(DdlOperations.TableName(table));
+        AlterMaterializedViewIfExists(DdlOperations.TableName(table)).WithView(table);
 
     /// <summary>Starts DropMaterializedView using a declared table identity.</summary>
     public static DdlBuilder<D.Drop, D.MaterializedView> DropMaterializedView(Table table) =>
-        DropMaterializedView(DdlOperations.TableName(table));
+        DropMaterializedView(DdlOperations.TableName(table)).WithView(table);
 
     /// <summary>Starts DropMaterializedViewIfExists using a declared table identity.</summary>
     public static DdlBuilder<D.Drop, D.MaterializedView> DropMaterializedViewIfExists(Table table) =>
-        DropMaterializedViewIfExists(DdlOperations.TableName(table));
+        DropMaterializedViewIfExists(DdlOperations.TableName(table)).WithView(table);
 
     /// <summary>Starts CreateIndex using a declared index identity.</summary>
     public static DdlBuilder<D.Create, D.Index> CreateIndex(SqlIndex index) => CreateIndex(index.Name);

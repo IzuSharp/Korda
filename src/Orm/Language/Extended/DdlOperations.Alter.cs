@@ -393,13 +393,20 @@ public static partial class DdlOperations
         AlterAction(b, new ChangeTableComment(comment));
 
     /// <summary>Replaces the SELECT body of the view.</summary>
-    public static DdlBuilder<D.Alter, D.View> As<T>(this DdlBuilder<D.Alter, D.View> b, Query<T> query) =>
-        AlterAction(b, new DefineView(b.Node.Actions is [DefineView { As: null } v] ? v.OutputNames : [], query.Node)
-            { SourceShape = query.Projection.Shape }, query.Captured);
+    public static DdlBuilder<D.Alter, D.View> As<T>(this DdlBuilder<D.Alter, D.View> b, Query<T> query)
+    {
+        if (!b.Node.Actions.IsEmpty && b.Node.Actions is not [DefineView { As: null }])
+            throw Invalid("The ALTER view already has an action.");
+        return DdlModel.ViewBody(b, query);
+    }
 
     /// <summary>Replaces the SELECT body of the view.</summary>
-    public static DdlBuilder<D.Alter, D.MaterializedView> As<T>(this DdlBuilder<D.Alter, D.MaterializedView> b, Query<T> query) =>
-        AlterAction(b, new DefineView([], query.Node) { SourceShape = query.Projection.Shape }, query.Captured);
+    public static DdlBuilder<D.Alter, D.MaterializedView> As<T>(this DdlBuilder<D.Alter, D.MaterializedView> b, Query<T> query)
+    {
+        if (!b.Node.Actions.IsEmpty && b.Node.Actions is not [DefineView { As: null }])
+            throw Invalid("The ALTER view already has an action.");
+        return DdlModel.ViewBody(b, query);
+    }
 
     /// <summary>Applies the Cascade transition.</summary>
     public static DdlBuilder<D.Drop, D.Table> Cascade(this DdlBuilder<D.Drop, D.Table> b) =>

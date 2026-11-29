@@ -4,7 +4,13 @@ namespace Korda.Orm;
 
 public static partial class DdlModel
 {
-    private static DefineSequence SequenceState<V>(DdlBuilder<V, D.Sequence> b) => b.Node.Actions switch
+    private sealed record SequenceSource(IDdlSourceDeclaration? Target, DefineSequence Options, ParameterValues Captured, DdlAction? Active)
+        : IDdlSourceDeclaration;
+
+    private static SequenceSource? SequenceModel<V>(DdlBuilder<V, D.Sequence> b) =>
+        b.SourceDeclaration is SequenceSource model && ReferenceEquals(model.Active, b.Node.Actions.SingleOrDefault()) ? model : null;
+
+    private static DefineSequence SequenceState<V>(DdlBuilder<V, D.Sequence> b) => SequenceModel(b)?.Options ?? b.Node.Actions switch
     {
         [DefineSequence s] => s,
         [RenameObject rename] => DdlOperations.EmptySequence() with { RenameTo = rename.NewName },
@@ -18,24 +24,22 @@ public static partial class DdlModel
 
     private static DdlBuilder<V, D.Sequence> SequenceCopy<V>(DdlBuilder<V, D.Sequence> b, DefineSequence s, ParameterValues? captured = null)
     {
-        var inputs = captured is null ? b.Captured : ParameterValues.MergeCaptured(b.Captured, captured);
-        return new(b.Node with { Actions = [s] }, ModelCaptures.From(inputs, SequenceInputs(s)), sourceDeclaration: b.SourceDeclaration);
-    }
-
-    internal static DdlCommand CompleteAlterSequence(DdlCommandNode node, DefineSequence state, ParameterValues captured)
-    {
-        if (state.RenameTo is { } renamed)
+        var prior = SequenceModel(b)?.Captured ?? b.Captured;
+        var inputs = captured is null ? prior : ParameterValues.MergeCaptured(prior, captured);
+        var all = ModelCaptures.From(inputs, SequenceInputs(s));
+        if (b.Node.Verb != DdlVerb.Alter)
+            return new(b.Node with { Actions = [s] }, all, sourceDeclaration: b.SourceDeclaration);
+        DdlAction? active = s switch
         {
-            var rename = node with { Actions = [new RenameObject(node.Name!, renamed)] };
-            SqlSemanticBuilder.CompleteDdl(rename);
-            return new(rename, ParameterValues.Empty);
-        }
-        if (state.Restart) state = state with { RestartWith = null };
-        if (state == DdlOperations.EmptySequence())
-            throw DdlOperations.Invalid("An ALTER sequence requires an option, restart, or rename.");
-        var command = node with { Actions = [state] };
-        SqlSemanticBuilder.CompleteDdl(command);
-        return new(command, ModelCaptures.From(captured, SequenceInputs(state)));
+            { RenameTo: { } target } => new RenameObject(b.Node.Name!, target),
+            { Restart: true, RestartWith: not null } => s with { RestartWith = null },
+            _ when s == DdlOperations.EmptySequence() => null,
+            _ => s
+        };
+        var applied = active is DefineSequence options ? ModelCaptures.From(all, SequenceInputs(options)) : ParameterValues.Empty;
+        var targetDeclaration = b.SourceDeclaration is SequenceSource old ? old.Target : b.SourceDeclaration;
+        return new(b.Node with { Actions = active is null ? [] : [active] }, applied,
+            sourceDeclaration: new SequenceSource(targetDeclaration, s, all, active));
     }
 
     /// <summary>Recovers the sequence declaration and its schema options after checking the requested SQL type.</summary>
@@ -44,7 +48,8 @@ public static partial class DdlModel
         ArgumentNullException.ThrowIfNull(type);
         if (type.Descriptor != (b.Node.DeclaredSequenceType ?? SqlTypes.Int64.Descriptor))
             throw DdlOperations.Invalid("The requested type differs from the sequence declaration.");
-        return b.SourceDeclaration is SqlSequence<T> declared ? declared : Sql.Sequence(b.Node.Name!, type);
+        var target = b.SourceDeclaration is SequenceSource model ? model.Target : b.SourceDeclaration;
+        return target is SqlSequence<T> declared ? declared : Sql.Sequence(b.Node.Name!, type);
     }
 
     /// <summary>Replaces the sequence declaration while retaining the statement's independently selected options.</summary>
@@ -55,11 +60,13 @@ public static partial class DdlModel
         if (command.Verb == DdlVerb.Alter)
             foreach (var field in SequenceInputs(SequenceState(b)))
                 DdlOperations.SequenceOperand(command, SqlSemanticBuilder.RelationalFieldType(field)!, field);
-        return new(command, b.Captured, sourceDeclaration: sequence);
+        var source = SequenceModel(b);
+        return new(command, b.Captured, sourceDeclaration: source is null ? sequence :
+            source with { Target = sequence, Active = command.Actions.SingleOrDefault() });
     }
 
     private static SqlFieldOperand? ReadOption<V>(DdlBuilder<V, D.Sequence> b, SqlNode? node) =>
-        node is null ? null : new(node, b.Captured);
+        node is null ? null : new(node, SequenceModel(b)?.Captured ?? b.Captured);
 
     private static SqlNode? ReadSequenceField<V>(DdlBuilder<V, D.Sequence> b, IField? value) => value switch
     {
