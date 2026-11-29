@@ -93,6 +93,7 @@ internal static class RankedSelections
             {
                 Distinct = source.Distinct with { Keys = [.. source.Distinct.Keys.Select(rewriter.Visit)] },
                 OrderBy = [.. source.OrderBy.Select(sort => sort with { Expression = rewriter.Visit(sort.Expression) })],
+                LimitPercent = source.LimitPercent, LimitWithTies = source.LimitWithTies,
                 Limit = source.Limit, Offset = source.Offset, Ctes = source.Ctes
             };
         }
@@ -100,7 +101,7 @@ internal static class RankedSelections
         internal SelectNode Inner() => source with
         {
             Projection = [.. Items], Qualify = null, Distinct = ExpansionSelect.All,
-            OrderBy = [], Limit = null, Offset = null, Ctes = [], LockClause = null
+            OrderBy = [], Limit = null, Offset = null, LimitPercent = false, LimitWithTies = false, Ctes = [], LockClause = null
         };
 
         private sealed class Lift(Layers layers, RelationId into, ImmutableHashSet<RelationId> locals, bool phase) : ExpansionTree

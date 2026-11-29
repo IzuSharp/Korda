@@ -8,6 +8,16 @@ internal static class ExpansionSqlWriter
     {
         switch (node)
         {
+            case ParameterNode { Constraint: not ParameterValueConstraint.None } parameter:
+                writer.Write(writer.NextParameter(parameter.Slot, -1, parameter.Type, parameter.Constraint));
+                return true;
+            case SelectNode { LimitPercent: true }:
+                throw ExpansionSelect.Unsupported(writer.Profile, "fetch.percent-needs-ranking");
+            case SelectNode { LimitWithTies: true } page:
+                writer.Visit(page with { Limit = null, Offset = null, LimitWithTies = false, LockClause = null }, parentPrecedence);
+                QueryTailWriter.Write(page.Limit, page.Offset, true, writer);
+                WriteLock(page, writer);
+                return true;
             case ReturningProjectionNode { Image: not null } returning:
                 DataChangeDeltaLowering.WriteProjection(returning, writer);
                 return true;

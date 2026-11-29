@@ -13178,6 +13178,51 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "query.fetch-percent",
+      "AvailabilityId": "default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "fetch.count",
+        "fetch.order",
+        "fetch.scope"
+      ],
+      "LoweringRuleId": "fetch.window-boundary",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "query.fetch-ties",
+      "AvailabilityId": "default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "fetch.count",
+        "fetch.order",
+        "fetch.scope"
+      ],
+      "LoweringRuleId": "fetch.window-boundary",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "query.limit",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "fetch.count",
+        "fetch.order",
+        "fetch.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "query.lock",
       "AvailabilityId": "key-share",
       "State": "Unsupported",
@@ -13286,6 +13331,21 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "lock.sqlite",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "query.offset",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "fetch.count",
+        "fetch.order",
+        "fetch.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

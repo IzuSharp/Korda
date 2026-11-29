@@ -77,6 +77,8 @@ internal sealed record SelectNode(
     DistinctSpecNode Distinct, ImmutableArray<CteDefinitionNode> Ctes,
     LockClauseNode? LockClause) : QueryNode(NodeKind.Select)
 {
+    internal bool LimitPercent { get; init; }
+    internal bool LimitWithTies { get; init; }
     internal SeekNode? Seek { get; init; }
     internal bool GroupByDistinct { get; init; }
 
@@ -99,6 +101,8 @@ internal sealed record SetNode(SetOperationKind Operation, QueryNode Left,
     SqlNode? Offset, ImmutableArray<CteDefinitionNode> Ctes)
     : QueryNode(NodeKind.Set)
 {
+    internal bool LimitPercent { get; init; }
+    internal bool LimitWithTies { get; init; }
     public ImmutableArray<SortNode> OrderBy { get; init => field = Frozen.Copy(value); } = Frozen.Copy(OrderBy);
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }
