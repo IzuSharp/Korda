@@ -56,6 +56,7 @@ static class LoweringTests
         ValuesAndJoins();
         TableFunctions();
         StarAndPaging();
+        CorrelatedAndSeekValues();
         Quantifiers();
         ProfileAndStages();
         Console.WriteLine("Native SQL expansion checks passed.");
@@ -318,6 +319,60 @@ static class LoweringTests
         var setRange = (SelectNode)Before(set.SeekAfter(Sql.Value(1, SqlTypes.Int32)).Node, Pg);
         Expect(setRange.From is DerivedTableNode { Query: SetNode }, "A compound cursor must page the set result.");
         QueryValidator.Validate(setRange);
+    }
+
+    static void CorrelatedAndSeekValues()
+    {
+        var left = Sql.Select(Id).From(Book).Limit(1);
+        var right = Sql.Select(AuthorId).From(AuthorTable).Limit(1);
+        var plain = left.Compare(ComparisonKind.Eq, right);
+        Expect(plain.Node is CompareNode { Left: ScalarSubqueryNode l, Right: ScalarSubqueryNode r } &&
+            l.ResultType == SqlTypes.NullableInt32.Descriptor && r.ResultType == l.ResultType,
+            "An empty scalar query must contribute nullable operands on both sides of a comparison.");
+        QueryValidator.Validate(Sql.Select(Sql.Literal(1, SqlTypes.Int32)).Where(plain).Node);
+        var quantified = left.Compare(ComparisonKind.Gt, Sql.Any(right));
+        Expect(quantified.Node is QuantifiedComparisonNode { Source: ComparisonSource.Query, Left: ScalarSubqueryNode },
+            "A scalar SELECT with ANY must retain both original query boundaries.");
+        Expect(left.Compare(ComparisonKind.Ge, Id).Node is CompareNode { Left: ScalarSubqueryNode, Right: ColumnNode },
+            "A typed field must retain its original correlation identity.");
+        Reject(() => new QueryScalarWriter(Sqlite).Visit(Sql.Scalar(Sql.Select(Id).From(Book)).Node, 0), "KORM-DIALECT-006");
+        var expected = Sql.Scalar(right.LimitLiteral(1));
+        var writer = new QueryScalarWriter(Sqlite);
+        writer.Visit(expected.Node, 0);
+        Expect(writer.Text == "(SELECT 1)", "The scalar must produce one parenthesized SQL subquery.");
+        var exists = new QueryScalarWriter(Pg);
+        exists.Visit(Sql.Exists(left).Node, 0);
+        Expect(exists.Text == "EXISTS (SELECT 1)", "EXISTS must preserve its query grouping.");
+
+        var page = Sql.Select(Id, Price).From(Book).OrderBy(Id.Asc(), Price.Desc());
+        var sought = page.SeekAfter(2, 4);
+        var keys = ((SelectNode)sought.Node).Seek!.Keys;
+        Expect(keys is [ParameterNode a, ParameterNode b] && a.Slot != b.Slot, "Raw cursor components need distinct captured slots.");
+        var mixed = page.SeekBefore(2, Id);
+        Expect(((SelectNode)mixed.Node).Seek!.Keys[1] == Id.Node, "A typed field cannot become an erased CLR capture.");
+        Reject(() => page.SeekAfter("2", "4"), "KORM-QUERY-002");
+        Reject(() => page.SeekValues(false, 2), "KORM-QUERY-002");
+        var dynamic = page.SeekValues(false, 2, 4);
+        Expect(((SelectNode)dynamic.Node).Seek!.Keys.Length == 2, "Runtime-degree cursor must consume the declared order.");
+        var unprojected = Sql.Select(Id).From(Book).OrderBy(Price.Asc());
+        Expect(((SelectNode)unprojected.SeekAfter(3).Node).Seek!.Keys[0] is ParameterNode, "Nonprojected predefined order type should bind.");
+        Reject(() => unprojected.SeekValues(false, 3), "KORM-TYPE-003");
+    }
+
+    private sealed class QueryScalarWriter(SqlProfile profile) : ISqlWriter
+    {
+        private readonly System.Text.StringBuilder text = new();
+        public SqlProfile Profile => profile;
+        internal string Text => text.ToString();
+        public void Write(string value) => text.Append(value);
+        public void Visit(SqlNode node, int precedence)
+        {
+            if (node is QueryNode) Write("SELECT 1");
+            else if (!ExpansionSqlWriter.TryWrite(node, this, precedence, ExpansionCatalog.Describe(profile))) throw new InvalidOperationException();
+        }
+        public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
+        public string Quote(SqlName name) => throw new InvalidOperationException();
+        public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint) => throw new InvalidOperationException();
     }
 
     static void Quantifiers()

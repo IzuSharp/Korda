@@ -13635,6 +13635,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "subquery.compare",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "subquery.shape"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "subquery.scalar",
       "AvailabilityId": "default",
       "State": "Native",
@@ -13644,6 +13658,174 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.dateAdd",
+      "AvailabilityId": "temporal.dateAdd",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.shift.unit",
+        "temporal.shift.type"
+      ],
+      "LoweringRuleId": "temporal.dateAdd.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.dateDiff",
+      "AvailabilityId": "temporal.dateDiff",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.difference.type",
+        "temporal.difference.unit"
+      ],
+      "LoweringRuleId": "temporal.dateDiff.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.dateSub",
+      "AvailabilityId": "temporal.dateSub",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.shift.unit",
+        "temporal.shift.type"
+      ],
+      "LoweringRuleId": "temporal.dateSub.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.localDateAdd",
+      "AvailabilityId": "temporal.localDateAdd",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.shift.unit",
+        "temporal.shift.type"
+      ],
+      "LoweringRuleId": "temporal.localDateAdd.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.localDateDiff",
+      "AvailabilityId": "temporal.localDateDiff",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.difference.type",
+        "temporal.difference.unit"
+      ],
+      "LoweringRuleId": "temporal.localDateDiff.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.localDateSub",
+      "AvailabilityId": "temporal.localDateSub",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.shift.unit",
+        "temporal.shift.type"
+      ],
+      "LoweringRuleId": "temporal.localDateSub.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.localDateTimeAdd",
+      "AvailabilityId": "temporal.localDateTimeAdd",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.shift.unit",
+        "temporal.shift.type"
+      ],
+      "LoweringRuleId": "temporal.localDateTimeAdd.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.localDateTimeDiff",
+      "AvailabilityId": "temporal.localDateTimeDiff",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.difference.type",
+        "temporal.difference.unit"
+      ],
+      "LoweringRuleId": "temporal.localDateTimeDiff.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.localDateTimeSub",
+      "AvailabilityId": "temporal.localDateTimeSub",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.shift.unit",
+        "temporal.shift.type"
+      ],
+      "LoweringRuleId": "temporal.localDateTimeSub.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.timestampAdd",
+      "AvailabilityId": "temporal.timestampAdd",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.shift.unit",
+        "temporal.shift.type"
+      ],
+      "LoweringRuleId": "temporal.timestampAdd.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.timestampDiff",
+      "AvailabilityId": "temporal.timestampDiff",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.difference.type",
+        "temporal.difference.unit"
+      ],
+      "LoweringRuleId": "temporal.timestampDiff.mariadb",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "temporal.timestampSub",
+      "AvailabilityId": "temporal.timestampSub",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "temporal.shift.unit",
+        "temporal.shift.type"
+      ],
+      "LoweringRuleId": "temporal.timestampSub.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"

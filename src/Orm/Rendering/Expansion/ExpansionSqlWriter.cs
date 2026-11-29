@@ -19,6 +19,12 @@ internal static class ExpansionSqlWriter
             case ArithmeticNode arithmetic:
                 ArithmeticScalarWriter.Write(arithmetic, writer);
                 return true;
+            case ScalarSubqueryNode scalar:
+                SubqueryWriter.Scalar(scalar, writer);
+                return true;
+            case ExistsNode exists:
+                SubqueryWriter.Exists(exists, writer);
+                return true;
             case WindowNode window:
                 WindowSpecificationWriter.Write(window, writer);
                 return true;
@@ -33,6 +39,9 @@ internal static class ExpansionSqlWriter
                 return true;
             case XmlTableNode xmlTable:
                 DocumentTableWriter.Write(xmlTable, writer);
+                return true;
+            case RangeContainsNode contains:
+                PostgresTypeWriter.Write(contains, writer);
                 return true;
             case UdtConstructorNode constructor:
                 CompositeWriter.Write(constructor, writer);

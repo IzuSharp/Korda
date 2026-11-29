@@ -2,16 +2,10 @@ using System.Collections;
 
 namespace Korda.Orm;
 
-internal sealed class MergeInputRows : IFieldInputFactory
+internal static class MergeInputRows
 {
-    private static readonly MergeInputRows Factory = new();
-    private MergeInputRows() { }
-    IField IFieldInputFactory.Capture<T>(T input, SqlType<T> type) => Sql.Value(input, type);
+    internal static IField CaptureValue(IField column, object? input) => DeclaredFieldInputs.Capture(column, input);
 
-    internal static IField CaptureValue(IField column, object? input) =>
-        input is IField field ? field : QueryProjection.Payload(column).CaptureInput(input, Factory);
-
-    // Only explicitly runtime-degree or collection overloads enter here. Enumerate the caller's collection once.
     internal static IField[] Capture(IReadOnlyList<IField> columns, IEnumerable inputs)
     {
         ArgumentNullException.ThrowIfNull(inputs);
