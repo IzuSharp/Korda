@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+import numeric_checks
 
 
 def doc_type(metadata):
@@ -35,6 +36,16 @@ def verify(root, xml):
                 if name in expected:
                     raise ValueError(f"Duplicate scalar method binding: {name}")
                 expected[name] = operation["OperationId"]
+    members = {item.attrib["name"] for item in ET.parse(xml).findall(".//member")}
+    numeric = [m for o in json.loads((library / "Catalog/operations/E01.json").read_text())["Operations"]
+               if o["SemanticConstructor"] == "Korda.Orm.SqlSemanticBuilder.PromotedArithmetic" for m in o["CSharpMethods"]]
+    numeric_ids = {f"M:{m['DeclaringType']}.{m['MethodName']}(" +
+                   ",".join(doc_type(p["Type"]) for p in m["Parameters"]) + ")" for m in numeric}
+    numeric_names = {m["MethodName"] for m in numeric}
+    actual_numeric = {item for item in members if item.startswith("M:Korda.Orm.NumericFields.") and
+                      item.split("(", 1)[0].rsplit(".", 1)[-1] in numeric_names}
+    if not numeric_ids or numeric_ids != actual_numeric:
+        raise ValueError("Promoted arithmetic public method identities differ from compiled documentation.")
     actual = {item.attrib["name"] for item in ET.parse(xml).findall(".//member")
               if re.match(r"^M:Korda\.Orm\.Sql\.(\w+)", item.attrib["name"]) and
               re.match(r"^M:Korda\.Orm\.Sql\.(\w+)", item.attrib["name"]).group(1) in source_methods}
@@ -127,7 +138,8 @@ def generate_consumer(root, target):
                 _, result, _ = argument(m["ReturnType"], nullable or op["NullRule"].startswith("Result may"))
                 source.append(f'        CheckBinding({call}, FunctionId.{name}, "{roles}", SqlTypes.{result}, ref total);')
         source.append("    }")
+    source.extend(numeric_checks.consumer(root))
     source += ["    static partial void CheckDeclarations(ref int total)", "    {"]
     source.extend(f"        Verify{name}(ref total);" for name in families)
-    source += ["    }", "}"]
+    source += ["        VerifyNumericBindings(ref total);", "    }", "}"]
     target.write_text("\n".join(source) + "\n")

@@ -45,6 +45,8 @@ def main():
             "typed-date": "2021-01-03", "typed-local-date": "2000-02-29", "typed-time": "23:59:59.999999",
             "typed-local-time": "23:59:59.999999", "typed-timestamp": "2000-02-29 23:59:59.999999",
             "typed-local-timestamp": "2000-02-29 23:59:59.999999",
+            "arithmetic-divide": -3, "arithmetic-zero": None, "arithmetic-remainder": -1, "arithmetic-negative": 7,
+            "arithmetic-add": 2, "arithmetic-subtract": -10, "arithmetic-multiply": -21, "arithmetic-float-divide": 3.5,
             "nand": 2147483647, "xnor": -6, "popcount": 32, "popcount-null": None, "bit-get": 1,
             "bit-set": -2147483648, "bit-clear": 2147483647, "invalid-bit-value": None,
             "negative": -3.5, "square": 12.25, "round": 1.23, "upper": "MIXED", "concat-null": None,
