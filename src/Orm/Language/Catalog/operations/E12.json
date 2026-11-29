@@ -246,7 +246,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlLambda`2.get_Argument | Korda.Orm.SqlPredicateLambda`1.get_Argument",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e12.lambda1.read-arg1",
       "ValidatorIds": [
         "model.operand-identity"

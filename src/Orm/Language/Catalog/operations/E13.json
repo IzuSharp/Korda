@@ -6695,7 +6695,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Tested",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.isjson.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -6789,7 +6789,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Tested",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.isnotjson.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -6883,7 +6883,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Array",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarray.read-fields",
       "ValidatorIds": [
         "model.operand-identity"
@@ -6926,7 +6926,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonNullOption",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarray.read-onnull",
       "ValidatorIds": [
         "model.operand-identity"
@@ -6969,7 +6969,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonReturning",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarray.read-returning",
       "ValidatorIds": [
         "model.operand-identity"
@@ -7012,7 +7012,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Options",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarray.read-type",
       "ValidatorIds": [
         "model.operand-identity"
@@ -7283,7 +7283,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.ArrayAgg",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarrayagg.read-distinct",
       "ValidatorIds": [
         "model.operand-identity"
@@ -7326,7 +7326,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.ArrayAgg",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarrayagg.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -7369,7 +7369,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonNullOption",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarrayagg.read-onnull",
       "ValidatorIds": [
         "model.operand-identity"
@@ -7412,7 +7412,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonReturning",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarrayagg.read-returning",
       "ValidatorIds": [
         "model.operand-identity"
@@ -7632,7 +7632,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarraylength.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -7726,7 +7726,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonNullOption",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarrayquery.read-onnull",
       "ValidatorIds": [
         "model.operand-identity"
@@ -7769,7 +7769,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonReturning",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarrayquery.read-returning",
       "ValidatorIds": [
         "model.operand-identity"
@@ -7813,7 +7813,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Array",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarrayquery.read-select",
       "ValidatorIds": [
         "model.operand-identity"
@@ -7863,7 +7863,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Options",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonarrayquery.read-type",
       "ValidatorIds": [
         "model.operand-identity"
@@ -8134,7 +8134,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbarraylength.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -8228,7 +8228,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbgetattribute.read-attribute",
       "ValidatorIds": [
         "model.operand-identity"
@@ -8271,7 +8271,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbgetattribute.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -8416,7 +8416,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbgetattributeastext.read-attribute",
       "ValidatorIds": [
         "model.operand-identity"
@@ -8459,7 +8459,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbgetattributeastext.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -8604,7 +8604,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbgetelement.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -8647,7 +8647,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbgetelement.read-index",
       "ValidatorIds": [
         "model.operand-identity"
@@ -8792,7 +8792,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbgetelementastext.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -8835,7 +8835,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbgetelementastext.read-index",
       "ValidatorIds": [
         "model.operand-identity"
@@ -8980,7 +8980,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbinsert.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -9023,7 +9023,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbinsert.read-path",
       "ValidatorIds": [
         "model.operand-identity"
@@ -9066,7 +9066,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbinsert.read-value",
       "ValidatorIds": [
         "model.operand-identity"
@@ -9262,7 +9262,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbkeyexists.read-json",
       "ValidatorIds": [
         "model.operand-identity"
@@ -9305,7 +9305,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbkeyexists.read-key",
       "ValidatorIds": [
         "model.operand-identity"
@@ -9450,7 +9450,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbkeys.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -9544,7 +9544,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbremove.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -9587,7 +9587,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbremove.read-path",
       "ValidatorIds": [
         "model.operand-identity"
@@ -9732,7 +9732,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbreplace.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -9775,7 +9775,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbreplace.read-path",
       "ValidatorIds": [
         "model.operand-identity"
@@ -9818,7 +9818,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbreplace.read-value",
       "ValidatorIds": [
         "model.operand-identity"
@@ -10014,7 +10014,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbset.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -10057,7 +10057,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbset.read-path",
       "ValidatorIds": [
         "model.operand-identity"
@@ -10100,7 +10100,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonbset.read-value",
       "ValidatorIds": [
         "model.operand-identity"
@@ -10296,7 +10296,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlJsonEntry`1.get_Value | Korda.Orm.JsonModelOperations.GetJsonEntryValue",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonentry.read-value",
       "ValidatorIds": [
         "model.operand-identity"
@@ -10347,7 +10347,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsongetattribute.read-attribute",
       "ValidatorIds": [
         "model.operand-identity"
@@ -10390,7 +10390,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsongetattribute.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -10535,7 +10535,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsongetattributeastext.read-attribute",
       "ValidatorIds": [
         "model.operand-identity"
@@ -10578,7 +10578,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsongetattributeastext.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -10723,7 +10723,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsongetelement.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -10766,7 +10766,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsongetelement.read-index",
       "ValidatorIds": [
         "model.operand-identity"
@@ -10911,7 +10911,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsongetelementastext.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -10954,7 +10954,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsongetelementastext.read-index",
       "ValidatorIds": [
         "model.operand-identity"
@@ -11099,7 +11099,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsoninsert.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -11142,7 +11142,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsoninsert.read-path",
       "ValidatorIds": [
         "model.operand-identity"
@@ -11185,7 +11185,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsoninsert.read-value",
       "ValidatorIds": [
         "model.operand-identity"
@@ -11381,7 +11381,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonkeyexists.read-json",
       "ValidatorIds": [
         "model.operand-identity"
@@ -11424,7 +11424,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonkeyexists.read-key",
       "ValidatorIds": [
         "model.operand-identity"
@@ -11569,7 +11569,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonkeys.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -11663,7 +11663,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonobject.read-entries",
       "ValidatorIds": [
         "model.operand-identity"
@@ -11706,7 +11706,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonNullOption",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonobject.read-onnull",
       "ValidatorIds": [
         "model.operand-identity"
@@ -11749,7 +11749,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonReturning",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonobject.read-returning",
       "ValidatorIds": [
         "model.operand-identity"
@@ -11792,7 +11792,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Options",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonobject.read-type",
       "ValidatorIds": [
         "model.operand-identity"
@@ -12063,7 +12063,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonObjectAggEntry",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonobjectagg.read-entry",
       "ValidatorIds": [
         "model.operand-identity"
@@ -12106,7 +12106,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonNullOption",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonobjectagg.read-onnull",
       "ValidatorIds": [
         "model.operand-identity"
@@ -12149,7 +12149,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonReturning",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonobjectagg.read-returning",
       "ValidatorIds": [
         "model.operand-identity"
@@ -12369,7 +12369,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonquery.read-json",
       "ValidatorIds": [
         "model.operand-identity"
@@ -12412,7 +12412,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Path",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonquery.read-onempty",
       "ValidatorIds": [
         "model.operand-identity"
@@ -12455,7 +12455,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Path",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonquery.read-onerror",
       "ValidatorIds": [
         "model.operand-identity"
@@ -12498,7 +12498,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonquery.read-path",
       "ValidatorIds": [
         "model.operand-identity"
@@ -12541,7 +12541,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonReturning",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonquery.read-returning",
       "ValidatorIds": [
         "model.operand-identity"
@@ -12584,7 +12584,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Options",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonquery.read-type",
       "ValidatorIds": [
         "model.operand-identity"
@@ -12957,7 +12957,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonremove.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13000,7 +13000,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonremove.read-path",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13145,7 +13145,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonreplace.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13188,7 +13188,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonreplace.read-path",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13231,7 +13231,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonreplace.read-value",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13427,7 +13427,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonset.read-field",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13470,7 +13470,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonset.read-path",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13513,7 +13513,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonset.read-value",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13709,7 +13709,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonvalue.read-json",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13752,7 +13752,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Path",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonvalue.read-onempty",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13795,7 +13795,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonvalue.read-onemptydefault",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13838,7 +13838,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Path",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonvalue.read-onerror",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13881,7 +13881,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonvalue.read-onerrordefault",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13924,7 +13924,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Document",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonvalue.read-path",
       "ValidatorIds": [
         "model.operand-identity"
@@ -13967,7 +13967,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.GetJsonReturning",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonvalue.read-returning",
       "ValidatorIds": [
         "model.operand-identity"
@@ -14010,7 +14010,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.JsonModelOperations.Options",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e13.jsonvalue.read-type",
       "ValidatorIds": [
         "model.operand-identity"

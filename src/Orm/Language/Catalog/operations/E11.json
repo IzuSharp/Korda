@@ -3156,7 +3156,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.GetArrayElements",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.array.read-elements",
       "ValidatorIds": [
         "model.operand-identity"
@@ -3199,7 +3199,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayallmatch.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -3243,7 +3243,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.GetArrayAllMatchPredicate",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayallmatch.read-predicate",
       "ValidatorIds": [
         "model.operand-identity"
@@ -3395,7 +3395,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayanymatch.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -3439,7 +3439,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.GetArrayAnyMatchPredicate",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayanymatch.read-predicate",
       "ValidatorIds": [
         "model.operand-identity"
@@ -3591,7 +3591,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayappend.read-append",
       "ValidatorIds": [
         "model.operand-identity"
@@ -3634,7 +3634,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayappend.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -3779,7 +3779,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayconcat.read-array1",
       "ValidatorIds": [
         "model.operand-identity"
@@ -3822,7 +3822,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayconcat.read-array2",
       "ValidatorIds": [
         "model.operand-identity"
@@ -3967,7 +3967,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arraycontains.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -4010,7 +4010,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arraycontains.read-value",
       "ValidatorIds": [
         "model.operand-identity"
@@ -4155,7 +4155,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayfilter.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -4199,7 +4199,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.GetArrayFilterPredicate",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayfilter.read-predicate",
       "ValidatorIds": [
         "model.operand-identity"
@@ -4351,7 +4351,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayget.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -4394,7 +4394,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayget.read-index",
       "ValidatorIds": [
         "model.operand-identity"
@@ -4539,7 +4539,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arraymap.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -4584,7 +4584,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.GetArrayMapMapper",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arraymap.read-mapper",
       "ValidatorIds": [
         "model.operand-identity"
@@ -4743,7 +4743,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arraynonematch.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -4787,7 +4787,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.GetArrayNoneMatchPredicate",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arraynonematch.read-predicate",
       "ValidatorIds": [
         "model.operand-identity"
@@ -4939,7 +4939,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayoverlap.read-array1",
       "ValidatorIds": [
         "model.operand-identity"
@@ -4982,7 +4982,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayoverlap.read-array2",
       "ValidatorIds": [
         "model.operand-identity"
@@ -5127,7 +5127,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayprepend.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -5170,7 +5170,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayprepend.read-prepend",
       "ValidatorIds": [
         "model.operand-identity"
@@ -5316,7 +5316,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.GetArrayQuery",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayquery.read-query",
       "ValidatorIds": [
         "model.operand-identity"
@@ -5366,7 +5366,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayremove.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -5409,7 +5409,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayremove.read-remove",
       "ValidatorIds": [
         "model.operand-identity"
@@ -5554,7 +5554,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayreplace.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -5597,7 +5597,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayreplace.read-replace",
       "ValidatorIds": [
         "model.operand-identity"
@@ -5640,7 +5640,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayreplace.read-search",
       "ValidatorIds": [
         "model.operand-identity"
@@ -5836,7 +5836,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arrayreverse.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -5930,7 +5930,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arraytostring.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -5973,7 +5973,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arraytostring.read-delimiter",
       "ValidatorIds": [
         "model.operand-identity"
@@ -6016,7 +6016,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.arraytostring.read-nullstring",
       "ValidatorIds": [
         "model.operand-identity"
@@ -6212,7 +6212,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.cardinality.read-array",
       "ValidatorIds": [
         "model.operand-identity"
@@ -6306,7 +6306,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.stringtoarray.read-delimiter",
       "ValidatorIds": [
         "model.operand-identity"
@@ -6349,7 +6349,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.stringtoarray.read-nullstring",
       "ValidatorIds": [
         "model.operand-identity"
@@ -6392,7 +6392,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.ArrayModelOperations.Operand",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e11.stringtoarray.read-string",
       "ValidatorIds": [
         "model.operand-identity"

@@ -412,7 +412,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.Sql.Composite | Korda.Orm.Sql.CompositeAttribute",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.composite.declare",
       "ValidatorIds": [
         "model.operand-identity"
@@ -534,7 +534,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlTableRecord`1.get_Table",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.qualifiedrecord.read-getqualifier",
       "ValidatorIds": [
         "model.operand-identity"
@@ -567,7 +567,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlCompositeDeclaration.get_Descriptor",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.recordqualifier.read-getdatatype",
       "ValidatorIds": [
         "model.operand-identity"
@@ -600,7 +600,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlCompositeDeclaration.get_Package",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.recordqualifier.read-getpackage",
       "ValidatorIds": [
         "model.operand-identity"
@@ -633,7 +633,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlTableRecord`1.get_Table",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.tablerecord.read-gettable",
       "ValidatorIds": [
         "model.operand-identity"
@@ -666,7 +666,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlCompositeConstructor`1.get_Arguments",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.udtconstructor.read-args",
       "ValidatorIds": [
         "model.operand-identity"
@@ -699,7 +699,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlCompositeConstructor`1.get_Declaration",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.udtconstructor.read-udt",
       "ValidatorIds": [
         "model.operand-identity"
@@ -732,7 +732,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_Declaration",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.udtfield.read-getudt",
       "ValidatorIds": [
         "model.operand-identity"
@@ -767,7 +767,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlCompositePath`1.AsQualifier",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.udtpathfield.read-asqualifier",
       "ValidatorIds": [
         "model.operand-identity"
@@ -808,7 +808,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_ParentField",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.udtpathfield.read-getparentfield",
       "ValidatorIds": [
         "model.operand-identity"
@@ -841,7 +841,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_Qualifier",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.udtpathfield.read-getqualifier",
       "ValidatorIds": [
         "model.operand-identity"
@@ -874,7 +874,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_TableField",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.udtpathfield.read-gettablefield",
       "ValidatorIds": [
         "model.operand-identity"
@@ -907,7 +907,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_Qualifier",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.udtpathtablefield.read-getqualifier",
       "ValidatorIds": [
         "model.operand-identity"
@@ -940,7 +940,7 @@
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
       "SemanticConstructor": "Korda.Orm.SqlCompositeConstructor`1.get_Declaration",
-      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n04.udtrecord.read-udt",
       "ValidatorIds": [
         "model.operand-identity"

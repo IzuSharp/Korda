@@ -2399,7 +2399,7 @@
       "ScopeRule": "Freeze the original captured slots used by this operand.",
       "ResultShapeRule": "Recover an indexed or named slot preserving its logical identity. A structural literal has no slot.",
       "SemanticConstructor": "Korda.Orm.ParameterOperations.GetBoundParameter",
-      "Renderer": "Korda.Orm.ParameterOperations.GetBoundParameter",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.a02.bound-slot",
       "ValidatorIds": [
         "model.operand-witness"
@@ -2425,7 +2425,7 @@
         }
       ],
       "Fixtures": [
-        "OperandWitnesses"
+        "Atoms/ParameterModeCases.cs#Verify"
       ]
     },
     {

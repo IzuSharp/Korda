@@ -432,7 +432,7 @@
       "ScopeRule": "Freeze the original captured slots used by this operand.",
       "ResultShapeRule": "Retain the originating field, its declared type and only its referenced slots.",
       "SemanticConstructor": "Korda.Orm.SqlFieldOperand.From|Korda.Orm.SqlFieldOperand.get_Type|Korda.Orm.SqlFieldOperand.get_ConversionId",
-      "Renderer": "Korda.Orm.SqlFieldOperand.From",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e00.field-model",
       "ValidatorIds": [
         "model.operand-witness"
@@ -474,7 +474,7 @@
         }
       ],
       "Fixtures": [
-        "OperandWitnesses"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -491,7 +491,7 @@
       "ScopeRule": "Freeze the original captured slots used by this operand.",
       "ResultShapeRule": "Recover a typed field only after exact SQL descriptor agreement.",
       "SemanticConstructor": "Korda.Orm.SqlFieldOperand.AsField",
-      "Renderer": "Korda.Orm.SqlFieldOperand.AsField",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e00.field-witness",
       "ValidatorIds": [
         "model.operand-witness"
@@ -517,7 +517,7 @@
         }
       ],
       "Fixtures": [
-        "OperandWitnesses"
+        "Aggregates/Program.cs"
       ]
     },
     {
@@ -738,7 +738,7 @@
       "ScopeRule": "Freeze the original captured slots used by this operand.",
       "ResultShapeRule": "Check projected degree, descriptor, conversion and mapped output before recovering the query.",
       "SemanticConstructor": "Korda.Orm.SqlQueryOperand.AsQuery|Korda.Orm.SqlQueryOperand.get_Columns",
-      "Renderer": "Korda.Orm.SqlQueryOperand.AsQuery",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e00.query-witness",
       "ValidatorIds": [
         "model.operand-witness"
@@ -772,7 +772,7 @@
         }
       ],
       "Fixtures": [
-        "OperandWitnesses"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -789,7 +789,7 @@
       "ScopeRule": "Freeze the original captured slots used by this operand.",
       "ResultShapeRule": "Check that this subquery has exactly one column matching the declared type.",
       "SemanticConstructor": "Korda.Orm.SqlQueryOperand.AsScalarQuery",
-      "Renderer": "Korda.Orm.SqlQueryOperand.AsScalarQuery",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e00.scalar-query-witness",
       "ValidatorIds": [
         "model.operand-witness"
@@ -815,7 +815,7 @@
         }
       ],
       "Fixtures": [
-        "OperandWitnesses"
+        "Operands/AtomModels.cs#Run"
       ]
     },
     {
@@ -832,7 +832,7 @@
       "ScopeRule": "Freeze the original captured slots used by this operand.",
       "ResultShapeRule": "Recover the typed sort field with its declared order and NULL placement.",
       "SemanticConstructor": "Korda.Orm.SqlSortOperand.AsSort|Korda.Orm.SqlSortOperand.get_Field|Korda.Orm.SqlSortOperand.get_Direction|Korda.Orm.SqlSortOperand.get_Nulls",
-      "Renderer": "Korda.Orm.SqlSortOperand.AsSort",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "model.e00.sort-witness",
       "ValidatorIds": [
         "model.operand-witness"
@@ -882,7 +882,7 @@
         }
       ],
       "Fixtures": [
-        "OperandWitnesses"
+        "Aggregates/Program.cs"
       ]
     },
     {
