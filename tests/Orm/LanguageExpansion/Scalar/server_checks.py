@@ -1,4 +1,5 @@
 """Execute the native scalar renderer's prepared SQL with profile command-line clients."""
+from datetime import datetime
 from decimal import Decimal
 import json
 import os
@@ -49,6 +50,8 @@ def verify(path):
         if not actual_version.startswith(version):
             raise ValueError(f"Expected {engine} {version}, found {actual_version}")
         if not pg:
+            if run("SELECT @@have_compress;") != ["YES"]:
+                raise ValueError("Vendor compression fixtures require an enabled native compression library")
             if run("SELECT @@block_encryption_mode;") != ["aes-128-ecb"]:
                 raise ValueError("Scalar AES fixtures require aes-128-ecb")
             if engine == "MariaDb" and run("SELECT @@old_passwords;") != ["0"]:
@@ -88,6 +91,8 @@ def verify(path):
                 raise AssertionError(f"{engine}.{case['case']} returned {output}")
             if case["type"] == "float64" and expected != "<sql-null>":
                 equal = abs(Decimal(output[0]) - Decimal(expected)) <= Decimal("0.000000000001")
+            elif case["type"] == "timestamp" and expected != "<sql-null>":
+                equal = datetime.fromisoformat(output[0]) == datetime.fromisoformat(expected)
             else:
                 equal = output[0] == expected
             if not equal:
