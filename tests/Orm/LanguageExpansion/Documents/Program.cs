@@ -5,6 +5,13 @@ using Korda.Orm;
 using Korda.Orm.Compilation;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
+if (args is ["--maria-json", var directory])
+{
+    Directory.CreateDirectory(directory);
+    MariaJsonCases.Run(directory, new SqlProfile(DatabaseFamily.MariaDb, new(11,8), new(11,9),
+        PlaceholderStyle.Named, ImmutableDictionary<string,string>.Empty));
+    return;
+}
 var pg = new SqlProfile(DatabaseFamily.PostgreSql, new(18,0), new(19,0), PlaceholderStyle.Numbered, ImmutableDictionary<string,string>.Empty);
 var sqlite = pg with { Family = DatabaseFamily.Sqlite };
 var write = new TestWriter(pg);
@@ -137,6 +144,9 @@ internal sealed class TestWriter(SqlProfile profile) : ISqlWriter
             case ColumnNode column: Write(Quote(column.Name)); break;
             case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", _ => "NULL" }); break;
             case NotNode negated: Write("(NOT "); Visit(negated.Expression, 0); Write(")"); break;
+            case CastNode { ResultType.Id.Value: "int64" } cast when Profile.Family == DatabaseFamily.MariaDb:
+                Write("CAST("); Visit(cast.Value, 0); Write(" AS SIGNED)"); break;
+            case ArithmeticNode arithmetic: ArithmeticScalarWriter.Write(arithmetic, this); break;
             case NamedFunctionNode { CapabilityId: "fixture.tick" } named:
                 var capabilities = new DialectCapabilitySet("fixtures", "1", Profile,
                     [new("function.scalar", named.CapabilityId, SqlCapabilityState.Native, [], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any)]);

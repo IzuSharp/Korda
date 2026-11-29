@@ -4,7 +4,7 @@ namespace Korda.Orm.ScalarTests;
 
 internal static partial class Program
 {
-    private static void WriteServerCases(string path)
+    private static void WriteServerCases(string path, DatabaseFamily? selected = null)
     {
         using var file = File.Create(path);
         using var json = new Utf8JsonWriter(file);
@@ -14,6 +14,7 @@ internal static partial class Program
         var guid = Guid.Parse("00112233-4455-6677-8899-aabbccddeeff");
         foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
+            if (selected.HasValue && family != selected.Value) continue;
             if (family == DatabaseFamily.PostgreSql)
             {
                 Add("portable-index-positive", Sql.SubstringIndex("a::b::::c", "::", 2), "a::b");
