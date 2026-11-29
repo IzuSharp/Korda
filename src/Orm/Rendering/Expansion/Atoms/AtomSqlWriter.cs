@@ -23,9 +23,9 @@ internal static partial class AtomSqlWriter
                 _ => throw Unsupported(w, "cast.try")
             };
             SqlSemanticBuilder.RequireDuplicable(cast.Value, "cast.try.repeat", w.Profile);
-            w.Write("CASE WHEN pg_catalog.pg_input_is_valid("); w.Visit(cast.Value, 0);
+            w.Write("CAST(CASE WHEN pg_catalog.pg_input_is_valid("); w.Visit(cast.Value, 0);
             w.Write(", '" + target + "') THEN CAST("); w.Visit(cast.Value, 0);
-            w.Write(" AS " + target + ") END");
+            w.Write(" AS text) END AS " + target + ")");
             return true;
         }
         if (node is not PredicateNode p) return false;
