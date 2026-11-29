@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Language/Korda.Orm.Language.csproj" />
+    <ProjectReference Include="../Rendering/Korda.Orm.Rendering.csproj" />
+    <ProjectReference Include="../Schema/Korda.Orm.SchemaModel.csproj" />
+  </ItemGroup>
+</Project>

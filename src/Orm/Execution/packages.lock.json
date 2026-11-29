@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net11.0": {
+      "Dapper.AOT": {
+        "type": "Direct",
+        "requested": "[1.1.0, 1.1.0]",
+        "resolved": "1.1.0",
+        "contentHash": "xcvzWs28jBBmQk4VB9fmTbIN3AztSb3KwuUXoWZJfcl5YtKnrN3N+GvXOOLkzZbNKGIcq0tQLch7pWPKUsjSyQ=="
+      },
+      "Microsoft.NET.ILLink.Tasks": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "gK2aq4XvChj5kvozpPHrkfKkr7zc5Z4xoTrJb4GPZzDEPMlCk0TX632bwY3LsWcX2UVcVRQBBGzsBGC2lq6YhA=="
+      },
+      "korda.orm.contracts": {
+        "type": "Project"
+      },
+      "korda.orm.language": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.rendering": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.schemamodel": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.types": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )"
+        }
+      }
+    }
+  }
+}

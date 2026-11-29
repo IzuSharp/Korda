@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <ProduceOnlyReferenceAssembly>true</ProduceOnlyReferenceAssembly>
+    <SurfaceRole>language</SurfaceRole>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../../src/Orm/Contracts/Korda.Orm.Contracts.csproj" />
+    <SurfaceSource Include="RowOverloads.cs;Expressions.cs" />
+  </ItemGroup>
+  <Import Project="../SurfaceInputs.targets" />
+</Project>

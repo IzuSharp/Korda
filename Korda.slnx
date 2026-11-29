@@ -116,4 +116,36 @@
   <Folder Name="/tools/B13/">
     <Project Path="tests/Query.Fluent/ApiCheck/ApiCheck.csproj" />
   </Folder>
+  <Folder Name="/src/Orm/">
+    <Project Path="src/Orm/AdvancedTypes/Korda.Orm.AdvancedTypes.csproj" />
+    <Project Path="src/Orm/Compiler/Korda.Orm.Compiler.csproj" />
+    <Project Path="src/Orm/Contracts/Korda.Orm.Contracts.csproj" />
+    <Project Path="src/Orm/Dialects/MariaDb/Korda.Orm.Dialects.MariaDb.csproj" />
+    <Project Path="src/Orm/Dialects/MySql/Korda.Orm.Dialects.MySql.csproj" />
+    <Project Path="src/Orm/Dialects/PostgreSql/Korda.Orm.Dialects.PostgreSql.csproj" />
+    <Project Path="src/Orm/Dialects/Sqlite/Korda.Orm.Dialects.Sqlite.csproj" />
+    <Project Path="src/Orm/Execution/Korda.Orm.Execution.csproj" />
+    <Project Path="src/Orm/Generation/Korda.Orm.Generators.csproj" />
+    <Project Path="src/Orm/Language/Korda.Orm.Language.csproj" />
+    <Project Path="src/Orm/Nested/Korda.Orm.Nested.csproj" />
+    <Project Path="src/Orm/Parser/Korda.Orm.Parser.csproj" />
+    <Project Path="src/Orm/Precompile.Build/Korda.Orm.Precompile.Build.csproj" />
+    <Project Path="src/Orm/Providers/MySql/Korda.Orm.MySql.csproj" />
+    <Project Path="src/Orm/Providers/PostgreSql/Korda.Orm.PostgreSql.csproj" />
+    <Project Path="src/Orm/Providers/Sqlite/Korda.Orm.Sqlite.csproj" />
+    <Project Path="src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
+    <Project Path="src/Orm/Schema/Korda.Orm.SchemaModel.csproj" />
+    <Project Path="src/Orm/SchemaTool/Korda.Orm.SchemaTool.csproj" />
+    <Project Path="src/Orm/Types/Korda.Orm.Types.csproj" />
+  </Folder>
+  <Folder Name="/tests/Orm/">
+    <Project Path="tests/Orm/Contracts/CompilerModelHost/CompilerModelHost.csproj" />
+    <Project Path="tests/Orm/Contracts/Korda.Orm.Contracts.Tests.csproj" />
+    <Project Path="tests/Orm/Contracts/Surface.Reference/Consumer/PublicConsumer.csproj" />
+    <Project Path="tests/Orm/Contracts/Surface.Reference/Execution/Execution.Reference.csproj" />
+    <Project Path="tests/Orm/Contracts/Surface.Reference/Language/Language.Reference.csproj" />
+    <Project Path="tests/Orm/Contracts/Surface.Reference/Producer/GeneratedProducer.csproj" />
+    <Project Path="tests/Orm/Contracts/Surface.Reference/Rendering/Rendering.Reference.csproj" />
+    <Project Path="tests/Orm/Contracts/Surface.Reference/Types/Types.Reference.csproj" />
+  </Folder>
 </Solution>

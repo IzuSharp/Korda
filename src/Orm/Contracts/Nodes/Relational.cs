@@ -1,0 +1,29 @@
+using System.Collections.Immutable;
+
+namespace Korda.Orm;
+
+internal sealed record CteDefinitionNode(CteId Id, string Name,
+    ResultShape Columns, SqlNode Body, bool Recursive,
+    CteMaterialization Materialization) : SqlNode(NodeKind.CteDefinition);
+internal sealed record CteReferenceNode(CteId Cte, RelationId Relation,
+    string Alias) : SqlNode(NodeKind.CteReference);
+internal sealed record DerivedTableNode(QueryNode Query, RelationId Relation,
+    string Alias) : SqlNode(NodeKind.DerivedTable);
+internal sealed record WindowFrameNode(WindowFrameUnit Unit, WindowBound Start,
+    WindowBound End, WindowExclusion? Exclusion);
+internal sealed record WindowNode(ImmutableArray<SqlNode> Partition,
+    ImmutableArray<SortNode> Order, WindowFrameNode? Frame, string? BaseWindowName = null)
+    : SqlNode(NodeKind.Window)
+{
+    public ImmutableArray<SqlNode> Partition { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Partition);
+    public ImmutableArray<SortNode> Order { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Order);
+}
+internal sealed record NamedWindowNode(string Name, WindowNode Definition)
+    : SqlNode(NodeKind.NamedWindow);
+internal sealed record OverNode(SqlNode Function, WindowNode? InlineWindow,
+    string? WindowName, SqlTypeDescriptor ResultType, string? ConversionId)
+    : SqlNode(NodeKind.Over);
+internal sealed record ExistsNode(QueryNode Query) : SqlNode(NodeKind.Exists);
+internal sealed record ScalarSubqueryNode(QueryNode Query,
+    SqlTypeDescriptor ResultType, string? ConversionId)
+    : SqlNode(NodeKind.ScalarSubquery);

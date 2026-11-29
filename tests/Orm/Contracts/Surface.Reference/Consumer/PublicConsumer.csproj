@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <SurfaceRole>consumer</SurfaceRole>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Execution/Execution.Reference.csproj" />
+    <ProjectReference Include="../Producer/GeneratedProducer.csproj" />
+    <ProjectReference Include="../Language/Language.Reference.csproj" />
+    <ProjectReference Include="../Types/Types.Reference.csproj" />
+    <ProjectReference Include="../Rendering/Rendering.Reference.csproj" />
+    <Compile Include="Positive/*.cs" />
+    <Compile Include="Negative/$(NegativeCase).cs" Condition="'$(NegativeCase)' != ''" />
+    <SurfaceSource Include="RowConsumer.cs;Cardinalities.cs;ExpressionConsumer.cs" />
+  </ItemGroup>
+  <Import Project="../SurfaceInputs.targets" />
+</Project>

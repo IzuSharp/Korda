@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <OutputType Condition="Exists('$(MSBuildProjectDirectory)/Program.cs')">Exe</OutputType>
+    <UseAppHost>false</UseAppHost>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>korda-orm-schema</ToolCommandName>
+    <PackageId>Korda.Orm.Schema</PackageId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Schema/Korda.Orm.SchemaModel.csproj" />
+    <ProjectReference Include="../Execution/Korda.Orm.Execution.csproj" />
+    <ProjectReference Include="../Providers/PostgreSql/Korda.Orm.PostgreSql.csproj" />
+    <ProjectReference Include="../Providers/Sqlite/Korda.Orm.Sqlite.csproj" />
+    <ProjectReference Include="../Providers/MySql/Korda.Orm.MySql.csproj" />
+    <Compile Include="../Generation/Model/Schema*.cs" Link="Generation/Model/%(Filename)%(Extension)" />
+    <Compile Include="../Generation/Emission/Schema*.cs" Link="Generation/Emission/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

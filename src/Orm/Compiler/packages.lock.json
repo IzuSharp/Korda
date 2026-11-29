@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net11.0": {
+      "korda.orm.advancedtypes": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.contracts": {
+        "type": "Project"
+      },
+      "korda.orm.dialects.mariadb": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.AdvancedTypes": "[0.1.0-preview.1, )",
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
+          "Korda.Orm.Nested": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.dialects.mysql": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.AdvancedTypes": "[0.1.0-preview.1, )",
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
+          "Korda.Orm.Nested": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.dialects.postgresql": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.AdvancedTypes": "[0.1.0-preview.1, )",
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
+          "Korda.Orm.Nested": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.dialects.sqlite": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.AdvancedTypes": "[0.1.0-preview.1, )",
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
+          "Korda.Orm.Nested": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.language": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.nested": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.AdvancedTypes": "[0.1.0-preview.1, )",
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.rendering": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.schemamodel": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.types": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )"
+        }
+      }
+    }
+  }
+}

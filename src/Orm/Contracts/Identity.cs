@@ -1,0 +1,113 @@
+using System.Collections.Immutable;
+
+namespace Korda.Orm;
+
+/// <summary>Identifies a scalar or list parameter within a binding scope.</summary>
+public readonly record struct SlotId(long Value)
+{
+    private static long next;
+    internal static SlotId Allocate() => new(Interlocked.Increment(ref next));
+}
+
+/// <summary>Identifies a relation instance independently of its SQL alias.</summary>
+public readonly record struct RelationId(long Value)
+{
+    private static long next;
+    internal static RelationId Allocate() => new(Interlocked.Increment(ref next));
+}
+
+/// <summary>Identifies a common table expression within a query.</summary>
+public readonly record struct CteId(long Value)
+{
+    private static long next;
+    internal static CteId Allocate() => new(Interlocked.Increment(ref next));
+}
+
+/// <summary>Versioned fingerprint of the SQL template and its layout.</summary>
+public readonly record struct TemplateId(string Value)
+{
+    /// <summary>The value represented by this handle.</summary>
+    public string Value { get; init => field = Validate(value); } = Validate(Value);
+
+    private static string Validate(string value) => !string.IsNullOrWhiteSpace(value) ? value
+        : throw Diagnostics.Argument("KORM-MODEL-001", nameof(value), "A template ID is required.");
+}
+
+/// <summary>A qualified SQL identifier. Each segment is quoted independently.</summary>
+public sealed record SqlName(ImmutableArray<string> Segments)
+{
+    /// <summary>Ordered, unquoted SQL identifier segments.</summary>
+    public ImmutableArray<string> Segments { get; init => field = Validate(value); } = Validate(Segments);
+
+    private static ImmutableArray<string> Validate(ImmutableArray<string> segments)
+    {
+        if (segments.IsDefaultOrEmpty)
+            throw Diagnostics.Argument("KORM-SCOPE-002", nameof(segments), "A SQL name requires a segment.");
+        foreach (var segment in segments)
+            Segment(segment);
+        return Frozen.Copy(segments);
+    }
+
+    internal static string Segment(string name)
+    {
+        if (string.IsNullOrEmpty(name) || name.Contains('\0'))
+            throw Diagnostics.Argument("KORM-SCOPE-002", nameof(name), "An identifier segment is empty or contains NUL.");
+        return name;
+    }
+}
+
+/// <summary>A typed scalar slot. Two slots may share a display name.</summary>
+public sealed class Param<T>
+{
+    /// <summary>The identity used to bind or resolve this handle independently of its name.</summary>
+    public SlotId Id { get; }
+    /// <summary>The diagnostic name of this slot.</summary>
+    public string Name { get; }
+    /// <summary>The declared SQL type of the value.</summary>
+    public SqlType<T> Type { get; }
+
+    internal Param(string name, SqlType<T> type) : this(SlotId.Allocate(), name, type) { }
+
+    internal Param(SlotId id, string name, SqlType<T> type)
+    {
+        ArgumentNullException.ThrowIfNull(type);
+        (Id, Name, Type) = (id, SqlName.Segment(name), type);
+    }
+}
+
+/// <summary>A typed list slot with an explicit element descriptor.</summary>
+public sealed class ListParam<T>
+{
+    /// <summary>The identity used to bind or resolve this handle independently of its name.</summary>
+    public SlotId Id { get; }
+    /// <summary>The diagnostic name of this slot.</summary>
+    public string Name { get; }
+    /// <summary>The SQL type and capture policy of each element.</summary>
+    public SqlType<T> ElementType { get; }
+
+    internal ListParam(string name, SqlType<T> elementType) : this(SlotId.Allocate(), name, elementType) { }
+
+    internal ListParam(SlotId id, string name, SqlType<T> elementType)
+    {
+        ArgumentNullException.ThrowIfNull(elementType);
+        (Id, Name, ElementType) = (id, SqlName.Segment(name), elementType);
+    }
+}
+
+internal static class Frozen
+{
+    // The caller may have adopted a mutable array with ImmutableCollectionsMarshal.
+    internal static ImmutableArray<T> Copy<T>(ImmutableArray<T> value)
+    {
+        if (value.IsDefault)
+            throw Diagnostics.Argument("KORM-MODEL-001", nameof(value), "An initialized sequence is required.");
+        return ImmutableArray.Create(value.AsSpan());
+    }
+
+    internal static ImmutableArray<ImmutableArray<T>> CopyRows<T>(ImmutableArray<ImmutableArray<T>> rows)
+    {
+        if (rows.IsDefault)
+            throw Diagnostics.Argument("KORM-MODEL-001", nameof(rows), "An initialized sequence is required.");
+        return rows.Select(row => Copy(row)).ToImmutableArray();
+    }
+}

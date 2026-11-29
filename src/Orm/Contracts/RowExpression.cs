@@ -1,0 +1,193 @@
+using System.Collections.Immutable;
+
+namespace Korda.Orm;
+
+/// <summary>A typed row expression of degree 1.</summary>
+public sealed class RowExpression<T1>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(1), captured);
+}
+
+/// <summary>A typed row expression of degree 2.</summary>
+public sealed class RowExpression<T1, T2>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(2), captured);
+}
+
+/// <summary>A typed row expression of degree 3.</summary>
+public sealed class RowExpression<T1, T2, T3>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(3), captured);
+}
+
+/// <summary>A typed row expression of degree 4.</summary>
+public sealed class RowExpression<T1, T2, T3, T4>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(4), captured);
+}
+
+/// <summary>A typed row expression of degree 5.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(5), captured);
+}
+
+/// <summary>A typed row expression of degree 6.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(6), captured);
+}
+
+/// <summary>A typed row expression of degree 7.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(7), captured);
+}
+
+/// <summary>A typed row expression of degree 8.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(8), captured);
+}
+
+/// <summary>A typed row expression of degree 9.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(9), captured);
+}
+
+/// <summary>A typed row expression of degree 10.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(10), captured);
+}
+
+/// <summary>A typed row expression of degree 11.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(11), captured);
+}
+
+/// <summary>A typed row expression of degree 12.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(12), captured);
+}
+
+/// <summary>A typed row expression of degree 13.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(13), captured);
+}
+
+/// <summary>A typed row expression of degree 14.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(14), captured);
+}
+
+/// <summary>A typed row expression of degree 15.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(15), captured);
+}
+
+/// <summary>A typed row expression of degree 16.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(16), captured);
+}
+
+/// <summary>A typed row expression of degree 17.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(17), captured);
+}
+
+/// <summary>A typed row expression of degree 18.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(18), captured);
+}
+
+/// <summary>A typed row expression of degree 19.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(19), captured);
+}
+
+/// <summary>A typed row expression of degree 20.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(20), captured);
+}
+
+/// <summary>A typed row expression of degree 21.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(21), captured);
+}
+
+/// <summary>A typed row expression of degree 22.</summary>
+public sealed class RowExpression<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>
+{
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+    internal RowExpression(RowValueNode node, ParameterValues captured) => (Node, Captured) = (node.RequireDegree(22), captured);
+}
+
+/// <summary>A row with explicit runtime degree and ordered component descriptors.</summary>
+public sealed class RowExpressionN
+{
+    /// <summary>The number of fields in this row expression.</summary>
+    public int Degree => Types.Length;
+    /// <summary>The SQL descriptors in component order.</summary>
+    public ImmutableArray<SqlTypeDescriptor> Types => Node.Types;
+    internal RowValueNode Node { get; }
+    internal ParameterValues Captured { get; }
+
+    internal RowExpressionN(RowValueNode node, ParameterValues captured) =>
+        (Node, Captured) = (node.RequireDegree(), captured);
+}

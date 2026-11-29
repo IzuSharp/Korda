@@ -1,0 +1,48 @@
+using System.Collections.Immutable;
+
+namespace Korda.Orm;
+
+internal abstract record SqlNode(NodeKind Kind);
+internal abstract record QueryNode(NodeKind Kind) : SqlNode(Kind);
+internal abstract record DmlNode(NodeKind Kind) : SqlNode(Kind);
+
+internal sealed record ParameterNode(SlotId Slot, SqlTypeDescriptor Type) : SqlNode(NodeKind.Parameter);
+internal sealed record LiteralNode(TypedLiteral Value, SqlTypeDescriptor Type) : SqlNode(NodeKind.Literal);
+internal sealed record AliasNode(SqlNode Expression, string Alias) : SqlNode(NodeKind.Alias);
+internal sealed record TableNode(RelationId Relation, SqlName Name, string? Alias,
+    ImmutableArray<TableKeyDefinition> Keys) : SqlNode(NodeKind.Table)
+{
+    public ImmutableArray<TableKeyDefinition> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
+}
+
+internal abstract record TypedLiteral
+{
+    private TypedLiteral() { }
+    internal sealed record NullValue : TypedLiteral;
+    internal sealed record BooleanValue(bool Value) : TypedLiteral;
+    internal sealed record IntegerValue(long Value) : TypedLiteral;
+    internal sealed record UnsignedValue(ulong Value) : TypedLiteral;
+    internal sealed record FloatValue(float Value) : TypedLiteral;
+    internal sealed record DoubleValue(double Value) : TypedLiteral;
+    internal sealed record DecimalValue(decimal Value) : TypedLiteral;
+    internal sealed record TextValue(string Value) : TypedLiteral;
+    internal sealed record DateValue(DateOnly Value) : TypedLiteral;
+    internal sealed record TimeValue(TimeOnly Value) : TypedLiteral;
+    internal sealed record TimestampValue(DateTime Value) : TypedLiteral;
+    internal sealed record InstantValue(DateTimeOffset Value) : TypedLiteral;
+    internal sealed record IntervalValue(TimeSpan Value) : TypedLiteral;
+    internal sealed record GuidValue(Guid Value) : TypedLiteral;
+    internal sealed record BytesValue(ImmutableArray<byte> Value) : TypedLiteral
+    {
+        /// <summary>The value represented by this handle.</summary>
+        public ImmutableArray<byte> Value { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Value);
+    }
+}
+
+internal sealed record TruthNode(bool? Value) : SqlNode(NodeKind.Truth);
+internal sealed record CompareNode(ComparisonKind Comparison, SqlNode Left, SqlNode Right) : SqlNode(NodeKind.Compare);
+internal sealed record JunctionNode(BooleanKind Operation, SqlNode Left, SqlNode Right) : SqlNode(NodeKind.Junction);
+internal sealed record NotNode(SqlNode Expression) : SqlNode(NodeKind.Not);
+internal sealed record NullTestNode(SqlNode Expression, bool Negated) : SqlNode(NodeKind.NullTest);
+internal sealed record InNode(SqlNode Value, SlotId ListSlot, SqlTypeDescriptor ElementType, bool Negated) : SqlNode(NodeKind.In);
+internal sealed record InSubqueryNode(SqlNode Value, QueryNode Query, bool Negated) : SqlNode(NodeKind.InSubquery);

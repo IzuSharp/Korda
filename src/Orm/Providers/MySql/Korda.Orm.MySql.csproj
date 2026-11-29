@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Execution/Korda.Orm.Execution.csproj" />
+    <ProjectReference Include="../../Schema/Korda.Orm.SchemaModel.csproj" />
+    <ProjectReference Include="../../AdvancedTypes/Korda.Orm.AdvancedTypes.csproj" />
+    <ProjectReference Include="../../Dialects/MySql/Korda.Orm.Dialects.MySql.csproj" />
+    <ProjectReference Include="../../Dialects/MariaDb/Korda.Orm.Dialects.MariaDb.csproj" />
+    <PackageReference Include="MySqlConnector" Version="[3.0.0]" />
+  </ItemGroup>
+</Project>

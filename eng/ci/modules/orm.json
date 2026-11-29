@@ -1,0 +1,205 @@
+{
+  "orm-contracts": {
+    "sources": ["src/Orm/Contracts/"]
+  },
+  "orm-foundation-tests": {
+    "tests": ["tests/Orm/Contracts/", "eng/ci/modules/orm.json"],
+    "depends": ["orm-contracts", "orm-compiler", "orm-precompile-build", "orm-schema-tool", "orm-parser", "orm-generator"],
+    "run": ["python3", "tests/Orm/Contracts/verify.py"],
+    "resources": ["dotnet", "native"]
+  },
+  "orm-types": {
+    "sources": ["src/Orm/Types/"],
+    "tests": ["tests/Orm/Types/"]
+  },
+  "orm-language": {
+    "sources": ["src/Orm/Language/Korda.Orm.Language.csproj", "src/Orm/Language/Semantics/", "src/Orm/Language/packages.lock.json", "src/Orm/Language/packages.*.aot.lock.json"],
+    "includes": ["orm-query", "orm-expressions", "orm-dml", "orm-relational", "orm-language-expansion"]
+  },
+  "orm-query": {
+    "sources": ["src/Orm/Language/Query/"],
+    "tests": ["tests/Orm/Query/"],
+    "depends": ["orm-contracts", "orm-types"]
+  },
+  "orm-expressions": {
+    "sources": ["src/Orm/Language/Expressions/"],
+    "tests": ["tests/Orm/Expressions/"],
+    "depends": ["orm-contracts", "orm-types"]
+  },
+  "orm-dml": {
+    "sources": ["src/Orm/Language/Dml/"],
+    "tests": ["tests/Orm/Dml/"],
+    "depends": ["orm-query", "orm-types"]
+  },
+  "orm-relational": {
+    "sources": ["src/Orm/Language/Relational/"],
+    "tests": ["tests/Orm/Relational/"],
+    "depends": ["orm-query", "orm-expressions"]
+  },
+  "orm-language-expansion": {
+    "sources": ["src/Orm/Language/Catalog/", "src/Orm/Language/Extended/"],
+    "depends": ["orm-query", "orm-expressions", "orm-dml", "orm-relational", "orm-types"]
+  },
+  "orm-render": {
+    "sources": ["src/Orm/Rendering/"],
+    "tests": ["tests/Orm/Rendering/"],
+    "includes": ["orm-render-expansion"]
+  },
+  "orm-render-expansion": {
+    "sources": ["src/Orm/Rendering/Expansion/"],
+    "depends": ["orm-language", "orm-types", "orm-advanced-types", "orm-nested"]
+  },
+  "orm-language-expansion-tests": {
+    "tests": ["tests/Orm/LanguageExpansion/"],
+    "depends": ["orm-language-expansion", "orm-render", "orm-render-expansion"]
+  },
+  "orm-postgres-dialect": {
+    "sources": ["src/Orm/Dialects/PostgreSql/"],
+    "tests": ["tests/Orm/Dialects/PostgreSql/"]
+  },
+  "orm-sqlite-dialect": {
+    "sources": ["src/Orm/Dialects/Sqlite/"],
+    "tests": ["tests/Orm/Dialects/Sqlite/"]
+  },
+  "orm-mysql-dialect": {
+    "sources": ["src/Orm/Dialects/MySql/"],
+    "tests": ["tests/Orm/Dialects/MySql/"]
+  },
+  "orm-mariadb-dialect": {
+    "sources": ["src/Orm/Dialects/MariaDb/"],
+    "tests": ["tests/Orm/Dialects/MariaDb/"]
+  },
+  "orm-schema": {
+    "sources": ["src/Orm/Schema/"],
+    "tests": ["tests/Orm/Schema/"]
+  },
+  "orm-execution": {
+    "sources": ["src/Orm/Execution/Korda.Orm.Execution.csproj", "src/Orm/Execution/packages.lock.json", "src/Orm/Execution/packages.*.aot.lock.json"],
+    "includes": ["orm-execution-core", "orm-batch", "orm-multiresult", "orm-rawsql"]
+  },
+  "orm-execution-core": {
+    "sources": ["src/Orm/Execution/OrmSession.cs", "src/Orm/Execution/QueryExecutionExtensions.cs", "src/Orm/Execution/Mapping.cs", "src/Orm/Execution/LayoutCommandFactory.cs", "src/Orm/Execution/InvocationLease.cs", "src/Orm/Execution/CommandOptions.cs", "src/Orm/Execution/ProviderCodecCatalog.cs", "src/Orm/Execution/ProviderCodecCatalogBuilder.cs", "src/Orm/Execution/ProviderCodecs.cs", "src/Orm/Execution/AssemblyInfo.cs", "src/Orm/Execution/Compiled/", "src/Orm/Execution/Metadata/"],
+    "tests": ["tests/Orm/Execution/"],
+    "depends": ["orm-contracts", "orm-types", "orm-language", "orm-render", "orm-schema"]
+  },
+  "orm-batch": {
+    "sources": ["src/Orm/Execution/Batch/"],
+    "tests": ["tests/Orm/Batch/"],
+    "depends": ["orm-execution-core", "orm-types", "orm-render"]
+  },
+  "orm-multiresult": {
+    "sources": ["src/Orm/Execution/MultipleResults/"],
+    "tests": ["tests/Orm/MultipleResults/"],
+    "depends": ["orm-execution-core", "orm-batch"]
+  },
+  "orm-rawsql": {
+    "sources": ["src/Orm/Execution/Raw/"],
+    "tests": ["tests/Orm/RawSql/"],
+    "depends": ["orm-execution-core", "orm-multiresult", "orm-types"]
+  },
+  "orm-generator": {
+    "sources": ["src/Orm/Generation/"],
+    "tests": ["tests/Orm/Generation/"],
+    "depends": ["orm-schema", "orm-contracts", "orm-execution"]
+  },
+  "orm-postgres-driver": {
+    "sources": ["src/Orm/Providers/PostgreSql/"],
+    "tests": ["tests/Orm/Providers/PostgreSql/"]
+  },
+  "orm-sqlite-driver": {
+    "sources": ["src/Orm/Providers/Sqlite/"],
+    "tests": ["tests/Orm/Providers/Sqlite/"]
+  },
+  "orm-mysql-driver": {
+    "sources": ["src/Orm/Providers/MySql/"],
+    "tests": ["tests/Orm/Providers/MySql/"]
+  },
+  "orm-advanced-types": {
+    "sources": ["src/Orm/AdvancedTypes/"],
+    "tests": ["tests/Orm/AdvancedTypes/"]
+  },
+  "orm-nested": {
+    "sources": ["src/Orm/Nested/"],
+    "tests": ["tests/Orm/Nested/"]
+  },
+  "orm-schema-tool": {
+    "sources": ["src/Orm/SchemaTool/"],
+    "tests": ["tests/Orm/SchemaTool/"],
+    "depends": ["orm-generator"]
+  },
+  "orm-parser": {
+    "sources": ["src/Orm/Parser/"],
+    "tests": ["tests/Orm/Parser/"]
+  },
+  "orm-compiler": {
+    "sources": ["src/Orm/Compiler/Korda.Orm.Compiler.csproj", "src/Orm/Compiler/packages.lock.json", "src/Orm/Compiler/packages.*.aot.lock.json"],
+    "includes": ["orm-compiler-model", "orm-precompile-coverage", "orm-precompile-frontend", "orm-precompile-emit", "orm-precompile-host"]
+  },
+  "orm-compiler-model": {
+    "sources": ["src/Orm/Compiler/Model/"],
+    "depends": ["orm-contracts", "orm-types", "orm-schema"]
+  },
+  "orm-precompile-protocol": {
+    "sources": ["src/Orm/Precompile.Build/Protocol/"]
+  },
+  "orm-precompile-coverage": {
+    "sources": ["src/Orm/Compiler/Catalog/", "eng/orm/catalog/"],
+    "tests": ["tests/Orm/Precompile/Coverage/"],
+    "depends": ["orm-compiler-model", "orm-language-expansion", "orm-postgres-dialect", "orm-sqlite-dialect", "orm-mysql-dialect", "orm-mariadb-dialect", "orm-advanced-types", "orm-nested"]
+  },
+  "orm-precompile-frontend": {
+    "sources": ["src/Orm/Compiler/Analysis/", "src/Orm/Compiler/Lowering/", "src/Orm/Compiler/Metadata/"],
+    "tests": ["tests/Orm/Precompile/Frontend/"],
+    "depends": ["orm-compiler-model", "orm-precompile-coverage", "orm-types", "orm-query", "orm-expressions", "orm-dml", "orm-relational", "orm-schema", "orm-render"]
+  },
+  "orm-precompile-emit": {
+    "sources": ["src/Orm/Compiler/Emission/", "src/Orm/Compiler/Rewrite/"],
+    "tests": ["tests/Orm/Precompile/Emission/"],
+    "depends": ["orm-compiler-model", "orm-precompile-frontend", "orm-types", "orm-render", "orm-execution", "orm-generator"]
+  },
+  "orm-precompile-host": {
+    "sources": ["src/Orm/Compiler/Program.cs", "src/Orm/Compiler/Hosting/", "src/Orm/Compiler/Inputs/", "src/Orm/Compiler/IO/"],
+    "depends": ["orm-precompile-protocol", "orm-precompile-frontend", "orm-precompile-emit", "orm-schema", "orm-generator", "orm-postgres-dialect", "orm-sqlite-dialect", "orm-mysql-dialect", "orm-mariadb-dialect"]
+  },
+  "orm-precompile-build": {
+    "sources": ["src/Orm/Precompile.Build/"],
+    "tests": ["tests/Orm/Precompile/Build/"],
+    "depends": ["orm-precompile-protocol", "orm-compiler", "orm-schema", "orm-generator"]
+  },
+  "orm-package-core": {
+    "sources": ["packaging/orm/Korda.Orm.json"],
+    "includes": ["orm-contracts", "orm-types", "orm-language", "orm-render", "orm-postgres-dialect", "orm-sqlite-dialect", "orm-mysql-dialect", "orm-mariadb-dialect", "orm-schema", "orm-advanced-types", "orm-nested"]
+  },
+  "orm-package-execution": {
+    "sources": ["packaging/orm/Korda.Orm.Execution.json"],
+    "depends": ["orm-package-core"],
+    "includes": ["orm-execution"]
+  },
+  "orm-package-postgres": {
+    "sources": ["packaging/orm/Korda.Orm.PostgreSql.json"],
+    "depends": ["orm-package-execution", "orm-package-generator", "orm-package-precompile"],
+    "includes": ["orm-postgres-driver"]
+  },
+  "orm-package-sqlite": {
+    "sources": ["packaging/orm/Korda.Orm.Sqlite.json"],
+    "depends": ["orm-package-execution", "orm-package-generator", "orm-package-precompile"],
+    "includes": ["orm-sqlite-driver"]
+  },
+  "orm-package-mysql": {
+    "sources": ["packaging/orm/Korda.Orm.MySql.json"],
+    "depends": ["orm-package-execution", "orm-package-generator", "orm-package-precompile"],
+    "includes": ["orm-mysql-driver"]
+  },
+  "orm-package-generator": {
+    "sources": ["packaging/orm/Korda.Orm.Generators.json"],
+    "includes": ["orm-generator"]
+  },
+  "orm-package-schema-tool": {
+    "sources": ["packaging/orm/Korda.Orm.Schema.json"],
+    "includes": ["orm-schema-tool"]
+  },
+  "orm-package-precompile": {
+    "sources": ["packaging/orm/Korda.Orm.Precompile.json"],
+    "includes": ["orm-compiler", "orm-precompile-build"]
+  }
+}
