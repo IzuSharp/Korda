@@ -98,6 +98,9 @@ internal static partial class Program
         Check(Render(Sql.DateDiff(leapDay, sunday), DatabaseFamily.PostgreSql).Sql == "(? - ?)", "Days preserve argument order.");
         Check(SqlSemanticBuilder.Effects(Sql.Now().Node).Volatility == SqlVolatility.StablePerStatement,
             "The server clock is evaluated in SQL.");
+        Sqlite("format-date-text", Sql.ToChar(leapDay));
+        Expect("KORM-DIALECT-001", () => Render(Sql.ToChar(leapDay, "DD/MM/YYYY"), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.ToDate("29/02/2024", "DD/MM/YYYY"), DatabaseFamily.MySql));
         Sqlite("schema", Sql.CurrentSchema());
         var uuid = Guid.Parse("00112233-4455-6677-8899-aabbccddeeff");
         Sqlite("uuid-bytes", Sql.UuidToBin(uuid));

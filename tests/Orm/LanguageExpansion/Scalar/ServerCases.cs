@@ -38,6 +38,7 @@ internal static partial class Program
             Add("iso-week", Sql.Week(new DateOnly(2019, 12, 30)), "1");
             Add("sunday", Sql.DayOfWeek(new DateOnly(2021, 1, 3)), "1");
             Add("iso-sunday", Sql.IsoDayOfWeek(new DateOnly(2021, 1, 3)), "7");
+            Add("format-date-text", Sql.ToChar(origin), "2024-02-28");
             Add("quarter", Sql.Quarter(origin), "1");
             Add("century", Sql.Century(new DateOnly(2000, 1, 1)), "20");
             Add("uuid-to-bytes", Sql.UuidToBin(guid), "00112233445566778899aabbccddeeff");
@@ -45,6 +46,11 @@ internal static partial class Program
                 Add("uuid-roundtrip", Sql.BinToUuid(Sql.UuidToBin(guid)), guid.ToString("D"));
             if (family == DatabaseFamily.PostgreSql)
             {
+                Add("mask-date", Sql.ToDate("29/02/2024", "DD/MM/YYYY"), "2024-02-29");
+                Add("mask-localdate-null", Sql.ToLocalDateNullable((string?)null, "DD/MM/YYYY"), null);
+                Add("mask-time", Sql.ToTimestamp("2024/02/29-12:34:56", "YYYY/MM/DD-HH24:MI:SS"), "2024-02-29 12:34:56");
+                Add("mask-local-timestamp", Sql.ToLocalDateTime("2024/02/29-12:34:56", "YYYY/MM/DD-HH24:MI:SS"), "2024-02-29 12:34:56");
+                Add("mask-text", Sql.ToChar(origin, "DD/MM/YYYY"), "28/02/2024");
                 Add("timetz-midnight", Sql.OffsetTime("00:00Z"), "00:00:00+00");
                 Add("timetz-24", Sql.OffsetTime("24:00Z"), "24:00:00+00");
                 Add("timetz-microsecond", Sql.OffsetTime("01:02:03.000001-00:00:01"), "01:02:03.000001-00:00:01");

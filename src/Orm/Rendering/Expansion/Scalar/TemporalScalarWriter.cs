@@ -41,6 +41,18 @@ internal static class TemporalScalarWriter
                 if (node.Function == FunctionId.CurrentOffsetTime) Text("CURRENT_TIME");
                 else Argument();
                 return true;
+            case FunctionId.ToDate or FunctionId.ToLocalDate when postgres:
+                Text("TO_DATE("); Argument(); Text(", "); Argument(1); Text(")");
+                return true;
+            case FunctionId.ToTimestamp or FunctionId.ToLocalDateTime when postgres:
+                Text("CAST(TO_TIMESTAMP("); Argument(); Text(", "); Argument(1); Text(") AS TIMESTAMP)");
+                return true;
+            case FunctionId.ToChar when node.Arguments.Length == 1:
+                Wrap("CAST(", mysql ? " AS CHAR)" : " AS TEXT)");
+                return true;
+            case FunctionId.ToChar when postgres:
+                Text("TO_CHAR("); Argument(); Text(", "); Argument(1); Text(")");
+                return true;
             case FunctionId.CurrentInstant when postgres:
                 Text("CURRENT_TIMESTAMP");
                 return true;

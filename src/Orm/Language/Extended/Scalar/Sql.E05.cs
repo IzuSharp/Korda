@@ -748,4 +748,224 @@ public static partial class Sql
         ArgumentNullException.ThrowIfNull(value);
         return ScalarFunctions.Create(FunctionId.OffsetTime, value.Type, value);
     }
+
+    /// <summary>Constructs the SQL ToDate operation.</summary>
+    public static Field<DateOnly> ToDate(string value, string formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToDate, SqlTypes.Date,
+            ExpressionOperand.Capture(value, SqlTypes.Text), ExpressionOperand.Capture(formatMask, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL ToDate operation.</summary>
+    public static Field<DateOnly> ToDate(Field<string> value, string formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToDate, SqlTypes.Date,
+            value, ExpressionOperand.Capture(formatMask, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL ToDate operation.</summary>
+    public static Field<DateOnly> ToDate(string value, Field<string> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToDate, SqlTypes.Date,
+            ExpressionOperand.Capture(value, SqlTypes.Text), formatMask);
+
+    /// <summary>Constructs the SQL ToDate operation.</summary>
+    public static Field<DateOnly> ToDate(Field<string> value, Field<string> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToDate, SqlTypes.Date,
+            value, formatMask);
+
+    /// <summary>Constructs the SQL ToDate operation for nullable operands.</summary>
+    public static Field<DateOnly?> ToDateNullable(string? value, string? formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToDate, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), ExpressionOperand.Capture(formatMask, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL ToDate operation for nullable operands.</summary>
+    public static Field<DateOnly?> ToDateNullable(Field<string?> value, string? formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToDate, SqlTypes.NullableDate,
+            value, ExpressionOperand.Capture(formatMask, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL ToDate operation for nullable operands.</summary>
+    public static Field<DateOnly?> ToDateNullable(string? value, Field<string?> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToDate, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), formatMask);
+
+    /// <summary>Constructs the SQL ToDate operation for nullable operands.</summary>
+    public static Field<DateOnly?> ToDateNullable(Field<string?> value, Field<string?> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToDate, SqlTypes.NullableDate,
+            value, formatMask);
+
+    /// <summary>Constructs the SQL ToLocalDate operation.</summary>
+    public static Field<DateOnly> ToLocalDate(string value, string formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDate, SqlTypes.Date,
+            ExpressionOperand.Capture(value, SqlTypes.Text), ExpressionOperand.Capture(formatMask, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL ToLocalDate operation.</summary>
+    public static Field<DateOnly> ToLocalDate(Field<string> value, string formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDate, SqlTypes.Date,
+            value, ExpressionOperand.Capture(formatMask, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL ToLocalDate operation.</summary>
+    public static Field<DateOnly> ToLocalDate(string value, Field<string> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDate, SqlTypes.Date,
+            ExpressionOperand.Capture(value, SqlTypes.Text), formatMask);
+
+    /// <summary>Constructs the SQL ToLocalDate operation.</summary>
+    public static Field<DateOnly> ToLocalDate(Field<string> value, Field<string> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDate, SqlTypes.Date,
+            value, formatMask);
+
+    /// <summary>Constructs the SQL ToLocalDate operation for nullable operands.</summary>
+    public static Field<DateOnly?> ToLocalDateNullable(string? value, string? formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDate, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), ExpressionOperand.Capture(formatMask, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL ToLocalDate operation for nullable operands.</summary>
+    public static Field<DateOnly?> ToLocalDateNullable(Field<string?> value, string? formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDate, SqlTypes.NullableDate,
+            value, ExpressionOperand.Capture(formatMask, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL ToLocalDate operation for nullable operands.</summary>
+    public static Field<DateOnly?> ToLocalDateNullable(string? value, Field<string?> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDate, SqlTypes.NullableDate,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), formatMask);
+
+    /// <summary>Constructs the SQL ToLocalDate operation for nullable operands.</summary>
+    public static Field<DateOnly?> ToLocalDateNullable(Field<string?> value, Field<string?> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDate, SqlTypes.NullableDate,
+            value, formatMask);
+
+    /// <summary>Constructs the SQL ToTimestamp operation.</summary>
+    public static Field<DateTime> ToTimestamp(string value, string formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToTimestamp, SqlTypes.Timestamp,
+            ExpressionOperand.Capture(value, SqlTypes.Text), ExpressionOperand.Capture(formatMask, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL ToTimestamp operation.</summary>
+    public static Field<DateTime> ToTimestamp(Field<string> value, string formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToTimestamp, SqlTypes.Timestamp,
+            value, ExpressionOperand.Capture(formatMask, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL ToTimestamp operation.</summary>
+    public static Field<DateTime> ToTimestamp(string value, Field<string> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToTimestamp, SqlTypes.Timestamp,
+            ExpressionOperand.Capture(value, SqlTypes.Text), formatMask);
+
+    /// <summary>Constructs the SQL ToTimestamp operation.</summary>
+    public static Field<DateTime> ToTimestamp(Field<string> value, Field<string> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToTimestamp, SqlTypes.Timestamp,
+            value, formatMask);
+
+    /// <summary>Constructs the SQL ToTimestamp operation for nullable operands.</summary>
+    public static Field<DateTime?> ToTimestampNullable(string? value, string? formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToTimestamp, SqlTypes.NullableTimestamp,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), ExpressionOperand.Capture(formatMask, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL ToTimestamp operation for nullable operands.</summary>
+    public static Field<DateTime?> ToTimestampNullable(Field<string?> value, string? formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToTimestamp, SqlTypes.NullableTimestamp,
+            value, ExpressionOperand.Capture(formatMask, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL ToTimestamp operation for nullable operands.</summary>
+    public static Field<DateTime?> ToTimestampNullable(string? value, Field<string?> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToTimestamp, SqlTypes.NullableTimestamp,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), formatMask);
+
+    /// <summary>Constructs the SQL ToTimestamp operation for nullable operands.</summary>
+    public static Field<DateTime?> ToTimestampNullable(Field<string?> value, Field<string?> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToTimestamp, SqlTypes.NullableTimestamp,
+            value, formatMask);
+
+    /// <summary>Constructs the SQL ToLocalDateTime operation.</summary>
+    public static Field<DateTime> ToLocalDateTime(string value, string formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDateTime, SqlTypes.Timestamp,
+            ExpressionOperand.Capture(value, SqlTypes.Text), ExpressionOperand.Capture(formatMask, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL ToLocalDateTime operation.</summary>
+    public static Field<DateTime> ToLocalDateTime(Field<string> value, string formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDateTime, SqlTypes.Timestamp,
+            value, ExpressionOperand.Capture(formatMask, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL ToLocalDateTime operation.</summary>
+    public static Field<DateTime> ToLocalDateTime(string value, Field<string> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDateTime, SqlTypes.Timestamp,
+            ExpressionOperand.Capture(value, SqlTypes.Text), formatMask);
+
+    /// <summary>Constructs the SQL ToLocalDateTime operation.</summary>
+    public static Field<DateTime> ToLocalDateTime(Field<string> value, Field<string> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDateTime, SqlTypes.Timestamp,
+            value, formatMask);
+
+    /// <summary>Constructs the SQL ToLocalDateTime operation for nullable operands.</summary>
+    public static Field<DateTime?> ToLocalDateTimeNullable(string? value, string? formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDateTime, SqlTypes.NullableTimestamp,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), ExpressionOperand.Capture(formatMask, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL ToLocalDateTime operation for nullable operands.</summary>
+    public static Field<DateTime?> ToLocalDateTimeNullable(Field<string?> value, string? formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDateTime, SqlTypes.NullableTimestamp,
+            value, ExpressionOperand.Capture(formatMask, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL ToLocalDateTime operation for nullable operands.</summary>
+    public static Field<DateTime?> ToLocalDateTimeNullable(string? value, Field<string?> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDateTime, SqlTypes.NullableTimestamp,
+            ExpressionOperand.Capture(value, SqlTypes.NullableText), formatMask);
+
+    /// <summary>Constructs the SQL ToLocalDateTime operation for nullable operands.</summary>
+    public static Field<DateTime?> ToLocalDateTimeNullable(Field<string?> value, Field<string?> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToLocalDateTime, SqlTypes.NullableTimestamp,
+            value, formatMask);
+
+    /// <summary>Constructs the SQL ToChar operation.</summary>
+    public static Field<string> ToChar(DateOnly value) =>
+        ScalarFunctions.Create(FunctionId.ToChar, SqlTypes.Text,
+            ExpressionOperand.Capture(value, SqlTypes.Date));
+
+    /// <summary>Constructs the SQL ToChar operation.</summary>
+    public static Field<string> ToChar(Field<DateOnly> value) =>
+        ScalarFunctions.Create(FunctionId.ToChar, SqlTypes.Text,
+            value);
+
+    /// <summary>Constructs the SQL ToChar operation for nullable operands.</summary>
+    public static Field<string?> ToCharNullable(DateOnly? value) =>
+        ScalarFunctions.Create(FunctionId.ToChar, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate));
+
+    /// <summary>Constructs the SQL ToChar operation for nullable operands.</summary>
+    public static Field<string?> ToCharNullable(Field<DateOnly?> value) =>
+        ScalarFunctions.Create(FunctionId.ToChar, SqlTypes.NullableText,
+            value);
+
+    /// <summary>Constructs the SQL ToChar operation.</summary>
+    public static Field<string> ToChar(DateOnly value, string formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToChar, SqlTypes.Text,
+            ExpressionOperand.Capture(value, SqlTypes.Date), ExpressionOperand.Capture(formatMask, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL ToChar operation.</summary>
+    public static Field<string> ToChar(Field<DateOnly> value, string formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToChar, SqlTypes.Text,
+            value, ExpressionOperand.Capture(formatMask, SqlTypes.Text));
+
+    /// <summary>Constructs the SQL ToChar operation.</summary>
+    public static Field<string> ToChar(DateOnly value, Field<string> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToChar, SqlTypes.Text,
+            ExpressionOperand.Capture(value, SqlTypes.Date), formatMask);
+
+    /// <summary>Constructs the SQL ToChar operation.</summary>
+    public static Field<string> ToChar(Field<DateOnly> value, Field<string> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToChar, SqlTypes.Text,
+            value, formatMask);
+
+    /// <summary>Constructs the SQL ToChar operation for nullable operands.</summary>
+    public static Field<string?> ToCharNullable(DateOnly? value, string? formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToChar, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate), ExpressionOperand.Capture(formatMask, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL ToChar operation for nullable operands.</summary>
+    public static Field<string?> ToCharNullable(Field<DateOnly?> value, string? formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToChar, SqlTypes.NullableText,
+            value, ExpressionOperand.Capture(formatMask, SqlTypes.NullableText));
+
+    /// <summary>Constructs the SQL ToChar operation for nullable operands.</summary>
+    public static Field<string?> ToCharNullable(DateOnly? value, Field<string?> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToChar, SqlTypes.NullableText,
+            ExpressionOperand.Capture(value, SqlTypes.NullableDate), formatMask);
+
+    /// <summary>Constructs the SQL ToChar operation for nullable operands.</summary>
+    public static Field<string?> ToCharNullable(Field<DateOnly?> value, Field<string?> formatMask) =>
+        ScalarFunctions.Create(FunctionId.ToChar, SqlTypes.NullableText,
+            value, formatMask);
 }
