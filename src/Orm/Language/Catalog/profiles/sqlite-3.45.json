@@ -4550,6 +4550,262 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "cte.append",
+      "AvailabilityId": "cte.append",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.as",
+      "AvailabilityId": "cte.as",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.as-materialized",
+      "AvailabilityId": "cte.as-materialized",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.as-not-materialized",
+      "AvailabilityId": "cte.as-not-materialized",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.delete",
+      "AvailabilityId": "cte.delete",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.insert",
+      "AvailabilityId": "cte.insert",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.merge",
+      "AvailabilityId": "cte.merge",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "cte.merge.sqlite-3.45",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.recursive",
+      "AvailabilityId": "cte.recursive",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.select",
+      "AvailabilityId": "cte.select",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.select-count",
+      "AvailabilityId": "cte.select-count",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.select-distinct",
+      "AvailabilityId": "cte.select-distinct",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.select-from",
+      "AvailabilityId": "cte.select-from",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.select-one",
+      "AvailabilityId": "cte.select-one",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.select-zero",
+      "AvailabilityId": "cte.select-zero",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.start",
+      "AvailabilityId": "cte.start",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "cte.update",
+      "AvailabilityId": "cte.update",
+      "State": "Native",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d01.alter-table-add.after",
       "AvailabilityId": "d01.alter-table-add.after",
       "State": "Unimplemented",
