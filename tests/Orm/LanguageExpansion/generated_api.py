@@ -9,6 +9,7 @@ import tempfile
 from source_catalog import FAMILIES, ROOT, public_method_key
 from generated_api_fixtures import fixture
 from generated_calls import ConstructorCalls
+from renderer_routes import matches as renderer_matches
 from operation_roles import ordered_roles_match, verify_role_rejections
 
 HERE = Path(__file__).resolve().parent
@@ -131,6 +132,8 @@ def validate(manifest, families, *, complete, host=()):
                     for label in group:
                         if not isinstance(label, str) or not fixture(label):
                             unresolved.append(f"{op}: unknown executable fixture {label}")
+            if not renderer_matches(family["FamilyId"], operation):
+                unresolved.append(f"{op}: unregistered renderer for this operation and node type")
             for field in ("SemanticConstructor", "Renderer"):
                 ref = operation.get(field)
                 if not resolve_symbol(op, field, ref, symbols):

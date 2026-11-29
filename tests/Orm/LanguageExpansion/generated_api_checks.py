@@ -45,6 +45,8 @@ def verify_rejections(manifest, families):
     exercise(reference, "missing source overloads", sources=[{**source, "CSharpMethods": []}])
     exercise({**reference, "SemanticConstructor": "Korda.Orm.Missing.Recipe"}, "missing SemanticConstructor")
     exercise({**reference, "SemanticConstructor": "Korda.Orm.Sql.False"}, "unreachable semantic constructor")
+    exercise({**reference, "Renderer": None}, "unregistered renderer")
+    exercise({**reference, "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite"}, "unregistered renderer")
     exercise({**reference, "Renderer": "Korda.Orm.Missing.Renderer"}, "missing Renderer")
     exercise({**reference, "OrderedChildRoles": [""]}, "missing ordered semantic operand roles")
     exercise({**reference, "Fixtures": []}, "missing acceptance fixture")
