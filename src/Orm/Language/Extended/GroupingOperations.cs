@@ -4,13 +4,13 @@ using System.Collections.Immutable;
 
 namespace Korda.Orm;
 
-/// <summary>A structural GROUP BY item containing ordered grouping sets.</summary>
+/// <summary>An immutable scalar or structural GROUP BY item.</summary>
 public sealed class GroupField : IGroupField
 {
-    internal GroupingNode Node { get; }
+    internal SqlNode Node { get; }
     internal ParameterValues Captured { get; }
 
-    internal GroupField(GroupingNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
+    internal GroupField(SqlNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
 }
 
 public static partial class Sql
@@ -76,7 +76,36 @@ public static class GroupingOperations
 
     /// <summary>Changes whether duplicate grouping sets are eliminated.</summary>
     public static Query<T> WithGroupByDistinct<T>(this Query<T> query, bool distinct) =>
-        QueryOperations.Replace(query, QueryOperations.RequireSelect(query.Node, "GroupByDistinct") with { GroupByDistinct = distinct });
+        QueryOperations.Replace(query, SqlSemanticBuilder.GroupDistinct(query.Node, distinct));
+
+    /// <summary>Reads the current grouping items in order for inspection or reuse in another query.</summary>
+    public static ImmutableArray<IGroupField> GetGroupBy<T>(this Query<T> query)
+    {
+        var keys = SqlSemanticBuilder.GroupFields(query.Node);
+        return [.. keys.Select(key => (IGroupField)new GroupField(key, query.Captured.SelectCaptured(GroupSlots(key))))];
+    }
+
+    private static IEnumerable<SlotId> GroupSlots(SqlNode key)
+    {
+        if (key is ParameterNode p) yield return p.Slot;
+        if (key is InNode list) yield return list.ListSlot;
+        foreach (var child in QueryExpressions.Children(key))
+            foreach (var slot in GroupSlots(child)) yield return slot;
+    }
+
+    /// <summary>Reads whether the SELECT eliminates duplicate grouping sets.</summary>
+    public static bool GetGroupByDistinct<T>(this Query<T> query) =>
+        SqlSemanticBuilder.GroupDistinctMode(query.Node);
+
+    /// <summary>Replaces the entire grouping list and preserves the DISTINCT flag. An empty list clears the clause.</summary>
+    public static Query<T> WithGroupBy<T>(this Query<T> query, IReadOnlyCollection<IGroupField> items)
+    {
+        ArgumentNullException.ThrowIfNull(items);
+        var distinct = query.GetGroupByDistinct();
+        if (items.Count == 0)
+            return QueryOperations.Replace(query, SqlSemanticBuilder.ReplaceGroupItems(query.Node, [], distinct));
+        return WithGroups(query, items, append: false, distinct);
+    }
 
     private static Query<T> WithGroups<T>(Query<T> query, IEnumerable<IGroupField> items, bool append, bool distinct)
     {
@@ -87,7 +116,7 @@ public static class GroupingOperations
         {
             var (node, values) = item switch
             {
-                GroupField g => ((SqlNode)g.Node, g.Captured),
+                GroupField g => (g.Node, g.Captured),
                 IFieldPayload f => (f.Node, f.Captured),
                 _ => throw Diagnostics.Argument("KORM-QUERY-002", nameof(items), "Expected a SQL grouping item.")
             };
@@ -152,11 +181,23 @@ internal static partial class SqlSemanticBuilder
     internal static SelectNode GroupItems(QueryNode query, ImmutableArray<SqlNode> items, bool append, bool distinct)
     {
         var select = QueryOperations.RequireSelect(query, "GroupBy");
+        // Explicitly adding no keys appends one grand-total grouping set, even to a nonempty list.
+        if (items.IsEmpty) items = [Grouping(GroupingKind.Empty, [[]])];
         var keys = append ? select.GroupBy.AddRange(items) : items;
-        // An explicit empty group produces one grand total, including on empty input.
-        if (keys.IsEmpty) keys = [Grouping(GroupingKind.Empty, [[]])];
-        return GroupBy(select, keys) with { GroupByDistinct = append ? select.GroupByDistinct : distinct };
+        return ReplaceGroupItems(select, keys, append ? select.GroupByDistinct : distinct);
     }
+
+    internal static SelectNode ReplaceGroupItems(QueryNode query, ImmutableArray<SqlNode> keys, bool distinct) =>
+        GroupBy(query, keys) with { GroupByDistinct = distinct };
+
+    internal static ImmutableArray<SqlNode> GroupFields(QueryNode query) =>
+        QueryOperations.RequireSelect(query, "GetGroupBy").GroupBy;
+
+    internal static bool GroupDistinctMode(QueryNode query) =>
+        QueryOperations.RequireSelect(query, "GetGroupByDistinct").GroupByDistinct;
+
+    internal static SelectNode GroupDistinct(QueryNode query, bool distinct) =>
+        QueryOperations.RequireSelect(query, "GroupByDistinct") with { GroupByDistinct = distinct };
 
     internal static GroupingNode Grouping(GroupingKind kind, ImmutableArray<ImmutableArray<SqlNode>> sets)
     {

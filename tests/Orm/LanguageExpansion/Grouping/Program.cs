@@ -36,6 +36,24 @@ Check(!((SelectNode)distinctGroups.GroupBy(title).Node).GroupByDistinct, "Replac
 var distinctWriter = new GroupWriter(DatabaseFamily.PostgreSql);
 GroupingRenderer.WriteClause(distinctNode.GroupBy, distinctWriter, distinctNode.GroupByDistinct);
 Check(distinctWriter.ToString() == "GROUP BY DISTINCT (), \"author\", ()", "Lost explicit grouping-set deduplication.");
+Check(rows.GroupBy().GetGroupBy().Length == 1, "A zero-arity call must declare a grand total.");
+var appendedEmpty = distinctGroups.AddGroupBy();
+Check(appendedEmpty.GetGroupBy().Length == 4 && appendedEmpty.GetGroupByDistinct(), "Empty append dropped its grouping set.");
+var cleared = appendedEmpty.WithGroupBy(Array.Empty<IGroupField>());
+Check(cleared.GetGroupBy().IsEmpty && cleared.GetGroupByDistinct(), "Clearing the QOM grouping list lost the DISTINCT flag.");
+var roundTrip = cleared.WithGroupBy(appendedEmpty.GetGroupBy());
+Check(roundTrip.GetGroupBy().Length == 4 && !roundTrip.WithGroupByDistinct(false).GetGroupByDistinct(),
+    "Grouping items cannot be consumed by the immutable structural replacement.");
+var bindKey = Sql.Value(42, SqlTypes.Int32);
+var projectOnly = Sql.Value(17, SqlTypes.Int32);
+var capturedGroup = Sql.Select(projectOnly).GroupBy(bindKey).GetGroupBy();
+var owned = ((GroupField)capturedGroup.Single()).Captured;
+var bindSlot = ((ParameterNode)bindKey.Node).Slot;
+var unusedSlot = ((ParameterNode)projectOnly.Node).Slot;
+var ownParam = new Param<int>(bindSlot, "key", SqlTypes.Int32);
+var unusedParam = new Param<int>(unusedSlot, "projection", SqlTypes.Int32);
+Check(owned.GetCaptured(ownParam).Value == 42, "Grouping inspection lost a captured key.");
+Reject("KORM-BIND-001", () => owned.GetCaptured(unusedParam));
 var a = new IField[][] { [author, title], [], [author], [author] };
 var explicitSets = Sql.GroupingSets(a);
 a[0][0] = title;
