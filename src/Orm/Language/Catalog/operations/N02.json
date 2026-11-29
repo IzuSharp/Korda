@@ -1,15 +1,380 @@
 {
   "FormatVersion": 1,
   "FamilyId": "N02",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "nested.json-table",
+      "FamilyId": "N02",
+      "NodeKind": "JsonTable",
+      "OrderedChildRoles": [
+        "document",
+        "row-path",
+        "passing",
+        "declared-columns"
+      ],
+      "BuilderTransition": "SqlSemanticBuilder.DocumentTableSource",
+      "TypeRule": "Bind a fresh relation with statically typed columns, explicit ordinality and SQL documentation path outcomes.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Bind a fresh relation with statically typed columns, explicit ordinality and SQL documentation path outcomes.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.DocumentTableSource",
+      "Renderer": "Korda.Orm.DocumentTableWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.table-shape"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.impl.JSONTable.accept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DocumentTableSource",
+          "MethodName": "As",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.SqlDocumentColumn[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DocumentColumn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlOrdinalityColumn"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DocumentColumn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlOrdinalityColumn"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DocumentColumn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DocumentColumn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DocumentColumn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DocumentColumn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ForOrdinality",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<System.Int64>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.JsonText>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.JsonText>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.JsonText",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonbTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.JsonbText>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonbTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.JsonbText>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonbTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.JsonbText",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDocumentColumn`1",
+          "MethodName": "Path",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "path",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOrdinalityColumn",
+          "MethodName": "ForOrdinality",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<System.Int64>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.JSONTableColumnForOrdinalityStep.forOrdinality.9bde425e31baaf4c45a1c0e7",
       "DeclaringType": "org.jooq.JSONTableColumnForOrdinalityStep",
       "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnForOrdinalityStep.java",
       "Signature": "JSONTableColumnsStep forOrdinality()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.json-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlOrdinalityColumn",
+          "MethodName": "ForOrdinality",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<System.Int64>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17,8 +382,25 @@
       "DeclaringType": "org.jooq.JSONTableColumnPathStep",
       "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnPathStep.java",
       "Signature": "JSONTableColumnsStep path(String path)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.json-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDocumentColumn`1",
+          "MethodName": "Path",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "path",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -26,8 +408,25 @@
       "DeclaringType": "org.jooq.JSONTableColumnsFirstStep",
       "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
       "Signature": "JSONTableColumnForOrdinalityStep column(Name name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.json-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DocumentColumn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlOrdinalityColumn"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -35,8 +434,32 @@
       "DeclaringType": "org.jooq.JSONTableColumnsFirstStep",
       "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
       "Signature": "JSONTableColumnPathStep column(Name name, DataType<?> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.json-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DocumentColumn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -44,8 +467,39 @@
       "DeclaringType": "org.jooq.JSONTableColumnsFirstStep",
       "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
       "Signature": "JSONTableColumnPathStep column(String name, DataType<?> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.json-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DocumentColumn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -53,8 +507,25 @@
       "DeclaringType": "org.jooq.JSONTableColumnsFirstStep",
       "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
       "Signature": "JSONTableColumnPathStep column(Field<?> name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.json-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DocumentColumn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -62,8 +533,25 @@
       "DeclaringType": "org.jooq.JSONTableColumnsFirstStep",
       "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
       "Signature": "JSONTableColumnForOrdinalityStep column(String name)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.json-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DocumentColumn",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlOrdinalityColumn"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -71,8 +559,32 @@
       "DeclaringType": "org.jooq.JSONTableColumnsFirstStep",
       "File": "jOOQ/src/main/java/org/jooq/JSONTableColumnsFirstStep.java",
       "Signature": "JSONTableColumnPathStep column(Field<?> name, DataType<?> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.json-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DocumentColumn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -80,8 +592,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "JSONTableColumnsFirstStep jsonTable(JSON json, String path)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.json-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.JsonText",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -89,8 +625,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "JSONTableColumnsFirstStep jsonTable(Field<JSON> json, Field<String> path)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.json-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.JsonText>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -98,8 +658,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "JSONTableColumnsFirstStep jsonbTable(JSONB json, String path)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.json-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonbTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.JsonbText",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -107,8 +691,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "JSONTableColumnsFirstStep jsonbTable(Field<JSONB> json, Field<String> path)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "nested.json-table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "JsonbTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.Field`1<Korda.Orm.JsonbText>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "path",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DocumentTableSource"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],
