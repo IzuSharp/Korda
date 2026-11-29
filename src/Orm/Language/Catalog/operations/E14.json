@@ -39,45 +39,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlDocumentField",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Condition",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "WithXmlDocumentField",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Condition",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "field",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
         }
       ],
       "Fixtures": [
@@ -114,45 +75,6 @@
           "Parameters": [
             {
               "Name": "value",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlDocumentField",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Condition",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "WithXmlDocumentField",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Condition",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "field",
               "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
               "Params": false,
@@ -213,45 +135,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!1>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlAggField",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "WithXmlAggField",
-          "GenericArity": 2,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "input",
-              "Type": "Korda.Orm.Field`1<!!1>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -350,7 +233,7 @@
       "ConversionRule": "Preserve the declared result type and explicit conversion options.",
       "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
       "ResultShapeRule": "One typed expression or an intermediate constructor member.",
-      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlMembers",
       "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -390,22 +273,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.SqlXmlAttributes"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetAttributes",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "value",
-              "Type": "Korda.Orm.SqlXmlAttributes",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
       "Fixtures": [
@@ -476,45 +343,6 @@
             {
               "Name": "result",
               "Type": "Korda.Orm.SqlType`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlCommentText",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "WithXmlCommentText",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "text",
-              "Type": "Korda.Orm.Field`1<System.String>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -895,54 +723,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlElementAttributes",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlXmlAttributes"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlElementContent",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlElementName",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlName"
         }
       ],
       "Fixtures": [
@@ -965,7 +745,7 @@
       "ConversionRule": "Preserve the declared result type and explicit conversion options.",
       "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
       "ResultShapeRule": "One typed expression or an intermediate constructor member.",
-      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression | Korda.Orm.Sql.XmlExists",
       "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -1131,54 +911,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlExistsPassing",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Condition",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlExistsPassingMode",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Condition",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.XmlPassingMode"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlExistsPath",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Condition",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
       "Fixtures": [
@@ -1255,45 +987,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlForestFields",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "WithXmlForestFields",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "fields",
-              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -1313,7 +1006,7 @@
       "ConversionRule": "Preserve the declared result type and explicit conversion options.",
       "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
       "ResultShapeRule": "One typed expression or an intermediate constructor member.",
-      "SemanticConstructor": "Korda.Orm.SqlXml.ValueOf",
+      "SemanticConstructor": "Korda.Orm.SqlXml.ValueOf | Korda.Orm.SqlData.get_Data | Korda.Orm.SqlXml.OrNull",
       "Renderer": "Korda.Orm.SqlData.Data",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -1469,38 +1162,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlParseContent",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlParseIsContent",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Boolean"
         }
       ],
       "Fixtures": [
@@ -1720,84 +1381,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlPiContent",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlPiTarget",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlName"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "WithXmlPiContent",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "content",
-              "Type": "Korda.Orm.IField",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "WithXmlPiTarget",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "target",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -1820,7 +1403,7 @@
       "ConversionRule": "Preserve the declared result type and explicit conversion options.",
       "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
       "ResultShapeRule": "One typed expression or an intermediate constructor member.",
-      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression | Korda.Orm.Sql.XmlQuery",
       "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -1897,54 +1480,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!1>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlQueryPassing",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlQueryPassingMode",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.XmlPassingMode"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlQueryPath",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2099,123 +1634,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!1>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlSerializeIsContent",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Boolean"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlSerializeType",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "GetXmlSerializeValue",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlFieldOperand"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "WithXmlSerializeIsContent",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "content",
-              "Type": "System.Boolean",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "WithXmlSerializeType",
-          "GenericArity": 2,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "result",
-              "Type": "Korda.Orm.SqlType`1<!!1>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!!1>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.XmlModelOperations",
-          "MethodName": "WithXmlSerializeValue",
-          "GenericArity": 2,
-          "Parameters": [
-            {
-              "Name": "model",
-              "Type": "Korda.Orm.Field`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "value",
-              "Type": "Korda.Orm.Field`1<!!1>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -2296,6 +1714,1462 @@
       ],
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.isdocument.read-field",
+      "FamilyId": "E14",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the IsDocument.field component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.DocumentInput",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.isdocument.read-field",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.IsDocument.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlDocumentField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.isdocument.replace-field",
+      "FamilyId": "E14",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "model",
+        "field"
+      ],
+      "BuilderTransition": "Replace the IsDocument.field component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.DocumentInput",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.isdocument.replace-field",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.IsDocument.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "WithXmlDocumentField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.isnotdocument.read-field",
+      "FamilyId": "E14",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the IsNotDocument.field component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.DocumentInput",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.isnotdocument.read-field",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.IsNotDocument.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlDocumentField",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.isnotdocument.replace-field",
+      "FamilyId": "E14",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "model",
+        "field"
+      ],
+      "BuilderTransition": "Replace the IsNotDocument.field component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.DocumentInput",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.isnotdocument.replace-field",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.IsNotDocument.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "WithXmlDocumentField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlagg.read-field",
+      "FamilyId": "E14",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLAgg.field component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Invalid",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlagg.read-field",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLAgg.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlAggField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlagg.replace-field",
+      "FamilyId": "E14",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "model",
+        "input"
+      ],
+      "BuilderTransition": "Replace the XMLAgg.field component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.GetXmlAggField",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlagg.replace-field",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLAgg.$field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "WithXmlAggField",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "input",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlattributes.read-attributes",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Read the XMLAttributes.attributes component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Members",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlattributes.read-attributes",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.XMLAttributes.$attributes",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetAttributes",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.SqlXmlAttributes",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlcomment.read-comment",
+      "FamilyId": "E14",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLComment.comment component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Invalid",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlcomment.read-comment",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLComment.$comment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlCommentText",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlcomment.replace-comment",
+      "FamilyId": "E14",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model",
+        "text"
+      ],
+      "BuilderTransition": "Replace the XMLComment.comment component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.GetXmlCommentText",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlcomment.replace-comment",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLComment.$comment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "WithXmlCommentText",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlelement.read-attributes",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLElement.attributes component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Xml",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlelement.read-attributes",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLElement.$attributes",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlElementAttributes",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlXmlAttributes"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlelement.read-content",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLElement.content component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Xml",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlelement.read-content",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLElement.$content",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlElementContent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlelement.read-elementname",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLElement.elementName component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Xml",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlelement.read-elementname",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLElement.$elementName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlElementName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlexists.read-passing",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLExists.passing component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Xml",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlexists.read-passing",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLExists.$passing",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlExistsPassing",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlexists.read-passingmechanism",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLExists.passingMechanism component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Xml",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlexists.read-passingmechanism",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLExists.$passingMechanism",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlExistsPassingMode",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.XmlPassingMode"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlexists.read-xpath",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLExists.xpath component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Xml",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlexists.read-xpath",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLExists.$xpath",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlExistsPath",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlforest.read-fields",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLForest.fields component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.GetXmlForestFields",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlforest.read-fields",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLForest.$fields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlForestFields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlforest.replace-fields",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model",
+        "fields"
+      ],
+      "BuilderTransition": "Replace the XMLForest.fields component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Xml",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlforest.replace-fields",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLForest.$fields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "WithXmlForestFields",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlparse.read-content",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLParse.content component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Parse",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlparse.read-content",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLParse.$content",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlParseContent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlparse.read-documentorcontent",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLParse.documentOrContent component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Parse",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlparse.read-documentorcontent",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLParse.$documentOrContent",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlParseIsContent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlpi.read-content",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLPi.content component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Xml",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlpi.read-content",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLPi.$content",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlPiContent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlpi.read-target",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLPi.target component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Xml",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlpi.read-target",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLPi.$target",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlPiTarget",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlpi.replace-content",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model",
+        "content"
+      ],
+      "BuilderTransition": "Replace the XMLPi.content component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.GetXmlPiTarget",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlpi.replace-content",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLPi.$content",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "WithXmlPiContent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "content",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlpi.replace-target",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model",
+        "target"
+      ],
+      "BuilderTransition": "Replace the XMLPi.target component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.WithXmlPiTarget",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlpi.replace-target",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLPi.$target",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "WithXmlPiTarget",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlquery.read-passing",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLQuery.passing component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Xml",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlquery.read-passing",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLQuery.$passing",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlQueryPassing",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlquery.read-passingmechanism",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLQuery.passingMechanism component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Xml",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlquery.read-passingmechanism",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLQuery.$passingMechanism",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlQueryPassingMode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.XmlPassingMode"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlquery.read-xpath",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLQuery.xpath component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Xml",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlquery.read-xpath",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLQuery.$xpath",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlQueryPath",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlserialize.read-content",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLSerialize.content component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Serialize",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlserialize.read-content",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLSerialize.$content",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlSerializeIsContent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlserialize.read-type",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLSerialize.type component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Serialize",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlserialize.read-type",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLSerialize.$type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlSerializeType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlType`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlserialize.read-value",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Read the XMLSerialize.value component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Serialize",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlserialize.read-value",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLSerialize.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "GetXmlSerializeValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlserialize.replace-content",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model",
+        "content"
+      ],
+      "BuilderTransition": "Replace the XMLSerialize.content component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Serialize",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlserialize.replace-content",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLSerialize.$content",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "WithXmlSerializeIsContent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "content",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlserialize.replace-type",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model",
+        "result"
+      ],
+      "BuilderTransition": "Replace the XMLSerialize.type component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.Serialize",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlserialize.replace-type",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLSerialize.$type",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "WithXmlSerializeType",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.e14.xmlserialize.replace-value",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "model",
+        "value"
+      ],
+      "BuilderTransition": "Replace the XMLSerialize.value component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.XmlModelOperations.GetXmlSerializeIsContent",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.e14.xmlserialize.replace-value",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.XMLSerialize.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.XmlModelOperations",
+          "MethodName": "WithXmlSerializeValue",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Documents/verify.py"
       ]
     }
   ],
@@ -2581,7 +3455,7 @@
       "DeclaringType": "org.jooq.XMLAttributes",
       "File": "jOOQ/src/main/java/org/jooq/XMLAttributes.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $attributes()",
-      "OperationId": "document.xml-attributes",
+      "OperationId": "model.e14.xmlattributes.read-attributes",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4033,7 +4907,7 @@
       "DeclaringType": "org.jooq.impl.QOM.IsDocument",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "IsDocument $field(Field<?> newField)",
-      "OperationId": "document.is-document",
+      "OperationId": "model.e14.isdocument.replace-field",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4067,7 +4941,7 @@
       "DeclaringType": "org.jooq.impl.QOM.IsDocument",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $field()",
-      "OperationId": "document.is-document",
+      "OperationId": "model.e14.isdocument.read-field",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4094,7 +4968,7 @@
       "DeclaringType": "org.jooq.impl.QOM.IsNotDocument",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "IsNotDocument $field(Field<?> newField)",
-      "OperationId": "document.is-not-document",
+      "OperationId": "model.e14.isnotdocument.replace-field",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4128,7 +5002,7 @@
       "DeclaringType": "org.jooq.impl.QOM.IsNotDocument",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $field()",
-      "OperationId": "document.is-not-document",
+      "OperationId": "model.e14.isnotdocument.read-field",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4155,7 +5029,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLAgg",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "XMLAgg $field(Field<XML> field)",
-      "OperationId": "document.xml-agg",
+      "OperationId": "model.e14.xmlagg.replace-field",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4189,7 +5063,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLAgg",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<XML> $field()",
-      "OperationId": "document.xml-agg",
+      "OperationId": "model.e14.xmlagg.read-field",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4216,7 +5090,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLComment",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "XMLComment $comment(Field<String> newComment)",
-      "OperationId": "document.xml-comment",
+      "OperationId": "model.e14.xmlcomment.replace-comment",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4250,7 +5124,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLComment",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $comment()",
-      "OperationId": "document.xml-comment",
+      "OperationId": "model.e14.xmlcomment.read-comment",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4277,7 +5151,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLElement",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "XMLAttributes $attributes()",
-      "OperationId": "document.xml-element",
+      "OperationId": "model.e14.xmlelement.read-attributes",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4304,7 +5178,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLElement",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Field<?>> $content()",
-      "OperationId": "document.xml-element",
+      "OperationId": "model.e14.xmlelement.read-content",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4331,7 +5205,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLElement",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Name $elementName()",
-      "OperationId": "document.xml-element",
+      "OperationId": "model.e14.xmlelement.read-elementname",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4358,7 +5232,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLExists",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<XML> $passing()",
-      "OperationId": "document.xml-exists",
+      "OperationId": "model.e14.xmlexists.read-passing",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4385,7 +5259,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLExists",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "XMLPassingMechanism $passingMechanism()",
-      "OperationId": "document.xml-exists",
+      "OperationId": "model.e14.xmlexists.read-passingmechanism",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4412,7 +5286,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLExists",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $xpath()",
-      "OperationId": "document.xml-exists",
+      "OperationId": "model.e14.xmlexists.read-xpath",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4439,7 +5313,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLForest",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "XMLForest $fields(QOM.UnmodifiableList<? extends Field<?>> newFields)",
-      "OperationId": "document.xml-forest",
+      "OperationId": "model.e14.xmlforest.replace-fields",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4473,7 +5347,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLForest",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "QOM.UnmodifiableList<? extends Field<?>> $fields()",
-      "OperationId": "document.xml-forest",
+      "OperationId": "model.e14.xmlforest.read-fields",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4500,7 +5374,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLParse",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $content()",
-      "OperationId": "document.xml-parse-content",
+      "OperationId": "model.e14.xmlparse.read-content",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4527,7 +5401,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLParse",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DocumentOrContent $documentOrContent()",
-      "OperationId": "document.xml-parse-content",
+      "OperationId": "model.e14.xmlparse.read-documentorcontent",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4554,7 +5428,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLPi",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "XMLPi $content(Field<?> newContent)",
-      "OperationId": "document.xml-pi",
+      "OperationId": "model.e14.xmlpi.replace-content",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4588,7 +5462,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLPi",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $content()",
-      "OperationId": "document.xml-pi",
+      "OperationId": "model.e14.xmlpi.read-content",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4615,7 +5489,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLPi",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "XMLPi $target(Name newTarget)",
-      "OperationId": "document.xml-pi",
+      "OperationId": "model.e14.xmlpi.replace-target",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4649,7 +5523,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLPi",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Name $target()",
-      "OperationId": "document.xml-pi",
+      "OperationId": "model.e14.xmlpi.read-target",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4676,7 +5550,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLQuery",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<XML> $passing()",
-      "OperationId": "document.xml-query",
+      "OperationId": "model.e14.xmlquery.read-passing",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4703,7 +5577,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLQuery",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "XMLPassingMechanism $passingMechanism()",
-      "OperationId": "document.xml-query",
+      "OperationId": "model.e14.xmlquery.read-passingmechanism",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4730,7 +5604,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLQuery",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<String> $xpath()",
-      "OperationId": "document.xml-query",
+      "OperationId": "model.e14.xmlquery.read-xpath",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4757,7 +5631,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLSerialize",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Boolean $content()",
-      "OperationId": "document.xml-serialize-content",
+      "OperationId": "model.e14.xmlserialize.read-content",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4784,7 +5658,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLSerialize",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "XMLSerialize<T> $content(Boolean newContent)",
-      "OperationId": "document.xml-serialize-content",
+      "OperationId": "model.e14.xmlserialize.replace-content",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4818,7 +5692,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLSerialize",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "XMLSerialize<T> $type(DataType<T> newType)",
-      "OperationId": "document.xml-serialize-content",
+      "OperationId": "model.e14.xmlserialize.replace-type",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4852,7 +5726,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLSerialize",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "DataType<T> $type()",
-      "OperationId": "document.xml-serialize-content",
+      "OperationId": "model.e14.xmlserialize.read-type",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4879,7 +5753,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLSerialize",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<XML> $value()",
-      "OperationId": "document.xml-serialize-content",
+      "OperationId": "model.e14.xmlserialize.read-value",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -4906,7 +5780,7 @@
       "DeclaringType": "org.jooq.impl.QOM.XMLSerialize",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "XMLSerialize<T> $value(Field<XML> newValue)",
-      "OperationId": "document.xml-serialize-content",
+      "OperationId": "model.e14.xmlserialize.replace-value",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

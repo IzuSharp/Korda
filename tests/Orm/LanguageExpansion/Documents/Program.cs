@@ -73,6 +73,7 @@ XmlModelCases.Run(args[0], pg);
 ArrayModelCases.Run(args[0], pg);
 JsonModelCases.Run(args[0], pg, sqlite);
 DocumentProfileCases.Run(args[0], pg);
+DocumentInspectionCases.Run(args[0]);
 Console.WriteLine("Native declared routine, SQL array and lexical lambda checks passed.");
 
 static IEnumerable<SqlNode> Descendants(SqlNode node)

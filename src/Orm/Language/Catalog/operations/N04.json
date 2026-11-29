@@ -17,7 +17,7 @@
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Require the declared qualified type and closed CLR carrier; retain operator and volatility semantics.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.CompositeConstructor",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.CompositeConstructor | Korda.Orm.SqlCompositeConstructor.get_Field",
       "Renderer": "Korda.Orm.CompositeWriter.Write",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -26,119 +26,6 @@
       "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
       "Upstream": "org.jooq.UDT.construct",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "Composite",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "name",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "snapshot",
-              "Type": "System.Func`2<!!0,!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "attributes",
-              "Type": "Korda.Orm.SqlCompositeAttribute[]",
-              "RefKind": "none",
-              "Params": true,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlComposite`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "Composite",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "name",
-              "Type": "Korda.Orm.SqlName",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "snapshot",
-              "Type": "System.Func`2<!!0,!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "synthetic",
-              "Type": "System.Boolean",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "attributes",
-              "Type": "Korda.Orm.SqlCompositeAttribute[]",
-              "RefKind": "none",
-              "Params": true,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlComposite`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "CompositeAttribute",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "name",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "type",
-              "Type": "Korda.Orm.SqlType`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "conversionId",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": true
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlCompositeAttribute`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
-          "MethodName": "get_Arguments",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
-          "MethodName": "get_Declaration",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.SqlComposite`1<!0>"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SqlComposite`1",
@@ -198,7 +85,7 @@
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Use immutable schema-declared metadata; preserve type, root relation and immediate parent.",
-      "SemanticConstructor": "Korda.Orm.SqlCompositeHierarchy.ParentOf",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeHierarchy.ParentOf | Korda.Orm.SqlCompositeDeclaration.get_IsSqlUsable | Korda.Orm.SqlCompositeDeclaration.get_IsSynthetic",
       "Renderer": "Korda.Orm.CompositeWriter.Write",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -364,7 +251,7 @@
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Use immutable schema-declared metadata; preserve type, root relation and immediate parent.",
-      "SemanticConstructor": "Korda.Orm.Sql.CompositePath",
+      "SemanticConstructor": "Korda.Orm.Sql.CompositePath | Korda.Orm.SqlCompositePath`1.Member | Korda.Orm.SqlCompositeQualifier.get_Table | Korda.Orm.SqlCompositeQualifier.get_Path | Korda.Orm.SqlCompositePath`1.get_Field",
       "Renderer": "Korda.Orm.CompositeWriter.Write",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -373,78 +260,6 @@
       "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
       "Upstream": "org.jooq.QualifiedRecord.getQualifier",
       "CSharpMethods": [
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
-          "MethodName": "get_Descriptor",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
-          "MethodName": "get_Package",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.SqlName"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositePath",
-          "MethodName": "get_Declaration",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.SqlCompositeDeclaration"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositePath",
-          "MethodName": "get_ParentField",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.SqlCompositePath"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositePath",
-          "MethodName": "get_Qualifier",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.SqlCompositeQualifier"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositePath",
-          "MethodName": "get_TableField",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.IField"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlCompositePath`1",
-          "MethodName": "AsQualifier",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "declaration",
-              "Type": "Korda.Orm.SqlComposite`1<!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.SqlCompositeQualifier"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
-          "MethodName": "get_Table",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.TableLike"
-        },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
@@ -579,6 +394,574 @@
       ]
     },
     {
+      "OperationId": "model.n04.composite.declare",
+      "FamilyId": "N04",
+      "NodeKind": "SqlCompositeDeclaration",
+      "OrderedChildRoles": [
+        "name",
+        "snapshot",
+        "attributes",
+        "synthetic",
+        "type",
+        "conversionId"
+      ],
+      "BuilderTransition": "Declare a named composite and its typed attributes without requiring a provider codec.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.Sql.Composite | Korda.Orm.Sql.CompositeAttribute",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.composite.declare",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "Korda typed declaration or source operand.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Composite",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "snapshot",
+              "Type": "System.Func`2<!!0,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "attributes",
+              "Type": "Korda.Orm.SqlCompositeAttribute[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Composite",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "snapshot",
+              "Type": "System.Func`2<!!0,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "synthetic",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "attributes",
+              "Type": "Korda.Orm.SqlCompositeAttribute[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CompositeAttribute",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conversionId",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositeAttribute`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.qualifiedrecord.read-getqualifier",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the QualifiedRecord.getQualifier component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlTableRecord`1.get_Table",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.qualifiedrecord.read-getqualifier",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.QualifiedRecord.getQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.recordqualifier.read-getdatatype",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the RecordQualifier.getDataType component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeDeclaration.get_Descriptor",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.recordqualifier.read-getdatatype",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.RecordQualifier.getDataType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_Descriptor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.recordqualifier.read-getpackage",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the RecordQualifier.getPackage component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeDeclaration.get_Package",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.recordqualifier.read-getpackage",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.RecordQualifier.getPackage",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_Package",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.tablerecord.read-gettable",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the TableRecord.getTable component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlTableRecord`1.get_Table",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.tablerecord.read-gettable",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.TableRecord.getTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtconstructor.read-args",
+      "FamilyId": "N04",
+      "NodeKind": "UdtConstructor",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTConstructor.args component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeConstructor`1.get_Arguments",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.udtconstructor.read-args",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.UDTConstructor.$args",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Arguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtconstructor.read-udt",
+      "FamilyId": "N04",
+      "NodeKind": "UdtConstructor",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTConstructor.udt component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeConstructor`1.get_Declaration",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.udtconstructor.read-udt",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.UDTConstructor.$udt",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Declaration",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtfield.read-getudt",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTField.getUDT component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_Declaration",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.udtfield.read-getudt",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTField.getUDT",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_Declaration",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositeDeclaration"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtpathfield.read-asqualifier",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [
+        "declaration"
+      ],
+      "BuilderTransition": "Read the UDTPathField.asQualifier component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath`1.AsQualifier",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.udtpathfield.read-asqualifier",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTPathField.asQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath`1",
+          "MethodName": "AsQualifier",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlComposite`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositeQualifier"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtpathfield.read-getparentfield",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTPathField.getParentField component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_ParentField",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.udtpathfield.read-getparentfield",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTPathField.getParentField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_ParentField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositePath"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtpathfield.read-getqualifier",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTPathField.getQualifier component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_Qualifier",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.udtpathfield.read-getqualifier",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTPathField.getQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_Qualifier",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositeQualifier"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtpathfield.read-gettablefield",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTPathField.getTableField component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_TableField",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.udtpathfield.read-gettablefield",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTPathField.getTableField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_TableField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.IField"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtpathtablefield.read-getqualifier",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTPathTableField.getQualifier component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_Qualifier",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.udtpathtablefield.read-getqualifier",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTPathTableField.getQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_Qualifier",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositeQualifier"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtrecord.read-udt",
+      "FamilyId": "N04",
+      "NodeKind": "SqlCompositeDeclaration",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the original declaration of the composite record.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeConstructor`1.get_Declaration",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
+      "AvailabilityId": "model.n04.udtrecord.read-udt",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTRecord.getUDT",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Declaration",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
       "OperationId": "row.record-key",
       "FamilyId": "N04",
       "NodeKind": "RowValue",
@@ -665,11 +1048,11 @@
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Use immutable schema-declared metadata; preserve type, root relation and immediate parent.",
-      "SemanticConstructor": "Korda.Orm.SqlSequence.WithOptions",
-      "Renderer": "Korda.Orm.CompositeWriter.Write",
+      "SemanticConstructor": "Korda.Orm.SqlSequence`1.get_Cache | Korda.Orm.SqlSequence`1.get_Cycle | Korda.Orm.SqlSequence`1.get_IncrementBy | Korda.Orm.SqlSequence`1.get_MaxValue | Korda.Orm.SqlSequence`1.get_MinValue | Korda.Orm.SqlSequence`1.get_StartWith | Korda.Orm.SqlSequence`1.WithOptions",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
-        "nested.closed-declaration"
+        "model.operand-identity"
       ],
       "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
       "Upstream": "org.jooq.Sequence.getCache",
@@ -887,7 +1270,7 @@
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
-      "SemanticConstructor": "Korda.Orm.SqlDecfloat.ValueOf",
+      "SemanticConstructor": "Korda.Orm.SqlDecfloat.ValueOf | Korda.Orm.SqlDecfloat.DoubleValue | Korda.Orm.SqlDecfloat.FloatValue | Korda.Orm.SqlDecfloat.OrNull | Korda.Orm.SqlDecfloat.get_IsNaN | Korda.Orm.SqlDecfloat.get_IsNegativeInfinity | Korda.Orm.SqlDecfloat.get_IsPositiveInfinity",
       "Renderer": "Korda.Orm.SqlData.Data",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -1002,7 +1385,7 @@
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
-      "SemanticConstructor": "Korda.Orm.SqlGeography.ValueOf",
+      "SemanticConstructor": "Korda.Orm.SqlGeography.ValueOf | Korda.Orm.SqlGeography.OrNull",
       "Renderer": "Korda.Orm.SqlData.Data",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -1061,7 +1444,7 @@
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
-      "SemanticConstructor": "Korda.Orm.SqlGeometry.ValueOf",
+      "SemanticConstructor": "Korda.Orm.SqlGeometry.ValueOf | Korda.Orm.SqlGeometry.OrNull",
       "Renderer": "Korda.Orm.SqlData.Data",
       "AvailabilityId": "default",
       "ValidatorIds": [
@@ -1120,11 +1503,11 @@
       "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
       "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
       "ResultShapeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
-      "SemanticConstructor": "Korda.Orm.SqlData",
-      "Renderer": "Korda.Orm.SqlData.Data",
+      "SemanticConstructor": "Korda.Orm.SqlData.get_Data",
+      "Renderer": "none (static metadata)",
       "AvailabilityId": "default",
       "ValidatorIds": [
-        "value.closed-carrier"
+        "model.operand-identity"
       ],
       "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
       "Upstream": "org.jooq.Data.data",
@@ -1601,7 +1984,7 @@
       "DeclaringType": "org.jooq.QualifiedRecord",
       "File": "jOOQ/src/main/java/org/jooq/QualifiedRecord.java",
       "Signature": "RecordQualifier<R> getQualifier()",
-      "OperationId": "composite.path",
+      "OperationId": "model.n04.qualifiedrecord.read-getqualifier",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1620,7 +2003,7 @@
       "DeclaringType": "org.jooq.RecordQualifier",
       "File": "jOOQ/src/main/java/org/jooq/RecordQualifier.java",
       "Signature": "DataType<R> getDataType()",
-      "OperationId": "composite.path",
+      "OperationId": "model.n04.recordqualifier.read-getdatatype",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1639,7 +2022,7 @@
       "DeclaringType": "org.jooq.RecordQualifier",
       "File": "jOOQ/src/main/java/org/jooq/RecordQualifier.java",
       "Signature": "Package getPackage()",
-      "OperationId": "composite.path",
+      "OperationId": "model.n04.recordqualifier.read-getpackage",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1828,7 +2211,7 @@
       "DeclaringType": "org.jooq.TableRecord",
       "File": "jOOQ/src/main/java/org/jooq/TableRecord.java",
       "Signature": "Table<R> getTable()",
-      "OperationId": "composite.path",
+      "OperationId": "model.n04.tablerecord.read-gettable",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -1994,7 +2377,7 @@
       "DeclaringType": "org.jooq.UDTField",
       "File": "jOOQ/src/main/java/org/jooq/UDTField.java",
       "Signature": "UDT<R> getUDT()",
-      "OperationId": "composite.path",
+      "OperationId": "model.n04.udtfield.read-getudt",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2012,7 +2395,7 @@
       "DeclaringType": "org.jooq.UDTPathField",
       "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
       "Signature": "RecordQualifier<U> asQualifier()",
-      "OperationId": "composite.path",
+      "OperationId": "model.n04.udtpathfield.read-asqualifier",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2038,7 +2421,7 @@
       "DeclaringType": "org.jooq.UDTPathField",
       "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
       "Signature": "UDTPathField<?, ?, ? extends UDTRecord<?>> getParentField()",
-      "OperationId": "composite.path",
+      "OperationId": "model.n04.udtpathfield.read-getparentfield",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2056,7 +2439,7 @@
       "DeclaringType": "org.jooq.UDTPathField",
       "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
       "Signature": "RecordQualifier<R> getQualifier()",
-      "OperationId": "composite.path",
+      "OperationId": "model.n04.udtpathfield.read-getqualifier",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2074,7 +2457,7 @@
       "DeclaringType": "org.jooq.UDTPathField",
       "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
       "Signature": "UDTPathTableField<?, ?, ?> getTableField()",
-      "OperationId": "composite.path",
+      "OperationId": "model.n04.udtpathfield.read-gettablefield",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2092,7 +2475,7 @@
       "DeclaringType": "org.jooq.UDTPathTableField",
       "File": "jOOQ/src/main/java/org/jooq/UDTPathTableField.java",
       "Signature": "RecordQualifier<R> getQualifier()",
-      "OperationId": "composite.path",
+      "OperationId": "model.n04.udtpathtablefield.read-getqualifier",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2110,7 +2493,7 @@
       "DeclaringType": "org.jooq.UDTRecord",
       "File": "jOOQ/src/main/java/org/jooq/UDTRecord.java",
       "Signature": "UDT<R> getUDT()",
-      "OperationId": "composite.construct",
+      "OperationId": "model.n04.udtrecord.read-udt",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2148,7 +2531,7 @@
       "DeclaringType": "org.jooq.impl.QOM.UDTConstructor",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Field<?>> $args()",
-      "OperationId": "composite.construct",
+      "OperationId": "model.n04.udtconstructor.read-args",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2167,7 +2550,7 @@
       "DeclaringType": "org.jooq.impl.QOM.UDTConstructor",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UDT<R> $udt()",
-      "OperationId": "composite.construct",
+      "OperationId": "model.n04.udtconstructor.read-udt",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

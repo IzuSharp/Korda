@@ -48,6 +48,7 @@ def aggregate_profiles(family, row):
 
 def verify_sqlite(directory):
     with sqlite3.connect(":memory:") as db:
+        assert db.execute((directory / "Sqlite-inspection.sql").read_text()).fetchone() == (17, 23, "<r/>", 29)
         result = db.execute((directory / "sqlite.sql").read_text()).fetchone()
         assert result[:10] == ("null", None, None, "A", "B", 1, 3, "null", 0, None), result
         assert json.loads(result[10]) == {"id": 2, "n": None, "a.b": "A", 'a"b': "B"}, result
@@ -71,6 +72,7 @@ def verify_postgres(psql, directory):
         return subprocess.run([*psql, "-X", "-qAt", "-v", "ON_ERROR_STOP=1"], text=True, check=True,
                               stdout=subprocess.PIPE, input=sql).stdout.strip()
 
+    assert run((directory / "PostgreSql-inspection.sql").read_text()) == "17|23|<r/>|29"
     assert int(run("SHOW server_version_num")) // 10000 == 18
     row = json.loads(run((directory / "postgres.sql").read_text()))
     assert row[:10] == [None, None, None, "A", "B", True, 3, None, False, None], row
@@ -99,6 +101,8 @@ def verify_mysql(client, family, version, directory):
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], text=True, check=True,
                               stdout=subprocess.PIPE, input=sql).stdout.rstrip("\n")
 
+    label = "MySql" if family == "mysql" else "MariaDb"
+    assert run((directory / (label + "-inspection.sql")).read_text()).split("\t") == ["17", "23", "<r/>", "29"]
     assert run("SELECT VERSION();").startswith(version)
     row = run((directory / (family + ".sql")).read_text()).split("\t")
     assert row[:10] == ["null", "NULL", "NULL", "A", "B", "1", "3", "null", "0", "NULL"], row
