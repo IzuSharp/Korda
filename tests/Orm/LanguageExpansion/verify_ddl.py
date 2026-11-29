@@ -1,5 +1,9 @@
 """Compile the DDL surface and execute its immutable state and scope fixtures under Native AOT."""
 from pathlib import Path
+import os
+import shlex
+import sqlite3
+import uuid
 import platform
 import re
 import subprocess
@@ -9,6 +13,63 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 PROJECT = HERE / "Ddl/Korda.Orm.Ddl.Tests.csproj"
+
+
+def sqlite_cases(statements):
+    with sqlite3.connect(":memory:") as db:
+        for statement in statements[:3]:
+            db.execute(statement)
+        assert list(db.execute("SELECT name, type, [notnull], pk FROM pragma_table_info('ddl_book') ORDER BY cid")) == [
+            ("id", "INTEGER", 1, 1), ("price", "INTEGER", 0, 0)]
+        assert list(db.execute("SELECT name FROM pragma_index_info('ddl_price_ix') ORDER BY seqno")) == [("price",)]
+        assert list(db.execute("SELECT n FROM ddl_view")) == [(19,)]
+        db.execute("INSERT INTO ddl_book VALUES (1, NULL)")
+        assert db.execute("SELECT price FROM ddl_book WHERE id=1").fetchone() == (None,)
+        for statement in statements[3:]:
+            db.execute(statement)
+        assert db.execute("SELECT count(*) FROM sqlite_schema WHERE name LIKE 'ddl_%'").fetchone() == (0,)
+    print(f"SQLite {sqlite3.sqlite_version} verified physical DDL metadata, query results and teardown.")
+
+
+def server_cases(family, client, statements):
+    # Each run uses a new namespace, including concurrent runs against the same fixture server.
+    namespace = "korda_ddl_" + uuid.uuid4().hex
+    postgres = family == "PostgreSql"
+    args = shlex.split(client) + (["-X", "-qAt", "-v", "ON_ERROR_STOP=1"] if postgres
+                                  else ["--batch", "--raw", "--skip-column-names"])
+    def execute(sql):
+        return subprocess.run(args, text=True, check=True, input=sql, stdout=subprocess.PIPE).stdout.splitlines()
+    if postgres:
+        assert 180000 <= int(execute("SHOW server_version_num;")[0]) < 190000
+        prefix = f"BEGIN; CREATE SCHEMA {namespace}; SET search_path TO {namespace};"
+        indexes = "SELECT count(*) FROM pg_indexes WHERE schemaname=current_schema() AND indexname='ddl_price_ix';"
+        scope = "current_schema()"
+        kind = "bigint"
+    else:
+        version = "8.4." if family == "MySql" else "11.8."
+        assert execute("SELECT VERSION();")[0].startswith(version)
+        execute(f"CREATE DATABASE {namespace};")
+        prefix = f"USE {namespace};"
+        indexes = ("SELECT count(*) FROM information_schema.statistics WHERE table_schema=DATABASE() "
+                   "AND table_name='ddl_book' AND index_name='ddl_price_ix' AND column_name='price';")
+        scope = "DATABASE()"
+        kind = "bigint"
+    try:
+        metadata = ("SELECT concat(column_name, '/', lower(data_type), '/', is_nullable) "
+                    f"FROM information_schema.columns WHERE table_schema={scope} AND table_name='ddl_book' ORDER BY ordinal_position;")
+        sql = [prefix, *(stmt + ";" for stmt in statements[:3]), metadata, indexes,
+               "SELECT n FROM ddl_view;", "INSERT INTO ddl_book VALUES (1, NULL);",
+               "SELECT count(*) FROM ddl_book WHERE id=1 AND price IS NULL;",
+               *(stmt + ";" for stmt in statements[3:]),
+               f"SELECT count(*) FROM information_schema.tables WHERE table_schema={scope} AND table_name IN ('ddl_view','ddl_book');"]
+        if postgres:
+            sql.append("ROLLBACK;")
+        rows = execute("\n".join(sql))
+        assert rows == [f"id/{kind}/NO", f"price/{kind}/YES", "1", "19", "1", "0"], (family, rows)
+        print(f"{family} verified DDL metadata, index, query results and teardown.")
+    finally:
+        if not postgres:
+            execute(f"DROP DATABASE {namespace};")
 
 
 def main():
@@ -29,7 +90,13 @@ def main():
     with tempfile.TemporaryDirectory(dir=artifacts) as publish:
         subprocess.run(["dotnet", "publish", str(PROJECT), "-c", "Release", "-r", "linux-x64",
                         "-p:PublishAot=true", "-o", publish], cwd=ROOT, check=True)
-        subprocess.run([Path(publish) / "Korda.Orm.LanguageExpansion.Tests"], cwd=ROOT, check=True)
+        directory = Path(publish) / "fixtures"
+        subprocess.run([Path(publish) / "Korda.Orm.LanguageExpansion.Tests", directory], cwd=ROOT, check=True)
+        sqlite_cases((directory / "Sqlite.sql").read_text().splitlines())
+        for family, variable in (("PostgreSql", "KORDA_DDL_PSQL"), ("MySql", "KORDA_DDL_MYSQL"),
+                                 ("MariaDb", "KORDA_DDL_MARIADB")):
+            if client := os.getenv(variable):
+                server_cases(family, client, (directory / (family + ".sql")).read_text().splitlines())
 
 
 if __name__ == "__main__":

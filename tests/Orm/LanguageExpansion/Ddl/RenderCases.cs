@@ -57,6 +57,32 @@ internal static class RenderCases
         Reject(pg, Sql.Set("n", new Param<long>("s", SqlTypes.Int64)).Node);
     }
 
+    internal static void WriteDatabaseFixtures(string directory)
+    {
+        Directory.CreateDirectory(directory);
+        var name = N("ddl_book");
+        var table = Table.Define(name);
+        var create = Sql.CreateTable(name).Column("id", SqlTypes.Int64).Column("price", SqlTypes.NullableInt64)
+            .PrimaryKey(N("id")).ToCommand();
+        var view = Sql.CreateView(N("ddl_view"), N("n")).As(Sql.Select(Sql.Literal(19L, SqlTypes.Int64))).ToCommand();
+        var index = Sql.CreateIndex("ddl_price_ix").On(table, table.Column("price", SqlTypes.NullableInt64)).ToCommand();
+        foreach (var family in Enum.GetValues<DatabaseFamily>())
+        {
+            var dropIndex = Sql.DropIndex("ddl_price_ix");
+            if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb) dropIndex = dropIndex.On(name);
+            SqlNode[] operations = [create.Node, view.Node, index.Node, Sql.DropView("ddl_view").ToCommand().Node,
+                dropIndex.ToCommand().Node, Sql.DropTable(name).ToCommand().Node];
+            var lines = new List<string>();
+            foreach (var operation in operations)
+            {
+                var writer = new Writer(family);
+                if (!DdlStatementRenderer.TryWrite(operation, writer)) throw new InvalidOperationException("Expected DDL.");
+                lines.Add(writer.Sql);
+            }
+            File.WriteAllLines(Path.Combine(directory, family + ".sql"), lines);
+        }
+    }
+
     private static void Expect(DatabaseFamily family, SqlNode node, string expected)
     {
         var w = new Writer(family);
@@ -95,6 +121,8 @@ internal static class RenderCases
         {
             switch (node)
             {
+                case SelectNode { From: null, Projection: [{ Expression: LiteralNode literal }] }:
+                    Write("SELECT "); Visit(literal, 0); break;
                 case LiteralNode { Value: TypedLiteral.IntegerValue i }: Write(i.Value.ToString(CultureInfo.InvariantCulture)); break;
                 case LiteralNode { Value: TypedLiteral.TextValue s }: Write("'" + s.Value.Replace("'", "''", StringComparison.Ordinal) + "'"); break;
                 default: throw new InvalidOperationException("Unexpected dialect operand " + node.Kind);

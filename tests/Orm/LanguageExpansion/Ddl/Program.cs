@@ -16,7 +16,7 @@ internal static class Program
         throw new InvalidOperationException($"Expected {code}.");
     }
 
-    private static void Main()
+    private static void Main(string[] args)
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Expected Native AOT.");
         var book = Table.Define(N("Book"));
@@ -195,6 +195,7 @@ internal static class Program
         Check(Sql.Begin().Node is StatementBlockNode { Statements.IsEmpty: true }, "Explicit empty anonymous block");
         Check(Sql.Begin(Sql.Statement(ctas), Sql.NullStatement()).Node is StatementBlockNode { Statements.Length: 2 }, "Completed DDL in block");
         RenderCases.Run();
+        if (args.Length == 1) RenderCases.WriteDatabaseFixtures(args[0]);
         Console.WriteLine("DDL state, scope, options, control and routine metadata verified.");
     }
 }
