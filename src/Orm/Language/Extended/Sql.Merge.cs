@@ -43,7 +43,7 @@ public sealed class MergeSource
 }
 
 /// <summary>An immutable, ordered MERGE statement. At least one action is required for execution.</summary>
-public sealed class MergeBuilder : Mutation
+public class MergeBuilder : Mutation
 {
     internal MergeNode Merge => (MergeNode)Node;
     internal MergeBuilder(MergeNode node, ParameterValues captured) : base(node, captured) { }

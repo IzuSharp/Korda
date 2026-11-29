@@ -49,7 +49,8 @@ def degree_cases(path):
         fields = ", ".join(f"sources[{i}]" for i in range(degree))
         values = ", ".join(f"{i + 1}L" for i in range(degree))
         cases.extend([f"verify(row.ThenInsert({columns}).Values({fields}), {degree}, false);",
-                      f"verify(row.ThenInsert({columns}).Values({values}), {degree}, true);"])
+                      f"verify(row.ThenInsert({columns}).Values({values}), {degree}, true);",
+                      f"verify(row.Command.WhenNotMatchedThenInsert({columns}).Values({fields}), {degree}, false);"])
     path.write_text("""
 using Korda.Orm;
 internal static partial class Program

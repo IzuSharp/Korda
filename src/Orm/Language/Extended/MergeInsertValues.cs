@@ -743,4 +743,208 @@ public static partial class MergeOperations
             state.Capture(14, value15), state.Capture(15, value16), state.Capture(16, value17), state.Capture(17,
             value18), state.Capture(18, value19), state.Capture(19, value20), state.Capture(20, value21),
             state.Capture(21, value22)]);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 1.</summary>
+    public static MergeInsertValues<T1>
+        WhenNotMatchedThenInsert<T1>(
+        this MergeBuilder command, Field<T1> column1) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 2.</summary>
+    public static MergeInsertValues<T1, T2>
+        WhenNotMatchedThenInsert<T1, T2>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 3.</summary>
+    public static MergeInsertValues<T1, T2, T3>
+        WhenNotMatchedThenInsert<T1, T2, T3>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 4.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 5.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 6.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 7.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 8.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 9.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 10.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 11.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10, Field<T11> column11) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10, column11);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 12.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10, Field<T11> column11, Field<T12> column12) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10, column11, column12);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 13.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10, Field<T11> column11, Field<T12> column12, Field<T13> column13) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10, column11, column12, column13);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 14.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10, Field<T11> column11, Field<T12> column12, Field<T13> column13, Field<T14> column14)
+            =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10, column11, column12, column13, column14);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 15.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10, Field<T11> column11, Field<T12> column12, Field<T13> column13, Field<T14> column14,
+            Field<T15> column15) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10, column11, column12, column13, column14, column15);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 16.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10, Field<T11> column11, Field<T12> column12, Field<T13> column13, Field<T14> column14,
+            Field<T15> column15, Field<T16> column16) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10, column11, column12, column13, column14, column15, column16);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 17.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10, Field<T11> column11, Field<T12> column12, Field<T13> column13, Field<T14> column14,
+            Field<T15> column15, Field<T16> column16, Field<T17> column17) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10, column11, column12, column13, column14, column15, column16, column17);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 18.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10, Field<T11> column11, Field<T12> column12, Field<T13> column13, Field<T14> column14,
+            Field<T15> column15, Field<T16> column16, Field<T17> column17, Field<T18> column18) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10, column11, column12, column13, column14, column15, column16, column17,
+            column18);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 19.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18,
+            T19>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18,
+            T19>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10, Field<T11> column11, Field<T12> column12, Field<T13> column13, Field<T14> column14,
+            Field<T15> column15, Field<T16> column16, Field<T17> column17, Field<T18> column18, Field<T19> column19)
+            =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10, column11, column12, column13, column14, column15, column16, column17,
+            column18, column19);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 20.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18,
+            T19, T20>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18,
+            T19, T20>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10, Field<T11> column11, Field<T12> column12, Field<T13> column13, Field<T14> column14,
+            Field<T15> column15, Field<T16> column16, Field<T17> column17, Field<T18> column18, Field<T19> column19,
+            Field<T20> column20) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10, column11, column12, column13, column14, column15, column16, column17,
+            column18, column19, column20);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 21.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18,
+            T19, T20, T21>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18,
+            T19, T20, T21>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10, Field<T11> column11, Field<T12> column12, Field<T13> column13, Field<T14> column14,
+            Field<T15> column15, Field<T16> column16, Field<T17> column17, Field<T18> column18, Field<T19> column19,
+            Field<T20> column20, Field<T21> column21) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10, column11, column12, column13, column14, column15, column16, column17,
+            column18, column19, column20, column21);
+
+    /// <summary>Begins an unconditional absent-target INSERT of degree 22.</summary>
+    public static MergeInsertValues<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18,
+            T19, T20, T21, T22>
+        WhenNotMatchedThenInsert<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18,
+            T19, T20, T21, T22>(
+        this MergeBuilder command, Field<T1> column1, Field<T2> column2, Field<T3> column3, Field<T4> column4,
+            Field<T5> column5, Field<T6> column6, Field<T7> column7, Field<T8> column8, Field<T9> column9,
+            Field<T10> column10, Field<T11> column11, Field<T12> column12, Field<T13> column13, Field<T14> column14,
+            Field<T15> column15, Field<T16> column16, Field<T17> column17, Field<T18> column18, Field<T19> column19,
+            Field<T20> column20, Field<T21> column21, Field<T22> column22) =>
+        command.WhenNotMatchedByTarget().ThenInsert(column1, column2, column3, column4, column5, column6, column7,
+            column8, column9, column10, column11, column12, column13, column14, column15, column16, column17,
+            column18, column19, column20, column21, column22);
 }
