@@ -1,0 +1,1348 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "Q07",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Select.$window.4ee262268de6a4ebbff0676b",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "UnmodifiableList<? extends WindowDefinition> $window()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Select.$window.99c6c5bbde69632613c980c9",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "Select<R> $window(Collection<? extends WindowDefinition> newWindow)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addWindow.a2fdf9a14ea11ed4358760d2",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addWindow(WindowDefinition... definitions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectQuery.addWindow.ff76429120aa5e5b1b63552c",
+      "DeclaringType": "org.jooq.SelectQuery",
+      "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
+      "Signature": "void addWindow(Collection<? extends WindowDefinition> definitions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectWindowStep.window.9da63ca67b44b7d5eec8e3f8",
+      "DeclaringType": "org.jooq.SelectWindowStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectWindowStep.java",
+      "Signature": "SelectQualifyStep<R> window(Collection<? extends WindowDefinition> definitions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectWindowStep.window.fcede1f12cfa5e2af61c3413",
+      "DeclaringType": "org.jooq.SelectWindowStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectWindowStep.java",
+      "Signature": "SelectQualifyStep<R> window(WindowDefinition... definitions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowDefinition.$name.6e30b0924d2517490e1e3182",
+      "DeclaringType": "org.jooq.WindowDefinition",
+      "File": "jOOQ/src/main/java/org/jooq/WindowDefinition.java",
+      "Signature": "Name $name()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowDefinition.$windowSpecification.01a5c9d98e5a25fb8a099f4b",
+      "DeclaringType": "org.jooq.WindowDefinition",
+      "File": "jOOQ/src/main/java/org/jooq/WindowDefinition.java",
+      "Signature": "WindowSpecification $windowSpecification()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowExcludeStep.excludeCurrentRow.b798481267d0c3385fc82f22",
+      "DeclaringType": "org.jooq.WindowExcludeStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowExcludeStep.java",
+      "Signature": "WindowFinalStep<T> excludeCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowExcludeStep.excludeGroup.17e2e6e4ea3bc7abc578ac1a",
+      "DeclaringType": "org.jooq.WindowExcludeStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowExcludeStep.java",
+      "Signature": "WindowFinalStep<T> excludeGroup()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowExcludeStep.excludeNoOthers.5e4aa218e7b7a185b5c905b2",
+      "DeclaringType": "org.jooq.WindowExcludeStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowExcludeStep.java",
+      "Signature": "WindowFinalStep<T> excludeNoOthers()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowExcludeStep.excludeTies.1f663a8c7eab92739b650d4b",
+      "DeclaringType": "org.jooq.WindowExcludeStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowExcludeStep.java",
+      "Signature": "WindowFinalStep<T> excludeTies()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowOrderByStep.orderBy.242d99fe4f0c81ff8c9d3996",
+      "DeclaringType": "org.jooq.WindowOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowOrderByStep.java",
+      "Signature": "WindowRowsStep<T> orderBy(Collection<? extends OrderField<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowOrderByStep.orderBy.9e06b07a81e2d8342df53eca",
+      "DeclaringType": "org.jooq.WindowOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowOrderByStep.java",
+      "Signature": "WindowRowsStep<T> orderBy(OrderField<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowOverStep.over.03c1368e7b1b6e8daa371528",
+      "DeclaringType": "org.jooq.WindowOverStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowOverStep.java",
+      "Signature": "WindowFinalStep<T> over(String name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowOverStep.over.18f28f0e39fe319737b8f778",
+      "DeclaringType": "org.jooq.WindowOverStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowOverStep.java",
+      "Signature": "WindowFinalStep<T> over(WindowDefinition definition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowOverStep.over.323c39e848a32a3775df5e46",
+      "DeclaringType": "org.jooq.WindowOverStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowOverStep.java",
+      "Signature": "WindowPartitionByStep<T> over()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowOverStep.over.38ab802863443d5055dbeaeb",
+      "DeclaringType": "org.jooq.WindowOverStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowOverStep.java",
+      "Signature": "WindowFinalStep<T> over(WindowSpecification specification)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowOverStep.over.b86d7a43afd46155c3dd5bde",
+      "DeclaringType": "org.jooq.WindowOverStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowOverStep.java",
+      "Signature": "WindowFinalStep<T> over(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowPartitionByStep.partitionBy.42cc25992f53c31189496f5b",
+      "DeclaringType": "org.jooq.WindowPartitionByStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowPartitionByStep.java",
+      "Signature": "WindowOrderByStep<T> partitionBy(GroupField... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowPartitionByStep.partitionBy.5227402f618628e9079e5e7f",
+      "DeclaringType": "org.jooq.WindowPartitionByStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowPartitionByStep.java",
+      "Signature": "WindowOrderByStep<T> partitionBy(Collection<? extends GroupField> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsAndStep.andCurrentRow.334e490b44881c4cd157c6c2",
+      "DeclaringType": "org.jooq.WindowRowsAndStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsAndStep.java",
+      "Signature": "WindowExcludeStep<T> andCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsAndStep.andFollowing.f0a290af1f0e15050422521f",
+      "DeclaringType": "org.jooq.WindowRowsAndStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsAndStep.java",
+      "Signature": "WindowExcludeStep<T> andFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsAndStep.andPreceding.9042f989fecda9f48a0a3dfe",
+      "DeclaringType": "org.jooq.WindowRowsAndStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsAndStep.java",
+      "Signature": "WindowExcludeStep<T> andPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsAndStep.andUnboundedFollowing.3e973696057274951376f241",
+      "DeclaringType": "org.jooq.WindowRowsAndStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsAndStep.java",
+      "Signature": "WindowExcludeStep<T> andUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsAndStep.andUnboundedPreceding.fc5fc7a4697dc270956a2627",
+      "DeclaringType": "org.jooq.WindowRowsAndStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsAndStep.java",
+      "Signature": "WindowExcludeStep<T> andUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.groupsBetweenCurrentRow.b5845ef7788e465065629a60",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> groupsBetweenCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.groupsBetweenFollowing.d9379b9e501d6f4dcc4b8b53",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> groupsBetweenFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.groupsBetweenPreceding.c146e2e3aad9cbaf21a4ca31",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> groupsBetweenPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.groupsBetweenUnboundedFollowing.82c5df3dc97f4bac0cfa6134",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> groupsBetweenUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.groupsBetweenUnboundedPreceding.581a5756bdde44f433a4f65a",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> groupsBetweenUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.groupsCurrentRow.794493821f8562dd0c783484",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> groupsCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.groupsFollowing.e7ca8ab381292bab2d0995a7",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> groupsFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.groupsPreceding.badd742e8d9b885542037461",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> groupsPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.groupsUnboundedFollowing.5f826904daa20ba7df0b43a3",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> groupsUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.groupsUnboundedPreceding.afa531b21e21363f7bb71bee",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> groupsUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rangeBetweenCurrentRow.889d33e25c86defa24e2fc53",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> rangeBetweenCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rangeBetweenFollowing.8f3eaa713fe695fcda9a9797",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> rangeBetweenFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rangeBetweenPreceding.1cdfa0f756025c463ce7e624",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> rangeBetweenPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rangeBetweenUnboundedFollowing.14cb402934f7acdf1ecc9322",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> rangeBetweenUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rangeBetweenUnboundedPreceding.41b05064669c01558794840c",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> rangeBetweenUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rangeCurrentRow.bc253e8082e12e1aa5fc4729",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> rangeCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rangeFollowing.a7a42848bfd0e53f43d582e0",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> rangeFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rangePreceding.132d3c303957f16b48fbcedf",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> rangePreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rangeUnboundedFollowing.c8771c626f7344bd94a3c66e",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> rangeUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rangeUnboundedPreceding.687ba68a33227501455c308f",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> rangeUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rowsBetweenCurrentRow.22af0be598fe65365af22ffa",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> rowsBetweenCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rowsBetweenFollowing.a6386ed1d049b1916f4c2405",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> rowsBetweenFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rowsBetweenPreceding.4553caa1cff0b0ecb4b72b80",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> rowsBetweenPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rowsBetweenUnboundedFollowing.cc14b059e5f21957d259df3e",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> rowsBetweenUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rowsBetweenUnboundedPreceding.43297ac0ffcb02773a8647f5",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowRowsAndStep<T> rowsBetweenUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rowsCurrentRow.10e3843aaac36b845f5b46f4",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> rowsCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rowsFollowing.1f3651cdd03437a8a0469d68",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> rowsFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rowsPreceding.cb47600d2fd6cf6e721bfd68",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> rowsPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rowsUnboundedFollowing.d513f769c0f39322115e6c9b",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> rowsUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowRowsStep.rowsUnboundedPreceding.09d50e64abc89c2bf49508fc",
+      "DeclaringType": "org.jooq.WindowRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowRowsStep.java",
+      "Signature": "WindowExcludeStep<T> rowsUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$exclude.993e158603055305f7dcd92a",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "FrameExclude $exclude()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$exclude.de58eb723d9dcf19fc3bfca5",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "WindowSpecification $exclude(FrameExclude exclude)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$frameEnd.7523e420ea2ec1812972343f",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "Integer $frameEnd()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$frameEnd.c73be375bf3a2889c6d00456",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "WindowSpecification $frameEnd(Integer frameEnd)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$frameStart.6e828d284d542bf1d1328f3a",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "WindowSpecification $frameStart(Integer frameStart)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$frameStart.d7019a22f09750abb524ed73",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "Integer $frameStart()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$frameUnits.75de43bf00e471d7235ffb46",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "FrameUnits $frameUnits()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$frameUnits.9c5cfe33e40c35472d3f9f27",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "WindowSpecification $frameUnits(FrameUnits frameUnits)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$orderBy.14751d88afb57726c5a29a72",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "UnmodifiableList<? extends SortField<?>> $orderBy()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$orderBy.3665c6100f3e9b9e0526d7ae",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "WindowSpecification $orderBy(Collection<? extends SortField<?>> orderBy)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$partitionBy.129ca4b638d8cf716802a579",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "UnmodifiableList<? extends GroupField> $partitionBy()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$partitionBy.b120a66260014a8abacd2755",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "WindowSpecification $partitionBy(Collection<? extends GroupField> partitionBy)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecification.$windowDefinition.192b17c44fe670a28b27333e",
+      "DeclaringType": "org.jooq.WindowSpecification",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecification.java",
+      "Signature": "WindowDefinition $windowDefinition()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationExcludeStep.excludeCurrentRow.b11e366085237ab8815d7e24",
+      "DeclaringType": "org.jooq.WindowSpecificationExcludeStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationExcludeStep.java",
+      "Signature": "WindowSpecificationFinalStep excludeCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationExcludeStep.excludeGroup.488950ecbdf54266bad5a4f7",
+      "DeclaringType": "org.jooq.WindowSpecificationExcludeStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationExcludeStep.java",
+      "Signature": "WindowSpecificationFinalStep excludeGroup()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationExcludeStep.excludeNoOthers.a2d44c76de355405185828b6",
+      "DeclaringType": "org.jooq.WindowSpecificationExcludeStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationExcludeStep.java",
+      "Signature": "WindowSpecificationFinalStep excludeNoOthers()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationExcludeStep.excludeTies.f7cb1b677f22a75b4dfdaec9",
+      "DeclaringType": "org.jooq.WindowSpecificationExcludeStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationExcludeStep.java",
+      "Signature": "WindowSpecificationFinalStep excludeTies()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationOrderByStep.orderBy.0d12c0ef511a1596f8d905b3",
+      "DeclaringType": "org.jooq.WindowSpecificationOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationOrderByStep.java",
+      "Signature": "WindowSpecificationRowsStep orderBy(Collection<? extends OrderField<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationOrderByStep.orderBy.ab2d4d1e50914607555753c5",
+      "DeclaringType": "org.jooq.WindowSpecificationOrderByStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationOrderByStep.java",
+      "Signature": "WindowSpecificationRowsStep orderBy(OrderField<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationPartitionByStep.partitionBy.6e88eb2792b81dfa78c4a949",
+      "DeclaringType": "org.jooq.WindowSpecificationPartitionByStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationPartitionByStep.java",
+      "Signature": "WindowSpecificationOrderByStep partitionBy(GroupField... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationPartitionByStep.partitionBy.e9f0a0fae0766d2e9e70f0e0",
+      "DeclaringType": "org.jooq.WindowSpecificationPartitionByStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationPartitionByStep.java",
+      "Signature": "WindowSpecificationOrderByStep partitionBy(Collection<? extends GroupField> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsAndStep.andCurrentRow.bd76629e9b85bf2762d6831d",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsAndStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsAndStep.java",
+      "Signature": "WindowSpecificationExcludeStep andCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsAndStep.andFollowing.3abe46f99bd72f3ffd4ece40",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsAndStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsAndStep.java",
+      "Signature": "WindowSpecificationExcludeStep andFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsAndStep.andPreceding.aa32a32bc3f1440aa99ef39e",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsAndStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsAndStep.java",
+      "Signature": "WindowSpecificationExcludeStep andPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsAndStep.andUnboundedFollowing.4a643cf196ae0987b3d8fce5",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsAndStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsAndStep.java",
+      "Signature": "WindowSpecificationExcludeStep andUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsAndStep.andUnboundedPreceding.16e73ede7b78444e0266bfce",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsAndStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsAndStep.java",
+      "Signature": "WindowSpecificationExcludeStep andUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.groupsBetweenCurrentRow.6b3840f9c8e3e964ad11742b",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep groupsBetweenCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.groupsBetweenFollowing.3aff00c4e1a740689797c1ec",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep groupsBetweenFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.groupsBetweenPreceding.50f3a74b88adb0000e517ea4",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep groupsBetweenPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.groupsBetweenUnboundedFollowing.0d394e9c4dce2a8066307c7a",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep groupsBetweenUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.groupsBetweenUnboundedPreceding.54e4bade7dbdc20a0418f73c",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep groupsBetweenUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.groupsCurrentRow.02db49a2124591ab3395f15a",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep groupsCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.groupsFollowing.d780406d875b25b05a34e35c",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep groupsFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.groupsPreceding.cdcc9ccc552454cda566dd12",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep groupsPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.groupsUnboundedFollowing.c369497547a86d87a833879a",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep groupsUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.groupsUnboundedPreceding.a4e58f93de2b517bf492756a",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep groupsUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rangeBetweenCurrentRow.d15f44e72b30d5d7bc028a77",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep rangeBetweenCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rangeBetweenFollowing.ff6bff9014ef3a5d1b70f9fc",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep rangeBetweenFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rangeBetweenPreceding.43f70134baf1469f2981e0f3",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep rangeBetweenPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rangeBetweenUnboundedFollowing.6341337e5691247ab201e1bf",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep rangeBetweenUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rangeBetweenUnboundedPreceding.f8cb33705b48a3548f5bce7f",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep rangeBetweenUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rangeCurrentRow.cde90ecb13aa7d4a6388e8b0",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep rangeCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rangeFollowing.00fe82dcb8edf308ac9eae3b",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep rangeFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rangePreceding.02175ebaa024f64c3eece836",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep rangePreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rangeUnboundedFollowing.6d5f2e50c3c21c9dfc74861e",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep rangeUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rangeUnboundedPreceding.dee7dbfd65b8e85e0933ebac",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep rangeUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rowsBetweenCurrentRow.d5764249f0aa67093e0ad87f",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep rowsBetweenCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rowsBetweenFollowing.eac41115787c9b976d9a0746",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep rowsBetweenFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rowsBetweenPreceding.1b6d0f2c9534d441d92a8dde",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep rowsBetweenPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rowsBetweenUnboundedFollowing.e1287554f6e9abfb2e3149ab",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep rowsBetweenUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rowsBetweenUnboundedPreceding.68d48273b39ce65660d3e45f",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationRowsAndStep rowsBetweenUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rowsCurrentRow.7ff13fdbda0f1e2738161fa6",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep rowsCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rowsFollowing.1cbf3eef6cee657f5f2e26e5",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep rowsFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rowsPreceding.378884c8e0671a17d7f6d6dd",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep rowsPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rowsUnboundedFollowing.500a392083bce1908be7b763",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep rowsUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.WindowSpecificationRowsStep.rowsUnboundedPreceding.caeb5ef0625ed79bee751a9b",
+      "DeclaringType": "org.jooq.WindowSpecificationRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/WindowSpecificationRowsStep.java",
+      "Signature": "WindowSpecificationExcludeStep rowsUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupsBetweenCurrentRow.6b3840f9c8e3e964ad11742b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep groupsBetweenCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupsBetweenFollowing.3aff00c4e1a740689797c1ec",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep groupsBetweenFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupsBetweenPreceding.50f3a74b88adb0000e517ea4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep groupsBetweenPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupsBetweenUnboundedFollowing.0d394e9c4dce2a8066307c7a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep groupsBetweenUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupsBetweenUnboundedPreceding.54e4bade7dbdc20a0418f73c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep groupsBetweenUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupsCurrentRow.02db49a2124591ab3395f15a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep groupsCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupsFollowing.d780406d875b25b05a34e35c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep groupsFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupsPreceding.cdcc9ccc552454cda566dd12",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep groupsPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupsUnboundedFollowing.c369497547a86d87a833879a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep groupsUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.groupsUnboundedPreceding.a4e58f93de2b517bf492756a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep groupsUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.orderBy.0d12c0ef511a1596f8d905b3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsStep orderBy(Collection<? extends OrderField<?>> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.orderBy.ab2d4d1e50914607555753c5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsStep orderBy(OrderField<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.orderBy.fd48763581ad16b9a7ccb976",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsStep orderBy(Field<?>... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.partitionBy.6e88eb2792b81dfa78c4a949",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationOrderByStep partitionBy(GroupField... fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.partitionBy.e9f0a0fae0766d2e9e70f0e0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationOrderByStep partitionBy(Collection<? extends GroupField> fields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rangeBetweenCurrentRow.d15f44e72b30d5d7bc028a77",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep rangeBetweenCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rangeBetweenFollowing.ff6bff9014ef3a5d1b70f9fc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep rangeBetweenFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rangeBetweenPreceding.43f70134baf1469f2981e0f3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep rangeBetweenPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rangeBetweenUnboundedFollowing.6341337e5691247ab201e1bf",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep rangeBetweenUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rangeBetweenUnboundedPreceding.f8cb33705b48a3548f5bce7f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep rangeBetweenUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rangeCurrentRow.cde90ecb13aa7d4a6388e8b0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep rangeCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rangeFollowing.00fe82dcb8edf308ac9eae3b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep rangeFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rangePreceding.02175ebaa024f64c3eece836",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep rangePreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rangeUnboundedFollowing.6d5f2e50c3c21c9dfc74861e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep rangeUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rangeUnboundedPreceding.dee7dbfd65b8e85e0933ebac",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep rangeUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rowsBetweenCurrentRow.d5764249f0aa67093e0ad87f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep rowsBetweenCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rowsBetweenFollowing.eac41115787c9b976d9a0746",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep rowsBetweenFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rowsBetweenPreceding.1b6d0f2c9534d441d92a8dde",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep rowsBetweenPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rowsBetweenUnboundedFollowing.e1287554f6e9abfb2e3149ab",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep rowsBetweenUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rowsBetweenUnboundedPreceding.68d48273b39ce65660d3e45f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationRowsAndStep rowsBetweenUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rowsCurrentRow.7ff13fdbda0f1e2738161fa6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep rowsCurrentRow()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rowsFollowing.1cbf3eef6cee657f5f2e26e5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep rowsFollowing(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rowsPreceding.378884c8e0671a17d7f6d6dd",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep rowsPreceding(int number)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rowsUnboundedFollowing.500a392083bce1908be7b763",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep rowsUnboundedFollowing()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rowsUnboundedPreceding.caeb5ef0625ed79bee751a9b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "WindowSpecificationExcludeStep rowsUnboundedPreceding()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "renderer.WindowDefinitionImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/WindowDefinitionImpl.java",
+      "Symbol": "org.jooq.impl.WindowDefinitionImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.WindowSpecificationImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/WindowSpecificationImpl.java",
+      "Symbol": "org.jooq.impl.WindowSpecificationImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

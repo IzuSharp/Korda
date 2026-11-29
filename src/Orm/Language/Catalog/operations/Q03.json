@@ -1,0 +1,1209 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "Q03",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Table.as.1342bf1f66919be6bdf69ba5",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(String alias, String... fieldAliases)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.134ce84d9942dd6923797631",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(String alias, Function<? super Field<?>, ? extends String> aliasFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.1c77b83bd99a3ac556744ed2",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(Table<?> otherTable, Function<? super Field<?>, ? extends Field<?>> aliasFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.1ff0a18f1173d74a3f7ae984",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(Table<?> otherTable, Field<?>... otherFields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.2761b3c94ac10ef3a47759ce",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(String alias, Collection<? extends String> fieldAliases)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.3863afc738b3e5dc472f79f0",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(Name alias, BiFunction<? super Field<?>, ? super Integer, ? extends Name> aliasFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.8174ac2211271eedb02707b6",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(Name alias, Collection<? extends Name> fieldAliases)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.8a62abe27e89cf5ade9bdb77",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(Table<?> otherTable, Collection<? extends Field<?>> otherFields)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.aa757de4f5f3714f5556ceab",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(Table<?> otherTable, BiFunction<? super Field<?>, ? super Integer, ? extends Field<?>> aliasFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.ab4aa24ea6fd150167586f1b",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(Name alias, Function<? super Field<?>, ? extends Name> aliasFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.b76d54bb82bb80c342965d8b",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(Table<?> otherTable)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.be1f86881b94893b50852615",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(String alias, BiFunction<? super Field<?>, ? super Integer, ? extends String> aliasFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.d21e6467e74ef67e32773b63",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(Name alias)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.e1227cf72c118465c605fa9a",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(Name alias, Name... fieldAliases)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.as.fb4d6b4ea8910fc97d567ddc",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> as(String alias)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.forceIndex.eee2a8cbb881bcca5d66743b",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> forceIndex(String... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.forceIndexForGroupBy.9bcce6a4ed7fa7e5f6e1d87f",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> forceIndexForGroupBy(String... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.forceIndexForOrderBy.86db725a7568bbe763844a74",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> forceIndexForOrderBy(String... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.ignoreIndex.04036cd88650199929ff6cf3",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> ignoreIndex(String... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.ignoreIndexForGroupBy.042851fcf82361dbe146775d",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> ignoreIndexForGroupBy(String... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.ignoreIndexForOrderBy.9847e1c849c2c16ccfa31404",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> ignoreIndexForOrderBy(String... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.rowid.971b0fa3463a3476790dd755",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Field<RowId> rowid()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.tablesample.c2122d7c4e022ee986a54c21",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableSampleRowsStep<R> tablesample(Number size)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.tablesample.c6d3e2b078c329d277661adb",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableSampleRowsStep<R> tablesample(Field<? extends Number> size)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.tablesampleBernoulli.64ec9659133a91b985379d79",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableSampleRowsStep<R> tablesampleBernoulli(Number size)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.tablesampleBernoulli.776bf109dd014976a5b47424",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableSampleRowsStep<R> tablesampleBernoulli(Field<? extends Number> size)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.tablesampleSystem.6d9dffaeed6c2aeac2b108d4",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableSampleRowsStep<R> tablesampleSystem(Number size)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.tablesampleSystem.a4e8c723c1cd745a71bdb59c",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "TableSampleRowsStep<R> tablesampleSystem(Field<? extends Number> size)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.useIndex.bab628886ea3ebdf4404b183",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> useIndex(String... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.useIndexForGroupBy.e351504d8ba837cb4bf0845c",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> useIndexForGroupBy(String... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.useIndexForOrderBy.f242f41614f82759c088c280",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> useIndexForOrderBy(String... indexes)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.where.001f054a9a4ec24eaf157abc",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> where(Condition... conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.where.56a0c1fe280a24a35d08d130",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> where(String sql, Object... bindings)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.where.77df6c75402b1076757e491d",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> where(Field<Boolean> field)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.where.82b89c5de40dafad0b8f7542",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> where(String sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.where.98bcb6fa45a7adedad8962b6",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> where(String sql, QueryPart... parts)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.where.c7d6377366a60703416226c9",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> where(Condition condition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.where.ec99f96ba96d940e9b6fa053",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> where(Collection<? extends Condition> conditions)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.where.f38021396d8891c62852b693",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> where(SQL sql)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.whereExists.ddb24eff019a4ca4a7cdc283",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> whereExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.whereNotExists.a60f2c2ef5fa9675045aad12",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<R> whereNotExists(TableLike<?> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Table.withOrdinality.3b4a0edf1bb9b080fe19f7f9",
+      "DeclaringType": "org.jooq.Table",
+      "File": "jOOQ/src/main/java/org/jooq/Table.java",
+      "Signature": "Table<Record> withOrdinality()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableLike.asTable.03cb6a5002da3b09e444cd0a",
+      "DeclaringType": "org.jooq.TableLike",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Signature": "Table<R> asTable(String alias, BiFunction<? super Field<?>, ? super Integer, ? extends String> aliasFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableLike.asTable.1a6f47f46ecbe546dfe05671",
+      "DeclaringType": "org.jooq.TableLike",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Signature": "Table<R> asTable(Table<?> alias, Collection<? extends Field<?>> fieldAliases)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableLike.asTable.2618f6dca4163f3349d158a4",
+      "DeclaringType": "org.jooq.TableLike",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Signature": "Table<R> asTable(String alias, Collection<? extends String> fieldAliases)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableLike.asTable.30da46080269d1adedd2aad0",
+      "DeclaringType": "org.jooq.TableLike",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Signature": "Table<R> asTable(Name alias)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableLike.asTable.55c698c593d87a808fde6cac",
+      "DeclaringType": "org.jooq.TableLike",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Signature": "Table<R> asTable(Name alias, Collection<? extends Name> fieldAliases)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableLike.asTable.63acc509b01a0455a757530e",
+      "DeclaringType": "org.jooq.TableLike",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Signature": "Table<R> asTable(Table<?> alias)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableLike.asTable.7f9cb0223b3f587c22d6627d",
+      "DeclaringType": "org.jooq.TableLike",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Signature": "Table<R> asTable()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableLike.asTable.9e8df1e3eae01dcf59bac6f2",
+      "DeclaringType": "org.jooq.TableLike",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Signature": "Table<R> asTable(String alias, String... fieldAliases)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableLike.asTable.caf47a1852365d49d510680a",
+      "DeclaringType": "org.jooq.TableLike",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Signature": "Table<R> asTable(String alias, Function<? super Field<?>, ? extends String> aliasFunction)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableLike.asTable.d5dd6c201a0162f5f95fd077",
+      "DeclaringType": "org.jooq.TableLike",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Signature": "Table<R> asTable(String alias)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableLike.asTable.e606f13197715406d1c7abe1",
+      "DeclaringType": "org.jooq.TableLike",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Signature": "Table<R> asTable(Name alias, Name... fieldAliases)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableLike.asTable.f2cd63fe87e96a36bb269d53",
+      "DeclaringType": "org.jooq.TableLike",
+      "File": "jOOQ/src/main/java/org/jooq/TableLike.java",
+      "Signature": "Table<R> asTable(Table<?> alias, Field<?>... fieldAliases)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableSampleRepeatableStep.repeatable.4e395c699f481a0530959a80",
+      "DeclaringType": "org.jooq.TableSampleRepeatableStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableSampleRepeatableStep.java",
+      "Signature": "Table<R> repeatable(int seed)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableSampleRepeatableStep.repeatable.b3ede887359b2e9d3ceb8d9c",
+      "DeclaringType": "org.jooq.TableSampleRepeatableStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableSampleRepeatableStep.java",
+      "Signature": "Table<R> repeatable(Field<? extends Number> seed)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableSampleRowsStep.percent.84327d7b534d9d9fba556fcd",
+      "DeclaringType": "org.jooq.TableSampleRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableSampleRowsStep.java",
+      "Signature": "TableSampleRepeatableStep<R> percent()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableSampleRowsStep.rows.61d91c77c1ea610ab88a3b53",
+      "DeclaringType": "org.jooq.TableSampleRowsStep",
+      "File": "jOOQ/src/main/java/org/jooq/TableSampleRowsStep.java",
+      "Signature": "TableSampleRepeatableStep<R> rows()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.dual.727b39af1835d3ba5254b04e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record> dual()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.generateSeries.036e94b05def9f2befac8f97",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record1<Integer>> generateSeries(Field<Integer> from, int to)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.generateSeries.0da71c5f04d51e52bfb6c24b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record1<Integer>> generateSeries(int from, int to, Field<Integer> step)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.generateSeries.0e48fee1b80306c0de275447",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record1<Integer>> generateSeries(Field<Integer> from, Field<Integer> to, Field<Integer> step)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.generateSeries.3697ff1c0e95b10b4430c2a4",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record1<Integer>> generateSeries(int from, Field<Integer> to)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.generateSeries.3b08a4bd55f9badcd02fa65f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record1<Integer>> generateSeries(Field<Integer> from, int to, Field<Integer> step)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.generateSeries.7954d6d6f10fa599cf8d8d5b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record1<Integer>> generateSeries(Field<Integer> from, Field<Integer> to)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.generateSeries.95c6aa8cd29a96bf34e0176d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record1<Integer>> generateSeries(int from, int to, int step)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.generateSeries.9a3620876295971796a74ccd",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record1<Integer>> generateSeries(Field<Integer> from, Field<Integer> to, int step)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.generateSeries.ab8f1a7ba9591ce71af77a42",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record1<Integer>> generateSeries(int from, Field<Integer> to, Field<Integer> step)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.generateSeries.b2505435eaa5d932e2033d30",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record1<Integer>> generateSeries(int from, Field<Integer> to, int step)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.generateSeries.f7db297ec7959d8497245f63",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record1<Integer>> generateSeries(int from, int to)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.generateSeries.f8446f44a6b335acb723f5e3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record1<Integer>> generateSeries(Field<Integer> from, int to, int step)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.lateral.5b968906ae9f64f0feca5127",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> lateral(TableLike<R> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.noTable.5f6a671cc03f90f322cdf2ae",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<?> noTable()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rowsFrom.793b8c11c17f7a809bc05285",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record> rowsFrom(Table<?>... tables)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.table.1b7d31eef8fc3970023e2620",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<?> table(Field<?> cursor)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.table.250367e879a72e70d907d4cf",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record> table(Name name, Comment comment)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.table.38365870d24431203f48a8bf",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> table(R... records)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.table.3ec314d1ba18a1ada98cdde7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<?> table(Object[] array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.table.4819558d069984ac815a03fb",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record> table(Name name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.table.6414255fa7e8b17b0665daa6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> table(Result<R> result)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.table.90dd91b37f8e3cfab45fef7e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> table(R record)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.table.a2aa526cee91c68bb94c5208",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<R extends Record> Table<R> table(Select<R> select)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.table.e9288e293f6d2475ca3b92ef",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<?> table(Collection<?> list)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.unnest.0bf675ed5c8bc760903de669",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<?> unnest(Collection<?> list)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.unnest.5e93a80046085d3383bdb9ac",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<?> unnest(Field<?> cursor)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.unnest.69de31013144f0e23ae9fca7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<?> unnest(Object[] array)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.07dd8faa06def6f059cf19f1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> Table<Record10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>> values(Row10<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.09b2bf2867531f3ac77c1353",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> Table<Record13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>> values(Row13<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.1a35a2abb154d2b9241ac448",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2> Table<Record2<T1, T2>> values(Row2<T1, T2>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.1dd143fa1f305f4395c05125",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17> Table<Record17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>> values(Row17<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.220f39bc2b47635238cace20",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19> Table<Record19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>> values(Row19<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.2e8ba7ba8264d11fffb16187",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3> Table<Record3<T1, T2, T3>> values(Row3<T1, T2, T3>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.3d36ca4228f05f79eabda625",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> Table<Record16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>> values(Row16<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.4d9cb4b4be4337685a74e762",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8> Table<Record8<T1, T2, T3, T4, T5, T6, T7, T8>> values(Row8<T1, T2, T3, T4, T5, T6, T7, T8>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.5bd16269898f853546bf808c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1> Table<Record1<T1>> values(Row1<T1>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.65c3b08e5a44df04a5175aa2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21> Table<Record21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>> values(Row21<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.6bd98e28e02071b49d415625",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4> Table<Record4<T1, T2, T3, T4>> values(Row4<T1, T2, T3, T4>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.709dbc9cad0845dca9d982a7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22> Table<Record22<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>> values(Row22<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.714a5be4a1818f3a4b855069",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7> Table<Record7<T1, T2, T3, T4, T5, T6, T7>> values(Row7<T1, T2, T3, T4, T5, T6, T7>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.7bbba49fe46b45b1cffd1c0f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> Table<Record15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>> values(Row15<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.8b94f44afeb1f2993fffcea3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> Table<Record11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>> values(Row11<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.8d769bc11c624d0ead6dcf2b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18> Table<Record18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>> values(Row18<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.b553619a974030ba329c09ae",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9> Table<Record9<T1, T2, T3, T4, T5, T6, T7, T8, T9>> values(Row9<T1, T2, T3, T4, T5, T6, T7, T8, T9>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.bcc7272b772989b4e29660c1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> Table<Record12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>> values(Row12<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.bccefdb773c63d7b008d3935",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Table<Record> values(RowN... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.c6d33c28aee471f07c2512ce",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5> Table<Record5<T1, T2, T3, T4, T5>> values(Row5<T1, T2, T3, T4, T5>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.dec4ed7d5e70f210d8dabaa1",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6> Table<Record6<T1, T2, T3, T4, T5, T6>> values(Row6<T1, T2, T3, T4, T5, T6>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.dfd1b8e08694f4387008b0d6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20> Table<Record20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>> values(Row20<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.values.e4f5c34aeabb637887eb4a9a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> Table<Record14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>> values(Row14<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>... rows)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.oid.41bb0ff9f795a331fa6521ed",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Field<Long> oid(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.postgres.PostgresDSL.only.d74e5926dd11e0579d4dea46",
+      "DeclaringType": "org.jooq.util.postgres.PostgresDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/postgres/PostgresDSL.java",
+      "Signature": "Table<Record> only(Table<?> table)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.sqlite.SQLiteDSL.rowid.c49ed4767d55b876263995a0",
+      "DeclaringType": "org.jooq.util.sqlite.SQLiteDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/sqlite/SQLiteDSL.java",
+      "Signature": "Field<Long> rowid()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.DerivedTable",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.DerivedTable",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Dual",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Dual",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.GenerateSeries",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.GenerateSeries",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.HintedTable",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.HintedTable",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Lateral",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Lateral",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.QualifiedRowid",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.QualifiedRowid",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.RowsFrom",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.RowsFrom",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.SampleTable",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.SampleTable",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.TableAlias",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.TableAlias",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.Values",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Values",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.WithOrdinalityTable",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.WithOrdinalityTable",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DerivedTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DerivedTable.java",
+      "Symbol": "org.jooq.impl.DerivedTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Dual",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Dual.java",
+      "Symbol": "org.jooq.impl.Dual.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.FunctionTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/FunctionTable.java",
+      "Symbol": "org.jooq.impl.FunctionTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.GenerateSeries",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/GenerateSeries.java",
+      "Symbol": "org.jooq.impl.GenerateSeries.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.HintedTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/HintedTable.java",
+      "Symbol": "org.jooq.impl.HintedTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Lateral",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Lateral.java",
+      "Symbol": "org.jooq.impl.Lateral.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.NoTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/NoTable.java",
+      "Symbol": "org.jooq.impl.NoTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.QualifiedRowid",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QualifiedRowid.java",
+      "Symbol": "org.jooq.impl.QualifiedRowid.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.RowsFrom",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/RowsFrom.java",
+      "Symbol": "org.jooq.impl.RowsFrom.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.SampleTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/SampleTable.java",
+      "Symbol": "org.jooq.impl.SampleTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.TableAlias",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/TableAlias.java",
+      "Symbol": "org.jooq.impl.TableAlias.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Values",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Values.java",
+      "Symbol": "org.jooq.impl.Values.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.WithOrdinalityTable",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/WithOrdinalityTable.java",
+      "Symbol": "org.jooq.impl.WithOrdinalityTable.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

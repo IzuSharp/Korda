@@ -1,0 +1,101 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "X03",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.DSLContext.parser.dbafb499df886beedc6f3041",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Parser parser()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.parsingConnection.2694599c2b1920d75505d6e3",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Connection parsingConnection()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.parsingConnectionFactory.bc2b69e5c4ca82e29fb5bc07",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "ConnectionFactory parsingConnectionFactory()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.parsingDataSource.5663a8ddf541e8721eb87283",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DataSource parsingDataSource()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "no-type.impl.CallbackParseListener",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CallbackParseListener.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DefaultParseListener",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DefaultParseListener.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DefaultParseListenerProvider",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DefaultParseListenerProvider.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.ParseListeners",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ParseListeners.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ParseListener",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ParseListener.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ParseListenerProvider",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ParseListenerProvider.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DefaultParseContext.IgnoreQuery",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ParserImpl.java",
+      "Symbol": "org.jooq.impl.DefaultParseContext.IgnoreQuery.accept",
+      "Disposition": "non-language",
+      "RelatedFamilies": []
+    }
+  ]
+}

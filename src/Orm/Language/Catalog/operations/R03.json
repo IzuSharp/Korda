@@ -1,0 +1,294 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "R03",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Block.$statements.7728d68c293d62c2ed8c1b4c",
+      "DeclaringType": "org.jooq.Block",
+      "File": "jOOQ/src/main/java/org/jooq/Block.java",
+      "Signature": "UnmodifiableList<? extends Statement> $statements()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.begin.0bfb815d80665959b050e384",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Block begin(Collection<? extends Statement> statements)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.begin.fd87b77ff2959ef15484ce10",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Block begin(Statement... statements)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.begin.0bfb815d80665959b050e384",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Block begin(Collection<? extends Statement> statements)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.begin.fd87b77ff2959ef15484ce10",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Block begin(Statement... statements)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "no-type.impl.Assignment",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Assignment.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Continue",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Continue.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DBMS_SQL",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DBMS_SQL.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DeclarationImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DeclarationImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Execute",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Execute.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Exit",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Exit.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.ForImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ForImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Goto",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Goto.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.IfImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/IfImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.LabelImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/LabelImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.LabelledStatement",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/LabelledStatement.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.LoopImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/LoopImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Return",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Return.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Signal",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Signal.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.VariableImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/VariableImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ContinueWhenStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ContinueWhenStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Declaration",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Declaration.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ExitWhenStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ExitWhenStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ForByStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ForByStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ForInStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ForInStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.IfElseStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/IfElseStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.IfThenStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/IfThenStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Label",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Label.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.LoopStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/LoopStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.RepeatUntilStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/RepeatUntilStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.SignalSetStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/SignalSetStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Variable",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Variable.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "qom.NullStatement",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.NullStatement",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.BlockImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BlockImpl.java",
+      "Symbol": "org.jooq.impl.BlockImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.NullStatement",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/NullStatement.java",
+      "Symbol": "org.jooq.impl.NullStatement.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}
