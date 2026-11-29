@@ -27,15 +27,15 @@ public static partial class Sql
     /// <summary>Snapshots an input once as a fresh typed SQL parameter.</summary>
     public static Field<T> Value<T>(T value, SqlType<T> type)
     {
-        var slot = new Param<T>("value", type);
-        return new(type, SqlSemanticBuilder.Parameter(slot.Id, type.Descriptor), ParameterValues.Empty.With(slot, value));
+        var slot = new Param<T>("value", type) { IsNamed = false };
+        return new(type, SqlSemanticBuilder.Parameter(slot), ParameterValues.Empty.With(slot, value));
     }
 
     /// <summary>References a caller-owned typed parameter without capturing a value.</summary>
     public static Field<T> Value<T>(Param<T> value)
     {
         ArgumentNullException.ThrowIfNull(value);
-        return new(value.Type, SqlSemanticBuilder.Parameter(value.Id, value.Type.Descriptor), ParameterValues.Empty);
+        return new(value.Type, SqlSemanticBuilder.Parameter(value), ParameterValues.Empty);
     }
 
     /// <summary>References the proposed insert value inside a conflict update.</summary>

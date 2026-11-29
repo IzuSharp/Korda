@@ -6,7 +6,7 @@ internal static class ExpressionOperand
         Compilation.CompiledSqlValues.FromCaptured(ParameterCapture.Capture(type, value));
 
     internal static Field<T> Parameter<T>(Param<T> parameter) =>
-        new(parameter.Type, SqlSemanticBuilder.Parameter(parameter.Id, parameter.Type.Descriptor), ParameterValues.Empty);
+        new(parameter.Type, SqlSemanticBuilder.Parameter(parameter), ParameterValues.Empty);
 
     internal static SqlType<T> RequireValue<T>(SqlType<T?> type) where T : struct
     {

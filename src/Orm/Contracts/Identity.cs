@@ -66,6 +66,8 @@ public sealed class Param<T>
     /// <summary>The declared SQL type of the value.</summary>
     public SqlType<T> Type { get; }
 
+    internal bool IsNamed { get; init; } = true;
+
     internal Param(string name, SqlType<T> type) : this(SlotId.Allocate(), name, type) { }
 
     internal Param(SlotId id, string name, SqlType<T> type)

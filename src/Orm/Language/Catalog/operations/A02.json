@@ -1015,6 +1015,52 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LiteralAs",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Object",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LiteralAs",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conversion",
+              "Type": "Korda.Orm.StaticConversion`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
       "Fixtures": [
@@ -1133,6 +1179,29 @@
             }
           ],
           "ReturnType": "Korda.Orm.Param`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Param",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -2022,6 +2091,52 @@
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ValueAs",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Object",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ValueAs",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conversion",
+              "Type": "Korda.Orm.StaticConversion`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
       "Fixtures": [
@@ -2061,6 +2176,339 @@
       "Fixtures": [
         "ATOM-A02"
       ]
+    },
+    {
+      "OperationId": "model.a02.getParamMode",
+      "FamilyId": "A02",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "parameter"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Retain the declared closed input type during parameter inspection or replacement.",
+      "NullRule": "Keep a typed SQL NULL distinct from a missing value.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ParameterOperations.GetParamMode",
+      "Renderer": "Korda.Orm.ParameterOperations.GetParamMode",
+      "AvailabilityId": "model.a02.getParamMode",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Preserve diagnostic name and logical slot through inspection. Allocate an independent, frozen slot on immutable replacement.",
+      "Upstream": "org.jooq.Param.getParamMode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetParamMode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameterMode"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetParamMode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "slot",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameterMode"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A02",
+        "tests/Orm/LanguageExpansion/Atoms/ValueCarrierCases.cs"
+      ]
+    },
+    {
+      "OperationId": "model.a02.getParamName",
+      "FamilyId": "A02",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "parameter"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Retain the declared closed input type during parameter inspection or replacement.",
+      "NullRule": "Keep a typed SQL NULL distinct from a missing value.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ParameterOperations.GetParamName",
+      "Renderer": "Korda.Orm.ParameterOperations.GetParamName",
+      "AvailabilityId": "model.a02.getParamName",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Preserve diagnostic name and logical slot through inspection. Allocate an independent, frozen slot on immutable replacement.",
+      "Upstream": "org.jooq.Param.getParamName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetParamName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetParamName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "slot",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A02",
+        "tests/Orm/LanguageExpansion/Atoms/ValueCarrierCases.cs"
+      ]
+    },
+    {
+      "OperationId": "model.a02.getParamType",
+      "FamilyId": "A02",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "parameter"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Retain the declared closed input type during parameter inspection or replacement.",
+      "NullRule": "Keep a typed SQL NULL distinct from a missing value.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ParameterOperations.GetParamType",
+      "Renderer": "Korda.Orm.ParameterOperations.GetParamType",
+      "AvailabilityId": "model.a02.getParamType",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Preserve diagnostic name and logical slot through inspection. Allocate an independent, frozen slot on immutable replacement.",
+      "Upstream": "org.jooq.Param.getParamType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetParamType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlParameterKind"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetParamType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "slot",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlParameterKind"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A02",
+        "tests/Orm/LanguageExpansion/Atoms/ValueCarrierCases.cs"
+      ]
+    },
+    {
+      "OperationId": "model.a02.isInline",
+      "FamilyId": "A02",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "parameter"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Retain the declared closed input type during parameter inspection or replacement.",
+      "NullRule": "Keep a typed SQL NULL distinct from a missing value.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ParameterOperations.IsInline",
+      "Renderer": "Korda.Orm.ParameterOperations.IsInline",
+      "AvailabilityId": "model.a02.isInline",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Preserve diagnostic name and logical slot through inspection. Allocate an independent, frozen slot on immutable replacement.",
+      "Upstream": "org.jooq.Param.$inline",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "IsInline",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A02",
+        "tests/Orm/LanguageExpansion/Atoms/ValueCarrierCases.cs"
+      ]
+    },
+    {
+      "OperationId": "model.a02.withConvertedValue",
+      "FamilyId": "A02",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "parameter"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Retain the declared closed input type during parameter inspection or replacement.",
+      "NullRule": "Keep a typed SQL NULL distinct from a missing value.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ParameterOperations.WithConvertedValue",
+      "Renderer": "Korda.Orm.ParameterOperations.WithConvertedValue",
+      "AvailabilityId": "model.a02.withConvertedValue",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Preserve diagnostic name and logical slot through inspection. Allocate an independent, frozen slot on immutable replacement.",
+      "Upstream": "org.jooq.Param.setConverted",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "WithConvertedValue",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "original",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conversion",
+              "Type": "Korda.Orm.StaticConversion`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A02",
+        "tests/Orm/LanguageExpansion/Atoms/ValueCarrierCases.cs"
+      ]
+    },
+    {
+      "OperationId": "model.a02.withValue",
+      "FamilyId": "A02",
+      "NodeKind": "Parameter",
+      "OrderedChildRoles": [
+        "parameter"
+      ],
+      "BuilderTransition": "Freeze typed operands in declaration order.",
+      "TypeRule": "Retain the declared closed input type during parameter inspection or replacement.",
+      "NullRule": "Keep a typed SQL NULL distinct from a missing value.",
+      "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
+      "ScopeRule": "Validate relation references and SQL expression context.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "SemanticConstructor": "Korda.Orm.ParameterOperations.WithValue",
+      "Renderer": "Korda.Orm.ParameterOperations.WithValue",
+      "AvailabilityId": "model.a02.withValue",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "ValuePolicy": "Preserve diagnostic name and logical slot through inspection. Allocate an independent, frozen slot on immutable replacement.",
+      "Upstream": "org.jooq.Param.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "WithValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "original",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "ATOM-A02",
+        "tests/Orm/LanguageExpansion/Atoms/ValueCarrierCases.cs"
+      ]
     }
   ],
   "Signatures": [
@@ -2069,8 +2517,25 @@
       "DeclaringType": "org.jooq.Param",
       "File": "jOOQ/src/main/java/org/jooq/Param.java",
       "Signature": "boolean $inline()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a02.isInline",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "IsInline",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2096,8 +2561,32 @@
       "DeclaringType": "org.jooq.Param",
       "File": "jOOQ/src/main/java/org/jooq/Param.java",
       "Signature": "Param<T> $value(T value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a02.withValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "WithValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "original",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2105,8 +2594,41 @@
       "DeclaringType": "org.jooq.Param",
       "File": "jOOQ/src/main/java/org/jooq/Param.java",
       "Signature": "ParamMode getParamMode()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a02.getParamMode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetParamMode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameterMode"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetParamMode",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "slot",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.RoutineParameterMode"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2114,8 +2636,41 @@
       "DeclaringType": "org.jooq.Param",
       "File": "jOOQ/src/main/java/org/jooq/Param.java",
       "Signature": "String getParamName()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a02.getParamName",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetParamName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetParamName",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "slot",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.String"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2123,8 +2678,41 @@
       "DeclaringType": "org.jooq.Param",
       "File": "jOOQ/src/main/java/org/jooq/Param.java",
       "Signature": "ParamType getParamType()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a02.getParamType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetParamType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlParameterKind"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "GetParamType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "slot",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlParameterKind"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2141,8 +2729,25 @@
       "DeclaringType": "org.jooq.Param",
       "File": "jOOQ/src/main/java/org/jooq/Param.java",
       "Signature": "boolean isInline()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a02.isInline",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "IsInline",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2150,8 +2755,39 @@
       "DeclaringType": "org.jooq.Param",
       "File": "jOOQ/src/main/java/org/jooq/Param.java",
       "Signature": "void setConverted(Object value) throws DataTypeException",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a02.withConvertedValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "WithConvertedValue",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "original",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "replacement",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conversion",
+              "Type": "Korda.Orm.StaticConversion`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2168,8 +2804,32 @@
       "DeclaringType": "org.jooq.Param",
       "File": "jOOQ/src/main/java/org/jooq/Param.java",
       "Signature": "void setValue(T value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a02.withValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ParameterOperations",
+          "MethodName": "WithValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "original",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2861,8 +3521,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Param<T> inline(Object value, Class<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a02.literal",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LiteralAs",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Object",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "LiteralAs",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conversion",
+              "Type": "Korda.Orm.StaticConversion`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4146,8 +4853,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Param<T> param(String name, T value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a02.param",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Param",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -4404,8 +5135,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Param<T> val(Object value, Class<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a02.value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ValueAs",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Object",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ValueAs",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conversion",
+              "Type": "Korda.Orm.StaticConversion`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -7175,8 +7953,55 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Param<T> value(Object value, Class<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "atom.a02.value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ValueAs",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Object",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ValueAs",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conversion",
+              "Type": "Korda.Orm.StaticConversion`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

@@ -241,7 +241,7 @@ public static partial class Sql
 
     /// <summary>Declares a fresh anonymous parameter of the specified SQL type.</summary>
     public static Param<T> Param<T>(SqlType<T> type) =>
-        Param("param", type);
+        new("param", type) { IsNamed = false };
 
     /// <summary>Declares a fresh anonymous parameter using a field as a type witness.</summary>
     public static Param<T> Param<T>(Field<T> type) =>

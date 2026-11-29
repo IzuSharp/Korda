@@ -6,6 +6,7 @@ internal static class ValueCarrierCases
 {
     internal static void Verify(string directory)
     {
+        VerifyParameters();
         var huge = BigInteger.Parse("79228162514264337593543950337", System.Globalization.CultureInfo.InvariantCulture);
         var clock = new SqlOffsetTime(86_400_000_000_000, -1);
         var document = JsonText.Parse("""{"c":"O'Brien","n":1}""");
@@ -72,6 +73,41 @@ internal static class ValueCarrierCases
             }
             File.WriteAllLines(Path.Combine(directory, family + ".carriers.sql"), rows);
         }
+    }
+
+    private static void VerifyParameters()
+    {
+        var named = Sql.Param("param", 42);
+        var anonymous = Sql.Value(7);
+        var literal = Sql.Literal(8);
+        var replaced = named.WithValue(5);
+        var oldSlot = named.GetBoundParameter();
+        var newSlot = replaced.GetBoundParameter();
+        if (oldSlot.Id == newSlot.Id || oldSlot.Name != newSlot.Name ||
+            named.Captured.GetCaptured(oldSlot).Value != 42 || replaced.Captured.GetCaptured(newSlot).Value != 5 ||
+            named.GetParamName() != "param" || named.GetParamMode() != RoutineParameterMode.Input ||
+            named.GetParamType() != SqlParameterKind.Named || Sql.Value(oldSlot).GetBoundParameter().Id != oldSlot.Id ||
+            Sql.Param<int>().GetParamName() is not null || anonymous.GetParamName() is not null ||
+            anonymous.GetParamType() != SqlParameterKind.Indexed || named.IsInline() || !literal.IsInline() ||
+            !literal.WithValue(11).IsInline() || literal.GetParamType() != SqlParameterKind.Inlined)
+            throw new Exception("Named, anonymous and structural parameter modes must retain their separate identities.");
+
+        var mutable = new byte[] { 1, 2 };
+        var binary = Sql.Param("snapshot", mutable, SqlTypes.Binary);
+        mutable[0] = 9;
+        if (binary.Captured.GetCaptured(binary.GetBoundParameter()).Value[0] != 1)
+            throw new Exception("A named parameter failed to freeze its original input.");
+        var conversion = StaticConversion<string,int>.Create("fixture.string-int", SqlTypes.Text, SqlTypes.Int32,
+            i => i.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            s => int.Parse(s, System.Globalization.CultureInfo.InvariantCulture));
+        var converted = named.WithConvertedValue("29", conversion);
+        if (converted.Captured.GetCaptured(converted.GetBoundParameter()).Value != 29 ||
+            Sql.ValueAs((object)1, SqlTypes.Int32).IsInline() || !Sql.LiteralAs("17", conversion).IsInline() ||
+            Sql.LiteralAs(null, SqlTypes.NullableInt32).Node is not LiteralNode { Value: TypedLiteral.NullValue })
+            throw new Exception("A checked source conversion must retain the declared SQL type and value mode.");
+        try { _ = Sql.ValueAs((object)9L, SqlTypes.Int32); }
+        catch (KordaOrmException e) when (e.Code == "KORM-TYPE-003") { return; }
+        throw new Exception("Cross-width boxed coercion requires an explicit conversion.");
     }
 
     private static void Check<T>(Field<T> bound, Field<T> literal, SqlType<T> type)
