@@ -2993,7 +2993,7 @@
     {
       "OperationId": "atom.a03.cast",
       "AvailabilityId": "atom.a03.cast",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3006,7 +3006,7 @@
     {
       "OperationId": "atom.a03.coerce",
       "AvailabilityId": "atom.a03.coerce",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3019,12 +3019,12 @@
     {
       "OperationId": "atom.a03.tryCast",
       "AvailabilityId": "atom.a03.tryCast",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "cast.try.postgresql-input",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3032,7 +3032,7 @@
     {
       "OperationId": "atom.a04.and",
       "AvailabilityId": "atom.a04.and",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3045,7 +3045,7 @@
     {
       "OperationId": "atom.a04.andExists",
       "AvailabilityId": "atom.a04.andExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3058,7 +3058,7 @@
     {
       "OperationId": "atom.a04.andNot",
       "AvailabilityId": "atom.a04.andNot",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3071,7 +3071,7 @@
     {
       "OperationId": "atom.a04.andNotExists",
       "AvailabilityId": "atom.a04.andNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3084,7 +3084,7 @@
     {
       "OperationId": "atom.a04.condition",
       "AvailabilityId": "atom.a04.condition",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3097,7 +3097,7 @@
     {
       "OperationId": "atom.a04.false",
       "AvailabilityId": "atom.a04.false",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3110,12 +3110,12 @@
     {
       "OperationId": "atom.a04.isFalse",
       "AvailabilityId": "atom.a04.isFalse",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "truth.typed-comparison",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3123,12 +3123,12 @@
     {
       "OperationId": "atom.a04.isTrue",
       "AvailabilityId": "atom.a04.isTrue",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "truth.typed-comparison",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3136,7 +3136,7 @@
     {
       "OperationId": "atom.a04.noCondition",
       "AvailabilityId": "atom.a04.noCondition",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3149,7 +3149,7 @@
     {
       "OperationId": "atom.a04.not",
       "AvailabilityId": "atom.a04.not",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3162,7 +3162,7 @@
     {
       "OperationId": "atom.a04.or",
       "AvailabilityId": "atom.a04.or",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3175,7 +3175,7 @@
     {
       "OperationId": "atom.a04.orExists",
       "AvailabilityId": "atom.a04.orExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3188,7 +3188,7 @@
     {
       "OperationId": "atom.a04.orNot",
       "AvailabilityId": "atom.a04.orNot",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3201,7 +3201,7 @@
     {
       "OperationId": "atom.a04.orNotExists",
       "AvailabilityId": "atom.a04.orNotExists",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3214,7 +3214,7 @@
     {
       "OperationId": "atom.a04.true",
       "AvailabilityId": "atom.a04.true",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3227,7 +3227,7 @@
     {
       "OperationId": "atom.a04.unknown",
       "AvailabilityId": "atom.a04.unknown",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3240,12 +3240,12 @@
     {
       "OperationId": "atom.a04.xor",
       "AvailabilityId": "atom.a04.xor",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "truth.xor-normalized",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3253,12 +3253,12 @@
     {
       "OperationId": "atom.a04.xorExists",
       "AvailabilityId": "atom.a04.xorExists",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "truth.xor-normalized",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3266,12 +3266,12 @@
     {
       "OperationId": "atom.a04.xorNot",
       "AvailabilityId": "atom.a04.xorNot",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "truth.xor-normalized",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3279,12 +3279,12 @@
     {
       "OperationId": "atom.a04.xorNotExists",
       "AvailabilityId": "atom.a04.xorNotExists",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "truth.xor-normalized",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3864,7 +3864,7 @@
     {
       "OperationId": "atom.a06.binaryLike",
       "AvailabilityId": "atom.a06.binaryLike",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3877,7 +3877,7 @@
     {
       "OperationId": "atom.a06.binaryLike.quantified",
       "AvailabilityId": "atom.a06.binaryLike.quantified",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3890,12 +3890,12 @@
     {
       "OperationId": "atom.a06.contains",
       "AvailabilityId": "atom.a06.contains",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "pattern.escaped-or-folded",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3903,12 +3903,12 @@
     {
       "OperationId": "atom.a06.containsIgnoreCase",
       "AvailabilityId": "atom.a06.containsIgnoreCase",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "pattern.escaped-or-folded",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3916,12 +3916,12 @@
     {
       "OperationId": "atom.a06.endsWith",
       "AvailabilityId": "atom.a06.endsWith",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "pattern.escaped-or-folded",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3929,12 +3929,12 @@
     {
       "OperationId": "atom.a06.endsWithIgnoreCase",
       "AvailabilityId": "atom.a06.endsWithIgnoreCase",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "pattern.escaped-or-folded",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3942,12 +3942,12 @@
     {
       "OperationId": "atom.a06.equalIgnoreCase",
       "AvailabilityId": "atom.a06.equalIgnoreCase",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "pattern.escaped-or-folded",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3955,7 +3955,7 @@
     {
       "OperationId": "atom.a06.escape",
       "AvailabilityId": "atom.a06.escape",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -3968,12 +3968,12 @@
     {
       "OperationId": "atom.a06.escape.field",
       "AvailabilityId": "atom.a06.escape.field",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "pattern.escape-replace",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -3981,7 +3981,7 @@
     {
       "OperationId": "atom.a06.escape.value",
       "AvailabilityId": "atom.a06.escape.value",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4020,7 +4020,7 @@
     {
       "OperationId": "atom.a06.likeIgnoreCase",
       "AvailabilityId": "atom.a06.likeIgnoreCase",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4046,7 +4046,7 @@
     {
       "OperationId": "atom.a06.notBinaryLike",
       "AvailabilityId": "atom.a06.notBinaryLike",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4059,7 +4059,7 @@
     {
       "OperationId": "atom.a06.notBinaryLike.quantified",
       "AvailabilityId": "atom.a06.notBinaryLike.quantified",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4072,12 +4072,12 @@
     {
       "OperationId": "atom.a06.notContains",
       "AvailabilityId": "atom.a06.notContains",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "pattern.escaped-or-folded",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4085,12 +4085,12 @@
     {
       "OperationId": "atom.a06.notContainsIgnoreCase",
       "AvailabilityId": "atom.a06.notContainsIgnoreCase",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "pattern.escaped-or-folded",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4098,12 +4098,12 @@
     {
       "OperationId": "atom.a06.notEqualIgnoreCase",
       "AvailabilityId": "atom.a06.notEqualIgnoreCase",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "pattern.escaped-or-folded",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4137,7 +4137,7 @@
     {
       "OperationId": "atom.a06.notLikeIgnoreCase",
       "AvailabilityId": "atom.a06.notLikeIgnoreCase",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4176,13 +4176,15 @@
     {
       "OperationId": "atom.a06.notSimilarTo.quantified",
       "AvailabilityId": "atom.a06.notSimilarTo.quantified",
-      "State": "Unsupported",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "atom.operand-context",
+        "pattern.quantified.left-repeat",
+        "quantifier.correlated-derived"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "atom.profile.grammar",
+      "LoweringRuleId": "pattern.quantified-three-valued",
+      "Phase": "AfterDialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -4202,25 +4204,27 @@
     {
       "OperationId": "atom.a06.similarTo.quantified",
       "AvailabilityId": "atom.a06.similarTo.quantified",
-      "State": "Unsupported",
+      "State": "Emulated",
       "ValidatorIds": [
-        "atom.operand-context"
+        "atom.operand-context",
+        "pattern.quantified.left-repeat",
+        "quantifier.correlated-derived"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "atom.profile.grammar",
+      "LoweringRuleId": "pattern.quantified-three-valued",
+      "Phase": "AfterDialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "atom.a06.startsWith",
       "AvailabilityId": "atom.a06.startsWith",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "pattern.escaped-or-folded",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4228,12 +4232,12 @@
     {
       "OperationId": "atom.a06.startsWithIgnoreCase",
       "AvailabilityId": "atom.a06.startsWithIgnoreCase",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "pattern.escaped-or-folded",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4241,7 +4245,7 @@
     {
       "OperationId": "atom.a07.case.deferred",
       "AvailabilityId": "atom.a07.case.deferred",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4254,7 +4258,7 @@
     {
       "OperationId": "atom.a07.case.operand",
       "AvailabilityId": "atom.a07.case.operand",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4267,12 +4271,12 @@
     {
       "OperationId": "atom.a07.choose",
       "AvailabilityId": "atom.a07.choose",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "conditional.case",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4280,7 +4284,7 @@
     {
       "OperationId": "atom.a07.choose.deferred",
       "AvailabilityId": "atom.a07.choose.deferred",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4293,7 +4297,7 @@
     {
       "OperationId": "atom.a07.choose.operand",
       "AvailabilityId": "atom.a07.choose.operand",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4306,7 +4310,7 @@
     {
       "OperationId": "atom.a07.coalesce",
       "AvailabilityId": "atom.a07.coalesce",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4319,12 +4323,12 @@
     {
       "OperationId": "atom.a07.decode",
       "AvailabilityId": "atom.a07.decode",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "conditional.null-safe-case",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4332,12 +4336,12 @@
     {
       "OperationId": "atom.a07.decode.deferred",
       "AvailabilityId": "atom.a07.decode.deferred",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "conditional.null-safe-case",
+      "Phase": "AfterDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4345,7 +4349,7 @@
     {
       "OperationId": "atom.a07.else.searched",
       "AvailabilityId": "atom.a07.else.searched",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4358,7 +4362,7 @@
     {
       "OperationId": "atom.a07.else.simple",
       "AvailabilityId": "atom.a07.else.simple",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4384,12 +4388,12 @@
     {
       "OperationId": "atom.a07.if",
       "AvailabilityId": "atom.a07.if",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "conditional.case",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4397,12 +4401,12 @@
     {
       "OperationId": "atom.a07.ifNull",
       "AvailabilityId": "atom.a07.ifNull",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "conditional.coalesce",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4410,12 +4414,12 @@
     {
       "OperationId": "atom.a07.iif",
       "AvailabilityId": "atom.a07.iif",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "conditional.case",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4423,12 +4427,12 @@
     {
       "OperationId": "atom.a07.isNull",
       "AvailabilityId": "atom.a07.isNull",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "conditional.coalesce",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4449,7 +4453,7 @@
     {
       "OperationId": "atom.a07.mapFields.first",
       "AvailabilityId": "atom.a07.mapFields.first",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4462,7 +4466,7 @@
     {
       "OperationId": "atom.a07.mapFields.simple",
       "AvailabilityId": "atom.a07.mapFields.simple",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4475,7 +4479,7 @@
     {
       "OperationId": "atom.a07.mapValues.first",
       "AvailabilityId": "atom.a07.mapValues.first",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4488,7 +4492,7 @@
     {
       "OperationId": "atom.a07.mapValues.simple",
       "AvailabilityId": "atom.a07.mapValues.simple",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4501,7 +4505,7 @@
     {
       "OperationId": "atom.a07.nullIf",
       "AvailabilityId": "atom.a07.nullIf",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4514,12 +4518,12 @@
     {
       "OperationId": "atom.a07.nvl",
       "AvailabilityId": "atom.a07.nvl",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "conditional.coalesce",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4527,12 +4531,12 @@
     {
       "OperationId": "atom.a07.nvl2",
       "AvailabilityId": "atom.a07.nvl2",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "atom.operand-context"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "conditional.case",
+      "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -4540,7 +4544,7 @@
     {
       "OperationId": "atom.a07.value.start",
       "AvailabilityId": "atom.a07.value.start",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4553,7 +4557,7 @@
     {
       "OperationId": "atom.a07.when",
       "AvailabilityId": "atom.a07.when",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4566,7 +4570,7 @@
     {
       "OperationId": "atom.a07.when.first",
       "AvailabilityId": "atom.a07.when.first",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4579,7 +4583,7 @@
     {
       "OperationId": "atom.a07.when.searched",
       "AvailabilityId": "atom.a07.when.searched",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4592,7 +4596,7 @@
     {
       "OperationId": "atom.a07.when.simple",
       "AvailabilityId": "atom.a07.when.simple",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -4605,7 +4609,7 @@
     {
       "OperationId": "atom.a07.when.start",
       "AvailabilityId": "atom.a07.when.start",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],

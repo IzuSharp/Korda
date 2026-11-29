@@ -15,7 +15,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.BinaryLike",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.binaryLike",
@@ -73,7 +73,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -89,7 +91,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Render native quantified LIKE where admitted. Other supported forms reduce one comparison per RHS row to a three-valued rank. Empty ANY is false and empty ALL is true. Emulation requires a repeatable left operand and a legally scoped RHS.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.BinaryLike",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.binaryLike.quantified",
@@ -124,7 +126,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -140,7 +144,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.Contains",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.contains",
@@ -198,7 +202,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -214,7 +220,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.ContainsIgnoreCase",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.containsIgnoreCase",
@@ -272,7 +278,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -288,7 +296,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.EndsWith",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.endsWith",
@@ -346,7 +354,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -362,7 +372,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.EndsWithIgnoreCase",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.endsWithIgnoreCase",
@@ -420,7 +430,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -436,7 +448,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.EqualIgnoreCase",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.equalIgnoreCase",
@@ -494,7 +506,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -510,7 +524,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.Escape",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.escape",
@@ -545,7 +559,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -561,7 +577,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.Sql.Escape",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.escape.field",
@@ -596,7 +612,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -612,9 +630,9 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.Sql.Escape",
-      "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
+      "Renderer": "Korda.Orm.Sql.Escape (host string transformation)",
       "AvailabilityId": "atom.a06.escape.value",
       "ValidatorIds": [
         "atom.operand-context"
@@ -647,7 +665,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -665,7 +685,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.Like",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.like",
@@ -843,7 +863,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -859,7 +881,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Render native quantified LIKE where admitted. Other supported forms reduce one comparison per RHS row to a three-valued rank. Empty ANY is false and empty ALL is true. Emulation requires a repeatable left operand and a legally scoped RHS.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.Like",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.like.quantified",
@@ -894,7 +916,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -911,7 +935,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.LikeIgnoreCase",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.likeIgnoreCase",
@@ -1029,7 +1053,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1045,7 +1071,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.LikeRegex",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.likeRegex",
@@ -1103,7 +1129,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1119,7 +1147,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.NotBinaryLike",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.notBinaryLike",
@@ -1177,7 +1205,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1193,7 +1223,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Render native quantified LIKE where admitted. Other supported forms reduce one comparison per RHS row to a three-valued rank. Empty ANY is false and empty ALL is true. Emulation requires a repeatable left operand and a legally scoped RHS.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.NotBinaryLike",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.notBinaryLike.quantified",
@@ -1228,7 +1258,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1244,7 +1276,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.NotContains",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.notContains",
@@ -1302,7 +1334,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1318,7 +1352,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.NotContainsIgnoreCase",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.notContainsIgnoreCase",
@@ -1376,7 +1410,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1392,7 +1428,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.NotEqualIgnoreCase",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.notEqualIgnoreCase",
@@ -1450,7 +1486,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1468,7 +1506,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.NotLike",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.notLike",
@@ -1646,7 +1684,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1662,7 +1702,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Render native quantified LIKE where admitted. Other supported forms reduce one comparison per RHS row to a three-valued rank. Empty ANY is false and empty ALL is true. Emulation requires a repeatable left operand and a legally scoped RHS.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.NotLike",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.notLike.quantified",
@@ -1697,7 +1737,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1714,7 +1756,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.NotLikeIgnoreCase",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.notLikeIgnoreCase",
@@ -1832,7 +1874,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1848,7 +1892,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.NotLikeRegex",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.notLikeRegex",
@@ -1906,7 +1950,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -1923,7 +1969,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.NotSimilarTo",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.notSimilarTo",
@@ -2041,7 +2087,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -2057,7 +2105,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Render native quantified LIKE where admitted. Other supported forms reduce one comparison per RHS row to a three-valued rank. Empty ANY is false and empty ALL is true. Emulation requires a repeatable left operand and a legally scoped RHS.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.NotSimilarTo",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.notSimilarTo.quantified",
@@ -2092,7 +2140,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -2109,7 +2159,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.SimilarTo",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.similarTo",
@@ -2227,7 +2277,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -2243,7 +2295,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Render native quantified LIKE where admitted. Other supported forms reduce one comparison per RHS row to a three-valued rank. Empty ANY is false and empty ALL is true. Emulation requires a repeatable left operand and a legally scoped RHS.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.SimilarTo",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.similarTo.quantified",
@@ -2278,7 +2330,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -2294,7 +2348,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.StartsWith",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.startsWith",
@@ -2352,7 +2406,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {
@@ -2368,7 +2424,7 @@
       "NullRule": "The pattern retains its binding; a structural single-scalar escape is validated and literal substring metacharacters are escaped.",
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
-      "ResultShapeRule": "Use the carrier and nullability of the closed public result type.",
+      "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
       "SemanticConstructor": "Korda.Orm.PatternPredicates.StartsWithIgnoreCase",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.startsWithIgnoreCase",
@@ -2426,7 +2482,9 @@
         }
       ],
       "Fixtures": [
-        "ATOM-A06"
+        "ATOM-A06",
+        "Atoms.ProfileCases",
+        "Atoms.profile_cases.verify"
       ]
     },
     {

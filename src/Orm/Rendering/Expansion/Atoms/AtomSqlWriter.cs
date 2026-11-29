@@ -7,7 +7,7 @@ internal static partial class AtomSqlWriter
     internal static bool TryWrite(SqlNode node, ISqlWriter w)
     {
         if (node is LiteralNode literal && (IntegerLiteralWriter.TryWrite(literal, w) || DocumentLiteralWriter.TryWrite(literal, w) || TemporalLiteralWriter.TryWrite(literal, w))) return true;
-        if (WriteFunction(node, w) || WriteRange(node, w)) return true;
+        if (WriteConditional(node, w) || WriteFunction(node, w) || WriteRange(node, w)) return true;
         if (node is NoConditionNode) { w.Write("TRUE"); return true; }
         if (node is CollatedNode collation)
         {
@@ -41,7 +41,7 @@ internal static partial class AtomSqlWriter
         switch (p.Operation)
         {
             case PredicateOperation.Xor:
-                w.Write("(("); w.Visit(p.Arguments[0], 0); w.Write(") <> ("); w.Visit(p.Arguments[1], 0); w.Write("))");
+                w.Write("((NOT ("); w.Visit(p.Arguments[0], 0); w.Write(")) <> (NOT ("); w.Visit(p.Arguments[1], 0); w.Write(")))");
                 return true;
             case PredicateOperation.Like:
             case PredicateOperation.NotLike:
@@ -84,7 +84,10 @@ internal static partial class AtomSqlWriter
             throw Unsupported(w, "pattern.regex");
         bool quantified = p.Quantifier != PatternQuantifier.One;
         if (quantified && (!postgres || p.Escape.HasValue || op is PredicateOperation.Similar or PredicateOperation.NotSimilar))
-            throw Unsupported(w, "pattern.quantified");
+        {
+            w.Visit(QuantifiedPatterns.Lower(p, w.Profile), 0);
+            return;
+        }
 
         string token = op switch
         {
