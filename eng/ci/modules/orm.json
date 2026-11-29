@@ -19,6 +19,20 @@
   "orm-types": {
     "sources": ["src/Orm/Types/"],
     "tests": ["tests/Orm/Types/"],
+    "shared_tests": [
+      "tests/Orm/Contracts/IdentityChecks.cs",
+      "tests/Orm/Contracts/ValueChecks.cs",
+      "tests/Orm/Contracts/Surface.Reference/SurfaceInputs.targets",
+      "tests/Orm/Contracts/Surface.Reference/fixtures.py",
+      "tests/Orm/Contracts/Surface.Reference/expression_fixtures.py",
+      "tests/Orm/Contracts/Surface.Reference/Language/CoverageExtensions.cs",
+      "tests/Orm/Contracts/Surface.Reference/Language/Dml.cs",
+      "tests/Orm/Contracts/Surface.Reference/Language/FoundationLanguage.cs",
+      "tests/Orm/Contracts/Surface.Reference/Language/Language.Reference.csproj",
+      "tests/Orm/Contracts/Surface.Reference/Language/Operators.cs",
+      "tests/Orm/Contracts/Surface.Reference/Language/Replay.cs",
+      "tests/Orm/Contracts/Surface.Reference/Language/packages.lock.json"
+    ],
     "run": ["python3", "tests/Orm/Types/verify.py"],
     "resources": ["dotnet", "native"]
   },
@@ -42,6 +56,11 @@
     "sources": ["src/Orm/Language/Dml/"],
     "tests": ["tests/Orm/Dml/"],
     "depends": ["orm-query", "orm-types"],
+    "shared_tests": [
+      "tests/Orm/Contracts/Surface.Reference/Consumer/Positive/TypedInsertValues.cs",
+      "tests/Orm/Contracts/Surface.Reference/Consumer/Negative/TypedInsertMissingField.cs",
+      "tests/Orm/Contracts/Surface.Reference/Consumer/Negative/TypedInsertWrongField.cs"
+    ],
     "run": ["python3", "tests/Orm/Dml/verify.py"],
     "resources": ["dotnet", "native"]
   },
