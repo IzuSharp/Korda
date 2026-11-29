@@ -8,11 +8,13 @@ import platform
 import re
 import shlex
 import subprocess
-import tempfile
+import sys
 
 from reference_servers import check_references
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from native_fixture import published
 
 
 TABLES = """CREATE TEMPORARY TABLE authors(id integer); CREATE TEMPORARY TABLE books(id integer,author_id integer,seq integer);
@@ -56,11 +58,9 @@ def run_sqlite(script):
 def main():
     if platform.system() != "Linux" or platform.machine() != "x86_64":
         raise SystemExit("Nested language checks require Linux x64.")
-    with tempfile.TemporaryDirectory(prefix="orm-nested-language-") as tmp:
-        out, sql = Path(tmp) / "publish", Path(tmp) / "sql"
-        subprocess.run(["dotnet", "publish", HERE / "Nested.csproj", "-c", "Release", "-r", "linux-x64",
-                        "-p:PublishAot=true", "-o", out], check=True)
-        subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql, HERE / "decfloat-vectors.tsv",
+    with published(HERE / "Nested.csproj") as (work, binary):
+        sql = work / "sql"
+        subprocess.run([binary, sql, HERE / "decfloat-vectors.tsv",
                         HERE.parents[3] / "src/Orm/Language/Catalog/profiles"], check=True)
         sqlite_version = sqlite3.sqlite_version
         assert sqlite3.sqlite_version_info >= (3,45,0), "Collection aggregate sorting requires the SQLite 3.45 profile."

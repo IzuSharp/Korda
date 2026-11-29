@@ -110,6 +110,8 @@
       "orm.language.lowering",
       "orm.language.merge",
       "orm.language.nested",
+      "orm.language.nested.mariadb",
+      "orm.language.nested.mysql",
       "orm.language.operands",
       "orm.language.returning",
       "orm.language.rows",

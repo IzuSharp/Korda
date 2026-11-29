@@ -2,9 +2,11 @@
 
 AGGREGATE_SERVERS = ("aggregates.postgres", "aggregates.mysql", "aggregates.mariadb")
 _AGGREGATE_MY = AGGREGATE_SERVERS[1:]
+NESTED_SERVERS = ("nested.mysql", "nested.mariadb")
 
 SERVER_SUITES = {
     **{suite: suite.partition(".")[2] for suite in AGGREGATE_SERVERS},
+    **{suite: suite.partition(".")[2] for suite in NESTED_SERVERS},
     "documents.mariadb": "mariadb",
     "documents.mysql": "mysql",
     "scalar.postgres": "postgres",
@@ -24,7 +26,12 @@ _FIXTURES = {
         "OrderedGroupCases.cs", "ordered_group_cases.py", "CheckedConcatCases.cs", "checked_concat.py",
     )},
     "Aggregates/server_cases.py": AGGREGATE_SERVERS,
-    "native_fixture.py": ("aggregates", *SERVER_SUITES),
+    **{"Nested/" + file: ("nested", *NESTED_SERVERS) for file in (
+        "Program.cs", "Nested.csproj", "packages.linux-x64.aot.lock.json", "packages.lock.json", "CollectionCases.cs",
+    )},
+    "Nested/DistinctMultisetCases.cs": NESTED_SERVERS,
+    "Nested/server_cases.py": NESTED_SERVERS,
+    "native_fixture.py": ("aggregates", "nested", *SERVER_SUITES),
     "verify_aggregates.py": ("aggregates", "aggregates.postgres"),
     "Documents/MariaJsonCases.cs": ("documents.mariadb",),
     "Documents/maria_json.py": ("documents.mariadb",),
@@ -69,7 +76,13 @@ _SOURCES = {
         "ArithmeticScalarWriter.cs", "PortableScalarWriter.cs", "ScalarFunctionWriter.cs",
         "TemporalExtractWriter.cs", "TemporalPartWriter.cs", "TemporalScalarWriter.cs",
     )},
-    "tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs": ("documents.mysql",),
+    "tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs": ("documents.mysql", *NESTED_SERVERS),
+    **{_RENDER + "Nested/" + file: NESTED_SERVERS for file in (
+        "MultisetDistinctLowering.cs", "MultisetAggregateWriter.cs", "MultisetQueryWriter.cs",
+    )},
+    _RENDER + "ExpansionLowering.cs": NESTED_SERVERS,
+    _LANG + "Nested/MultisetOperations.cs": NESTED_SERVERS,
+    _LANG + "Nested/MultisetDegrees.cs": NESTED_SERVERS,
     _RENDER + "Scalar/ServerTranslateWriter.cs": ("scalar.mysql", "scalar.mariadb"),
     **{_LANG + f"Scalar/Sql.E{i:02}.cs": _SCALAR for i in range(1, 7)},
     **{_LANG + "Scalar/" + file: _SCALAR for file in (

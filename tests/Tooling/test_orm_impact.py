@@ -354,7 +354,7 @@ class OrmImpactTests(unittest.TestCase):
     def test_expansion_shared_row_and_series_consumers(self):
         for path, required in [
             ("src/Orm/Rendering/Expansion/RecursiveSeriesWriter.cs", {"tables", "nested", "lowering"}),
-            ("src/Orm/Language/Catalog/operations/N01.json", {"api", "nested", "rows", "lowering"}),
+            ("src/Orm/Language/Catalog/operations/N01.json", {"api", "nested", "rows", "lowering", "nested.mysql", "nested.mariadb"}),
             ("src/Orm/Language/Catalog/operations/M02.json", {"api", "update", "insert"}),
             ("src/Orm/Language/Catalog/operations/E07.json", {"api", "aggregates", "atoms", "operands"}),
         ]:
@@ -414,6 +414,9 @@ class OrmImpactTests(unittest.TestCase):
              {"scalar", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
             ([user+"Scalar/SqliteMathCases.cs"], {"scalar"}),
             ([user+"server_fixture.py"], set(SERVER_SUITES)),
+            ([user+"Nested/server_cases.py", user+"Nested/DistinctMultisetCases.cs"], {"nested.mysql", "nested.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Nested/MultisetDistinctLowering.cs"], {"nested", "nested.mysql", "nested.mariadb"}),
+            ([user+"Nested/LexicalCases.cs"], {"nested"}),
             ([user+"Aggregates/WindowStatisticCases.cs"], {"aggregates"}),
             ([user+"Aggregates/OrderedGroupCases.cs", user+"Aggregates/checked_concat.py"], {"aggregates.mysql", "aggregates.mariadb"}),
             ([user+"Aggregates/ProductCases.cs"], {"aggregates", "aggregates.postgres", "aggregates.mysql", "aggregates.mariadb"}),

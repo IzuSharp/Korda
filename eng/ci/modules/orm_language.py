@@ -4,7 +4,7 @@ import json
 from pathlib import PurePosixPath
 
 from catalog import git
-from modules.orm_language_servers import AGGREGATE_SERVERS, SERVER_SUITES, fixture_suites, source_servers
+from modules.orm_language_servers import AGGREGATE_SERVERS, NESTED_SERVERS, SERVER_SUITES, fixture_suites, source_servers
 
 MODULE = "orm-language-expansion-tests"
 TESTS = "tests/Orm/LanguageExpansion/"
@@ -85,6 +85,9 @@ def profile_suites(path, entries, old_entries):
     server = {"mysql-8.4":"aggregates.mysql", "mariadb-11.8":"aggregates.mariadb",
               "postgresql-18":"aggregates.postgres"}.get(PurePosixPath(path).stem)
     shared = set(COMMANDS) | ({"documents.mysql"} if mysql else set()) | ({server} if server else set())
+    nested = {"mysql-8.4":"nested.mysql", "mariadb-11.8":"nested.mariadb"}.get(PurePosixPath(path).stem)
+    if nested:
+        shared.add(nested)
     if not old_entries or path not in old_entries or path not in entries:
         return shared
     old, new = (blob(tree[path]) for tree in (old_entries, entries))
@@ -95,6 +98,8 @@ def profile_suites(path, entries, old_entries):
     suites = set()
     if mysql and any(availability.startswith("mysql.json-value.") for _, availability in changed):
         suites.add("documents.mysql")
+    if nested and any(operation == "nested.multiset-agg-distinct" for operation, _ in changed):
+        suites.add(nested)
     remaining = {operation for operation, _ in changed}
     for tree in (entries, old_entries):
         for family in FAMILIES:
@@ -115,6 +120,8 @@ def family_suites(families):
     if families is None or any(f not in FAMILIES for f in families):
         return set(COMMANDS)
     suites = {suite for f in families for suite in FAMILIES[f].split()}
+    if "N01" in families:
+        suites.update(NESTED_SERVERS)
     if AGGREGATE_FAMILIES.intersection(families):
         suites.update(AGGREGATE_SERVERS)
     return suites
