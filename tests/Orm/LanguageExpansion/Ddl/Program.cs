@@ -49,6 +49,24 @@ internal static class Program
         Check(Sql.DropIndexIfExists("ix").On(N("Book")).Cascade().ToCommand().Node.Actions is [DropObject { OnTable: not null, Dependencies: DdlDependencyMode.Cascade }], "Drop index qualification");
 
         var domain = Sql.CreateDomain("amount");
+        var value = Sql.Value<long>();
+        Check(value.Node is DomainValueNode { Type.Id.Value: "int64" } &&
+            ReferenceEquals(value.Captured, ParameterValues.Empty), "CLR domain VALUE is a typed slot-free field.");
+        Check(Sql.Value(SqlTypes.NullableInt32).Node is DomainValueNode { Type.Nullability: SqlNullability.Nullable },
+              "Nullable domain VALUE descriptor.");
+        try { Sql.Value<Version>(); throw new InvalidOperationException("Undefined domain base inferred."); }
+        catch (ArgumentException e) when (Equals(e.Data["KordaCode"], "KORM-TYPE-001")) { }
+        var checkedValue = value.Gt(Sql.Literal(0L));
+        Reject(() => QueryValidator.Validate(Sql.Select(value).Node), "KORM-SCOPE-001");
+        Reject(() => domain.As(SqlTypes.Int64).Default(value).ToCommand(), "KORM-SCOPE-001");
+        Reject(() => draft.Check(checkedValue).ToCommand(), "KORM-SCOPE-001");
+        Reject(() => Sql.AlterDomain("amount").Add(Sql.Check(checkedValue)).ToCommand(), "KORM-SCOPE-001");
+        Reject(() => Sql.AlterDomain(N("amount"), SqlTypes.NullableInt64).Add(Sql.Check(checkedValue)).ToCommand(), "KORM-SCOPE-001");
+        Reject(() => domain.As(SqlTypes.Int32).Constraint(Sql.Check(checkedValue)).ToCommand(), "KORM-SCOPE-001");
+        Reject(() => domain.As(SqlTypes.Int64).Constraint(Sql.Check(id.Gt(Sql.Literal(0L)))).ToCommand(), "KORM-SCOPE-001");
+        var subquery = Sql.Select(value);
+        Reject(() => domain.As(SqlTypes.Int64).Constraint(Sql.Check(Sql.Exists(subquery))).ToCommand(), "KORM-SCOPE-001");
+        Check(ReferenceEquals(new ExpansionTree().Visit(value.Node), value.Node), "VALUE identity survives expansion traversal.");
         Reject(() => domain.ToCommand());
         var d = domain.As(SqlTypes.Int64).Default(5L, SqlTypes.Int64).ToCommand();
         Check(d.Node.Actions is [DefineDomain { BaseType.Id.Value: "int64", Default: LiteralNode }], "Domain base and default");

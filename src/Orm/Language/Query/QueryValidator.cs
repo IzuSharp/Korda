@@ -184,7 +184,8 @@ internal static partial class QueryValidator
     }
 
     internal static void ValidateExpression(SqlNode expression, ImmutableHashSet<RelationId> visibleRelations,
-        ImmutableHashSet<CteId> visibleCtes, string path, RelationId? excludedTarget = null, bool allowRootDefault = false)
+        ImmutableHashSet<CteId> visibleCtes, string path, RelationId? excludedTarget = null, bool allowRootDefault = false,
+        SqlTypeDescriptor? domainBaseType = null)
     {
         Visit(expression, path, ImmutableDictionary<SqlVariableId, SqlTypeDescriptor>.Empty);
 
@@ -192,6 +193,10 @@ internal static partial class QueryValidator
         {
             switch (node)
             {
+                case DomainValueNode value:
+                    if (domainBaseType is null || value.Type != domainBaseType)
+                        throw Failure("KORM-SCOPE-001", location, "VALUE requires the matching declared domain base type in a domain CHECK.");
+                    return;
                 case DefaultNode when allowRootDefault && ReferenceEquals(node, expression):
                     return;
                 case DefaultNode:

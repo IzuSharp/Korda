@@ -6,6 +6,19 @@ using Korda.Orm;
 internal static class RenderCases
 {
     private static SqlName N(string x) => new([x]);
+    private static SqlNode[] DomainCommands()
+    {
+        var value = Sql.Value(SqlTypes.Int64);
+        var positive = value.Gt(Sql.Literal(0L));
+        var small = value.Lt(Sql.Literal(9L));
+        return [
+            Sql.CreateDomain("ddl_amount").As(SqlTypes.Int64)
+                .Constraint(Sql.Constraint("positive").Check(positive.And(positive))).ToCommand().Node,
+            Sql.AlterDomain(N("ddl_amount"), SqlTypes.Int64)
+                .Add(Sql.Constraint("small").Check(small)).ToCommand().Node
+        ];
+    }
+
     internal static void Run()
     {
         StatementCases.Run(new Writer(DatabaseFamily.PostgreSql).Profile, new Writer(DatabaseFamily.MySql).Profile);
@@ -31,6 +44,14 @@ internal static class RenderCases
         }
         const DatabaseFamily pg = DatabaseFamily.PostgreSql;
         const DatabaseFamily lite = DatabaseFamily.Sqlite;
+        var domains = DomainCommands();
+        Expect(pg, domains[0], "CREATE DOMAIN \"ddl_amount\" AS BIGINT CONSTRAINT \"positive\" CHECK ((VALUE) > 0 AND (VALUE) > 0)");
+        Expect(pg, domains[1], "ALTER DOMAIN \"ddl_amount\" ADD CONSTRAINT \"small\" CHECK ((VALUE) < 9)");
+        foreach (var family in new[] { lite, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
+            foreach (var definition in domains) Reject(family, definition);
+        var w = new Writer(pg);
+        try { DdlStatementRenderer.TryWrite(Sql.Value<long>().Node, w); throw new InvalidOperationException("Unscoped VALUE rendered."); }
+        catch (KordaOrmException e) when (e.Code == "KORM-SCOPE-001" && w.Sql.Length == 0) { }
         Expect(pg, Sql.CreateType("mood").AsEnum("can't", "calm").ToCommand().Node, "CREATE TYPE \"mood\" AS ENUM ('can''t', 'calm')");
         var label = Sql.Literal("later", SqlTypes.Text);
         Expect(pg, Sql.AlterType("mood").RenameValue(label).To("next").ToCommand().Node, "ALTER TYPE \"mood\" RENAME VALUE 'later' TO 'next'");
@@ -66,6 +87,7 @@ internal static class RenderCases
     internal static void WriteDatabaseFixtures(string directory)
     {
         Directory.CreateDirectory(directory);
+        WriteOperations(directory, "PostgreSql.domain.sql", DomainCommands(), DatabaseFamily.PostgreSql);
         var name = N("ddl_book");
         var table = Table.Define(name);
         var create = Sql.CreateTable(name).Column("id", SqlTypes.Int64).Column("price", SqlTypes.NullableInt64)
@@ -137,6 +159,11 @@ internal static class RenderCases
             {
                 case SelectNode { From: null, Projection: [{ Expression: LiteralNode literal }] }:
                     Write("SELECT "); Visit(literal, 0); break;
+                case SqlFragmentNode fragment: SqlFragmentWriter.Write(fragment, this); break;
+                case CompareNode { Comparison: ComparisonKind.Gt or ComparisonKind.Lt } c:
+                    Visit(c.Left, 0); Write(c.Comparison == ComparisonKind.Gt ? " > " : " < "); Visit(c.Right, 0); break;
+                case JunctionNode { Operation: BooleanKind.And } j:
+                    Visit(j.Left, 0); Write(" AND "); Visit(j.Right, 0); break;
                 case LiteralNode { Value: TypedLiteral.IntegerValue i }: Write(i.Value.ToString(CultureInfo.InvariantCulture)); break;
                 case LiteralNode { Value: TypedLiteral.TextValue s }: Write("'" + s.Value.Replace("'", "''", StringComparison.Ordinal) + "'"); break;
                 default: throw new InvalidOperationException("Unexpected dialect operand " + node.Kind);

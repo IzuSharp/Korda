@@ -108,7 +108,7 @@ internal class ExpansionTree
 
     internal SqlNode Children(SqlNode node) => node switch
     {
-        QualifiedAsteriskNode or NoConditionNode => node,
+        QualifiedAsteriskNode or NoConditionNode or DomainValueNode => node,
         DefaultNode n => n,
         TryCastNode n => RewriteTryCast(n),
         CollatedNode n => RewriteCollated(n),

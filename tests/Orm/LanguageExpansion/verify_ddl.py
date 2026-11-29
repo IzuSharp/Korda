@@ -43,7 +43,7 @@ def sqlite_cases(statements, controls):
     print(f"SQLite {sqlite3.sqlite_version} verified physical DDL metadata, query results and teardown.")
 
 
-def server_cases(family, client, statements, controls):
+def server_cases(family, client, statements, controls, domain_statements):
     # Each run uses a new namespace, including concurrent runs against the same fixture server.
     namespace = "korda_ddl_" + uuid.uuid4().hex
     postgres = family == "PostgreSql"
@@ -78,6 +78,13 @@ def server_cases(family, client, statements, controls):
             sql.append("ROLLBACK;")
         rows = execute("\n".join(sql))
         assert rows == [f"id/{kind}/NO", f"price/{kind}/YES", "1", "19", "1", "0"], (family, rows)
+        if postgres:
+            checks = [prefix, *(statement + ";" for statement in domain_statements),
+                      "SELECT (5::ddl_amount)::bigint, (NULL::ddl_amount) IS NULL;",
+                      "DO $$ DECLARE n bigint; BEGIN FOREACH n IN ARRAY ARRAY[-1,9] LOOP "
+                      "BEGIN PERFORM n::ddl_amount; RAISE EXCEPTION 'domain accepted %', n; "
+                      "EXCEPTION WHEN check_violation THEN NULL; END; END LOOP; END $$;", "ROLLBACK;"]
+            assert execute("\n".join(checks)) == ["5|t"]
         tx = [stmt + ";" for stmt in transaction_sequence(controls)]
         if not postgres:
             tx.insert(0, prefix)
@@ -114,7 +121,8 @@ def main():
                                  ("MariaDb", "KORDA_DDL_MARIADB")):
             if client := os.getenv(variable):
                 server_cases(family, client, (directory / (family + ".sql")).read_text().splitlines(),
-                             (directory / (family + ".tx.sql")).read_text().splitlines())
+                             (directory / (family + ".tx.sql")).read_text().splitlines(),
+                             (directory / "PostgreSql.domain.sql").read_text().splitlines() if family == "PostgreSql" else [])
 
 
 if __name__ == "__main__":
