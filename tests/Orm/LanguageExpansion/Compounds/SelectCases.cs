@@ -10,6 +10,8 @@ internal static class SelectCases
             .AsTable("numbers", output.Shape);
         var key = table.Column("k", SqlTypes.Int32);
         var supplied = Sql.SelectQuery().From(table, key);
+        Emit("select-aliased-start", Sql.Select().From(table, key));
+        Emit("select-table-start", Sql.SelectQuery(table, key));
         var filtered = supplied.Where(key.Gt(Sql.Literal(1))).AndWhereNot(key.Eq(Sql.Literal(3)));
         Emit("select-repeat", filtered);
         Emit("select-distinct", Sql.SelectDistinct(key).From(table).Where(key.Gt(Sql.Literal(1))).AndWhereNot(key.Eq(Sql.Literal(3))));

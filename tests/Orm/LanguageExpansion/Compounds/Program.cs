@@ -11,6 +11,19 @@ var two = Sql.Select(Sql.Literal(2).As("v"));
 var duplicate = one.UnionAll(one);
 var cte = Sql.Cte("source", two);
 var source = cte.As("src");
+var secondReference = cte.As("other");
+if (source.Id == secondReference.Id || ((CteReferenceNode)source.Node).Cte != ((CteReferenceNode)secondReference.Node).Cte)
+    throw new InvalidOperationException("Two aliases must introduce separate relations over the same CTE.");
+var builds = 0;
+var recursive = Sql.RecursiveCte<int>("recursive_values", one.Projection.Shape, self =>
+{
+    ++builds;
+    return one.UnionAll(Sql.Select(self.Column("v", SqlTypes.Int32)).From(self).Where(Sql.False()));
+});
+var recursiveRef = recursive.As("read_back");
+var recursiveQuery = Sql.Select(recursiveRef.Column("v", SqlTypes.Int32)).From(recursiveRef).With(recursive);
+Reject("KORM-SCOPE-001", () => Sql.RecursiveCte<int>("wrong_scope", one.Projection.Shape, self =>
+    Sql.Select(self.Column("v", SqlTypes.Int32)).From(self).UnionAll(one)));
 var from = Sql.Select(source.Column("v", SqlTypes.Int32)).From(source);
 var named = Sql.WithRecursive("first", "renamed", "other")
     .As(Sql.Select(Sql.Literal(4).As("before"), Sql.Literal(8).As("after")));
@@ -47,6 +60,10 @@ if (!next.GetRecursive() || next.WithRecursive(false).GetRecursive() ||
 var dmlTarget = Table.Define(Sql.Name("dst"));
 var col = dmlTarget.Column("id", SqlTypes.Int32);
 var changed = Sql.Cte("changed", next.DeleteFrom(dmlTarget).AllRows().Returning(Sql.Project<int>(col)));
+Reject("KORM-DIALECT-001", () => changed.Materialize(CteMaterialization.Materialized));
+Reject("KORM-QUERY-004", () => cte.Materialize((CteMaterialization)99));
+if (changed.Materialize(CteMaterialization.Default).GetQuery().Returning is null)
+    throw new InvalidOperationException("The default CTE policy must preserve the returning command.");
 if (changed.GetQuery().Returning?.Projection.Shape.Columns[0].Alias != "id" || changed.GetQuery().Select is not null)
     throw new InvalidOperationException("The CTE accessor lost its returning statement or shape.");
 if (((UpdateNode)next.Update(dmlTarget).Node).Ctes.Length != 2 ||
@@ -68,6 +85,7 @@ foreach (var family in Enum.GetValues<DatabaseFamily>())
         File.WriteAllText(Path.Combine(path, name + ".sql"), w.ToString());
     }
     Save("ordered-named-ctes", staged);
+    Save("recursive-definition", recursiveQuery);
     Save("named-by-callback", byCallback);
     var witness = Sql.Value(123456, SqlTypes.Int32).As("v");
     var output = Sql.Project<int>(witness);
@@ -107,10 +125,25 @@ foreach (var family in Enum.GetValues<DatabaseFamily>())
     }
     var hint = cte.Materialize(CteMaterialization.Materialized);
     var hinted = from.UnionAll(one).With(hint).OrderBy(new SortField(first, SortDirection.Ascending, NullOrder.Unspecified));
+    var inlined = hint.Materialize(CteMaterialization.NotMaterialized);
+    var reset = inlined.Materialize(CteMaterialization.Default);
+    if (cte.GetMaterialized() != CteMaterialization.Default || hint.GetMaterialized() != CteMaterialization.Materialized ||
+        inlined.GetMaterialized() != CteMaterialization.NotMaterialized || reset.GetMaterialized() != CteMaterialization.Default)
+        throw new InvalidOperationException("Replacing the policy changed a previous CTE.");
+    Save("materialization-cleared", from.With(reset));
     if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+    {
         Reject("KORM-DIALECT-001", () => new FixtureWriter(family).Visit(hinted.Node, 0));
-    else Save("materialized", hinted);
+        Reject("KORM-DIALECT-001", () => new FixtureWriter(family).Visit(from.With(inlined).Node, 0));
+    }
+    else
+    {
+        Save("materialized", hinted);
+        Save("not-materialized", from.With(inlined));
+    }
 }
+if (builds != 1)
+    throw new InvalidOperationException("Aliasing or rendering the recursive CTE evaluated its builder again.");
 if (!visits.SequenceEqual([0, 1]))
     throw new InvalidOperationException("The column callback must run exactly once per field before rendering.");
 var cteInput = Sql.Value(17, SqlTypes.Int32);

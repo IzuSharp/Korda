@@ -1474,29 +1474,6 @@
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.RelationalOperations",
-          "MethodName": "Materialize",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "cte",
-              "Type": "Korda.Orm.Cte`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "materialization",
-              "Type": "Korda.Orm.CteMaterialization",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Cte`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.WithAsStep",
           "MethodName": "AsMaterialized",
           "GenericArity": 1,
@@ -2295,29 +2272,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.Cte`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.RelationalOperations",
-          "MethodName": "Materialize",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "cte",
-              "Type": "Korda.Orm.Cte`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "materialization",
-              "Type": "Korda.Orm.CteMaterialization",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Cte`1<!!0>"
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -20632,7 +20586,7 @@
       "ConversionRule": "Renaming a projected column keeps its conversion identity.",
       "ScopeRule": "An ordinary CTE may refer only to prior definitions; a recursive term may refer to its reserved identity after the anchor.",
       "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
-      "SemanticConstructor": "Korda.Orm.CteModel.GetQuery",
+      "SemanticConstructor": "Korda.Orm.CteQueryBody`1..ctor",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "cte.model-body",
       "ValidatorIds": [
@@ -20659,22 +20613,6 @@
             }
           ],
           "ReturnType": "Korda.Orm.CteQueryBody`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.CteQueryBody`1",
-          "MethodName": "get_Returning",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.ReturningMutation`1<!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.CteQueryBody`1",
-          "MethodName": "get_Select",
-          "GenericArity": 0,
-          "Parameters": [],
-          "ReturnType": "Korda.Orm.Query`1<!0>"
         }
       ],
       "Fixtures": [
@@ -21085,36 +21023,6 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.Sql",
-          "MethodName": "RecursiveCte",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "name",
-              "Type": "System.String",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "columns",
-              "Type": "Korda.Orm.ResultShape",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "build",
-              "Type": "System.Func`2<Korda.Orm.CteReference`1<!!0>,Korda.Orm.Query`1<!!0>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Cte`1<!!0>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.Sql",
           "MethodName": "WithRecursive",
           "GenericArity": 0,
           "Parameters": [
@@ -21143,6 +21051,125 @@
             }
           ],
           "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "cte.recursive-definition",
+      "FamilyId": "Q05",
+      "NodeKind": "CteDefinition",
+      "OrderedChildRoles": [
+        "CTE name",
+        "declared columns",
+        "anchor",
+        "recursive term"
+      ],
+      "BuilderTransition": "Reserve a self reference, invoke the builder once, then validate its anchor UNION ALL recursive term.",
+      "TypeRule": "The declared names, degree, types and nullable descriptors must match the projected body.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "The reserved reference must occur in the recursive term and must be absent from the anchor.",
+      "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.RecursiveDefinition",
+      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "AvailabilityId": "cte.recursive-definition",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Clone caller collections at construction. Freeze value sidecars and emit physical occurrences in final SQL order.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RecursiveCte",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "columns",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "build",
+              "Type": "System.Func`2<Korda.Orm.CteReference`1<!!0>,Korda.Orm.Query`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Cte`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "cte.reference-alias",
+      "FamilyId": "Q05",
+      "NodeKind": "CteReference",
+      "OrderedChildRoles": [
+        "CTE identity",
+        "relation alias"
+      ],
+      "BuilderTransition": "Bind a fresh relation identity and its single-segment alias to a previously constructed CTE.",
+      "TypeRule": "Reference fields resolve through the declared output shape.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "The alias references the original definition by identity and becomes visible through the enclosing FROM.",
+      "ResultShapeRule": "Preserve the ordered CTE result shape.",
+      "SemanticConstructor": "Korda.Orm.CteReferenceNode..ctor",
+      "Renderer": "Korda.Orm.ISqlWriter.VisitCore",
+      "AvailabilityId": "cte.reference-alias",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Aliasing adds no slot or body evaluation. The WITH definition owns the body occurrences.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RelationalOperations",
+          "MethodName": "As",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "cte",
+              "Type": "Korda.Orm.Cte`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.CteReference`1<!!0>"
         }
       ],
       "Fixtures": [
@@ -21192,6 +21219,61 @@
             }
           ],
           "ReturnType": "Korda.Orm.WithClause"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "cte.replace-materialization",
+      "FamilyId": "Q05",
+      "NodeKind": "CteDefinition",
+      "OrderedChildRoles": [
+        "CTE definition",
+        "materialization policy"
+      ],
+      "BuilderTransition": "Replace the materialization policy on an immutable CTE definition. Default clears either explicit directive.",
+      "TypeRule": "Preserve each projected SQL type, conversion and nullable descriptor through the CTE binding.",
+      "NullRule": "A CTE column carries the SQL nullability of its source expression.",
+      "ConversionRule": "Renaming a projected column keeps its conversion identity.",
+      "ScopeRule": "Keep the same definition identity, name and body. A mutation body rejects an explicit materialization directive.",
+      "ResultShapeRule": "Explicit column aliases replace names in ordinal order. Typed projections preserve their degree.",
+      "SemanticConstructor": "Korda.Orm.CteDefinitionNode.set_Materialization",
+      "Renderer": "Korda.Orm.CteClauseWriter.Write",
+      "AvailabilityId": "cte.replace-materialization",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
+      ],
+      "ValuePolicy": "Keep the original typed projection, body projection and frozen input slots when replacing the directive.",
+      "Upstream": "org.jooq.impl.WithImpl; org.jooq.impl.DerivedColumnListImpl; org.jooq.impl.CommonTableExpressionImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RelationalOperations",
+          "MethodName": "Materialize",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "cte",
+              "Type": "Korda.Orm.Cte`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "materialization",
+              "Type": "Korda.Orm.CteMaterialization",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Cte`1<!!0>"
         }
       ],
       "Fixtures": [
