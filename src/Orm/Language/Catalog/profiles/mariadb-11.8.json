@@ -40664,7 +40664,8 @@
       "State": "Emulated",
       "ValidatorIds": [
         "relation.output",
-        "relation.values-descriptor"
+        "relation.values-descriptor",
+        "relation.values-native-int64"
       ],
       "LoweringRuleId": "values.typed-union-all",
       "Phase": "BeforeDialect",

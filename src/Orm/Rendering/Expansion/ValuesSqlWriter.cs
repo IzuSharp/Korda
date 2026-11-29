@@ -39,6 +39,8 @@ internal static class ValuesSqlWriter
                 FormattableString.Invariant($"DECIMAL({precision},{facets.Scale ?? 0})"),
             _ => throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire")
         };
+        if (target is ("SIGNED" or "UNSIGNED") && capabilities.Require("relation.values", "integral").State != SqlCapabilityState.Emulated)
+            throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
         WriteCast(target);
 
         void WriteCast(string storage)

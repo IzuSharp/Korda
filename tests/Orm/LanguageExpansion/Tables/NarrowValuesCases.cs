@@ -41,6 +41,7 @@ internal static class NarrowValuesCases
             var wide = Sql.Values(Sql.Row(Sql.Value(long.MinValue, SqlTypes.Int64), Sql.Value(ulong.MaxValue, SqlTypes.UInt64)));
             if (wide.Shape.Columns.Any(column => column.ConversionId is not null))
                 throw new Exception("Native signed and unsigned BIGINT values must use their native readers.");
+            Reject(() => new Writer(profile, noReadCodecs).Visit(wide.Node, 0));
             var wideWriter = new Writer(profile);
             wideWriter.Visit(wide.Node, 0);
             File.WriteAllText(Path.Combine(directory, $"wide-values-{profile.Family}.sql"), wideWriter.ToString());
