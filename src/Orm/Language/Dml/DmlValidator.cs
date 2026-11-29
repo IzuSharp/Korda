@@ -92,6 +92,13 @@ internal static partial class DmlValidator
     // Called at statement finalization. Fluent UPDATE and DELETE may still acquire their WHERE later.
     internal static void Validate(DmlNode node, ImmutableHashSet<CteId> visibleCtes, string path)
     {
+        if (node is KeyedMergeNode keyed)
+        {
+            bool validated = false;
+            ValidateKeyedMerge(keyed, ref validated);
+            if (!validated) throw Invalid("KeyedMerge", "The keyed MERGE validator is unavailable.");
+            return;
+        }
         if (node is MergeNode merge)
         {
             bool validated = false;
@@ -131,6 +138,7 @@ internal static partial class DmlValidator
         }
     }
 
+    static partial void ValidateKeyedMerge(KeyedMergeNode node, ref bool validated);
     static partial void ValidateMerge(MergeNode node, ImmutableHashSet<CteId> visibleCtes, string path, ref bool validated);
 
     private static ImmutableHashSet<RelationId> SourceScope(TableNode target, ImmutableArray<SqlNode> sources,
@@ -217,6 +225,13 @@ internal static partial class QueryExpressions
             children = DmlValidator.Children(node);
         else if (node is MergeNode merge)
             MergeChildren(merge, ref children);
+        else if (node is KeyedMergeNode keyed)
+            children = keyed.Source switch
+            {
+                ValuesSource { Rows: [var row] } => row,
+                QuerySource query => [query.Query],
+                _ => throw DmlValidator.Invalid("KeyedMerge", "Invalid keyed source.")
+            };
     }
 
     static partial void MergeChildren(MergeNode node, ref IEnumerable<SqlNode>? children);
