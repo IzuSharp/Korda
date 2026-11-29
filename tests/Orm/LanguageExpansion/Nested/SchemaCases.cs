@@ -58,7 +58,9 @@ internal static class SchemaCases
         var originalName = Sql.Name("library", "named");
         var comment = Sql.Comment("catalogue entry");
         var named = Sql.Named(originalName, comment);
-        if (named.GetQualifiedName() != originalName || named.GetName() != "named" || named.GetCommentPart().Text != comment.Text)
+        if (named.GetQualifiedName() != originalName || named.GetName() != "named" || named.GetCommentPart().Text != comment.Text ||
+            named.Name != originalName || named.Comment.Text != comment.Text || typedDomain.BaseType != SqlTypes.Int32.Descriptor ||
+            untyped.BaseType is not null || p.Table != parent)
             throw new Exception("Explicit named object lost its identifier or comment.");
         var start = Sql.Value(3);
         var options = seq.WithOptions(start: start, max: Sql.Literal(19), cycle: true);
