@@ -22,8 +22,13 @@ internal static partial class RenderCases
             WriteOperations(directory, family + ".settings.sql", [schema.Node, catalog.Node, setting.Node], family);
             if (family == DatabaseFamily.PostgreSql)
             {
+                var table = Table.Define(N("ddl_block_table"));
+                var label = table.Column("id", SqlTypes.Text);
+                var insert = Sql.InsertInto(table).Columns(label).Values(Sql.Literal("it's $$ and $korda1$", SqlTypes.Text));
+                var bound = Sql.InsertInto(table).Columns(label).Values(Sql.Value("bound ignore"));
                 var block = Sql.Begin(Sql.NullStatement(), Sql.Begin(local), Sql.Statement(Sql.CreateTable("ddl_block_table")
-                    .Column("id", SqlTypes.Int32).ToCommand()));
+                    .Column("id", SqlTypes.Text).ToCommand()), Sql.Statement(insert));
+                Reject(family, Sql.Begin(Sql.Statement(bound)).Node);
                 WriteOperations(directory, family + ".block.sql", [Sql.Begin().Node, block.Node], family);
                 Reject(family, Sql.Begin(Sql.Savepoint("s")).Node);
                 Reject(family, setSlot.Node);

@@ -10,6 +10,10 @@ import subprocess
 import tempfile
 
 from control_profiles import verify_controls
+from privilege_profiles import verify_comments_and_privileges
+from sequence_profiles import verify_sequence_options
+from view_profiles import verify_view_options
+from constraint_profiles import verify_constraints
 
 
 HERE = Path(__file__).resolve().parent
@@ -101,7 +105,10 @@ def server_cases(family, client, statements, controls, domain_statements, routin
         scope = "DATABASE()"
         kind = "bigint"
     try:
+        verify_constraints(family, fixture_directory, execute, prefix)
+        verify_view_options(family, fixture_directory, execute, prefix)
         verify_controls(family, fixture_directory, namespace, execute, prefix)
+        verify_comments_and_privileges(family, fixture_directory, namespace, execute, prefix)
         metadata = ("SELECT concat(column_name, '/', lower(data_type), '/', is_nullable) "
                     f"FROM information_schema.columns WHERE table_schema={scope} AND table_name='ddl_book' ORDER BY ordinal_position;")
         sql = [prefix, *(stmt + ";" for stmt in statements[:3]), metadata, indexes,
@@ -153,6 +160,7 @@ def server_cases(family, client, statements, controls, domain_statements, routin
                    "SELECT (ROW(7)::model_pair).x;", drop_types + ";", drop_domain + ";", "ROLLBACK;"]
             assert execute("\n".join(sql)) == ["5", "-1", "a", "c", "7"]
         if sequence_statements:
+            verify_sequence_options(family, fixture_directory, execute, prefix)
             create, restart, rename = sequence_statements
             next_value = "SELECT nextval('ddl_seq');" if postgres else "SELECT NEXT VALUE FOR ddl_seq;"
             sql = [prefix, create + ";", next_value, next_value, restart + ";", next_value, rename + ";",
@@ -203,6 +211,8 @@ def main():
                         "-p:PublishAot=true", "-o", publish], cwd=ROOT, check=True)
         directory = Path(publish) / "fixtures"
         subprocess.run([Path(publish) / "Korda.Orm.LanguageExpansion.Tests", directory], cwd=ROOT, check=True)
+        verify_view_options("Sqlite", directory)
+        verify_constraints("Sqlite", directory)
         sqlite_cases((directory / "Sqlite.sql").read_text().splitlines(),
                      (directory / "Sqlite.tx.sql").read_text().splitlines(),
                      (directory / "Sqlite.raw-view.sql").read_text().splitlines(),

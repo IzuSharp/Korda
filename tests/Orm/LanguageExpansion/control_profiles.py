@@ -13,8 +13,8 @@ def verify_controls(family, directory, namespace, execute, prefix):
     if postgres:
         empty, block = fixtures(".block.sql")
         sql += ["SELECT current_setting('application_name');", empty + ";", block + ";",
-                "SELECT current_setting('application_name');", "SELECT count(*) FROM ddl_block_table;", "ROLLBACK;"]
-        assert execute("\n".join(sql)) == [namespace, namespace, "ddl session", "block $$ $korda1$ token", "0"]
+                "SELECT current_setting('application_name');", "SELECT id FROM ddl_block_table;", "ROLLBACK;"]
+        assert execute("\n".join(sql)) == [namespace, namespace, "ddl session", "block $$ $korda1$ token", "it's $$ and $korda1$"]
         return
     sql.append("SELECT @@sql_safe_updates;")
     if family == "MariaDb":
