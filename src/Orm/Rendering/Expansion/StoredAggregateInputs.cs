@@ -35,13 +35,14 @@ internal static class StoredAggregateInputs
                 case DerivedTableNode d when MariaJsonAggregateWriter.Materialized(d.Query): stored.Add(d.Relation); break;
                 case CteDefinitionNode { Body: QueryNode q } c: ctes[c.Id] = q; break;
                 case CteReferenceNode r: references.Add(r); break;
-                case AggregateCallNode a when maria && Document(a):
+                case AggregateCallNode a when maria && Document(a) || !maria && MariaJsonAggregateWriter.RequiresCheckedMySqlArray(a):
+                    MariaJsonAggregateWriter.Validate(a,profile);
                     foreach (var arg in a.Arguments) inputs.Add((arg, "document.aggregate.unmaterialized-input"));
                     foreach (var sort in a.WithinGroup)
                         if (sort.Nulls != NullOrder.Unspecified) inputs.Add((sort.Expression,"document.aggregate.unmaterialized-input"));
                     break;
-                case OverNode over when maria && Document(over.Function):
-                case WindowCallNode window when maria && Document(window.Function):
+                case OverNode over when maria && Document(over.Function) || !maria && MariaJsonAggregateWriter.RequiresCheckedMySqlArray(over.Function):
+                case WindowCallNode window when maria && Document(window.Function) || !maria && MariaJsonAggregateWriter.RequiresCheckedMySqlArray(window.Function):
                     throw Guard("document.aggregate.window");
                 case AggregateCallNode a when maria && MySqlOrderedAggregateWriter.Matches(a.Operation, profile):
                     Add(a, "ordered-set.unmaterialized-input");

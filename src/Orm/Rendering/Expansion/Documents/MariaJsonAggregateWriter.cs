@@ -1,6 +1,7 @@
 namespace Korda.Orm;
 
-// MariaDB 11.8.10 Item_func_json_arrayagg / Item_func_json_objectagg and
+// jOOQ JSONArrayAgg.groupConcatEmulation, MySQL 8.4, and MariaDB 11.8.10
+// Item_func_json_arrayagg / Item_func_json_objectagg and
 // Item_func_json_array / Item_func_json_object. The byte guard shares the server's
 // serialization and the effective row set with the actual aggregate.
 internal static class MariaJsonAggregateWriter
@@ -13,28 +14,54 @@ internal static class MariaJsonAggregateWriter
         query is SelectNode select && (select.Limit is not null || !select.GroupBy.IsEmpty ||
             select.Distinct.Kind != SelectDistinctKind.All || select.Projection.Any(p => QueryExpressions.ContainsAggregate(p.Expression)));
 
-    internal static void Write(AggregateCallNode node, ISqlWriter writer)
+    internal static bool RequiresCheckedMySqlArray(SqlNode node) =>
+        node is AggregateCallNode { Operation: AggregateId.JsonArrayAgg } aggregate &&
+        (aggregate.Distinct || !aggregate.WithinGroup.IsEmpty);
+
+    internal static string Validate(AggregateCallNode node, SqlProfile profile)
     {
-        if (node.Distinct || node.Filter is not null || node.Returning is not null || node.DocumentNulls == DocumentNullPolicy.Absent)
-            throw Unsupported(writer.Profile, "options");
+        if (node.Operation == AggregateId.JsonArrayAgg && (node.Distinct || !node.WithinGroup.IsEmpty))
+        {
+            if (node.Filter is not null) throw Unsupported(profile, "filtered-array");
+            if (node.DocumentNulls == DocumentNullPolicy.Absent) throw Unsupported(profile, "omitted-null-array");
+            if (node.Returning is not null) throw Unsupported(profile, "array-returning");
+        }
+        else if (node.Distinct || node.Filter is not null || node.Returning is not null || node.DocumentNulls == DocumentNullPolicy.Absent)
+            throw Unsupported(profile, "options");
         bool obj = node.Operation == AggregateId.JsonObjectAgg;
-        if (obj && !node.WithinGroup.IsEmpty) throw Unsupported(writer.Profile, "object-order");
+        if (obj && !node.WithinGroup.IsEmpty) throw Unsupported(profile, "object-order");
         foreach (var argument in node.Arguments)
-            SqlSemanticBuilder.RequireDuplicable(argument, "document.aggregate.repeated-input", writer.Profile);
+            SqlSemanticBuilder.RequireDuplicable(argument, "document.aggregate.repeated-input", profile);
         foreach (var sort in node.WithinGroup)
             if (sort.Nulls != NullOrder.Unspecified)
-                SqlSemanticBuilder.RequireDuplicable(sort.Expression, "document.aggregate.repeated-order", writer.Profile);
+                SqlSemanticBuilder.RequireDuplicable(sort.Expression, "document.aggregate.repeated-order", profile);
         var value = node.Arguments[^1];
         string? kind = SqlSemanticBuilder.RelationalFieldType(value)?.Id.Value;
         if (kind is not ("json" or "boolean" or "int16" or "int32" or "int64" or "text"))
-            throw Unsupported(writer.Profile, "scalar-encoding");
+            throw Unsupported(profile, "scalar-encoding");
+        if (node.Distinct && kind is not ("int16" or "int32" or "int64"))
+            throw Unsupported(profile, "distinct-input");
+        if (node.Distinct && node.WithinGroup.Any(s => !QueryExpressions.Equivalent(value,s.Expression)))
+            throw Unsupported(profile, "distinct-order");
+        return kind;
+    }
+
+    internal static void Write(AggregateCallNode node, ISqlWriter writer)
+    {
+        string kind = Validate(node,writer.Profile);
+        bool obj = node.Operation == AggregateId.JsonObjectAgg;
+        var value = node.Arguments[^1];
+        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
+        if (mysql) writer.Write("CAST(");
         if (obj)
         {
             var key = node.Arguments[0];
             if (SqlSemanticBuilder.RelationalFieldType(key)?.Id.Value != "text") throw Unsupported(writer.Profile, "key-encoding");
             WriteObject(() => Utf8Text(() => writer.Visit(key, 0), writer), Value, writer);
         }
+        else if (node.Distinct) WriteDistinctInteger(Value, Order, writer);
         else WriteArray(Value, Order, writer);
+        if (mysql) writer.Write(" AS JSON)");
 
         void Value() => WriteValue(kind, () => writer.Visit(value, 0), writer);
         void Order()
@@ -48,7 +75,12 @@ internal static class MariaJsonAggregateWriter
                     writer.Write("("); writer.Visit(sort.Expression, 0);
                     writer.Write(sort.Nulls == NullOrder.First ? " IS NULL) DESC, " : " IS NULL) ASC, ");
                 }
-                writer.Visit(sort.Expression, 0);
+                // GROUP_CONCAT interprets a bare integer literal or rebound integer
+                // marker as an argument position. Keep it a scalar sort expression.
+                var key = SqlSemanticBuilder.Unalias(sort.Expression);
+                if (key is ParameterNode or LiteralNode) writer.Write("CASE WHEN TRUE THEN ");
+                writer.Visit(key, 0);
+                if (key is ParameterNode or LiteralNode) writer.Write(" END");
                 writer.Write(sort.Direction == SortDirection.Descending ? " DESC" : " ASC");
             }
         }
@@ -91,6 +123,29 @@ internal static class MariaJsonAggregateWriter
         Cell(); w.Write(") - 2)"); order(); w.Write(" SEPARATOR ','), ']') END");
     }
 
+    private static void WriteDistinctInteger(Action value, Action order, ISqlWriter w)
+    {
+        // A signed SQL integer has one decimal spelling and its JSON token occupies
+        // 1..20 octets. Sum the actual distinct input widths via the five bits of
+        // OCTET_LENGTH(JSON_ARRAY(v))-2. Count DISTINCT on v itself so equally wide
+        // but different integers contribute independently. SQL NULL contributes
+        // one four-byte JSON null and, when present, its own separator.
+        void Cell() { w.Write("JSON_ARRAY("); value(); w.Write(")"); }
+        w.Write("CASE WHEN COUNT(*)=0 THEN NULL WHEN (");
+        for (int mask = 1; mask <= 16; mask *= 2)
+        {
+            if (mask != 1) w.Write("+");
+            string bit = mask.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            w.Write(bit + "*COUNT(DISTINCT CASE WHEN ((OCTET_LENGTH(");
+            Cell(); w.Write(")-2) & " + bit + ")<>0 THEN "); value(); w.Write(" END)");
+        }
+        w.Write("+COUNT(DISTINCT "); value(); w.Write(")+5*(COUNT(*)>COUNT("); value();
+        w.Write("))-1)>LEAST(@@session.group_concat_max_len,@@session.max_allowed_packet-2)");
+        Overflow(w);
+        w.Write(" CONCAT('[',GROUP_CONCAT(DISTINCT SUBSTRING("); Cell();
+        w.Write(",2,CHAR_LENGTH("); Cell(); w.Write(")-2)"); order(); w.Write(" SEPARATOR ','),']') END");
+    }
+
     private static void WriteObject(Action key, Action value, ISqlWriter w)
     {
         void Member()
@@ -114,5 +169,5 @@ internal static class MariaJsonAggregateWriter
         w.Write(" THEN (SELECT 1 FROM (SELECT 1 UNION ALL SELECT 2) AS korda_json_overflow) ELSE");
 
     private static KordaOrmException Unsupported(SqlProfile profile, string reason) =>
-        new("KORM-DIALECT-001", "document.aggregate." + reason, "The MariaDB document aggregate requires a proved input and result width.") { Profile = profile };
+        new("KORM-DIALECT-001", "document.aggregate." + reason, "The document aggregate requires a proved input and result width.") { Profile = profile };
 }

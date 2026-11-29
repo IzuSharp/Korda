@@ -20,6 +20,7 @@ internal static class DocumentProfileCases
             var profile = postgres with { Family = family };
             var w = new TestWriter(profile);
             var compound = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+            if (compound) OrderedJsonArrayCases.Run(directory,profile);
             var scalarName = compound ? Sql.Name("korda_e15_fixture", "add_one") : Sql.Name("abs");
             var declaredScalar = new SqlFunctionSignature<int>(scalarName, SqlTypes.Int32, "fixture.scalar",
                 RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor);
@@ -83,7 +84,7 @@ internal static class DocumentProfileCases
                     Sql.JsonbArrayAgg(nil).AbsentOnNull().Node, Sql.XmlAgg(xml, SqlTypes.NullableReference(xmlType)).OrderBy(two.Desc()).Node]);
             if (family == DatabaseFamily.MariaDb)
             {
-                Reject("KORM-DIALECT-001", () => w.Render(Sql.JsonArrayAggDistinct(one).Node));
+                Reject("KORM-DIALECT-001", () => w.Render(Sql.JsonArrayAggDistinct(S("x")).Node));
                 var table = Table.Define(Sql.Name("matrix_text"));
                 var key = table.Column("k", SqlTypes.Text);
                 var value = table.Column("v", SqlTypes.Text);

@@ -36,7 +36,7 @@ internal static class MariaJsonCases
         MariaJsonAggregateWriter.ValidateScopes(Sql.Select(Sql.JsonArrayAgg(bounded.Column("value", SqlTypes.Int64))).From(bounded).Node, profile);
         MariaJsonAggregateWriter.ValidateScopes(Sql.Select(Sql.JsonArrayAgg(value)).From(table).Node, profile);
         Reject(() => w.Render(Sql.JsonArray(data.OrderBy(key.Asc())).Node), "json.array-query.unprojected-order");
-        Reject(() => w.Render(Sql.JsonArrayAggDistinct(value).Node), "document.aggregate.options");
+        Reject(() => w.Render(Sql.JsonArrayAggDistinct(value).Node), "document.aggregate.distinct-input");
     }
 
     private static void Reject(Action action, string role)

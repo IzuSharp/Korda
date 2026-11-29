@@ -13,7 +13,8 @@ internal static class DocumentAggregateWriter
         if (!xml && !obj && node.Operation is not (AggregateId.JsonArrayAgg or AggregateId.JsonbArrayAgg))
             throw Unsupported("document.aggregate.operation");
         if (!pg && (xml || binary)) throw Unsupported("document.aggregate.type");
-        if (writer.Profile.Family == DatabaseFamily.MariaDb)
+        if (writer.Profile.Family == DatabaseFamily.MariaDb ||
+            writer.Profile.Family == DatabaseFamily.MySql && MariaJsonAggregateWriter.RequiresCheckedMySqlArray(node))
         {
             MariaJsonAggregateWriter.Write(node, writer);
             return;

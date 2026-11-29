@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 import maria_json
+import ordered_json_arrays
 import mysql_json_value
 import os
 import platform
@@ -106,6 +107,7 @@ def verify_mysql(client, family, version, directory):
         # Standalone clients may omit their default schema. The prepared metadata case needs a temporary table.
         prepared_client = [*client, "--database=mysql"] if run("SELECT DATABASE()") == "NULL" else client
         mysql_json_value.verify(prepared_client, directory)
+    ordered_json_arrays.verify(client,family,directory)
     label = "MySql" if family == "mysql" else "MariaDb"
     assert run((directory / (label + "-inspection.sql")).read_text()).split("\t") == ["17", "23", "<r/>", "29"]
     assert run("SELECT VERSION();").startswith(version)

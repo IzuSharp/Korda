@@ -13865,12 +13865,155 @@
     },
     {
       "OperationId": "document.aggregate-order",
-      "AvailabilityId": "default",
-      "State": "Emulated",
+      "AvailabilityId": "checked-array.absent-on-null",
+      "State": "Unsupported",
       "ValidatorIds": [
         "document.aggregate-options"
       ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.omitted-null-array",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
+      "AvailabilityId": "checked-array.filter",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.filtered-array",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
+      "AvailabilityId": "checked-array.returning",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.array-returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
+      "AvailabilityId": "checked-array.unfrozen-relation",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
+      "AvailabilityId": "checked-array.volatile",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
+      "AvailabilityId": "checked-array.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.window",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
+      "AvailabilityId": "default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.aggregate-options",
+        "document.aggregate.stored-argument",
+        "document.aggregate.exact-payload-octets",
+        "document.aggregate.null-or-empty"
+      ],
       "LoweringRuleId": "document.aggregate.guarded-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
+      "AvailabilityId": "distinct-noninteger",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.distinct-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
+      "AvailabilityId": "distinct-other-sort-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.distinct-order",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
+      "AvailabilityId": "ordered.array-default-or-null-on-null",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.aggregate-options",
+        "document.aggregate.stored-argument",
+        "document.aggregate.exact-payload-octets",
+        "document.aggregate.null-or-empty",
+        "document.aggregate.scalar-encoding",
+        "document.aggregate.full-sort"
+      ],
+      "LoweringRuleId": "document.aggregate.guarded-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
+      "AvailabilityId": "ordered.signed-integer-distinct",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.aggregate-options",
+        "document.aggregate.stored-argument",
+        "document.aggregate.exact-payload-octets",
+        "document.aggregate.null-or-empty",
+        "document.aggregate.signed-int16-int32-int64",
+        "document.aggregate.same-value-order"
+      ],
+      "LoweringRuleId": "document.aggregate.distinct-integer-array",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -14021,6 +14164,84 @@
     },
     {
       "OperationId": "document.json-array-agg",
+      "AvailabilityId": "checked-array.absent-on-null",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.omitted-null-array",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg",
+      "AvailabilityId": "checked-array.filter",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.filtered-array",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg",
+      "AvailabilityId": "checked-array.returning",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.array-returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg",
+      "AvailabilityId": "checked-array.unfrozen-relation",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg",
+      "AvailabilityId": "checked-array.volatile",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg",
+      "AvailabilityId": "checked-array.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.window",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg",
       "AvailabilityId": "default",
       "State": "Emulated",
       "ValidatorIds": [
@@ -14033,15 +14254,204 @@
       "Transport": "Any"
     },
     {
-      "OperationId": "document.json-array-agg-distinct",
-      "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "OperationId": "document.json-array-agg",
+      "AvailabilityId": "distinct-noninteger",
+      "State": "Unsupported",
       "ValidatorIds": [
         "document.aggregate-options"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.aggregate.distinct-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg",
+      "AvailabilityId": "distinct-other-sort-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.distinct-order",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg",
+      "AvailabilityId": "ordered.array-default-or-null-on-null",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.aggregate-options",
+        "document.aggregate.stored-argument",
+        "document.aggregate.exact-payload-octets",
+        "document.aggregate.null-or-empty",
+        "document.aggregate.scalar-encoding",
+        "document.aggregate.full-sort"
+      ],
+      "LoweringRuleId": "document.aggregate.guarded-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg",
+      "AvailabilityId": "ordered.signed-integer-distinct",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.aggregate-options",
+        "document.aggregate.stored-argument",
+        "document.aggregate.exact-payload-octets",
+        "document.aggregate.null-or-empty",
+        "document.aggregate.signed-int16-int32-int64",
+        "document.aggregate.same-value-order"
+      ],
+      "LoweringRuleId": "document.aggregate.distinct-integer-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "checked-array.absent-on-null",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.omitted-null-array",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "checked-array.filter",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.filtered-array",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "checked-array.returning",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.array-returning",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "checked-array.unfrozen-relation",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "checked-array.volatile",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.repeated-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "checked-array.window",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.window",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.aggregate-options",
+        "document.aggregate.stored-argument",
+        "document.aggregate.exact-payload-octets",
+        "document.aggregate.null-or-empty",
+        "document.aggregate.signed-int16-int32-int64",
+        "document.aggregate.same-value-order"
+      ],
+      "LoweringRuleId": "document.aggregate.distinct-integer-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "distinct-noninteger",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.distinct-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "distinct-other-sort-key",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.distinct-order",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "ordered.signed-integer-distinct",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.aggregate-options",
+        "document.aggregate.stored-argument",
+        "document.aggregate.exact-payload-octets",
+        "document.aggregate.null-or-empty",
+        "document.aggregate.signed-int16-int32-int64",
+        "document.aggregate.same-value-order"
+      ],
+      "LoweringRuleId": "document.aggregate.distinct-integer-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
