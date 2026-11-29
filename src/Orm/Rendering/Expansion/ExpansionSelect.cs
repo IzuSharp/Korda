@@ -23,7 +23,7 @@ internal static class ExpansionSelect
     internal static RelationId Relation(SqlNode node) => node switch
     {
         TableNode t => t.Relation, DerivedTableNode t => t.Relation, CteReferenceNode t => t.Relation,
-        TableFunctionNode t => t.Relation, RelationDecorationNode t => t.Relation,
+        SqlFragmentTableNode t => t.Relation, TableFunctionNode t => t.Relation, RelationDecorationNode t => t.Relation,
         JsonTableNode t => t.Relation, XmlTableNode t => t.Relation,
         _ => throw new KordaOrmException("KORM-MODEL-001", "Relation", "Expected a relation declaration.")
     };
@@ -70,6 +70,7 @@ internal sealed class ExpansionNames : ExpansionTree
             case DerivedTableNode t: used.Add(t.Alias); break;
             case CteDefinitionNode t: used.Add(t.Name); break;
             case CteReferenceNode t: used.Add(t.Alias); break;
+            case SqlFragmentTableNode t: used.Add(t.Alias); break;
             case TableFunctionNode t: used.Add(t.Alias); break;
             case RelationDecorationNode t: used.Add(t.Alias); break;
             case JsonTableNode t: used.Add(t.Alias); break;
