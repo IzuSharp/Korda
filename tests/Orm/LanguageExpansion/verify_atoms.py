@@ -7,6 +7,8 @@ import sqlite3
 import subprocess
 import tempfile
 
+from Atoms.carrier_cases import verify as verify_carriers
+
 
 def server_query(container, client, query):
     result = subprocess.run(["docker", "exec", "-i", container, *client],
@@ -28,6 +30,8 @@ def main():
         subprocess.run(["dotnet", "publish", here / "Atoms" / "Atoms.csproj", "-c", "Release",
                         "-r", "linux-x64", "-p:PublishAot=true", "-o", out], check=True)
         subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", out], check=True)
+
+        verify_carriers(out, args.postgres_container, args.mysql_container, args.mariadb_container)
 
         negative = subprocess.run(["dotnet", "build", here / "Atoms" / "Atoms.csproj", "-c", "Release",
                                    "--no-dependencies", "-p:NegativeCase=DerivedDegree"],

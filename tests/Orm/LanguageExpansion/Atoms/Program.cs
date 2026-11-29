@@ -6,6 +6,7 @@ using Korda.Orm;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Run this fixture as a Native AOT executable.");
 var directory = args.Single();
+ValueCarrierCases.Verify(directory);
 Field<string> S(string s) => Sql.Literal(s, SqlTypes.Text);
 Field<int> I(int n) => Sql.Literal(n, SqlTypes.Int32);
 var author = Table.Define(new(["order"]));
@@ -167,11 +168,14 @@ static void Fail(string code, Action action)
     throw new Exception($"Expected {code}.");
 }
 
-internal sealed class FixtureWriter(DatabaseFamily family) : ISqlWriter
+internal sealed class FixtureWriter(DatabaseFamily family, IDialectRules? rules = null) : ISqlWriter
 {
     private readonly StringBuilder result = new();
-    public SqlProfile Profile { get; } = new(family, new(18, 0), new(19, 0), PlaceholderStyle.Numbered,
-        ImmutableDictionary<string,string>.Empty);
+    public SqlProfile Profile { get; } = new(family, family switch
+    {
+        DatabaseFamily.MySql => new(8,4), DatabaseFamily.MariaDb => new(11,8),
+        DatabaseFamily.Sqlite => new(3,45), _ => new(18,0)
+    }, new(19,0), PlaceholderStyle.Numbered, ImmutableDictionary<string,string>.Empty) { Rules = rules };
     public string Render(SqlNode n) { result.Clear(); Visit(n, 0); return result.ToString(); }
     public void Write(string text) => result.Append(text);
     public string Quote(SqlName name)

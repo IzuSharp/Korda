@@ -5,7 +5,7 @@ public static partial class DataTypeOperations
 {
     /// <summary>Tests the SQL descriptor's Integer type classification.</summary>
     public static bool IsInteger<T>(this SqlType<T> type) =>
-        type.Descriptor.Id.Value is "int16" or "int32" or "int64" or "uint64";
+        type.Descriptor.Id.Value is "int8" or "int16" or "int32" or "int64" or "uint8" or "uint16" or "uint32" or "uint64";
 
     /// <summary>Tests the SQL descriptor's Float type classification.</summary>
     public static bool IsFloat<T>(this SqlType<T> type) =>
@@ -13,11 +13,11 @@ public static partial class DataTypeOperations
 
     /// <summary>Tests the SQL descriptor's Decimal type classification.</summary>
     public static bool IsDecimal<T>(this SqlType<T> type) =>
-        type.Descriptor.Id.Value is "decimal";
+        type.Descriptor.Id.Value is "decimal" or "decimal-integer";
 
     /// <summary>Tests the SQL descriptor's Numeric type classification.</summary>
     public static bool IsNumeric<T>(this SqlType<T> type) =>
-        type.Descriptor.Id.Value is "int16" or "int32" or "int64" or "uint64" or "float32" or "float64" or "decimal";
+        type.Descriptor.Id.Value is "int8" or "int16" or "int32" or "int64" or "uint8" or "uint16" or "uint32" or "uint64" or "float32" or "float64" or "decimal" or "decimal-integer";
 
     /// <summary>Tests the SQL descriptor's Boolean type classification.</summary>
     public static bool IsBoolean<T>(this SqlType<T> type) =>
@@ -57,11 +57,11 @@ public static partial class DataTypeOperations
 
     /// <summary>Tests the SQL descriptor's Interval type classification.</summary>
     public static bool IsInterval<T>(this SqlType<T> type) =>
-        type.Descriptor.Id.Value is "interval";
+        type.Descriptor.Id.Value is "interval" or "interval-day-second";
 
     /// <summary>Tests the SQL descriptor's Json type classification.</summary>
     public static bool IsJson<T>(this SqlType<T> type) =>
-        type.Descriptor.Id.Value is "json" or "jsonb";
+        type.Descriptor.Id.Value is "json" or "pg.jsonb";
 
     /// <summary>Tests the SQL descriptor's Xml type classification.</summary>
     public static bool IsXml<T>(this SqlType<T> type) =>
@@ -89,7 +89,7 @@ public static partial class DataTypeOperations
 
     /// <summary>Tests the SQL descriptor's support for scale facets.</summary>
     public static bool HasScale<T>(this SqlType<T> type) =>
-        type.Descriptor.Id.Value is "decimal";
+        type.Descriptor.Id.Value is "decimal" or "decimal-integer";
 
     /// <summary>Reads the declared length or zero if absent.</summary>
     public static int Length<T>(this SqlType<T> type) =>

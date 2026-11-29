@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace Korda.Orm;
 
 public static partial class Sql
@@ -5,6 +7,25 @@ public static partial class Sql
     /// <summary>Gets a predefined SQL descriptor from a closed CLR carrier without runtime code generation.</summary>
     public static SqlType<T> GetDataType<T>()
     {
+        if (typeof(T) == typeof(sbyte)) return (SqlType<T>)(object)SqlTypes.Int8;
+        if (typeof(T) == typeof(sbyte?)) return (SqlType<T>)(object)SqlTypes.NullableInt8;
+        if (typeof(T) == typeof(byte)) return (SqlType<T>)(object)SqlTypes.UInt8;
+        if (typeof(T) == typeof(byte?)) return (SqlType<T>)(object)SqlTypes.NullableUInt8;
+        if (typeof(T) == typeof(ushort)) return (SqlType<T>)(object)SqlTypes.UInt16;
+        if (typeof(T) == typeof(ushort?)) return (SqlType<T>)(object)SqlTypes.NullableUInt16;
+        if (typeof(T) == typeof(uint)) return (SqlType<T>)(object)SqlTypes.UInt32;
+        if (typeof(T) == typeof(uint?)) return (SqlType<T>)(object)SqlTypes.NullableUInt32;
+        if (typeof(T) == typeof(BigInteger)) return (SqlType<T>)(object)SqlTypes.DecimalInteger;
+        if (typeof(T) == typeof(BigInteger?)) return (SqlType<T>)(object)SqlTypes.NullableDecimalInteger;
+        if (typeof(T) == typeof(SqlOffsetTime)) return (SqlType<T>)(object)SqlTypes.OffsetTime;
+        if (typeof(T) == typeof(SqlOffsetTime?)) return (SqlType<T>)(object)SqlTypes.NullableOffsetTime;
+        if (typeof(T) == typeof(TimeSpan)) return (SqlType<T>)(object)SqlTypes.DayToSecond;
+        if (typeof(T) == typeof(TimeSpan?)) return (SqlType<T>)(object)SqlTypes.NullableDayToSecond;
+        if (typeof(T) == typeof(JsonText)) return (SqlType<T>)(object)JsonType;
+        if (typeof(T) == typeof(JsonText?)) return (SqlType<T>)(object)NullableJsonType;
+        if (typeof(T) == typeof(JsonbText)) return (SqlType<T>)(object)JsonbType;
+        if (typeof(T) == typeof(JsonbText?)) return (SqlType<T>)(object)NullableJsonbType;
+        if (typeof(T) == typeof(SqlXml)) return (SqlType<T>)(object)SqlTypes.NullableReference(SqlXml.Type);
         if (typeof(T) == typeof(short)) return (SqlType<T>)(object)SqlTypes.Int16;
         if (typeof(T) == typeof(short?)) return (SqlType<T>)(object)SqlTypes.NullableInt16;
         if (typeof(T) == typeof(int)) return (SqlType<T>)(object)SqlTypes.Int32;
