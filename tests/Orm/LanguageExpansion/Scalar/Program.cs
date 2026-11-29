@@ -11,6 +11,7 @@ internal static partial class Program
     public static void Main(string[] args)
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Scalar tests must run as a native executable.");
+        VerifyOffsetTimes();
         using var stream = File.Create(args[0]);
         using var output = new Utf8JsonWriter(stream);
         output.WriteStartArray();
