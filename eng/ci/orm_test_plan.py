@@ -22,4 +22,8 @@ def workflow_plan(plan):
         resources = [plan["resources"][g] for g in groups] + [plan["module_resources"][m] for m in modules]
         result["resources"]["orm"] = sorted({r for required in resources for r in required})
     result["orm_outputs"] = any(module in plan["artifacts"] for module in modules)
+    # The release workflow consumes the checked package fingerprints on publishing main pushes.
+    if any(plan["publication_stages"]):
+        for key in ("inputs", "payload_inputs", "module_metadata_only"):
+            result[key] = plan[key]
     return result
