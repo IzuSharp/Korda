@@ -603,6 +603,633 @@
       ]
     },
     {
+      "OperationId": "relation.rows-from",
+      "FamilyId": "Q03",
+      "NodeKind": "TableFunction",
+      "OrderedChildRoles": [
+        "table-functions"
+      ],
+      "BuilderTransition": "Korda.Orm.Sql.RowsFrom",
+      "TypeRule": "TABLESAMPLE sizes/seeds retain numeric descriptors; series operands retain Int32. ROWS FROM pads multi-input output columns using declared nullable carriers.",
+      "NullRule": "Preserve SQL NULL on padded outputs. Omitted algorithm, unit, seed and step remain distinct from declared operands.",
+      "ConversionRule": "Retain scalar conversions and distinguish nullable padding in the exposed shape.",
+      "ScopeRule": "Sampled tables retain their source qualifier; table functions introduce an explicit result identity.",
+      "ResultShapeRule": "Fixed source columns and conversion IDs; ordinality follows actual database emission order.",
+      "SemanticConstructor": "Korda.Orm.Sql.RowsFrom",
+      "Renderer": "Korda.Orm.TableFunctionWriter.TryWrite",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Freeze sizes, seed and component function arguments; bind in physical grammar order.",
+      "Upstream": "org.jooq.impl.SampleTable, org.jooq.impl.RowsFrom, org.jooq.impl.GenerateSeries",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RowsFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableFunction[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunctionOperands",
+          "MethodName": "GetTables",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.TableFunction>"
+        }
+      ],
+      "Fixtures": [
+        "TABLESAMPLE-PG",
+        "TABLESAMPLE-SCOPE",
+        "ROWS-FROM-PADDING",
+        "SERIES-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "relation.sample",
+      "FamilyId": "Q03",
+      "NodeKind": "RelationDecoration",
+      "OrderedChildRoles": [
+        "table",
+        "size",
+        "method",
+        "unit",
+        "seed"
+      ],
+      "BuilderTransition": "Korda.Orm.TableSampling.TableSample",
+      "TypeRule": "TABLESAMPLE sizes/seeds retain numeric descriptors; series operands retain Int32. ROWS FROM pads multi-input output columns using declared nullable carriers.",
+      "NullRule": "Preserve SQL NULL on padded outputs. Omitted algorithm, unit, seed and step remain distinct from declared operands.",
+      "ConversionRule": "Retain scalar conversions and distinguish nullable padding in the exposed shape.",
+      "ScopeRule": "Sampled tables retain their source qualifier; table functions introduce an explicit result identity.",
+      "ResultShapeRule": "Fixed source columns and conversion IDs; ordinality follows actual database emission order.",
+      "SemanticConstructor": "Korda.Orm.TableSampling.TableSample",
+      "Renderer": "Korda.Orm.TableSampleWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Freeze sizes, seed and component function arguments; bind in physical grammar order.",
+      "Upstream": "org.jooq.impl.SampleTable, org.jooq.impl.RowsFrom, org.jooq.impl.GenerateSeries",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSample",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Decimal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSample",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Double",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSample",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSample",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleBernoulli",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleBernoulli",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Decimal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleBernoulli",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Double",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleBernoulli",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleSystem",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleSystem",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Decimal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleSystem",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Double",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleSystem",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "Repeatable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "Repeatable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "Percent",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "Rows",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "WithMethod",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "method",
+              "Type": "System.Nullable`1<Korda.Orm.SampleMethod>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "GetMethod",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SampleMethod>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "GetSeed",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "WithSeed",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "WithSize",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "GetSize",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "GetSizeType",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SampleSizeType>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "WithSizeType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "unit",
+              "Type": "System.Nullable`1<Korda.Orm.SampleSizeType>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "GetTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "WithTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
+      "Fixtures": [
+        "TABLESAMPLE-PG",
+        "TABLESAMPLE-SCOPE",
+        "ROWS-FROM-PADDING",
+        "SERIES-OPERANDS"
+      ]
+    },
+    {
+      "OperationId": "relation.series-operands",
+      "FamilyId": "Q03",
+      "NodeKind": "TableFunction",
+      "OrderedChildRoles": [
+        "series",
+        "start",
+        "end",
+        "step"
+      ],
+      "BuilderTransition": "Korda.Orm.TableFunctionOperands.GetFrom",
+      "TypeRule": "TABLESAMPLE sizes/seeds retain numeric descriptors; series operands retain Int32. ROWS FROM pads multi-input output columns using declared nullable carriers.",
+      "NullRule": "Preserve SQL NULL on padded outputs. Omitted algorithm, unit, seed and step remain distinct from declared operands.",
+      "ConversionRule": "Retain scalar conversions and distinguish nullable padding in the exposed shape.",
+      "ScopeRule": "Sampled tables retain their source qualifier; table functions introduce an explicit result identity.",
+      "ResultShapeRule": "Fixed source columns and conversion IDs; ordinality follows actual database emission order.",
+      "SemanticConstructor": "Korda.Orm.TableFunctionOperands.GetFrom",
+      "Renderer": null,
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "ValuePolicy": "Freeze sizes, seed and component function arguments; bind in physical grammar order.",
+      "Upstream": "org.jooq.impl.SampleTable, org.jooq.impl.RowsFrom, org.jooq.impl.GenerateSeries",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunctionOperands",
+          "MethodName": "GetFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunctionOperands",
+          "MethodName": "GetStep",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunctionOperands",
+          "MethodName": "GetTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        }
+      ],
+      "Fixtures": [
+        "TABLESAMPLE-PG",
+        "TABLESAMPLE-SCOPE",
+        "ROWS-FROM-PADDING",
+        "SERIES-OPERANDS"
+      ]
+    },
+    {
       "OperationId": "relation.unnest",
       "FamilyId": "Q03",
       "NodeKind": "TableFunction",
@@ -641,6 +1268,52 @@
             {
               "Name": "array",
               "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "!!0[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -1556,8 +2229,78 @@
       "DeclaringType": "org.jooq.Table",
       "File": "jOOQ/src/main/java/org/jooq/Table.java",
       "Signature": "TableSampleRowsStep<R> tablesample(Number size)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSample",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Decimal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSample",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Double",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSample",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1565,8 +2308,32 @@
       "DeclaringType": "org.jooq.Table",
       "File": "jOOQ/src/main/java/org/jooq/Table.java",
       "Signature": "TableSampleRowsStep<R> tablesample(Field<? extends Number> size)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSample",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1574,8 +2341,78 @@
       "DeclaringType": "org.jooq.Table",
       "File": "jOOQ/src/main/java/org/jooq/Table.java",
       "Signature": "TableSampleRowsStep<R> tablesampleBernoulli(Number size)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleBernoulli",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleBernoulli",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Decimal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleBernoulli",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Double",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1583,8 +2420,32 @@
       "DeclaringType": "org.jooq.Table",
       "File": "jOOQ/src/main/java/org/jooq/Table.java",
       "Signature": "TableSampleRowsStep<R> tablesampleBernoulli(Field<? extends Number> size)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleBernoulli",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1592,8 +2453,78 @@
       "DeclaringType": "org.jooq.Table",
       "File": "jOOQ/src/main/java/org/jooq/Table.java",
       "Signature": "TableSampleRowsStep<R> tablesampleSystem(Number size)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleSystem",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Int64",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleSystem",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Decimal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleSystem",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "System.Double",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1601,8 +2532,32 @@
       "DeclaringType": "org.jooq.Table",
       "File": "jOOQ/src/main/java/org/jooq/Table.java",
       "Signature": "TableSampleRowsStep<R> tablesampleSystem(Field<? extends Number> size)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableSampling",
+          "MethodName": "TableSampleSystem",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "size",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1933,8 +2888,25 @@
       "DeclaringType": "org.jooq.TableSampleRepeatableStep",
       "File": "jOOQ/src/main/java/org/jooq/TableSampleRepeatableStep.java",
       "Signature": "Table<R> repeatable(int seed)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "Repeatable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1942,8 +2914,25 @@
       "DeclaringType": "org.jooq.TableSampleRepeatableStep",
       "File": "jOOQ/src/main/java/org/jooq/TableSampleRepeatableStep.java",
       "Signature": "Table<R> repeatable(Field<? extends Number> seed)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "Repeatable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1951,8 +2940,17 @@
       "DeclaringType": "org.jooq.TableSampleRowsStep",
       "File": "jOOQ/src/main/java/org/jooq/TableSampleRowsStep.java",
       "Signature": "TableSampleRepeatableStep<R> percent()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "Percent",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1960,8 +2958,17 @@
       "DeclaringType": "org.jooq.TableSampleRowsStep",
       "File": "jOOQ/src/main/java/org/jooq/TableSampleRowsStep.java",
       "Signature": "TableSampleRepeatableStep<R> rows()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "Rows",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2448,8 +3455,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record> rowsFrom(Table<?>... tables)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.rows-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RowsFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "tables",
+              "Type": "Korda.Orm.TableFunction[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2457,8 +3481,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<?> table(Field<?> cursor)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.unnest",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "array",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2484,8 +3532,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<?> table(Object[] array)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.unnest",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "!!0[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2529,8 +3601,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<?> table(Collection<?> list)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.unnest",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2538,8 +3634,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<?> unnest(Collection<?> list)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.unnest",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "System.Collections.Generic.IEnumerable`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2547,8 +3667,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<?> unnest(Field<?> cursor)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.unnest",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "array",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -2556,8 +3700,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<?> unnest(Object[] array)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.unnest",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "element",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "values",
+              "Type": "!!0[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -3163,8 +4331,25 @@
       "DeclaringType": "org.jooq.impl.QOM.GenerateSeries",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $from()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.series-operands",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunctionOperands",
+          "MethodName": "GetFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3173,8 +4358,25 @@
       "DeclaringType": "org.jooq.impl.QOM.GenerateSeries",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $step()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.series-operands",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunctionOperands",
+          "MethodName": "GetStep",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3183,8 +4385,25 @@
       "DeclaringType": "org.jooq.impl.QOM.GenerateSeries",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $to()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.series-operands",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunctionOperands",
+          "MethodName": "GetTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Int32>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3233,8 +4452,25 @@
       "DeclaringType": "org.jooq.impl.QOM.RowsFrom",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Table<?>> $tables()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.rows-from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunctionOperands",
+          "MethodName": "GetTables",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "function",
+              "Type": "Korda.Orm.TableFunction",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.TableFunction>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3243,8 +4479,25 @@
       "DeclaringType": "org.jooq.impl.QOM.SampleTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SampleTable<R> $method(SampleMethod newMethod)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "WithMethod",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "method",
+              "Type": "System.Nullable`1<Korda.Orm.SampleMethod>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3253,8 +4506,17 @@
       "DeclaringType": "org.jooq.impl.QOM.SampleTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SampleMethod $method()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "GetMethod",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SampleMethod>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3263,8 +4525,17 @@
       "DeclaringType": "org.jooq.impl.QOM.SampleTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<? extends Number> $seed()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "GetSeed",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3273,8 +4544,25 @@
       "DeclaringType": "org.jooq.impl.QOM.SampleTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SampleTable<R> $seed(Field<? extends Number> newSeed)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "WithSeed",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3283,8 +4571,25 @@
       "DeclaringType": "org.jooq.impl.QOM.SampleTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SampleTable<R> $size(Field<? extends Number> newSize)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "WithSize",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3293,8 +4598,17 @@
       "DeclaringType": "org.jooq.impl.QOM.SampleTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<? extends Number> $size()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "GetSize",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3303,8 +4617,17 @@
       "DeclaringType": "org.jooq.impl.QOM.SampleTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SampleSizeType $sizeType()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "GetSizeType",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Nullable`1<Korda.Orm.SampleSizeType>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3313,8 +4636,25 @@
       "DeclaringType": "org.jooq.impl.QOM.SampleTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SampleTable<R> $sizeType(SampleSizeType newSizeType)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "WithSizeType",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "unit",
+              "Type": "System.Nullable`1<Korda.Orm.SampleSizeType>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3323,8 +4663,17 @@
       "DeclaringType": "org.jooq.impl.QOM.SampleTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Table<R> $table()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "GetTable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -3333,8 +4682,25 @@
       "DeclaringType": "org.jooq.impl.QOM.SampleTable",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "SampleTable<R> $table(Table<R> newTable)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.sample",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SampleTable",
+          "MethodName": "WithTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SampleTable"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },

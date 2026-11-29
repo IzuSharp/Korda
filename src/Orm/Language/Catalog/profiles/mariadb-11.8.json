@@ -24158,6 +24158,51 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "relation.rows-from",
+      "AvailabilityId": "default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "relation.rows-from",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.sample",
+      "AvailabilityId": "default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "table.sample.syntax",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.series-operands",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "relation.unnest",
       "AvailabilityId": "default",
       "State": "Unsupported",
@@ -24598,14 +24643,14 @@
     {
       "OperationId": "scalar.acosh",
       "AvailabilityId": "scalar.acosh",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.acosh.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -24628,14 +24673,14 @@
     {
       "OperationId": "scalar.acoth",
       "AvailabilityId": "scalar.acoth",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.acoth.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -24673,14 +24718,14 @@
     {
       "OperationId": "scalar.asinh",
       "AvailabilityId": "scalar.asinh",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.asinh.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -24718,14 +24763,14 @@
     {
       "OperationId": "scalar.atanh",
       "AvailabilityId": "scalar.atanh",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.atanh.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -24733,14 +24778,14 @@
     {
       "OperationId": "scalar.binToUuid",
       "AvailabilityId": "scalar.binToUuid",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.binToUuid.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -25033,14 +25078,14 @@
     {
       "OperationId": "scalar.bitSet",
       "AvailabilityId": "scalar.bitSet",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.bitSet.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -25078,14 +25123,14 @@
     {
       "OperationId": "scalar.cbrt",
       "AvailabilityId": "scalar.cbrt",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.cbrt.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -25198,14 +25243,14 @@
     {
       "OperationId": "scalar.cosh",
       "AvailabilityId": "scalar.cosh",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.cosh.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -25228,14 +25273,14 @@
     {
       "OperationId": "scalar.coth",
       "AvailabilityId": "scalar.coth",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.coth.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -26447,14 +26492,14 @@
     {
       "OperationId": "scalar.sinh",
       "AvailabilityId": "scalar.sinh",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.sinh.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -26567,14 +26612,14 @@
     {
       "OperationId": "scalar.tanh",
       "AvailabilityId": "scalar.tanh",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.tanh.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -26706,14 +26751,14 @@
     {
       "OperationId": "scalar.toHex",
       "AvailabilityId": "scalar.toHex",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.toHex.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -27057,14 +27102,14 @@
     {
       "OperationId": "scalar.widthBucket",
       "AvailabilityId": "scalar.widthBucket",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.widthBucket.mariadb",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"

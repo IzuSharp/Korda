@@ -24144,6 +24144,51 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "relation.rows-from",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.sample",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.series-operands",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "relation.unnest",
       "AvailabilityId": "default",
       "State": "Native",
@@ -26527,14 +26572,14 @@
     {
       "OperationId": "scalar.substringIndex",
       "AvailabilityId": "scalar.substringIndex",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.substringIndex.postgresql",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"

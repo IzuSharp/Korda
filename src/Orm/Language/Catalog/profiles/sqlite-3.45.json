@@ -24146,6 +24146,51 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "relation.rows-from",
+      "AvailabilityId": "default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "relation.rows-from",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.sample",
+      "AvailabilityId": "default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "table.sample.syntax",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.series-operands",
+      "AvailabilityId": "default",
+      "State": "Native",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "relation.unnest",
       "AvailabilityId": "default",
       "State": "Unsupported",
@@ -25081,14 +25126,14 @@
     {
       "OperationId": "scalar.ceil",
       "AvailabilityId": "scalar.ceil",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.ceil.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -25564,14 +25609,14 @@
     {
       "OperationId": "scalar.deg",
       "AvailabilityId": "scalar.deg",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.deg.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -25594,14 +25639,14 @@
     {
       "OperationId": "scalar.e",
       "AvailabilityId": "scalar.e",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.e.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -25654,14 +25699,14 @@
     {
       "OperationId": "scalar.floor",
       "AvailabilityId": "scalar.floor",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.floor.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -25714,14 +25759,14 @@
     {
       "OperationId": "scalar.left",
       "AvailabilityId": "scalar.left",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.left.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -25879,14 +25924,14 @@
     {
       "OperationId": "scalar.lpad",
       "AvailabilityId": "scalar.lpad",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.lpad.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -26120,14 +26165,14 @@
     {
       "OperationId": "scalar.pi",
       "AvailabilityId": "scalar.pi",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.pi.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -26180,14 +26225,14 @@
     {
       "OperationId": "scalar.rad",
       "AvailabilityId": "scalar.rad",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.rad.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -26195,14 +26240,14 @@
     {
       "OperationId": "scalar.rand",
       "AvailabilityId": "scalar.rand",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.rand.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -26240,14 +26285,14 @@
     {
       "OperationId": "scalar.repeat",
       "AvailabilityId": "scalar.repeat",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.repeat.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -26285,14 +26330,14 @@
     {
       "OperationId": "scalar.right",
       "AvailabilityId": "scalar.right",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.right.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -26330,14 +26375,14 @@
     {
       "OperationId": "scalar.rpad",
       "AvailabilityId": "scalar.rpad",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.rpad.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -26405,7 +26450,7 @@
     {
       "OperationId": "scalar.sign",
       "AvailabilityId": "scalar.sign",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
@@ -26450,14 +26495,14 @@
     {
       "OperationId": "scalar.space",
       "AvailabilityId": "scalar.space",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.space.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -26570,14 +26615,14 @@
     {
       "OperationId": "scalar.tau",
       "AvailabilityId": "scalar.tau",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.tau.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -26694,14 +26739,14 @@
     {
       "OperationId": "scalar.toHex",
       "AvailabilityId": "scalar.toHex",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.toHex.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -27045,14 +27090,14 @@
     {
       "OperationId": "scalar.widthBucket",
       "AvailabilityId": "scalar.widthBucket",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "scalar.widthBucket.sqlite",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"

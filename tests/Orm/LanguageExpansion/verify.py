@@ -39,7 +39,7 @@ def main():
           f"{states['required-planned']} source signatures awaiting full semantics/bindings.", flush=True)
     only_lowerings = args.lowerings or args.truth_tables
     if not only_lowerings or args.generated_api:
-        for verifier in ["verify_rows.py", "verify_atoms.py", "verify_ddl.py", "verify_merge.py", "verify_update_rows.py", "Scalar/verify.py", "verify_aggregates.py", "verify_grouping.py", "Documents/verify.py", "Templates/verify.py", "Nested/verify.py", "Compounds/verify.py", "Insert/verify.py", "verify_returning.py", "Fetch/verify.py", "Joins/verify.py"]:
+        for verifier in ["verify_rows.py", "verify_atoms.py", "verify_ddl.py", "verify_merge.py", "verify_update_rows.py", "Scalar/verify.py", "verify_aggregates.py", "verify_grouping.py", "Documents/verify.py", "Templates/verify.py", "Nested/verify.py", "Compounds/verify.py", "Insert/verify.py", "verify_returning.py", "Fetch/verify.py", "Joins/verify.py", "Tables/verify.py"]:
             run(sys.executable, HERE / verifier)
         with tempfile.TemporaryDirectory(prefix="korda-operand-models-") as output:
             run("dotnet", "publish", HERE / "Operands/Operands.csproj", "-c", "Release", "-r", "linux-x64",
