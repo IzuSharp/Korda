@@ -79,6 +79,15 @@ internal static class ExpansionSqlWriter
             case UpdateNode or DeleteNode:
                 MutationStatementRenderer.Write((DmlNode)node, writer);
                 return true;
+            case RelationDecorationNode { Only: true, Source: TableNode physical }:
+                if (writer.Profile.Family != DatabaseFamily.PostgreSql)
+                    throw ExpansionSelect.Unsupported(writer.Profile, "table.only.postgresql");
+                writer.Write("ONLY ");
+                writer.Visit(physical, 0);
+                return true;
+            case RelationDecorationNode { Lateral: true } lateral:
+                WriteLateral(lateral, writer);
+                return true;
             case RelationDecorationNode { Sample: not null } sampled:
                 TableSampleWriter.Write(sampled, writer);
                 return true;
@@ -271,4 +280,25 @@ internal static class ExpansionSqlWriter
             _ => throw ExpansionSelect.Unsupported(profile, "lock.wait")
         });
     }
+    private static void WriteLateral(RelationDecorationNode table, ISqlWriter writer)
+    {
+        var source = table.Source;
+        if (source is TableFunctionNode or JsonTableNode or XmlTableNode || JoinClauseWriter.Independent(source))
+        {
+            writer.Visit(source, 0);
+            return;
+        }
+        if (writer.Profile.Family is not (DatabaseFamily.PostgreSql or DatabaseFamily.MySql))
+            throw ExpansionSelect.Unsupported(writer.Profile, "table.lateral-derived");
+        writer.Write("LATERAL ");
+        if (source is DerivedTableNode)
+        {
+            writer.Visit(source, 0);
+            return;
+        }
+        writer.Write("(SELECT * FROM ");
+        writer.Visit(source, 0);
+        writer.Write(") AS " + writer.Quote(new([table.Alias])));
+    }
+
 }

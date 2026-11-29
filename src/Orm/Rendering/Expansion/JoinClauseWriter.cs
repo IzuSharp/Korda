@@ -85,7 +85,7 @@ internal static class JoinClauseWriter
             // Native table functions receive the left scope implicitly. MySQL disallows
             // an explicit LATERAL prefix for JSON_TABLE, and the PG JSON_TABLE rewrite
             // controls its own derived-table LATERAL token.
-            if (join.Right is TableFunctionNode or JsonTableNode or XmlTableNode or TableNode or CteReferenceNode ||
+            if (join.Right is RelationDecorationNode { Lateral: true } or TableFunctionNode or JsonTableNode or XmlTableNode or TableNode or CteReferenceNode ||
                 join.Right is DerivedTableNode or JoinedRelationNode && Independent(join.Right))
                 return left ? " LEFT JOIN " : " JOIN ";
             if (join.Right is JoinedRelationNode) throw ExpansionSelect.Unsupported(profile, "join.correlated-transparent-group");
@@ -95,7 +95,7 @@ internal static class JoinClauseWriter
         }
     }
 
-    private static bool Independent(SqlNode source)
+    internal static bool Independent(SqlNode source)
     {
         var references = ImmutableHashSet.CreateBuilder<CteId>();
         bool opaque = false;

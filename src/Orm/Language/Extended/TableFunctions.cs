@@ -9,8 +9,12 @@ public sealed class TableFunction : TableLike
     /// <summary>The ordered columns exposed to the containing query.</summary>
     public ResultShape Shape { get; }
 
-    internal TableFunction(TableFunctionNode node, ParameterValues captures) : base(node.Relation, node, captures) =>
+    internal TableFunction? OrdinalityInput { get; }
+    internal TableFunction(TableFunctionNode node, ParameterValues captures, TableFunction? ordinalityInput = null) : base(node.Relation, node, captures)
+    {
         Shape = ResultShape.Flat(node.Columns);
+        OrdinalityInput = ordinalityInput;
+    }
 
     /// <summary>Resolves a typed column of this function in its current scope.</summary>
     public Field<T> Column<T>(string name, SqlType<T> type) => ProjectedColumn.Create(this, Node.Alias, Shape, name, type);
@@ -24,7 +28,7 @@ public sealed class TableFunction : TableLike
         var renamed = columns.Length == 0 ? Node.Columns :
             Node.Columns.Select((column, i) => column with { Alias = SqlName.Segment(columns[i]) }).ToImmutableArray();
         return new(Node with { Alias = SqlName.Segment(alias), Relation = RelationId.Allocate(), Columns = renamed,
-            OrdinalityColumn = Node.WithOrdinality ? renamed[^1].Alias : null }, Captured);
+            OrdinalityColumn = Node.WithOrdinality ? renamed[^1].Alias : null }, Captured, OrdinalityInput);
     }
 
     /// <summary>Adds the one-based ordinal from the database function's emission order.</summary>
@@ -34,12 +38,12 @@ public sealed class TableFunction : TableLike
             throw new KordaOrmException("KORM-QUERY-002", "WithOrdinality", "The relation already exposes ordinality.");
         string name = SqlName.Segment(column);
         return new(Node with { Relation = RelationId.Allocate(), WithOrdinality = true, OrdinalityColumn = name,
-            Columns = Node.Columns.Add(new(Node.Columns.Length, name, SqlTypes.Int64.Descriptor)) }, Captured);
+            Columns = Node.Columns.Add(new(Node.Columns.Length, name, SqlTypes.Int64.Descriptor)) }, Captured, this);
     }
 
     /// <summary>Enables references to relations on the left side of a join.</summary>
     public TableFunction Lateral() => Node.Lateral ? this :
-        new(Node with { Relation = RelationId.Allocate(), Lateral = true }, Captured);
+        new(Node with { Relation = RelationId.Allocate(), Lateral = true }, Captured, OrdinalityInput);
 }
 
 public static partial class Sql

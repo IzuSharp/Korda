@@ -142,6 +142,7 @@ internal sealed record RelationDecorationNode(SqlNode Source, ResultShape Shape,
     bool Lateral, SampleNode? Sample, bool WithOrdinality, string? OrdinalityColumn,
     RelationId Relation, string Alias, ImmutableArray<SqlName> Hints) : SqlNode(NodeKind.RelationDecoration)
 {
+    internal bool Only { get; init; }
     public ImmutableArray<SqlName> Hints { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Hints);
 }
 internal readonly record struct SqlVariableId(int Value);

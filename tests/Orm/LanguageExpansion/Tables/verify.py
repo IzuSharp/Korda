@@ -33,3 +33,22 @@ with tempfile.TemporaryDirectory(prefix="korda-tables-") as output:
         result = subprocess.run(json.loads(client), input=query, check=True, capture_output=True, text=True)
         assert result.stdout.splitlines() == ["1|4|1", "null|5|2", "null|6|3", "4", "8"], result.stdout
         print("PostgreSQL verified ROWS FROM NULL-padding, ordinality and prepared UNNEST values.")
+
+        scan = (out / "only.sql").read_text()
+        lateral = (out / "lateral-PostgreSql.sql").read_text()
+        queries = ("CREATE TEMP TABLE korda_sample_cases(v integer); "
+                   "CREATE TEMP TABLE descendant() INHERITS (korda_sample_cases); "
+                   "INSERT INTO korda_sample_cases VALUES(12); INSERT INTO descendant VALUES(31); "
+                   f"SELECT count(*) FROM {scan}; SELECT count(*) FROM korda_sample_cases; "
+                   f"SELECT d.v FROM {scan} CROSS JOIN {lateral};")
+        output_rows = subprocess.run(json.loads(client), input=queries, check=True, capture_output=True, text=True).stdout.splitlines()
+        assert output_rows == ["1", "2", "12"], output_rows
+        print("PostgreSQL verified inherited-table exclusion and a correlated LATERAL relation.")
+    mysql = os.getenv("KORDA_COMPOUND_MYSQL")
+    if mysql:
+        lateral = (out / "lateral-MySql.sql").read_text()
+        queries = ("SET SESSION sql_mode=CONCAT_WS(',',@@sql_mode,'ANSI_QUOTES'); "
+                   f"SELECT d.v FROM (SELECT 12 AS v UNION ALL SELECT 31) AS s CROSS JOIN {lateral} ORDER BY d.v;")
+        output_rows = subprocess.run(json.loads(mysql), input=queries, check=True, capture_output=True, text=True).stdout.splitlines()
+        assert output_rows == ["12", "31"], output_rows
+        print("MySQL verified a correlated LATERAL relation.")

@@ -59,7 +59,11 @@ public sealed class SampleTable : TableLike
         if ((method.HasValue && !Enum.IsDefined(method.Value)) || (unit.HasValue && !Enum.IsDefined(unit.Value)))
             throw new KordaOrmException("KORM-QUERY-002", "TableSample", "Unknown sampling algorithm or unit.");
         var sample = new SampleNode(method, Number(size), unit, seed is null ? null : Number(seed));
-        var (alias, shape) = table.Node switch
+        var (alias, shape) = SourceShape(table);
+        return new(table.Node, shape, false, sample, false, null, table.Id, alias, []);
+    }
+
+    internal static (string Alias, ResultShape Shape) SourceShape(TableLike table) => table.Node switch
         {
             TableNode n => (n.Alias ?? n.Name.Segments[^1], ResultShape.Flat([.. n.DeclaredColumns.Select((c, i) =>
                 new ResultColumn(i, c.Name.Segments[^1], c.Type, c.ConversionId))])),
@@ -70,10 +74,8 @@ public sealed class SampleTable : TableLike
             SqlFragmentTableNode n => (n.Alias, n.Shape),
             JsonTableNode n => (n.Alias, n.Shape), XmlTableNode n => (n.Alias, n.Shape),
             DataChangeDeltaNode n => (n.Alias, n.Shape), RelationDecorationNode n => (n.Alias, n.Shape),
-            _ => throw new KordaOrmException("KORM-QUERY-002", "TableSample", "The sampled relation must have one declared qualifier.")
+            _ => throw new KordaOrmException("KORM-QUERY-002", "Table.Source", "The relation must have one declared qualifier.")
         };
-        return new(table.Node, shape, false, sample, false, null, table.Id, alias, []);
-    }
 
     private static SqlNode Number(IField value)
     {

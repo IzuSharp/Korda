@@ -61,6 +61,19 @@ var items = new[] { 4, 8 };
 var expanded = Sql.Unnest(SqlTypes.Int32, items);
 items[0] = 91;
 if (expanded.Shape.Columns.Length != 1) throw new Exception("Unnest scalar degree.");
+var indexed = original.UseIndex("a").IgnoreIndexForOrderBy("b");
+if (indexed.GetHintedTable().Node.IndexHints is not [{ Kind: IndexHintKind.Use }] ||
+    indexed.WithHintedTable(other.ForceIndex("c")).Node.IndexHints is not [{ Kind: IndexHintKind.Force }, { Kind: IndexHintKind.Ignore }] ||
+    zipped.GetOrdinalityTable().Shape.Columns.Length != 2 ||
+    !ReferenceEquals(shortSeries, longSeries.WithOrdinality("n").WithOrdinalityTable(shortSeries).GetOrdinalityTable()))
+    throw new Exception("Modifier operands must retain the ordered original and replacement.");
+Reject("KORM-QUERY-002", () => original.GetHintedTable());
+Reject("KORM-QUERY-002", () => shortSeries.GetOrdinalityTable());
+var inherited = Sql.Only(original);
+var lateral = Sql.Lateral(Sql.Select(id.As("v")).AsTable("d"));
+var dependent = Sql.Select(id).From(original).CrossJoin(lateral);
+QueryValidator.Validate(dependent.Node);
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(id).From(other).CrossJoin(lateral).Node));
 foreach (var path in Directory.GetFiles(args[1], "*.json"))
 {
     using var doc = JsonDocument.Parse(File.ReadAllText(path));
@@ -75,6 +88,21 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
         var writer = new Writer(profile);
         writer.Visit(s.Node, 0);
         return writer;
+    }
+    var access = new Writer(profile);
+    if (profile.Family is DatabaseFamily.PostgreSql or DatabaseFamily.MySql)
+    {
+        access.Visit(lateral.Node, 0);
+        File.WriteAllText(Path.Combine(args[0], "lateral-" + profile.Family + ".sql"), access.ToString());
+    }
+    else Reject("KORM-DIALECT-001", () => access.Visit(lateral.Node, 0));
+    var inheritedWriter = new Writer(profile);
+    if (profile.Family != DatabaseFamily.PostgreSql)
+        Reject("KORM-DIALECT-001", () => inheritedWriter.Visit(inherited.Node, 0));
+    else
+    {
+        inheritedWriter.Visit(inherited.Node, 0);
+        File.WriteAllText(Path.Combine(args[0], "only.sql"), inheritedWriter.ToString());
     }
     if (profile.Family != DatabaseFamily.PostgreSql)
     {
@@ -131,6 +159,12 @@ sealed class Writer(SqlProfile profile) : ISqlWriter
     {
         switch (node)
         {
+            case ColumnNode c: Write(Quote(new(["s", c.Name.Segments[^1]]))); break;
+            case AliasNode a: Visit(a.Expression, 0); break;
+            case SelectNode select:
+                Write("SELECT "); Visit(select.Projection[0].Expression, 0);
+                Write(" AS " + Quote(new([select.Projection[0].Alias]))); break;
+            case DerivedTableNode derived: Write("("); Visit(derived.Query, 0); Write(") AS " + Quote(new([derived.Alias]))); break;
             case TableNode t: Write(Quote(t.Name)); if (t.Alias is { } alias) Write(" AS " + Quote(new([alias]))); break;
             case LiteralNode { Value: TypedLiteral.IntegerValue i }: Write(i.Value.ToString(CultureInfo.InvariantCulture)); break;
             case ParameterNode p: Write(NextParameter(p.Slot, -1, p.Type, p.Constraint)); break;
