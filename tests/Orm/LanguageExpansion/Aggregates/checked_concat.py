@@ -55,6 +55,7 @@ CREATE TEMPORARY TABLE concat_inputs(i INT,v VARCHAR(255) CHARACTER SET utf8mb4 
     binary = [row(2,None,b'\x00\x83'),row(1,None,b'\xff\x00'),row(3,None,None)]
     check('binary',binary,6,b'\xff\x00\xff\x00\x00\x83')
     execute('binary',binary,5,error=True)
+    check('literal-order',[row(1,'a'),row(2,'a')],4,b'a,a')
     verify_bound_order(client, sql['bound-order'], env)
     print(f'{family} verified ordered text/binary concatenation, DISTINCT, FILTER, UTF-8 byte budgets and materialization.')
 
