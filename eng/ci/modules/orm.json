@@ -48,7 +48,9 @@
   "orm-relational": {
     "sources": ["src/Orm/Language/Relational/"],
     "tests": ["tests/Orm/Relational/"],
-    "depends": ["orm-query", "orm-expressions"]
+    "depends": ["orm-query", "orm-expressions"],
+    "run": ["python3", "tests/Orm/Relational/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-language-expansion": {
     "sources": ["src/Orm/Language/Catalog/", "src/Orm/Language/Extended/"],
