@@ -414,6 +414,23 @@ class OrmImpactTests(unittest.TestCase):
                 file.write_text(json.dumps(family))
                 suites = {a for a in actions(self.plan(path)) if a.startswith("orm.language.tables.")}
                 self.assertEqual(suites, {"orm.language.tables." + family for family in ("mysql", "mariadb", "postgres")} if expected else set())
+
+    def test_only_postgres_atomic_ddl_and_constraint_owners_select_their_service(self):
+        for family, operation, physical in (
+            ("D01", "d01.create-table-element-list.table-elements", True),
+            ("D08", "public.d08.comment.constraint", True),
+            ("D01", "d01.entry.truncate", False),
+        ):
+            with self.subTest(operation=operation):
+                self.setUp()
+                path = f"src/Orm/Language/Catalog/operations/{family}.json"
+                target = self.repo / path
+                document = json.loads(target.read_text())
+                row = next(row for row in document["Operations"] if row["OperationId"] == operation)
+                row["NullRule"] += " changed"
+                target.write_text(json.dumps(document))
+                self.assertEqual("orm.language.ddl.postgres" in actions(self.plan(path)), physical)
+
     def test_only_physically_replayed_atom_declarations_select_servers(self):
         path = "src/Orm/Language/Catalog/operations/A01.json"
         target = self.repo / path

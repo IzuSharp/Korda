@@ -82,6 +82,14 @@ def records(document):
     return {(row["OperationId"], row["AvailabilityId"]): row for row in document["Entries"]}
 
 
+POSTGRES_DDL_RULES = {
+    "d01.alter-table-change.set", "d01.alter-table.change", "d01.alter-table.change-column",
+    "d01.alter-table.change-column-if-exists", "d01.alter-table.change-if-exists",
+    "d01.create-table-comment.comment", "d01.create-table-element-list.index", "d01.create-table-element-list.indexes",
+    "d01.create-table-element-list.table-elements", "public.d08.comment.constraint",
+}
+
+
 def profile_suites(path, entries, old_entries):
     engine = {"mysql-8.4": "mysql", "mariadb-11.8": "mariadb", "postgresql-18": "postgres"}.get(PurePosixPath(path).stem)
     mysql = engine == "mysql"
@@ -101,13 +109,9 @@ def profile_suites(path, entries, old_entries):
     if engine and any(op == "relation.values" and key in {"int16", "int32", "integral"}
                              for op, key in changed):
         suites.add("tables." + engine)
-    if engine == "postgres" and any(
-        operation.startswith(("d01.alter-table.change", "d01.alter-table-change.set", "d01.create-table-comment",
-                              "d01.create-table-element-list.index")) or operation == "public.d08.comment.constraint"
-        for operation, _ in changed
-    ):
-        suites.add("ddl.postgres")
     remaining = {operation for operation, _ in changed}
+    if engine == "postgres" and remaining.intersection(POSTGRES_DDL_RULES):
+        suites.add("ddl.postgres")
     if engine and remaining.intersection(ATOM_DECLARATIONS):
         suites.add("atoms." + engine)
     for tree in (entries, old_entries):
@@ -125,14 +129,15 @@ def profile_suites(path, entries, old_entries):
     return shared if remaining else suites
 
 
-def values_changed(path, entries, old_entries):
-    if not old_entries or path not in old_entries or path not in entries:
-        return True
-    def values(tree):
-        family = blob(tree[path])
-        return ([r for r in family["Operations"] if r["OperationId"] == "relation.values"],
-                [r for r in family["Signatures"] if r["OperationId"] == "relation.values"])
-    return values(entries) != values(old_entries)
+def selected_operations_changed(path, entries, old_entries, operations):
+    def selected(tree):
+        entry = tree and tree.get(path)
+        if not entry:
+            return []
+        family = blob(entry)
+        return [row for key in ("Operations", "Signatures") for row in family[key]
+                if row.get("OperationId") in operations]
+    return selected(entries) != selected(old_entries)
 
 
 def family_suites(families):
@@ -163,18 +168,14 @@ def select(paths, entries, old_entries):
             if named:
                 suites = {named}
         elif path.startswith(CATALOG + "operations/"):
-            suites = {"api"} | family_suites({PurePosixPath(path).stem})
-            if PurePosixPath(path).stem == "Q03" and values_changed(path, entries, old_entries):
+            family = PurePosixPath(path).stem
+            suites = {"api"} | family_suites({family})
+            if family == "Q03" and selected_operations_changed(path, entries, old_entries, {"relation.values"}):
                 suites.update(TABLE_SERVERS)
-            if path == CATALOG + "operations/A01.json":
-                def declarations(tree):
-                    entry = tree and tree.get(path)
-                    if entry:
-                        return [r for key in ("Operations", "Signatures") for r in blob(entry)[key]
-                                if r.get("OperationId") in ATOM_DECLARATIONS]
-                    return []
-                if declarations(entries) != declarations(old_entries):
-                    suites.update(ATOM_SERVERS)
+            if family == "A01" and selected_operations_changed(path, entries, old_entries, ATOM_DECLARATIONS):
+                suites.update(ATOM_SERVERS)
+            if family in {"D01", "D08"} and selected_operations_changed(path, entries, old_entries, POSTGRES_DDL_RULES):
+                suites.add("ddl.postgres")
         elif path.startswith(CATALOG + "profiles/"):
             suites = profile_suites(path, entries, old_entries)
         elif path == CATALOG + "catalog.json" and old_entries and path in old_entries and path in entries:
