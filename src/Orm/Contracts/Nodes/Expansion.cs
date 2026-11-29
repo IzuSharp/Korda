@@ -25,7 +25,12 @@ internal enum GroupingKind { Empty, Rollup, Cube, GroupingSets }
 internal enum SeekDirection { Before, After }
 internal enum ComparisonSource { Query, Array }
 internal enum PatternQuantifier { One, Any, All }
-internal enum PredicateOperation { Xor, IsDocument, IsJson, BinaryLike, BinaryNotLike, Like, NotLike, Similar, Overlaps, RowIsDistinctFrom, RowIsNotDistinctFrom }
+internal enum PredicateOperation
+{
+    Xor, IsDocument, IsJson, BinaryLike, BinaryNotLike, Like, NotLike, Similar, Overlaps,
+    RowIsDistinctFrom, RowIsNotDistinctFrom, LikeIgnoreCase, Regex, Contains, StartsWith, EndsWith,
+    ContainsIgnoreCase, StartsWithIgnoreCase, EndsWithIgnoreCase, EqualIgnoreCase, BetweenSymmetric, NotSimilar, InFields
+}
 internal enum RelationJoinConstraint { On, Using, Key }
 internal enum RelationSampleMethod { Bernoulli, System }
 internal enum RelationSampleUnit { Rows, Percent }
@@ -33,7 +38,7 @@ internal enum TableFunctionKind { Named, GenerateSeries, Unnest, JsonEach, JsonT
 internal enum DocumentNullPolicy { Default, Null, Absent }
 internal enum DocumentOnOutcome { Default, Null, Error, EmptyArray, EmptyObject, Value }
 internal enum JsonWrapper { Default, Without, Conditional, Unconditional }
-internal enum XmlConstruction { Document, Content, Element, Attributes, Forest, Pi, Serialize }
+internal enum XmlConstruction { Document, Content, Element, Attributes, Forest, Pi, Serialize, SerializeDocument, SerializeContent, Query, Exists }
 internal enum XmlPassing { Default, ByValue, ByReference }
 internal enum SequenceAction { Current, Next }
 
@@ -41,6 +46,8 @@ internal sealed record AggregateCallNode(AggregateId Operation, ImmutableArray<S
     bool Distinct, SqlNode? Filter, ImmutableArray<SortNode> WithinGroup,
     SqlTypeDescriptor ResultType, string? ConversionId) : SqlNode(NodeKind.AggregateCall)
 {
+    internal DocumentNullPolicy DocumentNulls { get; init; }
+    internal SqlTypeDescriptor? Returning { get; init; }
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
     public ImmutableArray<SortNode> WithinGroup { get; init => field = Frozen.Copy(value); } = Frozen.Copy(WithinGroup);
 }
@@ -52,6 +59,8 @@ internal sealed record NamedFunctionNode(SqlName Name, FunctionCategory Category
     ImmutableArray<SqlNode> Arguments, SqlVolatility Volatility, string CapabilityId)
     : SqlNode(NodeKind.NamedFunction)
 {
+    // DISTINCT applies to a declared aggregate call as a whole, including multi-column input.
+    internal bool Distinct { get; init; }
     public ImmutableArray<SqlTypeDescriptor> ParameterTypes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(ParameterTypes);
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
 }
@@ -101,7 +110,10 @@ internal sealed record RelationDecorationNode(SqlNode Source, ResultShape Shape,
 }
 internal readonly record struct SqlVariableId(int Value);
 internal sealed record SqlVariable(SqlVariableId Id, string Name, SqlTypeDescriptor Type);
-internal sealed record SqlVariableNode(SqlVariableId Id, SqlTypeDescriptor Type) : SqlNode(NodeKind.SqlVariable);
+internal sealed record SqlVariableNode(SqlVariableId Id, SqlTypeDescriptor Type) : SqlNode(NodeKind.SqlVariable)
+{
+    internal string? DeclaredName { get; init; }
+}
 internal sealed record SQLLambdaNode(ImmutableArray<SqlVariable> Parameters, SqlNode Body,
     ImmutableArray<SlotId> CapturedSlots, SqlTypeDescriptor ResultType) : SqlNode(NodeKind.SQLLambda)
 {
@@ -115,6 +127,7 @@ internal sealed record JsonConstructionNode(FunctionId Operation, ImmutableArray
     ImmutableArray<SqlNode> Arguments, DocumentNullPolicy NullPolicy, SqlTypeDescriptor ResultType,
     JsonWrapper Wrapper, DocumentOutcome OnEmpty, DocumentOutcome OnError) : SqlNode(NodeKind.JsonConstruction)
 {
+    internal SqlTypeDescriptor? Returning { get; init; }
     /// <summary>The logical result members in projection order.</summary>
     public ImmutableArray<DocumentMemberNode> Members { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Members);
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);

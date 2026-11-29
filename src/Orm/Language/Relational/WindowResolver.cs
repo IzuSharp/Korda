@@ -1,3 +1,5 @@
+// Independent SQL semantics informed by jOOQ 3.21.10 (Apache-2.0),
+// WindowDefinitionImpl.accept and SelectQueryImpl.NO_SUPPORT_WINDOW_CLAUSE at 3c58109e7ab69772de75e640852935ee7e284177.
 using System.Collections.Immutable;
 
 namespace Korda.Orm;
@@ -74,14 +76,15 @@ internal static partial class QueryValidator
             }
             if (node is WindowCallNode call)
             {
-                if (call.WindowName is not null) resolver.Resolve(call.WindowName);
-                if (call.InlineWindow is not null) resolver.Resolve(call.InlineWindow);
+                if ((call.WindowName is null) == (call.InlineWindow is null))
+                    throw SqlSemanticBuilder.InvalidWindow("A window call requires one named or inline OVER clause.");
+                var window = call.InlineWindow is { } inline ? resolver.Resolve(inline) : resolver.Resolve(call.WindowName!);
+                SqlSemanticBuilder.ValidateWindowApplication(call.Function, window);
                 foreach (var arg in QueryExpressions.Children(call.Function)) Inspect(arg);
                 foreach (var extra in QueryExpressions.Children(call).Skip(1)) Inspect(extra);
                 return;
             }
-            if (node is FunctionNode { Function: FunctionId.RowNumber or FunctionId.Rank or FunctionId.DenseRank } ||
-                node is NamedFunctionNode { Category: FunctionCategory.Window })
+            if (SqlSemanticBuilder.RequiresWindow(node))
                 throw SqlSemanticBuilder.InvalidWindow("A window function requires OVER.");
             foreach (var child in QueryExpressions.Children(node))
                 Inspect(child);

@@ -13,12 +13,26 @@ internal readonly record struct ExpressionEffects(SqlVolatility Volatility, bool
 
 internal static partial class SqlSemanticBuilder
 {
+    static partial void ClassifyScalarFunction(FunctionId function, ref (SqlVolatility Volatility, bool MayRaise)? effects);
+    static partial void ClassifyAggregateFunction(FunctionId function, ref FunctionCategory? category, ref ExpressionEffects? effects);
+
+    private static (FunctionCategory? Category, ExpressionEffects Effects) RegisteredFunction(FunctionId id)
+    {
+        (SqlVolatility Volatility, bool MayRaise)? scalar = null;
+        ClassifyScalarFunction(id, ref scalar);
+        if (scalar is { } known) return (FunctionCategory.Scalar, new(known.Volatility, known.MayRaise));
+        FunctionCategory? category = null;
+        ExpressionEffects? effects = null;
+        ClassifyAggregateFunction(id, ref category, ref effects);
+        return (category, effects ?? new(SqlVolatility.Unknown, true));
+    }
+
     internal static FunctionCategory BuiltInContext(FunctionId function) => function switch
     {
         FunctionId.Count or FunctionId.Sum or FunctionId.Avg or FunctionId.Min or FunctionId.Max => FunctionCategory.Aggregate,
         FunctionId.RowNumber or FunctionId.DenseRank or FunctionId.Rank => FunctionCategory.Window,
-        FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Concat or FunctionId.Lower or FunctionId.Upper or FunctionId.Length => FunctionCategory.Scalar,
-        _ => throw UnsupportedType("Function.Context")
+        FunctionId.FieldPosition or FunctionId.Greatest or FunctionId.Least or FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Concat or FunctionId.Lower or FunctionId.Upper or FunctionId.Length => FunctionCategory.Scalar,
+        _ => RegisteredFunction(function).Category ?? throw UnsupportedType("Function.Context")
     };
 
     internal static ExpressionEffects Effects(SqlNode node)
@@ -42,9 +56,10 @@ internal static partial class SqlSemanticBuilder
             CastNode n => Effects(n.Value).With(new(SqlVolatility.Immutable, true)),
             ArithmeticNode n => Effects(n.Left).With(n.Right is null ? pure : Effects(n.Right)).With(new(SqlVolatility.Immutable, true)),
             CaseNode n => CaseEffects(n),
-            FunctionNode n when n.Function is FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length =>
+            FunctionNode n when n.Function is FunctionId.FieldPosition or FunctionId.Greatest or FunctionId.Least or FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length =>
                 Children(n.Arguments, pure),
             FunctionNode n when n.Function is FunctionId.Rand or FunctionId.Uuid => Children(n.Arguments, new(SqlVolatility.Volatile, false)),
+            FunctionNode n => Children(n.Arguments, RegisteredFunction(n.Function).Effects),
             NamedFunctionNode n => Children(n.Arguments, new(n.Volatility, true)),
             SequenceValueNode n => new(n.Volatility, true),
             _ => new(SqlVolatility.Unknown, true)

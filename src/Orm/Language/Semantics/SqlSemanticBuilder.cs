@@ -152,7 +152,7 @@ internal static partial class SqlSemanticBuilder
         TableNode target, ImmutableArray<AssignmentNode> assignments, ImmutableArray<SqlNode> @from,
         SqlNode? @where, bool allowAllRows, ReturningProjectionNode? returning,
         ImmutableArray<CteDefinitionNode> ctes) =>
-        new(target, assignments, @from, @where, allowAllRows, returning, ctes);
+        new(target, ImmutableArray<UpdateAssignment>.CastUp(assignments), @from, @where, allowAllRows, returning, ctes);
 }
 
 // Generated catalogue entries carry this metadata next to their strongly typed factory.

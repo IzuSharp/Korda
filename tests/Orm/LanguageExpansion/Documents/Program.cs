@@ -1,0 +1,116 @@
+using System.Collections.Immutable;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Korda.Orm;
+using Korda.Orm.Compilation;
+
+if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
+var pg = new SqlProfile(DatabaseFamily.PostgreSql, new(18,0), new(19,0), PlaceholderStyle.Numbered, ImmutableDictionary<string,string>.Empty);
+var sqlite = pg with { Family = DatabaseFamily.Sqlite };
+var write = new TestWriter(pg);
+var field = Sql.Literal(1, SqlTypes.Int32);
+var declared = new SqlFunctionSignature<int>(new(["typed schema", "measure"]), SqlTypes.Int32, "fixture.measure",
+    RoutineVolatility.StablePerStatement, SqlTypes.Int32.Descriptor);
+var native = new DialectCapabilitySet("source", "rules", pg,
+    [new("function.aggregate-distinct", "fixture.measure", SqlCapabilityState.Native, [], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+     new("function.scalar", "fixture.measure", SqlCapabilityState.Native, [], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any)]);
+var udf = Sql.Function(declared, field);
+NamedFunctionWriter.Write((NamedFunctionNode)udf.Node, native, write);
+Check(write.Take() == "\"typed schema\".\"measure\"(1)", "quoted scalar function SQL");
+var distinct = Sql.AggregateDistinct(declared, field);
+QueryValidator.Validate(Sql.Select(distinct).Node);
+NamedFunctionWriter.Write((NamedFunctionNode)distinct.Node, native, write);
+Check(write.Take() == "\"typed schema\".\"measure\"(DISTINCT 1)", "native DISTINCT aggregate SQL");
+Reject("KORM-TYPE-003", () => Sql.Function(declared, Sql.Literal("1", SqlTypes.Text)));
+Reject("KORM-DIALECT-001", () => NamedFunctionWriter.Write((NamedFunctionNode)udf.Node, new DialectCapabilitySet("source", "rules", pg, []), write));
+
+var array = Sql.ArrayType(SqlTypes.Int32);
+var empty = Sql.Array(array);
+ArrayFunctionWriter.Write((FunctionNode)empty.Node, write);
+Check(write.Take() == "ARRAY[]::integer[]", "typed empty array SQL");
+var source = Sql.Array(array, field, Sql.Literal(2, SqlTypes.Int32));
+ArrayFunctionWriter.Write((FunctionNode)source.Node, write);
+Check(write.Take() == "ARRAY[1, 2]", "constructor child order");
+Reject("KORM-DIALECT-001", () => ArrayFunctionWriter.Write((FunctionNode)source.Node, new TestWriter(sqlite)));
+var captured = CompiledSqlValues.FromCaptured(ParameterCapture.Capture(SqlTypes.Int32, 2));
+int executions = 0;
+var mapper = Sql.Lambda("element", SqlTypes.Int32, x =>
+{
+    executions++;
+    return x.Add(captured);
+});
+Check(executions == 1 && mapper.Node.Parameters[0].Name == "element" &&
+    mapper.Node.CapturedSlots.SequenceEqual([((ParameterNode)captured.Node).Slot]), "lambda argument and captures");
+var mappedType = Sql.ArrayType(SqlTypes.Int64);
+var map = Sql.ArrayMap(array, source, mappedType, mapper);
+QueryValidator.Validate(Sql.Select(map).Node);
+var lowered = ArrayLambdaLowering.Lower((FunctionNode)map.Node, new ExpansionNames(map.Node), pg);
+QueryValidator.Validate(Sql.Select(new Field<SqlArray<long>>(mappedType.Type, lowered, map.Captured)).Node);
+var nodes = Descendants(lowered).ToArray();
+Check(!nodes.Any(n => n is SqlVariableNode or SQLLambdaNode) &&
+    nodes.OfType<TableFunctionNode>().Single().WithOrdinality &&
+    nodes.OfType<SelectNode>().Single(n => !n.OrderBy.IsEmpty).OrderBy.Length == 1 &&
+    nodes.Count(n => ReferenceEquals(n, source.Node)) == 1, "ordered one-source map lowering");
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(mapper.Argument).Node));
+var other = Sql.Variable("element", SqlTypes.Int32);
+Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(
+    Sql.ArrayMap(array, source, mappedType, Sql.Lambda(other, mapper.Argument.Add(1)))).Node));
+foreach (var operation in new[] { Sql.ArrayAnyMatch(array, source, Sql.Lambda(other, other.Gt(0))),
+    Sql.ArrayAllMatch(array, source, Sql.Lambda(other, other.Gt(0))), Sql.ArrayNoneMatch(array, source, Sql.Lambda(other, other.Gt(0))) })
+{
+    var result = ArrayLambdaLowering.Lower((FunctionNode)operation.Node, new ExpansionNames(operation.Node), pg);
+    Check(Descendants(result).OfType<ExistsNode>().Count() == 1, "matching uses one quantified input");
+}
+DocumentCases.Run(args[0], pg, sqlite);
+Console.WriteLine("Native declared routine, SQL array and lexical lambda checks passed.");
+
+static IEnumerable<SqlNode> Descendants(SqlNode node)
+{
+    yield return node;
+    foreach (var child in QueryExpressions.Children(node))
+        foreach (var item in Descendants(child)) yield return item;
+}
+
+static void Check(bool value, string message)
+{
+    if (!value) throw new InvalidOperationException(message);
+}
+
+static void Reject(string code, Action action)
+{
+    try { action(); }
+    catch (KordaOrmException e) when (e.Code == code) { return; }
+    throw new InvalidOperationException("Expected " + code);
+}
+
+internal sealed class TestWriter(SqlProfile profile) : ISqlWriter
+{
+    private readonly StringBuilder text = new();
+    public SqlProfile Profile => profile;
+    public void Write(string sql) => text.Append(sql);
+    public string Quote(SqlName name) => string.Join('.', name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
+    public void Visit(SqlNode node, int parentPrecedence)
+    {
+        switch (node)
+        {
+            case LiteralNode { Value: TypedLiteral.IntegerValue number }: text.Append(number.Value); break;
+            case LiteralNode { Value: TypedLiteral.TextValue str }: text.Append("'").Append(str.Value.Replace("'", "''")).Append("'"); break;
+            case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); break;
+            case ColumnNode column: Write(Quote(column.Name)); break;
+            case TruthNode truth: Write(truth.Value switch { true => "TRUE", false => "FALSE", _ => "NULL" }); break;
+            case NotNode negated: Write("(NOT "); Visit(negated.Expression, 0); Write(")"); break;
+            case JsonConstructionNode json: JsonFunctionWriter.Write(json, this); break;
+            case XmlConstructionNode xml: XmlFunctionWriter.Write(xml, this); break;
+            case AggregateCallNode aggregate: DocumentAggregateWriter.Write(aggregate, this); break;
+            case PredicateNode predicate: DocumentPredicateWriter.Write(predicate, this); break;
+            case FunctionNode { Function: FunctionId.Xmlcomment or FunctionId.Xmlconcat } function: XmlFunctionWriter.Write(function, this); break;
+            case FunctionNode function: ArrayFunctionWriter.Write(function, this); break;
+            default: throw new InvalidOperationException("Unexpected child " + node.Kind);
+        }
+    }
+    public void VisitCore(SqlNode node, int parentPrecedence) => Visit(node, parentPrecedence);
+    public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+        => throw new InvalidOperationException("Unexpected parameter.");
+    internal string Render(SqlNode node) { Visit(node, 0); return Take(); }
+    internal string Take() { var result = text.ToString(); text.Clear(); return result; }
+}

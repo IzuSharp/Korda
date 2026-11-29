@@ -1,15 +1,949 @@
 {
   "FormatVersion": 1,
   "FamilyId": "E14",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "document.is-document",
+      "FamilyId": "E14",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "document"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "A NULL source yields SQL UNKNOWN. Negation retains UNKNOWN.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.Sql.DocumentPredicate",
+      "Renderer": "Korda.Orm.DocumentPredicateWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.input"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.Field.isDocument",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "IsDocument",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.is-not-document",
+      "FamilyId": "E14",
+      "NodeKind": "Predicate",
+      "OrderedChildRoles": [
+        "document"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "A NULL source yields SQL UNKNOWN. Negation retains UNKNOWN.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.Sql.DocumentPredicate",
+      "Renderer": "Korda.Orm.DocumentPredicateWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.input"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.Field.isNotDocument",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "IsNotDocument",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-agg",
+      "FamilyId": "E14",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "arguments",
+        "order",
+        "filter",
+        "document-options"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve key/value, DISTINCT, ORDER, FILTER and NULL/ABSENT roles; empty aggregate returns SQL NULL.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.DocumentAggregateWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlagg",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlAgg",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-aggregate-order",
+      "FamilyId": "E14",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "arguments",
+        "order",
+        "filter",
+        "document-options"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve key/value, DISTINCT, ORDER, FILTER and NULL/ABSENT roles; empty aggregate returns SQL NULL.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.AggregateCall",
+      "Renderer": "Korda.Orm.DocumentAggregateWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.XMLAggOrderByStep.orderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-attributes",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "name",
+        "attributes",
+        "content",
+        "passing"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve XML document versus content, SQL NULL and independently declared passing and source roles.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.xml-type"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlattributes",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlAttributes",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlXmlAttributes"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-comment",
+      "FamilyId": "E14",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "name",
+        "attributes",
+        "content",
+        "passing"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve XML document versus content, SQL NULL and independently declared passing and source roles.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Function",
+      "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.xml-type"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlcomment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlComment",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "text",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-concat",
+      "FamilyId": "E14",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "name",
+        "attributes",
+        "content",
+        "passing"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve XML document versus content, SQL NULL and independently declared passing and source roles.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Function",
+      "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.xml-type"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlconcat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlConcat",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.Field`1<!!0>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-element",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "name",
+        "attributes",
+        "content",
+        "passing"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve XML document versus content, SQL NULL and independently declared passing and source roles.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.xml-type"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlelement",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlElement",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "content",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlElement",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "attributes",
+              "Type": "Korda.Orm.SqlXmlAttributes",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "content",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-exists",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "name",
+        "attributes",
+        "content",
+        "passing"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve XML document versus content, SQL NULL and independently declared passing and source roles.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.xml-type"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlexists",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlExists",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "path",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "document",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "mode",
+              "Type": "Korda.Orm.XmlPassingMode",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-forest",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "name",
+        "attributes",
+        "content",
+        "passing"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve XML document versus content, SQL NULL and independently declared passing and source roles.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.xml-type"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlforest",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlForest",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-parse-content",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "name",
+        "attributes",
+        "content",
+        "passing"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve XML document versus content, SQL NULL and independently declared passing and source roles.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.xml-type"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlparseContent",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlParseContent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "text",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-parse-document",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "name",
+        "attributes",
+        "content",
+        "passing"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve XML document versus content, SQL NULL and independently declared passing and source roles.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.xml-type"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlparseDocument",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlParseDocument",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "text",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-pi",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "name",
+        "attributes",
+        "content",
+        "passing"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve XML document versus content, SQL NULL and independently declared passing and source roles.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.xml-type"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlpi",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlPi",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "content",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-query",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "name",
+        "attributes",
+        "content",
+        "passing"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve XML document versus content, SQL NULL and independently declared passing and source roles.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.xml-type"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlquery",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlQuery",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "path",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "document",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "mode",
+              "Type": "Korda.Orm.XmlPassingMode",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-serialize-content",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "name",
+        "attributes",
+        "content",
+        "passing"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve XML document versus content, SQL NULL and independently declared passing and source roles.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.xml-type"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlserializeContent",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlSerializeContent",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    },
+    {
+      "OperationId": "document.xml-serialize-document",
+      "FamilyId": "E14",
+      "NodeKind": "XmlConstruction",
+      "OrderedChildRoles": [
+        "name",
+        "attributes",
+        "content",
+        "passing"
+      ],
+      "BuilderTransition": "Typed constructor and immutable expression.",
+      "TypeRule": "Preserve XML document versus content, SQL NULL and independently declared passing and source roles.",
+      "NullRule": "Retain the result SQL descriptor and each input nullability.",
+      "ConversionRule": "Preserve the declared result type and explicit conversion options.",
+      "ScopeRule": "Operand references must be visible at their lexical use; SQL lambda variables are bound by identity.",
+      "ResultShapeRule": "One typed expression or an intermediate constructor member.",
+      "SemanticConstructor": "Korda.Orm.Sql.XmlExpression",
+      "Renderer": "Korda.Orm.XmlFunctionWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "document.xml-type"
+      ],
+      "ValuePolicy": "Capture each CLR value with its SQL type at the source call; preserve ordered SQL children, explicit parameters and volatility.",
+      "Upstream": "org.jooq.impl.DSL.xmlserializeDocument",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlSerializeDocument",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Documents/verify.py"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.Field.isDocument.bffe776221cf684fa3c28136",
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition isDocument()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.is-document",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "IsDocument",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -17,8 +951,25 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "Condition isNotDocument()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.is-not-document",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "IsNotDocument",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -89,7 +1040,7 @@
       "DeclaringType": "org.jooq.XMLAggOrderByStep",
       "File": "jOOQ/src/main/java/org/jooq/XMLAggOrderByStep.java",
       "Signature": "AggregateFilterStep<T> orderBy(Collection<? extends OrderField<?>> fields)",
-      "OperationId": null,
+      "OperationId": "document.xml-aggregate-order",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -98,8 +1049,78 @@
       "DeclaringType": "org.jooq.XMLAggOrderByStep",
       "File": "jOOQ/src/main/java/org/jooq/XMLAggOrderByStep.java",
       "Signature": "AggregateFilterStep<T> orderBy(OrderField<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-aggregate-order",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -206,8 +1227,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "XMLAggOrderByStep<XML> xmlagg(Field<XML> field)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-agg",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlAgg",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -215,8 +1260,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "XMLAttributes xmlattributes(Field<?>... attributes)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-attributes",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlAttributes",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlXmlAttributes"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -224,7 +1286,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "XMLAttributes xmlattributes(Collection<? extends Field<?>> attributes)",
-      "OperationId": null,
+      "OperationId": "document.xml-attributes",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -233,8 +1295,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlcomment(Field<String> comment)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-comment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlComment",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "text",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -242,7 +1328,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlcomment(String comment)",
-      "OperationId": null,
+      "OperationId": "document.xml-comment",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -251,8 +1337,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlconcat(Field<?>... args)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-concat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlConcat",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.Field`1<!!0>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -260,7 +1370,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlconcat(Collection<? extends Field<?>> args)",
-      "OperationId": null,
+      "OperationId": "document.xml-concat",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -269,7 +1379,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlelement(Name name, Collection<? extends Field<?>> content)",
-      "OperationId": null,
+      "OperationId": "document.xml-element",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -278,7 +1388,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlelement(String name, Collection<? extends Field<?>> content)",
-      "OperationId": null,
+      "OperationId": "document.xml-element",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -287,8 +1397,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlelement(Name name, Field<?>... content)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-element",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlElement",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "content",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -296,8 +1437,46 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlelement(Name name, XMLAttributes attributes, Field<?>... content)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-element",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlElement",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "attributes",
+              "Type": "Korda.Orm.SqlXmlAttributes",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "content",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -305,7 +1484,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlelement(String name, XMLAttributes attributes, Collection<? extends Field<?>> content)",
-      "OperationId": null,
+      "OperationId": "document.xml-element",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -314,7 +1493,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlelement(Name name, XMLAttributes attributes, Collection<? extends Field<?>> content)",
-      "OperationId": null,
+      "OperationId": "document.xml-element",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -323,7 +1502,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlelement(String name, Field<?>... content)",
-      "OperationId": null,
+      "OperationId": "document.xml-element",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -332,7 +1511,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlelement(String name, XMLAttributes attributes, Field<?>... content)",
-      "OperationId": null,
+      "OperationId": "document.xml-element",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -341,7 +1520,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "XMLExistsPassingStep xmlexists(String xpath)",
-      "OperationId": null,
+      "OperationId": "document.xml-exists",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -350,7 +1529,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "XMLExistsPassingStep xmlexists(Field<String> xpath)",
-      "OperationId": null,
+      "OperationId": "document.xml-exists",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -359,7 +1538,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlforest(Collection<? extends Field<?>> fields)",
-      "OperationId": null,
+      "OperationId": "document.xml-forest",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -368,8 +1547,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlforest(Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-forest",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlForest",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -377,8 +1580,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlparseContent(Field<String> content)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-parse-content",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlParseContent",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "text",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -386,7 +1613,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlparseContent(String content)",
-      "OperationId": null,
+      "OperationId": "document.xml-parse-content",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -395,8 +1622,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlparseDocument(Field<String> content)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-parse-document",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlParseDocument",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "text",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -404,7 +1655,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlparseDocument(String content)",
-      "OperationId": null,
+      "OperationId": "document.xml-parse-document",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -413,7 +1664,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlpi(String target)",
-      "OperationId": null,
+      "OperationId": "document.xml-pi",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -422,8 +1673,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlpi(Name target)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-pi",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlPi",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "content",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -431,7 +1713,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlpi(String target, Field<?> content)",
-      "OperationId": null,
+      "OperationId": "document.xml-pi",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -440,8 +1722,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<XML> xmlpi(Name target, Field<?> content)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-pi",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlPi",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "xmlType",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "content",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -449,7 +1762,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "XMLQueryPassingStep xmlquery(Field<String> xpath)",
-      "OperationId": null,
+      "OperationId": "document.xml-query",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -458,7 +1771,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "XMLQueryPassingStep xmlquery(String xpath)",
-      "OperationId": null,
+      "OperationId": "document.xml-query",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -467,7 +1780,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> xmlserializeContent(XML value, DataType<T> type)",
-      "OperationId": null,
+      "OperationId": "document.xml-serialize-content",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     },
@@ -476,8 +1789,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> xmlserializeContent(Field<XML> value, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-serialize-content",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlSerializeContent",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -485,8 +1822,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> xmlserializeDocument(Field<XML> value, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "document.xml-serialize-document",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "XmlSerializeDocument",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlType`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -494,7 +1855,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> xmlserializeDocument(XML value, DataType<T> type)",
-      "OperationId": null,
+      "OperationId": "document.xml-serialize-document",
       "CSharpMethods": [],
       "Disposition": "required-planned"
     }

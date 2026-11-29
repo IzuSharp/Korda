@@ -1,7 +1,469 @@
 {
   "FormatVersion": 1,
   "FamilyId": "Q03",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "relation.generate-series",
+      "FamilyId": "Q03",
+      "NodeKind": "TableFunction",
+      "OrderedChildRoles": [
+        "start",
+        "stop",
+        "optional-step"
+      ],
+      "BuilderTransition": "typed function operands → scoped table with declared columns",
+      "TypeRule": "Emit an inclusive typed SQL integer series, honoring step direction, empty input ranges, and zero-step diagnostics.",
+      "NullRule": "Emit an inclusive typed SQL integer series, honoring step direction, empty input ranges, and zero-step diagnostics.",
+      "ConversionRule": "The SQL array element or builtin series result determines the output descriptor.",
+      "ScopeRule": "Table functions bind a fresh relation identity; sibling references require a lateral join or decorated function.",
+      "ResultShapeRule": "Statically named columns, optionally followed by the non-null ordinal.",
+      "SemanticConstructor": "Korda.Orm.Sql.Series",
+      "Renderer": "Korda.Orm.TableFunctionWriter.TryWrite",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "table-function.shape",
+        "scope.lexical"
+      ],
+      "ValuePolicy": "Snapshot integer/array inputs once; identifiers and output descriptors are structural.",
+      "Upstream": "org.jooq.impl.GenerateSeries",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
+      "Fixtures": [
+        "TABLE-FUNCTION-BOUND",
+        "TABLE-FUNCTION-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "relation.unnest",
+      "FamilyId": "Q03",
+      "NodeKind": "TableFunction",
+      "OrderedChildRoles": [
+        "array"
+      ],
+      "BuilderTransition": "typed function operands → scoped table with declared columns",
+      "TypeRule": "Unnest one SQL array in storage order with its original element descriptor and nullability.",
+      "NullRule": "Unnest one SQL array in storage order with its original element descriptor and nullability.",
+      "ConversionRule": "The SQL array element or builtin series result determines the output descriptor.",
+      "ScopeRule": "Table functions bind a fresh relation identity; sibling references require a lateral join or decorated function.",
+      "ResultShapeRule": "Statically named columns, optionally followed by the non-null ordinal.",
+      "SemanticConstructor": "Korda.Orm.Sql.Unnest",
+      "Renderer": "Korda.Orm.TableFunctionWriter.TryWrite",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "table-function.shape",
+        "scope.lexical"
+      ],
+      "ValuePolicy": "Snapshot integer/array inputs once; identifiers and output descriptors are structural.",
+      "Upstream": "org.jooq.impl.ArrayTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "array",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
+      "Fixtures": [
+        "TABLE-FUNCTION-BOUND",
+        "TABLE-FUNCTION-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "relation.with-ordinality",
+      "FamilyId": "Q03",
+      "NodeKind": "TableFunction",
+      "OrderedChildRoles": [
+        "table-function",
+        "ordinality-column"
+      ],
+      "BuilderTransition": "typed function operands → scoped table with declared columns",
+      "TypeRule": "Append a non-null Int64 one-based ordinal from the function emission order.",
+      "NullRule": "Append a non-null Int64 one-based ordinal from the function emission order.",
+      "ConversionRule": "The SQL array element or builtin series result determines the output descriptor.",
+      "ScopeRule": "Table functions bind a fresh relation identity; sibling references require a lateral join or decorated function.",
+      "ResultShapeRule": "Statically named columns, optionally followed by the non-null ordinal.",
+      "SemanticConstructor": "Korda.Orm.TableFunction.WithOrdinality",
+      "Renderer": "Korda.Orm.TableFunctionWriter.TryWrite",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "table-function.shape",
+        "scope.lexical"
+      ],
+      "ValuePolicy": "Snapshot integer/array inputs once; identifiers and output descriptors are structural.",
+      "Upstream": "org.jooq.impl.WithOrdinalityTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunction",
+          "MethodName": "WithOrdinality",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
+      "Fixtures": [
+        "TABLE-FUNCTION-BOUND",
+        "TABLE-FUNCTION-SCOPE"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.Table.as.1342bf1f66919be6bdf69ba5",
@@ -377,8 +839,25 @@
       "DeclaringType": "org.jooq.Table",
       "File": "jOOQ/src/main/java/org/jooq/Table.java",
       "Signature": "Table<Record> withOrdinality()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.with-ordinality",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.TableFunction",
+          "MethodName": "WithOrdinality",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "column",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -539,8 +1018,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record1<Integer>> generateSeries(Field<Integer> from, int to)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.generate-series",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -548,8 +1051,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record1<Integer>> generateSeries(int from, int to, Field<Integer> step)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.generate-series",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -557,8 +1091,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record1<Integer>> generateSeries(Field<Integer> from, Field<Integer> to, Field<Integer> step)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.generate-series",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -566,8 +1131,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record1<Integer>> generateSeries(int from, Field<Integer> to)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.generate-series",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -575,8 +1164,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record1<Integer>> generateSeries(Field<Integer> from, int to, Field<Integer> step)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.generate-series",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -584,8 +1204,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record1<Integer>> generateSeries(Field<Integer> from, Field<Integer> to)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.generate-series",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -593,8 +1237,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record1<Integer>> generateSeries(int from, int to, int step)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.generate-series",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -602,8 +1277,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record1<Integer>> generateSeries(Field<Integer> from, Field<Integer> to, int step)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.generate-series",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -611,8 +1317,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record1<Integer>> generateSeries(int from, Field<Integer> to, Field<Integer> step)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.generate-series",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -620,8 +1357,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record1<Integer>> generateSeries(int from, Field<Integer> to, int step)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.generate-series",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -629,8 +1397,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record1<Integer>> generateSeries(int from, int to)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.generate-series",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -638,8 +1430,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record1<Integer>> generateSeries(Field<Integer> from, int to, int step)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "relation.generate-series",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "GenerateSeries",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "end",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "step",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

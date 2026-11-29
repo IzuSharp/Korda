@@ -1,7 +1,118 @@
 {
   "FormatVersion": 1,
   "FamilyId": "Q01",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "query.distinct-on",
+      "Upstream": "impl.SelectQueryImpl.distinctOnEmulation",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "DistinctOn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "keys",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "ArgumentBindings": [
+        "keys",
+        "selectionOrder",
+        "visibleProjection"
+      ],
+      "SemanticConstructor": {
+        "NodeKind": "SELECT",
+        "RecipeId": "select.distinct-on",
+        "ResultRule": "One row per key, preserving the visible projection and final sort/pagination"
+      },
+      "Renderer": {
+        "LoweringRuleId": "distinct-on.row-number"
+      },
+      "ValuePolicy": {
+        "Captures": "existing-slots",
+        "SqlEffects": "derived-from-operands"
+      },
+      "Acceptance": {
+        "Positive": [
+          "LANGX-05"
+        ],
+        "Negative": [
+          "LANGX-05"
+        ]
+      },
+      "Disposition": "required-planned"
+    },
+    {
+      "OperationId": "query.qualify",
+      "Upstream": "impl.SelectQueryImpl.transformQualify (commercial-gated); independent Korda lowering",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "ArgumentBindings": [
+        "input",
+        "condition",
+        "visibleProjection"
+      ],
+      "SemanticConstructor": {
+        "NodeKind": "SELECT",
+        "RecipeId": "select.qualify",
+        "ResultRule": "Apply a nullable condition after windows and before DISTINCT and query tails"
+      },
+      "Renderer": {
+        "LoweringRuleId": "qualify.window-filter"
+      },
+      "ValuePolicy": {
+        "Captures": "existing-slots",
+        "SqlEffects": "derived-from-operands"
+      },
+      "Acceptance": {
+        "Positive": [
+          "LANGX-05"
+        ],
+        "Negative": [
+          "LANGX-05"
+        ]
+      },
+      "Disposition": "required-planned"
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.DSLContext.select.00eb8118da67861eedda71f4",
@@ -1457,8 +1568,32 @@
       "DeclaringType": "org.jooq.SelectQualifyStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectQualifyStep.java",
       "Signature": "SelectQualifyConditionStep<R> qualify(Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1466,8 +1601,32 @@
       "DeclaringType": "org.jooq.SelectQualifyStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectQualifyStep.java",
       "Signature": "SelectQualifyConditionStep<R> qualify(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1475,8 +1634,32 @@
       "DeclaringType": "org.jooq.SelectQualifyStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectQualifyStep.java",
       "Signature": "SelectQualifyConditionStep<R> qualify(Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1484,8 +1667,32 @@
       "DeclaringType": "org.jooq.SelectQualifyStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectQualifyStep.java",
       "Signature": "SelectQualifyConditionStep<R> qualify(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1493,8 +1700,32 @@
       "DeclaringType": "org.jooq.SelectQualifyStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectQualifyStep.java",
       "Signature": "SelectQualifyConditionStep<R> qualify(Field<Boolean> condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1511,8 +1742,32 @@
       "DeclaringType": "org.jooq.SelectQualifyStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectQualifyStep.java",
       "Signature": "SelectQualifyConditionStep<R> qualify(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1520,8 +1775,32 @@
       "DeclaringType": "org.jooq.SelectQualifyStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectQualifyStep.java",
       "Signature": "SelectQualifyConditionStep<R> qualify(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1583,8 +1862,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addDistinctOn(SelectFieldOrAsterisk... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.distinct-on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "DistinctOn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "keys",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1592,8 +1895,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addDistinctOn(Collection<? extends SelectFieldOrAsterisk> fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.distinct-on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "DistinctOn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "keys",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1700,8 +2027,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addQualify(Operator operator, Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1709,8 +2060,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addQualify(Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1718,8 +2093,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addQualify(Operator operator, Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1727,8 +2126,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addQualify(Condition... conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1736,8 +2159,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addQualify(Operator operator, Condition condition)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -1745,8 +2192,32 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addQualify(Collection<? extends Condition> conditions)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "query.qualify",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Qualify",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

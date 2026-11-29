@@ -1,0 +1,81 @@
+namespace Korda.Orm.ScalarTests;
+
+internal static partial class Program
+{
+    private static void VerifyOffsetTimes()
+    {
+        CheckCapture(Sql.OffsetTime("24:00Z"), new SqlOffsetTime(86_400_000_000_000, 0));
+        CheckCapture(Sql.OffsetTime("01:02:03.123456000-00:00:01"), new SqlOffsetTime(3_723_123_456_000, -1));
+        CheckCapture(Sql.OffsetTime("01:02+18:00"), new SqlOffsetTime(3_720_000_000_000, 64_800));
+        CheckCapture(Sql.OffsetTime("00:00-18:00"), new SqlOffsetTime(0, -64_800));
+        CheckCapture(Sql.OffsetTimeNullable((string?)null), null);
+        CheckCapture(Sql.OffsetTimeNullable("00:00Z"), new SqlOffsetTime(0, 0));
+        CheckCapture(Sql.OffsetTime(new SqlOffsetTime(1000, 1)), new SqlOffsetTime(1000, 1));
+        foreach (string invalid in new[] { "", " 00:00Z", "1:00Z", "12:00", "12:00+03", "12:00:00.Z",
+                     "12:00.1Z", "24:00:00.1Z", "12:60Z", "12:00:60Z", "12:00+18:01", "12:00+00:60",
+                     "12:00+00:00:60", "00:00Z ", "00:00:00.0000000001Z", "００:００Z" })
+            Expect("KORM-TYPE-001", () => Sql.OffsetTime(invalid));
+        Expect("KORM-BIND-004", () => Sql.OffsetTime((string)null!));
+        Expect("KORM-BIND-005", () => Sql.OffsetTime("12:00:00.000000001Z"));
+        Expect("KORM-BIND-005", () => Sql.OffsetTime(new SqlOffsetTime(1, 0)));
+
+        var exact = SqlTypes.Define<SqlOffsetTime>(SqlTypes.OffsetTime.Descriptor with { Facets = new(Precision: 9) }, v => v);
+        var literal = Sql.Literal(new SqlOffsetTime(1, -1), exact);
+        var preserved = Sql.OffsetTime(literal);
+        Check(preserved.Type == exact && preserved.Node is FunctionNode f && f.Arguments[0] == literal.Node &&
+            preserved.Captured == literal.Captured, "A timetz field preserves its exact precision, literal and captures.");
+        var other = SqlTypes.Define<SqlOffsetTime>(new SqlTypeDescriptor(new("foreign-clock"), typeof(SqlOffsetTime),
+            SqlNullability.NonNull, new()), v => v);
+        Expect("KORM-TYPE-001", () => Sql.OffsetTime(Table.Define(new SqlName(["x"])).Column("clock", other)));
+        Check(SqlSemanticBuilder.Effects(Sql.CurrentOffsetTime().Node).Volatility == SqlVolatility.StablePerStatement,
+            "CurrentOffsetTime executes against the transaction clock.");
+        foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb, DatabaseFamily.Sqlite })
+        {
+            // No provider fitted to the scalar fixture advertises the required closed codec.
+            Expect("KORM-DIALECT-001", () => Render(Sql.CurrentOffsetTime(), family));
+            Expect("KORM-DIALECT-001", () => Render(preserved, family));
+        }
+    }
+
+    private static void CheckCapture<T>(Field<T> field, SqlOffsetTime? expected)
+    {
+        if (field.Node is not FunctionNode { Function: FunctionId.OffsetTime, Arguments: [ParameterNode p] })
+            throw new InvalidOperationException("Expected one time parameter captured at the source call.");
+        var visitor = new OffsetTimeVisitor();
+        field.Captured.Accept(new ParameterOccurrence(p.Slot, -1, 0, "p0", p.Type), visitor);
+        Check(visitor.Visited && Nullable.Equals(visitor.Value, expected), "Lossless timetz capture.");
+    }
+
+    // This row is an explicit test fixture for server grammar. The product provider
+    // must supply its own closed bind/read implementation before advertising it.
+    private sealed class OffsetTimeGrammarRules : IDialectRules
+    {
+        public DialectCapabilitySet DescribeCapabilities(SqlProfile profile) =>
+            new("fixture", "fixture", profile, [Row("scalar.currentOffsetTime"), Row("scalar.offsetTime")]);
+        private static DialectCapability Row(string id) =>
+            new(id, id, SqlCapabilityState.Native, [], null, ExpansionPhase.None, null,
+                ["postgresql.timetz.exact.v1"], CommandTransportRequirement.Any);
+        public SqlNode Lower(SqlNode root, SqlProfile profile) => throw new NotSupportedException();
+        public void Write(SqlNode node, ISqlWriter writer, int precedence) => throw new NotSupportedException();
+    }
+
+    private static string OffsetWireText(SqlOffsetTime time)
+    {
+        int clockSeconds = (int)(time.NanosecondsOfDay / 1_000_000_000);
+        int micros = (int)(time.NanosecondsOfDay % 1_000_000_000) / 1000;
+        int offset = Math.Abs(time.OffsetSeconds);
+        return FormattableString.Invariant($"{clockSeconds / 3600:00}:{clockSeconds / 60 % 60:00}:{clockSeconds % 60:00}.{micros:000000}{(time.OffsetSeconds < 0 ? "-" : "+")}{offset / 3600:00}:{offset / 60 % 60:00}:{offset % 60:00}");
+    }
+
+    private sealed class OffsetTimeVisitor : IParameterValueVisitor
+    {
+        internal bool Visited { get; private set; }
+        internal SqlOffsetTime? Value { get; private set; }
+        public void Visit<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)
+        {
+            Visited = true;
+            if (value is SqlOffsetTime time) Value = time;
+            else if (value is not null) throw new InvalidOperationException("Unexpected timetz carrier.");
+        }
+    }
+}

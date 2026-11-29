@@ -1,0 +1,90 @@
+"""Run the native scalar grammar and execute its bound output using SQLite."""
+import json
+from pathlib import Path
+import platform
+import os
+import sqlite3
+import subprocess
+import tempfile
+from uuid import UUID
+
+from catalog_checks import generate_consumer, verify
+import server_checks
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+
+
+def main():
+    if platform.system() != "Linux" or platform.machine() != "x86_64":
+        raise RuntimeError("Scalar verification requires Linux x64.")
+    if sqlite3.sqlite_version_info < (3, 45):
+        raise RuntimeError(f"SQLite 3.45+ is required, found {sqlite3.sqlite_version}")
+    with tempfile.TemporaryDirectory() as temp:
+        work = Path(temp)
+        consumer = work / "GeneratedScalarConsumer.cs"
+        generate_consumer(ROOT, consumer)
+        subprocess.run(["dotnet", "publish", str(HERE / "Scalar.Tests.csproj"), "-c", "Release",
+                        "-r", "linux-x64", "-p:PublishAot=true", f"-p:ScalarConsumer={consumer}", "-o", str(work / "publish")], cwd=ROOT, check=True)
+        verify(ROOT, ROOT / "src/Orm/Language/bin/Release/net11.0/Korda.Orm.Language.xml")
+        cases = work / "cases.json"
+        server = work / "server.json"
+        use_servers = any(os.getenv(key) for key, _ in server_checks.ENGINES.values())
+        native = [str(work / "publish/Korda.Orm.LanguageExpansion.Tests"), str(cases)]
+        subprocess.run([*native, str(server)] if use_servers else native, cwd=ROOT, check=True)
+        expected = {
+            "date-diff": -1, "local-date-diff-null": None, "local-date-add": "2000-03-01", "local-date-sub": "2000-02-28",
+            "sunday": 1, "iso-sunday": 7, "leap-day-number": 60, "iso-week-previous-year": 53, "iso-week-next-year": 1,
+            "quarter": 4, "century-boundary": 20, "millennium-boundary": 2, "decade": 202,
+            "epoch-negative": -86400, "epoch-large": 4102444800, "last-hour": 23, "last-minute": 59, "last-second": 59,
+            "ws-frozen": "a::b", "ws-null-separator": None, "ws-null-values": "",
+            "empty-concat": None, "concat-many": "a😀b", "concat-only-null": None, "concat-characters": "A😀",
+            "digits": "0000000043", "digits-null": None, "digits-min": "2147483648", "length-alias": 3,
+            "trim-chars": "inner", "ltrim-chars": "inner..", "rtrim-chars": "..inner",
+            "format-date-text": "2000-02-29",
+            "typed-date": "2021-01-03", "typed-local-date": "2000-02-29", "typed-time": "23:59:59.999999",
+            "typed-local-time": "23:59:59.999999", "typed-timestamp": "2000-02-29 23:59:59.999999",
+            "typed-local-timestamp": "2000-02-29 23:59:59.999999",
+            "nand": 2147483647, "xnor": -6, "popcount": 32, "popcount-null": None, "bit-get": 1,
+            "bit-set": -2147483648, "bit-clear": 2147483647, "invalid-bit-value": None,
+            "negative": -3.5, "square": 12.25, "round": 1.23, "upper": "MIXED", "concat-null": None,
+            "position-offset": 5, "position-absent": 0, "overlay": "azc", "binary-overlay": bytes.fromhex("00600041"),
+            "binary-position": 4, "binary-trim": b"A", "binary-ltrim": b"A\0", "binary-rtrim": bytes.fromhex("00ff41"),
+            "bits": 2, "signed-and": -2147483648, "signed-xor": 2147483647,
+            "shift": 8, "shift-width": -2147483648, "shift-right": -2, "null-bits": None,
+            "substring": "😀c", "substring-zero": "", "replace": "zzbb", "remove": "bb", "bytes": 4,
+            "binary": bytes.fromhex("41ff"), "binary-length": 3, "binary-cat": bytes.fromhex("00ff4100"),
+            "leap": "2024-02-29", "date-sub": "2024-02-29", "date-null": None, "year": 2024, "schema": "",
+            "uuid-bytes": bytes.fromhex("00112233445566778899aabbccddeeff"),
+            "uuid-roundtrip": "00112233-4455-6677-8899-aabbccddeeff", "uuid-null": None,
+        }
+        clocks = {"server-date": "CURRENT_DATE", "server-time": "CURRENT_TIME", "server-local-time": "CURRENT_TIME",
+                  "server-timestamp": "CURRENT_TIMESTAMP", "server-local-timestamp": "CURRENT_TIMESTAMP", "server-now": "CURRENT_TIMESTAMP"}
+        expected.update(dict.fromkeys(clocks, True))
+        with sqlite3.connect(":memory:") as connection:
+            results = {}
+            for case in json.loads(cases.read_text()):
+                values = [bytes.fromhex(arg["value"]) if arg["type"] == "binary" and arg["value"] is not None
+                          else arg["value"] for arg in case["arguments"]]
+                name = case["case"]
+                if name in results:
+                    raise ValueError(f"Duplicate native case {name}")
+                if name.startswith("server-"):
+                    actual, native = connection.execute("SELECT " + case["sql"] + ", " + clocks[name], values).fetchone()
+                    if actual is None or actual != native:
+                        raise AssertionError(f"{name} did not follow the database statement clock")
+                    results[name] = True
+                    continue
+                results[name] = connection.execute("SELECT " + case["sql"], values).fetchone()[0]
+            new_uuid = results.pop("new-uuid")
+            if str(UUID(new_uuid)) != new_uuid or results != expected:
+                mismatch = {k: (results.get(k), expected.get(k)) for k in results.keys() | expected.keys()
+                            if k not in results or k not in expected or results[k] != expected[k]}
+                raise AssertionError(f"Scalar execution mismatch: {mismatch!r}, UUID: {new_uuid!r}")
+        print(f"Validated frozen native scalar output on SQLite {sqlite3.sqlite_version}.", flush=True)
+        if use_servers:
+            server_checks.verify(server)
+
+
+if __name__ == "__main__":
+    main()

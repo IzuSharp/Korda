@@ -1,5 +1,6 @@
 """Validate the pinned jOOQ source surface independently of executable SQL coverage."""
 
+import argparse
 from collections import Counter
 from hashlib import sha256
 import json
@@ -66,6 +67,7 @@ def verify(root=ROOT):
     require(actual == SOURCE_FILES, "Unmanifested or missing source file")
     signatures = set()
     sources = set()
+    boundaries = set()
     renderer_files = set()
     counts = Counter()
     operations = set()
@@ -80,6 +82,16 @@ def verify(root=ROOT):
             keys(data, "FormatVersion", "RuleSetId", "ProfileDomain", "Entries")
             require(data["RuleSetId"] == path.stem, f"Misplaced capability profile {path}")
             keys(data["ProfileDomain"], "Family", "MinimumVersion", "MaximumExclusive", "Placeholders", "RequiredSettings")
+            for row in data["Entries"]:
+                keys(row, "OperationId", "AvailabilityId", "State", "ValidatorIds", "LoweringRuleId",
+                     "Phase", "ReasonId", "RequiredCodecIds", "Transport")
+                state, phase = row["State"], row["Phase"]
+                require(state in {"Native", "Emulated", "Unsupported", "Unimplemented"} and
+                        row["Transport"] in {"Any", "MySqlConnectorText"}, f"Invalid capability in {path}")
+                require((state == "Emulated" and phase in {"BeforeDialect", "Dialect", "AfterDialect"} and
+                         row["LoweringRuleId"]) or (state != "Emulated" and phase == "None" and
+                         row["LoweringRuleId"] is None), f"Invalid lowering state in {path}")
+                require(state != "Unsupported" or row["ReasonId"], f"Missing capability restriction in {path}")
             pairs = [(r["OperationId"], r["AvailabilityId"]) for r in data["Entries"]]
             require(pairs == sorted(set(pairs)), f"Invalid capability order or duplicate in {path}")
             require(all(op in operations for op, _ in pairs), f"Unknown capability operation in {path}")
@@ -101,6 +113,9 @@ def verify(root=ROOT):
             require(row["OperationId"] is None or row["OperationId"] in local_ops, f"Unresolved operation on {identity}")
             if row["Disposition"] in {"accepted", "alias"}:
                 require(row["OperationId"] and row["CSharpMethods"], f"Missing public binding on {identity}")
+            if path.stem in {"X02", "X03", "X04"}:
+                require(row["Disposition"] == "non-language" and row["OperationId"] is None and
+                        not row["CSharpMethods"], f"Service boundary entered the Fluent operation set: {identity}")
             states[row["Disposition"]] += 1
             signatures.add(identity)
             if owner == "org.jooq.impl.DSL":
@@ -109,6 +124,21 @@ def verify(root=ROOT):
                 counts["vendor"] += 1
         ordered_ids(data["SourceEntries"], "Id")
         for row in data["SourceEntries"]:
+            if row["Kind"] == "documented-boundary":
+                keys(row, "Id", "Kind", "File", "Symbol", "Disposition", "RelatedFamilies",
+                     "Evidence", "Owner", "RuleSets", "Prerequisites")
+                disposition = row["Disposition"]
+                require(path.stem in {"X02", "X03", "X04", "X05"} and
+                        (disposition in {"source-unavailable", "absent-in-pin"} if path.stem == "X05"
+                         else disposition == "non-language"), f"Invalid source boundary in {path}")
+                require(row["RuleSets"] == sorted(RULE_SETS) and row["Evidence"] and row["Symbol"] and
+                        row["Owner"] in {"ORM-LANGUAGE-EXPANSION", "ORM-EXECUTION", "ORM-SCHEMA-TOOL", "ORM-PARSER"} and
+                        all(f in FAMILIES for f in row["RelatedFamilies"]), f"Incomplete source boundary {row['Id']}")
+                require(row["Id"].startswith("boundary.") and row["Id"] not in boundaries, f"Duplicate boundary {row['Id']}")
+                if row["Id"].startswith("boundary.spatial."):
+                    require("provider geometry/geography codec" in row["Prerequisites"], f"Missing spatial codec prerequisite: {row['Id']}")
+                boundaries.add(row["Id"])
+                continue
             keys(row, "Id", "Kind", "File", "Symbol", "Disposition", "RelatedFamilies")
             require(row["Id"] not in sources and row["Disposition"] in DISPOSITIONS, f"Invalid source row {row['Id']}")
             require(all(f in FAMILIES for f in row["RelatedFamilies"]), f"Unknown related family in {row['Id']}")
@@ -123,9 +153,30 @@ def verify(root=ROOT):
         return sha256(("\n".join(sorted(ids)) + "\n").encode()).hexdigest()
     require(fingerprint(signatures) == "098ce0d834766f801ec4801b3e386a61c22ca06296ac836833f9c3acb8c71ac3", "Full-signature set differs from the pinned javac inventory")
     require(fingerprint(sources) == "df173b3c262eaedd9f1c5078eadddc6252c187df8f311afb3c7a3a951f1f613e", "QOM, renderer or excluded-file set differs from the source audit")
+    require(fingerprint(boundaries) == "d543b9d4486a6722fa6d62a12786eef73f6856d8922748bdcef3bcd70010f772",
+            "Documented edition, grammar or service boundary is missing or extra")
     return states
 
 
+def explain_boundary(feature, rule_set, root=ROOT):
+    if rule_set not in RULE_SETS:
+        raise ValueError(f"Unknown SQL rule set: {rule_set}")
+    for family in ("X02", "X03", "X04", "X05"):
+        data, _ = read(root / "operations" / (family + ".json"))
+        for row in data["SourceEntries"]:
+            if row["Kind"] == "documented-boundary" and row["Id"] == feature:
+                return {"Feature": feature, "RuleSet": rule_set, "Disposition": row["Disposition"],
+                        "Upstream": row["Symbol"], "Source": row["File"], "Evidence": row["Evidence"],
+                        "Owner": row["Owner"], "Prerequisites": row["Prerequisites"]}
+    raise ValueError(f"Unknown documented source boundary: {feature}")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--explain", nargs=2, metavar=("FEATURE", "RULE_SET"))
+    args = parser.parse_args()
     states = verify()
-    print(f"62 source families, {sum(states.values())} signatures, {states['accepted']} accepted signature rows")
+    if args.explain:
+        print(json.dumps(explain_boundary(*args.explain), ensure_ascii=False))
+    else:
+        print(f"62 source families, {sum(states.values())} signatures, {states['accepted']} accepted signature rows")

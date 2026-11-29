@@ -1,12 +1,12 @@
 namespace Korda.Orm;
 
-internal static class QueryExpressions
+internal static partial class QueryExpressions
 {
     // Subqueries introduce new grouping contexts. An aggregate evaluated OVER a
     // window is not an ordinary grouping aggregate in the enclosing SELECT.
     internal static bool IsAggregate(SqlNode node) => node is AggregateCallNode
         or NamedFunctionNode { Category: FunctionCategory.Aggregate }
-        or FunctionNode { Function: FunctionId.Count or FunctionId.Sum or FunctionId.Avg or FunctionId.Min or FunctionId.Max };
+        or FunctionNode { Function: FunctionId.Count or FunctionId.Sum or FunctionId.Avg or FunctionId.Min or FunctionId.Max or FunctionId.Grouping };
 
     internal static bool IsWindow(SqlNode node) => node is OverNode or WindowCallNode;
     internal static bool ContainsAggregate(SqlNode node) =>
@@ -23,6 +23,8 @@ internal static class QueryExpressions
         if (Equals(left, right)) return true;
         bool metadata = (left, right) switch
         {
+            (SqlFragmentNode a, SqlFragmentNode b) => a.Profile == b.Profile && a.ResultType == b.ResultType &&
+                a.TextSegments.SequenceEqual(b.TextSegments, StringComparer.Ordinal),
             (ColumnNode a, ColumnNode b) => a.Relation == b.Relation && a.Type == b.Type &&
                 a.ConversionId == b.ConversionId && a.Name.Segments.SequenceEqual(b.Name.Segments, StringComparer.Ordinal),
             (ArithmeticNode a, ArithmeticNode b) => a.Operation == b.Operation && a.ResultType == b.ResultType && a.ConversionId == b.ConversionId,
@@ -59,10 +61,22 @@ internal static class QueryExpressions
     private static IEnumerable<SqlNode> Defaults(IEnumerable<DocumentTableColumn> columns) =>
         columns.SelectMany(column => Present(column.OnEmpty.DefaultValue, column.OnError.DefaultValue));
 
+    private static IEnumerable<SqlNode> MutationChildren(DmlNode node)
+    {
+        IEnumerable<SqlNode>? children = null;
+        DmlChildren(node, ref children);
+        return children ?? throw new KordaOrmException("KORM-MODEL-001", "Children", "Unknown mutation node.");
+    }
+
+    static partial void DmlChildren(DmlNode node, ref IEnumerable<SqlNode>? children);
+
     internal static IEnumerable<SqlNode> Children(SqlNode node) => node switch
     {
         ParameterNode or LiteralNode or ColumnNode or TruthNode or TableNode or CteReferenceNode or ExcludedNode
-            or JsonPathNode or SqlVariableNode or SequenceValueNode => [],
+            or JsonPathNode or SqlVariableNode or SequenceValueNode or DefaultNode or QualifiedAsteriskNode or NoConditionNode => [],
+        TryCastNode n => [n.Value],
+        SqlFragmentTableNode n => [n.Fragment],
+        SqlFragmentNode n => n.Slots.Select(slot => n.Children[slot]),
         AliasNode n => [n.Expression],
         CompareNode n => [n.Left, n.Right],
         JunctionNode n => [n.Left, n.Right],
@@ -86,6 +100,8 @@ internal static class QueryExpressions
         NamedWindowNode n => [n.Definition],
         WindowNode n => n.Partition.Concat(Order(n.Order)).Concat(Present(n.Frame?.Start.OffsetExpression, n.Frame?.End.OffsetExpression)),
         OverNode n => Present(n.Function, n.InlineWindow),
+        ReturningProjectionNode n => Items(n.Items),
+        DmlNode n => MutationChildren(n),
         SelectNode n => n.Ctes.Cast<SqlNode>().Concat(Items(n.Projection)).Concat(Present(n.From)).Concat(n.Joins)
             .Concat(Present(n.Where)).Concat(n.GroupBy).Concat(Present(n.Having)).Concat(n.Windows)
             .Concat(Present(n.Qualify)).Concat(n.Distinct.Keys).Concat(Order(n.OrderBy)).Concat(Present(n.Seek, n.Limit, n.Offset)),

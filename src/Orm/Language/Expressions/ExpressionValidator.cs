@@ -56,6 +56,8 @@ internal static partial class SqlSemanticBuilder
 
     internal static SqlNode CombineTruth(BooleanKind kind, SqlNode left, SqlNode right)
     {
+        if (left is NoConditionNode) return right;
+        if (right is NoConditionNode) return left;
         if (left is TruthNode a && right is TruthNode b)
             return Truth(kind == BooleanKind.And ? a.Value & b.Value : a.Value | b.Value);
         // Junctions are binary in the shared model. Keep a left-associated sequence in SQL order.

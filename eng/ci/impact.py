@@ -40,7 +40,11 @@ def solution_projects(path, entry):
 
 def ownership_events(paths, catalog, entries, previous, old_entries):
     def assignments(graph, path):
-        return {graph.owner(path)} | {(name, "sources") for name in graph.shared_inputs.get(path, ())}
+        return (
+            {graph.owner(path)}
+            | {(name, "sources") for name in graph.shared_inputs.get(path, ())}
+            | {(name, "tests") for name in graph.shared_tests.get(path, ())}
+        )
 
     changed = set(paths)
     for path in paths:
@@ -49,7 +53,9 @@ def ownership_events(paths, catalog, entries, previous, old_entries):
             yield path, graph, module, kind
 
     if old_entries is None or (
-        previous.rules == catalog.rules and previous.shared_inputs == catalog.shared_inputs
+        previous.rules == catalog.rules
+        and previous.shared_inputs == catalog.shared_inputs
+        and previous.shared_tests == catalog.shared_tests
     ):
         return
     # A rule can move an unchanged file between modules, or convert a test into a shipped source.
@@ -126,6 +132,7 @@ def classify(paths, catalog, entries, previous, old_entries=None):
                 "api_checks",
                 "resources",
                 "shared_inputs",
+                "shared_tests",
                 "package_manifest",
             )
             if any(spec.get(k) != old.get(k) for k in routing_fields):

@@ -25,10 +25,7 @@ public static partial class Sql
     {
         var projection = Project<DynamicRecord>(fields);
         foreach (var column in projection.Shape.Columns)
-            if (column.Type.Facets is { Domain: not null } or { ElementType: not null } ||
-                column.Type.Id.Value is not ("boolean" or "int16" or "int32" or "int64" or "uint64"
-                    or "float32" or "float64" or "decimal" or "text" or "binary" or "uuid" or "date"
-                    or "time" or "timestamp" or "timestamptz"))
+            if (!SqlSemanticBuilder.SupportsDynamicCell(column.Type))
                 throw new KordaOrmException("KORM-MAP-002", "SelectDynamic", "A dynamic cell requires a supported scalar SQL type.")
                 { ColumnOrdinal = column.Ordinal, ColumnAlias = column.Alias };
         return Select(projection);
@@ -43,6 +40,8 @@ internal static class QueryProjection
     internal static Projection<T> Create<T>(IField[] fields, bool ordinalAliases)
     {
         ArgumentNullException.ThrowIfNull(fields);
+        if (fields.Length == 0)
+            throw Diagnostics.Argument("KORM-QUERY-002", nameof(fields), "A projection requires at least one field.");
         var frozen = ImmutableArray.CreateRange(fields);
         var columns = ImmutableArray.CreateBuilder<ResultColumn>(frozen.Length);
         for (int i = 0; i < frozen.Length; ++i)
@@ -61,6 +60,32 @@ internal static class QueryProjection
 
 internal static partial class SqlSemanticBuilder
 {
+    internal static bool SupportsDynamicCell(SqlTypeDescriptor type)
+    {
+        if (type.Facets is { Domain: not null } or { ElementType: not null }) return false;
+        bool nullable = type.Nullability == SqlNullability.Nullable;
+        SqlTypeDescriptor? builtIn = type.Id.Value switch
+        {
+            "boolean" => nullable ? SqlTypes.NullableBoolean.Descriptor : SqlTypes.Boolean.Descriptor,
+            "int16" => nullable ? SqlTypes.NullableInt16.Descriptor : SqlTypes.Int16.Descriptor,
+            "int32" => nullable ? SqlTypes.NullableInt32.Descriptor : SqlTypes.Int32.Descriptor,
+            "int64" => nullable ? SqlTypes.NullableInt64.Descriptor : SqlTypes.Int64.Descriptor,
+            "uint64" => nullable ? SqlTypes.NullableUInt64.Descriptor : SqlTypes.UInt64.Descriptor,
+            "float32" => nullable ? SqlTypes.NullableFloat32.Descriptor : SqlTypes.Float32.Descriptor,
+            "float64" => nullable ? SqlTypes.NullableFloat64.Descriptor : SqlTypes.Float64.Descriptor,
+            "decimal" => nullable ? SqlTypes.NullableDecimal.Descriptor : SqlTypes.Decimal.Descriptor,
+            "text" => nullable ? SqlTypes.NullableText.Descriptor : SqlTypes.Text.Descriptor,
+            "binary" => nullable ? SqlTypes.NullableBinary.Descriptor : SqlTypes.Binary.Descriptor,
+            "uuid" => nullable ? SqlTypes.NullableUuid.Descriptor : SqlTypes.Uuid.Descriptor,
+            "date" => nullable ? SqlTypes.NullableDate.Descriptor : SqlTypes.Date.Descriptor,
+            "time" => nullable ? SqlTypes.NullableTime.Descriptor : SqlTypes.Time.Descriptor,
+            "timestamp" => nullable ? SqlTypes.NullableTimestamp.Descriptor : SqlTypes.Timestamp.Descriptor,
+            "timestamptz" => nullable ? SqlTypes.NullableTimestampTz.Descriptor : SqlTypes.TimestampTz.Descriptor,
+            _ => null
+        };
+        return builtIn is not null && builtIn.ClrIdentity == type.ClrIdentity;
+    }
+
     internal static ResultColumn ProjectColumn(SqlNode expression, SqlTypeDescriptor type, int ordinal, bool ordinalAliases)
     {
         string alias = expression switch

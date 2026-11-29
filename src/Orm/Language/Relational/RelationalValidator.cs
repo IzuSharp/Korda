@@ -1,3 +1,5 @@
+// Independent SQL semantics informed by jOOQ 3.21.10 (Apache-2.0),
+// ScalarSubquery.accept and WindowSpecificationImpl.accept at 3c58109e7ab69772de75e640852935ee7e284177.
 namespace Korda.Orm;
 
 internal static partial class SqlSemanticBuilder
@@ -11,6 +13,8 @@ internal static partial class SqlSemanticBuilder
         SqlVariableNode n => n.Type,
         ExcludedNode n => n.Type,
         CastNode n => n.ResultType,
+        TryCastNode n => n.ResultType,
+        DefaultNode n => n.Type,
         NullabilityNode n => n.ResultType,
         ArithmeticNode n => n.ResultType,
         CaseNode n => n.ResultType,

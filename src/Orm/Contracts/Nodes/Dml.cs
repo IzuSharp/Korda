@@ -20,7 +20,9 @@ public enum ConflictAction
     /// <summary>The do update option.</summary>
     DoUpdate,
 }
-internal sealed record AssignmentNode(ColumnNode Target, SqlNode Value);
+internal abstract record UpdateAssignment(SqlNode Value);
+internal sealed record AssignmentNode(ColumnNode Target, SqlNode Value) : UpdateAssignment(Value);
+internal sealed record RowAssignmentNode(RowValueNode Target, SqlNode Value) : UpdateAssignment(Value);
 internal sealed record ConflictTargetNode(ConflictTargetKind Kind,
     ImmutableArray<ColumnNode> Columns, SqlName? Constraint, SqlNode? Predicate)
 {
@@ -49,11 +51,11 @@ internal sealed record InsertNode(TableNode Target, ImmutableArray<ColumnNode> C
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }
 internal sealed record UpdateNode(TableNode Target,
-    ImmutableArray<AssignmentNode> Assignments, ImmutableArray<SqlNode> From,
+    ImmutableArray<UpdateAssignment> Assignments, ImmutableArray<SqlNode> From,
     SqlNode? Where, bool AllowAllRows, ReturningProjectionNode? Returning,
     ImmutableArray<CteDefinitionNode> Ctes) : DmlNode(NodeKind.Update)
 {
-    public ImmutableArray<AssignmentNode> Assignments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Assignments);
+    public ImmutableArray<UpdateAssignment> Assignments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Assignments);
     public ImmutableArray<SqlNode> From { get; init => field = Frozen.Copy(value); } = Frozen.Copy(From);
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }
@@ -98,4 +100,20 @@ internal sealed record MergeNode(ImmutableArray<CteDefinitionNode> Ctes, TableNo
 {
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
     public ImmutableArray<MergeClause> Clauses { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Clauses);
+}
+
+// The deprecated keyed input is distinct from the SQL-standard ordered-clause MERGE.
+// The supplied key list may be empty when the selected profile resolves the primary key.
+internal sealed record KeyedMergeNode(TableNode Target, ImmutableArray<ColumnNode> Columns,
+    ImmutableArray<ColumnNode> Keys, InsertSource Source) : DmlNode(NodeKind.KeyedMerge)
+{
+    public ImmutableArray<ColumnNode> Columns { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Columns);
+    public ImmutableArray<ColumnNode> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
+    public InsertSource Source { get; init => field = CheckSource(value); } = CheckSource(Source);
+
+    private static InsertSource CheckSource(InsertSource source) => source switch
+    {
+        ValuesSource { Rows: [{ IsEmpty: false }] } or QuerySource => source,
+        _ => throw new KordaOrmException("KORM-QUERY-002", "KeyedMerge", "Expected one nonempty value row or a source query.")
+    };
 }

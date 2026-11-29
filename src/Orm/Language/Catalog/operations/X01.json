@@ -1,7 +1,219 @@
 {
   "FormatVersion": 1,
   "FamilyId": "X01",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "declared.condition",
+      "FamilyId": "X01",
+      "NodeKind": "SqlFragment",
+      "OrderedChildRoles": [
+        "static profile and text",
+        "typed expression children",
+        "ordered lexical hole occurrences"
+      ],
+      "BuilderTransition": "compose declared SQL text using the profile lexical rules",
+      "TypeRule": "SQL condition with three-valued truth",
+      "NullRule": "SQL NULL follows the declared result and SQL expression",
+      "ConversionRule": "each child retains its conversion",
+      "ScopeRule": "validate referenced children in the surrounding expression scope",
+      "ResultShapeRule": "SQL condition with three-valued truth",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Fragment",
+      "Renderer": "Korda.Orm.SqlFragmentWriter.Write",
+      "AvailabilityId": "declared.condition",
+      "ValidatorIds": [
+        "declared.lexical-holes",
+        "declared.exact-profile",
+        "declared.typed-children"
+      ],
+      "ValuePolicy": "Caller text must be static for strict binding. Preserve typed sidecars and allocate parameter occurrences only at emission.",
+      "Upstream": "org.jooq.impl.DSL.condition; SQLCondition.accept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsCondition",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "X01-QUOTED-HOLES",
+        "X01-UNKNOWN-SLOT",
+        "X01-PROFILE-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "declared.field",
+      "FamilyId": "X01",
+      "NodeKind": "SqlFragment",
+      "OrderedChildRoles": [
+        "static profile and text",
+        "typed expression children",
+        "ordered lexical hole occurrences"
+      ],
+      "BuilderTransition": "compose declared SQL text using the profile lexical rules",
+      "TypeRule": "explicit SqlType<T> with nullability, conversion and facets",
+      "NullRule": "SQL NULL follows the declared result and SQL expression",
+      "ConversionRule": "each child retains its conversion",
+      "ScopeRule": "validate referenced children in the surrounding expression scope",
+      "ResultShapeRule": "explicit SqlType<T> with nullability, conversion and facets",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.FragmentResult",
+      "Renderer": "Korda.Orm.SqlFragmentWriter.Write",
+      "AvailabilityId": "declared.field",
+      "ValidatorIds": [
+        "declared.lexical-holes",
+        "declared.exact-profile",
+        "declared.typed-children"
+      ],
+      "ValuePolicy": "Caller text must be static for strict binding. Preserve typed sidecars and allocate parameter occurrences only at emission.",
+      "Upstream": "org.jooq.impl.DSL.field; SQLField.accept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "X01-QUOTED-HOLES",
+        "X01-UNKNOWN-SLOT",
+        "X01-PROFILE-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "declared.fragment",
+      "FamilyId": "X01",
+      "NodeKind": "SqlFragment",
+      "OrderedChildRoles": [
+        "static profile and text",
+        "typed expression children",
+        "ordered lexical hole occurrences"
+      ],
+      "BuilderTransition": "compose declared SQL text using the profile lexical rules",
+      "TypeRule": "expression fragment with no inferred result",
+      "NullRule": "SQL NULL follows the declared result and SQL expression",
+      "ConversionRule": "each child retains its conversion",
+      "ScopeRule": "validate referenced children in the surrounding expression scope",
+      "ResultShapeRule": "expression fragment with no inferred result",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Fragment",
+      "Renderer": "Korda.Orm.SqlFragmentWriter.Write",
+      "AvailabilityId": "declared.fragment",
+      "ValidatorIds": [
+        "declared.lexical-holes",
+        "declared.exact-profile",
+        "declared.typed-children"
+      ],
+      "ValuePolicy": "Caller text must be static for strict binding. Preserve typed sidecars and allocate parameter occurrences only at emission.",
+      "Upstream": "org.jooq.impl.SQLImpl.accept; Tools.renderAndBind",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Fragment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragment"
+        }
+      ],
+      "Fixtures": [
+        "X01-QUOTED-HOLES",
+        "X01-UNKNOWN-SLOT",
+        "X01-PROFILE-SCOPE"
+      ]
+    },
+    {
+      "OperationId": "declared.table",
+      "FamilyId": "X01",
+      "NodeKind": "SqlFragmentTable",
+      "OrderedChildRoles": [
+        "frozen fragment",
+        "relation identity",
+        "static alias",
+        "ordered result shape"
+      ],
+      "BuilderTransition": "declare a relation source",
+      "TypeRule": "output column descriptors and conversion IDs are explicit",
+      "NullRule": "SQL NULL follows the declared result and SQL expression",
+      "ConversionRule": "each child retains its conversion",
+      "ScopeRule": "allocate a fresh lexical relation and validate typed children in the active source scope",
+      "ResultShapeRule": "require a nonempty ordered caller declaration with unique aliases",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.FragmentTable",
+      "Renderer": "Korda.Orm.SqlFragmentWriter.WriteTable",
+      "AvailabilityId": "declared.table",
+      "ValidatorIds": [
+        "declared.lexical-holes",
+        "declared.exact-profile",
+        "declared.typed-children"
+      ],
+      "ValuePolicy": "Caller text must be static for strict binding. Preserve typed sidecars and allocate parameter occurrences only at emission.",
+      "Upstream": "org.jooq.impl.DSL.table; SQLTable.accept",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragmentTable"
+        }
+      ],
+      "Fixtures": [
+        "X01-TABLE-SHAPE",
+        "X01-TABLE-SIBLING",
+        "X01-TABLE-LATERAL",
+        "X01-TABLE-BARE"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.CreateTableStorageStep.storage.13199d03d8a2d0a9a524cd0b",
@@ -116,8 +328,17 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsCondition",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -125,8 +346,17 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsCondition",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -134,8 +364,17 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsCondition",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -143,8 +382,17 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Condition condition(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsCondition",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -170,8 +418,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> field(String sql, DataType<T> type, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -188,8 +453,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> field(SQL sql, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -224,8 +506,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> field(String sql, DataType<T> type, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -233,8 +532,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> field(String sql, DataType<T> type)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.field",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -359,8 +675,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "SQL sql(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.fragment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Fragment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragment"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -368,8 +715,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "SQL sql(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.fragment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Fragment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragment"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -377,8 +755,39 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "SQL sql(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.fragment",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Fragment",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "text",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragment"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -386,8 +795,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record> table(String sql, Object... bindings)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragmentTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -395,8 +828,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record> table(String sql, QueryPart... parts)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragmentTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -404,8 +861,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record> table(String sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragmentTable"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -413,8 +894,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Table<Record> table(SQL sql)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "declared.table",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFragment",
+          "MethodName": "AsTable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "alias",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "shape",
+              "Type": "Korda.Orm.ResultShape",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFragmentTable"
+        }
+      ],
       "Disposition": "required-planned"
     }
   ],

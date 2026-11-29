@@ -42,6 +42,23 @@
   ],
   "SourceEntries": [
     {
+      "Id": "boundary.parser",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ParserImpl.java",
+      "Symbol": "org.jooq.impl.ParserImpl",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "Evidence": "SQL text parsing is an optional frontend with independent acceptance.",
+      "Owner": "ORM-PARSER",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
       "Id": "no-type.impl.CallbackParseListener",
       "Kind": "no-type-file",
       "File": "jOOQ/src/main/java/org/jooq/impl/CallbackParseListener.java",

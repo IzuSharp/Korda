@@ -24,6 +24,11 @@ internal static class SqlTypeRules
         {
             case "array" when facets.ElementType is null:
                 throw Invalid(nameof(descriptor));
+            case "timetz":
+                if ((typeof(T) != typeof(SqlOffsetTime) && typeof(T) != typeof(SqlOffsetTime?)) ||
+                    facets.Precision is < 0 or > 9 || facets.Scale is not null || facets.Length is not null)
+                    throw Invalid(nameof(descriptor));
+                break;
             case "time" or "timestamp" or "timestamptz":
                 if (facets.Precision is < 0 or > 6 || facets.Scale is not null || facets.Length is not null)
                     throw Invalid(nameof(descriptor));

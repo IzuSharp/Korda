@@ -1,0 +1,270 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Text.Json;
+
+namespace Korda.Orm.ScalarTests;
+
+internal static partial class Program
+{
+    public static void Main(string[] args)
+    {
+        Check(!RuntimeFeature.IsDynamicCodeSupported, "Scalar tests must run as a native executable.");
+        VerifyOffsetTimes();
+        if (args.Length > 1) WriteServerCases(args[1]);
+        using var stream = File.Create(args[0]);
+        using var output = new Utf8JsonWriter(stream);
+        output.WriteStartArray();
+        Sqlite("bits", Sql.BitAnd(6, 3));
+        Sqlite("signed-and", Sql.BitAnd(int.MinValue, -1));
+        Sqlite("signed-xor", Sql.BitXor(int.MinValue, -1));
+        Sqlite("nand", Sql.BitNand(-1, int.MinValue));
+        Sqlite("xnor", Sql.BitXNor(6, 3));
+        Sqlite("popcount", Sql.BitCount(-1));
+        Sqlite("popcount-null", Sql.BitCountNullable((int?)null));
+        Sqlite("bit-get", Sql.BitGet(int.MinValue, 31));
+        Sqlite("bit-set", Sql.BitSet(0, 31));
+        Sqlite("bit-clear", Sql.BitSet(-1, 31, 0));
+        Sqlite("invalid-bit-value", Sql.BitSet(7, 3, 2));
+        Sqlite("negative", Sql.Minus(3.5));
+        Sqlite("square", Sql.Square(-3.5));
+        Sqlite("round", Sql.Round(1.23456, 2));
+        Sqlite("upper", Sql.Upper("MiXeD"));
+        var words = new string?[] { null, "a", "", "b", null };
+        var joined = Sql.ConcatWs(":", words);
+        words[1] = "changed";
+        Sqlite("ws-frozen", joined);
+        Sqlite("ws-null-separator", Sql.ConcatWs((string?)null, words));
+        Sqlite("ws-null-values", Sql.ConcatWs(":", new string?[] { null, null }));
+        Sqlite("empty-concat", Sql.Concat());
+        Sqlite("concat-many", Sql.Concat(new string?[] { "a", "😀", "b" }));
+        Sqlite("concat-only-null", Sql.Concat(new string?[] { null }));
+        Sqlite("concat-characters", Sql.Concat(Sql.Upper("a"), "😀".ToCharArray()));
+        Expect("KORM-QUERY-002", () => Sql.ConcatWs(":", Array.Empty<string?>()));
+        Sqlite("concat-null", Sql.ConcatNullable("a", (string?)null));
+        Sqlite("position-offset", Sql.Position("abcabc", "b", 4));
+        Sqlite("position-absent", Sql.Position("abc", "d", 3));
+        Sqlite("overlay", Sql.Overlay("abc", "z", 2));
+        Sqlite("binary-overlay", Sql.BinaryOverlay(new byte[] { 0, 255, 65 }, new byte[] { 96, 0 }, 2, 1));
+        Sqlite("binary-position", Sql.BinaryPosition(new byte[] { 0, 255, 65, 255 }, new byte[] { 255 }, 3));
+        Sqlite("binary-trim", Sql.BinaryTrim(new byte[] { 0, 255, 65, 0 }, new byte[] { 255, 0 }));
+        Sqlite("binary-ltrim", Sql.BinaryLtrim(new byte[] { 0, 255, 65, 0 }, new byte[] { 255, 0 }));
+        Sqlite("binary-rtrim", Sql.BinaryRtrim(new byte[] { 0, 255, 65, 0 }, new byte[] { 255, 0 }));
+        Sqlite("shift", Sql.Shl(1, 3));
+        Sqlite("shift-width", Sql.Shl(1, 31));
+        Sqlite("shift-right", Sql.Shr(-8, 2));
+        Sqlite("null-bits", Sql.BitAndNullable((int?)null, 7));
+        Sqlite("substring", Sql.Substring("a😀cd", 2, 2));
+        Sqlite("substring-zero", Sql.Substring("a😀cd", 2, 0));
+        Sqlite("replace", Sql.Replace("aabb", "a", "z"));
+        Sqlite("digits", Sql.Digits(-43));
+        Sqlite("digits-null", Sql.DigitsNullable((int?)null));
+        Sqlite("digits-min", Sql.Digits(int.MinValue));
+        Sqlite("length-alias", Sql.Length("a😀c"));
+        Sqlite("trim-chars", Sql.Trim("a.b.inner.ab", "ab."));
+        Sqlite("ltrim-chars", Sql.Ltrim("..inner..", "."));
+        Sqlite("rtrim-chars", Sql.Rtrim("..inner..", "."));
+        Sqlite("remove", Sql.Replace("aabb", "a"));
+        Sqlite("bytes", Sql.OctetLength("😀"));
+        byte[] bytes = [0, 65, 255];
+        var frozen = Sql.BinarySubstring(bytes, 2, 2);
+        bytes[1] = 42;
+        Sqlite("binary", frozen);
+        Sqlite("binary-length", Sql.BinaryLength(bytes));
+        Sqlite("binary-cat", Sql.BinaryConcat(new byte[] { 0, 255 }, new byte[] { 65, 0 }));
+        Sqlite("leap", Sql.DateAdd(new DateOnly(2024, 2, 28), 1));
+        Sqlite("date-sub", Sql.DateSub(new DateOnly(2024, 3, 1), 1));
+        Sqlite("date-null", Sql.DateAddNullable((DateOnly?)null, 3));
+        Sqlite("year", Sql.Year(new DateOnly(2024, 2, 29)));
+        var sunday = new DateOnly(2021, 1, 3);
+        var leapDay = new DateOnly(2000, 2, 29);
+        var endOfDay = new TimeOnly(23, 59, 59).Add(TimeSpan.FromTicks(9_999_990));
+        Sqlite("date-diff", Sql.DateDiff(sunday, sunday.AddDays(1)));
+        Sqlite("local-date-diff-null", Sql.LocalDateDiffNullable((DateOnly?)null, sunday));
+        Sqlite("local-date-add", Sql.LocalDateAdd(leapDay, 1));
+        Sqlite("local-date-sub", Sql.LocalDateSub(leapDay, 1));
+        Sqlite("sunday", Sql.DayOfWeek(sunday));
+        Sqlite("iso-sunday", Sql.IsoDayOfWeek(sunday));
+        Sqlite("leap-day-number", Sql.DayOfYear(leapDay));
+        Sqlite("iso-week-previous-year", Sql.Week(sunday));
+        Sqlite("iso-week-next-year", Sql.Week(new DateOnly(2019, 12, 30)));
+        Sqlite("quarter", Sql.Quarter(new DateOnly(2000, 12, 31)));
+        Sqlite("century-boundary", Sql.Century(leapDay));
+        Sqlite("millennium-boundary", Sql.Millennium(leapDay));
+        Sqlite("decade", Sql.Decade(sunday));
+        Sqlite("epoch-negative", Sql.EpochLarge(new DateOnly(1969, 12, 31)));
+        Sqlite("epoch-large", Sql.EpochLarge(new DateOnly(2100, 1, 1)));
+        Sqlite("last-hour", Sql.Hour(endOfDay));
+        Sqlite("last-minute", Sql.Minute(endOfDay));
+        Sqlite("last-second", Sql.Second(endOfDay));
+        Sqlite("typed-date", Sql.Date(sunday));
+        Sqlite("typed-local-date", Sql.LocalDate(leapDay));
+        Sqlite("typed-time", Sql.Time(endOfDay));
+        Sqlite("typed-local-time", Sql.LocalTime(endOfDay));
+        Sqlite("typed-local-timestamp", Sql.LocalDateTime(leapDay.ToDateTime(endOfDay)));
+        Sqlite("typed-timestamp", Sql.Timestamp(leapDay.ToDateTime(endOfDay)));
+        Sqlite("server-date", Sql.CurrentLocalDate());
+        Sqlite("server-time", Sql.CurrentTime());
+        Sqlite("server-local-time", Sql.CurrentLocalTime());
+        Sqlite("server-timestamp", Sql.CurrentTimestamp());
+        Sqlite("server-local-timestamp", Sql.CurrentLocalDateTime());
+        Sqlite("server-now", Sql.Now());
+        Check(Render(Sql.CurrentInstant(), DatabaseFamily.PostgreSql).Sql == "CURRENT_TIMESTAMP", "PG instant uses server time.");
+        Expect("KORM-DIALECT-001", () => Render(Sql.CurrentInstant(), DatabaseFamily.Sqlite));
+        Check(Render(Sql.Week(sunday), DatabaseFamily.MySql).Sql == "WEEK(?, 3)", "MySQL ISO week uses mode three.");
+        Check(Render(Sql.DateDiff(leapDay, sunday), DatabaseFamily.PostgreSql).Sql == "(? - ?)", "Days preserve argument order.");
+        Check(SqlSemanticBuilder.Effects(Sql.Now().Node).Volatility == SqlVolatility.StablePerStatement,
+            "The server clock is evaluated in SQL.");
+        Sqlite("format-date-text", Sql.ToChar(leapDay));
+        Expect("KORM-DIALECT-001", () => Render(Sql.ToChar(leapDay, "DD/MM/YYYY"), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.ToDate("29/02/2024", "DD/MM/YYYY"), DatabaseFamily.MySql));
+        Sqlite("schema", Sql.CurrentSchema());
+        var uuid = Guid.Parse("00112233-4455-6677-8899-aabbccddeeff");
+        Sqlite("uuid-bytes", Sql.UuidToBin(uuid));
+        Sqlite("uuid-roundtrip", Sql.BinToUuid(Sql.UuidToBin(uuid)));
+        Sqlite("uuid-null", Sql.BinToUuidNullable((byte[]?)null));
+        Sqlite("new-uuid", Sql.Uuid());
+        Check(SqlSemanticBuilder.Effects(Sql.Uuid().Node).Volatility == SqlVolatility.Volatile, "UUID must execute in SQL.");
+        Check(SqlSemanticBuilder.Effects(Sql.CurrentSchema().Node).Volatility == SqlVolatility.StablePerStatement, "System operation volatility.");
+        Check(Render(Sql.Power(2D, 3D), DatabaseFamily.PostgreSql).Sql == "POWER(?, ?)", "POWER has two data occurrences.");
+        Check(Render(Sql.Sin(0D), DatabaseFamily.MySql).Sql == "SIN(?)", "SIN argument must be bound.");
+        Check(Render(Sql.DateAdd(new DateOnly(2024, 2, 28), 1), DatabaseFamily.MariaDb).Sql ==
+            "DATE_ADD(?, INTERVAL ? DAY)", "DATE_ADD days are data, the unit is grammar.");
+        Check(Render(Sql.CurrentSchema(), DatabaseFamily.PostgreSql).Sql == "CURRENT_SCHEMA", "PG system expression.");
+        Check(Render(Sql.CurrentSchema(), DatabaseFamily.MySql).Sql == "DATABASE()", "MySQL uses the active database.");
+        Check(Render(Sql.UuidToBin(uuid), DatabaseFamily.PostgreSql).Sql ==
+            "DECODE(REPLACE(CAST(? AS TEXT), '-', ''), 'hex')", "PG UUID network byte order.");
+        Expect("KORM-QUERY-002", () => Sql.Shl(1, 32));
+        Expect("KORM-QUERY-002", () => Sql.Shr(1, -1));
+        Expect("KORM-DIALECT-001", () => Render(Sql.Sin(0D), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.BinaryMd5(bytes), DatabaseFamily.Sqlite));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorAesEncrypt(bytes, bytes), DatabaseFamily.MySql));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorPassword("word"), DatabaseFamily.MariaDb));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorEncode(bytes, bytes), DatabaseFamily.MySql));
+        Expect("KORM-DIALECT-001", () => Render(Sql.VendorCompress(bytes), DatabaseFamily.PostgreSql));
+        Expect("KORM-QUERY-002", () => Sql.CubridIncr(Sql.Literal(1, SqlTypes.Int32)));
+        var vendorColumn = Table.Define(new SqlName(["items"])).Column("id", SqlTypes.Int32);
+        foreach (var family in Enum.GetValues<DatabaseFamily>())
+            Expect("KORM-DIALECT-001", () => Render(Sql.CubridDecr(vendorColumn), family));
+        var column = Table.Define(new SqlName(["items"])).Column("id", SqlTypes.Int32);
+        Expect("KORM-QUERY-002", () => SqlSemanticBuilder.ScalarFunction(FunctionId.BinaryLength,
+            [column.Node], [column.TypeDescriptor], SqlTypes.Int32.Descriptor));
+        Expect("KORM-QUERY-002", () => SqlSemanticBuilder.ScalarFunction(FunctionId.Sin,
+            [], [], SqlTypes.NullableFloat64.Descriptor));
+        Expect("KORM-QUERY-002", () => SqlSemanticBuilder.ScalarFunction(FunctionId.BitNot,
+            [column.Node], [column.TypeDescriptor], SqlTypes.NullableInt32.Descriptor));
+        int total = 0;
+        CheckDeclarations(ref total);
+        Check(total > 0, "Run Scalar/verify.py to compile language methods from the source catalogue.");
+        output.WriteEndArray();
+
+        void Sqlite<T>(string id, Field<T> field)
+        {
+            var writer = Render(field, DatabaseFamily.Sqlite);
+            output.WriteStartObject();
+            output.WriteString("case", id);
+            output.WriteString("sql", writer.Sql);
+            output.WritePropertyName("arguments");
+            output.WriteStartArray();
+            var visitor = new Arguments(output);
+            foreach (var occurrence in writer.Parameters)
+                field.Captured.Accept(occurrence, visitor);
+            output.WriteEndArray();
+            output.WriteEndObject();
+        }
+    }
+
+    static partial void CheckDeclarations(ref int total);
+
+    private static void CheckBinding<T>(Field<T> value, FunctionId operation, string roles, SqlType<T> type, ref int total)
+    {
+        if (value.Node is not FunctionNode f || f.Function != operation || f.Arguments.Length != roles.Length ||
+            f.ResultType != type.Descriptor || value.TypeDescriptor != type.Descriptor)
+            throw new InvalidOperationException("Incorrect function or result rule for " + operation);
+        var slots = new HashSet<SlotId>();
+        for (int i = 0; i < roles.Length; i++)
+        {
+            if (roles[i] == 'C' && f.Arguments[i] is not ColumnNode ||
+                roles[i] == 'F' && f.Arguments[i] is not LiteralNode ||
+                roles[i] == 'V' && (f.Arguments[i] is not ParameterNode p || !slots.Add(p.Slot)))
+                throw new InvalidOperationException("Incorrect argument identity at " + operation + "[" + i + "]");
+        }
+        total++;
+    }
+
+    private sealed class Arguments(Utf8JsonWriter writer) : IParameterValueVisitor
+    {
+        public void Visit<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)
+        {
+            writer.WriteStartObject();
+            writer.WriteString("type", type.Descriptor.Id.Value);
+            switch (value)
+            {
+                case null: writer.WriteNull("value"); break;
+                case int i: writer.WriteNumber("value", i); break;
+                case double d: writer.WriteNumber("value", d); break;
+                case string s: writer.WriteString("value", s); break;
+                case DateOnly date: writer.WriteString("value", date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)); break;
+                case TimeOnly time: writer.WriteString("value", time.ToString("HH:mm:ss.ffffff", CultureInfo.InvariantCulture)); break;
+                case DateTime timestamp: writer.WriteString("value", timestamp.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture)); break;
+                case DateTimeOffset instant: writer.WriteString("value", instant.ToString("O", CultureInfo.InvariantCulture)); break;
+                case SqlOffsetTime time: writer.WriteString("value", OffsetWireText(time)); break;
+                case byte[] bytes: writer.WriteString("value", Convert.ToHexString(bytes)); break;
+                case Guid guid: writer.WriteString("value", guid.ToString("D")); break;
+                default: throw new InvalidOperationException("Unexpected fixture carrier.");
+            }
+            writer.WriteEndObject();
+        }
+    }
+
+    private static Writer Render<T>(Field<T> field, DatabaseFamily family)
+    {
+        var writer = new Writer(family);
+        writer.Visit(field.Node, 0);
+        return writer;
+    }
+
+    private sealed class Writer(DatabaseFamily family, bool numbered = false, IDialectRules? rules = null, bool vendorSettings = false) : ISqlWriter
+    {
+        private readonly StringBuilder output = new();
+        public string Sql => output.ToString();
+        public List<ParameterOccurrence> Parameters { get; } = [];
+        public SqlProfile Profile { get; } = new(family,
+            family == DatabaseFamily.PostgreSql ? new(18, 0) : new(1, 0),
+            family == DatabaseFamily.PostgreSql ? new(19, 0) : new(99, 0),
+            PlaceholderStyle.Named, vendorSettings
+                ? ImmutableDictionary<string, string>.Empty.Add("block_encryption_mode", "aes-128-ecb").Add("old_passwords", "0")
+                : ImmutableDictionary<string, string>.Empty) { Rules = rules };
+        public void Write(string sql) => output.Append(sql);
+        public void Visit(SqlNode node, int parentPrecedence)
+        {
+            switch (node)
+            {
+                case ParameterNode p: Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None)); return;
+                case FunctionNode f when ScalarFunctionWriter.TryWrite(f, this): return;
+                default: throw new InvalidOperationException("Unexpected scalar fixture node.");
+            }
+        }
+        public string Quote(SqlName name) => throw new InvalidOperationException("No identifiers in fixture.");
+        public void VisitCore(SqlNode node, int parentPrecedence) => Visit(node, parentPrecedence);
+        public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+        {
+            Parameters.Add(new(slot, elementIndex, Parameters.Count, string.Empty, type) { Constraint = constraint });
+            return numbered ? "$" + Parameters.Count.ToString(CultureInfo.InvariantCulture) : "?";
+        }
+    }
+
+    private static void Expect(string code, Action action)
+    {
+        try { action(); }
+        catch (KordaOrmException error) when (error.Code == code) { return; }
+        catch (ArgumentException error) when (Equals(error.Data["KordaCode"], code)) { return; }
+        throw new InvalidOperationException("Missing diagnostic " + code);
+    }
+
+    private static void Check(bool condition, string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+}
