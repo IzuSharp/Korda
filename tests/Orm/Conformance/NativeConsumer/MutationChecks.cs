@@ -35,6 +35,7 @@ internal static class MutationChecks
         absent[0][0] = new NullValue();
         Reject("rows", () => Comparison.Rows(nested.ExpectedRows, absent, nested.RowComparison));
 
+        ProfileLexicalControls();
         LexicalControls();
         ScalarAndSortingControls();
         var bag = cases["ORACLE-NESTED-04"];
@@ -48,6 +49,35 @@ internal static class MutationChecks
         Comparison.Diagnostic(duplicateSource.ExpectedDiagnostic, "cardinality-violation", "21000");
         Reject("diagnostic", () => Comparison.Diagnostic(duplicateSource.ExpectedDiagnostic, "cardinality-violation", "23503"));
         Reject("diagnostic", () => Comparison.Diagnostic(duplicateSource.ExpectedDiagnostic, "syntax", "21000"));
+    }
+
+    private static void ProfileLexicalControls()
+    {
+        const string maria = "mariadb-11.8", mysql = "mysql-8.4";
+        Reject("SQL", () => Comparison.Sql("SELECT 1 /*M! + 1 */", "SELECT 1", maria, [], []));
+        foreach (var profile in new[] { maria, mysql })
+        {
+            const string literal = """SELECT 'prefix\' AS value""";
+            if (!SqlTokens.Read(literal, profile, []).Contains("""'prefix\'"""))
+                throw new InvalidDataException("SQL mode failed to preserve a final literal backslash.");
+            Reject("SQL", () => Comparison.Sql(literal, """SELECT 'prefix' AS value""", profile, [], []));
+            Comparison.Sql("SELECT 1-- ignored\n+2", "SELECT 1+2", profile, [], []);
+            Reject("SQL", () => Comparison.Sql("SELECT 1--2", "SELECT 1", profile, [], []));
+            Reject("SQL", () => Comparison.Sql("SELECT 1 /*!40000 + 1 */", "SELECT 1", profile, [], []));
+            Reject("SQL", () => Comparison.Sql("SELECT 1 /*!40000 + 1 */", "SELECT 1 /*!40001 + 1 */", profile, [], []));
+        }
+        ParameterSpec[] parameters = [new("a", 0, -1, "int64", false), new("b", 1, -1, "int64", false)];
+        Comparison.Sql("SELECT @p0 /*M!110800 + @p1 */", "SELECT @p0/*M!110800 +@p1*/",
+            maria, parameters, parameters);
+        Comparison.Sql("SELECT 1--\u0001 ignored\n+2", "SELECT 1+2", mysql, [], []);
+        Comparison.Sql("SELECT 1 /*M! + 1 */", "SELECT 1", mysql, [], []);
+        Comparison.Sql("SELECT 1 /*M!110800 + 1 */", "SELECT 1 /*M!110800 +1*/", maria, [], []);
+        Comparison.Sql("SELECT 1--2", "SELECT 1", "postgres-18", [], []);
+        Comparison.Sql("SELECT 1 /*!40000 + 1 */", "SELECT 1", "sqlite-3.45", [], []);
+        const string dollar = "SELECT $tag$/* one */$tag$";
+        var changed = dollar.Replace("one", "two");
+        Reject("SQL", () => Comparison.Sql(dollar, changed, "postgres-18", [], []));
+        Comparison.Sql(dollar, changed, mysql, [], []);
     }
 
     private static void LexicalControls()

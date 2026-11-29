@@ -26,17 +26,26 @@ internal static class SqlTokens
     public static List<string> Read(string sql, string profile, IReadOnlyList<ParameterSpec> layout,
         bool anonymousPlaceholders = false)
     {
+        var result = new List<string>();
+        int occurrence = 0;
+        ReadPart(sql, profile, layout, anonymousPlaceholders, result, ref occurrence);
+        if (occurrence != layout.Count) throw new InvalidDataException("SQL omits a physical occurrence.");
+        return result;
+    }
+
+    private static void ReadPart(string sql, string profile, IReadOnlyList<ParameterSpec> layout,
+        bool anonymousPlaceholders, List<string> result, ref int occurrence)
+    {
         bool pg = profile == "postgres-18";
         bool mysql = profile is "mysql-8.4" or "mariadb-11.8";
-        var result = new List<string>();
-        int cursor = 0, occurrence = 0;
+        int cursor = 0;
         while (cursor < sql.Length)
         {
             int start = cursor;
             char c = sql[cursor++];
             char next = cursor < sql.Length ? sql[cursor] : '\0';
             if (char.IsWhiteSpace(c)) continue;
-            if ((c == '-' && next == '-' && (!mysql || cursor + 1 == sql.Length || char.IsWhiteSpace(sql[cursor + 1]))) ||
+            if ((c == '-' && next == '-' && (!mysql || cursor + 1 == sql.Length || (char.IsWhiteSpace(sql[cursor + 1]) || char.IsControl(sql[cursor + 1])))) ||
                 (mysql && c == '#'))
             {
                 while (cursor < sql.Length && sql[cursor] is not ('\r' or '\n')) cursor++;
@@ -45,7 +54,7 @@ internal static class SqlTokens
             if (c == '/' && next == '*')
             {
                 cursor++;
-                bool hint = cursor < sql.Length && sql[cursor] is '+' or '!';
+                int content = cursor;
                 int depth = 1;
                 while (depth > 0 && cursor < sql.Length)
                 {
@@ -54,14 +63,29 @@ internal static class SqlTokens
                     else cursor++;
                 }
                 if (depth != 0) throw new InvalidDataException("SQL comment is unterminated.");
-                if (hint) result.Add(sql[start..cursor]);
+                if (mysql)
+                {
+                    int end = cursor - 2;
+                    if (content < end && sql[content] == '+')
+                        result.Add(sql[start..cursor]); // Optimizer hints have their own grammar.
+                    else if ((content < end && sql[content] == '!') ||
+                             (profile == "mariadb-11.8" && sql.AsSpan(content, end - content).StartsWith("M!", StringComparison.Ordinal)))
+                    {
+                        int body = content + (sql[content] == 'M' ? 2 : 1);
+                        while (body < end && char.IsAsciiDigit(sql[body])) body++;
+                        // Preserve the dialect and version qualifier. Only tokenize the SQL inside it.
+                        result.Add("directive:" + sql[content..body]);
+                        ReadPart(sql[body..end], profile, layout, anonymousPlaceholders, result, ref occurrence);
+                        result.Add("end-directive");
+                    }
+                }
                 continue;
             }
             if (c is '\'' or '"' or '`' || (c == '[' && profile == "sqlite-3.45"))
             {
                 char end = c == '[' ? ']' : c;
-                bool escapes = mysql || (pg && c == '\'' && start >= 1 && sql[start - 1] is 'E' or 'e' &&
-                    (start < 2 || !WordPart(sql[start - 2])));
+                bool escapes = pg && c == '\'' && start >= 1 && sql[start - 1] is 'E' or 'e' &&
+                    (start < 2 || !WordPart(sql[start - 2]));
                 bool closed = false;
                 while (cursor < sql.Length)
                 {
@@ -149,8 +173,6 @@ internal static class SqlTokens
             }
             result.Add(sql[start..cursor]);
         }
-        if (occurrence != layout.Count) throw new InvalidDataException("SQL omits a physical occurrence.");
-        return result;
     }
 
     private static bool Letter(char ch) => ch == '_' || char.IsLetter(ch);
