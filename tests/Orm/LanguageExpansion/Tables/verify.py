@@ -71,14 +71,17 @@ with tempfile.TemporaryDirectory(prefix="korda-tables-") as output:
     if client:
         ctid = (out / "ctid.sql").read_text()
         mapped = (out / "mapped-ctid.sql").read_text()
+        equal = (out / "ctid-server-equal.sql").read_text()
+        missing = (out / "ctid-server-null.sql").read_text()
         oid = (out / "oid.sql").read_text()
         query = ("CREATE TEMP TABLE heap(oid oid); INSERT INTO heap VALUES('4294967295'::oid); "
                  f"SELECT pg_typeof({ctid}), encode(tidsend({ctid}), 'hex'), {oid}, {ctid}={mapped} FROM heap AS s; "
-                 f"SELECT {ctid} IS NULL FROM (SELECT 1) AS d LEFT JOIN heap AS s ON FALSE; "
+                 f"SELECT {equal}, {missing} FROM heap AS s; "
+                 f"SELECT ({equal}) IS NULL, {missing} FROM (SELECT 1) AS d LEFT JOIN heap AS s ON FALSE; "
                  f"SELECT {oid}='pg_catalog.pg_class'::regclass::oid::bigint FROM pg_catalog.pg_class AS s "
                  "WHERE s.oid='pg_catalog.pg_class'::regclass;")
         physical = subprocess.run(json.loads(client), input=query, check=True, capture_output=True, text=True).stdout.splitlines()
-        assert physical == ["tid|000000000001|4294967295|t","t","t"], physical
+        assert physical == ["tid|000000000001|4294967295|t","t|f","t|t","t"], physical
         print("PostgreSQL verified physical ctid bytes, outer-join NULL, widened OID and explicit catalog column.")
     for family, env in (("Sqlite", None), ("PostgreSql", "KORDA_COMPOUND_POSTGRESQL"),
                         ("MySql", "KORDA_COMPOUND_MYSQL"), ("MariaDb", "KORDA_COMPOUND_MARIADB")):

@@ -19,6 +19,7 @@ internal static class ExpansionSqlWriter
     {
         if (ProductSqlWriter.TryWrite(node, writer, parentPrecedence)) return true;
         if (SelectComparisonWriter.TryWrite(node, writer)) return true;
+        if (PhysicalLocatorWriter.TryWriteHeapPredicate(node, writer, capabilities)) return true;
         switch (node)
         {
             case TableProjectionNode relation:

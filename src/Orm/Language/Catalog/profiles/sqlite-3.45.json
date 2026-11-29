@@ -37135,6 +37135,21 @@
     },
     {
       "OperationId": "relation.rowid",
+      "AvailabilityId": "postgresql.tid.predicate",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "relation.source",
+        "relation.output",
+        "relation.profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "table.physical-row-locator",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.rowid",
       "AvailabilityId": "sqlite.rowid",
       "State": "Native",
       "ValidatorIds": [

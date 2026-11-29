@@ -140,9 +140,14 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
         Save("rowid-unqualified.sql", unqualified.Node);
         Reject("KORM-DIALECT-001", () => Save("unreachable.sql", oid.Node));
     }
+    if (profile.Family != DatabaseFamily.PostgreSql)
+        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", tuple.IsNull().Node));
     if (profile.Family == DatabaseFamily.PostgreSql)
     {
         Save("oid.sql", oid.Node);
+        Save("ctid-server-equal.sql", tuple.Eq(tuple).Node);
+        Save("ctid-server-null.sql", tuple.IsNull().Node);
+        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", mappedTuple.IsNull().Node));
         Reject("KORM-DIALECT-001", () => Save("unreachable.sql", qualified.Node));
         Reject("KORM-DIALECT-001", () => Save("unreachable.sql", tuple.Node));
         DialectCapability Row(string id, string codec) => new("relation.rowid", id, SqlCapabilityState.Native, [],

@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "3ae0ad3470943225f267518c118eefa6a93e81e9362eb00c86a6610ee1cef1fa";
+    internal const string Hash = "13770c2e2373df0afffd77601bc6163af9644d8974bd0a7728f24eaf5c7029b6";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -5425,6 +5425,8 @@ internal static class ExpansionCatalog
             ["relation.source", "relation.output", "relation.profile"], "table.values-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.rowid", "postgresql.tid", SqlCapabilityState.Unimplemented,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "postgresql.tid.exact-codec", ["postgresql.tid.exact.v1"], CommandTransportRequirement.Any),
+        new("relation.rowid", "postgresql.tid.predicate", SqlCapabilityState.Native,
+            ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.rowid", "sqlite.rowid", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.physical-row-locator", [], CommandTransportRequirement.Any),
         new("relation.rowid.get-row-id-table", "relation.rowid.get-row-id-table", SqlCapabilityState.Native,
@@ -11591,6 +11593,8 @@ internal static class ExpansionCatalog
         new("relation.record", "default", SqlCapabilityState.Emulated,
             ["relation.source", "relation.output", "relation.profile"], "table.values-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.rowid", "postgresql.tid", SqlCapabilityState.Unsupported,
+            ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.physical-row-locator", [], CommandTransportRequirement.Any),
+        new("relation.rowid", "postgresql.tid.predicate", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.physical-row-locator", [], CommandTransportRequirement.Any),
         new("relation.rowid", "sqlite.rowid", SqlCapabilityState.Native,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -17864,6 +17868,8 @@ internal static class ExpansionCatalog
             ["relation.source", "relation.output", "relation.profile"], "table.values-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.rowid", "postgresql.tid", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.physical-row-locator", [], CommandTransportRequirement.Any),
+        new("relation.rowid", "postgresql.tid.predicate", SqlCapabilityState.Unsupported,
+            ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.physical-row-locator", [], CommandTransportRequirement.Any),
         new("relation.rowid", "sqlite.rowid", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.physical-row-locator", [], CommandTransportRequirement.Any),
         new("relation.rowid.get-row-id-table", "relation.rowid.get-row-id-table", SqlCapabilityState.Native,
@@ -24062,6 +24068,8 @@ internal static class ExpansionCatalog
         new("relation.record", "default", SqlCapabilityState.Emulated,
             ["relation.source", "relation.output", "relation.profile"], "table.values-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.rowid", "postgresql.tid", SqlCapabilityState.Unsupported,
+            ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.physical-row-locator", [], CommandTransportRequirement.Any),
+        new("relation.rowid", "postgresql.tid.predicate", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.physical-row-locator", [], CommandTransportRequirement.Any),
         new("relation.rowid", "sqlite.rowid", SqlCapabilityState.Unsupported,
             ["relation.source", "relation.output", "relation.profile"], null, ExpansionPhase.None, "table.physical-row-locator", [], CommandTransportRequirement.Any),
