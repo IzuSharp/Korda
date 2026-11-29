@@ -174,6 +174,7 @@ internal static partial class QueryValidator
                 foreach (var child in QueryExpressions.Children(source)) ValidateExpression(child, outer, visibleCtes, path);
                 return source switch
                 {
+                    SqlFragmentTableNode n => (n.Relation, n.Alias),
                     TableFunctionNode n => (n.Relation, n.Alias),
                     JsonTableNode n => (n.Relation, n.Alias),
                     XmlTableNode n => (n.Relation, n.Alias),

@@ -75,6 +75,7 @@ internal static partial class QueryExpressions
         ParameterNode or LiteralNode or ColumnNode or TruthNode or TableNode or CteReferenceNode or ExcludedNode
             or JsonPathNode or SqlVariableNode or SequenceValueNode or DefaultNode or QualifiedAsteriskNode or NoConditionNode => [],
         TryCastNode n => [n.Value],
+        SqlFragmentTableNode n => [n.Fragment],
         SqlFragmentNode n => n.Slots.Select(slot => n.Children[slot]),
         AliasNode n => [n.Expression],
         CompareNode n => [n.Left, n.Right],
