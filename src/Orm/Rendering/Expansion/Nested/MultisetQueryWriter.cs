@@ -84,11 +84,11 @@ internal static class MultisetQueryWriter
         return true;
     }
 
-    private static void CheckStable(SqlNode value)
+    internal static void CheckStable(SqlNode value)
     {
         var effects = SqlSemanticBuilder.Effects(value);
         if (effects.Volatility <= SqlVolatility.StablePerStatement) return;
-        if (value is ScalarSubqueryNode or QueryNode or AggregateCallNode or OverNode or WindowCallNode or WindowNode ||
+        if (value is NestedMultisetNode or NestedRowNode or NestedOptionalRowNode or ScalarSubqueryNode or QueryNode or AggregateCallNode or OverNode or WindowCallNode or WindowNode ||
             QueryExpressions.IsAggregate(value))
         {
             foreach (var child in QueryExpressions.Children(value)) CheckStable(child);

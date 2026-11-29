@@ -22,7 +22,7 @@ def check_collections(run, directory, family):
     rows = run(setup + queries)
     parents = [(int(key),json.loads(cells)) for key,cells in (row.split("\t",1) for row in rows[:3])]
     assert parents == [(1, [[11],[11],[12]]), (2, [[20]]), (3, [])], (family, parents)
-    assert list(map(json.loads,rows[3:])) == [[[20],[11]], [], [[9],[9]]], (family, rows[3:])
+    assert list(map(json.loads,rows[3:])) == [[[20],[11]], [], [[9],[9]], [[[1,2],[[9],[9]]]]], (family, rows[3:])
     if family in {"PostgreSql", "Sqlite"}:
         data = run(setup + (directory / ("distinct-" + family + ".sql")).read_text())[0]
         assert sorted(json.loads(data)) == [[11],[12],[20]]
