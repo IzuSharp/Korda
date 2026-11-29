@@ -41,9 +41,20 @@ def main():
         for family, container, client in (
             ("Sqlite", None, []),
             ("PostgreSql", args.postgres_container, ["psql", "-U", "postgres", "-XqAt", "-F", "\t", "-v", "ON_ERROR_STOP=1"]),
-            ("MySql", args.mysql_container, ["mysql", "-uroot", "-BN"]),
-            ("MariaDb", args.mariadb_container, ["mariadb", "-uroot", "-BN"]),
+            ("MySql", args.mysql_container, ["mysql", "--default-character-set=utf8mb4", "-uroot", "-BN"]),
+            ("MariaDb", args.mariadb_container, ["mariadb", "--default-character-set=utf8mb4", "-uroot", "-BN"]),
         ):
+            parts = (out / (family + ".declaration-profiles.sql")).read_text().splitlines()
+            expressions = "SELECT " + ", ".join(parts) + ";"
+            if family == "Sqlite":
+                with sqlite3.connect(":memory:") as connection:
+                    if connection.execute(expressions).fetchone() != (2, 1, 0, "ok", 1):
+                        raise AssertionError((family, "position, collation and Boolean field"))
+            elif container:
+                values = server_query(container, client, expressions)
+                expected = "2\t1\t0\tok\tt" if family == "PostgreSql" else "2\t1\t0\tok\t1"
+                if values != [expected]:
+                    raise AssertionError((family, "position, collation and Boolean field", values))
             client_ddl, client_value, flat_record = (out / (family + ".generation.sql")).read_text().splitlines()
             insert_client = f"INSERT INTO client_model (stored_value) VALUES ({client_value});"
             if family == "Sqlite":

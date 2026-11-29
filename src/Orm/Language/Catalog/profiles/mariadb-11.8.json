@@ -1905,7 +1905,7 @@
     {
       "OperationId": "atom.a01.append",
       "AvailabilityId": "atom.a01.append",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -1918,7 +1918,7 @@
     {
       "OperationId": "atom.a01.as",
       "AvailabilityId": "atom.a01.as",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -1931,7 +1931,7 @@
     {
       "OperationId": "atom.a01.as.cte",
       "AvailabilityId": "atom.a01.as.cte",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -1944,7 +1944,7 @@
     {
       "OperationId": "atom.a01.as.window",
       "AvailabilityId": "atom.a01.as.window",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -1957,33 +1957,39 @@
     {
       "OperationId": "atom.a01.asMaterialized.cte",
       "AvailabilityId": "atom.a01.asMaterialized.cte",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
-        "atom.operand-context"
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "cte.as-materialized.mariadb-11.8",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "atom.a01.asNotMaterialized.cte",
       "AvailabilityId": "atom.a01.asNotMaterialized.cte",
-      "State": "Unimplemented",
+      "State": "Unsupported",
       "ValidatorIds": [
-        "atom.operand-context"
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": null,
+      "ReasonId": "cte.as-not-materialized.mariadb-11.8",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "atom.a01.collate",
       "AvailabilityId": "atom.a01.collate",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -1996,7 +2002,7 @@
     {
       "OperationId": "atom.a01.collation",
       "AvailabilityId": "atom.a01.collation",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2009,7 +2015,7 @@
     {
       "OperationId": "atom.a01.dataType.projection",
       "AvailabilityId": "atom.a01.dataType.projection",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2022,7 +2028,7 @@
     {
       "OperationId": "atom.a01.dataTypes.projection",
       "AvailabilityId": "atom.a01.dataTypes.projection",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2035,7 +2041,7 @@
     {
       "OperationId": "atom.a01.equalsIgnoreCase",
       "AvailabilityId": "atom.a01.equalsIgnoreCase",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2048,7 +2054,7 @@
     {
       "OperationId": "atom.a01.field.condition",
       "AvailabilityId": "atom.a01.field.condition",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2061,7 +2067,7 @@
     {
       "OperationId": "atom.a01.field.identity",
       "AvailabilityId": "atom.a01.field.identity",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2074,7 +2080,7 @@
     {
       "OperationId": "atom.a01.field.position",
       "AvailabilityId": "atom.a01.field.position",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2085,9 +2091,22 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "atom.a01.field.position",
+      "AvailabilityId": "atom.a01.field.position.singleton",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "atom.operand-context"
+      ],
+      "LoweringRuleId": "atom.field-position.null-safe-case",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "atom.a01.field.projection",
       "AvailabilityId": "atom.a01.field.projection",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2100,7 +2119,7 @@
     {
       "OperationId": "atom.a01.fieldStream.projection",
       "AvailabilityId": "atom.a01.fieldStream.projection",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2113,7 +2132,7 @@
     {
       "OperationId": "atom.a01.fields.degree1",
       "AvailabilityId": "atom.a01.fields.degree1",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2126,7 +2145,7 @@
     {
       "OperationId": "atom.a01.fields.degree10",
       "AvailabilityId": "atom.a01.fields.degree10",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2139,7 +2158,7 @@
     {
       "OperationId": "atom.a01.fields.degree11",
       "AvailabilityId": "atom.a01.fields.degree11",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2152,7 +2171,7 @@
     {
       "OperationId": "atom.a01.fields.degree12",
       "AvailabilityId": "atom.a01.fields.degree12",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2165,7 +2184,7 @@
     {
       "OperationId": "atom.a01.fields.degree13",
       "AvailabilityId": "atom.a01.fields.degree13",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2178,7 +2197,7 @@
     {
       "OperationId": "atom.a01.fields.degree14",
       "AvailabilityId": "atom.a01.fields.degree14",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2191,7 +2210,7 @@
     {
       "OperationId": "atom.a01.fields.degree15",
       "AvailabilityId": "atom.a01.fields.degree15",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2204,7 +2223,7 @@
     {
       "OperationId": "atom.a01.fields.degree16",
       "AvailabilityId": "atom.a01.fields.degree16",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2217,7 +2236,7 @@
     {
       "OperationId": "atom.a01.fields.degree17",
       "AvailabilityId": "atom.a01.fields.degree17",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2230,7 +2249,7 @@
     {
       "OperationId": "atom.a01.fields.degree18",
       "AvailabilityId": "atom.a01.fields.degree18",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2243,7 +2262,7 @@
     {
       "OperationId": "atom.a01.fields.degree19",
       "AvailabilityId": "atom.a01.fields.degree19",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2256,7 +2275,7 @@
     {
       "OperationId": "atom.a01.fields.degree2",
       "AvailabilityId": "atom.a01.fields.degree2",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2269,7 +2288,7 @@
     {
       "OperationId": "atom.a01.fields.degree20",
       "AvailabilityId": "atom.a01.fields.degree20",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2282,7 +2301,7 @@
     {
       "OperationId": "atom.a01.fields.degree21",
       "AvailabilityId": "atom.a01.fields.degree21",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2295,7 +2314,7 @@
     {
       "OperationId": "atom.a01.fields.degree22",
       "AvailabilityId": "atom.a01.fields.degree22",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2308,7 +2327,7 @@
     {
       "OperationId": "atom.a01.fields.degree3",
       "AvailabilityId": "atom.a01.fields.degree3",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2321,7 +2340,7 @@
     {
       "OperationId": "atom.a01.fields.degree4",
       "AvailabilityId": "atom.a01.fields.degree4",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2334,7 +2353,7 @@
     {
       "OperationId": "atom.a01.fields.degree5",
       "AvailabilityId": "atom.a01.fields.degree5",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2347,7 +2366,7 @@
     {
       "OperationId": "atom.a01.fields.degree6",
       "AvailabilityId": "atom.a01.fields.degree6",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2360,7 +2379,7 @@
     {
       "OperationId": "atom.a01.fields.degree7",
       "AvailabilityId": "atom.a01.fields.degree7",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2373,7 +2392,7 @@
     {
       "OperationId": "atom.a01.fields.degree8",
       "AvailabilityId": "atom.a01.fields.degree8",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2386,7 +2405,7 @@
     {
       "OperationId": "atom.a01.fields.degree9",
       "AvailabilityId": "atom.a01.fields.degree9",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2399,7 +2418,7 @@
     {
       "OperationId": "atom.a01.fields.projection",
       "AvailabilityId": "atom.a01.fields.projection",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2412,7 +2431,7 @@
     {
       "OperationId": "atom.a01.fields.variable",
       "AvailabilityId": "atom.a01.fields.variable",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2425,7 +2444,7 @@
     {
       "OperationId": "atom.a01.fieldsRow.projection",
       "AvailabilityId": "atom.a01.fieldsRow.projection",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2438,7 +2457,7 @@
     {
       "OperationId": "atom.a01.first",
       "AvailabilityId": "atom.a01.first",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2451,7 +2470,7 @@
     {
       "OperationId": "atom.a01.hasLength.descriptor",
       "AvailabilityId": "atom.a01.hasLength.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2464,7 +2483,7 @@
     {
       "OperationId": "atom.a01.hasPrecision.descriptor",
       "AvailabilityId": "atom.a01.hasPrecision.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2477,7 +2496,7 @@
     {
       "OperationId": "atom.a01.hasScale.descriptor",
       "AvailabilityId": "atom.a01.hasScale.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2490,7 +2509,7 @@
     {
       "OperationId": "atom.a01.indexOf.projection",
       "AvailabilityId": "atom.a01.indexOf.projection",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2503,7 +2522,7 @@
     {
       "OperationId": "atom.a01.isArray.descriptor",
       "AvailabilityId": "atom.a01.isArray.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2516,7 +2535,7 @@
     {
       "OperationId": "atom.a01.isBinary.descriptor",
       "AvailabilityId": "atom.a01.isBinary.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2529,7 +2548,7 @@
     {
       "OperationId": "atom.a01.isBoolean.descriptor",
       "AvailabilityId": "atom.a01.isBoolean.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2542,7 +2561,7 @@
     {
       "OperationId": "atom.a01.isDate.descriptor",
       "AvailabilityId": "atom.a01.isDate.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2555,7 +2574,7 @@
     {
       "OperationId": "atom.a01.isDateTime.descriptor",
       "AvailabilityId": "atom.a01.isDateTime.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2568,7 +2587,7 @@
     {
       "OperationId": "atom.a01.isDecimal.descriptor",
       "AvailabilityId": "atom.a01.isDecimal.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2581,7 +2600,7 @@
     {
       "OperationId": "atom.a01.isFloat.descriptor",
       "AvailabilityId": "atom.a01.isFloat.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2594,7 +2613,7 @@
     {
       "OperationId": "atom.a01.isInteger.descriptor",
       "AvailabilityId": "atom.a01.isInteger.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2607,7 +2626,7 @@
     {
       "OperationId": "atom.a01.isInterval.descriptor",
       "AvailabilityId": "atom.a01.isInterval.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2620,7 +2639,7 @@
     {
       "OperationId": "atom.a01.isJson.descriptor",
       "AvailabilityId": "atom.a01.isJson.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2633,7 +2652,7 @@
     {
       "OperationId": "atom.a01.isNumeric.descriptor",
       "AvailabilityId": "atom.a01.isNumeric.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2646,7 +2665,7 @@
     {
       "OperationId": "atom.a01.isString.descriptor",
       "AvailabilityId": "atom.a01.isString.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2659,7 +2678,7 @@
     {
       "OperationId": "atom.a01.isTemporal.descriptor",
       "AvailabilityId": "atom.a01.isTemporal.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2672,7 +2691,7 @@
     {
       "OperationId": "atom.a01.isTime.descriptor",
       "AvailabilityId": "atom.a01.isTime.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2685,7 +2704,7 @@
     {
       "OperationId": "atom.a01.isTimeWithTimeZone.descriptor",
       "AvailabilityId": "atom.a01.isTimeWithTimeZone.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2698,7 +2717,7 @@
     {
       "OperationId": "atom.a01.isTimestamp.descriptor",
       "AvailabilityId": "atom.a01.isTimestamp.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2711,7 +2730,7 @@
     {
       "OperationId": "atom.a01.isTimestampWithTimeZone.descriptor",
       "AvailabilityId": "atom.a01.isTimestampWithTimeZone.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2724,7 +2743,7 @@
     {
       "OperationId": "atom.a01.isUuid.descriptor",
       "AvailabilityId": "atom.a01.isUuid.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2737,7 +2756,7 @@
     {
       "OperationId": "atom.a01.isXml.descriptor",
       "AvailabilityId": "atom.a01.isXml.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2750,7 +2769,7 @@
     {
       "OperationId": "atom.a01.last",
       "AvailabilityId": "atom.a01.last",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2763,7 +2782,7 @@
     {
       "OperationId": "atom.a01.length.descriptor",
       "AvailabilityId": "atom.a01.length.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2776,7 +2795,7 @@
     {
       "OperationId": "atom.a01.lengthDefined.descriptor",
       "AvailabilityId": "atom.a01.lengthDefined.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2789,7 +2808,7 @@
     {
       "OperationId": "atom.a01.name",
       "AvailabilityId": "atom.a01.name",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2802,7 +2821,7 @@
     {
       "OperationId": "atom.a01.nullability.descriptor",
       "AvailabilityId": "atom.a01.nullability.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2815,7 +2834,7 @@
     {
       "OperationId": "atom.a01.nullable.descriptor",
       "AvailabilityId": "atom.a01.nullable.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2828,7 +2847,7 @@
     {
       "OperationId": "atom.a01.parts",
       "AvailabilityId": "atom.a01.parts",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2841,7 +2860,7 @@
     {
       "OperationId": "atom.a01.partsCount",
       "AvailabilityId": "atom.a01.partsCount",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2854,7 +2873,7 @@
     {
       "OperationId": "atom.a01.precision.descriptor",
       "AvailabilityId": "atom.a01.precision.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2867,7 +2886,7 @@
     {
       "OperationId": "atom.a01.precisionDefined.descriptor",
       "AvailabilityId": "atom.a01.precisionDefined.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2880,7 +2899,7 @@
     {
       "OperationId": "atom.a01.qualified",
       "AvailabilityId": "atom.a01.qualified",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2893,7 +2912,7 @@
     {
       "OperationId": "atom.a01.qualifier",
       "AvailabilityId": "atom.a01.qualifier",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2906,7 +2925,7 @@
     {
       "OperationId": "atom.a01.qualifierQualified",
       "AvailabilityId": "atom.a01.qualifierQualified",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2919,7 +2938,7 @@
     {
       "OperationId": "atom.a01.quotedName",
       "AvailabilityId": "atom.a01.quotedName",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2932,7 +2951,7 @@
     {
       "OperationId": "atom.a01.scale.descriptor",
       "AvailabilityId": "atom.a01.scale.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2945,7 +2964,7 @@
     {
       "OperationId": "atom.a01.scaleDefined.descriptor",
       "AvailabilityId": "atom.a01.scaleDefined.descriptor",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],
@@ -2958,7 +2977,7 @@
     {
       "OperationId": "atom.a01.unqualifiedName",
       "AvailabilityId": "atom.a01.unqualifiedName",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "atom.operand-context"
       ],

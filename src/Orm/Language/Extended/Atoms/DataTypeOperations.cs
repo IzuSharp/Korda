@@ -77,7 +77,7 @@ public static partial class DataTypeOperations
 
     /// <summary>Tests the SQL descriptor's Temporal type classification.</summary>
     public static bool IsTemporal<T>(this SqlType<T> type) =>
-        type.Descriptor.Id.Value is "date" or "time" or "timetz" or "timestamp" or "timestamptz" or "interval";
+        type.IsDateTime() || type.IsInterval();
 
     /// <summary>Tests the SQL descriptor's support for length facets.</summary>
     public static bool HasLength<T>(this SqlType<T> type) =>
