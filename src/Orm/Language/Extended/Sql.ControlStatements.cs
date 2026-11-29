@@ -38,8 +38,12 @@ public sealed class RoutineParameter<T>
 }
 
 /// <summary>A static SQL statement that can be composed into an anonymous block.</summary>
-public class SqlStatement
+public class SqlStatement : IStatementPart
 {
+    SqlNode IStatementPart.StatementNode => Node;
+    ParameterValues IStatementPart.StatementCaptures => Captured;
+    ResultShape? IStatementPart.DeclaredResult => null;
+
     internal SqlNode Node { get; }
     internal ParameterValues Captured { get; }
     internal SqlStatement(SqlNode node, ParameterValues captured) => (Node, Captured) = (node, captured);

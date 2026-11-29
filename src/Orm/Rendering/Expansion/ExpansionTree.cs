@@ -109,6 +109,7 @@ internal class ExpansionTree
     internal SqlNode Children(SqlNode node) => node switch
     {
         QualifiedAsteriskNode or NoConditionNode or DomainValueNode => node,
+        DataChangeDeltaNode n => RewriteDelta(n),
         DefaultNode n => n,
         TryCastNode n => RewriteTryCast(n),
         CollatedNode n => RewriteCollated(n),
@@ -189,6 +190,12 @@ internal class ExpansionTree
         XmlTableNode n => RewriteXmlTableNode(n),
         _ => throw new KordaOrmException("KORM-MODEL-001", "Expansion", "Unrecognised SqlNode variant.")
     };
+
+    private DataChangeDeltaNode RewriteDelta(DataChangeDeltaNode node)
+    {
+        var changed = (DmlNode)Visit(node.Mutation);
+        return ReferenceEquals(changed, node.Mutation) ? node : node with { Mutation = changed };
+    }
 
     private CollatedNode RewriteCollated(CollatedNode node)
     {

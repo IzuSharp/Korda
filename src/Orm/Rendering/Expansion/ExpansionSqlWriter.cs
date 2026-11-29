@@ -8,6 +8,9 @@ internal static class ExpansionSqlWriter
     {
         switch (node)
         {
+            case ReturningProjectionNode { Image: not null } returning:
+                DataChangeDeltaLowering.WriteProjection(returning, writer);
+                return true;
             case NestedMultisetNode nested:
                 MultisetQueryWriter.Write(nested, writer);
                 return true;
