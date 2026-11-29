@@ -114,6 +114,7 @@ jobs:
     if: >-
       !cancelled() && needs.verify.result == 'success' && github.event_name == 'push' &&
       github.ref == 'refs/heads/main' && github.repository == 'IzuSharp/Korda' &&
+      needs.publish.result == 'success' &&
       fromJSON(needs.plan.outputs.plan).publication_stages[1][0] != null && vars.NUGET_PUBLISH_ENABLED == 'true'
     strategy:
       fail-fast: false
@@ -134,6 +135,7 @@ jobs:
     if: >-
       !cancelled() && needs.verify.result == 'success' && github.event_name == 'push' &&
       github.ref == 'refs/heads/main' && github.repository == 'IzuSharp/Korda' &&
+      needs.publish.result == 'success' && needs.publish-execution.result == 'success' &&
       fromJSON(needs.plan.outputs.plan).publication_stages[2][0] != null && vars.NUGET_PUBLISH_ENABLED == 'true'
     strategy:
       fail-fast: false

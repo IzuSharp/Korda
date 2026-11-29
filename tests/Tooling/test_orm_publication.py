@@ -84,9 +84,11 @@ class PublicationTests(unittest.TestCase):
         for stage, name in enumerate(("publish", "publish-execution", "publish-providers")):
             job = ci.split(f"\n  {name}:\n", 1)[1].split("\n  publish-", 1)[0]
             condition = " ".join(job.split("    if: >-\n")[1].split("    strategy:")[0].split())
+            prerequisites = ["", "needs.publish.result == 'success' && ",
+                             "needs.publish.result == 'success' && needs.publish-execution.result == 'success' && "]
             self.assertEqual(condition, "!cancelled() && needs.verify.result == 'success' && github.event_name == 'push' && "
                              "github.ref == 'refs/heads/main' && github.repository == 'IzuSharp/Korda' && "
-                             f"fromJSON(needs.plan.outputs.plan).publication_stages[{stage}][0] != null && "
+                             f"{prerequisites[stage]}fromJSON(needs.plan.outputs.plan).publication_stages[{stage}][0] != null && "
                              "vars.NUGET_PUBLISH_ENABLED == 'true'")
             self.assertIn(f"include: ${{{{ fromJSON(needs.plan.outputs.plan).publication_stages[{stage}] }}}}", job)
             self.assertIn("uses: ./.github/workflows/release.yml", job)
