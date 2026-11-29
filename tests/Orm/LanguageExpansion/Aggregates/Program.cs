@@ -55,6 +55,14 @@ Check(new LeafWriter(DatabaseFamily.MySql).Render(Sql.CountDistinct(keyed).Node)
     "Composite distinct table count uses every primary-key component.");
 Expect("KORM-DIALECT-001", () => new LeafWriter(DatabaseFamily.Sqlite).Render(Sql.CountDistinct(keyed).Node));
 
+Field<int?> deferred = Sql.Mode().WithinGroupOrderBy(price, SortDirection.Descending);
+Check(new LeafWriter(DatabaseFamily.PostgreSql).Render(deferred.Node) == "mode() WITHIN GROUP (ORDER BY \"price\" DESC)",
+    "Ordered MODE infers its nullable carrier and uses its one ordering key.");
+var countRows = Sql.CountDistinct(Sql.Row(price, title));
+Check(new LeafWriter(DatabaseFamily.PostgreSql).Render(countRows.Node) == "count(DISTINCT (\"price\", \"title\"))", "PG distinct tuple count");
+Expect("KORM-DIALECT-001", () => new LeafWriter(DatabaseFamily.Sqlite).Render(countRows.Node));
+Check(price.SumOver().Node is OverNode { Function: FunctionNode { Function: FunctionId.Sum } }, "Windowed SUM alias");
+
 var window = Sql.Window().OrderBy(price.Asc());
 var lag = Sql.Lag(price, Sql.Literal(1, SqlTypes.Int32), Sql.Literal(-1, SqlTypes.Int32)).Over(window);
 Check(lag.Node is WindowCallNode { Offset: LiteralNode, Default: LiteralNode, InlineWindow: not null }, "Lag preserves both explicit arguments");
