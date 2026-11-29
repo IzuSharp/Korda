@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -16,6 +17,11 @@ internal static class LiteralValue
         {
             null => new TypedLiteral.NullValue(),
             bool v when carrier == typeof(bool) => new TypedLiteral.BooleanValue(v),
+            sbyte v when carrier == typeof(sbyte) && type.Descriptor.Id.Value == "int8" => new TypedLiteral.IntegerValue(v),
+            byte v when carrier == typeof(byte) && type.Descriptor.Id.Value == "uint8" => new TypedLiteral.UnsignedValue(v),
+            ushort v when carrier == typeof(ushort) && type.Descriptor.Id.Value == "uint16" => new TypedLiteral.UnsignedValue(v),
+            uint v when carrier == typeof(uint) && type.Descriptor.Id.Value == "uint32" => new TypedLiteral.UnsignedValue(v),
+            BigInteger v when carrier == typeof(BigInteger) && type.Descriptor.Id.Value == "decimal-integer" => new TypedLiteral.BigIntegerValue(v),
             short v when carrier == typeof(short) => new TypedLiteral.IntegerValue(v),
             int v when carrier == typeof(int) => new TypedLiteral.IntegerValue(v),
             long v when carrier == typeof(long) => new TypedLiteral.IntegerValue(v),
@@ -85,6 +91,9 @@ internal static class LiteralValue
                 writer.Write((byte)14); writer.Write((uint)v.Value.Length); writer.Write(v.Value.AsSpan()); break;
             case TypedLiteral.OffsetTimeValue v:
                 writer.Write((byte)15); writer.Write(v.Value.NanosecondsOfDay); writer.Write(v.Value.OffsetSeconds); break;
+            case TypedLiteral.BigIntegerValue v:
+                var integer = v.Value.ToByteArray(isUnsigned: false, isBigEndian: false);
+                writer.Write((byte)16); writer.Write((uint)integer.Length); writer.Write(integer); break;
             default:
                 throw new KordaOrmException("KORM-MODEL-001", "Literal", "Unknown structural literal.");
         }
