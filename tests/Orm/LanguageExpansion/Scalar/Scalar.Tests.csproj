@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="*.cs" />
+    <Compile Include="$(ScalarConsumer)" Condition="'$(ScalarConsumer)' != ''" />
     <ProjectReference Include="../../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
   </ItemGroup>
 </Project>

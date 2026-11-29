@@ -66,6 +66,58 @@ internal static class ScalarFunctions
         [FunctionId.Uuid] = new(ScalarType.Uuid, [], 0, false, SqlVolatility.Volatile),
         [FunctionId.UuidToBin] = new(ScalarType.Binary, [ScalarType.Uuid], 1, false, SqlVolatility.Immutable),
         [FunctionId.BinToUuid] = new(ScalarType.Uuid, [ScalarType.Binary], 1, true, SqlVolatility.Immutable),
+        [FunctionId.Cbrt] = new(ScalarType.Float64, [ScalarType.Float64], 1, true, SqlVolatility.Immutable),
+        [FunctionId.Cot] = new(ScalarType.Float64, [ScalarType.Float64], 1, true, SqlVolatility.Immutable),
+        [FunctionId.Deg] = new(ScalarType.Float64, [ScalarType.Float64], 1, true, SqlVolatility.Immutable),
+        [FunctionId.Rad] = new(ScalarType.Float64, [ScalarType.Float64], 1, true, SqlVolatility.Immutable),
+        [FunctionId.Square] = new(ScalarType.Float64, [ScalarType.Float64], 1, true, SqlVolatility.Immutable),
+        [FunctionId.Acot] = new(ScalarType.Float64, [ScalarType.Float64], 1, true, SqlVolatility.Immutable),
+        [FunctionId.Acoth] = new(ScalarType.Float64, [ScalarType.Float64], 1, true, SqlVolatility.Immutable),
+        [FunctionId.Coth] = new(ScalarType.Float64, [ScalarType.Float64], 1, true, SqlVolatility.Immutable),
+        [FunctionId.Root] = new(ScalarType.Float64, [ScalarType.Float64, ScalarType.Float64], 2, true, SqlVolatility.Immutable),
+        [FunctionId.Log] = new(ScalarType.Float64, [ScalarType.Float64, ScalarType.Int32], 2, true, SqlVolatility.Immutable),
+        [FunctionId.Sign] = new(ScalarType.Int32, [ScalarType.Float64], 1, true, SqlVolatility.Immutable),
+        [FunctionId.E] = new(ScalarType.Float64, [], 0, false, SqlVolatility.Immutable),
+        [FunctionId.Tau] = new(ScalarType.Float64, [], 0, false, SqlVolatility.Immutable),
+        [FunctionId.Rand] = new(ScalarType.Float64, [], 0, false, SqlVolatility.Volatile),
+        [FunctionId.Minus] = new(ScalarType.Float64, [ScalarType.Float64], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Neg] = new(ScalarType.Float64, [ScalarType.Float64], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Abs] = new(ScalarType.Float64, [ScalarType.Float64], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Round] = new(ScalarType.Float64, [ScalarType.Float64, ScalarType.Int32], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Trunc] = new(ScalarType.Float64, [ScalarType.Float64, ScalarType.Int32], 1, false, SqlVolatility.Immutable),
+        [FunctionId.WidthBucket] = new(ScalarType.Int32, [ScalarType.Float64, ScalarType.Float64, ScalarType.Float64, ScalarType.Int32], 4, true, SqlVolatility.Immutable),
+        [FunctionId.BitNand] = new(ScalarType.Int32, [ScalarType.Int32, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
+        [FunctionId.BitNor] = new(ScalarType.Int32, [ScalarType.Int32, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
+        [FunctionId.BitXNor] = new(ScalarType.Int32, [ScalarType.Int32, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
+        [FunctionId.BitGet] = new(ScalarType.Int32, [ScalarType.Int32, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
+        [FunctionId.BitCount] = new(ScalarType.Int32, [ScalarType.Int32], 1, false, SqlVolatility.Immutable),
+        [FunctionId.BitSet] = new(ScalarType.Int32, [ScalarType.Int32, ScalarType.Int32, ScalarType.Int32], 2, true, SqlVolatility.Immutable),
+        [FunctionId.Ascii] = new(ScalarType.Int32, [ScalarType.Text], 1, false, SqlVolatility.Immutable),
+        [FunctionId.BitLength] = new(ScalarType.Int32, [ScalarType.Text], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Chr] = new(ScalarType.Text, [ScalarType.Int32], 1, true, SqlVolatility.Immutable),
+        [FunctionId.Space] = new(ScalarType.Text, [ScalarType.Int32], 1, true, SqlVolatility.Immutable),
+        [FunctionId.Left] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
+        [FunctionId.Right] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
+        [FunctionId.Repeat] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
+        [FunctionId.Lower] = new(ScalarType.Text, [ScalarType.Text], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Upper] = new(ScalarType.Text, [ScalarType.Text], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Md5] = new(ScalarType.Text, [ScalarType.Text], 1, false, SqlVolatility.Immutable),
+        [FunctionId.Concat] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text], 2, false, SqlVolatility.Immutable),
+        [FunctionId.SplitPart] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text, ScalarType.Int32], 3, false, SqlVolatility.Immutable),
+        [FunctionId.SubstringIndex] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text, ScalarType.Int32], 3, false, SqlVolatility.Immutable),
+        [FunctionId.Position] = new(ScalarType.Int32, [ScalarType.Text, ScalarType.Text, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
+        [FunctionId.Translate] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text, ScalarType.Text], 3, false, SqlVolatility.Immutable),
+        [FunctionId.Lpad] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Int32, ScalarType.Text], 2, false, SqlVolatility.Immutable),
+        [FunctionId.Rpad] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Int32, ScalarType.Text], 2, false, SqlVolatility.Immutable),
+        [FunctionId.RegexpReplaceAll] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text, ScalarType.Text], 3, false, SqlVolatility.Immutable),
+        [FunctionId.RegexpReplaceFirst] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text, ScalarType.Text], 3, false, SqlVolatility.Immutable),
+        [FunctionId.Overlay] = new(ScalarType.Text, [ScalarType.Text, ScalarType.Text, ScalarType.Int32, ScalarType.Int32], 3, false, SqlVolatility.Immutable),
+        [FunctionId.ToHex] = new(ScalarType.Text, [ScalarType.Int32], 1, false, SqlVolatility.Immutable),
+        [FunctionId.BinaryLtrim] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Binary], 2, false, SqlVolatility.Immutable),
+        [FunctionId.BinaryRtrim] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Binary], 2, false, SqlVolatility.Immutable),
+        [FunctionId.BinaryTrim] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Binary], 2, false, SqlVolatility.Immutable),
+        [FunctionId.BinaryOverlay] = new(ScalarType.Binary, [ScalarType.Binary, ScalarType.Binary, ScalarType.Int32, ScalarType.Int32], 3, false, SqlVolatility.Immutable),
+        [FunctionId.BinaryPosition] = new(ScalarType.Int32, [ScalarType.Binary, ScalarType.Binary, ScalarType.Int32], 2, false, SqlVolatility.Immutable),
     }.ToFrozenDictionary();
 
     internal static ScalarFunctionSignature? Signature(FunctionId operation) => Signatures.GetValueOrDefault(operation);
@@ -134,7 +186,7 @@ internal static partial class SqlSemanticBuilder
         }
         if (result != ScalarFunctions.Descriptor(spec.Result, nullable))
             throw new KordaOrmException("KORM-QUERY-002", "ScalarFunction", "The declared result differs from the scalar function type rule.");
-        if (operation is FunctionId.Shl or FunctionId.Shr && arguments[1] is LiteralNode { Value: TypedLiteral.IntegerValue { Value: < 0 or >= 32 } })
+        if (operation is FunctionId.Shl or FunctionId.Shr or FunctionId.BitSet or FunctionId.BitGet && arguments[1] is LiteralNode { Value: TypedLiteral.IntegerValue { Value: < 0 or >= 32 } })
             throw Diagnostics.Range("KORM-QUERY-002", nameof(arguments), "A 32-bit shift requires an offset from 0 through 31.");
         return Function(operation, arguments, result, conversionId: null, distinct: false);
     }

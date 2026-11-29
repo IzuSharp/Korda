@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 from uuid import UUID
 
-from catalog_checks import verify
+from catalog_checks import generate_consumer, verify
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
@@ -20,12 +20,19 @@ def main():
         raise RuntimeError(f"SQLite 3.45+ is required, found {sqlite3.sqlite_version}")
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
+        consumer = work / "GeneratedScalarConsumer.cs"
+        generate_consumer(ROOT, consumer)
         subprocess.run(["dotnet", "publish", str(HERE / "Scalar.Tests.csproj"), "-c", "Release",
-                        "-r", "linux-x64", "-p:PublishAot=true", "-o", str(work / "publish")], cwd=ROOT, check=True)
+                        "-r", "linux-x64", "-p:PublishAot=true", f"-p:ScalarConsumer={consumer}", "-o", str(work / "publish")], cwd=ROOT, check=True)
         verify(ROOT, ROOT / "src/Orm/Language/bin/Release/net11.0/Korda.Orm.Language.xml")
         cases = work / "cases.json"
         subprocess.run([str(work / "publish/Korda.Orm.LanguageExpansion.Tests"), str(cases)], cwd=ROOT, check=True)
         expected = {
+            "nand": 2147483647, "xnor": -6, "popcount": 32, "popcount-null": None, "bit-get": 1,
+            "bit-set": -2147483648, "bit-clear": 2147483647, "invalid-bit-value": None,
+            "negative": -3.5, "square": 12.25, "round": 1.23, "upper": "MIXED", "concat-null": None,
+            "position-offset": 5, "position-absent": 0, "overlay": "azc", "binary-overlay": bytes.fromhex("00600041"),
+            "binary-position": 4, "binary-trim": b"A", "binary-ltrim": b"A\0", "binary-rtrim": bytes.fromhex("00ff41"),
             "bits": 2, "signed-and": -2147483648, "signed-xor": 2147483647,
             "shift": 8, "shift-width": -2147483648, "shift-right": -2, "null-bits": None,
             "substring": "😀c", "substring-zero": "", "replace": "zzbb", "remove": "bb", "bytes": 4,

@@ -34,3 +34,55 @@ def verify(root, xml):
     if not expected or set(expected) != actual:
         missing, extra = set(expected) - actual, actual - set(expected)
         raise ValueError(f"Scalar public declarations differ from the catalogue: missing={missing}, extra={extra}")
+
+
+def generate_consumer(root, target):
+    """Generate one public call per maintained identity, with distinct values/field nodes."""
+    types = {
+        "System.Double": ("double", "Float64", "1.25D"),
+        "System.Int32": ("int", "Int32", "1"),
+        "System.Int64": ("long", "Int64", "1L"),
+        "System.String": ("string", "Text", '"test"'),
+        "System.Byte[]": ("byte[]", "Binary", "new byte[] { 0, 255 }"),
+        "System.DateOnly": ("DateOnly", "Date", "new DateOnly(2024, 2, 29)"),
+        "System.Guid": ("Guid", "Uuid", "Guid.Empty"),
+    }
+
+    def argument(metadata, allow_null):
+        field = metadata.startswith("Korda.Orm.Field`1<")
+        if field:
+            metadata = metadata[len("Korda.Orm.Field`1<"):-1]
+        nullable = metadata.startswith("System.Nullable`1<")
+        if nullable:
+            metadata = metadata[len("System.Nullable`1<"):-1]
+        nullable |= allow_null and metadata in ("System.String", "System.Byte[]")
+        carrier, descriptor, value = types[metadata]
+        if nullable:
+            carrier += "?"
+            descriptor = "Nullable" + descriptor
+        literal = f"({carrier})({value})"
+        return (f"Sql.Literal({literal}, SqlTypes.{descriptor})" if field else literal, descriptor, field)
+
+    source = ["using Korda.Orm;", "namespace Korda.Orm.ScalarTests;", "internal static partial class Program", "{"]
+    families = []
+    for family in ("E01", "E02", "E03", "E04", "E05", "E06"):
+        families.append(family)
+        source += [f"    private static void Verify{family}(ref int total)", "    {"]
+        path = root / "src/Orm/Language/Catalog/operations" / f"{family}.json"
+        for op in json.loads(path.read_text())["Operations"]:
+            if op["SemanticConstructor"] != "Korda.Orm.SqlSemanticBuilder.ScalarFunction":
+                continue
+            name = op["OperationId"].split(".", 1)[1]
+            name = name[0].upper() + name[1:]
+            for m in op["CSharpMethods"]:
+                nullable = m["MethodName"].endswith("Nullable")
+                parts = [argument(p["Type"], nullable) for p in m["Parameters"]]
+                call = f"Sql.{m['MethodName']}(" + ", ".join(x[0] for x in parts) + ")"
+                roles = "".join("F" if x[2] else "V" for x in parts)
+                _, result, _ = argument(m["ReturnType"], nullable or op["NullRule"].startswith("Result may"))
+                source.append(f'        CheckBinding({call}, FunctionId.{name}, "{roles}", SqlTypes.{result}, ref total);')
+        source.append("    }")
+    source += ["    static partial void CheckDeclarations(ref int total)", "    {"]
+    source.extend(f"        Verify{name}(ref total);" for name in families)
+    source += ["    }", "}"]
+    target.write_text("\n".join(source) + "\n")

@@ -447,4 +447,616 @@ public static partial class Sql
     public static Field<double?> FloorNullable(Field<double?> value) =>
         ScalarFunctions.Create(FunctionId.Floor, SqlTypes.NullableFloat64,
             value);
+
+    /// <summary>Constructs the SQL Cbrt operation.</summary>
+    public static Field<double?> Cbrt(double value) =>
+        ScalarFunctions.Create(FunctionId.Cbrt, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Cbrt operation.</summary>
+    public static Field<double?> Cbrt(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Cbrt, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Cbrt operation for nullable operands.</summary>
+    public static Field<double?> CbrtNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Cbrt, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Cbrt operation for nullable operands.</summary>
+    public static Field<double?> CbrtNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Cbrt, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Cot operation.</summary>
+    public static Field<double?> Cot(double value) =>
+        ScalarFunctions.Create(FunctionId.Cot, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Cot operation.</summary>
+    public static Field<double?> Cot(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Cot, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Cot operation for nullable operands.</summary>
+    public static Field<double?> CotNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Cot, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Cot operation for nullable operands.</summary>
+    public static Field<double?> CotNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Cot, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Deg operation.</summary>
+    public static Field<double?> Deg(double value) =>
+        ScalarFunctions.Create(FunctionId.Deg, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Deg operation.</summary>
+    public static Field<double?> Deg(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Deg, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Deg operation for nullable operands.</summary>
+    public static Field<double?> DegNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Deg, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Deg operation for nullable operands.</summary>
+    public static Field<double?> DegNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Deg, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Rad operation.</summary>
+    public static Field<double?> Rad(double value) =>
+        ScalarFunctions.Create(FunctionId.Rad, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Rad operation.</summary>
+    public static Field<double?> Rad(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Rad, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Rad operation for nullable operands.</summary>
+    public static Field<double?> RadNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Rad, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Rad operation for nullable operands.</summary>
+    public static Field<double?> RadNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Rad, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Square operation.</summary>
+    public static Field<double?> Square(double value) =>
+        ScalarFunctions.Create(FunctionId.Square, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Square operation.</summary>
+    public static Field<double?> Square(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Square, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Square operation for nullable operands.</summary>
+    public static Field<double?> SquareNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Square, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Square operation for nullable operands.</summary>
+    public static Field<double?> SquareNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Square, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Acot operation.</summary>
+    public static Field<double?> Acot(double value) =>
+        ScalarFunctions.Create(FunctionId.Acot, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Acot operation.</summary>
+    public static Field<double?> Acot(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Acot, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Acot operation for nullable operands.</summary>
+    public static Field<double?> AcotNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Acot, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Acot operation for nullable operands.</summary>
+    public static Field<double?> AcotNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Acot, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Acoth operation.</summary>
+    public static Field<double?> Acoth(double value) =>
+        ScalarFunctions.Create(FunctionId.Acoth, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Acoth operation.</summary>
+    public static Field<double?> Acoth(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Acoth, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Acoth operation for nullable operands.</summary>
+    public static Field<double?> AcothNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Acoth, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Acoth operation for nullable operands.</summary>
+    public static Field<double?> AcothNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Acoth, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Coth operation.</summary>
+    public static Field<double?> Coth(double value) =>
+        ScalarFunctions.Create(FunctionId.Coth, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Coth operation.</summary>
+    public static Field<double?> Coth(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Coth, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Coth operation for nullable operands.</summary>
+    public static Field<double?> CothNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Coth, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Coth operation for nullable operands.</summary>
+    public static Field<double?> CothNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Coth, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Root operation.</summary>
+    public static Field<double?> Root(double value, double degree) =>
+        ScalarFunctions.Create(FunctionId.Root, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), ExpressionOperand.Capture(degree, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Root operation.</summary>
+    public static Field<double?> Root(Field<double> value, double degree) =>
+        ScalarFunctions.Create(FunctionId.Root, SqlTypes.NullableFloat64,
+            value, ExpressionOperand.Capture(degree, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Root operation.</summary>
+    public static Field<double?> Root(double value, Field<double> degree) =>
+        ScalarFunctions.Create(FunctionId.Root, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), degree);
+
+    /// <summary>Constructs the SQL Root operation.</summary>
+    public static Field<double?> Root(Field<double> value, Field<double> degree) =>
+        ScalarFunctions.Create(FunctionId.Root, SqlTypes.NullableFloat64,
+            value, degree);
+
+    /// <summary>Constructs the SQL Root operation for nullable operands.</summary>
+    public static Field<double?> RootNullable(double? value, double? degree) =>
+        ScalarFunctions.Create(FunctionId.Root, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), ExpressionOperand.Capture(degree, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Root operation for nullable operands.</summary>
+    public static Field<double?> RootNullable(Field<double?> value, double? degree) =>
+        ScalarFunctions.Create(FunctionId.Root, SqlTypes.NullableFloat64,
+            value, ExpressionOperand.Capture(degree, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Root operation for nullable operands.</summary>
+    public static Field<double?> RootNullable(double? value, Field<double?> degree) =>
+        ScalarFunctions.Create(FunctionId.Root, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), degree);
+
+    /// <summary>Constructs the SQL Root operation for nullable operands.</summary>
+    public static Field<double?> RootNullable(Field<double?> value, Field<double?> degree) =>
+        ScalarFunctions.Create(FunctionId.Root, SqlTypes.NullableFloat64,
+            value, degree);
+
+    /// <summary>Constructs the SQL Log operation.</summary>
+    public static Field<double?> Log(double value, int radix) =>
+        ScalarFunctions.Create(FunctionId.Log, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), ExpressionOperand.Capture(radix, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL Log operation.</summary>
+    public static Field<double?> Log(Field<double> value, int radix) =>
+        ScalarFunctions.Create(FunctionId.Log, SqlTypes.NullableFloat64,
+            value, ExpressionOperand.Capture(radix, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL Log operation.</summary>
+    public static Field<double?> Log(double value, Field<int> radix) =>
+        ScalarFunctions.Create(FunctionId.Log, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), radix);
+
+    /// <summary>Constructs the SQL Log operation.</summary>
+    public static Field<double?> Log(Field<double> value, Field<int> radix) =>
+        ScalarFunctions.Create(FunctionId.Log, SqlTypes.NullableFloat64,
+            value, radix);
+
+    /// <summary>Constructs the SQL Log operation for nullable operands.</summary>
+    public static Field<double?> LogNullable(double? value, int? radix) =>
+        ScalarFunctions.Create(FunctionId.Log, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), ExpressionOperand.Capture(radix, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL Log operation for nullable operands.</summary>
+    public static Field<double?> LogNullable(Field<double?> value, int? radix) =>
+        ScalarFunctions.Create(FunctionId.Log, SqlTypes.NullableFloat64,
+            value, ExpressionOperand.Capture(radix, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL Log operation for nullable operands.</summary>
+    public static Field<double?> LogNullable(double? value, Field<int?> radix) =>
+        ScalarFunctions.Create(FunctionId.Log, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), radix);
+
+    /// <summary>Constructs the SQL Log operation for nullable operands.</summary>
+    public static Field<double?> LogNullable(Field<double?> value, Field<int?> radix) =>
+        ScalarFunctions.Create(FunctionId.Log, SqlTypes.NullableFloat64,
+            value, radix);
+
+    /// <summary>Constructs the SQL Sign operation.</summary>
+    public static Field<int?> Sign(double value) =>
+        ScalarFunctions.Create(FunctionId.Sign, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Sign operation.</summary>
+    public static Field<int?> Sign(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Sign, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL Sign operation for nullable operands.</summary>
+    public static Field<int?> SignNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Sign, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Sign operation for nullable operands.</summary>
+    public static Field<int?> SignNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Sign, SqlTypes.NullableInt32,
+            value);
+
+    /// <summary>Constructs the SQL E operation.</summary>
+    public static Field<double> E() =>
+        ScalarFunctions.Create(FunctionId.E, SqlTypes.Float64);
+
+    /// <summary>Constructs the SQL Tau operation.</summary>
+    public static Field<double> Tau() =>
+        ScalarFunctions.Create(FunctionId.Tau, SqlTypes.Float64);
+
+    /// <summary>Constructs the SQL Rand operation.</summary>
+    public static Field<double> Rand() =>
+        ScalarFunctions.Create(FunctionId.Rand, SqlTypes.Float64);
+
+    /// <summary>Constructs the SQL Minus operation.</summary>
+    public static Field<double> Minus(double value) =>
+        ScalarFunctions.Create(FunctionId.Minus, SqlTypes.Float64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Minus operation.</summary>
+    public static Field<double> Minus(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Minus, SqlTypes.Float64,
+            value);
+
+    /// <summary>Constructs the SQL Minus operation for nullable operands.</summary>
+    public static Field<double?> MinusNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Minus, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Minus operation for nullable operands.</summary>
+    public static Field<double?> MinusNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Minus, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Neg operation.</summary>
+    public static Field<double> Neg(double value) =>
+        ScalarFunctions.Create(FunctionId.Neg, SqlTypes.Float64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Neg operation.</summary>
+    public static Field<double> Neg(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Neg, SqlTypes.Float64,
+            value);
+
+    /// <summary>Constructs the SQL Neg operation for nullable operands.</summary>
+    public static Field<double?> NegNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Neg, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Neg operation for nullable operands.</summary>
+    public static Field<double?> NegNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Neg, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Abs operation.</summary>
+    public static Field<double> Abs(double value) =>
+        ScalarFunctions.Create(FunctionId.Abs, SqlTypes.Float64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Abs operation.</summary>
+    public static Field<double> Abs(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Abs, SqlTypes.Float64,
+            value);
+
+    /// <summary>Constructs the SQL Abs operation for nullable operands.</summary>
+    public static Field<double?> AbsNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Abs, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Abs operation for nullable operands.</summary>
+    public static Field<double?> AbsNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Abs, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Round operation.</summary>
+    public static Field<double> Round(double value) =>
+        ScalarFunctions.Create(FunctionId.Round, SqlTypes.Float64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Round operation.</summary>
+    public static Field<double> Round(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Round, SqlTypes.Float64,
+            value);
+
+    /// <summary>Constructs the SQL Round operation for nullable operands.</summary>
+    public static Field<double?> RoundNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Round, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Round operation for nullable operands.</summary>
+    public static Field<double?> RoundNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Round, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Round operation.</summary>
+    public static Field<double> Round(double value, int places) =>
+        ScalarFunctions.Create(FunctionId.Round, SqlTypes.Float64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), ExpressionOperand.Capture(places, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL Round operation.</summary>
+    public static Field<double> Round(Field<double> value, int places) =>
+        ScalarFunctions.Create(FunctionId.Round, SqlTypes.Float64,
+            value, ExpressionOperand.Capture(places, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL Round operation.</summary>
+    public static Field<double> Round(double value, Field<int> places) =>
+        ScalarFunctions.Create(FunctionId.Round, SqlTypes.Float64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), places);
+
+    /// <summary>Constructs the SQL Round operation.</summary>
+    public static Field<double> Round(Field<double> value, Field<int> places) =>
+        ScalarFunctions.Create(FunctionId.Round, SqlTypes.Float64,
+            value, places);
+
+    /// <summary>Constructs the SQL Round operation for nullable operands.</summary>
+    public static Field<double?> RoundNullable(double? value, int? places) =>
+        ScalarFunctions.Create(FunctionId.Round, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), ExpressionOperand.Capture(places, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL Round operation for nullable operands.</summary>
+    public static Field<double?> RoundNullable(Field<double?> value, int? places) =>
+        ScalarFunctions.Create(FunctionId.Round, SqlTypes.NullableFloat64,
+            value, ExpressionOperand.Capture(places, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL Round operation for nullable operands.</summary>
+    public static Field<double?> RoundNullable(double? value, Field<int?> places) =>
+        ScalarFunctions.Create(FunctionId.Round, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), places);
+
+    /// <summary>Constructs the SQL Round operation for nullable operands.</summary>
+    public static Field<double?> RoundNullable(Field<double?> value, Field<int?> places) =>
+        ScalarFunctions.Create(FunctionId.Round, SqlTypes.NullableFloat64,
+            value, places);
+
+    /// <summary>Constructs the SQL Trunc operation.</summary>
+    public static Field<double> Trunc(double value) =>
+        ScalarFunctions.Create(FunctionId.Trunc, SqlTypes.Float64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64));
+
+    /// <summary>Constructs the SQL Trunc operation.</summary>
+    public static Field<double> Trunc(Field<double> value) =>
+        ScalarFunctions.Create(FunctionId.Trunc, SqlTypes.Float64,
+            value);
+
+    /// <summary>Constructs the SQL Trunc operation for nullable operands.</summary>
+    public static Field<double?> TruncNullable(double? value) =>
+        ScalarFunctions.Create(FunctionId.Trunc, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64));
+
+    /// <summary>Constructs the SQL Trunc operation for nullable operands.</summary>
+    public static Field<double?> TruncNullable(Field<double?> value) =>
+        ScalarFunctions.Create(FunctionId.Trunc, SqlTypes.NullableFloat64,
+            value);
+
+    /// <summary>Constructs the SQL Trunc operation.</summary>
+    public static Field<double> Trunc(double value, int places) =>
+        ScalarFunctions.Create(FunctionId.Trunc, SqlTypes.Float64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), ExpressionOperand.Capture(places, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL Trunc operation.</summary>
+    public static Field<double> Trunc(Field<double> value, int places) =>
+        ScalarFunctions.Create(FunctionId.Trunc, SqlTypes.Float64,
+            value, ExpressionOperand.Capture(places, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL Trunc operation.</summary>
+    public static Field<double> Trunc(double value, Field<int> places) =>
+        ScalarFunctions.Create(FunctionId.Trunc, SqlTypes.Float64,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), places);
+
+    /// <summary>Constructs the SQL Trunc operation.</summary>
+    public static Field<double> Trunc(Field<double> value, Field<int> places) =>
+        ScalarFunctions.Create(FunctionId.Trunc, SqlTypes.Float64,
+            value, places);
+
+    /// <summary>Constructs the SQL Trunc operation for nullable operands.</summary>
+    public static Field<double?> TruncNullable(double? value, int? places) =>
+        ScalarFunctions.Create(FunctionId.Trunc, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), ExpressionOperand.Capture(places, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL Trunc operation for nullable operands.</summary>
+    public static Field<double?> TruncNullable(Field<double?> value, int? places) =>
+        ScalarFunctions.Create(FunctionId.Trunc, SqlTypes.NullableFloat64,
+            value, ExpressionOperand.Capture(places, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL Trunc operation for nullable operands.</summary>
+    public static Field<double?> TruncNullable(double? value, Field<int?> places) =>
+        ScalarFunctions.Create(FunctionId.Trunc, SqlTypes.NullableFloat64,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), places);
+
+    /// <summary>Constructs the SQL Trunc operation for nullable operands.</summary>
+    public static Field<double?> TruncNullable(Field<double?> value, Field<int?> places) =>
+        ScalarFunctions.Create(FunctionId.Trunc, SqlTypes.NullableFloat64,
+            value, places);
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(double value, double low, double high, int buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), ExpressionOperand.Capture(low, SqlTypes.Float64), ExpressionOperand.Capture(high, SqlTypes.Float64), ExpressionOperand.Capture(buckets, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(Field<double> value, double low, double high, int buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, ExpressionOperand.Capture(low, SqlTypes.Float64), ExpressionOperand.Capture(high, SqlTypes.Float64), ExpressionOperand.Capture(buckets, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(double value, Field<double> low, double high, int buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), low, ExpressionOperand.Capture(high, SqlTypes.Float64), ExpressionOperand.Capture(buckets, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(Field<double> value, Field<double> low, double high, int buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, low, ExpressionOperand.Capture(high, SqlTypes.Float64), ExpressionOperand.Capture(buckets, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(double value, double low, Field<double> high, int buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), ExpressionOperand.Capture(low, SqlTypes.Float64), high, ExpressionOperand.Capture(buckets, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(Field<double> value, double low, Field<double> high, int buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, ExpressionOperand.Capture(low, SqlTypes.Float64), high, ExpressionOperand.Capture(buckets, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(double value, Field<double> low, Field<double> high, int buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), low, high, ExpressionOperand.Capture(buckets, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(Field<double> value, Field<double> low, Field<double> high, int buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, low, high, ExpressionOperand.Capture(buckets, SqlTypes.Int32));
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(double value, double low, double high, Field<int> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), ExpressionOperand.Capture(low, SqlTypes.Float64), ExpressionOperand.Capture(high, SqlTypes.Float64), buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(Field<double> value, double low, double high, Field<int> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, ExpressionOperand.Capture(low, SqlTypes.Float64), ExpressionOperand.Capture(high, SqlTypes.Float64), buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(double value, Field<double> low, double high, Field<int> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), low, ExpressionOperand.Capture(high, SqlTypes.Float64), buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(Field<double> value, Field<double> low, double high, Field<int> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, low, ExpressionOperand.Capture(high, SqlTypes.Float64), buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(double value, double low, Field<double> high, Field<int> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), ExpressionOperand.Capture(low, SqlTypes.Float64), high, buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(Field<double> value, double low, Field<double> high, Field<int> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, ExpressionOperand.Capture(low, SqlTypes.Float64), high, buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(double value, Field<double> low, Field<double> high, Field<int> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.Float64), low, high, buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation.</summary>
+    public static Field<int?> WidthBucket(Field<double> value, Field<double> low, Field<double> high, Field<int> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, low, high, buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(double? value, double? low, double? high, int? buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), ExpressionOperand.Capture(low, SqlTypes.NullableFloat64), ExpressionOperand.Capture(high, SqlTypes.NullableFloat64), ExpressionOperand.Capture(buckets, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(Field<double?> value, double? low, double? high, int? buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, ExpressionOperand.Capture(low, SqlTypes.NullableFloat64), ExpressionOperand.Capture(high, SqlTypes.NullableFloat64), ExpressionOperand.Capture(buckets, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(double? value, Field<double?> low, double? high, int? buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), low, ExpressionOperand.Capture(high, SqlTypes.NullableFloat64), ExpressionOperand.Capture(buckets, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(Field<double?> value, Field<double?> low, double? high, int? buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, low, ExpressionOperand.Capture(high, SqlTypes.NullableFloat64), ExpressionOperand.Capture(buckets, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(double? value, double? low, Field<double?> high, int? buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), ExpressionOperand.Capture(low, SqlTypes.NullableFloat64), high, ExpressionOperand.Capture(buckets, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(Field<double?> value, double? low, Field<double?> high, int? buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, ExpressionOperand.Capture(low, SqlTypes.NullableFloat64), high, ExpressionOperand.Capture(buckets, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(double? value, Field<double?> low, Field<double?> high, int? buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), low, high, ExpressionOperand.Capture(buckets, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(Field<double?> value, Field<double?> low, Field<double?> high, int? buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, low, high, ExpressionOperand.Capture(buckets, SqlTypes.NullableInt32));
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(double? value, double? low, double? high, Field<int?> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), ExpressionOperand.Capture(low, SqlTypes.NullableFloat64), ExpressionOperand.Capture(high, SqlTypes.NullableFloat64), buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(Field<double?> value, double? low, double? high, Field<int?> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, ExpressionOperand.Capture(low, SqlTypes.NullableFloat64), ExpressionOperand.Capture(high, SqlTypes.NullableFloat64), buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(double? value, Field<double?> low, double? high, Field<int?> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), low, ExpressionOperand.Capture(high, SqlTypes.NullableFloat64), buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(Field<double?> value, Field<double?> low, double? high, Field<int?> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, low, ExpressionOperand.Capture(high, SqlTypes.NullableFloat64), buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(double? value, double? low, Field<double?> high, Field<int?> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), ExpressionOperand.Capture(low, SqlTypes.NullableFloat64), high, buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(Field<double?> value, double? low, Field<double?> high, Field<int?> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, ExpressionOperand.Capture(low, SqlTypes.NullableFloat64), high, buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(double? value, Field<double?> low, Field<double?> high, Field<int?> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            ExpressionOperand.Capture(value, SqlTypes.NullableFloat64), low, high, buckets);
+
+    /// <summary>Constructs the SQL WidthBucket operation for nullable operands.</summary>
+    public static Field<int?> WidthBucketNullable(Field<double?> value, Field<double?> low, Field<double?> high, Field<int?> buckets) =>
+        ScalarFunctions.Create(FunctionId.WidthBucket, SqlTypes.NullableInt32,
+            value, low, high, buckets);
 }

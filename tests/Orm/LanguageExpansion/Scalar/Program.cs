@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace Korda.Orm.ScalarTests;
 
-internal static class Program
+internal static partial class Program
 {
     public static void Main(string[] args)
     {
@@ -17,6 +17,27 @@ internal static class Program
         Sqlite("bits", Sql.BitAnd(6, 3));
         Sqlite("signed-and", Sql.BitAnd(int.MinValue, -1));
         Sqlite("signed-xor", Sql.BitXor(int.MinValue, -1));
+        Sqlite("nand", Sql.BitNand(-1, int.MinValue));
+        Sqlite("xnor", Sql.BitXNor(6, 3));
+        Sqlite("popcount", Sql.BitCount(-1));
+        Sqlite("popcount-null", Sql.BitCountNullable((int?)null));
+        Sqlite("bit-get", Sql.BitGet(int.MinValue, 31));
+        Sqlite("bit-set", Sql.BitSet(0, 31));
+        Sqlite("bit-clear", Sql.BitSet(-1, 31, 0));
+        Sqlite("invalid-bit-value", Sql.BitSet(7, 3, 2));
+        Sqlite("negative", Sql.Minus(3.5));
+        Sqlite("square", Sql.Square(-3.5));
+        Sqlite("round", Sql.Round(1.23456, 2));
+        Sqlite("upper", Sql.Upper("MiXeD"));
+        Sqlite("concat-null", Sql.ConcatNullable("a", (string?)null));
+        Sqlite("position-offset", Sql.Position("abcabc", "b", 4));
+        Sqlite("position-absent", Sql.Position("abc", "d", 3));
+        Sqlite("overlay", Sql.Overlay("abc", "z", 2));
+        Sqlite("binary-overlay", Sql.BinaryOverlay(new byte[] { 0, 255, 65 }, new byte[] { 96, 0 }, 2, 1));
+        Sqlite("binary-position", Sql.BinaryPosition(new byte[] { 0, 255, 65, 255 }, new byte[] { 255 }, 3));
+        Sqlite("binary-trim", Sql.BinaryTrim(new byte[] { 0, 255, 65, 0 }, new byte[] { 255, 0 }));
+        Sqlite("binary-ltrim", Sql.BinaryLtrim(new byte[] { 0, 255, 65, 0 }, new byte[] { 255, 0 }));
+        Sqlite("binary-rtrim", Sql.BinaryRtrim(new byte[] { 0, 255, 65, 0 }, new byte[] { 255, 0 }));
         Sqlite("shift", Sql.Shl(1, 3));
         Sqlite("shift-width", Sql.Shl(1, 31));
         Sqlite("shift-right", Sql.Shr(-8, 2));
@@ -63,6 +84,9 @@ internal static class Program
             [], [], SqlTypes.NullableFloat64.Descriptor));
         Expect("KORM-QUERY-002", () => SqlSemanticBuilder.ScalarFunction(FunctionId.BitNot,
             [column.Node], [column.TypeDescriptor], SqlTypes.NullableInt32.Descriptor));
+        int total = 0;
+        CheckDeclarations(ref total);
+        Check(total > 0, "Run Scalar/verify.py to compile language methods from the source catalogue.");
         output.WriteEndArray();
 
         void Sqlite<T>(string id, Field<T> field)
@@ -79,6 +103,23 @@ internal static class Program
             output.WriteEndArray();
             output.WriteEndObject();
         }
+    }
+
+    static partial void CheckDeclarations(ref int total);
+
+    private static void CheckBinding<T>(Field<T> value, FunctionId operation, string roles, SqlType<T> type, ref int total)
+    {
+        if (value.Node is not FunctionNode f || f.Function != operation || f.Arguments.Length != roles.Length ||
+            f.ResultType != type.Descriptor || value.TypeDescriptor != type.Descriptor)
+            throw new InvalidOperationException("Incorrect function or result rule for " + operation);
+        var slots = new HashSet<SlotId>();
+        for (int i = 0; i < roles.Length; i++)
+        {
+            if (roles[i] == 'F' && f.Arguments[i] is not LiteralNode ||
+                roles[i] == 'V' && (f.Arguments[i] is not ParameterNode p || !slots.Add(p.Slot)))
+                throw new InvalidOperationException("Incorrect argument identity at " + operation + "[" + i + "]");
+        }
+        total++;
     }
 
     private sealed class Arguments(Utf8JsonWriter writer) : IParameterValueVisitor
