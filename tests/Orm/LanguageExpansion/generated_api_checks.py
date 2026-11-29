@@ -47,4 +47,14 @@ def verify_rejections(manifest, families):
     exercise({**reference, "OrderedChildRoles": [""]}, "missing ordered semantic operand roles")
     exercise({**reference, "Fixtures": []}, "missing acceptance fixture")
     exercise({**reference, "Fixtures": ["NoSuchSuite/InventedCases.cs#Run"]}, "unknown executable fixture")
+    label = reference["Fixtures"][0]
+    grouped = {k: v for k, v in reference.items() if k != "Fixtures"}
+    exercise({**grouped, "Acceptance": {"Positive": [label], "Negative": [label]}})
+    for evidence in ({}, {"Positive": [label]}, {"positive": [label], "negative": [label]},
+                     {"Positive": [], "Negative": []}, {"Positive": [label], "Negative": []},
+                     {"Positive": [label], "Negative": label}):
+        exercise({**grouped, "Acceptance": evidence}, "missing acceptance fixture")
+    exercise({**reference, "Fixtures": {"Positive": []}}, "missing acceptance fixture")
+    for invalid in ("", "NoSuchSuite/Absent.cs#Run", 1, None, {"Label": label}):
+        exercise({**grouped, "Acceptance": {"Positive": [label], "Negative": [invalid]}}, "unknown executable fixture")
     exercise(reference, "unbound source", sources=[{**source, "OperationId": None}])

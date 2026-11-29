@@ -114,14 +114,19 @@ def validate(manifest, families, *, complete, host=()):
             roles = operation.get("OrderedChildRoles", operation.get("ArgumentBindings"))
             if not isinstance(roles, list) or any(not isinstance(r, str) or not r.strip() for r in roles):
                 unresolved.append("missing ordered semantic operand roles: " + op)
-            evidence = operation.get("Fixtures") or operation.get("Acceptance")
-            if not isinstance(evidence, (list, dict)) or not evidence:
+            if "Fixtures" in operation:
+                groups = [operation["Fixtures"]]
+            else:
+                acceptance = operation.get("Acceptance")
+                groups = (list(acceptance.values()) if isinstance(acceptance, dict)
+                          and set(acceptance) == {"Positive", "Negative"} else [])
+            if not groups or any(not isinstance(group, list) or not group for group in groups):
                 unresolved.append("missing acceptance fixture: " + op)
             else:
-                labels = [label for group in evidence.values() for label in group] if isinstance(evidence, dict) else evidence
-                for label in labels:
-                    if not fixture(label):
-                        unresolved.append(f"{op}: unknown executable fixture {label}")
+                for group in groups:
+                    for label in group:
+                        if not isinstance(label, str) or not fixture(label):
+                            unresolved.append(f"{op}: unknown executable fixture {label}")
             for field in ("SemanticConstructor", "Renderer"):
                 ref = operation.get(field)
                 if not resolve_symbol(op, field, ref, symbols):
