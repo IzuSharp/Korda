@@ -1,3 +1,5 @@
+// Independent SQL semantics informed by jOOQ 3.21.10 (Apache-2.0),
+// WindowSpecificationImpl.accept and AbstractWindowFunction at 3c58109e7ab69772de75e640852935ee7e284177.
 using System.Collections.Immutable;
 
 namespace Korda.Orm;
@@ -116,9 +118,7 @@ public static partial class RelationalOperations
 
     private static Field<T> ApplyWindow<T>(Field<T> function, WindowNode definition, string? name, ParameterValues captured)
     {
-        SqlSemanticBuilder.ValidateWindowApplication(function.Node, definition);
-        var conversion = SqlSemanticBuilder.EffectiveConversion(function.Node);
-        var node = SqlSemanticBuilder.Over(function.Node, name is null ? definition : null, name, function.TypeDescriptor, conversion);
+        SqlNode node = SqlSemanticBuilder.ApplyWindow(function.Node, definition, name, function.TypeDescriptor);
         return new(function.Type, node, ParameterValues.MergeCaptured(function.Captured, captured));
     }
 }
@@ -127,14 +127,31 @@ internal static partial class SqlSemanticBuilder
 {
     internal static KordaOrmException InvalidWindow(string message) => new("KORM-QUERY-004", "Window", message);
 
+    internal static SqlNode ApplyWindow(SqlNode function, WindowNode definition, string? name, SqlTypeDescriptor result)
+    {
+        if (function is WindowCallNode pending)
+        {
+            if (pending.WindowName is not null || pending.InlineWindow is not null)
+                throw InvalidWindow("This function already has an OVER clause.");
+            ValidateWindowApplication(pending.Function, definition);
+            return pending with { WindowName = name, InlineWindow = name is null ? definition : null };
+        }
+        ValidateWindowApplication(function, definition);
+        return Over(function, name is null ? definition : null, name, result, EffectiveConversion(function));
+    }
+
+    internal static bool RequiresWindow(SqlNode function) => function is NamedFunctionNode { Category: FunctionCategory.Window } ||
+        function is FunctionNode { Function: FunctionId.RowNumber or FunctionId.Rank or FunctionId.DenseRank or
+            FunctionId.PercentRank or FunctionId.CumeDist or FunctionId.Ntile or FunctionId.Lag or FunctionId.Lead or
+            FunctionId.FirstValue or FunctionId.LastValue or FunctionId.NthValue or FunctionId.RatioToReport };
+
     internal static void ValidateWindowApplication(SqlNode function, WindowNode window)
     {
-        if (function is FunctionNode { Function: FunctionId.RowNumber or FunctionId.Rank or FunctionId.DenseRank })
-        {
-            if (window.Frame is not null)
-                throw InvalidWindow("A ranking function cannot specify an explicit frame.");
-        }
-        else if (!QueryExpressions.IsAggregate(function) && function is not NamedFunctionNode { Category: FunctionCategory.Window })
+        if (function is FunctionNode { Function: FunctionId.RowNumber or FunctionId.Rank or FunctionId.DenseRank or
+            FunctionId.PercentRank or FunctionId.CumeDist or FunctionId.Ntile or FunctionId.Lag or FunctionId.Lead } &&
+            window.Frame is not null)
+            throw InvalidWindow("This window function cannot accept an explicit frame.");
+        if (!RequiresWindow(function) && !QueryExpressions.IsAggregate(function))
             throw InvalidWindow("OVER requires a window or aggregate function.");
     }
 

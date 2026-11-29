@@ -1,0 +1,197 @@
+[
+  {
+    "id": "REL-14-15",
+    "profiles": [
+      "postgresql",
+      "sqlite"
+    ],
+    "sql": "WITH input(i,k,v) AS (SELECT 1,1,10 UNION ALL SELECT 2,1,20 UNION ALL SELECT 3,2,30) SELECT SUM(v) OVER (ORDER BY k GROUPS BETWEEN CURRENT ROW AND CURRENT ROW EXCLUDE TIES), SUM(v) OVER (ORDER BY k GROUPS BETWEEN CURRENT ROW AND CURRENT ROW EXCLUDE GROUP) FROM input ORDER BY i",
+    "rows": [
+      [
+        10,
+        null
+      ],
+      [
+        20,
+        null
+      ],
+      [
+        30,
+        null
+      ]
+    ]
+  },
+  {
+    "id": "REL-17-intersect-all",
+    "profiles": [
+      "postgresql",
+      "mysql",
+      "mariadb"
+    ],
+    "sql": "WITH a(x) AS (SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 2), b(x) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 2) SELECT x FROM a INTERSECT ALL SELECT x FROM b ORDER BY x",
+    "rows": [
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ]
+  },
+  {
+    "id": "REL-17-except-all",
+    "profiles": [
+      "postgresql",
+      "mysql",
+      "mariadb"
+    ],
+    "sql": "WITH a(x) AS (SELECT 1 UNION ALL SELECT 1 UNION ALL SELECT 2), b(x) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 2) SELECT x FROM a EXCEPT ALL SELECT x FROM b ORDER BY x",
+    "rows": [
+      [
+        1
+      ]
+    ]
+  },
+  {
+    "id": "REL-18",
+    "profiles": [
+      "postgresql",
+      "sqlite",
+      "mysql",
+      "mariadb"
+    ],
+    "sql": "WITH input(i,k) AS (SELECT 1,1 UNION ALL SELECT 2,1 UNION ALL SELECT 3,2) SELECT RANK() OVER (ORDER BY k), DENSE_RANK() OVER (ORDER BY k) FROM input ORDER BY i",
+    "rows": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "REL-19-20",
+    "profiles": [
+      "postgresql",
+      "sqlite"
+    ],
+    "sql": "WITH input(i) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3) SELECT COUNT(*) OVER next_window, COUNT(*) OVER (ORDER BY i ROWS BETWEEN 1 PRECEDING AND 2 PRECEDING) FROM input WINDOW base_window AS (ORDER BY i), next_window AS (base_window ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) ORDER BY i",
+    "rows": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "REL-21",
+    "profiles": [
+      "postgresql",
+      "sqlite",
+      "mysql",
+      "mariadb"
+    ],
+    "sql": "WITH input(i,k) AS (SELECT 1,1 UNION ALL SELECT 2,1 UNION ALL SELECT 3,2) SELECT k, COUNT(*), SUM(COUNT(*)) OVER (ORDER BY k ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM input GROUP BY k ORDER BY k",
+    "rows": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        2,
+        1,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "REL-22",
+    "profiles": [
+      "postgresql",
+      "sqlite",
+      "mysql",
+      "mariadb"
+    ],
+    "sql": "WITH l(i,k) AS (SELECT 1,1 UNION ALL SELECT 2,1 UNION ALL SELECT 3,2), r(k) AS (SELECT 1 UNION ALL SELECT 1) SELECT i, CASE WHEN EXISTS (SELECT 1 FROM r WHERE r.k=l.k) THEN 1 ELSE 0 END AS semi, CASE WHEN NOT EXISTS (SELECT 1 FROM r WHERE r.k=l.k) THEN 1 ELSE 0 END AS anti FROM l ORDER BY i",
+    "rows": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "REL-23",
+    "profiles": [
+      "postgresql",
+      "sqlite",
+      "mysql",
+      "mariadb"
+    ],
+    "sql": "WITH scenarios(g) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7), outcomes(g,c) AS (SELECT 2,1 UNION ALL SELECT 3,0 UNION ALL SELECT 4,NULL UNION ALL SELECT 5,1 UNION ALL SELECT 5,NULL UNION ALL SELECT 6,0 UNION ALL SELECT 6,NULL UNION ALL SELECT 7,0 UNION ALL SELECT 7,1 UNION ALL SELECT 7,NULL), indicators AS (SELECT g, MAX(CASE WHEN c=1 THEN 1 ELSE 0 END) AS t, MAX(CASE WHEN c=0 THEN 1 ELSE 0 END) AS f, MAX(CASE WHEN c=1 THEN 0 WHEN c=0 THEN 0 ELSE 1 END) AS u FROM outcomes GROUP BY g) SELECT s.g, CASE WHEN t=1 THEN 1 WHEN u=1 THEN NULL ELSE 0 END, CASE WHEN f=1 THEN 0 WHEN u=1 THEN NULL ELSE 1 END FROM scenarios AS s LEFT JOIN indicators AS i ON s.g=i.g ORDER BY s.g",
+    "rows": [
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        null,
+        null
+      ],
+      [
+        5,
+        1,
+        null
+      ],
+      [
+        6,
+        null,
+        0
+      ],
+      [
+        7,
+        1,
+        0
+      ]
+    ]
+  }
+]

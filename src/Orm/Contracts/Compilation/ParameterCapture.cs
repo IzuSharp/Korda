@@ -91,6 +91,13 @@ public static class ParameterCapture
                 throw Diagnostics.Facet();
             ValidateTicks(instant.Ticks, facets.Precision);
         }
+        else if (value is SqlOffsetTime offsetTime && descriptor.Id.Value == "timetz")
+        {
+            long quantum = 1;
+            for (int p = facets.Precision ?? 6; p < 9; p++) quantum *= 10;
+            if (offsetTime.NanosecondsOfDay % quantum != 0)
+                throw Diagnostics.Facet();
+        }
         else if (value is TimeOnly time && descriptor.Id.Value == "time")
             ValidateTicks(time.Ticks, facets.Precision);
     }

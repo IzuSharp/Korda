@@ -71,6 +71,13 @@ public static class SqlTypes
     /// <summary>The nullable SQL time type.</summary>
     public static SqlType<TimeOnly?> NullableTime { get; } = Nullable(Time);
 
+    /// <summary>The required SQL time-with-time-zone type with microsecond precision.</summary>
+    public static SqlType<SqlOffsetTime> OffsetTime { get; } = Define<SqlOffsetTime>(
+        new(new("timetz"), typeof(SqlOffsetTime), SqlNullability.NonNull, new(Precision: 6)), static value => value);
+
+    /// <summary>The nullable SQL time-with-time-zone type with microsecond precision.</summary>
+    public static SqlType<SqlOffsetTime?> NullableOffsetTime { get; } = Nullable(OffsetTime);
+
     /// <summary>The required SQL timestamp type.</summary>
     public static SqlType<DateTime> Timestamp { get; } = BuiltIn<DateTime>("timestamp", new(Precision: 6));
     /// <summary>The nullable SQL timestamp type.</summary>
