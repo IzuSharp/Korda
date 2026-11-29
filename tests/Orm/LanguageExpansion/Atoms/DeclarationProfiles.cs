@@ -116,6 +116,9 @@ internal static class DeclarationProfiles
         var position = Sql.Field(needle, Sql.Literal(8), needle, needle);
         var single = Sql.Field(needle, new Field<int>[] { needle });
         var empty = Sql.Field(needle, Array.Empty<Field<int>>());
+        var missing = Sql.Literal<int?>(null, SqlTypes.NullableInt32);
+        var oneMissing = Sql.Field(missing,new[] { missing });
+        var manyMissing = Sql.Field(missing,Sql.Literal<int?>(1,SqlTypes.NullableInt32),missing);
         Check(Sql.Field(first, 8, 2).Captured != ParameterValues.Empty);
         foreach (var family in Enum.GetValues<DatabaseFamily>())
         {
@@ -131,9 +134,13 @@ internal static class DeclarationProfiles
                 }
                 catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "field.position.repeat") { }
             }
+            var unknownCollation = Sql.Literal("x").Collate(Sql.Collation("korda_missing_collation"));
+            File.WriteAllText(Path.Combine(directory,family + ".unknown-collation.sql"),
+                writer.Render(unknownCollation.Eq(Sql.Literal("x")).Node));
             File.WriteAllLines(Path.Combine(directory, family + ".declaration-profiles.sql"),
                 [writer.Render(position.Node), writer.Render(single.Node), writer.Render(empty.Node),
-                 writer.Render(Sql.Literal("ok").Collate(collation).Node), writer.Render(Sql.Field(Sql.True()).Node)]);
+                 writer.Render(oneMissing.Node), writer.Render(manyMissing.Node), writer.Render(Sql.Literal("ok").Collate(collation).Node),
+                 writer.Render(Sql.Field(Sql.True()).Node)]);
         }
     }
 

@@ -48,13 +48,31 @@ def main():
             expressions = "SELECT " + ", ".join(parts) + ";"
             if family == "Sqlite":
                 with sqlite3.connect(":memory:") as connection:
-                    if connection.execute(expressions).fetchone() != (2, 1, 0, "ok", 1):
+                    if connection.execute(expressions).fetchone() != (2, 1, 0, 1, 2, "ok", 1):
                         raise AssertionError((family, "position, collation and Boolean field"))
             elif container:
                 values = server_query(container, client, expressions)
-                expected = "2\t1\t0\tok\tt" if family == "PostgreSql" else "2\t1\t0\tok\t1"
+                expected = "2\t1\t0\t1\t2\tok\tt" if family == "PostgreSql" else "2\t1\t0\t1\t0\tok\t1"
                 if values != [expected]:
                     raise AssertionError((family, "position, collation and Boolean field", values))
+            unknown = "SELECT " + (out / (family + ".unknown-collation.sql")).read_text() + ";"
+            if family == "Sqlite":
+                with sqlite3.connect(":memory:") as connection:
+                    try:
+                        connection.execute(unknown).fetchone()
+                    except sqlite3.OperationalError as error:
+                        assert "no such collation sequence" in str(error).lower()
+                    else:
+                        raise AssertionError("SQLite accepted a missing collation")
+            elif container:
+                failed = subprocess.run(["docker", "exec", "-i", container, *client],
+                                        input=unknown, text=True, capture_output=True)
+                assert failed.returncode and "collation" in failed.stderr.lower() and "korda_missing_collation" in failed.stderr
+                if family in ("MySql", "MariaDb"):
+                    latin = [arg.replace("=utf8mb4", "=latin1") for arg in client]
+                    mismatch = subprocess.run(["docker", "exec", "-i", container, *latin],
+                                              input=expressions, text=True, capture_output=True)
+                    assert mismatch.returncode and "1253" in mismatch.stderr, (family, mismatch.stderr)
             client_ddl, client_value, flat_record = (out / (family + ".generation.sql")).read_text().splitlines()
             insert_client = f"INSERT INTO client_model (stored_value) VALUES ({client_value});"
             if family == "Sqlite":
