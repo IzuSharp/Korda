@@ -61,7 +61,7 @@ public sealed class SqlInlineIndex : SqlTableElement
 
 public static partial class DdlModel
 {
-    internal sealed record RelationSource(ImmutableArray<Table> Tables) : IDdlSourceDeclaration;
+    internal sealed record RelationSource(ImmutableArray<Table> Tables, ViewSource? View = null) : IDdlSourceDeclaration;
 
     private static Table RelationTarget<V, O>(DdlBuilder<V, O> b) =>
         b.SourceDeclaration is RelationSource { Tables: [var table] } ? table : Table.Define(b.Node.Name!);
@@ -70,7 +70,8 @@ public static partial class DdlModel
     {
         var name = DdlOperations.TableName(table);
         var revised = Target(b, name);
-        return new(revised.Node, b.Captured, b.ViewOutputName, new RelationSource([table]));
+        var view = IsView(b.Node) ? ViewState(b) with { Active = revised.Node.Actions.SingleOrDefault() } : null;
+        return new(revised.Node, b.Captured, b.ViewOutputName, new RelationSource([table], view));
     }
 
     /// <summary>Gets the target table with its original schema declaration.</summary>

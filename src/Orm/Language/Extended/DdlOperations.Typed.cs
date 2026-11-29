@@ -30,9 +30,7 @@ public static partial class Sql
     public static DdlBuilder<D.Alter, D.View> AlterView(Table view, IEnumerable<IField> fields)
     {
         ArgumentNullException.ThrowIfNull(fields);
-        var start = AlterView(DdlOperations.TableName(view));
-        var names = DdlOperations.Names(fields.Select(ViewFieldName));
-        return new(start.Node with { Actions = [new DefineView(names, null)] }, start.Captured);
+        return AlterView(DdlOperations.TableName(view)).WithView(view).WithFields(fields.Select(f => new SqlViewField(f)));
     }
 }
 

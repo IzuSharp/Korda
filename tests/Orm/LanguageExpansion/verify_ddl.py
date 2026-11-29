@@ -28,9 +28,16 @@ def foreign_key_sql(statements):
             "DELETE FROM ddl_parent WHERE id=1", "SELECT count(*) FROM ddl_child", drop_child, drop_parent]
 
 
-def sqlite_cases(statements, controls, raw_view, foreign, index_model, table_model):
+def sqlite_cases(statements, controls, raw_view, foreign, index_model, table_model, view_model):
     with sqlite3.connect(":memory:") as db:
         db.execute("PRAGMA foreign_keys=ON")
+        src, view, drop, drop_src = view_model
+        db.execute(src)
+        db.execute("INSERT INTO ddl_view_src VALUES (4),(7),(9)")
+        db.execute(view)
+        assert db.execute("SELECT amount FROM ddl_model_view ORDER BY amount").fetchall() == [(7,), (9,)]
+        db.execute(drop)
+        db.execute(drop_src)
         db.execute(table_model[0])
         assert db.execute("SELECT wr FROM pragma_table_list WHERE name='ddl_model_storage'").fetchone() == (1,)
         db.execute(table_model[1])
@@ -68,7 +75,7 @@ def sqlite_cases(statements, controls, raw_view, foreign, index_model, table_mod
     print(f"SQLite {sqlite3.sqlite_version} verified physical DDL metadata, query results and teardown.")
 
 
-def server_cases(family, client, statements, controls, domain_statements, routine_comment, sequence_statements, raw_view, foreign, index_model, domain_types, table_model):
+def server_cases(family, client, statements, controls, domain_statements, routine_comment, sequence_statements, raw_view, foreign, index_model, domain_types, table_model, view_model):
     # Each run uses a new namespace, including concurrent runs against the same fixture server.
     namespace = "korda_ddl_" + uuid.uuid4().hex
     postgres = family == "PostgreSql"
@@ -127,6 +134,14 @@ def server_cases(family, client, statements, controls, domain_statements, routin
         sql = [prefix, table_model[0] + ";", describe_storage, table_model[1] + ";"]
         if postgres: sql.append("ROLLBACK;")
         assert execute("\n".join(sql)) == ["fillfactor=75" if postgres else "InnoDB"]
+        src, view, *changes, drop_view, drop_src = view_model
+        sql = [prefix, src + ";", "INSERT INTO ddl_view_src VALUES (4),(7),(9);", view + ";"]
+        if postgres:
+            sql += [changes[0] + ";", "SELECT obj_description('ddl_model_view'::regclass,'pg_class');", changes[1] + ";"]
+        else: sql.append(changes[0] + ";")
+        sql += ["SELECT amount FROM ddl_model_renamed ORDER BY amount;", drop_view + ";", drop_src + ";"]
+        if postgres: sql.append("ROLLBACK;")
+        assert execute("\n".join(sql)) == (["model comment", "7", "9"] if postgres else ["7", "9"])
         if domain_types:
             domain, drop_check, enum, composite, rename_label, drop_types, drop_domain = domain_types
             sql = [prefix, domain + ";", "SELECT 5::model_amount;", drop_check + ";", "SELECT (-1)::model_amount;",
@@ -190,7 +205,8 @@ def main():
                      (directory / "Sqlite.raw-view.sql").read_text().splitlines(),
                      (directory / "Sqlite.foreign.sql").read_text().splitlines(),
                      (directory / "Sqlite.index-model.sql").read_text().splitlines(),
-                     (directory / "Sqlite.table-model.sql").read_text().splitlines())
+                     (directory / "Sqlite.table-model.sql").read_text().splitlines(),
+                     (directory / "Sqlite.view-model.sql").read_text().splitlines())
         for family, variable in (("PostgreSql", "KORDA_DDL_PSQL"), ("MySql", "KORDA_DDL_MYSQL"),
                                  ("MariaDb", "KORDA_DDL_MARIADB")):
             if client := os.getenv(variable):
@@ -204,7 +220,8 @@ def main():
                              (directory / (family + ".foreign.sql")).read_text().splitlines(),
                              (directory / (family + ".index-model.sql")).read_text().splitlines(),
                              (directory / "PostgreSql.domain-type-model.sql").read_text().splitlines() if family == "PostgreSql" else [],
-                             (directory / (family + ".table-model.sql")).read_text().splitlines())
+                             (directory / (family + ".table-model.sql")).read_text().splitlines(),
+                             (directory / (family + ".view-model.sql")).read_text().splitlines())
 
 
 if __name__ == "__main__":

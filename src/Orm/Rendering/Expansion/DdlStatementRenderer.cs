@@ -475,6 +475,26 @@ internal sealed class DdlStatementRenderer
     private void Alter(DdlCommandNode d)
     {
         var a = d.Actions[0];
+        if (d.Object is DdlObject.View or DdlObject.MaterializedView)
+        {
+            if (a is DefineView)
+            {
+                // The pinned ALTER VIEW AS requires a DROP/CREATE plan on every target profile.
+                Need(false, "alter.view-as.multiple-commands");
+            }
+            if (a is ChangeTableComment comment)
+            {
+                Need(d.Existence == DdlExistence.Default, "alter.view-comment.conditional");
+                Comment(d, new CommentOn(d.Object == DdlObject.View ? DdlTargetKind.View : DdlTargetKind.MaterializedView,
+                    [], true, comment.Comment));
+                return;
+            }
+            if (a is RenameObject viewRename && Mysql)
+            {
+                Need(d.Object == DdlObject.View && d.Existence == DdlExistence.Default, "rename.view.mysql");
+                Words("RENAME TABLE ", d.Name!); Words(" TO ", viewRename.NewName); return;
+            }
+        }
         if (d.Object == DdlObject.Index && a is AlterIndexOn { NewName: { } destination } renameIndex)
         {
             Need(!Lite, "sqlite.rename-index");

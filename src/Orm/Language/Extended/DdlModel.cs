@@ -51,11 +51,11 @@ public static partial class DdlModel
         Existence(b, DdlExistence.IfExists, enabled);
 
     /// <summary>Gets the conditional-absence flag of a CREATE statement.</summary>
-    public static bool GetIfNotExists<O>(this DdlBuilder<D.Create, O> b) => b.Node.Existence == DdlExistence.IfNotExists;
+    public static bool GetIfNotExists<O>(this DdlBuilder<D.Create, O> b) => IsView(b.Node) ? ViewState(b).IfNotExists : b.Node.Existence == DdlExistence.IfNotExists;
 
     /// <summary>Replaces the conditional-absence flag of a CREATE statement.</summary>
     public static DdlBuilder<D.Create, O> WithIfNotExists<O>(this DdlBuilder<D.Create, O> b, bool enabled) =>
-        Existence(b, DdlExistence.IfNotExists, enabled);
+        IsView(b.Node) ? ViewCopy(b, ViewState(b) with { IfNotExists = enabled }) : Existence(b, DdlExistence.IfNotExists, enabled);
 
     private static SqlName? RenameTarget<O>(DdlBuilder<D.Alter, O> b) =>
         b.Node.Actions is [RenameObject rename] ? rename.NewName : null;
@@ -126,18 +126,18 @@ public static partial class DdlModel
         DomainCopy(b, DomainOptions(b) with { RenameTo = name });
 
     /// <summary>Gets the optional destination of this view rename.</summary>
-    public static SqlName? GetRenameTo(this DdlBuilder<D.Alter, D.View> b) => RenameTarget(b);
+    public static SqlName? GetRenameTo(this DdlBuilder<D.Alter, D.View> b) => ViewState(b).Rename;
 
     /// <summary>Replaces or clears the destination of this view rename.</summary>
     public static DdlBuilder<D.Alter, D.View> WithRenameTo(this DdlBuilder<D.Alter, D.View> b, SqlName? name) =>
-        RenameTarget(b, name);
+        ViewCopy(b, ViewState(b) with { Rename = name });
 
     /// <summary>Gets the optional destination of this materializedview rename.</summary>
-    public static SqlName? GetRenameTo(this DdlBuilder<D.Alter, D.MaterializedView> b) => RenameTarget(b);
+    public static SqlName? GetRenameTo(this DdlBuilder<D.Alter, D.MaterializedView> b) => ViewState(b).Rename;
 
     /// <summary>Replaces or clears the destination of this materializedview rename.</summary>
     public static DdlBuilder<D.Alter, D.MaterializedView> WithRenameTo(this DdlBuilder<D.Alter, D.MaterializedView> b, SqlName? name) =>
-        RenameTarget(b, name);
+        ViewCopy(b, ViewState(b) with { Rename = name });
 
     /// <summary>Gets the optional destination of this sequence rename.</summary>
     public static SqlName? GetRenameTo(this DdlBuilder<D.Alter, D.Sequence> b) => SequenceState(b).RenameTo;

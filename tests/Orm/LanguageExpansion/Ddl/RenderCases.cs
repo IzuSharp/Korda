@@ -128,6 +128,8 @@ internal static class RenderCases
             !ReferenceEquals(alter.ToCommand().Captured, ParameterValues.Empty) ||
             ReferenceEquals(alter.WithRestart(false).ToCommand().Captured, ParameterValues.Empty))
             throw new InvalidOperationException("A suppressed restart value leaked into the command or disappeared from the declaration.");
+        if (!ReferenceEquals(alter.Node, alter.ToCommand().Node) || !ReferenceEquals(alter.Captured, alter.ToCommand().Captured))
+            throw new InvalidOperationException("Completing the sequence changed the active node or captures.");
         Expect(DatabaseFamily.PostgreSql, alter.ToCommand().Node, "ALTER SEQUENCE \"qom_seq\" RESTART CACHE 1");
         Expect(DatabaseFamily.MariaDb, alter.ToCommand().Node, "ALTER SEQUENCE `qom_seq` RESTART NOCACHE");
         var renamed = alter.WithRenameTo(new(["other", "new_name"]));
@@ -318,6 +320,54 @@ internal static class RenderCases
             throw new InvalidOperationException("Drop or truncate operands changed.");
     }
 
+    private static SqlNode[] ViewModel(DatabaseFamily family)
+    {
+        var profile = new Writer(family).Profile;
+        var table = Table.Define(N("ddl_view_src"));
+        var price = table.Column("price", SqlTypes.Int64);
+        var physicalView = Table.Define(N("ddl_model_view"));
+        var nameWitness = table.Column("price", SqlTypes.Int64, "declared.view").As("amount");
+        var query = Sql.ResultQuery(profile, "SELECT price FROM ddl_view_src WHERE price >= 7", Sql.Project<long>(price));
+        int calls = 0;
+        var start = Sql.CreateView(physicalView, (_, ordinal) =>
+        {
+            calls++;
+            if (ordinal != 0) throw new InvalidOperationException("Wrong output witness ordinal.");
+            return nameWitness;
+        });
+        var view = start.WithQuery(query);
+        if (calls != 1 || view.GetFields() is not [{ Name.Segments: ["amount"], Field.ConversionId: "declared.view" }] ||
+            !ReferenceEquals(view.GetView(), physicalView) || view.GetQuery()?.Columns.Length != 1 || view.ViewOutputName is not null ||
+            !ReferenceEquals(view.Captured, ParameterValues.Empty))
+            throw new InvalidOperationException("The query, target, derived output witness or its lifetime changed.");
+        var conditional = view.WithIfNotExists(true).WithOrReplace(true);
+        if (!conditional.GetOrReplace() || !conditional.GetIfNotExists() || conditional.WithOrReplace(false).GetOrReplace())
+            throw new InvalidOperationException("View flags are not independent.");
+        RejectQuery(() => conditional.ToCommand(), "KORM-QUERY-002");
+        var alter = Sql.AlterView(physicalView).WithFields(view.GetFields()).WithRenameTo(N("ddl_model_renamed"))
+            .WithComment(Sql.Comment("model comment")).WithAs(query);
+        if (alter.GetComment()?.Text != "model comment" || alter.GetRenameTo()?.Segments[^1] != "ddl_model_renamed" ||
+            alter.GetAs()?.Columns.Length != 1 || !ReferenceEquals(alter.GetView(), physicalView) ||
+            alter.ToCommand().Node.Requirement != DdlCommandRequirement.Emulation)
+            throw new InvalidOperationException("The independent ALTER VIEW actions were lost.");
+        Reject(family, alter.ToCommand().Node);
+        var materialized = view.WithMaterialized(true);
+        if (!materialized.GetMaterialized() || materialized.WithMaterialized(false).GetMaterialized() ||
+            !ReferenceEquals(materialized.ToCommand().Node, materialized.Node) || materialized.Node.Object != DdlObject.MaterializedView)
+            throw new InvalidOperationException("The selected view kind did not reach the completed command.");
+        if (family != DatabaseFamily.PostgreSql) Reject(family, materialized.ToCommand().Node);
+        var chosen = family == DatabaseFamily.PostgreSql ? materialized : view;
+        var rename = alter.WithAs<long>(null).WithComment(null).WithMaterialized(chosen.GetMaterialized());
+        var drop = Sql.DropView(physicalView).WithMaterialized(chosen.GetMaterialized());
+        if (family != DatabaseFamily.Sqlite) drop = drop.WithView(Table.Define(N("ddl_model_renamed")));
+        var statements = new List<SqlNode> { Sql.CreateTable(table).Column(N("price"), SqlTypes.Int64).ToCommand().Node, chosen.ToCommand().Node };
+        if (family == DatabaseFamily.PostgreSql) statements.Add(alter.WithAs<long>(null).WithMaterialized(true).ToCommand().Node);
+        if (family != DatabaseFamily.Sqlite) statements.Add(rename.ToCommand().Node);
+        statements.Add(drop.ToCommand().Node);
+        statements.Add(Sql.DropTable(table).ToCommand().Node);
+        return [.. statements];
+    }
+
     internal static void Run()
     {
         TableOptionDeclarations();
@@ -483,6 +533,7 @@ internal static class RenderCases
                      Sql.AlterSequenceIfExists(sequence).WithRestartWith(Sql.Literal((short)9)).WithNoCache(true).WithCycle(false).ToCommand().Node,
                      Sql.AlterSequence(sequence).WithRenameTo(N("ddl_renamed_seq")).ToCommand().Node], family);
             }
+            WriteOperations(directory, family + ".view-model.sql", ViewModel(family), family);
             WriteOperations(directory, family + ".index-model.sql", IndexModel(family), family);
             var storageText = family switch { DatabaseFamily.PostgreSql => "WITH (fillfactor = 75)",
                 DatabaseFamily.Sqlite => "WITHOUT ROWID", _ => "ENGINE = InnoDB" };

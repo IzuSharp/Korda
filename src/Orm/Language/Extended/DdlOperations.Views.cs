@@ -6,7 +6,7 @@ namespace Korda.Orm;
 // freeze each zero-based callback result when AS receives its SELECT projection.
 public static partial class Sql
 {
-    private static SqlName ViewFieldName(IField field) => field is IFieldPayload payload
+    internal static SqlName ViewFieldName(IField field) => field is IFieldPayload payload
         ? payload.Node switch
         {
             AliasNode alias => new SqlName([alias.Alias]),
@@ -26,7 +26,7 @@ public static partial class Sql
     {
         ArgumentNullException.ThrowIfNull(nameOf);
         var start = CreateView(view);
-        return new(start.Node, start.Captured, nameOf);
+        return new(start.Node, start.Captured, (field, ordinal) => new(nameOf(field, ordinal)), start.SourceDeclaration);
     }
 
     /// <summary>Derives each output name from its projected field at AS.</summary>
@@ -41,7 +41,7 @@ public static partial class Sql
     {
         ArgumentNullException.ThrowIfNull(nameOf);
         var start = CreateView(new SqlName([view]));
-        return new(start.Node, start.Captured, (field, ordinal) => new SqlName([nameOf(field, ordinal)]));
+        return new(start.Node, start.Captured, (field, ordinal) => new(new SqlName([nameOf(field, ordinal)])), start.SourceDeclaration);
     }
 
     /// <summary>Derives each output name from its projected field at AS.</summary>
@@ -55,8 +55,12 @@ public static partial class Sql
     public static DdlBuilder<D.Create, D.View> CreateView(Table view, Func<IField, int, IField> nameOf)
     {
         ArgumentNullException.ThrowIfNull(nameOf);
-        var start = CreateView(DdlOperations.TableName(view));
-        return new(start.Node, start.Captured, (field, ordinal) => ViewFieldName(nameOf(field, ordinal)));
+        var start = CreateView(DdlOperations.TableName(view)).WithView(view);
+        return new(start.Node, start.Captured, (field, ordinal) =>
+        {
+            var named = nameOf(field, ordinal);
+            return new(ViewFieldName(named), named);
+        }, start.SourceDeclaration);
     }
 
     /// <summary>Derives each output name from its projected field at AS.</summary>
@@ -71,7 +75,7 @@ public static partial class Sql
     {
         ArgumentNullException.ThrowIfNull(nameOf);
         var start = CreateOrReplaceView(view);
-        return new(start.Node, start.Captured, nameOf);
+        return new(start.Node, start.Captured, (field, ordinal) => new(nameOf(field, ordinal)), start.SourceDeclaration);
     }
 
     /// <summary>Derives each output name from its projected field at AS.</summary>
@@ -86,7 +90,7 @@ public static partial class Sql
     {
         ArgumentNullException.ThrowIfNull(nameOf);
         var start = CreateOrReplaceView(new SqlName([view]));
-        return new(start.Node, start.Captured, (field, ordinal) => new SqlName([nameOf(field, ordinal)]));
+        return new(start.Node, start.Captured, (field, ordinal) => new(new SqlName([nameOf(field, ordinal)])), start.SourceDeclaration);
     }
 
     /// <summary>Derives each output name from its projected field at AS.</summary>
@@ -100,8 +104,12 @@ public static partial class Sql
     public static DdlBuilder<D.Create, D.View> CreateOrReplaceView(Table view, Func<IField, int, IField> nameOf)
     {
         ArgumentNullException.ThrowIfNull(nameOf);
-        var start = CreateOrReplaceView(DdlOperations.TableName(view));
-        return new(start.Node, start.Captured, (field, ordinal) => ViewFieldName(nameOf(field, ordinal)));
+        var start = CreateOrReplaceView(DdlOperations.TableName(view)).WithView(view);
+        return new(start.Node, start.Captured, (field, ordinal) =>
+        {
+            var named = nameOf(field, ordinal);
+            return new(ViewFieldName(named), named);
+        }, start.SourceDeclaration);
     }
 
     /// <summary>Derives each output name from its projected field at AS.</summary>
@@ -116,7 +124,7 @@ public static partial class Sql
     {
         ArgumentNullException.ThrowIfNull(nameOf);
         var start = CreateViewIfNotExists(view);
-        return new(start.Node, start.Captured, nameOf);
+        return new(start.Node, start.Captured, (field, ordinal) => new(nameOf(field, ordinal)), start.SourceDeclaration);
     }
 
     /// <summary>Derives each output name from its projected field at AS.</summary>
@@ -131,7 +139,7 @@ public static partial class Sql
     {
         ArgumentNullException.ThrowIfNull(nameOf);
         var start = CreateViewIfNotExists(new SqlName([view]));
-        return new(start.Node, start.Captured, (field, ordinal) => new SqlName([nameOf(field, ordinal)]));
+        return new(start.Node, start.Captured, (field, ordinal) => new(new SqlName([nameOf(field, ordinal)])), start.SourceDeclaration);
     }
 
     /// <summary>Derives each output name from its projected field at AS.</summary>
@@ -145,8 +153,12 @@ public static partial class Sql
     public static DdlBuilder<D.Create, D.View> CreateViewIfNotExists(Table view, Func<IField, int, IField> nameOf)
     {
         ArgumentNullException.ThrowIfNull(nameOf);
-        var start = CreateViewIfNotExists(DdlOperations.TableName(view));
-        return new(start.Node, start.Captured, (field, ordinal) => ViewFieldName(nameOf(field, ordinal)));
+        var start = CreateViewIfNotExists(DdlOperations.TableName(view)).WithView(view);
+        return new(start.Node, start.Captured, (field, ordinal) =>
+        {
+            var named = nameOf(field, ordinal);
+            return new(ViewFieldName(named), named);
+        }, start.SourceDeclaration);
     }
 
     /// <summary>Freezes the view output names once in declaration order.</summary>
@@ -159,7 +171,7 @@ public static partial class Sql
 
     /// <summary>Freezes the view output names once in declaration order.</summary>
     public static DdlBuilder<D.Create, D.View> CreateView(Table view, IEnumerable<IField> names) =>
-        CreateView(DdlOperations.TableName(view), names.Select(field => DdlOperations.ColumnNodeOf(field).Name).ToArray());
+        CreateView(DdlOperations.TableName(view)).WithView(view).WithFields(names.Select(field => new SqlViewField(field)));
 
     /// <summary>Accepts an ordered array of unqualified output names.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -180,7 +192,7 @@ public static partial class Sql
 
     /// <summary>Freezes the view output names once in declaration order.</summary>
     public static DdlBuilder<D.Create, D.View> CreateOrReplaceView(Table view, IEnumerable<IField> names) =>
-        CreateOrReplaceView(DdlOperations.TableName(view), names.Select(field => DdlOperations.ColumnNodeOf(field).Name).ToArray());
+        CreateOrReplaceView(DdlOperations.TableName(view)).WithView(view).WithFields(names.Select(field => new SqlViewField(field)));
 
     /// <summary>Accepts an ordered array of unqualified output names.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -205,7 +217,7 @@ public static partial class Sql
 
     /// <summary>Freezes the view output names once in declaration order.</summary>
     public static DdlBuilder<D.Create, D.View> CreateViewIfNotExists(Table view, IEnumerable<IField> names) =>
-        CreateViewIfNotExists(DdlOperations.TableName(view), names.Select(field => DdlOperations.ColumnNodeOf(field).Name).ToArray());
+        CreateViewIfNotExists(DdlOperations.TableName(view)).WithView(view).WithFields(names.Select(field => new SqlViewField(field)));
 
     /// <summary>Accepts an ordered array of unqualified output names.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -226,7 +238,7 @@ public static partial class Sql
 
     /// <summary>Freezes the view output names once in declaration order.</summary>
     public static DdlBuilder<D.Create, D.MaterializedView> CreateMaterializedView(Table view, IEnumerable<IField> names) =>
-        CreateMaterializedView(DdlOperations.TableName(view), names.Select(field => DdlOperations.ColumnNodeOf(field).Name).ToArray());
+        CreateMaterializedView(DdlOperations.TableName(view)).WithView(view).WithFields(names.Select(field => new SqlViewField(field)));
 
     /// <summary>Accepts an ordered array of unqualified output names.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -247,7 +259,7 @@ public static partial class Sql
 
     /// <summary>Freezes the view output names once in declaration order.</summary>
     public static DdlBuilder<D.Create, D.MaterializedView> CreateMaterializedViewIfNotExists(Table view, IEnumerable<IField> names) =>
-        CreateMaterializedViewIfNotExists(DdlOperations.TableName(view), names.Select(field => DdlOperations.ColumnNodeOf(field).Name).ToArray());
+        CreateMaterializedViewIfNotExists(DdlOperations.TableName(view)).WithView(view).WithFields(names.Select(field => new SqlViewField(field)));
 
     /// <summary>Accepts an ordered array of unqualified output names.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
@@ -268,7 +280,7 @@ public static partial class Sql
 
     /// <summary>Freezes the view output names once in declaration order.</summary>
     public static DdlBuilder<D.Create, D.MaterializedView> CreateOrReplaceMaterializedView(Table view, IEnumerable<IField> names) =>
-        CreateOrReplaceMaterializedView(DdlOperations.TableName(view), names.Select(field => DdlOperations.ColumnNodeOf(field).Name).ToArray());
+        CreateOrReplaceMaterializedView(DdlOperations.TableName(view)).WithView(view).WithFields(names.Select(field => new SqlViewField(field)));
 
     /// <summary>Accepts an ordered array of unqualified output names.</summary>
     [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]

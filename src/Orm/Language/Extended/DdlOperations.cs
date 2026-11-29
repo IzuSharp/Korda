@@ -94,23 +94,25 @@ public static partial class DdlOperations
     public static DdlCommand ToCommand<TVerb, TObject>(this DdlBuilder<TVerb, TObject> builder)
     {
         ArgumentNullException.ThrowIfNull(builder);
-        if (!PairMatches<TVerb, TObject>(builder.Node))
+        if (!PairMatches(builder))
             throw Invalid("The DDL node does not match its closed builder type.");
-        if (builder.Node.Actions is [DefineSequence sequence] && builder.Node.Verb == DdlVerb.Alter)
-            return DdlModel.CompleteAlterSequence(builder.Node, sequence, builder.Captured);
+        if (builder.Node.Object is DdlObject.View or DdlObject.MaterializedView) DdlModel.ValidateViewSelection(builder);
         SqlSemanticBuilder.CompleteDdl(builder.Node);
         return new(builder.Node, builder.Captured);
     }
 
-    private static bool PairMatches<V, O>(DdlCommandNode node)
+    private static bool PairMatches<V, O>(DdlBuilder<V, O> builder)
     {
+        var node = builder.Node;
         Type verb = node.Verb switch
         {
             DdlVerb.Create => typeof(D.Create), DdlVerb.Alter => typeof(D.Alter), DdlVerb.Drop => typeof(D.Drop),
             DdlVerb.Truncate => typeof(D.Truncate), DdlVerb.Comment => typeof(D.Comment),
             DdlVerb.Grant => typeof(D.Grant), DdlVerb.Revoke => typeof(D.Revoke), _ => throw Invalid("Unknown DDL verb.")
         };
-        Type kind = node.Object switch
+        var declaredKind = node.Object is DdlObject.View or DdlObject.MaterializedView &&
+            builder.SourceDeclaration is DdlModel.RelationSource { View: { } v } ? v.OriginalKind : node.Object;
+        Type kind = declaredKind switch
         {
             DdlObject.Table => typeof(D.Table), DdlObject.Schema => typeof(D.Schema), DdlObject.Database => typeof(D.Database),
             DdlObject.Domain => typeof(D.Domain), DdlObject.Type => typeof(D.Type), DdlObject.Index => typeof(D.Index),
