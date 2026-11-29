@@ -201,6 +201,8 @@ class OrmImpactTests(unittest.TestCase):
         for path in [
             "eng/ci/module_job.py",
             "eng/ci/orm_package_restore.py",
+            "eng/ci/orm_package_payload.py",
+            "eng/ci/orm_package_payload.targets",
             "eng/ci/validate_public.py",
             "tests/Tooling/fixtures/orm_packages/Consumer.cs",
         ]:
