@@ -1,0 +1,140 @@
+"""Check the compiled language and its semantic catalogue without a DB, Java or compiler frontend."""
+from collections import defaultdict
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+from source_catalog import FAMILIES, ROOT, public_method_key
+
+HERE = Path(__file__).resolve().parent
+
+
+def metadata():
+    with tempfile.TemporaryDirectory(prefix="korda-api-manifest-") as directory:
+        result = Path(directory) / "api.json"
+        subprocess.run(["dotnet", "run", "--project", HERE / "ApiManifest/ApiManifest.csproj",
+                        "-c", "Release", "--", result], check=True)
+        return json.loads(result.read_text())
+
+
+# Named recipes are the shared multi-stage forms in the original Design catalogue.
+# The constructor, node and lowering are each checked against the compiled assemblies.
+RECIPES = {
+    "comparison.quantified": ("QuantifiedComparison", "comparison.quantified", "QuantifiedComparisonNode",
+                              "quantifier.indicators", "QuantifiedComparisons.Lower"),
+    "aggregate.filter": ("AggregateCall", "aggregate.filter", "AggregateCallNode",
+                         "aggregate.filter.case", "AggregateFilterLowering.LowerFilter"),
+    "query.distinct-on": ("SELECT", "select.distinct-on", "SelectNode",
+                          "distinct-on.row-number", "RankedSelections.DistinctOn"),
+    "query.qualify": ("SELECT", "select.qualify", "SelectNode",
+                      "qualify.window-filter", "RankedSelections.Qualify"),
+    "join.membership": ("Join", "join.membership", "JoinNode",
+                        "join.correlated-exists", "MembershipJoins.Lower"),
+}
+
+CORE_RENDERERS = {
+    "Core.Insert": "Korda.Orm.InsertStatementRenderer.Write",
+    "Core.Update": "Korda.Orm.MutationStatementRenderer.Write",
+    "Core.Delete": "Korda.Orm.MutationStatementRenderer.Write",
+    "Core.Merge": "Korda.Orm.MergeRenderer.Write",
+}
+
+# These entries delegate their output to an existing operand or produce static metadata.
+DELEGATED_RENDERERS = {
+    "none (static metadata)", "closed-metadata", "Operand renderer",
+    "The reconstructed SQL node uses its registered expression or relation renderer.",
+    "Core scalar subquery and field alias renderers",
+}
+
+
+def resolve_symbol(op, field, reference, symbols):
+    if isinstance(reference, dict):
+        recipe = RECIPES.get(op)
+        if recipe is None:
+            return False
+        node, constructor, node_type, rule, lower = recipe
+        if field == "Renderer":
+            return reference == {"LoweringRuleId": rule} and "Korda.Orm." + lower in symbols
+        return (set(reference) == {"NodeKind", "RecipeId", "ResultRule"} and
+                reference["NodeKind"] == node and reference["RecipeId"] == constructor and
+                bool(reference["ResultRule"].strip()) and "Korda.Orm." + node_type in symbols)
+    if reference is None:
+        return field == "Renderer"
+    if not isinstance(reference, str):
+        return False
+    if field == "Renderer":
+        if reference in DELEGATED_RENDERERS:
+            return True
+        if reference in CORE_RENDERERS:
+            return CORE_RENDERERS[reference] in symbols
+    references = re.findall(r"Korda\.Orm\.[A-Za-z0-9_.`]+", reference)
+    return bool(references) and all(symbol.rstrip(".") in symbols for symbol in references)
+
+
+def validate(manifest, families, *, complete, host=()):
+    methods = {public_method_key(m): m for m in manifest["Methods"]}
+    if len(methods) != len(manifest["Methods"]):
+        raise ValueError("Duplicate method identity in compiled reference surface")
+    sources = defaultdict(list)
+    metadata_only = {public_method_key(manifest["Methods"][index]) for index in manifest["ClrMetadata"]}
+    referenced = set()
+    unresolved = []
+    symbols = set(manifest["Symbols"])
+    symbols.update(re.sub(r"`[0-9]+", "", s) for s in manifest["Symbols"])
+    for family in families:
+        for row in family["Signatures"]:
+            if row["OperationId"] is not None:
+                sources[row["OperationId"]].append(row["Id"])
+            elif complete and row["Disposition"] in {"accepted", "alias", "required-planned"}:
+                unresolved.append("unbound source: " + row["Id"])
+    for family in families:
+        for operation in family["Operations"]:
+            op = operation["OperationId"]
+            for method in operation["CSharpMethods"]:
+                key = public_method_key(method)
+                if methods.get(key) != method:
+                    raise ValueError(f"{op} claims absent or mismatched CLR method {key}")
+                referenced.add(key)
+            if not complete:
+                continue
+            if sources[op] and not operation["CSharpMethods"]:
+                unresolved.append("source operation has no public entry point: " + op)
+            roles = operation.get("OrderedChildRoles", operation.get("ArgumentBindings"))
+            if not isinstance(roles, list) or any(not isinstance(r, str) or not r.strip() for r in roles):
+                unresolved.append("missing ordered semantic operand roles: " + op)
+            evidence = operation.get("Fixtures") or operation.get("Acceptance")
+            if not isinstance(evidence, (list, dict)) or not evidence:
+                unresolved.append("missing acceptance fixture: " + op)
+            for field in ("SemanticConstructor", "Renderer"):
+                ref = operation.get(field)
+                if not resolve_symbol(op, field, ref, symbols):
+                    unresolved.append(f"{op}: missing {field} {ref}")
+    for row in host:
+        key = public_method_key(row["Method"])
+        if methods.get(key) != row["Method"] or not row.get("Reason", "").strip():
+            raise ValueError("Unknown or unjustified host boundary: " + str(key))
+        if key in referenced:
+            raise ValueError("A host boundary also maps to a SQL operation: " + str(key))
+        if key in metadata_only:
+            raise ValueError("Redundant host boundary: " + str(key))
+        metadata_only.add(key)
+    if complete:
+        for key in methods.keys() - referenced - metadata_only:
+            if key[0].split(",", 1)[0] == "Korda.Orm.Language":
+                unresolved.append(f"undeclared public language method: {key[1]}.{key[2]}({', '.join(x[0] for x in key[4])})")
+    print(f"{len(referenced)} distinct catalogue CLR identities resolved against built assemblies.", flush=True)
+    if unresolved:
+        for item in sorted(unresolved):
+            print(item)
+        raise ValueError(f"Language-owned API checks found {len(unresolved)} unresolved source, method or recipe entries.")
+
+
+def verify(*, complete):
+    families = [json.loads((ROOT / "operations" / f"{family}.json").read_text()) for family in FAMILIES]
+    host = json.loads((HERE / "ApiManifest/host-boundaries.json").read_text())
+    manifest = metadata()
+    validate(manifest, families, complete=complete, host=host)
+    from generated_api_checks import verify_rejections
+    verify_rejections(manifest, families)

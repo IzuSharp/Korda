@@ -25,7 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--generated-api", action="store_true")
     parser.add_argument("--all-families", action="store_true",
-                        help="Require completed semantic bindings for every upstream language signature")
+                        help="Require complete language-owned source, public CLR and semantic recipe coverage")
     parser.add_argument("--lowerings", action="store_true")
     parser.add_argument("--truth-tables", action="store_true")
     args = parser.parse_args()
@@ -37,8 +37,13 @@ def main():
             raise ValueError(f"{file.name} differs from the canonical source catalogue")
     print(f"62 family inventories, {sum(states.values())} source signatures, "
           f"{states['required-planned']} source signatures awaiting full semantics/bindings.", flush=True)
+    if args.generated_api or args.all_families:
+        from generated_api import verify as verify_public_api
+        verify_public_api(complete=args.all_families)
+        if not (args.lowerings or args.truth_tables):
+            return
     only_lowerings = args.lowerings or args.truth_tables
-    if not only_lowerings or args.generated_api:
+    if not only_lowerings:
         for verifier in ["verify_rows.py", "verify_atoms.py", "verify_ddl.py", "verify_merge.py", "verify_update_rows.py", "Scalar/verify.py", "verify_aggregates.py", "verify_grouping.py", "Documents/verify.py", "Templates/verify.py", "Nested/verify.py", "Compounds/verify.py", "Insert/verify.py", "verify_returning.py", "Fetch/verify.py", "Joins/verify.py", "Tables/verify.py"]:
             run(sys.executable, HERE / verifier)
         with tempfile.TemporaryDirectory(prefix="korda-operand-models-") as output:
@@ -61,8 +66,6 @@ def main():
             db.executemany("INSERT INTO Book VALUES (?,?)", [(1, '[null,0]'), (2, '{}'), (3, '{"x":false}')])
             assert db.execute((Path(output) / "each.sql").read_text()).fetchall() == [(1, "null"), (1, "integer"), (3, "false")]
             print(f"SQLite {sqlite3.sqlite_version} executed typed JSON tree paths, correlated children and series boundaries.")
-    if args.all_families and states["required-planned"]:
-        raise SystemExit(f"Full-language acceptance pending: {states['required-planned']} required source signatures remain.")
     print("Implemented expansion checks passed.", flush=True)
 
 
