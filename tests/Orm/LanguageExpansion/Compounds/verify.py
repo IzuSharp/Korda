@@ -4,6 +4,7 @@ import os
 import re
 from pathlib import Path
 import sqlite3
+import select_ranges
 import subprocess
 import tempfile
 import uuid
@@ -26,6 +27,7 @@ with tempfile.TemporaryDirectory(prefix="korda-compound-") as output:
     if negative.returncode == 0 or diagnostics != {("Rejected.cs", "8", "CS0411")}:
         raise RuntimeError("Unexpected diagnostic for a two-column CTE bound to a scalar query.\n" + negative.stdout)
     with sqlite3.connect(":memory:") as db:
+        select_ranges.sqlite_cases(db, out / "Sqlite")
         for file in (out / "Sqlite").glob("*.sql"):
             actual = [str(result[0]) for result in db.execute(file.read_text())]
             assert actual == expected[file.stem], (file.stem, actual)
@@ -37,6 +39,7 @@ with tempfile.TemporaryDirectory(prefix="korda-compound-") as output:
         client = os.getenv("KORDA_COMPOUND_" + family.upper())
         if not client:
             continue
+        select_ranges.server_cases(json.loads(client), family, out / family)
         for file in (out / family).glob("*.sql"):
             result = subprocess.run(json.loads(client), input=file.read_text() + ";\n", text=True,
                                     capture_output=True, check=True)

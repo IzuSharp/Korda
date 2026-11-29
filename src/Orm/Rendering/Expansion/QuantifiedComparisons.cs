@@ -87,7 +87,7 @@ internal static class QuantifiedComparisons
         expression is ColumnNode column ? relations.Contains(column.Relation) :
         expression is not QueryNode && QueryExpressions.Children(expression).Any(n => RefersTo(n, relations));
 
-    private static HashSet<RelationId> OuterReferences(QueryNode query)
+    internal static HashSet<RelationId> OuterReferences(SqlNode query)
     {
         var free = new HashSet<RelationId>();
         Visit(query, []);

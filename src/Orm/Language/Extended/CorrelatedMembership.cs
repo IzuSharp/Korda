@@ -10,8 +10,15 @@ public static partial class ExtendedRelationalOperations
         left.Compare(comparison, ExpressionOperand.Capture(value, ScalarDeclaration(left).Type));
 
     /// <summary>Checks a result record's degree and carrier before capturing its scalar cell.</summary>
-    public static Condition Compare<T>(this Query<T> left, ComparisonKind comparison, DynamicRecord record) =>
-        left.Compare(comparison, RecordOperand(left, record));
+    public static Condition Compare<T>(this Query<T> left, ComparisonKind comparison, DynamicRecord record)
+    {
+        var field = RecordOperand(left, record);
+        if (!Enum.IsDefined(comparison)) throw SqlSemanticBuilder.UnsupportedType("Compare.Operator");
+        var scalar = ScalarOperand(left);
+        if (comparison is ComparisonKind.Gt or ComparisonKind.Ge or ComparisonKind.Lt or ComparisonKind.Le)
+            SqlSemanticBuilder.RequireOrderable(scalar.ResultType);
+        return new(SqlSemanticBuilder.Compare(comparison, scalar, field.Node), ParameterValues.MergeCaptured(left.Captured, field.Captured));
+    }
 
     /// <summary>Tests the nullable result of a scalar query for membership in another one-column query.</summary>
     public static Condition In<T>(this Query<T> left, Query<T> right) => QueryMembership(left, right, false);
@@ -60,7 +67,7 @@ public static partial class ExtendedRelationalOperations
         return query.Projection.Fields is [Field<T> field] ? field : throw SqlSemanticBuilder.TypeMismatch("Compare.Subquery.Carrier");
     }
 
-    private static Field<T> RecordOperand<T>(Query<T> query, DynamicRecord record)
+    internal static Field<T> RecordOperand<T>(Query<T> query, DynamicRecord record)
     {
         ArgumentNullException.ThrowIfNull(record);
         var field = ScalarDeclaration(query);

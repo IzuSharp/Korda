@@ -19,9 +19,10 @@ public static partial class ExtendedRelationalOperations
         ArgumentNullException.ThrowIfNull(right);
         var scalar = ScalarOperand(left);
         var query = right.Query;
-        var comparison = SqlSemanticBuilder.QuantifiedSubquery(operation, scalar, [scalar.ResultType],
+        bool nullSafe = operation is ComparisonKind.IsDistinctFrom or ComparisonKind.IsNotDistinctFrom;
+        var comparison = SqlSemanticBuilder.QuantifiedSubquery(nullSafe ? ComparisonKind.Eq : operation, scalar, [scalar.ResultType],
             [scalar.ConversionId], right.Quantifier, query.Node, query.Projection.Shape);
-        return new(comparison, ParameterValues.MergeCaptured(left.Captured, query.Captured));
+        return new(nullSafe ? comparison with { Comparison = operation } : comparison, ParameterValues.MergeCaptured(left.Captured, query.Captured));
     }
 
     /// <summary>Compares the projected singleton query to a supplied SQL field.</summary>
@@ -38,7 +39,7 @@ public static partial class ExtendedRelationalOperations
         return new(SqlSemanticBuilder.Compare(operation, scalar, right.Node), ParameterValues.MergeCaptured(left.Captured, right.Captured));
     }
 
-    private static ScalarSubqueryNode ScalarOperand<T>(Query<T> query)
+    internal static ScalarSubqueryNode ScalarOperand<T>(Query<T> query)
     {
         ScalarDeclaration(query);
         var column = query.Projection.Shape.Columns[0];

@@ -93,6 +93,7 @@ internal static class ExpansionLowering
                     return ArrayLambdaLowering.Lower(function, names ??= new ExpansionNames(root), profile);
             }
             if (result is QuantifiedComparisonNode { Source: ComparisonSource.Query } quantifier &&
+                quantifier.Comparison is not (ComparisonKind.IsDistinctFrom or ComparisonKind.IsNotDistinctFrom) &&
                 Emulated(capabilities, quantifier.Left is RowValueNode ? "row.quantified" : "comparison.quantified", "subquery", "quantifier.indicators", ExpansionPhase.BeforeDialect))
                 return QuantifiedComparisons.Lower(quantifier, profile);
             if (result is not SelectNode select) return result;

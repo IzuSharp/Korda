@@ -59,6 +59,7 @@ foreach (var family in Enum.GetValues<DatabaseFamily>())
     var path = Path.Combine(args[0], family.ToString());
     Directory.CreateDirectory(path);
     SelectCases.Execute(family, path);
+    SelectRangeCases.Run(family, path);
     void Save<T>(string name, Query<T> query)
     {
         QueryValidator.Validate(query.Node);
@@ -154,6 +155,9 @@ internal sealed class FixtureWriter(DatabaseFamily family) : ISqlWriter
     public void Write(string sql) => buffer.Append(sql);
     public void Visit(SqlNode node, int precedence)
     {
+        if (SelectComparisonWriter.TryWrite(node, this)) return;
+        if (node is ScalarSubqueryNode scalar) { SubqueryWriter.Scalar(scalar, this); return; }
+        if (node is SqlFragmentNode fragmentValue) { SqlFragmentWriter.Write(fragmentValue, this); return; }
         if (node is QueryNode { SelectOption: not null } or SelectNode { Hint: not null, Ctes.IsEmpty: true })
         {
             if (!ExpansionSqlWriter.TryWrite(node, this, precedence, ExpansionCatalog.Describe(Profile))) throw new InvalidOperationException("Missing SELECT modifier support.");
