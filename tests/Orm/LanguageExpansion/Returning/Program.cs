@@ -140,6 +140,8 @@ sealed class FixtureWriter(SqlProfile profile) : ISqlWriter
 
     public void Visit(SqlNode n,int precedence)
     {
+        if (n is SelectNode block)
+            foreach (var definition in block.Ctes) ctes[definition.Id] = definition.Name;
         if (ExpansionSqlWriter.TryWrite(n,this,precedence,ExpansionCatalog.Describe(profile))) return;
         switch(n)
         {
