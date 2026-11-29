@@ -95,7 +95,7 @@ internal enum FunctionId
     ToDate, ToHex, ToLocalDate, ToLocalDateTime, ToTimestamp, Translate, Trim, Trunc, Uuid, UuidToBin, VarPop,
     VarSamp, Week, When, WidthBucket, Xmlagg, Xmlattributes, Xmlcomment, Xmlconcat, Xmlelement, Xmlexists,
     Xmlforest, XmlparseContent, XmlparseDocument, Xmlpi, Xmlquery, XmlserializeContent, XmlserializeDocument,
-    Year
+    Year, ArrayFill, ArrayLength
 }
 internal sealed record BetweenNode(SqlNode Value, SqlNode Lower, SqlNode Upper,
     bool Negated) : SqlNode(NodeKind.Between);
