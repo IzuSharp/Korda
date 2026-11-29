@@ -527,17 +527,22 @@ internal class ExpansionTree
         var newTarget = (TableNode)Visit(n.Target);
         var newUsing = Map(n.Using, item => Visit(item));
         var newWhere = Optional(n.Where);
+        var newOrder = Map(n.OrderBy, Rewrite);
+        var newLimit = Optional(n.Limit);
         var newReturning = n.Returning is null ? null : (ReturningProjectionNode)Visit(n.Returning);
         var newCtes = Map(n.Ctes, item => (CteDefinitionNode)Visit(item));
         if (ReferenceEquals(newTarget, n.Target) &&
             newUsing == n.Using &&
             ReferenceEquals(newWhere, n.Where) &&
+            newOrder == n.OrderBy && ReferenceEquals(newLimit, n.Limit) &&
             ReferenceEquals(newReturning, n.Returning) &&
             newCtes == n.Ctes) return n;
         return n with {
             Target = newTarget,
             Using = newUsing,
             Where = newWhere,
+            OrderBy = newOrder,
+            Limit = newLimit,
             Returning = newReturning,
             Ctes = newCtes
         };
@@ -1130,12 +1135,15 @@ internal class ExpansionTree
         var newAssignments = Map(n.Assignments, item => Rewrite(item));
         var newFrom = Map(n.From, item => Visit(item));
         var newWhere = Optional(n.Where);
+        var newOrder = Map(n.OrderBy, Rewrite);
+        var newLimit = Optional(n.Limit);
         var newReturning = n.Returning is null ? null : (ReturningProjectionNode)Visit(n.Returning);
         var newCtes = Map(n.Ctes, item => (CteDefinitionNode)Visit(item));
         if (ReferenceEquals(newTarget, n.Target) &&
             newAssignments == n.Assignments &&
             newFrom == n.From &&
             ReferenceEquals(newWhere, n.Where) &&
+            newOrder == n.OrderBy && ReferenceEquals(newLimit, n.Limit) &&
             ReferenceEquals(newReturning, n.Returning) &&
             newCtes == n.Ctes) return n;
         return n with {
@@ -1143,6 +1151,8 @@ internal class ExpansionTree
             Assignments = newAssignments,
             From = newFrom,
             Where = newWhere,
+            OrderBy = newOrder,
+            Limit = newLimit,
             Returning = newReturning,
             Ctes = newCtes
         };

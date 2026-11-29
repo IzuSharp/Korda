@@ -53,6 +53,7 @@ internal static partial class Program
             var path = Path.Combine(args[0], family.ToString());
             Directory.CreateDirectory(path);
             VerifyMutationPredicates(path, family);
+            VerifyMutationTail(path, family);
             string Emit(string name, UpdateBuilder update)
             {
                 var command = (UpdateNode)update.Node;
@@ -65,8 +66,8 @@ internal static partial class Program
             Emit("constant", valueOnly);
             Emit("scalar", singleton);
             var bound = Emit("bound", values);
-            string marker = family == DatabaseFamily.PostgreSql ? "$" : "@p";
-            Check(bound.Contains(marker + "1", StringComparison.Ordinal) && bound.Contains(marker + "2", StringComparison.Ordinal));
+            var (first, second) = family == DatabaseFamily.PostgreSql ? ("$1", "$2") : ("@p0", "@p1");
+            Check(bound.Contains(first, StringComparison.Ordinal) && bound.Contains(second, StringComparison.Ordinal));
             if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
             {
                 Fail("KORM-DIALECT-007", () => Emit("bad-swap", swap));
@@ -101,6 +102,9 @@ internal static partial class Program
     {
         private readonly StringBuilder text = new();
         private int slots;
+        private readonly Dictionary<RelationId, string> aliases = new() { [Books.Id] = "books", [Source.Id] = "incoming" };
+        internal List<ParameterOccurrence> Occurrences { get; } = [];
+        internal void Register(Table table) => aliases[table.Id] = table.Node.Alias ?? table.Node.Name.Segments[^1];
         public SqlProfile Profile { get; } = ProfileFor(family);
         private static SqlProfile ProfileFor(DatabaseFamily family)
         {
@@ -121,8 +125,13 @@ internal static partial class Program
             var mark = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? "`" : "\"";
             return string.Join(".", name.Segments.Select(segment => mark + segment.Replace(mark, mark + mark) + mark));
         }
-        public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint) =>
-            (family == DatabaseFamily.PostgreSql ? "$" : "@p") + (++slots).ToString(CultureInfo.InvariantCulture);
+        public string NextParameter(SlotId slot, int index, SqlTypeDescriptor type, ParameterValueConstraint constraint)
+        {
+            var ordinal = slots++;
+            var name = family == DatabaseFamily.PostgreSql ? string.Empty : "p" + ordinal.ToString(CultureInfo.InvariantCulture);
+            Occurrences.Add(new ParameterOccurrence(slot, index, ordinal, name, type) { Constraint = constraint });
+            return name.Length == 0 ? "$" + (ordinal + 1).ToString(CultureInfo.InvariantCulture) : "@" + name;
+        }
         public void VisitCore(SqlNode node, int precedence) => Visit(node, precedence);
         public void Visit(SqlNode node, int precedence)
         {
@@ -147,7 +156,7 @@ internal static partial class Program
                     if (source.Alias is not null) Write(" AS " + Quote(new([source.Alias])));
                     break;
                 case ColumnNode column:
-                    Write(Quote(column.Relation == Books.Id ? new(["books"]) : new(["incoming"])) + "." + Quote(column.Name));
+                    Write(Quote(new([aliases[column.Relation]])) + "." + Quote(column.Name));
                     break;
                 case SelectNode query:
                     Write("SELECT ");

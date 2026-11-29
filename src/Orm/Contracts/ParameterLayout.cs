@@ -11,8 +11,10 @@ public enum ParameterValueConstraint
 {
     /// <summary>No additional use-site constraint.</summary>
     None = 0,
-    /// <summary>A direct window-frame offset must be a nonnegative Int64.</summary>
-    NonNegativeInt64 = 1
+    /// <summary>A direct Int64 count or frame offset must be nonnegative.</summary>
+    NonNegativeInt64 = 1,
+    /// <summary>A direct Int32 row count must be nonnegative.</summary>
+    NonNegativeInt32 = 2
 }
 
 /// <summary>One physical parameter occurrence, in final SQL order.</summary>

@@ -53,6 +53,12 @@ public static partial class QueryOperations
     /// <summary>Replaces the output ordering. A compound query orders its own output.</summary>
     public static Query<TRow> OrderBy<TRow>(this Query<TRow> query, params SortField[] fields)
     {
+        var (nodes, captures) = OrderTerms(fields);
+        return Replace(query, SqlSemanticBuilder.OrderBy(query.Node, nodes), captures);
+    }
+
+    internal static (ImmutableArray<SortNode> Nodes, ParameterValues Captures) OrderTerms(SortField[] fields)
+    {
         ArgumentNullException.ThrowIfNull(fields);
         var nodes = ImmutableArray.CreateBuilder<SortNode>(fields.Length);
         var captures = ParameterValues.Empty;
@@ -65,7 +71,7 @@ public static partial class QueryOperations
             nodes.Add(new(payload.Node, field.Direction, field.Nulls));
             captures = ParameterValues.MergeCaptured(captures, payload.Captured);
         }
-        return Replace(query, SqlSemanticBuilder.OrderBy(query.Node, nodes.MoveToImmutable()), captures);
+        return (nodes.MoveToImmutable(), captures);
     }
 
     /// <summary>Eliminates duplicate result rows.</summary>
