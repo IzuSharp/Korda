@@ -26,6 +26,8 @@ internal static class LiteralValue
             string v when carrier == typeof(string) => new TypedLiteral.TextValue(v),
             DateOnly v when carrier == typeof(DateOnly) => new TypedLiteral.DateValue(v),
             TimeOnly v when carrier == typeof(TimeOnly) => new TypedLiteral.TimeValue(v),
+            SqlOffsetTime v when carrier == typeof(SqlOffsetTime) && type.Descriptor.Id.Value == "timetz" =>
+                new TypedLiteral.OffsetTimeValue(v),
             DateTime v when carrier == typeof(DateTime) => new TypedLiteral.TimestampValue(v),
             DateTimeOffset v when carrier == typeof(DateTimeOffset) => new TypedLiteral.InstantValue(v),
             TimeSpan v when carrier == typeof(TimeSpan) => new TypedLiteral.IntervalValue(v),
@@ -81,6 +83,8 @@ internal static class LiteralValue
                 writer.Write((byte)13); writer.Write(v.Value.ToByteArray()); break;
             case TypedLiteral.BytesValue v:
                 writer.Write((byte)14); writer.Write((uint)v.Value.Length); writer.Write(v.Value.AsSpan()); break;
+            case TypedLiteral.OffsetTimeValue v:
+                writer.Write((byte)15); writer.Write(v.Value.NanosecondsOfDay); writer.Write(v.Value.OffsetSeconds); break;
             default:
                 throw new KordaOrmException("KORM-MODEL-001", "Literal", "Unknown structural literal.");
         }
