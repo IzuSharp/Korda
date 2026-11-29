@@ -11,6 +11,7 @@ public sealed class KeyedMerge : Mutation
 /// <summary>An ordered set of typed columns for a keyed MERGE command.</summary>
 public abstract class KeyedMergeColumns
 {
+    internal WithClause? Prefix { get; init; }
     internal Table Target { get; }
     internal ImmutableArray<IField> Fields { get; }
     internal ImmutableArray<ColumnNode> Columns { get; }
@@ -26,7 +27,7 @@ public abstract class KeyedMergeColumns
     }
 
     internal KeyedMergeColumns(KeyedMergeColumns original, ImmutableArray<ColumnNode> keys) =>
-        (Target, Fields, Columns, Keys) = (original.Target, original.Fields, original.Columns, keys);
+        (Target, Fields, Columns, Keys, Prefix) = (original.Target, original.Fields, original.Columns, keys, original.Prefix);
 
     internal abstract KeyedMergeColumns CopyKeys(ImmutableArray<ColumnNode> keys);
     internal Field<T> Capture<T>(int ordinal, T value) => Sql.Value(value, ((Field<T>)Fields[ordinal]).Type);
@@ -93,7 +94,7 @@ public static partial class KeyedMergeOperations
             captured = ParameterValues.MergeCaptured(captured, payload.Captured);
         }
         var source = new ValuesSource([expressions.MoveToImmutable()]);
-        return new(SqlSemanticBuilder.KeyedMerge(state.Target.Node, state.Columns, state.Keys, source, types.MoveToImmutable()), captured);
+        return Complete(state, source, types.MoveToImmutable(), captured);
     }
 
     /// <summary>Uses a runtime-degree query projection as the source of a keyed command.</summary>
@@ -103,8 +104,16 @@ public static partial class KeyedMergeOperations
     {
         ArgumentNullException.ThrowIfNull(source);
         var types = source.Projection.Shape.Columns.Select(column => column.Type).ToImmutableArray();
-        return new(SqlSemanticBuilder.KeyedMerge(state.Target.Node, state.Columns, state.Keys, new QuerySource(source.Node), types),
-            source.Captured);
+        return Complete(state, new QuerySource(source.Node), types, source.Captured);
+    }
+
+    private static KeyedMerge Complete(KeyedMergeColumns state, InsertSource source,
+        ImmutableArray<SqlTypeDescriptor> types, ParameterValues captured)
+    {
+        var node = SqlSemanticBuilder.KeyedMerge(state.Target.Node, state.Columns, state.Keys, source, types);
+        return state.Prefix is { } prefix
+            ? new(node with { Ctes = prefix.Definitions }, ParameterValues.MergeCaptured(prefix.Captured, captured))
+            : new(node, captured);
     }
 }
 
@@ -154,18 +163,19 @@ internal static class KeyedMergeSemantics
         return keys;
     }
 
-    internal static void Validate(KeyedMergeNode command)
+    internal static void Validate(KeyedMergeNode command, ImmutableHashSet<CteId> visible, string path)
     {
+        var ctes = QueryValidator.ValidateCtes(command.Ctes, visible, path);
         KeyNames(command);
         switch (command.Source)
         {
             case ValuesSource { Rows: [var row] }:
                 if (command.Columns.Length != row.Length)
                     throw DmlValidator.Invalid("KeyedMerge", "Source degree must equal the target column count.");
-                foreach (var value in row) QueryValidator.ValidateExpression(value, [], [], "KeyedMerge.Values");
+                foreach (var value in row) QueryValidator.ValidateExpression(value, [], ctes, path + ".Values");
                 break;
             case QuerySource source:
-                QueryValidator.Validate(source.Query, [], [], "KeyedMerge.Query");
+                QueryValidator.Validate(source.Query, [], ctes, path + ".Query");
                 DmlValidator.RequireRow(command.Columns, Output(source.Query).Select(item => item.Type).ToImmutableArray(), "KeyedMerge");
                 break;
         }
@@ -180,9 +190,9 @@ internal static class KeyedMergeSemantics
 
 internal static partial class DmlValidator
 {
-    static partial void ValidateKeyedMerge(KeyedMergeNode node, ref bool validated)
+    static partial void ValidateKeyedMerge(KeyedMergeNode node, ImmutableHashSet<CteId> visibleCtes, string path, ref bool validated)
     {
-        KeyedMergeSemantics.Validate(node);
+        KeyedMergeSemantics.Validate(node, visibleCtes, path);
         validated = true;
     }
 }

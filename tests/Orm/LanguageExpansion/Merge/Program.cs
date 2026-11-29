@@ -140,6 +140,7 @@ internal static partial class Program
     {
         private readonly StringBuilder sql = new();
         private readonly Dictionary<RelationId, string> names = new() { [Books.Id] = "t", [Incoming.Id] = "s" };
+        internal Dictionary<CteId, string> Definitions { get; } = [];
         private int slots;
         public string Text => sql.ToString();
         public SqlProfile Profile { get; } = profile;
@@ -165,11 +166,16 @@ internal static partial class Program
                     string alias = names[column.Relation];
                     Write(Quote(new([alias])) + "." + Quote(column.Name));
                     break;
+                case CteReferenceNode reference:
+                    names[reference.Relation] = reference.Alias;
+                    Write(Quote(new([Definitions[reference.Cte]])) + " AS " + Quote(new([reference.Alias])));
+                    break;
                 case DerivedTableNode derived:
                     names[derived.Relation] = derived.Alias;
                     Write("("); Visit(derived.Query, 0); Write(") AS " + Quote(new([derived.Alias])));
                     break;
                 case SelectNode select:
+                    if (select.From is CteReferenceNode cte) names[cte.Relation] = cte.Alias;
                     if (select.From is TableNode from) names[from.Relation] = from.Alias ?? from.Name.Segments[^1];
                     Write("SELECT ");
                     foreach (var (item, index) in select.Projection.Select((item, index) => (item, index)))

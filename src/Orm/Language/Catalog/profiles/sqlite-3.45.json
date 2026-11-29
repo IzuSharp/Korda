@@ -4662,6 +4662,24 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "cte.keyed-merge",
+      "AvailabilityId": "cte.keyed-merge",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "cte.declaration-order",
+        "cte.projection-degree",
+        "cte.alias-scope",
+        "cte.materialization-profile",
+        "keyed-merge.keys",
+        "cte.recursive-merge-profile"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "cte.keyed-merge.sqlite-3.45",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "cte.merge",
       "AvailabilityId": "cte.merge",
       "State": "Unsupported",
@@ -4669,7 +4687,8 @@
         "cte.declaration-order",
         "cte.projection-degree",
         "cte.alias-scope",
-        "cte.materialization-profile"
+        "cte.materialization-profile",
+        "cte.recursive-merge-profile"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
