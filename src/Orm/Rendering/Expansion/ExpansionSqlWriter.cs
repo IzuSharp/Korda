@@ -163,6 +163,16 @@ internal static class ExpansionSqlWriter
             SqlFragmentWriter.WriteComplete(storage.Fragment, writer);
             return true;
         }
+        if (node is IdentifierPartNode identifier)
+        {
+            writer.Write(writer.Identifier(identifier.Name));
+            return true;
+        }
+        if (node is KeywordPartNode keyword)
+        {
+            writer.Write(keyword.Text);
+            return true;
+        }
         if (node is SqlPartListNode parts)
         {
             SqlFragmentWriter.WriteParts(parts, writer);

@@ -13,7 +13,7 @@ internal static partial class AtomSqlWriter
         {
             if (w.Profile.Family != DatabaseFamily.PostgreSql && collation.Collation.Segments.Length != 1)
                 throw Unsupported(w, "collation.qualification");
-            w.Write("(("); w.Visit(collation.Value, 0); w.Write(") COLLATE " + w.Quote(collation.Collation) + ")");
+            w.Write("(("); w.Visit(collation.Value, 0); w.Write(") COLLATE " + w.Identifier(collation.Collation) + ")");
             return true;
         }
         if (node is DefaultNode)

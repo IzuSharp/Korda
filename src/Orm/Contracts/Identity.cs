@@ -33,20 +33,25 @@ public readonly record struct TemplateId(string Value)
         : throw Diagnostics.Argument("KORM-MODEL-001", nameof(value), "A template ID is required.");
 }
 
-/// <summary>A qualified SQL identifier. Each segment is quoted independently.</summary>
-public sealed record SqlName(ImmutableArray<string> Segments)
+/// <summary>A qualified SQL identifier with independent segment spelling.</summary>
+public sealed partial record SqlName(ImmutableArray<string> Segments)
 {
     /// <summary>Ordered, unquoted SQL identifier segments.</summary>
-    public ImmutableArray<string> Segments { get; init => field = Validate(value); } = Validate(Segments);
+    public ImmutableArray<string> Segments { get; init => field = ValidateReplacement(value); } = Validate(Segments);
 
     /// <summary>Compares complete, case-sensitive identifier segments.</summary>
-    public bool Equals(SqlName? other) => other is not null && Segments.AsSpan().SequenceEqual(other.Segments.AsSpan());
+    public bool Equals(SqlName? other) => other is not null && Segments.AsSpan().SequenceEqual(other.Segments.AsSpan()) &&
+        Enumerable.Range(0, Segments.Length).All(i => IsBare(i) == other.IsBare(i));
 
     /// <inheritdoc/>
     public override int GetHashCode()
     {
         var result = new HashCode();
-        foreach (var segment in Segments) result.Add(segment, StringComparer.Ordinal);
+        for (int i = 0; i < Segments.Length; i++)
+        {
+            result.Add(Segments[i], StringComparer.Ordinal);
+            result.Add(IsBare(i));
+        }
         return result.ToHashCode();
     }
 

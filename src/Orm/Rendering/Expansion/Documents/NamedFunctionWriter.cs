@@ -10,7 +10,7 @@ internal static class NamedFunctionWriter
         if (admission.State != SqlCapabilityState.Native)
             throw new KordaOrmException("KORM-DIALECT-001", operation, "The SQL routine has no native declaration in this profile.")
                 { Profile = writer.Profile };
-        writer.Write(writer.Quote(function.Name));
+        writer.Write(writer.Identifier(function.Name));
         writer.Write(function.Distinct ? "(DISTINCT " : "(");
         for (int i = 0; i < function.Arguments.Length; ++i)
         {

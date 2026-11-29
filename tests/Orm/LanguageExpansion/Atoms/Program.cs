@@ -10,6 +10,7 @@ ValueCarrierCases.Verify(directory);
 ParameterModeCases.Verify();
 ComparisonCases.Verify(directory);
 MetadataCases.Verify(directory);
+IdentifierCases.Verify(directory);
 ProfileCases.Write(directory);
 Field<string> S(string s) => Sql.Literal(s, SqlTypes.Text);
 Field<int> I(int n) => Sql.Literal(n, SqlTypes.Int32);

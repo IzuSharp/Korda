@@ -80,14 +80,24 @@ public static partial class NameOperations
         return new(relation, (field, _) => names(field));
     }
 
-    internal static string Segment(SqlName identifier) => identifier.Segments.Length == 1 ? identifier.Segments[0] :
+    internal static string Segment(SqlName identifier) => identifier.Segments.Length == 1 ? QuotedAlias(identifier) :
         throw new KordaOrmException("KORM-SCOPE-002", "Name", "Expected an unqualified SQL identifier.");
 
-    /// <summary>Appends one explicitly quoted segment.</summary>
-    public static SqlName Append(this SqlName name, string segment) => new(name.Segments.Add(segment));
+    // AliasNode, Scope and NamedWindow carry legacy string aliases. Preserve their
+    // default quoting and diagnose an unrepresentable explicit bare alias.
+    internal static string QuotedAlias(SqlName identifier)
+    {
+        int last = identifier.Segments.Length - 1;
+        if (identifier.IsBare(last))
+            throw new KordaOrmException("KORM-SCOPE-002", "Alias.Quoting", "This alias role requires a quoted name.");
+        return identifier.Segments[last];
+    }
+
+    /// <summary>Appends one default-quoted segment.</summary>
+    public static SqlName Append(this SqlName name, string segment) => name.Concat(Sql.Name(segment));
 
     /// <summary>Appends the ordered segments of another name.</summary>
-    public static SqlName Append(this SqlName name, SqlName suffix) => new(name.Segments.AddRange(suffix.Segments));
+    public static SqlName Append(this SqlName name, SqlName suffix) => name.Concat(suffix);
 
     /// <summary>Returns the first identifier segment.</summary>
     public static string First(this SqlName name) => name.Segments[0];
@@ -99,13 +109,13 @@ public static partial class NameOperations
     public static int PartsCount(this SqlName name) => name.Segments.Length;
 
     /// <summary>Returns the name components as independent identifiers.</summary>
-    public static ImmutableArray<SqlName> Parts(this SqlName name) => [.. name.Segments.Select(s => new SqlName([s]))];
+    public static ImmutableArray<SqlName> Parts(this SqlName name) => [.. Enumerable.Range(0, name.Segments.Length).Select(i => name.Slice(i, 1))];
 
     /// <summary>Returns the unqualified part of a name.</summary>
-    public static SqlName UnqualifiedName(this SqlName name) => new([name.Segments[^1]]);
+    public static SqlName UnqualifiedName(this SqlName name) => name.Slice(name.Segments.Length - 1, 1);
 
     /// <summary>Returns the qualifier or null if this name is unqualified.</summary>
-    public static SqlName? Qualifier(this SqlName name) => name.Segments.Length > 1 ? new(name.Segments.RemoveAt(name.Segments.Length - 1)) : null;
+    public static SqlName? Qualifier(this SqlName name) => name.Segments.Length > 1 ? name.Slice(0, name.Segments.Length - 1) : null;
 
     /// <summary>Whether a name has more than one segment.</summary>
     public static bool Qualified(this SqlName name) => name.Segments.Length > 1;

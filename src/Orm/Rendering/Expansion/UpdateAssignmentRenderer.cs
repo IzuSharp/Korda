@@ -21,7 +21,7 @@ internal static class UpdateAssignmentRenderer
             }
             var row = (RowAssignmentNode)item;
             writer.Write("(");
-            Separated(DmlValidator.AssignedColumns(row), column => writer.Write(writer.Quote(column.Name)));
+            Separated(DmlValidator.AssignedColumns(row), column => writer.Write(writer.Identifier(column.Name)));
             writer.Write(") = ");
             if (row.Value is RowValueNode values)
             {
@@ -36,7 +36,7 @@ internal static class UpdateAssignmentRenderer
         {
             if (!command.From.IsEmpty && writer.Profile.Family is (DatabaseFamily.MySql or DatabaseFamily.MariaDb))
                 writer.Visit(assignment.Target, 0);
-            else writer.Write(writer.Quote(assignment.Target.Name));
+            else writer.Write(writer.Identifier(assignment.Target.Name));
             writer.Write(" = ");
             if (assignment.Value is QueryNode query) Subquery(query);
             else writer.Visit(assignment.Value, 0);

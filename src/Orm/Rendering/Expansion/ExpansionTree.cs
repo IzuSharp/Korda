@@ -156,6 +156,7 @@ internal class ExpansionTree
         JunctionNode n => RewriteJunctionNode(n),
         KeyedMergeNode n => RewriteKeyedMergeNode(n),
         LikeNode n => RewriteLikeNode(n),
+        IdentifierPartNode or KeywordPartNode => node,
         LiteralNode n => n,
         MergeNode n => RewriteMergeNode(n),
         NamedFunctionNode n => RewriteNamedFunctionNode(n),

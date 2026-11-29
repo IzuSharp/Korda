@@ -37,10 +37,11 @@ public static partial class RelationalOperations
         foreach (var field in fields)
         {
             var payload = QueryProjection.Payload(field);
+            if (payload.Node is LiteralNode { IsOmittedField: true }) continue;
             partition.Add(payload.Node);
             captured = ParameterValues.MergeCaptured(captured, payload.Captured);
         }
-        return WindowSpecificationModel.Changed(window, window.Node with { Partition = partition.MoveToImmutable() }, captured);
+        return WindowSpecificationModel.Changed(window, window.Node with { Partition = partition.ToImmutable() }, captured);
     }
 
     /// <summary>Replaces the order keys of this window.</summary>

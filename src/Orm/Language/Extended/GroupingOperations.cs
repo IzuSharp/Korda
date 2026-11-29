@@ -175,6 +175,11 @@ internal static partial class SqlSemanticBuilder
         var select = QueryOperations.RequireSelect(query, "GroupBy");
         // Explicitly adding no keys appends one grand-total grouping set, even to a nonempty list.
         if (items.IsEmpty) items = [Grouping(GroupingKind.Empty, [[]])];
+        else if (items.Any(node => node is LiteralNode { IsOmittedField: true }))
+        {
+            items = [.. items.Where(node => node is not LiteralNode { IsOmittedField: true })];
+            if (items.IsEmpty) return append ? select : ReplaceGroupItems(select, [], false);
+        }
         var keys = append ? select.GroupBy.AddRange(items) : items;
         return ReplaceGroupItems(select, keys, append ? select.GroupByDistinct : distinct);
     }

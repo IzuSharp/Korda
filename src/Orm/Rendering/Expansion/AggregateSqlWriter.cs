@@ -102,7 +102,7 @@ internal static class AggregateSqlWriter
         if (node.Distinct || approximateCount) w.Write("DISTINCT ");
         if (node.Operation == AggregateId.Count && node.Arguments.IsEmpty) w.Write("*");
         else if (node.Operation == AggregateId.Count && node.Arguments is [QualifiedAsteriskNode star])
-            w.Write(w.Quote(star.Name) + ".*");
+            w.Write(w.Identifier(star.Name) + ".*");
         else if (node.Operation == AggregateId.Count && node.Arguments is [TableNode table])
             TableCount(table, node.Distinct, w);
         else if (node.Operation == AggregateId.Count && node.Arguments is [RowValueNode row])
@@ -168,7 +168,7 @@ internal static class AggregateSqlWriter
     private static void TableCount(TableNode table, bool distinct, ISqlWriter w)
     {
         var name = table.Alias is string alias ? new SqlName([alias]) : table.Name;
-        var prefix = w.Quote(name);
+        var prefix = w.Identifier(name);
         if (w.Profile.Family == DatabaseFamily.PostgreSql)
         {
             w.Write(prefix + ".*");

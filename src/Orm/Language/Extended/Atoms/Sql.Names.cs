@@ -9,13 +9,13 @@ public static partial class Sql
 
     /// <summary>Builds a qualified identifier from previously validated names.</summary>
     public static SqlName Name(SqlName first, params SqlName[] parts) =>
-        new(first.Segments.AddRange(parts.SelectMany(part => part.Segments)));
+        parts.Aggregate(first, (prefix, part) => prefix.Concat(part));
 
     /// <summary>Snapshots an ordered enumeration of individually quoted identifier segments.</summary>
     public static SqlName Name(IEnumerable<string> segments) => new([.. segments]);
 
     /// <summary>Snapshots an ordered enumeration of explicitly quoted identifier segments.</summary>
-    public static SqlName QuotedName(IEnumerable<string> segments) => Name(segments);
+    public static SqlName QuotedName(IEnumerable<string> segments) => Name(segments).SetMode(SqlNameQuoting.Quoted);
 
     /// <summary>References an SQL type by its qualified name.</summary>
     public static SqlNamedType Type(SqlName name) => new(name);

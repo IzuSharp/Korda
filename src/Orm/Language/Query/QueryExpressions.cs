@@ -35,7 +35,7 @@ internal static partial class QueryExpressions
             (SqlFragmentNode a, SqlFragmentNode b) => a.Profile == b.Profile && a.ResultType == b.ResultType && a.ConversionId == b.ConversionId &&
                 a.TextSegments.SequenceEqual(b.TextSegments, StringComparer.Ordinal),
             (ColumnNode a, ColumnNode b) => a.Relation == b.Relation && a.Type == b.Type &&
-                a.ConversionId == b.ConversionId && a.Name.Segments.SequenceEqual(b.Name.Segments, StringComparer.Ordinal),
+                a.ConversionId == b.ConversionId && a.Name == b.Name,
             (ArithmeticNode a, ArithmeticNode b) => a.Operation == b.Operation && a.ResultType == b.ResultType && a.ConversionId == b.ConversionId,
             (FunctionNode a, FunctionNode b) => a.Function == b.Function && a.Distinct == b.Distinct && a.ResultType == b.ResultType && a.ConversionId == b.ConversionId,
             (CastNode a, CastNode b) => a.ResultType == b.ResultType && a.ConversionId == b.ConversionId,

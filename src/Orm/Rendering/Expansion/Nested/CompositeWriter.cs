@@ -11,14 +11,14 @@ internal static class CompositeWriter
             if (i > 0) writer.Write(", ");
             writer.Visit(node.Arguments[i], 0);
         }
-        writer.Write(") AS " + writer.Quote(node.Identity) + ")");
+        writer.Write(") AS " + writer.Identifier(node.Identity) + ")");
     }
 
     internal static void Write(UdtMemberNode node, ISqlWriter writer)
     {
         PostgreSql(writer, "composite.member");
         writer.Write("("); writer.Visit(node.Source, 0); writer.Write(")");
-        foreach (var member in node.Path) writer.Write("." + writer.Quote(member.Name));
+        foreach (var member in node.Path) writer.Write("." + writer.Identifier(member.Name));
     }
 
     internal static void Write(SequenceValueNode node, ISqlWriter writer)
@@ -29,7 +29,7 @@ internal static class CompositeWriter
             if (node.ResultType.Id.Value is not ("int64" or "decimal-integer") || node.Action == SequenceAction.Current && node.ResultType.Nullability != SqlNullability.Nullable)
                 throw new KordaOrmException("KORM-DIALECT-001", "Sequence", "MariaDB sequence results are BIGINT and PREVIOUS VALUE can be SQL NULL.") { Profile = writer.Profile };
             writer.Write(node.Action == SequenceAction.Next ? "NEXT VALUE FOR " : "PREVIOUS VALUE FOR ");
-            writer.Write(writer.Quote(node.Sequence));
+            writer.Write(writer.Identifier(node.Sequence));
             return;
         }
         PostgreSql(writer, "sequence.value");
@@ -37,7 +37,7 @@ internal static class CompositeWriter
             _ => throw new KordaOrmException("KORM-TYPE-003", "Sequence", "An integer sequence result is required.") };
         writer.Write(node.Action == SequenceAction.Next ? "CAST(nextval(CAST(" : "CAST(currval(CAST(");
         // regclass parses a qualified name. Quote each identifier first, then let the dialect quote the complete text literal.
-        writer.Visit(SqlSemanticBuilder.Literal(new TypedLiteral.TextValue(writer.Quote(node.Sequence)), SqlTypes.Text.Descriptor), 0);
+        writer.Visit(SqlSemanticBuilder.Literal(new TypedLiteral.TextValue(writer.Identifier(node.Sequence)), SqlTypes.Text.Descriptor), 0);
         writer.Write(" AS regclass)) AS " + target + ")");
     }
 
