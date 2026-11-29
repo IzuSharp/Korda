@@ -225,7 +225,8 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     var profile = new Fixture(family).Profile;
     var capabilities = ExpansionCatalog.Describe(profile);
     foreach (var id in new[] { "join.divide-start", "join.model-hint.read", "join.model-partition.read-right",
-        "join.kind-metadata.correlated", "join.inverse-key.copied-fields", "join.using-column-pair" })
+        "join.kind-metadata.correlated", "join.inverse-key.copied-fields", "join.using-column-pair",
+        "join.by-kind", "join.stage.full", "join.stage.left-semi", "join.stage.left-anti" })
     {
         var operation = capabilities.Require(id, "default");
         if (operation.State != SqlCapabilityState.Native || !operation.RequiredCodecIds.IsEmpty)
@@ -286,6 +287,8 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
         partitioned.GetPartitionBy2() is not [var stored] || !ReferenceEquals(stored.AsField(SqlTypes.Int32).Node, y.Node))
         throw new InvalidOperationException("A profile changed a structural join role or mutated its original model.");
     Emit("model-cleared", Sql.Select(x).From(withoutHint).Node);
+    if (capabilities.Entries.Single(e => e.OperationId == "join.on" && e.AvailabilityId == "requested-algorithm").State != SqlCapabilityState.Unsupported)
+        throw new InvalidOperationException("Algorithm constraints must apply when a JOIN is materialized.");
     Reject("KORM-DIALECT-001", () => Emit("model-hinted", Sql.Select(x).From(hinted).Node));
     Reject("KORM-DIALECT-001", () => Emit("partition", Sql.Select(x).From(partitioned).Node));
     Reject("KORM-DIALECT-001", () => Emit("algorithm", Sql.Select(x).From(a.Join(b, JoinKind.Inner, JoinHint.Hash).On(x.Eq(y))).Node));

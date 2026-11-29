@@ -290,12 +290,13 @@ Q01	Select	select.option	Korda.Orm.SelectModifierWriter.WriteOption
 Q01	Select	select.with-model	Korda.Orm.CteClauseWriter.Write
 Q01	SelectNullTest	*	Korda.Orm.SelectNullTestWriter.Write
 Q01	SelectQueryStart	*	none (static metadata)
-Q02	DerivedTable	*	Korda.Orm.ISqlWriter.VisitCore (DerivedTable), Korda.Orm.JoinClauseWriter.Write
-Q02	Join	join.append join.by-kind join.complete-optional join.cross join.cross-apply join.extend-predicate join.full join.inner join.left join.model-on join.model-table1 join.model-table2 join.model-using join.natural join.natural-full join.natural-left join.natural-right join.on join.on-key join.outer-apply join.right join.straight join.using	Korda.Orm.JoinClauseWriter.Write
-Q02	Join	join.model-hint join.model-partition	none (static metadata)
+Q02	DerivedTable	join.project-as	Korda.Orm.ISqlWriter.VisitCore (DerivedTable), Korda.Orm.JoinClauseWriter.Write
+Q02	Join	join.append join.complete-optional join.cross join.cross-apply join.extend-predicate join.full join.inner join.left join.natural join.natural-full join.natural-left join.natural-right join.on join.on-key join.outer-apply join.right join.straight join.using	Korda.Orm.JoinClauseWriter.Write
+Q02	Join	join.model-hint join.model-on join.model-partition join.model-partition.replace-right join.model-table1 join.model-table2 join.model-using	The reconstructed SQL node uses its registered expression or relation renderer.
+Q02	JoinOnStep	join.by-kind join.stage.full join.stage.inner join.stage.left join.stage.left-anti join.stage.left-semi join.stage.right join.stage.straight	none (static metadata)
 Q02	Select	join.distinct-on-keys	Korda.Orm.RankedSelections.DistinctOn
-Q02	Select	join.divide-by join.divide-on join.divide-predicate	Korda.Orm.SubqueryWriter.Exists
-Q02	StaticMetadata	*	closed-metadata
+Q02	Select	join.divide-by	Korda.Orm.SubqueryWriter.Exists
+Q02	StaticMetadata	join.divide-on join.divide-predicate join.divide-predicate.and-exists join.divide-predicate.and-not join.divide-predicate.and-not-exists join.divide-predicate.or join.divide-predicate.or-exists join.divide-predicate.or-not join.divide-predicate.or-not-exists join.divide-start join.inverse-key join.inverse-key.copied-fields join.inverse-key.ordered-fields join.kind-metadata join.kind-metadata.correlated join.kind-metadata.optional-keywords join.kind-metadata.qualified join.kind-metadata.sql join.model-hint.read join.model-on.read join.model-partition.read-left join.model-partition.read-right join.model-table1.read join.model-table2.read join.model-using.read join.using-column-pair	none (static metadata)
 Q02	Table	join.index-hint	Korda.Orm.TableIndexWriter.Write
 Q02	Table	join.path-endpoint	none (static metadata)
 Q03	Column	*	Operand renderer
