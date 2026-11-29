@@ -60,6 +60,7 @@ internal static class RankedSelections
 
     private static void RequireMovable(SelectNode source, SqlProfile profile)
     {
+        SelectModifierWriter.RequireMovable(source, profile);
         if (source.LockClause is not null) throw ExpansionSelect.Unsupported(profile, "select.lock-through-derived");
         if (source.Seek is not null) throw ExpansionSelect.Unsupported(profile, "select.seek-through-derived");
     }

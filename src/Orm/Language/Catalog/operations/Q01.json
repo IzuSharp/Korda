@@ -5185,21 +5185,83 @@
       ]
     },
     {
+      "OperationId": "select.hint",
+      "FamilyId": "Q01",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "owning query block",
+        "fixed profile text"
+      ],
+      "BuilderTransition": "Replace the single hint on the immutable SELECT; a blank value clears it.",
+      "TypeRule": "Preserve the declared projection.",
+      "NullRule": "A fixed modifier does not add a projected cell.",
+      "ConversionRule": "Keep each projected SQL type and conversion identity.",
+      "ScopeRule": "Lexically validated fixed text stays in the exact declared profile and query block.",
+      "ResultShapeRule": "Keep row degree, aliases and descriptors; reject projection/destination-changing text.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.SelectText",
+      "Renderer": "Korda.Orm.SelectModifierWriter.WriteHintedBlock",
+      "AvailabilityId": "select.hint",
+      "ValidatorIds": [
+        "select.fixed-text-profile",
+        "select.fixed-text-role",
+        "select.fixed-text-through-derived"
+      ],
+      "ValuePolicy": "No captured input or parameter holes. Replace the previous modifier.",
+      "Upstream": "org.jooq.impl.SelectImpl; org.jooq.impl.SelectQueryImpl; org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectModifiers",
+          "MethodName": "Hint",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "hint",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "select-hint-option",
+        "select-native-hint",
+        "select-local-option",
+        "select-set-option",
+        "select-cleared-modifiers"
+      ]
+    },
+    {
       "OperationId": "select.into",
       "FamilyId": "Q01",
       "NodeKind": "DdlCommand",
       "OrderedChildRoles": [
-        "ordered projection",
-        "from and join group",
-        "where, grouping, having, window and qualify",
-        "distinct policy"
+        "destination table",
+        "source query"
       ],
       "BuilderTransition": "Create a table from the full source query; the resulting command does not return mapped rows.",
-      "TypeRule": "Keep the exact scalar descriptors of projected fields and each closed predicate.",
-      "NullRule": "WHERE, HAVING and QUALIFY keep only SQL TRUE; COUNT is non-null Int64 under the Korda contract.",
+      "TypeRule": "The destination is a table and the source is a typed result query.",
+      "NullRule": "Retain source SQL values under CREATE TABLE AS.",
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
-      "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
+      "ResultShapeRule": "SelectDestination is a non-row-producing statement. Removing the destination restores its original typed query.",
       "SemanticConstructor": "Korda.Orm.DdlOperations.As",
       "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
       "AvailabilityId": "select.into",
@@ -5260,10 +5322,7 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "select-into.ddl"
       ]
     },
     {
@@ -5271,17 +5330,14 @@
       "FamilyId": "Q01",
       "NodeKind": "SelectNullTest",
       "OrderedChildRoles": [
-        "ordered projection",
-        "from and join group",
-        "where, grouping, having, window and qualify",
-        "distinct policy"
+        "complete query"
       ],
       "BuilderTransition": "Test a scalar or count rows with every projected field non-NULL.",
-      "TypeRule": "Keep the exact scalar descriptors of projected fields and each closed predicate.",
-      "NullRule": "WHERE, HAVING and QUALIFY keep only SQL TRUE; COUNT is non-null Int64 under the Korda contract.",
+      "TypeRule": "Build a SQL condition over the declared scalar or row result.",
+      "NullRule": "A missing scalar row supplies NULL. For more than one projected field, exactly one row must pass all per-field null tests.",
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
-      "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
-      "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
+      "ScopeRule": "The derived row predicate qualifies each output column under a collision-free local alias.",
+      "ResultShapeRule": "Return a condition without exposing the subquery projection.",
       "SemanticConstructor": "Korda.Orm.SelectNullTests.IsNotNull",
       "Renderer": "Korda.Orm.SelectNullTestWriter.Write",
       "AvailabilityId": "select.not-null-test",
@@ -5311,10 +5367,11 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "null-one-match",
+        "null-two-matches",
+        "notnull-one-match",
+        "notnull-mixed",
+        "null-empty-scalar"
       ]
     },
     {
@@ -5322,17 +5379,14 @@
       "FamilyId": "Q01",
       "NodeKind": "SelectNullTest",
       "OrderedChildRoles": [
-        "ordered projection",
-        "from and join group",
-        "where, grouping, having, window and qualify",
-        "distinct policy"
+        "complete query"
       ],
       "BuilderTransition": "Test a scalar or the exactly-one qualifying row under the pinned multi-column counting semantics.",
-      "TypeRule": "Keep the exact scalar descriptors of projected fields and each closed predicate.",
-      "NullRule": "WHERE, HAVING and QUALIFY keep only SQL TRUE; COUNT is non-null Int64 under the Korda contract.",
+      "TypeRule": "Build a SQL condition over the declared scalar or row result.",
+      "NullRule": "A missing scalar row supplies NULL. For more than one projected field, exactly one row must pass all per-field null tests.",
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
-      "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
-      "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
+      "ScopeRule": "The derived row predicate qualifies each output column under a collision-free local alias.",
+      "ResultShapeRule": "Return a condition without exposing the subquery projection.",
       "SemanticConstructor": "Korda.Orm.SelectNullTests.IsNull",
       "Renderer": "Korda.Orm.SelectNullTestWriter.Write",
       "AvailabilityId": "select.null-test",
@@ -5362,10 +5416,11 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "null-one-match",
+        "null-two-matches",
+        "notnull-one-match",
+        "notnull-mixed",
+        "null-empty-scalar"
       ]
     },
     {
@@ -5409,6 +5464,70 @@
         "Q01-PREDICATE-SCOPE",
         "Q01-FROM-REPLAY",
         "Q01-DISTINCT-FLAGS"
+      ]
+    },
+    {
+      "OperationId": "select.option",
+      "FamilyId": "Q01",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "owning query block",
+        "fixed profile text"
+      ],
+      "BuilderTransition": "Replace the single option on the immutable SELECT; a blank value clears it.",
+      "TypeRule": "Preserve the declared projection.",
+      "NullRule": "A fixed modifier does not add a projected cell.",
+      "ConversionRule": "Keep each projected SQL type and conversion identity.",
+      "ScopeRule": "Lexically validated fixed text stays in the exact declared profile and query block.",
+      "ResultShapeRule": "Keep row degree, aliases and descriptors; reject projection/destination-changing text.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.SelectText",
+      "Renderer": "Korda.Orm.SelectModifierWriter.WriteOption",
+      "AvailabilityId": "select.option",
+      "ValidatorIds": [
+        "select.fixed-text-profile",
+        "select.fixed-text-role",
+        "select.fixed-text-through-derived"
+      ],
+      "ValuePolicy": "No captured input or parameter holes. Replace the previous modifier.",
+      "Upstream": "org.jooq.impl.SelectImpl; org.jooq.impl.SelectQueryImpl; org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectModifiers",
+          "MethodName": "Option",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "option",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "select-hint-option",
+        "select-native-hint",
+        "select-local-option",
+        "select-set-option",
+        "select-cleared-modifiers"
       ]
     },
     {
@@ -8736,17 +8855,15 @@
       "FamilyId": "Q01",
       "NodeKind": "Select",
       "OrderedChildRoles": [
-        "ordered projection",
-        "from and join group",
-        "where, grouping, having, window and qualify",
-        "distinct policy"
+        "ordered CTE definitions",
+        "outer query"
       ],
       "BuilderTransition": "Inspect, replace or remove the ordered WITH declaration and its owned capture slots.",
       "TypeRule": "Keep the exact scalar descriptors of projected fields and each closed predicate.",
-      "NullRule": "WHERE, HAVING and QUALIFY keep only SQL TRUE; COUNT is non-null Int64 under the Korda contract.",
+      "NullRule": "Preserve declared CTE and outer-query field nullability.",
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
-      "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
+      "ResultShapeRule": "Keep the original result projection when replacing or clearing WITH.",
       "SemanticConstructor": "Korda.Orm.SelectRelations.WithClause",
       "Renderer": "Korda.Orm.CteClauseWriter.Write",
       "AvailabilityId": "select.with-model",
@@ -8799,10 +8916,9 @@
         }
       ],
       "Fixtures": [
-        "Q01-OUTPUT-REPLACE",
-        "Q01-PREDICATE-SCOPE",
-        "Q01-FROM-REPLAY",
-        "Q01-DISTINCT-FLAGS"
+        "ordered-named-ctes",
+        "cte-parameters.sql",
+        "SelectCases.GetWith"
       ]
     },
     {
@@ -15613,8 +15729,39 @@
       "DeclaringType": "org.jooq.SelectFromStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectFromStep.java",
       "Signature": "SelectFromStep<R> hint(String hint)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "select.hint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectModifiers",
+          "MethodName": "Hint",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "hint",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -16841,8 +16988,39 @@
       "DeclaringType": "org.jooq.SelectOptionStep",
       "File": "jOOQ/src/main/java/org/jooq/SelectOptionStep.java",
       "Signature": "SelectUnionStep<R> option(String string)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "select.option",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectModifiers",
+          "MethodName": "Option",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "option",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18639,8 +18817,39 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addHint(String hint)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "select.hint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectModifiers",
+          "MethodName": "Hint",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "hint",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -18648,8 +18857,39 @@
       "DeclaringType": "org.jooq.SelectQuery",
       "File": "jOOQ/src/main/java/org/jooq/SelectQuery.java",
       "Signature": "void addOption(String option)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "select.option",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectModifiers",
+          "MethodName": "Option",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "option",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {

@@ -16,6 +16,54 @@ internal static class SelectCases
         Emit("select-count", Sql.SelectCountLarge().From(table).Having(Sql.Count().Gt(Sql.Literal(3L, SqlTypes.Int64))).AndHaving(Sql.True()));
         Emit("select-count-empty", Sql.SelectCount().From(table).Where(Sql.False()));
         Emit("select-named-fragment", Sql.SelectFrom(profile, "(SELECT {0} AS k)", "f", output, SqlTemplatePart.From(Sql.Literal(9))));
+        var hinted = Sql.SelectDistinct(key).From(table).Hint(profile, "/* earlier */")
+            .Hint(profile, "/*+ final */").OrderBy(key.Asc()).Option(profile, "LIMIT 0").Option(profile, "LIMIT 2");
+        Emit("select-hint-option", hinted);
+        var rendered = File.ReadAllText(Path.Combine(directory, "select-hint-option.sql"));
+        if (!rendered.StartsWith("SELECT /*+ final */ DISTINCT ", StringComparison.Ordinal) ||
+            !rendered.EndsWith(" LIMIT 2", StringComparison.Ordinal))
+            throw new InvalidOperationException("SELECT hint or terminal option changed its owning clause.");
+        var oneRow = Sql.SelectOne().Option(profile, "LIMIT 0");
+        Emit("select-local-option", oneRow.UnionAll(Sql.SelectOne()));
+        Emit("select-set-option", Sql.SelectOne().UnionAll(Sql.SelectOne()).Option(profile, "LIMIT 1"));
+        Emit("select-cleared-modifiers", oneRow.Hint(profile, "/* old */").Hint(profile, null).Option(profile, " "));
+        try
+        {
+            var other = new FixtureWriter(family == DatabaseFamily.Sqlite ? DatabaseFamily.PostgreSql : DatabaseFamily.Sqlite);
+            other.Visit(hinted.Node, 0);
+            throw new InvalidOperationException("A SELECT modifier crossed its declared profile.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001") { }
+        try
+        {
+            Sql.SelectOne().Option(profile, "INTO unexpected");
+            throw new InvalidOperationException("A result-producing query accepted a data-changing option.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-QUERY-002") { }
+        foreach (var bad in new[] { ", 2 AS extra", "UNION SELECT 9", "FOR JSON AUTO", "LIMIT 1; SELECT 3" })
+        {
+            try
+            {
+                Sql.SelectOne().Option(profile, bad);
+                throw new InvalidOperationException("A query option changed the result or statement boundary.");
+            }
+            catch (KordaOrmException) { }
+        }
+        try
+        {
+            Sql.SelectOne().Hint(profile, "3,");
+            throw new InvalidOperationException("A query hint changed the degree of the declared projection.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-QUERY-002") { }
+        var nativeHint = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ? "SQL_BUFFER_RESULT" : "/* a display hint */";
+        Emit("select-native-hint", Sql.Select(key).From(table).Hint(profile, nativeHint).OrderBy(key.Desc()).Option(profile, "LIMIT 1"));
+        var moved = Sql.SelectOne().Hint(profile, nativeHint).Qualify(Sql.True());
+        try
+        {
+            ExpansionLowering.BeforeDialect(moved.Node, profile, ExpansionCatalog.Describe(profile));
+            throw new InvalidOperationException("A dialect rewrite moved fixed SQL into a different query block.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "select.fixed-text-through-derived") { }
         var named = Table.Define(Sql.Name("origin"));
         named = named.WithColumns(named.Column("k", SqlTypes.Int32));
         if (Sql.Select().From(named.As("a")).Projection.Shape.Columns.Single().Alias != "k")

@@ -3,7 +3,10 @@ using System.Collections.Immutable;
 namespace Korda.Orm;
 
 internal abstract record SqlNode(NodeKind Kind);
-internal abstract record QueryNode(NodeKind Kind) : SqlNode(Kind);
+internal abstract record QueryNode(NodeKind Kind) : SqlNode(Kind)
+{
+    internal FixedSelectText? SelectOption { get; init; }
+}
 internal abstract record DmlNode(NodeKind Kind) : SqlNode(Kind);
 
 internal sealed record ParameterNode(SlotId Slot, SqlTypeDescriptor Type) : SqlNode(NodeKind.Parameter)
