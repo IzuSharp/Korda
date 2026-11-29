@@ -35,6 +35,20 @@ internal static partial class Program
         var start = Start();
         var matched = start.WhenMatched().ThenUpdate(Sql.Set(Price, SourcePrice));
         var upsert = matched.WhenNotMatchedByTarget().ThenInsert(Id, Price).Values(SourceId, SourcePrice);
+        foreach (var family in Enum.GetValues<DatabaseFamily>())
+        {
+            var profile = ExpansionFixtureProfiles.For(family);
+            var modelEntries = ExpansionCatalog.Describe(profile).Entries
+                .Where(e => e.OperationId.StartsWith("merge.model-", StringComparison.Ordinal)).ToArray();
+            Check(modelEntries.Length == 31 && modelEntries.All(e => e.State == SqlCapabilityState.Native && e.ReasonId is null),
+                "Every pure MERGE model operation is available for inspection and replacement.");
+            var changed = upsert.WithOn(Id.Gt(SourceId)).WithWhenMatched(upsert.GetWhenMatched());
+            Check(changed.GetOn().Node is CompareNode { Comparison: ComparisonKind.Gt } && changed.GetInto().Id == Books.Id,
+                "MERGE model replacement preserves the target and changes only the requested predicate.");
+            if (family == DatabaseFamily.PostgreSql)
+                Check(Write(changed, profile).Contains("MERGE INTO", StringComparison.Ordinal), "PG18 renders the rebuilt statement.");
+            else Fail("KORM-DIALECT-001", () => Write(changed, profile));
+        }
         var remove = upsert.WhenNotMatchedBySource().ThenDelete();
         var nothing = matched.WhenNotMatchedByTarget().ThenDoNothing();
         var deleteFirst = upsert.WhenNotMatchedBySource().ThenUpdate(Sql.Set(Price, Price));
