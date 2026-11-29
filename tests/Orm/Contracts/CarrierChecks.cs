@@ -6,6 +6,13 @@ internal static class CarrierChecks
 {
     internal static void Run()
     {
+        var tuple = new SqlTupleId(65537, 258);
+        if (tuple is not { BlockNumber: 65537, OffsetNumber: 258 } || tuple != new SqlTupleId(65537, 258) ||
+            tuple == new SqlTupleId(65536, 258) || tuple == new SqlTupleId(65537, 257) ||
+            default(SqlTupleId) != new SqlTupleId(0, 0) || new SqlTupleId(uint.MaxValue, ushort.MaxValue) !=
+            new SqlTupleId(4294967295, 65535) || new TypedLiteral.TupleIdValue(tuple).Value != tuple)
+            throw new InvalidOperationException("Tuple location component identity changed.");
+
         var assembly = typeof(Query<>).Assembly;
         if (typeof(SqlArray<int>).Assembly != assembly || typeof(JsonText).Assembly != assembly ||
             typeof(JsonbText).Assembly != assembly || ClrTypeIdentity.FromRuntime(typeof(JsonText)) == ClrTypeIdentity.FromRuntime(typeof(JsonbText)))

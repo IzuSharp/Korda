@@ -35,6 +35,10 @@ internal static class SqlTypeRules
         }
         switch (descriptor.Id.Value)
         {
+            case "postgresql.tid":
+                if ((typeof(T) != typeof(SqlTupleId) && typeof(T) != typeof(SqlTupleId?)) || facets != new TypeFacets())
+                    throw Invalid(nameof(descriptor));
+                break;
             case "array" when facets.ElementType is null:
                 throw Invalid(nameof(descriptor));
             case "interval-day-second":
