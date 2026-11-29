@@ -199,15 +199,27 @@ class Catalog:
         return {name for name, closure in self.closures.items() if sources & closure}
 
 
+def read_registrations(path, document):
+    def unique_object(pairs):
+        fields = {}
+        for key, value in pairs:
+            if key in fields:
+                raise ValueError(f"{path}: duplicate key {key!r}")
+            fields[key] = value
+        return fields
+
+    return json.loads(document, object_pairs_hook=unique_object)
+
+
 def load_catalog(tree=None, *, historical=False):
     modules = {}
     if tree is None:
-        documents = [(p.name, p.read_bytes()) for p in sorted((ROOT / DIRECTORY).glob("*.json"))]
+        documents = [(p.relative_to(ROOT).as_posix(), p.read_bytes()) for p in sorted((ROOT / DIRECTORY).glob("*.json"))]
     else:
         names = git("ls-tree", "-r", "--name-only", tree, "--", DIRECTORY).decode().splitlines()
         documents = [(p, git("show", f"{tree}:{p}")) for p in names if p.endswith(".json")]
     for path, document in documents:
-        registrations = json.loads(document)
+        registrations = read_registrations(path, document)
         if modules.keys() & registrations.keys():
             raise ValueError(f"Duplicate module in {path}")
         modules.update(registrations)

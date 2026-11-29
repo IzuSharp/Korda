@@ -439,6 +439,33 @@ class OrmImpactTests(unittest.TestCase):
         self.assertNotIn("orm-package-postgres", p["module_packages"])
         self.assertIn("orm.rawsql.mysql.native", actions(p))
 
+    def test_duplicate_keys_in_committed_registry(self):
+        path = "eng/ci/modules/zz-duplicate-fixture.json"
+        same_file = [
+            ('{"orm-fixture": {}, "orm-fixture": {}}', "orm-fixture"),
+            ('{"orm-fixture": {"checks": [], "checks": []}}', "checks"),
+        ]
+        for document, key in same_file:
+            with self.subTest(key=key):
+                self.setUp()
+                fixture = self.repo / path
+                fixture.write_text(document)
+                self.commit()
+                # The index retains the malformed committed blob even when the working copy has been repaired.
+                fixture.write_text("{}")
+                result = subprocess.run([sys.executable, "eng/ci/worker.py", "check-index"],
+                                        cwd=self.repo, capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(f"{path}: duplicate key {key!r}", result.stderr)
+        self.setUp()
+        (self.repo / path).write_text('{"orm-oracle": {}}')
+        self.commit()
+        (self.repo / path).write_text("{}")
+        result = subprocess.run([sys.executable, "eng/ci/worker.py", "check-index"],
+                                cwd=self.repo, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(f"Duplicate module in {path}", result.stderr)
+
     def test_changed_registry_edges_and_invalid_resources(self):
         s = json.loads(self.registry.read_bytes())
         s["orm-precompile-native-sqlite"]["checks"] = ["orm.precompile.postgres.native"]
