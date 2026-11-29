@@ -41,6 +41,10 @@ def main():
     if not only_lowerings or args.generated_api:
         for verifier in ["verify_rows.py", "verify_atoms.py", "verify_ddl.py", "verify_merge.py", "verify_update_rows.py", "Scalar/verify.py", "verify_aggregates.py", "verify_grouping.py", "Documents/verify.py", "Templates/verify.py", "Nested/verify.py", "Compounds/verify.py", "Insert/verify.py", "verify_returning.py", "Fetch/verify.py"]:
             run(sys.executable, HERE / verifier)
+        with tempfile.TemporaryDirectory(prefix="korda-operand-models-") as output:
+            run("dotnet", "publish", HERE / "Operands/Operands.csproj", "-c", "Release", "-r", "linux-x64",
+                "-p:PublishAot=true", "-p:RestoreLockedMode=true", "-o", output)
+            run(Path(output) / "Korda.Orm.LanguageExpansion.Tests")
     with tempfile.TemporaryDirectory(prefix="korda-expansion-") as output:
         run("dotnet", "publish", PROJECT, "-c", "Release", "-r", "linux-x64", "-p:PublishAot=true", "-o", output)
         run(Path(output) / "Korda.Orm.LanguageExpansion.Tests", env={**os.environ, "KORDA_EXPANSION_SQLITE_TABLES": output})
