@@ -2,6 +2,15 @@ namespace Korda.Orm;
 
 internal static partial class QueryExpressions
 {
+    // List bindings own a logical slot even when SQL rendering eliminates all physical occurrences.
+    internal static IEnumerable<SlotId> CapturedSlots(SqlNode node)
+    {
+        if (node is ParameterNode parameter) yield return parameter.Slot;
+        if (node is InNode list) yield return list.ListSlot;
+        foreach (var child in Children(node))
+            foreach (var slot in CapturedSlots(child)) yield return slot;
+    }
+
     // Subqueries introduce new grouping contexts. An aggregate evaluated OVER a
     // window is not an ordinary grouping aggregate in the enclosing SELECT.
     internal static bool IsAggregate(SqlNode node) => node is AggregateCallNode
