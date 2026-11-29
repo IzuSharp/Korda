@@ -16,6 +16,31 @@ internal static class RowCases
         raw[1] = 4;
         if (typed.Node.Types[0] != SqlTypes.Binary.Descriptor || typed.Node.Items is not [ParameterNode, ParameterNode])
             throw new Exception("Value construction must retain each declared type and separate slots");
+        var table = Table.Define(Sql.Name("fixture"));
+        var snapshots = 0;
+        var declared = SqlTypes.Define<byte[]>(SqlTypes.Binary.Descriptor, original => { snapshots++; return (byte[])original.Clone(); });
+        var blob = table.Column("blob", declared);
+        IField[] handles = [a, blob];
+        var variable = Sql.Row(handles);
+        handles[1] = missing;
+        var value = new byte[] { 0, 255 };
+        var comparison = variable.Eq(new object?[] { null, value });
+        value[1] = 7;
+        if (comparison.Node is not RowCompareNode { Right.Items: [ParameterNode first, ParameterNode second] } ||
+            variable.Fields()[1] != blob || snapshots == 0) throw new Exception("Variable degree observes declared fields and snapshot callback.");
+        var reader = new ReadCell();
+        comparison.Captured.Accept(new(first.Slot,-1,0,"a",first.Type), reader);
+        if (reader.Value != null || first.Type != SqlTypes.NullableInt32.Descriptor) throw new Exception("Typed NULL was lost.");
+        comparison.Captured.Accept(new(second.Slot,-1,1,"b",second.Type), reader);
+        if (reader.Value is not byte[] bytes || !bytes.SequenceEqual(new byte[] {0,255})) throw new Exception("Input mutated the captured bytes.");
+        var legacy = new RowExpressionN(variable.Node, variable.Captured);
+        if (legacy.Eq(variable).Node is not RowCompareNode || legacy.Degree != 2) throw new Exception("Legacy typed row operator");
+        Reject("KORM-QUERY-002", () => legacy.Eq(new object?[] {null, value}));
+        Reject("KORM-TYPE-003", () => Sql.RowValues(new object?[] {new Uri("https://example.invalid")}));
+        Reject("KORM-QUERY-002", () => variable.Eq(new object?[] {1}));
+        var record = new DynamicRecord(Sql.SelectDynamic(a,blob).Projection.Shape,
+            [DynamicCells.Create(SqlTypes.NullableInt32,(int?)null),DynamicCells.Create(declared,value)]);
+        if (variable.Between(record).And(record).Node is not BetweenNode) throw new Exception("Variable degree multi-stage range");
         var staged = left.Between(1, 2).And(3, 4);
         if (staged.Node is not BetweenNode || left.Compare(ComparisonKind.Ge, 3, 4).Node is not RowCompareNode ||
             left.Eq(a, b).Node is not RowCompareNode || left.NotIn().Node is not TruthNode { Value:true })
@@ -34,5 +59,16 @@ internal static class RowCases
                 .Select(c => "CASE WHEN " + c + " THEN 't' WHEN NOT " + c + " THEN 'f' ELSE 'u' END");
             File.WriteAllText(Path.Combine(output, "rows-" + family + ".sql"), "SELECT " + string.Join(", ",projs) + ";");
         }
+    }
+
+    private sealed class ReadCell : IParameterValueVisitor
+    {
+        internal object? Value { get; private set; }
+        public void Visit<T>(SqlType<T> type, T value, ParameterOccurrence occurrence) => Value = value;
+    }
+    private static void Reject(string code, Action action)
+    {
+        try { action(); } catch (KordaOrmException ex) when (ex.Code == code) { return; }
+        throw new Exception("Expected " + code);
     }
 }
