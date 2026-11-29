@@ -10359,6 +10359,66 @@
       ]
     },
     {
+      "OperationId": "d07.entry.key",
+      "FamilyId": "D07",
+      "NodeKind": "DocumentMemberNode",
+      "OrderedChildRoles": [
+        "name"
+      ],
+      "BuilderTransition": "Sql.Key -> SqlJsonKey",
+      "TypeRule": "A string or typed SQL text expression supplies the JSON member name.",
+      "NullRule": "Retain the text key nullability for the containing JSON operation.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "The key expression remains in scope at its containing JSON construction.",
+      "ResultShapeRule": "Intermediate object member awaiting its value.",
+      "SemanticConstructor": "Korda.Orm.Sql.Key",
+      "Renderer": "Korda.Orm.JsonFunctionWriter.Write",
+      "AvailabilityId": "d07.entry.key",
+      "ValidatorIds": [
+        "document.text-key",
+        "document.member"
+      ],
+      "ValuePolicy": "Keep the ordered key and preserve the captures of typed field operands.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Key",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonKey"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Key",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonKey"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-09"
+      ]
+    },
+    {
       "OperationId": "d07.entry.primary-key",
       "FamilyId": "D07",
       "NodeKind": "DdlCommand",
@@ -25590,8 +25650,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "JSONEntryValueStep key(Field<String> key)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Key",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "Korda.Orm.Field`1<System.String>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonKey"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -25599,8 +25676,25 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "JSONEntryValueStep key(String key)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "d07.entry.key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Key",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "key",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlJsonKey"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
