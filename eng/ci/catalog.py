@@ -22,6 +22,7 @@ class Catalog:
         self.modules = modules
         self.rules = []
         self.closures = {}
+        self.shared_inputs = {}
         self.packages = {}
         self.targets = {}
         for name, spec in modules.items():
@@ -30,12 +31,14 @@ class Catalog:
             unknown = spec.keys() - {
                 "sources",
                 "metadata",
+                "shared_inputs",
                 "tests",
                 "depends",
                 "api_checks",
                 "checks",
                 "run",
                 "package",
+                "package_manifest",
                 "pack",
                 "consume",
                 "artifacts",
@@ -49,6 +52,7 @@ class Catalog:
             for field in (
                 "sources",
                 "metadata",
+                "shared_inputs",
                 "tests",
                 "depends",
                 "api_checks",
@@ -70,6 +74,9 @@ class Catalog:
                 "native",
                 "pg-tools",
                 "pg-server",
+                "orm-postgres-server",
+                "orm-mysql-server",
+                "orm-mariadb-server",
                 "design",
                 "scope-design",
                 "plan",
@@ -77,6 +84,17 @@ class Catalog:
             }
             if unsupported:
                 raise ValueError(f"{name}: unknown runner resources {sorted(unsupported)}")
+            for path in spec.get("shared_inputs", []):
+                if not path or not re.fullmatch(r"[A-Za-z0-9._/-]+", path) or path.startswith("/") or ".." in Path(path).parts:
+                    raise ValueError(f"{name}: expected an exact shared input path, got {path!r}")
+                self.shared_inputs.setdefault(path, set()).add(name)
+            manifest = spec.get("package_manifest")
+            if name.startswith("orm-package-") and "package" in spec:
+                expected = f"packaging/orm/{spec['package']}.json"
+                if manifest != expected:
+                    raise ValueError(f"{name}: expected package_manifest {expected}")
+            elif "package_manifest" in spec:
+                raise ValueError(f"{name}: unexpected package_manifest without a registered ORM package")
             for target in spec.get("targets", []):
                 if target in self.targets:
                     raise ValueError(f"Duplicate target {target} in {name}")
@@ -137,7 +155,7 @@ class Catalog:
             raise ValueError(f"Unregistered CI path: {path}. Add its module under {DIRECTORY}/")
         return best[1:]
 
-    def add_project_references(self, projects):
+    def add_project_references(self, projects, *, tracked=None):
         # Read explicit MSBuild edges, including conditional ones (conservative union).
         # Relative source roots cover linked files and dynamically loaded native assets.
         for path, xml in projects:
@@ -149,6 +167,8 @@ class Catalog:
                 if not include or "$" in include:
                     continue
                 target = posixpath.normpath(posixpath.join(posixpath.dirname(path), include))
+                if tracked is not None and target not in tracked:
+                    raise ValueError(f"{path}: missing referenced project {target}")
                 other, _ = self.owner(target)
                 deps = self.modules[module].setdefault("depends", [])
                 if other != module and other not in deps:
@@ -159,7 +179,9 @@ class Catalog:
 
     def resources(self, name):
         resources = set(self.modules[name].get("resources", []))
-        if "pg-server" in resources:
+        if resources & {"orm-mysql-server", "orm-mariadb-server"}:
+            resources.add("native")
+        if resources & {"pg-server", "orm-postgres-server"}:
             resources.add("pg-tools")
         if "pg-tools" in resources:
             resources.add("native")
@@ -184,9 +206,13 @@ def load_catalog(tree=None, *, historical=False):
     catalog = Catalog(modules, historical=historical)
     if tree and modules:
         projects = git("ls-tree", "-r", "--name-only", tree).decode().splitlines()
+        tracked = set(projects)
+        for module, spec in modules.items():
+            if spec.get("package_manifest") and spec["package_manifest"] not in tracked:
+                raise ValueError(f"{module}: missing registered manifest {spec['package_manifest']}")
         catalog.add_project_references(
-            (p, git("show", tree + ":" + p))
-            for p in projects
-            if p.endswith(".csproj") and catalog.owner(p)[1] == "sources"
+            ((p, git("show", tree + ":" + p)) for p in projects
+             if p.endswith(".csproj") and catalog.owner(p)[1] == "sources"),
+            tracked=tracked,
         )
     return catalog

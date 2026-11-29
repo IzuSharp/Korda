@@ -24,10 +24,14 @@ def fingerprints(catalog, entries, *, include_metadata=True):
     for path, entry in entries.items():
         module, kind = catalog.owner(path)
         role = purpose(path, kind)
+        owners = set(catalog.shared_inputs.get(path, ()))
         if role == "sources" or (include_metadata and role == "metadata"):
-            for name, digest in digests.items():
-                if module in catalog.dependencies(name):
-                    digest.update(entry + b"\0")
+            owners.add(module)
+        for name, digest in digests.items():
+            if role == "metadata" and catalog.modules[module].get("package_manifest") and name != module:
+                continue
+            if owners & catalog.dependencies(name):
+                digest.update(entry + b"\0")
     for name, digest in digests.items():
         digest.update(catalog.packages[name].encode() + b"\0")
         for module in sorted(catalog.dependencies(name)):

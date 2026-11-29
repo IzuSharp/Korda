@@ -1,12 +1,22 @@
 """Choose registered actions and their shared prerequisites before a runner installs tools."""
 
 from runner import Command, ordered
-from modules.database import PROVIDERS, py, recipes
+from modules.database import PROVIDERS, py, recipes as database_recipes
+from modules.orm import recipes as orm_recipes
 from language import purpose
 
 
+def all_recipes():
+    steps = database_recipes()
+    orm = orm_recipes()
+    duplicates = steps.keys() & orm.keys()
+    if duplicates:
+        raise ValueError(f"Duplicate CI actions: {sorted(duplicates)}")
+    return steps | orm
+
+
 def catalog_steps(scope):
-    steps = recipes()
+    steps = all_recipes()
     if scope not in PROVIDERS:
         return steps
     steps["public.pack"] = Command(
@@ -133,6 +143,8 @@ def plan_actions(
         scope = {"fixture": "fixtures", "interop": "interop"}.get(
             prefix, prefix if prefix in PROVIDERS else "linux"
         )
+        if name.startswith("orm."):
+            scope = name  # Independent ORM Actions acquire only their own tools and services.
         lanes.setdefault(scope, set()).add(name)
     for provider in tested_public:
         actions = lanes.setdefault(provider, set())

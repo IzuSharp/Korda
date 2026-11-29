@@ -48,14 +48,23 @@ def classify(paths, catalog, entries, previous):
         if role == "documentation":
             continue
         if role == "metadata":
-            affected_packages.update(graph.consumers({module}) & catalog.packages.keys())
+            if graph.modules[module].get("package_manifest"):
+                affected_packages.add(module)
+            else:
+                affected_packages.update(graph.consumers({module}) & catalog.packages.keys())
             continue
         if module in catalog.modules:
             direct.add(module)
-        if role == "sources":
-            if module in catalog.modules:
-                owners.add(module)
-            consumers = graph.consumers({module})
+        shared = graph.shared_inputs.get(path, set()) & catalog.modules.keys()
+        direct.update(shared)
+        owners.update(shared)
+        if role == "sources" or shared:
+            changed_sources = set(shared)
+            if role == "sources":
+                changed_sources.add(module)
+                if module in catalog.modules:
+                    owners.add(module)
+            consumers = graph.consumers(changed_sources)
             affected_modules.update(consumers & catalog.modules.keys())
             packages = consumers & catalog.packages.keys()
             affected_packages.update(packages)
@@ -67,7 +76,9 @@ def classify(paths, catalog, entries, previous):
     if previous is not catalog:
         for name, spec in catalog.modules.items():
             old = previous.modules.get(name, {})
-            if any(spec.get(k) != old.get(k) for k in ("run", "integration", "pack", "consume", "includes")):
+            if any(spec.get(k) != old.get(k) for k in ("run", "integration", "pack", "consume", "includes", "depends",
+                                                             "checks", "api_checks", "resources", "shared_inputs",
+                                                             "package_manifest")):
                 direct.add(name)
     # An aggregate source edit exercises its own included components. A test-only
     # edit, or an edit in one of its children, does not pull in its siblings.
@@ -102,6 +113,8 @@ def make_plan(
                     owner, _ = graph.owner(project)
                     if owner in catalog.modules:
                         direct.add(owner)
+                        if owner.startswith("orm-"):
+                            consumers.update(graph.consumers({owner}) & catalog.modules.keys())
     hashes = fingerprints(catalog, entries)
     payloads = fingerprints(catalog, entries, include_metadata=False)
     if old_entries is not None and previous is not catalog:
@@ -121,7 +134,7 @@ def make_plan(
     result = plan_actions(
         catalog,
         reasons,
-        direct,
+        direct | {m for m in consumers if m.startswith("orm-") and catalog.modules[m].get("checks")},
         product_changes & db,
         package_checks & db,
         payload_changes & db,
@@ -148,6 +161,10 @@ def make_plan(
     releases = [{"module": p, "database": p in db} for p in sorted(pending)]
     validate_packages = set(catalog.packages) if full else package_checks | (direct & catalog.packages.keys())
     module_packages = sorted(validate_packages - db)
+    metadata_only = set() if full else {
+        p for p in module_packages if catalog.modules[p].get("package_manifest")
+        and p not in payload_changes and p not in pending and p not in direct
+    }
     return dict(
         result,
         changed_languages=changed_languages,
@@ -165,8 +182,10 @@ def make_plan(
         languages=sorted(languages),
         artifacts={n: catalog.modules[n]["artifacts"] for n in modules if "artifacts" in catalog.modules[n]},
         module_packages=module_packages,
+        module_metadata_only=sorted(metadata_only),
         reasons=reasons,
-        module_resources={n: catalog.resources(n) for n in set(modules) | set(module_packages)},
+        module_resources={n: (["dotnet"] if n in metadata_only else catalog.resources(n))
+                          for n in set(modules) | set(module_packages)},
         compose_from={
             p: sorted(
                 n for n in catalog.dependencies(p) & set(modules) if catalog.modules[n].get("artifacts")
