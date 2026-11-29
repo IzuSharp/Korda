@@ -9,5 +9,6 @@
     <ProjectReference Include="../Types/Korda.Orm.Types.csproj" />
     <ProjectReference Include="../Language/Korda.Orm.Language.csproj" />
     <InternalsVisibleTo Include="Korda.Orm.Compiler" />
+    <InternalsVisibleTo Include="Korda.Orm.LanguageExpansion.Tests" />
   </ItemGroup>
 </Project>
