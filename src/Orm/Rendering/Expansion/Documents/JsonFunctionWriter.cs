@@ -34,6 +34,11 @@ internal static class JsonFunctionWriter
             else WriteConstructor();
             return;
         }
+        if (options && mysql && op == FunctionId.JsonValue)
+        {
+            MySqlJsonValueWriter.Write(node, writer);
+            return;
+        }
         if (options && (!pg || op is not (FunctionId.JsonValue or FunctionId.JsonbValue or FunctionId.JsonQuery or FunctionId.JsonbQuery)))
             throw Unsupported("json.path.options");
         switch (op)

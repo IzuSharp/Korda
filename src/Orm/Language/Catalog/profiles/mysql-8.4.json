@@ -11728,6 +11728,54 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "mysql.json-value.fixed-path.signed",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "mysql.json-value.parameter-default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.mysql.json-value.default",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "mysql.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.mysql.json-value.path",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "document.default-on-error",
       "AvailabilityId": "default",
       "State": "Unimplemented",
@@ -11737,6 +11785,54 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.path.explicit-options",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "mysql.json-value.fixed-path.signed",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "mysql.json-value.parameter-default",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.mysql.json-value.default",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "mysql.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.mysql.json-value.path",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -11780,6 +11876,38 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "mysql.json-value.fixed-path.signed",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "mysql.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.mysql.json-value.path",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "document.error-on-error",
       "AvailabilityId": "default",
       "State": "Unimplemented",
@@ -11789,6 +11917,38 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.path.explicit-options",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "mysql.json-value.fixed-path.signed",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "mysql.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.mysql.json-value.path",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -12430,6 +12590,38 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "mysql.json-value.fixed-path.signed",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "mysql.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.mysql.json-value.path",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "document.null-on-error",
       "AvailabilityId": "default",
       "State": "Unimplemented",
@@ -12439,6 +12631,38 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.path.explicit-options",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "mysql.json-value.fixed-path.signed",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "mysql.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.mysql.json-value.path",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -12465,6 +12689,38 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.path.explicit-options",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "mysql.json-value.fixed-path.signed",
+      "State": "Native",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "mysql.json-value.parameter-path",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.mysql.json-value.path",
+        "document.mysql.json-value.returning",
+        "document.mysql.json-value.default"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.mysql.json-value.path",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

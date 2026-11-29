@@ -73,6 +73,7 @@ XmlModelCases.Run(args[0], pg);
 ArrayModelCases.Run(args[0], pg);
 JsonModelCases.Run(args[0], pg, sqlite);
 DocumentProfileCases.Run(args[0], pg);
+MySqlJsonValueCases.Run(args[0]);
 DocumentInspectionCases.Run(args[0]);
 Console.WriteLine("Native declared routine, SQL array and lexical lambda checks passed.");
 
@@ -95,7 +96,7 @@ static void Reject(string code, Action action)
     throw new InvalidOperationException("Expected " + code);
 }
 
-internal sealed class TestWriter(SqlProfile profile) : ISqlWriter
+internal sealed class TestWriter(SqlProfile profile, Action<ParameterNode>? documentParameter = null) : ISqlWriter
 {
     private readonly StringBuilder text = new();
     public SqlProfile Profile => profile;
@@ -109,6 +110,7 @@ internal sealed class TestWriter(SqlProfile profile) : ISqlWriter
     {
         switch (node)
         {
+            case ParameterNode p when documentParameter is not null: documentParameter(p); Write("?"); break;
             case LiteralNode { Value: TypedLiteral.IntegerValue number }: text.Append(number.Value); break;
             case LiteralNode { Value: TypedLiteral.TextValue str }: text.Append("'").Append(str.Value.Replace("'", "''")).Append("'"); break;
             case LiteralNode { Value: TypedLiteral.NullValue }: Write("NULL"); break;

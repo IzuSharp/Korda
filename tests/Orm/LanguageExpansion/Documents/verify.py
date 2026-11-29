@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 import maria_json
+import mysql_json_value
 import os
 import platform
 import shlex
@@ -101,6 +102,8 @@ def verify_mysql(client, family, version, directory):
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], text=True, check=True,
                               stdout=subprocess.PIPE, input=sql).stdout.rstrip("\n")
 
+    if family == "mysql":
+        mysql_json_value.verify(client, directory)
     label = "MySql" if family == "mysql" else "MariaDb"
     assert run((directory / (label + "-inspection.sql")).read_text()).split("\t") == ["17", "23", "<r/>", "29"]
     assert run("SELECT VERSION();").startswith(version)
