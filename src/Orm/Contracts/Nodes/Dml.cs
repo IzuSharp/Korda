@@ -71,7 +71,11 @@ internal sealed record DeleteNode(TableNode Target, ImmutableArray<SqlNode> Usin
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }
 internal sealed record ExcludedNode(RelationId Target, SqlName Column,
-    SqlTypeDescriptor Type) : SqlNode(NodeKind.Excluded);
+    SqlTypeDescriptor Type) : SqlNode(NodeKind.Excluded)
+{
+    // Dialect-rendering copy only. The semantic node retains the original target identity.
+    internal string? InputAlias { get; init; }
+}
 internal sealed record ProjectionItem(SqlNode Expression, string Alias,
     SqlTypeDescriptor Type);
 internal sealed record ReturningProjectionNode(RelationId Target,
