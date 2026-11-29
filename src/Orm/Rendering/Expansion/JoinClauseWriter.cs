@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace Korda.Orm;
 
 // jOOQ 3.21.10 JoinTable condition placement at 3c58109e7ab69772de75e640852935ee7e284177.
@@ -44,7 +46,20 @@ internal static class JoinClauseWriter
             _ => throw ExpansionSelect.Unsupported(profile, "join.requires-lowering")
         };
         writer.Write(syntax);
-        writer.Visit(join.Right, 0);
+        if (join.JoinKind is JoinKind.LateralInner or JoinKind.LateralLeft && join.Right is SqlFragmentTableNode fragment)
+        {
+            // LATERAL qualifies a derived SELECT, never a bare physical table name.
+            writer.Write("(SELECT ");
+            for (int i = 0; i < fragment.Shape.Columns.Length; i++)
+            {
+                if (i > 0) writer.Write(", ");
+                writer.Write(writer.Quote(new([fragment.Alias, fragment.Shape.Columns[i].Alias])));
+            }
+            writer.Write(" FROM ");
+            writer.Visit(fragment, 0);
+            writer.Write(") AS " + writer.Quote(new([fragment.Alias])));
+        }
+        else writer.Visit(join.Right, 0);
         if (unqualified) return;
         if (constraint?.Constraint == RelationJoinConstraint.Using)
         {
@@ -70,11 +85,35 @@ internal static class JoinClauseWriter
             // Native table functions receive the left scope implicitly. MySQL disallows
             // an explicit LATERAL prefix for JSON_TABLE, and the PG JSON_TABLE rewrite
             // controls its own derived-table LATERAL token.
-            if (join.Right is TableFunctionNode or JsonTableNode or XmlTableNode)
+            if (join.Right is TableFunctionNode or JsonTableNode or XmlTableNode or TableNode or CteReferenceNode ||
+                join.Right is DerivedTableNode or JoinedRelationNode && Independent(join.Right))
                 return left ? " LEFT JOIN " : " JOIN ";
+            if (join.Right is JoinedRelationNode) throw ExpansionSelect.Unsupported(profile, "join.correlated-transparent-group");
             if (profile.Family is DatabaseFamily.PostgreSql or DatabaseFamily.MySql)
                 return left ? " LEFT JOIN LATERAL " : " JOIN LATERAL ";
             throw ExpansionSelect.Unsupported(profile, "join.lateral-derived");
         }
+    }
+
+    private static bool Independent(SqlNode source)
+    {
+        var references = ImmutableHashSet.CreateBuilder<CteId>();
+        bool opaque = false;
+        var seen = new HashSet<SqlNode>(ReferenceEqualityComparer.Instance);
+        void Gather(SqlNode node)
+        {
+            if (!seen.Add(node)) return;
+            if (node is CteReferenceNode cte) references.Add(cte.Cte);
+            if (node is SqlFragmentNode) opaque = true;
+            foreach (var child in QueryExpressions.Children(node)) Gather(child);
+        }
+        Gather(source);
+        if (opaque) return false;
+        try
+        {
+            QueryValidator.ValidateSourceBindings(source, [], references.ToImmutable(), "Apply.Right");
+            return true;
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-SCOPE-001") { return false; }
     }
 }

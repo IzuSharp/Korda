@@ -15,6 +15,7 @@ needed(skill) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 2) """
 expected = {
     "grouped": ["1|NULL|NULL", "2|2|2"], "flat": ["2|2|2"], "grouped-using": ["2"], "aliased": ["1", "2"],
     "before-extension": ["1", "2"], "after-extension": ["1"], "using": ["1", "2"],
+    "apply-table": ["1", "2"], "apply-independent": ["1", "2"],
     "key-path": ["1", "2"], "key-fields": ["1", "2"], "model-using": ["1", "2"],
     "division": ["1"], "division-empty": ["1", "2", "3", "NULL"], "division-impossible": [],
     "root-semi": ["2"], "right-semi": ["1|NULL", "2|2"], "right-anti": ["1|1", "2|NULL"], "natural-semi": ["2"],
@@ -37,7 +38,10 @@ with tempfile.TemporaryDirectory(prefix="korda-joins-") as directory:
         client = os.environ.get("KORDA_JOIN_" + family.upper())
         if not client:
             continue
-        for name, wanted in expected.items():
+        family_expected = dict(expected)
+        if family in ("PostgreSql", "MySql"):
+            family_expected["lateral-correlated"] = ["1|NULL", "2|2"]
+        for name, wanted in family_expected.items():
             query = (output / family / (name + ".sql")).read_text()
             proc = subprocess.run(json.loads(client), input=with_rows + query + ";\n", text=True,
                                   capture_output=True)
@@ -53,4 +57,4 @@ with tempfile.TemporaryDirectory(prefix="korda-joins-") as directory:
                 query = path.read_text()
                 proc = subprocess.run(json.loads(client), input=setup + query + ";\n", text=True, capture_output=True)
                 assert proc.returncode == 0 and sorted(proc.stdout.splitlines()) == ["2", "5"], (path.name, query, proc.stderr)
-        print(family, len(expected), "joined-table cases and", len(hints), "physical index hints")
+        print(family, len(family_expected), "joined-table cases and", len(hints), "physical index hints")

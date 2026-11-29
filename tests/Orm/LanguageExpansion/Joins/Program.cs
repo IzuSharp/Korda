@@ -90,6 +90,13 @@ foreach (var family in new[]{DatabaseFamily.Sqlite, DatabaseFamily.PostgreSql, D
     Emit("division", Sql.Select(quotient.Column("worker", SqlTypes.NullableInt32)).From(quotient).Node);
     Emit("division-empty", Sql.Select(emptyDivision.Column("worker", SqlTypes.NullableInt32)).From(emptyDivision).Node);
     Emit("division-impossible", Sql.Select(impossible.Column("worker", SqlTypes.NullableInt32)).From(impossible).Node);
+    var inner = Sql.Select(z).From(c).AsTable("ci");
+    var correlated = Sql.Select(z).From(c).Where(z.Eq(x)).AsTable("cc");
+    Emit("apply-table", Sql.Select(x).From(a).CrossApply(c).Node);
+    Emit("apply-independent", Sql.Select(x).From(a).OuterApply(inner).Node);
+    var dependent = Sql.Select(x.As("x"), correlated.Column("id", SqlTypes.Int32).As("z")).From(a).OuterApply(correlated);
+    if (family is DatabaseFamily.PostgreSql or DatabaseFamily.MySql) Emit("lateral-correlated", dependent.Node);
+    else Reject("KORM-DIALECT-001", () => Emit("lateral-correlated", dependent.Node));
     Emit("key-path", byPath.Node);
     Emit("key-fields", byKeyFields.Node);
     Emit("model-using", Sql.Select(x).From(changed.WithUsing([Sql.JoinColumns(x,y)])).Node);
