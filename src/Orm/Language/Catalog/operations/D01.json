@@ -11258,6 +11258,74 @@
       "Fixtures": [
         "DDL-PUBLIC-ADAPTERS"
       ]
+    },
+    {
+      "OperationId": "public.d01.inline-index.get-index",
+      "FamilyId": "D01",
+      "NodeKind": "SqlInlineIndex",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the complete original index declaration retained as an inline table element.",
+      "TypeRule": "Keep the declared type and conversion of a typed operand.",
+      "NullRule": "Preserve the presence or absence of optional declaration metadata.",
+      "ConversionRule": "Operand inspection performs no SQL or CLR conversion.",
+      "ScopeRule": "The immutable source declaration owns this operand.",
+      "ResultShapeRule": "Return the complete original index declaration retained as an inline table element.",
+      "SemanticConstructor": "Korda.Orm.SqlInlineIndex.get_Index",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.inline-index.get-index",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Read frozen declaration metadata without adding bind occurrences or changing the statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlInlineIndex",
+          "MethodName": "get_Index",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
+      ]
+    },
+    {
+      "OperationId": "public.d01.table-output.get-name",
+      "FamilyId": "D01",
+      "NodeKind": "SqlTableOutput",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the declared output name of CREATE TABLE AS without synthesizing a SQL field.",
+      "TypeRule": "Keep the declared type and conversion of a typed operand.",
+      "NullRule": "Preserve the presence or absence of optional declaration metadata.",
+      "ConversionRule": "Operand inspection performs no SQL or CLR conversion.",
+      "ScopeRule": "The immutable source declaration owns this operand.",
+      "ResultShapeRule": "Return the declared output name of CREATE TABLE AS without synthesizing a SQL field.",
+      "SemanticConstructor": "Korda.Orm.SqlTableOutput.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d01.table-output.get-name",
+      "ValidatorIds": [
+        "ddl.d01.shape",
+        "ddl.d01.scope"
+      ],
+      "ValuePolicy": "Read frozen declaration metadata without adding bind occurrences or changing the statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableOutput",
+          "MethodName": "get_Name",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
+      ]
     }
   ],
   "Signatures": [

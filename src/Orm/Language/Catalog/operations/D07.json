@@ -12168,6 +12168,74 @@
       ]
     },
     {
+      "OperationId": "public.d07.key-column.get-field",
+      "FamilyId": "D07",
+      "NodeKind": "SqlKeyColumn",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the original relation-bound field with its exact type and conversion, or no field for a named key column.",
+      "TypeRule": "Keep the declared type and conversion of a typed operand.",
+      "NullRule": "Preserve the presence or absence of optional declaration metadata.",
+      "ConversionRule": "Operand inspection performs no SQL or CLR conversion.",
+      "ScopeRule": "The immutable source declaration owns this operand.",
+      "ResultShapeRule": "Return the original relation-bound field with its exact type and conversion, or no field for a named key column.",
+      "SemanticConstructor": "Korda.Orm.SqlKeyColumn.get_Field",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d07.key-column.get-field",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "ValuePolicy": "Read frozen declaration metadata without adding bind occurrences or changing the statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlKeyColumn",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
+      ]
+    },
+    {
+      "OperationId": "public.d07.key-column.get-name",
+      "FamilyId": "D07",
+      "NodeKind": "SqlKeyColumn",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the unqualified key column identifier in declaration order.",
+      "TypeRule": "Keep the declared type and conversion of a typed operand.",
+      "NullRule": "Preserve the presence or absence of optional declaration metadata.",
+      "ConversionRule": "Operand inspection performs no SQL or CLR conversion.",
+      "ScopeRule": "The immutable source declaration owns this operand.",
+      "ResultShapeRule": "Return the unqualified key column identifier in declaration order.",
+      "SemanticConstructor": "Korda.Orm.SqlKeyColumn.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d07.key-column.get-name",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "ValuePolicy": "Read frozen declaration metadata without adding bind occurrences or changing the statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlKeyColumn",
+          "MethodName": "get_Name",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
+      ]
+    },
+    {
       "OperationId": "public.d07.key.column",
       "FamilyId": "D07",
       "NodeKind": "SqlKeyColumn",
