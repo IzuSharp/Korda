@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "9d90ac5d402062d744c72906e4958b4764447f54c4e19cb87c93b0e6ac56c223";
+    internal const string Hash = "2deb654b6a93efadfb7b469e3fa8af458ce5257660866d567b01b97f627b1602";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -840,6 +840,12 @@ internal static class ExpansionCatalog
         new("cte.change-recursive", "cte.change-recursive", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.delete", "cte.delete", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.header-append", "cte.header-append", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.header-recursive", "cte.header-recursive", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.header-start", "cte.header-start", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.insert", "cte.insert", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -6195,6 +6201,12 @@ internal static class ExpansionCatalog
         new("cte.change-recursive", "cte.change-recursive", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.delete", "cte.delete", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.header-append", "cte.header-append", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.header-recursive", "cte.header-recursive", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.header-start", "cte.header-start", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.insert", "cte.insert", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -11591,6 +11603,12 @@ internal static class ExpansionCatalog
         new("cte.change-recursive", "cte.change-recursive", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.delete", "cte.delete", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.header-append", "cte.header-append", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.header-recursive", "cte.header-recursive", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.header-start", "cte.header-start", SqlCapabilityState.Native,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.insert", "cte.insert", SqlCapabilityState.Unsupported,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, "cte.insert.mysql-8.4", [], CommandTransportRequirement.Any),
@@ -16989,6 +17007,12 @@ internal static class ExpansionCatalog
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.delete", "cte.delete", SqlCapabilityState.Unsupported,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, "cte.delete.mariadb-11.8", [], CommandTransportRequirement.Any),
+        new("cte.header-append", "cte.header-append", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.header-recursive", "cte.header-recursive", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("cte.header-start", "cte.header-start", SqlCapabilityState.Native,
+            ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("cte.insert", "cte.insert", SqlCapabilityState.Unsupported,
             ["cte.declaration-order", "cte.projection-degree", "cte.alias-scope", "cte.materialization-profile"], null, ExpansionPhase.None, "cte.insert.mariadb-11.8", [], CommandTransportRequirement.Any),
         new("cte.keyed-merge", "cte.keyed-merge", SqlCapabilityState.Unsupported,

@@ -17,7 +17,7 @@
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Checked integer projections retain the target-width conversion ID; the active profile supplies its native CAST representation. Registered extension types delegate to their registered type writer.",
-      "SemanticConstructor": "Korda.Orm.FieldOperations.Cast",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ExplicitCast",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a03.cast",
       "ValidatorIds": [

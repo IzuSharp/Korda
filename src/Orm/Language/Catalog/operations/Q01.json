@@ -1144,7 +1144,7 @@
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
       "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
-      "SemanticConstructor": "Korda.Orm.SelectListOperations.AddSelect",
+      "SemanticConstructor": "Korda.Orm.SelectListOperations.WithSelect | Korda.Orm.Sql.Select",
       "Renderer": "Korda.Orm.ISqlWriter.VisitCore",
       "AvailabilityId": "select.append-fields",
       "ValidatorIds": [
@@ -3608,7 +3608,7 @@
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
       "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.From",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.From | Korda.Orm.SelectRelations.WithFrom",
       "Renderer": "Korda.Orm.ISqlWriter.VisitCore",
       "AvailabilityId": "select.from",
       "ValidatorIds": [
@@ -4385,7 +4385,7 @@
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
       "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.WithSelectFilter",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.WithSelectFilter | Korda.Orm.SqlSemanticBuilder.Having",
       "Renderer": "Korda.Orm.ISqlWriter.VisitCore",
       "AvailabilityId": "select.having",
       "ValidatorIds": [
@@ -5737,13 +5737,13 @@
         "destination table",
         "source query"
       ],
-      "BuilderTransition": "Create a table from the full source query; the resulting command does not return mapped rows.",
+      "BuilderTransition": "Attach or replace the destination table. Clearing it restores the source SELECT.",
       "TypeRule": "The destination is a table and the source is a typed result query.",
       "NullRule": "Retain source SQL values under CREATE TABLE AS.",
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
       "ResultShapeRule": "SelectDestination is a non-row-producing statement. Removing the destination restores its original typed query.",
-      "SemanticConstructor": "Korda.Orm.DdlOperations.As",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.As | Korda.Orm.SelectDestination`1.get_Source",
       "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
       "AvailabilityId": "select.into",
       "ValidatorIds": [
@@ -8501,7 +8501,7 @@
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
       "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
-      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.WithSelectFilter",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.WithSelectFilter | Korda.Orm.SqlSemanticBuilder.Where",
       "Renderer": "Korda.Orm.ISqlWriter.VisitCore",
       "AvailabilityId": "select.where",
       "ValidatorIds": [

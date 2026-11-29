@@ -686,7 +686,7 @@
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
-      "SemanticConstructor": "Korda.Orm.PatternPredicates.Like",
+      "SemanticConstructor": "Korda.Orm.PatternPredicates.Pattern | Korda.Orm.SqlSemanticBuilder.Pattern",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.like",
       "ValidatorIds": [
@@ -1567,7 +1567,7 @@
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Use the source operator’s SQL comparison, collation and explicit escape semantics. Literal substring matching escapes the escape character, percent and underscore in order. Profile-specific binary, regex and similar grammar is validated before writing.",
-      "SemanticConstructor": "Korda.Orm.PatternPredicates.NotLike",
+      "SemanticConstructor": "Korda.Orm.PatternPredicates.Pattern | Korda.Orm.SqlSemanticBuilder.Pattern",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a06.notLike",
       "ValidatorIds": [

@@ -639,7 +639,7 @@
       "ConversionRule": "Keep the declared result SQL descriptor and applicable effective conversion.",
       "ScopeRule": "Validate relation references and SQL expression context.",
       "ResultShapeRule": "Use the carrier and nullability of the closed public result type. Profile behavior: Combine typed SQL predicates in source order under three-valued logic. XOR normalizes each operand truth exactly once. EXISTS uses its own lexical subquery.",
-      "SemanticConstructor": "Korda.Orm.ConditionOperations.Not",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Not",
       "Renderer": "Korda.Orm.AtomSqlWriter.TryWrite",
       "AvailabilityId": "atom.a04.not",
       "ValidatorIds": [
