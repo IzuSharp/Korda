@@ -52,6 +52,29 @@ internal static class ScalarFunctionWriter
 
         switch (node.Function)
         {
+            case FunctionId.VendorAesDecrypt or FunctionId.VendorAesEncrypt when mysql:
+                if (!writer.Profile.Settings.TryGetValue("block_encryption_mode", out var mode) || mode != "aes-128-ecb")
+                    throw Unimplemented();
+                Call(node.Function == FunctionId.VendorAesEncrypt ? "AES_ENCRYPT" : "AES_DECRYPT"); break;
+            case FunctionId.VendorCompress when mysql: Call("COMPRESS"); break;
+            case FunctionId.VendorUncompress when mysql: Call("UNCOMPRESS"); break;
+            case FunctionId.VendorUncompressedLength when mysql: Call("UNCOMPRESSED_LENGTH"); break;
+            case FunctionId.VendorDesDecrypt or FunctionId.VendorDesEncrypt when family == DatabaseFamily.MariaDb:
+                Call(node.Function == FunctionId.VendorDesDecrypt ? "DES_DECRYPT" : "DES_ENCRYPT"); break;
+            case FunctionId.VendorDecode or FunctionId.VendorEncode when family == DatabaseFamily.MariaDb:
+                Call(node.Function == FunctionId.VendorDecode ? "DECODE" : "ENCODE"); break;
+            case FunctionId.VendorPassword when family == DatabaseFamily.MariaDb:
+                if (!writer.Profile.Settings.TryGetValue("old_passwords", out var oldPasswords) || oldPasswords != "0")
+                    throw Unimplemented();
+                if (node.ResultType.Id == SqlTypes.Binary.Descriptor.Id) Sql("CAST(");
+                Call("PASSWORD");
+                if (node.ResultType.Id == SqlTypes.Binary.Descriptor.Id) Sql(" AS BINARY)");
+                break;
+            case FunctionId.VendorSha1 or FunctionId.VendorSha2 when mysql:
+                if (node.ResultType.Id == SqlTypes.Binary.Descriptor.Id) Sql("CAST(");
+                Call(node.Function == FunctionId.VendorSha1 ? "SHA1" : "SHA2");
+                if (node.ResultType.Id == SqlTypes.Binary.Descriptor.Id) Sql(" AS BINARY)");
+                break;
             case FunctionId.Acos: Call("ACOS"); break;
             case FunctionId.Asin: Call("ASIN"); break;
             case FunctionId.Atan: Call("ATAN"); break;
