@@ -48,7 +48,7 @@ def main():
         if file.read_bytes() != expected:
             raise ValueError(f"{file.name} differs from the canonical source catalogue")
     print(f"62 family inventories, {sum(states.values())} source signatures, "
-          f"{states['required-planned']} source signatures awaiting full semantics/bindings.", flush=True)
+          f"{states['required-planned']} source declarations classified required-planned.", flush=True)
     if args.generated_api or args.all_families:
         from generated_api import verify as verify_public_api
         verify_public_api(complete=args.all_families)

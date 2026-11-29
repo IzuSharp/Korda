@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 
 namespace Korda.Orm;
-    
+
 /// <summary>A range with its upper endpoint outstanding.</summary>
 public sealed class BetweenAndStep<T>
 {

@@ -127,4 +127,3 @@ internal sealed class IntegralRegressionWriter(AggregateCallNode call, ISqlWrite
         if (window is not null) AggregateSqlWriter.Over(window.WindowName, window.InlineWindow, w);
     }
 }
-

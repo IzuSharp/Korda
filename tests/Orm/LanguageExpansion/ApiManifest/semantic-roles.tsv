@@ -178,7 +178,7 @@ M03	delete.model-delete-returning-get-returning delete.model-delete-returning-wi
 M03	delete.model-delete-get-limit delete.model-delete-with-limit	row-limit
 M03	delete.append-source delete.source	sources
 M03	delete.model-delete-get-from delete.model-delete-with-from	target
-M04	merge.default-values merge.delete merge.nothing	
+M04	merge.default-values merge.delete merge.nothing	""
 M04	merge.update	assignments
 M04	keyed-merge.columns merge.insert-columns	columns
 M04	merge.with	definitions

@@ -253,7 +253,7 @@ public static class PatternPredicates
             ParameterValues.MergeCaptured(left.Captured, right.Query.Captured));
     }
 }
-    
+
 internal static class AtomSemantics
 {
     internal static void ValidateEscape(char value)
