@@ -8,6 +8,7 @@ internal static class RenderCases
     private static SqlName N(string x) => new([x]);
     internal static void Run()
     {
+        StatementCases.Run(new Writer(DatabaseFamily.PostgreSql).Profile, new Writer(DatabaseFamily.MySql).Profile);
         var table = Table.Define(N("Book"));
         var id = table.Column("Id", SqlTypes.Int64);
         var create = Sql.CreateTable(table).Column("Id", SqlTypes.Int64).Column("Price", SqlTypes.NullableInt64).PrimaryKey(N("Id")).ToCommand();
