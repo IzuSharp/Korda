@@ -74,8 +74,8 @@ internal static partial class Program
         Fail("KORM-QUERY-002", () => ignored.OnDuplicateKeyUpdate(true).AsInsert());
         Check(((InsertNode)ignored.OnDuplicateKeyIgnore(false).AsInsert().Node).Conflict is null);
         var named = new InsertUniqueConstraint(Books, new(["unique_book"]));
-        Check(input.AsInsert().OnConflictConstraint(named).Target.Constraint!.Segments[0] == "unique_book");
-        Fail("KORM-QUERY-002", () => Sql.InsertInto(Incoming).OnConflictConstraint(named));
+        Check(input.AsInsert().OnConflictUniqueConstraint(named).Target.Constraint!.Segments[0] == "unique_book");
+        Fail("KORM-QUERY-002", () => Sql.InsertInto(Incoming).OnConflictUniqueConstraint(named));
         var repeated = update.Set(Price, 5L).Set(Price, 7L).AsInsert();
         Check(((InsertNode)repeated.Node).Conflict!.Assignments.Length == 1);
         var overwritten = ((ParameterNode)((InsertNode)repeated.Node).Conflict!.Assignments[0].Value).Slot;
