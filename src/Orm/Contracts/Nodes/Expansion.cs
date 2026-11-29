@@ -46,6 +46,16 @@ internal sealed record AggregateCallNode(AggregateId Operation, ImmutableArray<S
     bool Distinct, SqlNode? Filter, ImmutableArray<SortNode> WithinGroup,
     SqlTypeDescriptor ResultType, string? ConversionId) : SqlNode(NodeKind.AggregateCall)
 {
+    internal NestedShapeDescriptor? CollectionShape
+    {
+        get;
+        init
+        {
+            if (value is not null && Operation is not (AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct))
+                throw new KordaOrmException("KORM-NESTED-001", "Aggregate", "Only a multiset aggregate carries an element shape.");
+            field = value;
+        }
+    }
     internal DocumentNullPolicy DocumentNulls { get; init; }
     internal SqlTypeDescriptor? Returning { get; init; }
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
