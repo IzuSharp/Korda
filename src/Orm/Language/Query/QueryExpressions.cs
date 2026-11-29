@@ -87,6 +87,7 @@ internal static partial class QueryExpressions
         SqlFragmentCommandNode n => [n.Fragment],
         SqlFragmentStorageNode n => [n.Fragment],
         SqlPartListNode n => n.Parts,
+        PhysicalLocatorNode n => [n.Column],
         SqlFragmentTableNode n => [n.Fragment],
         SqlFragmentQueryNode n => [n.Fragment],
         SqlFragmentNode n => n.Slots.Select(slot => n.Children[slot]),

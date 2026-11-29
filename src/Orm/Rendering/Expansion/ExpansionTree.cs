@@ -127,6 +127,7 @@ internal class ExpansionTree
         BetweenNode n => RewriteBetweenNode(n),
         CaseNode n => RewriteCaseNode(n),
         CastNode n => RewriteCastNode(n),
+        PhysicalLocatorNode n => RewriteLocator(n),
         ColumnNode n => n,
         CompareNode n => RewriteCompareNode(n),
         ControlStatementNode n => n,
@@ -220,6 +221,15 @@ internal class ExpansionTree
     {
         var fragment = (SqlFragmentNode)Visit(node.Fragment);
         return ReferenceEquals(fragment, node.Fragment) ? node : node with { Fragment = fragment };
+    }
+
+    private SqlNode RewriteLocator(PhysicalLocatorNode node)
+    {
+        var value = Visit(node.Column);
+        if (ReferenceEquals(value, node.Column)) return node;
+        // A derived projection already contains the physical value and carries its own qualifier.
+        return value is ColumnNode column && column.Relation == node.Table.Relation
+            ? node with { Column = column } : value;
     }
 
     private SqlFragmentTableNode RewriteFragmentTable(SqlFragmentTableNode node)

@@ -24,6 +24,8 @@ internal sealed record NoTableNode() : SqlNode(NodeKind.NoTable)
 internal sealed record TableNode(RelationId Relation, SqlName Name, string? Alias,
     ImmutableArray<TableKeyDefinition> Keys) : SqlNode(NodeKind.Table)
 {
+    internal bool? SqliteRowIdTable { get; init; }
+    internal bool PostgresHeap { get; init; }
     internal string? DeclaredComment { get; init; }
     internal ImmutableArray<ColumnNode> DeclaredColumns { get; init => field = Frozen.Copy(value); } = [];
     internal RelationId? DeclarationRelation { get; init; }

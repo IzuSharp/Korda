@@ -77,7 +77,8 @@ internal static partial class QueryValidator
         void Check(SqlNode expression, string clause, bool aggregate, bool window, bool groupKeys = false)
         {
             var at = path + "." + clause;
-            ValidateExpression(expression, visible, definitions, at);
+            var onlyTable = select.Joins.IsEmpty && outer.IsEmpty ? select.From as TableNode : null;
+            ValidateExpression(expression, visible, definitions, at, unqualifiedRowIdTable: onlyTable);
             CheckContext(expression, at, aggregate, window);
             if (groupKeys) CheckGroup(expression, select.GroupBy, local, at);
         }
@@ -206,7 +207,7 @@ internal static partial class QueryValidator
 
     internal static void ValidateExpression(SqlNode expression, ImmutableHashSet<RelationId> visibleRelations,
         ImmutableHashSet<CteId> visibleCtes, string path, RelationId? excludedTarget = null, bool allowRootDefault = false,
-        SqlTypeDescriptor? domainBaseType = null)
+        SqlTypeDescriptor? domainBaseType = null, TableNode? unqualifiedRowIdTable = null)
     {
         Visit(expression, path, ImmutableDictionary<SqlVariableId, SqlTypeDescriptor>.Empty);
 
@@ -222,6 +223,11 @@ internal static partial class QueryValidator
                     return;
                 case DefaultNode:
                     throw Failure("KORM-QUERY-001", location, "DEFAULT must be the complete value of a mutation column.");
+                case PhysicalLocatorNode { Locator: PhysicalLocatorKind.SqliteUnqualified } locator:
+                    if (unqualifiedRowIdTable is null || unqualifiedRowIdTable.Relation != locator.Table.Relation)
+                        throw Failure("KORM-SCOPE-001", location, "The unqualified SQLite rowid requires exactly one proven physical table in scope.");
+                    PhysicalRowLocators.RequireSqlite(unqualifiedRowIdTable, "_rowid_");
+                    return;
                 case QualifiedAsteriskNode star when !visibleRelations.Contains(star.Relation):
                     throw Failure("KORM-SCOPE-001", location, "A qualified asterisk refers to an unbound relation.");
                 case ColumnNode column when !visibleRelations.Contains(column.Relation):

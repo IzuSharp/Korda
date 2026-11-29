@@ -7,6 +7,7 @@ internal static partial class SqlSemanticBuilder
     internal static SqlTypeDescriptor? RelationalFieldType(SqlNode expression) => expression switch
     {
         AliasNode n => RelationalFieldType(n.Expression),
+        PhysicalLocatorNode n => n.Column.Type,
         ColumnNode n => n.Type,
         ParameterNode n => n.Type,
         SqlFragmentNode n => n.ResultType,
