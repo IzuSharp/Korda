@@ -23,6 +23,16 @@ internal static partial class Program
             }
             else
             {
+                Add("portable-split", Sql.SplitPart("a::😀::::c","::",2),"😀");
+                Add("portable-split-outside", Sql.SplitPart("a::b","::",4),"");
+                Add("portable-binary-ltrim", Sql.BinaryLtrim(new byte[]{0,255,65,255,0},new byte[]{255,0}),"41ff00");
+                Add("portable-binary-rtrim", Sql.BinaryRtrim(new byte[]{0,255,65,255,0},new byte[]{255,0}),"00ff41");
+                Add("portable-binary-trim", Sql.BinaryTrim(new byte[]{0,255,65,255,0},new byte[]{255,0}),"41");
+                Add("portable-binary-all", Sql.BinaryTrim(new byte[]{0,255,0},new byte[]{255,0}),"");
+                Add("portable-binary-mask-empty", Sql.BinaryTrim(new byte[]{0,255,0},Array.Empty<byte>()),"00ff00");
+                Add("portable-epoch", Sql.Epoch(new DateOnly(1969,12,31)),"-86400");
+                Add("portable-epoch-large", Sql.EpochLarge(new DateOnly(2100,1,1)),"4102444800");
+                Add("portable-epoch-overflow", Sql.Epoch(new DateOnly(2100,1,1)),"error-22003");
                 Add("portable-acosh", Sql.Acosh(1D), "0");
                 Add("portable-asinh", Sql.Asinh(0D), "0");
                 Add("portable-atanh", Sql.Atanh(0D), "0");
