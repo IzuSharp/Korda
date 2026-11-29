@@ -323,7 +323,11 @@ static class LoweringTests
         if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_SERIES_SQL") is { } path)
             File.WriteAllText(path, "PREPARE seq(int,int,int) AS SELECT value, position FROM " + writer.Text +
                 " ORDER BY position; EXECUTE seq(3,-1,-2); EXECUTE seq(9,1,1); EXECUTE seq(2,2,1);");
-        Reject(() => TableFunctionWriter.TryWrite(series.Node, new SeriesWriter(Sqlite)), "KORM-DIALECT-001");
+        var stepped = new SeriesWriter(Sqlite);
+        Expect(TableFunctionWriter.TryWrite(series.Node, stepped) &&
+            stepped.Slots.SequenceEqual(series.Node.Arguments.Cast<ParameterNode>().Select(p => p.Slot)),
+            "SQLite recursive series must visit the lower bound, upper bound and signed step in source order.");
+        Reject(() => TableFunctionWriter.TryWrite(correlated.Node, new SeriesWriter(Sqlite)), "KORM-DIALECT-001");
 
         var repeated = Sql.Value(1, SqlTypes.Int32);
         var sequence = Sql.GenerateSeries(repeated, repeated).WithOrdinality().As("sequence", "item", "position");
