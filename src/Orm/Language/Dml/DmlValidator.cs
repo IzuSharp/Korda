@@ -20,7 +20,7 @@ internal static partial class DmlValidator
         return columns;
     }
 
-    private static void CheckColumns(TableNode target, IEnumerable<ColumnNode> columns, string operation)
+    internal static void CheckColumns(TableNode target, IEnumerable<ColumnNode> columns, string operation)
     {
         var names = new HashSet<string>(StringComparer.Ordinal);
         foreach (var column in columns)

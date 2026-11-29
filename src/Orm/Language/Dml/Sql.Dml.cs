@@ -42,7 +42,7 @@ public static partial class Sql
     public static Field<T> Excluded<T>(Field<T> targetColumn)
     {
         var column = DmlValidator.Column(targetColumn, nameof(Excluded));
-        return new(targetColumn.Type, new ExcludedNode(column.Relation, column.Name, column.Type), ParameterValues.Empty);
+        return new(targetColumn.Type, new ExcludedNode(column.Relation, column.Name, column.Type) { ColumnConversionId = column.ConversionId }, ParameterValues.Empty);
     }
 
     /// <summary>Defines a nonrecursive CTE with the explicit result of a returning mutation.</summary>

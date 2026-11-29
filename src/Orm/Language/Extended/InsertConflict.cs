@@ -11,6 +11,9 @@ public sealed class InsertConflictUpdate
     private InsertConflictUpdate(ConflictBuilder conflict, ImmutableArray<Assignment> cells) =>
         (this.conflict, this.cells) = (conflict, cells);
 
+    internal ImmutableArray<Assignment> Cells => cells;
+    internal InsertConflictUpdate WithArbiter(ConflictBuilder target) => new(target, cells);
+
     /// <summary>Writes the record's touched fields into the update action.</summary>
     public InsertConflictUpdate Set(InsertRecord record)
     {
@@ -43,7 +46,7 @@ public sealed class InsertConflictUpdate
         foreach (var c in conflict.Node.Columns)
             if (!skip.Contains(c.Name.Segments[0]))
                 result = InsertAssignments.Put(conflict.Node.Target, result,
-                    new(new(c, new ExcludedNode(c.Relation, c.Name, c.Type)), ParameterValues.Empty));
+                    new(new(c, new ExcludedNode(c.Relation, c.Name, c.Type) { ColumnConversionId = c.ConversionId }), ParameterValues.Empty));
         return new(conflict, result);
     }
 
