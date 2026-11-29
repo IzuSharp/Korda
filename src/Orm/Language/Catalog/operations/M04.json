@@ -16996,12 +16996,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.GetInto",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-get-into",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$into",
@@ -17024,8 +17023,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17042,12 +17041,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.GetOn",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-get-on",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$on",
@@ -17070,8 +17068,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17088,12 +17086,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.GetUsing",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-get-using",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$using",
@@ -17116,8 +17113,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17134,12 +17131,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.GetWhenMatched",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-get-when-matched",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$whenMatched",
@@ -17162,8 +17158,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17180,12 +17176,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.GetWhenNotMatched",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-get-when-not-matched",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$whenNotMatched",
@@ -17208,8 +17203,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17226,12 +17221,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.GetWhenNotMatchedBySource",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-get-when-not-matched-by-source",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$whenNotMatchedBySource",
@@ -17254,8 +17248,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17272,12 +17266,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.GetWith",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-get-with",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$with",
@@ -17300,8 +17293,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17318,12 +17311,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.GetDelete",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-matched-get-delete",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeMatched.$delete",
@@ -17338,8 +17330,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17356,12 +17348,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.GetUpdateSet",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-matched-get-update-set",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeMatched.$updateSet",
@@ -17376,8 +17367,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17394,12 +17385,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.GetWhere",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-matched-get-where",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeMatched.$where",
@@ -17414,8 +17404,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17432,12 +17422,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.WithDelete",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-matched-with-delete",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeMatched.$delete",
@@ -17460,8 +17449,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17478,12 +17467,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.WithUpdateSet",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-matched-with-update-set",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeMatched.$updateSet",
@@ -17506,8 +17494,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17524,12 +17512,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.WithWhere",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-matched-with-where",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeMatched.$where",
@@ -17552,8 +17539,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17570,12 +17557,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.GetDelete",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-not-matched-by-source-get-delete",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeNotMatchedBySource.$delete",
@@ -17590,8 +17576,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17608,12 +17594,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.GetUpdateSet",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-not-matched-by-source-get-update-set",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeNotMatchedBySource.$updateSet",
@@ -17628,8 +17613,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17646,12 +17631,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.GetWhere",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-not-matched-by-source-get-where",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeNotMatchedBySource.$where",
@@ -17666,8 +17650,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17684,12 +17668,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.WithDelete",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-not-matched-by-source-with-delete",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeNotMatchedBySource.$delete",
@@ -17712,8 +17695,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17730,12 +17713,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.WithUpdateSet",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-not-matched-by-source-with-update-set",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeNotMatchedBySource.$updateSet",
@@ -17758,8 +17740,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17776,12 +17758,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.WithWhere",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-not-matched-by-source-with-where",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeNotMatchedBySource.$where",
@@ -17804,8 +17785,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17822,12 +17803,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.GetColumns",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-not-matched-get-columns",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeNotMatched.$columns",
@@ -17842,8 +17822,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17860,12 +17840,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.GetValues",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-not-matched-get-values",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeNotMatched.$values",
@@ -17880,8 +17859,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17898,12 +17877,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.GetWhere",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-not-matched-get-where",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeNotMatched.$where",
@@ -17918,8 +17896,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17936,12 +17914,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.WithColumns",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-not-matched-with-columns",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeNotMatched.$columns",
@@ -17964,8 +17941,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -17982,12 +17959,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.WithValues",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-not-matched-with-values",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeNotMatched.$values",
@@ -18010,8 +17986,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -18028,12 +18004,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MergeModelAction.WithWhere",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-not-matched-with-where",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.MergeNotMatched.$where",
@@ -18056,8 +18031,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -18074,12 +18049,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.WithInto",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-with-into",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$into",
@@ -18109,8 +18083,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -18127,12 +18101,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.WithOn",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-with-on",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$on",
@@ -18162,8 +18135,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -18180,12 +18153,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.WithUsing",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-with-using",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$using",
@@ -18215,8 +18187,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -18233,12 +18205,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.WithWhenMatched",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-with-when-matched",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$whenMatched",
@@ -18268,8 +18239,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -18286,12 +18257,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.WithWhenNotMatched",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-with-when-not-matched",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$whenNotMatched",
@@ -18321,8 +18291,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {
@@ -18339,12 +18309,11 @@
       "ScopeRule": "Preserve existing relation IDs. Replacement predicates and sources undergo lexical validation.",
       "ResultShapeRule": "Retain the selected projection. A replacement RETURNING projection determines its new typed result.",
       "SemanticConstructor": "Korda.Orm.MutationModel.WithWhenNotMatchedBySource",
-      "Renderer": "Core.Merge",
+      "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "merge.model-merge-with-when-not-matched-by-source",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "ValuePolicy": "Select captures belonging to the observed or retained components. Merge replacement inputs once.",
       "Upstream": "org.jooq.impl.QOM.Merge.$whenNotMatchedBySource",
@@ -18374,8 +18343,8 @@
         }
       ],
       "Fixtures": [
-        "LANGX-10",
-        "Insert.ModelCases"
+        "verify_merge.py",
+        "Insert/verify.py"
       ]
     },
     {

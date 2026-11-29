@@ -14215,465 +14215,434 @@
     {
       "OperationId": "merge.model-merge-get-into",
       "AvailabilityId": "merge.model-merge-get-into",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-get-on",
       "AvailabilityId": "merge.model-merge-get-on",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-get-using",
       "AvailabilityId": "merge.model-merge-get-using",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-get-when-matched",
       "AvailabilityId": "merge.model-merge-get-when-matched",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-get-when-not-matched",
       "AvailabilityId": "merge.model-merge-get-when-not-matched",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-get-when-not-matched-by-source",
       "AvailabilityId": "merge.model-merge-get-when-not-matched-by-source",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-get-with",
       "AvailabilityId": "merge.model-merge-get-with",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-matched-get-delete",
       "AvailabilityId": "merge.model-merge-matched-get-delete",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-matched-get-update-set",
       "AvailabilityId": "merge.model-merge-matched-get-update-set",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-matched-get-where",
       "AvailabilityId": "merge.model-merge-matched-get-where",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-matched-with-delete",
       "AvailabilityId": "merge.model-merge-matched-with-delete",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-matched-with-update-set",
       "AvailabilityId": "merge.model-merge-matched-with-update-set",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-matched-with-where",
       "AvailabilityId": "merge.model-merge-matched-with-where",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-not-matched-by-source-get-delete",
       "AvailabilityId": "merge.model-merge-not-matched-by-source-get-delete",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-not-matched-by-source-get-update-set",
       "AvailabilityId": "merge.model-merge-not-matched-by-source-get-update-set",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-not-matched-by-source-get-where",
       "AvailabilityId": "merge.model-merge-not-matched-by-source-get-where",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-not-matched-by-source-with-delete",
       "AvailabilityId": "merge.model-merge-not-matched-by-source-with-delete",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-not-matched-by-source-with-update-set",
       "AvailabilityId": "merge.model-merge-not-matched-by-source-with-update-set",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-not-matched-by-source-with-where",
       "AvailabilityId": "merge.model-merge-not-matched-by-source-with-where",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-not-matched-get-columns",
       "AvailabilityId": "merge.model-merge-not-matched-get-columns",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-not-matched-get-values",
       "AvailabilityId": "merge.model-merge-not-matched-get-values",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-not-matched-get-where",
       "AvailabilityId": "merge.model-merge-not-matched-get-where",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-not-matched-with-columns",
       "AvailabilityId": "merge.model-merge-not-matched-with-columns",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-not-matched-with-values",
       "AvailabilityId": "merge.model-merge-not-matched-with-values",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-not-matched-with-where",
       "AvailabilityId": "merge.model-merge-not-matched-with-where",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-with-into",
       "AvailabilityId": "merge.model-merge-with-into",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-with-on",
       "AvailabilityId": "merge.model-merge-with-on",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-with-using",
       "AvailabilityId": "merge.model-merge-with-using",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-with-when-matched",
       "AvailabilityId": "merge.model-merge-with-when-matched",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-with-when-not-matched",
       "AvailabilityId": "merge.model-merge-with-when-not-matched",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
     {
       "OperationId": "merge.model-merge-with-when-not-matched-by-source",
       "AvailabilityId": "merge.model-merge-with-when-not-matched-by-source",
-      "State": "Unsupported",
+      "State": "Native",
       "ValidatorIds": [
         "mutation.model",
-        "mutation.scope",
-        "mutation.profile"
+        "mutation.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "KORM-DIALECT-001",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

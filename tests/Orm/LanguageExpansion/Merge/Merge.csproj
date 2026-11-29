@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
+    <Compile Include="../ExpansionFixtureProfiles.cs" />
     <Compile Include="$(MergeDegreeCases)" Condition="'$(MergeDegreeCases)' != ''" />
     <Compile Remove="Rejected.cs" />
     <Compile Include="Rejected.cs" Condition="'$(CheckRejectedMerge)' == 'true'" />
