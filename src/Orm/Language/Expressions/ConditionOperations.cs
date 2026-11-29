@@ -21,7 +21,7 @@ public static partial class ConditionOperations
     /// <summary>Requires either condition to hold.</summary>
     public static Condition Or(this Condition left, Condition right) => Combine(left, right, BooleanKind.Or);
     /// <summary>Negates a condition, preserving UNKNOWN.</summary>
-    public static Condition Not(this Condition value) => new(SqlSemanticBuilder.NegateTruth(value.Node), value.Captured);
+    public static Condition Not(this Condition value) => new(SqlSemanticBuilder.NegateTruth(value.Node), value.Captured) { NegatedCondition = value };
 
     private static Condition Combine(Condition left, Condition right, BooleanKind kind) =>
         new(SqlSemanticBuilder.CombineTruth(kind, left.Node, right.Node),

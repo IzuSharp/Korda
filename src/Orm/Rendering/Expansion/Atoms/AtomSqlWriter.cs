@@ -39,6 +39,12 @@ internal static partial class AtomSqlWriter
         if (node is not PredicateNode p) return false;
         switch (p.Operation)
         {
+            case PredicateOperation.SelectIsNull:
+            case PredicateOperation.SelectIsNotNull:
+                w.Write("(");
+                w.Visit(p.Arguments[0], 0);
+                w.Write(p.Operation == PredicateOperation.SelectIsNull ? ") IS NULL" : ") IS NOT NULL");
+                return true;
             case PredicateOperation.Xor:
                 w.Write("(("); w.Visit(p.Arguments[0], 0); w.Write(") <> ("); w.Visit(p.Arguments[1], 0); w.Write("))");
                 return true;

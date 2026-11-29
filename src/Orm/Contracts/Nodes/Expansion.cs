@@ -38,7 +38,14 @@ public enum WindowValueOrigin
     /// <summary>Count from the end.</summary>
     Last
 }
-internal enum Quantifier { Any, All }
+/// <summary>The comparison quantifier of a SQL set.</summary>
+public enum Quantifier
+{
+    /// <summary>At least one input must match.</summary>
+    Any,
+    /// <summary>Every input must match.</summary>
+    All
+}
 internal enum GroupingKind { Empty, Rollup, Cube, GroupingSets }
 internal enum SeekDirection { Before, After }
 internal enum ComparisonSource { Query, Array }
@@ -47,7 +54,7 @@ internal enum PredicateOperation
 {
     Xor, IsDocument, IsJson, BinaryLike, BinaryNotLike, Like, NotLike, Similar, Overlaps,
     RowIsDistinctFrom, RowIsNotDistinctFrom, LikeIgnoreCase, Regex, Contains, StartsWith, EndsWith,
-    ContainsIgnoreCase, StartsWithIgnoreCase, EndsWithIgnoreCase, EqualIgnoreCase, BetweenSymmetric, NotSimilar, InFields
+    ContainsIgnoreCase, StartsWithIgnoreCase, EndsWithIgnoreCase, EqualIgnoreCase, BetweenSymmetric, NotSimilar, InFields, SelectIsNull, SelectIsNotNull
 }
 internal enum RelationJoinConstraint { On, Using, Key }
 internal enum RelationSampleMethod { Bernoulli, System }

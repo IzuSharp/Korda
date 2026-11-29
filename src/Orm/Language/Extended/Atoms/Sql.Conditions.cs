@@ -8,14 +8,14 @@ public static partial class Sql
     public static Condition Condition(bool? value) => Condition(ExpressionOperand.Capture(value, SqlTypes.NullableBoolean));
 
     /// <summary>Uses a SQL Boolean field as a predicate.</summary>
-    public static Condition Condition(Field<bool> field) => new(field.Node, field.Captured);
+    public static Condition Condition(Field<bool> field) => new(field.Node, field.Captured) { SourceField = field };
 
     /// <summary>Uses a nullable SQL Boolean field, preserving UNKNOWN.</summary>
-    public static Condition Condition(Field<bool?> field) => new(field.Node, field.Captured);
+    public static Condition Condition(Field<bool?> field) => new(field.Node, field.Captured) { SourceField = field };
 
     /// <summary>Projects a three-valued SQL condition as a nullable Boolean field.</summary>
     public static Field<bool?> Field(Condition condition) => new(SqlTypes.NullableBoolean, condition.Node is NoConditionNode
-        ? new LiteralNode(new TypedLiteral.NullValue(), SqlTypes.NullableBoolean.Descriptor) : condition.Node, condition.Captured);
+        ? new LiteralNode(new TypedLiteral.NullValue(), SqlTypes.NullableBoolean.Descriptor) : condition.Node, condition.Captured) { SourceCondition = condition };
 
     /// <summary>Combines all conditions with SQL AND. The empty conjunction is TRUE.</summary>
     public static Condition And(params Condition[] conditions) => Fold(conditions, BooleanKind.And);
@@ -37,7 +37,11 @@ public static partial class Sql
     public static Condition NotExists<T>(Query<T> query) => Exists(query).Not();
 
     /// <summary>Tests that the query has no duplicate rows consisting entirely of non-NULL values.</summary>
-    public static Condition Unique<T>(Query<T> query) => NotUnique(query).Not();
+    public static Condition Unique<T>(Query<T> query)
+    {
+        var built=NotUnique(query).Not();
+        return new(built.Node,built.Captured) { UniqueSource=query.Node, NegatedCondition=built.NegatedCondition };
+    }
 
     /// <summary>Tests for a repeated all-non-NULL row, comparing every column of the supplied query.</summary>
     public static Condition NotUnique<T>(Query<T> query)

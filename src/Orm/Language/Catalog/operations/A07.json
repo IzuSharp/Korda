@@ -3975,6 +3975,1354 @@
       "Fixtures": [
         "ATOM-A07"
       ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.getcaseelse",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.GetCaseElse",
+      "Renderer": "Korda.Orm.CaseModel.GetCaseElse",
+      "AvailabilityId": "model.a07.casemodel.getcaseelse",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.CaseSearched.$else, org.jooq.impl.QOM.CaseSimple.$else, org.jooq.impl.QOM.Decode.$else",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetCaseElse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.getcasevalue",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.GetCaseValue",
+      "Renderer": "Korda.Orm.CaseModel.GetCaseValue",
+      "AvailabilityId": "model.a07.casemodel.getcasevalue",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.CaseSimple.$value, org.jooq.impl.QOM.Decode.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetCaseValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.getifcondition",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.GetIfCondition",
+      "Renderer": "Korda.Orm.CaseModel.GetIfCondition",
+      "AvailabilityId": "model.a07.casemodel.getifcondition",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Iif.$condition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetIfCondition",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.getiffalse",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.GetIfFalse",
+      "Renderer": "Korda.Orm.CaseModel.GetIfFalse",
+      "AvailabilityId": "model.a07.casemodel.getiffalse",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Iif.$ifFalse, org.jooq.impl.QOM.Nvl2.$ifIfNull",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetIfFalse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.getiftrue",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.GetIfTrue",
+      "Renderer": "Korda.Orm.CaseModel.GetIfTrue",
+      "AvailabilityId": "model.a07.casemodel.getiftrue",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Iif.$ifTrue, org.jooq.impl.QOM.Nvl2.$ifNotNull",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetIfTrue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.getnvl2value",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.GetNvl2Value",
+      "Renderer": "Korda.Orm.CaseModel.GetNvl2Value",
+      "AvailabilityId": "model.a07.casemodel.getnvl2value",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Nvl2.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetNvl2Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.getsearchedbranches",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.GetSearchedBranches",
+      "Renderer": "Korda.Orm.CaseModel.GetSearchedBranches",
+      "AvailabilityId": "model.a07.casemodel.getsearchedbranches",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.CaseSearched.$when",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetSearchedBranches",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlModelPair`2<Korda.Orm.Condition,Korda.Orm.SqlFieldOperand>>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.getvaluebranches",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.GetValueBranches",
+      "Renderer": "Korda.Orm.CaseModel.GetValueBranches",
+      "AvailabilityId": "model.a07.casemodel.getvaluebranches",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.CaseSimple.$when, org.jooq.impl.QOM.Decode.$when",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetValueBranches",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlModelPair`2<Korda.Orm.SqlFieldOperand,Korda.Orm.SqlFieldOperand>>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.withcaseelse",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression",
+        "fallback"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.WithCaseElse",
+      "Renderer": "Korda.Orm.CaseModel.WithCaseElse",
+      "AvailabilityId": "model.a07.casemodel.withcaseelse",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.CaseSearched.$else, org.jooq.impl.QOM.CaseSimple.$else, org.jooq.impl.QOM.Decode.$else",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithCaseElse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fallback",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.withcasevalue",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression",
+        "value"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.WithCaseValue",
+      "Renderer": "Korda.Orm.CaseModel.WithCaseValue",
+      "AvailabilityId": "model.a07.casemodel.withcasevalue",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.CaseSimple.$value, org.jooq.impl.QOM.Decode.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithCaseValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.withsearchedbranches",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression",
+        "branches"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.WithSearchedBranches",
+      "Renderer": "Korda.Orm.CaseModel.WithSearchedBranches",
+      "AvailabilityId": "model.a07.casemodel.withsearchedbranches",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.CaseSearched.$when",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithSearchedBranches",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "branches",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlModelPair`2<Korda.Orm.Condition,Korda.Orm.SqlFieldOperand>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.casemodel.withvaluebranches",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression",
+        "branches"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.CaseModel.WithValueBranches",
+      "Renderer": "Korda.Orm.CaseModel.WithValueBranches",
+      "AvailabilityId": "model.a07.casemodel.withvaluebranches",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.CaseSimple.$when, org.jooq.impl.QOM.Decode.$when",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithValueBranches",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "branches",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlModelPair`2<Korda.Orm.SqlFieldOperand,Korda.Orm.SqlFieldOperand>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.fieldoperations.decode.fields",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "value",
+        "search",
+        "result",
+        "more"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.Decode",
+      "Renderer": "Korda.Orm.FieldOperations.Decode",
+      "AvailabilityId": "model.a07.fieldoperations.decode.fields",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Field.decode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Decode",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "DecodeReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.fieldoperations.decode.raw",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "value",
+        "search",
+        "result",
+        "more"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.FieldOperations.Decode",
+      "Renderer": "Korda.Orm.FieldOperations.Decode",
+      "AvailabilityId": "model.a07.fieldoperations.decode.raw",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.Field.decode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Decode",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "System.Object[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "DecodeReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "System.Object[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.nullfunctionmodel.getnullfunctionvalue",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.NullFunctionModel.GetNullFunctionValue",
+      "Renderer": "Korda.Orm.NullFunctionModel.GetNullFunctionValue",
+      "AvailabilityId": "model.a07.nullfunctionmodel.getnullfunctionvalue",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Nullif.$value, org.jooq.impl.QOM.Nvl.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "GetNullFunctionValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.nullfunctionmodel.getnullifother",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.NullFunctionModel.GetNullIfOther",
+      "Renderer": "Korda.Orm.NullFunctionModel.GetNullIfOther",
+      "AvailabilityId": "model.a07.nullfunctionmodel.getnullifother",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Nullif.$other",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "GetNullIfOther",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.nullfunctionmodel.getnvldefault",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.NullFunctionModel.GetNvlDefault",
+      "Renderer": "Korda.Orm.NullFunctionModel.GetNvlDefault",
+      "AvailabilityId": "model.a07.nullfunctionmodel.getnvldefault",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Nvl.$defaultValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "GetNvlDefault",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.nullfunctionmodel.withnullfunctionvalue",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression",
+        "value"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.NullFunctionModel.WithNullFunctionValue",
+      "Renderer": "Korda.Orm.NullFunctionModel.WithNullFunctionValue",
+      "AvailabilityId": "model.a07.nullfunctionmodel.withnullfunctionvalue",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Nullif.$value, org.jooq.impl.QOM.Nvl.$value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "WithNullFunctionValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.nullfunctionmodel.withnullifother",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression",
+        "other"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.NullFunctionModel.WithNullIfOther",
+      "Renderer": "Korda.Orm.NullFunctionModel.WithNullIfOther",
+      "AvailabilityId": "model.a07.nullfunctionmodel.withnullifother",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Nullif.$other",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "WithNullIfOther",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.nullfunctionmodel.withnvldefault",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "expression",
+        "other"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.NullFunctionModel.WithNvlDefault",
+      "Renderer": "Korda.Orm.NullFunctionModel.WithNvlDefault",
+      "AvailabilityId": "model.a07.nullfunctionmodel.withnvldefault",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Nvl.$defaultValue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "WithNvlDefault",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.sql.decode.fields",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "value",
+        "search",
+        "result",
+        "more"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.Sql.Decode",
+      "Renderer": "Korda.Orm.Sql.Decode",
+      "AvailabilityId": "model.a07.sql.decode.fields",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.DSL.decode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Decode",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DecodeReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.sql.decode.raw",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "value",
+        "search",
+        "result",
+        "more"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.Sql.Decode",
+      "Renderer": "Korda.Orm.Sql.Decode",
+      "AvailabilityId": "model.a07.sql.decode.raw",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.DSL.decode",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Decode",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "System.Object[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DecodeReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "System.Object[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.sql.firstnonnull.fields",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "first",
+        "remaining"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.Sql.FirstNonNull",
+      "Renderer": "Korda.Orm.Sql.FirstNonNull",
+      "AvailabilityId": "model.a07.sql.firstnonnull.fields",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.DSL.coalesce",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "FirstNonNull",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remaining",
+              "Type": "Korda.Orm.Field`1<!!0>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a07.sql.firstnonnull.values",
+      "FamilyId": "A07",
+      "NodeKind": "Case",
+      "OrderedChildRoles": [
+        "first",
+        "remaining"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "NullRule": "Preserve ordered branches, duplicate matches, NULL-safe DECODE matching and the difference between omitted ELSE and explicit SQL NULL.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.Sql.FirstNonNull",
+      "Renderer": "Korda.Orm.Sql.FirstNonNull",
+      "AvailabilityId": "model.a07.sql.firstnonnull.values",
+      "ValidatorIds": [
+        "model.a07.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.DSL.coalesce",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "FirstNonNull",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remaining",
+              "Type": "!!0[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
     }
   ],
   "Signatures": [
@@ -5848,8 +7196,83 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "<Z> Field<Z> decode(Field<T> search, Field<Z> result, Field<?>... more)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.fieldoperations.decode.fields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Decode",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "DecodeReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -5927,8 +7350,83 @@
       "DeclaringType": "org.jooq.Field",
       "File": "jOOQ/src/main/java/org/jooq/Field.java",
       "Signature": "<Z> Field<Z> decode(T search, Z result, Object... more)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.fieldoperations.decode.raw",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "Decode",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "System.Object[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.FieldOperations",
+          "MethodName": "DecodeReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "System.Object[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6872,8 +8370,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> coalesce(Field<T> field, Field<?>... fields)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.sql.firstnonnull.fields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "FirstNonNull",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remaining",
+              "Type": "Korda.Orm.Field`1<!!0>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6881,8 +8403,32 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> coalesce(T value, T... values)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.sql.firstnonnull.values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "FirstNonNull",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "remaining",
+              "Type": "!!0[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6890,8 +8436,83 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<Z, T> Field<Z> decode(Field<T> value, Field<T> search, Field<Z> result, Field<?>... more)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.sql.decode.fields",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Decode",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DecodeReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -6917,8 +8538,83 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<Z, T> Field<Z> decode(T value, T search, Z result, Object... more)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.sql.decode.raw",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Decode",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "System.Object[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "DecodeReference",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "search",
+              "Type": "!!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "result",
+              "Type": "!!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "more",
+              "Type": "System.Object[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!1>"
+        }
+      ],
       "Disposition": "required-planned"
     },
     {
@@ -8711,8 +10407,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CaseSearched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $else()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getcaseelse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetCaseElse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8721,8 +10434,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CaseSearched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CaseSearched<T> $else(Field<T> else_)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.withcaseelse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithCaseElse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fallback",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8731,8 +10468,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CaseSearched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Tuple2<Condition, Field<T>>> $when()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getsearchedbranches",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetSearchedBranches",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlModelPair`2<Korda.Orm.Condition,Korda.Orm.SqlFieldOperand>>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8741,8 +10495,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CaseSearched",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CaseSearched<T> $when(UnmodifiableList<? extends Tuple2<Condition, Field<T>>> when)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.withsearchedbranches",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithSearchedBranches",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "branches",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlModelPair`2<Korda.Orm.Condition,Korda.Orm.SqlFieldOperand>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8751,8 +10529,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CaseSimple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $else()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getcaseelse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetCaseElse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8761,8 +10556,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CaseSimple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CaseSimple<V, T> $else(Field<T> else_)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.withcaseelse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithCaseElse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fallback",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8771,8 +10590,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CaseSimple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CaseSimple<V, T> $value(Field<V> value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.withcasevalue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithCaseValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8781,8 +10624,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CaseSimple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<V> $value()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getcasevalue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetCaseValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8791,8 +10651,25 @@
       "DeclaringType": "org.jooq.impl.QOM.CaseSimple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Tuple2<Field<V>, Field<T>>> $when()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getvaluebranches",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetValueBranches",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlModelPair`2<Korda.Orm.SqlFieldOperand,Korda.Orm.SqlFieldOperand>>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8801,8 +10678,32 @@
       "DeclaringType": "org.jooq.impl.QOM.CaseSimple",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "CaseSimple<V, T> $when(UnmodifiableList<? extends Tuple2<Field<V>, Field<T>>> when)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.withvaluebranches",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithValueBranches",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "branches",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlModelPair`2<Korda.Orm.SqlFieldOperand,Korda.Orm.SqlFieldOperand>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8811,8 +10712,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Decode",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $else()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getcaseelse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetCaseElse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8821,8 +10739,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Decode",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Decode<V, T> $else(Field<T> else_)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.withcaseelse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithCaseElse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fallback",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8831,8 +10773,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Decode",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Decode<V, T> $value(Field<V> value)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.withcasevalue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithCaseValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8841,8 +10807,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Decode",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<V> $value()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getcasevalue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetCaseValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8851,8 +10834,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Decode",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Decode<V, T> $when(UnmodifiableList<? extends Tuple2<Field<V>, Field<T>>> when)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.withvaluebranches",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "WithValueBranches",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "branches",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlModelPair`2<Korda.Orm.SqlFieldOperand,Korda.Orm.SqlFieldOperand>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8861,8 +10868,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Decode",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<? extends Tuple2<Field<V>, Field<T>>> $when()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getvaluebranches",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetValueBranches",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlModelPair`2<Korda.Orm.SqlFieldOperand,Korda.Orm.SqlFieldOperand>>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8871,8 +10895,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Iif",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Condition $condition()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getifcondition",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetIfCondition",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8881,8 +10922,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Iif",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $ifFalse()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getiffalse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetIfFalse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8891,8 +10949,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Iif",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $ifTrue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getiftrue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetIfTrue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8901,8 +10976,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Nullif",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Nullif<T> $other(Field<T> newOther)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.nullfunctionmodel.withnullifother",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "WithNullIfOther",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8911,8 +11010,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Nullif",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $other()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.nullfunctionmodel.getnullifother",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "GetNullIfOther",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8921,8 +11037,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Nullif",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $value()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.nullfunctionmodel.getnullfunctionvalue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "GetNullFunctionValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8931,8 +11064,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Nullif",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Nullif<T> $value(Field<T> newValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.nullfunctionmodel.withnullfunctionvalue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "WithNullFunctionValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8941,8 +11098,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Nvl",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Nvl<T> $defaultValue(Field<T> newDefaultValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.nullfunctionmodel.withnvldefault",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "WithNvlDefault",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8951,8 +11132,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Nvl",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $defaultValue()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.nullfunctionmodel.getnvldefault",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "GetNvlDefault",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8961,8 +11159,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Nvl",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $value()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.nullfunctionmodel.getnullfunctionvalue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "GetNullFunctionValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8971,8 +11186,32 @@
       "DeclaringType": "org.jooq.impl.QOM.Nvl",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Nvl<T> $value(Field<T> newValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.nullfunctionmodel.withnullfunctionvalue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.NullFunctionModel",
+          "MethodName": "WithNullFunctionValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8981,8 +11220,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Nvl2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $ifIfNull()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getiffalse",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetIfFalse",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -8991,8 +11247,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Nvl2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<T> $ifNotNull()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getiftrue",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetIfTrue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -9001,8 +11274,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Nvl2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Field<?> $value()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a07.casemodel.getnvl2value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CaseModel",
+          "MethodName": "GetNvl2Value",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "expression",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
       "Disposition": "required-planned",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }

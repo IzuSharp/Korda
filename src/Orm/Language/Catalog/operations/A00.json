@@ -1,7 +1,556 @@
 {
   "FormatVersion": 1,
   "FamilyId": "A00",
-  "Operations": [],
+  "Operations": [
+    {
+      "OperationId": "model.a00.sqlmodellist.collect",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [
+        "collector"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelList`1.Collect",
+      "Renderer": "Korda.Orm.SqlModelList`1.Collect",
+      "AvailabilityId": "model.a00.sqlmodellist.collect",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableList.$collect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "Collect",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "collector",
+              "Type": "System.Func`2<System.Collections.Generic.IReadOnlyList`1<!0>,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.concat",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [
+        "parts"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelList`1.Concat",
+      "Renderer": "Korda.Orm.SqlModelList`1.Concat",
+      "AvailabilityId": "model.a00.sqlmodellist.concat",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableList.$concat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "Concat",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "parts",
+              "Type": "System.Collections.Generic.IEnumerable`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.first",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelList`1.get_First",
+      "Renderer": "Korda.Orm.SqlModelList`1.get_First",
+      "AvailabilityId": "model.a00.sqlmodellist.first",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableList.$first",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "get_First",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "!0"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.last",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelList`1.get_Last",
+      "Renderer": "Korda.Orm.SqlModelList`1.get_Last",
+      "AvailabilityId": "model.a00.sqlmodellist.last",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableList.$last",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "get_Last",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "!0"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.remove",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [
+        "position"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelList`1.Remove",
+      "Renderer": "Korda.Orm.SqlModelList`1.Remove",
+      "AvailabilityId": "model.a00.sqlmodellist.remove",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableList.$remove",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "Remove",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "position",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.removefirst",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelList`1.RemoveFirst",
+      "Renderer": "Korda.Orm.SqlModelList`1.RemoveFirst",
+      "AvailabilityId": "model.a00.sqlmodellist.removefirst",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableList.$removeFirst",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "RemoveFirst",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.removelast",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelList`1.RemoveLast",
+      "Renderer": "Korda.Orm.SqlModelList`1.RemoveLast",
+      "AvailabilityId": "model.a00.sqlmodellist.removelast",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableList.$removeLast",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "RemoveLast",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.set",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [
+        "position",
+        "part"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelList`1.Set",
+      "Renderer": "Korda.Orm.SqlModelList`1.Set",
+      "AvailabilityId": "model.a00.sqlmodellist.set",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableList.$set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "Set",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "position",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodellist.setall",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [
+        "position",
+        "parts"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelList`1.SetAll",
+      "Renderer": "Korda.Orm.SqlModelList`1.SetAll",
+      "AvailabilityId": "model.a00.sqlmodellist.setall",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableList.$setAll",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "SetAll",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "position",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "System.Collections.Generic.IEnumerable`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodelmap.tuples",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelMap`2.get_Tuples",
+      "Renderer": "Korda.Orm.SqlModelMap`2.get_Tuples",
+      "AvailabilityId": "model.a00.sqlmodelmap.tuples",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.UnmodifiableMap.$tuples",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelMap`2",
+          "MethodName": "get_Tuples",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlModelPair`2<!0,!1>>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodelpair.first",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelPair`2.get_First",
+      "Renderer": "Korda.Orm.SqlModelPair`2.get_First",
+      "AvailabilityId": "model.a00.sqlmodelpair.first",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Tuple2.$1",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelPair`2",
+          "MethodName": "get_First",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "!0"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodelpair.second",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelPair`2.get_Second",
+      "Renderer": "Korda.Orm.SqlModelPair`2.get_Second",
+      "AvailabilityId": "model.a00.sqlmodelpair.second",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Tuple2.$2",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelPair`2",
+          "MethodName": "get_Second",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "!1"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodelpair.withfirst",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [
+        "first"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelPair`2.WithFirst",
+      "Renderer": "Korda.Orm.SqlModelPair`2.WithFirst",
+      "AvailabilityId": "model.a00.sqlmodelpair.withfirst",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Tuple2.$1",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelPair`2",
+          "MethodName": "WithFirst",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelPair`2<!0,!1>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    },
+    {
+      "OperationId": "model.a00.sqlmodelpair.withsecond",
+      "FamilyId": "A00",
+      "NodeKind": "ImmutableArray",
+      "OrderedChildRoles": [
+        "second"
+      ],
+      "BuilderTransition": "Return frozen model metadata or an immutable typed replacement.",
+      "TypeRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "NullRule": "Preserve collection order and duplicate entries, copy incoming lists, and replace the specified list position or tuple part.",
+      "ConversionRule": "Check the exact receiving carrier and keep the effective SQL conversion.",
+      "ScopeRule": "Preserve relation, query and parameter identities of surviving operands.",
+      "ResultShapeRule": "Keep physical projection and SQL NULL semantics for a compatible result carrier.",
+      "SemanticConstructor": "Korda.Orm.SqlModelPair`2.WithSecond",
+      "Renderer": "Korda.Orm.SqlModelPair`2.WithSecond",
+      "AvailabilityId": "model.a00.sqlmodelpair.withsecond",
+      "ValidatorIds": [
+        "model.a00.operands"
+      ],
+      "ValuePolicy": "Snapshot new data once; keep only the original captures used by unchanged children.",
+      "Upstream": "org.jooq.impl.QOM.Tuple2.$2",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelPair`2",
+          "MethodName": "WithSecond",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "second",
+              "Type": "!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelPair`2<!0,!1>"
+        }
+      ],
+      "Fixtures": [
+        "AtomModels"
+      ]
+    }
+  ],
   "Signatures": [
     {
       "Id": "org.jooq.QueryPartInternal.accept.2962891d3cad12c55ce5eb41",
@@ -88,8 +637,17 @@
       "DeclaringType": "org.jooq.impl.QOM.Tuple2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q1 $1()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodelpair.first",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelPair`2",
+          "MethodName": "get_First",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "!0"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -98,8 +656,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Tuple2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Tuple2<Q1, Q2> $1(Q1 newPart1)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodelpair.withfirst",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelPair`2",
+          "MethodName": "WithFirst",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "first",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelPair`2<!0,!1>"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -108,8 +683,25 @@
       "DeclaringType": "org.jooq.impl.QOM.Tuple2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Tuple2<Q1, Q2> $2(Q2 newPart2)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodelpair.withsecond",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelPair`2",
+          "MethodName": "WithSecond",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "second",
+              "Type": "!1",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelPair`2<!0,!1>"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -118,8 +710,17 @@
       "DeclaringType": "org.jooq.impl.QOM.Tuple2",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q2 $2()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodelpair.second",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelPair`2",
+          "MethodName": "get_Second",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "!1"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1078,8 +1679,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UnmodifiableList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "<R> R $collect(Collector<Q, ?, R> collector)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodellist.collect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "Collect",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "collector",
+              "Type": "System.Func`2<System.Collections.Generic.IReadOnlyList`1<!0>,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "!!0"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1088,8 +1706,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UnmodifiableList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Q> $concat(Collection<? extends Q> other)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodellist.concat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "Concat",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "parts",
+              "Type": "System.Collections.Generic.IEnumerable`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1098,8 +1733,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UnmodifiableList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q $first()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodellist.first",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "get_First",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "!0"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1108,8 +1752,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UnmodifiableList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "Q $last()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodellist.last",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "get_Last",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "!0"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1118,8 +1771,25 @@
       "DeclaringType": "org.jooq.impl.QOM.UnmodifiableList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Q> $remove(int position)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodellist.remove",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "Remove",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "position",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1128,8 +1798,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UnmodifiableList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Q> $removeFirst()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodellist.removefirst",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "RemoveFirst",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1138,8 +1817,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UnmodifiableList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Q> $removeLast()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodellist.removelast",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "RemoveLast",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1148,8 +1836,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UnmodifiableList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Q> $set(int position, Q newValue)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodellist.set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "Set",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "position",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "!0",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1158,8 +1870,32 @@
       "DeclaringType": "org.jooq.impl.QOM.UnmodifiableList",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Q> $setAll(int position, Collection<? extends Q> newValues)",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodellist.setall",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelList`1",
+          "MethodName": "SetAll",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "position",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "parts",
+              "Type": "System.Collections.Generic.IEnumerable`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlModelList`1<!0>"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
@@ -1168,8 +1904,17 @@
       "DeclaringType": "org.jooq.impl.QOM.UnmodifiableMap",
       "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
       "Signature": "UnmodifiableList<Tuple2<K, V>> $tuples()",
-      "OperationId": null,
-      "CSharpMethods": [],
+      "OperationId": "model.a00.sqlmodelmap.tuples",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlModelMap`2",
+          "MethodName": "get_Tuples",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlModelPair`2<!0,!1>>"
+        }
+      ],
       "Disposition": "non-language",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
