@@ -18,6 +18,8 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
 {
     public void ValidateType(SqlTypeDescriptor type)
     {
+        if (id == "interval-day-second" && type.Id.Value == id && type.Facets.Precision > 6)
+            throw new KordaOrmException("KORM-DIALECT-001", id, "The elapsed interval exceeds the server's microsecond precision.");
         if (type.Id.Value != id || type.Facets.ElementType is not null || type.Facets.Domain is not null ||
             type.Facets.Length is not null && id is not ("text" or "binary") ||
             type.Facets.Precision is not null && (id switch
@@ -129,6 +131,6 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
     private static T ReadNull(SqlTypeDescriptor type, int? ordinal) => type.Nullability != SqlNullability.NonNull && default(T) is null
         ? default! : throw new KordaOrmException("KORM-MAP-003", "Read", "A required result was NULL.") { ColumnOrdinal = ordinal };
 
-    private static KordaOrmException ConversionError(int? ordinal, Exception inner) =>
-        new("KORM-TYPE-005", "Read", "A MySQL result cannot be represented exactly by the declared type.", inner) { ColumnOrdinal = ordinal };
+    private KordaOrmException ConversionError(int? ordinal, Exception inner) =>
+        new(id == "interval-day-second" ? "KORM-MAP-002" : "KORM-TYPE-005", "Read", "A MySQL result cannot be represented exactly by the declared type.", inner) { ColumnOrdinal = ordinal };
 }

@@ -486,7 +486,7 @@
   "orm-rawsql-native-mariadb": {
     "checks": ["orm.rawsql.mariadb.native"],
     "tests": ["tests/Orm/RawSql/Native/MariaDb/"],
-    "shared_tests": ["tests/Orm/RawSql/Native/MySqlFamily/NetworkChecks.cs"],
+    "shared_tests": ["tests/Orm/RawSql/Native/MySqlFamily/NetworkChecks.cs", "tests/Orm/RawSql/Native/MySqlFamily/WireCases.cs"],
     "depends": ["orm-rawsql", "orm-mysql-driver", "orm-mariadb-dialect"]
   },
   "orm-integration-mariadb": {
