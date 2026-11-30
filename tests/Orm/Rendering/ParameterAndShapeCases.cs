@@ -144,18 +144,12 @@ internal static class ParameterAndShapeCases
         var first = Sql.Param("first", SqlTypes.Timestamp);
         var second = Sql.Param("second", SqlTypes.Timestamp);
         var elapsed = Sql.Select(Sql.TimestampDiff(Sql.Value(first), Sql.Value(second)).As("delta"));
-        var reverse = Sql.Select(Sql.TimestampDiff(Sql.Value(second), Sql.Value(first)).As("delta"));
         foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.Sqlite, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
             var profile = RenderProfiles.For(family);
-            var forward = SqlRenderer.Render(elapsed, profile);
-            var backward = SqlRenderer.Render(reverse, profile);
-            bool swapped = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
-            Expect(forward.Parameters.Select(p => p.Slot).SequenceEqual(swapped ? [second.Id, first.Id] : [first.Id, second.Id]) &&
-                backward.Parameters.Select(p => p.Slot).SequenceEqual(swapped ? [first.Id, second.Id] : [second.Id, first.Id]) &&
-                forward.Result.Columns is [{ Type.Id.Value: "interval-day-second", Type.Facets.Precision: 6 }],
-                "Physical interval endpoint order and result precision: " + family);
-
+            // The pinned physical profiles expose the literal grammar but still lack
+            // the driver codec for a timestamp-difference result.
+            Reject("KORM-DIALECT-001", () => SqlRenderer.Render(elapsed, profile));
             var plus = SqlRenderer.Render(Sql.Select(Sql.Literal(TimeSpan.FromTicks(10), SqlTypes.DayToSecond)), profile);
             var minus = SqlRenderer.Render(Sql.Select(Sql.Literal(TimeSpan.FromTicks(-10), SqlTypes.DayToSecond)), profile);
             Expect(plus.Id != minus.Id, "One-microsecond duration sign");
