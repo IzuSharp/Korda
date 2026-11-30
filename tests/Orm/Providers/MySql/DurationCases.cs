@@ -30,10 +30,12 @@ internal static class DurationCases
             ? "mysql.interval-day-second.micros.v1" : "mariadb.interval-day-second.micros.v1";
         var type = SqlTypes.DayToSecond;
         var nullable = SqlTypes.NullableDayToSecond;
+        var read = services.BindReader<TimeSpan>(type.Descriptor, codecId);
+        var readNullable = services.BindReader<TimeSpan?>(nullable.Descriptor, codecId);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             SELECT CAST(@delta AS SIGNED), CAST(@absent AS SIGNED), CAST(0 AS SIGNED),
-                CAST(9223372036854775807 AS SIGNED), CAST(-9223372036854775808 AS SIGNED), '1000'
+                CAST(9223372036854775807 AS SIGNED), CAST(-9223372036854775808 AS SIGNED), '1000', CAST(@positive AS SIGNED)
             """;
         var elapsed = TimeSpan.FromDays(-2) + TimeSpan.FromMicroseconds(-1);
         var arg = new ParameterOccurrence(new(1), -1, 0, "delta", type.Descriptor);
@@ -45,7 +47,8 @@ internal static class DurationCases
         command.Parameters.Add(services.Parameters.Create(command, nullable, (TimeSpan?)null, absent));
         var positive = TimeSpan.FromTicks(10);
         var writer = services.PrepareWriter(type);
-        writer.Validate(ParameterCapture.Capture(type, positive), arg);
+        var positiveUse = new ParameterOccurrence(new(3), -1, 2, "positive", type.Descriptor);
+        writer.Add(command, ParameterCapture.Capture(type, positive), positiveUse);
         ScalarTests.Reject("KORM-BIND-005", () => services.ValidateValue(type, positive.Add(TimeSpan.FromTicks(1)), arg));
         var unsupported = SqlTypes.Define<TimeSpan>(type.Descriptor with { Facets = new(Precision: 7) });
         ScalarTests.Reject("KORM-DIALECT-001", () => services.BindReader<TimeSpan>(unsupported.Descriptor, codecId));
@@ -57,12 +60,14 @@ internal static class DurationCases
         var result = new ResultColumn(0, "delta", type.Descriptor, codecId);
         services.ValidateResult(result, member);
         services.ValidateReaderColumn(reader, 0, result, member);
-        var read = services.BindReader<TimeSpan>(type.Descriptor, codecId);
-        var readNullable = services.BindReader<TimeSpan?>(nullable.Descriptor, codecId);
-        if (read(reader, 0) != elapsed || readNullable(reader, 1) is not null || read(reader, 2) != TimeSpan.Zero)
+        if (read(reader, 0) != elapsed || readNullable(reader, 1) is not null ||
+            read(reader, 2) != TimeSpan.Zero || read(reader, 6) != positive)
             throw new InvalidOperationException("Signed duration, zero or NULL changed in transport.");
         ScalarTests.Reject("KORM-MAP-002", () => read(reader, 3));
         ScalarTests.Reject("KORM-MAP-002", () => read(reader, 4));
+        var milliseconds = type.Descriptor with { Facets = new(Precision: 3) };
+        var readMillis = services.BindReader<TimeSpan>(milliseconds, codecId);
+        ScalarTests.Reject("KORM-MAP-002", () => readMillis(reader, 6));
         ScalarTests.Reject("KORM-MAP-002", () => services.ValidateReaderColumn(reader, 5, result, member));
     }
 }
