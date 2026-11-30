@@ -81,7 +81,15 @@ try
     cmd.CommandText = "INSERT INTO korda_driver_parent VALUES (1,1)";
     await cmd.ExecuteNonQueryAsync();
     var reader = new MySqlCatalogReader();
-    var snapshot = await reader.ReadAsync(db,new(profile,[new("*",db.Database,"korda_driver_*")],[],new("Demo.Rows",true,true),[],UnresolvedTypePolicy.Record));
+    var catalogOptions = new SchemaReadOptions(profile,[new("*",db.Database,"korda_driver_*")],[],
+        new("Demo.Rows",true,true),[],UnresolvedTypePolicy.Record);
+    var snapshot = await reader.ReadAsync(db,catalogOptions);
+    try
+    {
+        await reader.ReadAsync(db,catalogOptions with { UnresolvedTypes = UnresolvedTypePolicy.Error });
+        throw new Exception("Expected an unresolved MySQL enum to require an explicit codec.");
+    }
+    catch (SchemaValidationException error) when (error.Diagnostics.Any(d => d.Code == "ORMSCHEMA007")) { }
     var table = snapshot.Relations.Single(t => t.Name.Name == "korda_driver_values");
     var byName = table.Columns.ToDictionary(c => c.Name);
     Check(table.ForeignKeys.Single().SourceColumns.SequenceEqual(new[]{byName["a"].Id,byName["b"].Id}),"foreign key order");
