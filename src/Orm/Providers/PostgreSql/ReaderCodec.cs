@@ -1,0 +1,123 @@
+using System.Data;
+using System.Data.Common;
+using Korda.Orm.Execution;
+using Npgsql;
+using NpgsqlTypes;
+
+namespace Korda.Orm.PostgreSql;
+
+internal interface IPgColumnReader
+{
+    void CheckWire(DbDataReader reader, int ordinal);
+}
+
+// Npgsql 11.0.0 (4d174200), NpgsqlParameter<T>.TypedValue and NpgsqlDataReader.GetFieldValue<T>.
+// The explicitly closed wire type is shared by ordinary and native batch commands.
+internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[] storageNames,
+    Func<T, TStore> encode, Func<TStore, T> decode, SqlTypeId? element = null,
+    Func<DbDataReader,int,TStore>? read = null)
+    : IPgColumnReader, IProviderReadCodec<T>, IProviderWriteCodec<T>, IProviderOutputCodec<T>
+{
+    public void ValidateType(SqlTypeDescriptor type)
+    {
+        if (type.Id.Value != id || type.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(T)) ||
+            type.Facets.ElementType != element || type.Facets.Length.HasValue && id is not ("text" or "binary") ||
+            id == "timetz" && (type.Facets.Precision ?? 6) > 6 ||
+            id == "decimal" && type.Facets.Precision is < 1 or > 28 ||
+            id is "timestamp" or "timestamptz" or "time" or "interval-day-second" && type.Facets.Precision is not (>= 0 and <= 6))
+            throw Diagnostics.Conflict();
+    }
+    void IProviderReadCodec<T>.ValidateType(SqlTypeDescriptor type)
+    {
+        if (type.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(T))) throw ProviderCodecCatalog.MissingRead();
+        ValidateType(type);
+    }
+    public void ValidateValue(SqlType<T> type, T value, ParameterOccurrence occurrence)
+    {
+        if (type.Descriptor != occurrence.Type) throw Diagnostics.Conflict();
+        ParameterCapture.ValidateValue(type.Descriptor, value);
+        if (value is SqlOffsetTime clock && (clock.NanosecondsOfDay % 1000 != 0 || clock.OffsetSeconds is <= -57_600 or >= 57_600))
+            throw Diagnostics.Facet();
+        if (value is string text && text.Contains('\0') ||
+            value is DateOnly date && (date == DateOnly.MaxValue || date == DateOnly.MinValue) ||
+            value is DateTime stamp && (stamp == DateTime.MinValue || stamp == DateTime.MaxValue))
+            throw Diagnostics.Facet();
+    }
+    public DbParameter Create(in ParameterTarget target, SqlType<T> type, T value, ParameterOccurrence occurrence)
+    {
+        ParameterConstraintValidator.Validate(type, value, occurrence);
+        ValidateType(type.Descriptor);
+        ValidateValue(type, value, occurrence);
+        var parameter = new NpgsqlParameter<TStore>();
+        Initialize(parameter, target, type, occurrence, ParameterDirection.Input);
+        parameter.TypedValue = value is null ? default : encode(value);
+        return parameter;
+    }
+    private void Initialize(NpgsqlParameter parameter, in ParameterTarget target, SqlType<T> type, ParameterOccurrence occurrence, ParameterDirection direction)
+    {
+        if (target.Parameters is not NpgsqlParameterCollection) throw OrmSession.Incompatible();
+        parameter.ParameterName = occurrence.Name;
+        parameter.Direction = direction;
+        parameter.NpgsqlDbType = id == "text" && type.Descriptor.Facets.Length.HasValue ? NpgsqlDbType.Varchar : dbType;
+        parameter.Precision = (byte)(type.Descriptor.Facets.Precision ?? 0);
+        parameter.Scale = (byte)(type.Descriptor.Facets.Scale ?? 0);
+    }
+    public void ValidateDirection(SqlType<T> type, ParameterDirection direction)
+    {
+        ValidateType(type.Descriptor);
+        if (direction is not (ParameterDirection.Output or ParameterDirection.InputOutput)) throw OrmSession.Incompatible();
+    }
+    public DbParameter CreateOutput(in ParameterTarget target, SqlType<T> type, ParameterDirection direction, T input, ParameterOccurrence occurrence)
+    {
+        ValidateDirection(type, direction);
+        // Npgsql assigns the returned field or DBNull through the untyped Value setter.
+        // A non-nullable NpgsqlParameter<TStore> would throw before the required-NULL policy can run.
+        var parameter = new NpgsqlParameter();
+        Initialize(parameter, target, type, occurrence, direction);
+        if (direction == ParameterDirection.InputOutput)
+        {
+            ValidateValue(type, input, occurrence);
+            parameter.Value = input is null ? DBNull.Value : encode(input);
+        }
+        return parameter;
+    }
+    public T ReadOutput(DbParameter parameter, SqlType<T> type)
+    {
+        if (parameter.Value is null or DBNull) return Null(type.Descriptor);
+        if (parameter.Value is not TStore stored) throw ProviderCodecCatalog.MissingRead();
+        return ConvertValue(type.Descriptor, stored);
+    }
+    public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member) => CheckWire(reader, ordinal);
+    public void CheckWire(DbDataReader reader, int ordinal)
+    {
+        if (reader is not NpgsqlDataReader pg) throw ProviderCodecCatalog.MissingRead();
+        var wire = pg.GetPostgresType(ordinal);
+        if (wire.Namespace != "pg_catalog" || !storageNames.Contains(wire.InternalName, StringComparer.Ordinal))
+            throw ProviderCodecCatalog.Mismatch(reader.GetName(ordinal), ordinal);
+    }
+    public Func<DbDataReader, int, T> Bind(SqlTypeDescriptor type) => (reader, i) =>
+    {
+        CheckWire(reader, i);
+        if (reader.IsDBNull(i)) return Null(type);
+        try { return ConvertValue(type, read is null ? reader.GetFieldValue<TStore>(i) : read(reader,i)); }
+        catch (Exception error) when (error is InvalidCastException or OverflowException or FormatException)
+        { throw Conversion(error); }
+    };
+    private T ConvertValue(SqlTypeDescriptor type, TStore value)
+    {
+        try
+        {
+            var result = decode(value);
+            ParameterCapture.ValidateValue(type, result);
+            if (result is DateOnly date && (date == DateOnly.MinValue || date == DateOnly.MaxValue) ||
+                result is DateTime stamp && (stamp == DateTime.MinValue || stamp == DateTime.MaxValue))
+                throw new OverflowException();
+            return result;
+        }
+        catch (Exception error) when (error is FormatException or OverflowException or ArgumentException or KordaOrmException)
+        { throw Conversion(error); }
+    }
+    private static T Null(SqlTypeDescriptor type) => type.Nullability == SqlNullability.NonNull || default(T) is not null
+        ? throw new KordaOrmException("KORM-MAP-003", "Read", "SQL NULL cannot populate the required column.") : default!;
+    private KordaOrmException Conversion(Exception error) => new("KORM-TYPE-005", "Read", $"Invalid PostgreSQL {id} value.", error);
+}
