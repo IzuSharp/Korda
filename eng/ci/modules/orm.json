@@ -225,7 +225,8 @@
   },
   "orm-mysql-driver": {
     "sources": ["src/Orm/Providers/MySql/"],
-    "tests": ["tests/Orm/Providers/MySql/"]
+    "tests": ["tests/Orm/Providers/MySql/"],
+    "checks": ["orm.mysql.driver", "orm.mariadb.driver"]
   },
   "orm-advanced-types": {
     "sources": ["src/Orm/AdvancedTypes/"],
@@ -380,10 +381,12 @@
   },
   "orm-mysql-driver-tests": {
     "tests": ["tests/Orm/Providers/MySql/MySql/"],
+    "checks": ["orm.mysql.driver"],
     "depends": ["orm-mysql-driver"]
   },
   "orm-mariadb-driver-tests": {
     "tests": ["tests/Orm/Providers/MySql/MariaDb/"],
+    "checks": ["orm.mariadb.driver"],
     "depends": ["orm-mysql-driver"]
   },
   "orm-batch-native-postgres": {

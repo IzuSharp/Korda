@@ -48,7 +48,8 @@ internal sealed record ServerProfile(SqlProfile Profile, Version ServerVersion, 
         if (options?.TimeoutSeconds is int timeout) command.CommandTimeout = timeout;
         command.CommandText = """
             SELECT VERSION(), @@version_comment, @@session.sql_mode, @@session.character_set_connection,
-                   @@lower_case_table_names, @@session.time_zone, @@session.group_concat_max_len
+                   @@lower_case_table_names, @@session.time_zone, @@session.group_concat_max_len,
+                   @@have_compress, @@session.block_encryption_mode /*M! , @@session.old_passwords */
             """;
         await using var reader = await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
         if (!await reader.ReadAsync(cancellationToken).ConfigureAwait(false)) throw OrmSession.Incompatible();
@@ -74,7 +75,11 @@ internal sealed record ServerProfile(SqlProfile Profile, Version ServerVersion, 
             !reader.GetString(3).Equals("utf8mb4", StringComparison.OrdinalIgnoreCase) || reader.GetString(5) != "+00:00")
             throw OrmSession.Incompatible();
         ulong limit = reader.GetUInt64(6);
-        if (maria) profile = profile with { Settings = profile.Settings.Add("group_concat_max_len", limit.ToString(CultureInfo.InvariantCulture)) };
+        var observed = profile.Settings.Add("have_compress",reader.GetString(7))
+            .Add("block_encryption_mode",reader.GetString(8));
+        if (maria) observed = observed.Add("group_concat_max_len",limit.ToString(CultureInfo.InvariantCulture))
+            .Add("old_passwords",reader.GetInt32(9).ToString(CultureInfo.InvariantCulture));
+        profile = profile with { Settings = observed };
         return new(profile, parsed, limit);
     }
 
