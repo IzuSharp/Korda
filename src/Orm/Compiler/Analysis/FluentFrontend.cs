@@ -104,8 +104,15 @@ internal static class FluentFrontend
         if (profiles.IsEmpty)
             return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
 
-        return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, expression!, projection,
-            planner, profiles, token), null);
+        try
+        {
+            return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, expression!, projection,
+                planner, profiles, token), null);
+        }
+        catch (ScalarValidationException invalid)
+        {
+            return Reject(site, invalid.Origin, "ORMPC008", invalid.Message);
+        }
     }
 
     internal static bool IsApplicationOperation(SemanticModel model, IInvocationOperation operation) =>

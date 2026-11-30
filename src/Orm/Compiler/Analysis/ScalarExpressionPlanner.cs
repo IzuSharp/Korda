@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
@@ -54,8 +55,9 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return new(binding, call, id == "atom.a02.zero" ? 0 : id == "atom.a02.one" ? 1 : 2, null, [], null);
         if (id is "atom.a02.literal" or "atom.a02.value")
             return Leaf(call, binding, parentGroup);
-        if (numeric || id is "scalar.bitAnd" or "scalar.bitOr" or "scalar.bitXor" or "scalar.bitNot")
-            return Composite(call, binding, field, numeric, parentGroup);
+        if (numeric) return Composite(call, binding, field, 2, allowRawRight: true, parentGroup);
+        if (IntegerFieldRecipe.TryGet(binding, out var recipe))
+            return Composite(call, binding, field, recipe.Arity, allowRawRight: false, parentGroup);
         return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
     }
 
@@ -87,9 +89,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
     }
 
     private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol field,
-        bool numeric, int? parentGroup)
+        int arity, bool allowRawRight, int? parentGroup)
     {
-        int arity = binding.OperationId == "scalar.bitNot" ? 1 : 2;
         if (call.Arguments.Length != arity || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
             return Reject(call, "ORMPC012", "Unexpected scalar operation inputs.");
         int id = nextGroup++;
@@ -100,7 +101,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
-            if (numeric && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_Int32)
+            if (allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_Int32)
             {
                 raw = true;
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
