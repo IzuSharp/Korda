@@ -30,6 +30,18 @@ internal static class Program
             session: OrmSession.Borrow(Read(connection, "connection"), SqliteProfile.Create(Read(limit, "profile")), Read(services, "services")),
             query: Sql.Select(field: Sql.Value(value: checked((int)Read(input, "value")), type: SqlTypes.Int32)));
 
+    private static int Cardinality(int endpoint, SqliteConnection connection, SqliteServices services, int limit, long input) =>
+        endpoint switch
+        {
+            0 => Sql.Select(Sql.Value(checked((int)Read(input, "value")), SqlTypes.Int32))
+                .FirstOrDefault(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services)),
+            1 => Sql.Select(Sql.Value(checked((int)Read(input, "value")), SqlTypes.Int32))
+                .Single(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services)),
+            2 => Sql.Select(Sql.Value(checked((int)Read(input, "value")), SqlTypes.Int32))
+                .SingleOrDefault(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services)),
+            _ => throw new ArgumentOutOfRangeException(nameof(endpoint))
+        };
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -74,6 +86,19 @@ internal static class Program
                 Read(connection, "connection"), SqliteProfile.Create(limit), services));
             if (one != 1 || string.Join(",", Events) != "connection")
                 throw new InvalidOperationException("The positional static terminal changed its inputs.");
+            for (int endpoint = 0; endpoint < 3; endpoint++)
+            {
+                Events.Clear();
+                before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+                int result = Cardinality(endpoint, connection, services, limit, expected);
+                after = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+                if (result != expected || (after - before == 1) != (limit == 32766) || string.Join(",", Events) != "value,profile")
+                    throw new InvalidOperationException($"Wrong result, route or argument order for scalar cardinality {endpoint}.");
+                Events.Clear();
+                try { Cardinality(endpoint, connection, services, limit, long.MaxValue); throw new Exception("Lost conversion."); }
+                catch (OverflowException) { }
+                if (string.Join(",", Events) != "value") throw new Exception("The session ran after capture overflow.");
+            }
         }
         Console.WriteLine("Native compiled hit and runtime profile miss returned 1 with original caller information.");
     }

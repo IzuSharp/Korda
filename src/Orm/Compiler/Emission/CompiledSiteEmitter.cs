@@ -30,7 +30,8 @@ internal static class CompiledSiteEmitter
             variant.VariantIndex != 0 || !variant.SelectorPath.IsEmpty || !plan.ExplicitInputs.IsEmpty ||
             !plan.RuntimeValidations.IsEmpty || plan.CaptureReplayPlan is not { ExplicitInputs.IsEmpty: true, ListShapes.IsEmpty: true } replay ||
             plan.BindingBoundaries is not [{ Kind: BindingBoundaryKind.TerminalInternalBind, RequiresValidationMarker: false } boundary] ||
-            call.TargetMethod.Name != "First" || call.Type?.SpecialType != SpecialType.System_Int32 ||
+            call.TargetMethod.Name is not ("First" or "FirstOrDefault" or "Single" or "SingleOrDefault") ||
+            call.Type?.SpecialType != SpecialType.System_Int32 ||
             call.TargetMethod.ContainingType.ToDisplayString() != "Korda.Orm.Execution.QueryExecutionExtensions" ||
             call.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Execution")
             return false;
@@ -86,14 +87,14 @@ internal static class CompiledSiteEmitter
         string className = "Site_" + plan.Site.SiteId;
         string qualified = Orm + "Generated." + className;
         var replacement = QueryExpressionRewriter.Replace(original, qualified, query, captured ? field : null, construction, staticCall);
-        var source = EmitClass(className, plan, variant, boundary, helper, captured, atom.TargetMethod.Name);
+        var source = EmitClass(className, plan, variant, boundary, helper, captured, atom.TargetMethod.Name, call.TargetMethod.Name);
         output = new(original, replacement, className + ".g.cs", source);
         missReason = null;
         return true;
     }
 
     private static string EmitClass(string name, CompiledSitePlan plan, VariantPlan variant,
-        BindingBoundaryPlan boundary, string sessionHelper, bool captured, string atomName)
+        BindingBoundaryPlan boundary, string sessionHelper, bool captured, string atomName, string terminal)
     {
         var fields = new StringBuilder();
         var dispatch = new StringBuilder();
@@ -108,7 +109,7 @@ internal static class CompiledSiteEmitter
             fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<int> Template{index} = {StaticTemplateEmitter.ScalarInt32(template, profile)};");
             fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,int> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, captured));
-            dispatch.AppendLine($"        if (session.Profile == {profile}) return Plan{index}.First(session.Session, args);");
+            dispatch.AppendLine($"        if (session.Profile == {profile}) return Plan{index}.{terminal}(session.Session, args);");
             index++;
         }
         string token = Orm + "CapturedParameter<int>";
@@ -130,7 +131,7 @@ internal static class CompiledSiteEmitter
                 {
                     var args = {{freeze}};
             {{dispatch}}
-                    return {{Exec}}QueryExecutionExtensions.First({{Orm}}Sql.Select({{replay}}), session.Session);
+                    return {{Exec}}QueryExecutionExtensions.{{terminal}}({{Orm}}Sql.Select({{replay}}), session.Session);
                 }
             }
             """;
