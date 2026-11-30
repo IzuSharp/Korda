@@ -1,0 +1,87 @@
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+
+if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
+var profile = MariaDbProfile.Create();
+var users = Table.Define(Sql.Name("users"), [new(["id"], true, true)]);
+var id = users.Column("id", SqlTypes.Int64);
+var name = users.Column("name", SqlTypes.Text);
+var score = users.Column("score", SqlTypes.NullableInt32);
+var email = users.Column("email", SqlTypes.Text);
+var u = users.As("u");
+var uid = u.Column("id", SqlTypes.Int64);
+var uscore = u.Column("score", SqlTypes.NullableInt32);
+var slot = Sql.Param("id", SqlTypes.Int64);
+var projection = Sql.Select(uid.As("Id")).From(u);
+var repeat = SqlRenderer.Render(projection.Where(uid.Eq(slot).Or(uid.Gt(slot))), profile);
+Check(repeat.Parameters.Select(p => (p.Slot, p.Name)).SequenceEqual([(slot.Id, "p0"), (slot.Id, "p1")])
+    && repeat.Parameters.All(p => p.Type == SqlTypes.Int64.Descriptor), "Repeated Int64 parameter layout");
+Save("repeat", repeat.Sql);
+var sorted = SqlRenderer.Render(projection.OrderBy(uscore.Asc().NullsLast(), uid.Asc()), profile);
+Check(sorted.Sql == "SELECT `u`.`id` AS `Id` FROM `users` AS `u` ORDER BY (`u`.`score` IS NULL) ASC, `u`.`score` ASC, `u`.`id` ASC", sorted.Sql);
+Save("sort", sorted.Sql);
+var restored = SqlTemplates.FromCompiled<long>(repeat.Id, repeat.Sql, repeat.Profile, repeat.Parameters,
+    repeat.ListParameters, repeat.Result, "0.4.0", repeat.AppliedRuleIds);
+Check(restored.Id == repeat.Id && restored.Parameters.SequenceEqual(repeat.Parameters) &&
+    restored.Result.Columns.SequenceEqual(repeat.Result.Columns), "Compiled layout restoration");
+
+var insert = Sql.InsertInto(users, id, name, score, email).Values(Sql.Value(1L, SqlTypes.Int64),
+    Sql.Value("Ada2", SqlTypes.Text), Sql.Value((int?)99, SqlTypes.NullableInt32), Sql.Value("a", SqlTypes.Text));
+const string insertSql = "INSERT INTO `users` (`id`, `name`, `score`, `email`) VALUES (@p0, @p1, @p2, @p3)";
+var upsert = SqlRenderer.Render(insert.OnAnyUniqueKey().DoUpdate(Sql.Set(name, Sql.Excluded(name))), profile);
+Check(upsert.Sql == insertSql + " ON DUPLICATE KEY UPDATE `name` = VALUES(`name`)", upsert.Sql);
+Save("upsert", upsert.Sql);
+var returning = Sql.Project<Row<long,string>>(id.As("Id"), name.As("Name"));
+var added = SqlRenderer.Render(insert.Returning(returning), profile);
+Check(added.Sql == insertSql + " RETURNING `id` AS `Id`, `name` AS `Name`" &&
+    added.Result.Columns.Select(c => c.Alias).SequenceEqual(["Id", "Name"]), added.Sql);
+Save("insert", added.Sql);
+var delete = Sql.DeleteFrom(users).Where(id.Eq(slot));
+var removed = SqlRenderer.Render(delete.Returning(Sql.Project<long>(id.As("Id"))), profile);
+Check(removed.Sql.EndsWith(" RETURNING `id` AS `Id`", StringComparison.Ordinal), removed.Sql);
+Save("delete", removed.Sql);
+Reject("KORM-DIALECT-005", () => SqlRenderer.Render(Sql.Update(users).Set(name, email).AllRows().Returning(returning), profile));
+Reject("KORM-DIALECT-005", () => SqlRenderer.Render(delete.Using(u).Returning(returning), profile));
+Reject("KORM-DIALECT-007", () => SqlRenderer.Render(Sql.Update(users).Set(name, email).Set(email, name).AllRows(), profile));
+_ = SqlRenderer.Render(Sql.Update(users).Set(name, name).AllRows(), profile);
+Reject("KORM-DIALECT-004", () => SqlRenderer.Render(insert.OnConflict(id).DoNothing(), profile));
+
+var ids = Sql.ListParam("ids", SqlTypes.Int64);
+Reject("KORM-DIALECT-002", () => SqlRenderer.Render(projection.Where(uid.In(ids)), profile, RenderShape.Empty.WithList(ids, 65536)));
+Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, profile with { MaximumExclusive = new(12, 0) }));
+Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, profile with { Settings = profile.Settings.Remove("command_transport") }));
+Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, profile with { Settings = profile.Settings.SetItem("command_transport", "prepared") }));
+var outer = users.As("U");
+var joined = projection.Join(outer, uid.Eq(outer.Column("id", SqlTypes.Int64)));
+_ = SqlRenderer.Render(joined, profile);
+foreach (int mode in new[] { 1, 2 }) Reject("KORM-SCOPE-002", () => SqlRenderer.Render(joined, MariaDbProfile.Create(mode)));
+Reject("KORM-SCOPE-002", () => SqlRenderer.Render(Sql.Select(id.As("X"), name.As("x")).From(users), profile));
+var literal = SqlRenderer.Render(Sql.Select(Sql.Literal(new byte[] { 0, 255 }, SqlTypes.Binary).As("b`q")), profile);
+Check(literal.Sql == "SELECT X'00FF' AS `b``q`", literal.Sql);
+var json = users.Column("doc", AdvancedTypeCatalog.Json);
+var path = SqlRenderer.Render(Sql.Select(id).From(users).Where(Json.Exists(json, JsonPath.Property("key"))), profile);
+Check(path.Sql.Contains("JSON_CONTAINS_PATH(", StringComparison.Ordinal), path.Sql);
+
+var children = Sql.Select(Sql.Project<Row<long,string,int?>>(id, name, score)).From(users).OrderBy(id.Asc());
+var nested = SqlRenderer.Render(Sql.Select(Nested.Collect(children, new NestedOptions(4096, 16, 8)).As("items")), profile);
+Check(nested.Result.Columns.Single().ConversionId == "nested.payload.utf8" &&
+    nested.Sql.Contains("LEAST(4096, @@session.group_concat_max_len)", StringComparison.OrdinalIgnoreCase), nested.Sql);
+Save("nested", nested.Sql);
+Console.WriteLine("MariaDB 11.8 profile, DML, occurrence order, literals and nested byte guard passed.");
+
+void Save(string key, string sql)
+{
+    if (args is [var destination]) File.WriteAllText(Path.Combine(destination, key + ".sql"), sql);
+}
+
+static void Check(bool condition, string detail)
+{
+    if (!condition) throw new InvalidOperationException(detail);
+}
+
+static void Reject(string code, Action render)
+{
+    try { render(); }
+    catch (KordaOrmException error) when (error.Code == code) { return; }
+    throw new InvalidOperationException("Expected " + code);
+}
