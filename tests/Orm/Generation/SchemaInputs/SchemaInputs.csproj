@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsAotCompatible>true</IsAotCompatible>
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <CompilerGeneratedFilesOutputPath Condition="'$(FixtureGeneratedPath)' != ''">$(FixtureGeneratedPath)</CompilerGeneratedFilesOutputPath>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+    <DefineConstants>$(DefineConstants);$(SchemaCase)</DefineConstants>
+    <AssemblyName Condition="'$(SchemaTarget)' != ''">$(SchemaTarget)</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/Orm/Execution/Korda.Orm.Execution.csproj" />
+    <ProjectReference Include="../../../../src/Orm/Generation/Korda.Orm.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <AdditionalFiles Include="$(FixtureSchema)" KordaOrmGeneration="$(FixtureMode)" />
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="KordaOrmGeneration" />
+  </ItemGroup>
+  <Target Name="RecordFixtureCompilation" BeforeTargets="CoreCompile" Condition="'$(FixtureGeneratedPath)' != ''">
+    <MakeDir Directories="$(FixtureGeneratedPath)" />
+    <WriteLinesToFile File="$(FixtureGeneratedPath)/references.txt" Lines="@(ReferencePathWithRefAssemblies->'%(FullPath)')" Overwrite="true" />
+    <WriteLinesToFile File="$(FixtureGeneratedPath)/compile.txt" Lines="@(Compile->'%(FullPath)')" Overwrite="true" />
+  </Target>
+</Project>
