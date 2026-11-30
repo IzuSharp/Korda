@@ -70,6 +70,13 @@ with tempfile.TemporaryDirectory() as tmp:
         expected = target.read_bytes()
         run(args, env)
         assert target.read_bytes() == expected
+        if family == "sqlite":
+            lifecycle = here / "LifecycleFixture"
+            run(["dotnet", "build", lifecycle, "-c", "Release", "-p:RestoreLockedMode=true"], env)
+            probe = subprocess.run(["dotnet", lifecycle / "bin/Release/net11.0/Korda.Orm.SchemaTool.LifecycleTests.dll",
+                                    "--sqlite-drift", key, target], cwd=root, env=env, capture_output=True, text=True)
+            assert probe.returncode == 3 and "ORMSCHEMA008" in probe.stderr, (probe.returncode, probe.stderr)
+            assert target.read_bytes() == expected
         data = json.loads(expected)
         relation, = data["relations"]
         assert data["profile"]["id"] == profile and relation["name"]["name"] == table

@@ -4,6 +4,7 @@
     <AssemblyName>Korda.Orm.SchemaTool.LifecycleTests</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../Sqlite/ConcurrentDdl.cs" Link="ConcurrentDdl.cs" />
     <ProjectReference Include="../../../../src/Orm/SchemaTool/Korda.Orm.SchemaTool.csproj" />
   </ItemGroup>
 </Project>

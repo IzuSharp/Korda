@@ -6,6 +6,9 @@ using Korda.Orm.Schema;
 using Korda.Orm.SchemaTool;
 using Microsoft.Data.Sqlite;
 
+if (args is ["--sqlite-drift", var endpointVariable, var snapshotPath])
+    return await ConcurrentDdl.Run(endpointVariable, snapshotPath);
+
 var directory = Path.Combine(args[0], "snapshot-lifecycle");
 Directory.CreateDirectory(directory);
 var output = Path.Combine(directory, "previous.json");
@@ -49,6 +52,8 @@ try
 catch (IOException e) when (e.Message == "Injected rename failure.") { }
 Check(reachedRename && File.ReadAllBytes(output).SequenceEqual(original) &&
     Directory.GetFiles(directory).SequenceEqual([output]), "Failed replacement changed the snapshot or leaked its staging file.");
+
+return 0;
 
 DbConnection Create(DatabaseFamily family, string endpoint)
 {
