@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Data;
+using System.Data.Common;
 using System.Runtime.CompilerServices;
 using Korda.Orm;
 using Korda.Orm.Execution;
@@ -31,10 +32,45 @@ internal static class Program
         protected override Dapper.CommandFactory<BoundArguments> Factory(ProviderServices services) => services.Commands;
     }
 
+    private sealed class FailingConnection(Exception execute, Exception dispose) : SqliteConnection("Data Source=:memory:")
+    {
+        internal int CommandDisposals;
+        protected override DbCommand CreateDbCommand() => new FaultCommand(this, execute, dispose);
+
+        private sealed class FaultCommand(FailingConnection owner, Exception execute, Exception dispose) : SqliteCommand("", owner)
+        {
+            public override int ExecuteNonQuery() => throw execute;
+            protected override void Dispose(bool disposing)
+            {
+                if (!disposing) return;
+                owner.CommandDisposals++;
+                base.Dispose(disposing);
+                throw dispose;
+            }
+        }
+    }
+
+    private static void SequentialFailure(ProtocolServices services)
+    {
+        var execute = new IOException("execute");
+        var dispose = new IOException("dispose");
+        using var connection = new FailingConnection(execute, dispose);
+        var session = OrmSession.Borrow(connection, services.Profile, services);
+        var entry = SqlTemplates.DeclareMutation("select 1", services.Profile, []).Bind(ParameterValues.Empty).AsCommand();
+        try { BatchPlan.Create(entry).Execute(session); throw new InvalidDataException(); }
+        catch (IOException primary) when (ReferenceEquals(primary, execute))
+        {
+            Require(ReferenceEquals(primary.Data["KordaCleanupException"], dispose) && connection.CommandDisposals == 1);
+            Require(primary.Data["KordaBatchFailure"] is BatchFailureContext { DispatchStarted: true, FailedIndex: 0 });
+        }
+        Require(connection.State == ConnectionState.Closed);
+    }
+
     private static async Task Main(string[] args)
     {
         if (args.Contains("native")) Require(!RuntimeFeature.IsDynamicCodeSupported);
         var services = new ProtocolServices();
+        SequentialFailure(services);
         await NativeBatch(services);
         using var connection = new SqliteConnection("Data Source=:memory:");
         var session = OrmSession.Borrow(connection, services.Profile, services);
