@@ -37,6 +37,10 @@ const string source = """
         object RenderBind(Query<int> query, SqlProfile profile) => SqlRenderer.RenderAndBind(query, profile);
         object Command(BoundCommand<int> cmd) => cmd.AsCommand();
         object Cardinality(Query<int> query, OrmSession session) => query.SingleAsync(session);
+        int Nested(OrmSession inner, OrmSession outer) =>
+            Sql.Select(Sql.Value(Sql.Select(Sql.One()).First(inner), SqlTypes.Int32)).First(outer);
+        Query<int> Make() => Sql.Select(Sql.One());
+        int Factory(OrmSession session) => Make().First(session);
         class Foreign { public int First(OrmSession session) => 9; }
     }
     """;
@@ -77,15 +81,22 @@ var suite = args.SingleOrDefault() ?? "all";
 var sites = Analyze(rows, SqlPrecompilePolicy.Auto);
 if (suite is "all" or "binding")
 {
-    Check(sites.Length == 14, "Unrelated lookalike should be ignored.");
+    Check(sites.Length == 17, "Unrelated lookalike should be ignored.");
     var emptyDefaults = Analyze(rows, SqlPrecompilePolicy.Auto, []);
     Check(emptyDefaults[0].Plan?.ProfileCandidates is [{ Name: "lite" }] &&
         emptyDefaults[1].Diagnostic is { Code: "ORMPC027", Severity: ProtocolSeverity.Info },
         "An explicit selection must work with empty defaults; an unselected site must report its miss.");
     Check(Analyze(rows, SqlPrecompilePolicy.Require, [])[1].Diagnostic is { Code: "ORMPC027", Severity: ProtocolSeverity.Error },
         "An unselected required site needs at least one default.");
-    Check(sites.Skip(9).All(s => s.Diagnostic is { Code: "ORMPC002", OperationId: not null }),
+    Check(sites.Skip(9).Take(5).All(s => s.Diagnostic is { Code: "ORMPC002", OperationId: not null }),
         "Unbound render, bind, command construction and cardinality sites must retain their identity.");
+    Check(sites.Skip(14).Take(2).All(s => s is { Plan: null, Diagnostic.Code: "ORMPC020", Diagnostic.Severity: ProtocolSeverity.Info }) &&
+        Analyze(rows, SqlPrecompilePolicy.Require).Skip(14).Take(2).All(s => s.Diagnostic?.Severity == ProtocolSeverity.Error),
+        "Nested query receiver/value regions must stay original until one complete rewrite is proved.");
+    Check(sites[16].Diagnostic?.Code == "ORMPC003", "A business factory is an unproved query origin.");
+    var foreignRow = rows[2] with { DeclaringAssembly = new AssemblyIdentity("OtherProduct") };
+    Check(Analyze([.. rows, foreignRow], SqlPrecompilePolicy.Auto)[0].Plan is not null,
+        "Documentation IDs from different assemblies must not collide in the catalogue.");
     Check(sites[0].Plan?.ProfileCandidates is [{ Name: "lite" }], "Nearest named profile subset was lost.");
     Check(sites[2].Diagnostic?.Code == "ORMPC003", "Unproved local must not produce a plan.");
     Check(sites[3].Diagnostic?.Code == "ORMPC013", "Quoted source would change observably.");
