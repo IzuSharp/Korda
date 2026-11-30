@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);$(RegistrarCase)</DefineConstants>
+  </PropertyGroup>
+  <Import Project="../Mapper.props" />
+</Project>
