@@ -13,6 +13,7 @@ internal static class NetworkChecks
         await using var connection = new MySqlConnection(endpoint);
         await connection.OpenAsync();
         await using var session = await MySqlSession.BorrowAsync(connection, family);
+        WireCases.Query(session, family);
         const string text = "O'Reilly\\archive\0end";
         await session.ExecuteAsync("CREATE TEMPORARY TABLE raw_fixture (id INT NOT NULL, label VARCHAR(128) NOT NULL)");
         await session.ExecuteAsync("INSERT INTO raw_fixture VALUES (@id, @label)", new { id = 7, label = text });

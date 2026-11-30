@@ -52,13 +52,13 @@ internal static class WireCases
                     throw new InvalidOperationException("Native JSON literal null became SQL NULL.");
             }
             foreach (string column in new[] { "flag", "neither", "us", "ui" })
-                ScalarTests.Reject("KORM-MAP-002", () => session.Query<DynamicRecord>($"SELECT {column} FROM korda_wire"));
-            ScalarTests.Reject("KORM-TYPE-005", () => session.QuerySingle<DynamicRecord>("SELECT CAST(0.123456789012345678901234567891 AS DECIMAL(31,30)) AS loss"));
-            ScalarTests.Reject("KORM-MAP-002", () => session.QuerySingle<DynamicRecord>("SELECT i AS alias1, i AS Alias1 FROM korda_wire WHERE i=2"));
+                Reject("KORM-MAP-002", () => session.Query<DynamicRecord>($"SELECT {column} FROM korda_wire"));
+            Reject("KORM-TYPE-005", () => session.QuerySingle<DynamicRecord>("SELECT CAST(0.123456789012345678901234567891 AS DECIMAL(31,30)) AS loss"));
+            Reject("KORM-MAP-002", () => session.QuerySingle<DynamicRecord>("SELECT i AS alias1, i AS Alias1 FROM korda_wire WHERE i=2"));
             const string pair = "SELECT i AS ActualAlias, i AS AnotherAlias FROM korda_wire WHERE i=2";
-            ScalarTests.Reject("KORM-MAP-002", () => session.QuerySingle<int>(pair));
+            Reject("KORM-MAP-002", () => session.QuerySingle<int>(pair));
             using (var grid = session.QueryMultiple(pair))
-                ScalarTests.Reject("KORM-MAP-002", () => grid.ReadSingle<int>());
+                Reject("KORM-MAP-002", () => grid.ReadSingle<int>());
             if (session.QuerySingle<int>("SELECT i AS ActualAlias FROM korda_wire WHERE i=2") != 2 ||
                 session.ExecuteScalar<int>(pair) != 2)
                 throw new InvalidOperationException("The scalar result did not read the first actual column.");
@@ -70,5 +70,12 @@ internal static class WireCases
             }
         }
         finally { session.Execute("DROP TEMPORARY TABLE korda_wire"); }
+    }
+
+    private static void Reject(string code, Action operation)
+    {
+        try { operation(); }
+        catch (KordaOrmException error) when (error.Code == code) { return; }
+        throw new InvalidOperationException($"Expected {code}.");
     }
 }
