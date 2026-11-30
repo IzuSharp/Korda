@@ -28,43 +28,63 @@ internal static class ResultUsageDiscovery
         "ReadFirstAsync", "ReadFirstOrDefaultAsync", "ReadSingleAsync", "ReadSingleOrDefaultAsync", "Stream", "StreamAsync"
     };
 
-    internal static ResultDemand? Usage(GeneratorSyntaxContext context, CancellationToken cancellation)
+    private static readonly HashSet<string> QueryMethods = new(StringComparer.Ordinal)
+    {
+        "ToList", "ToListAsync", "First", "FirstAsync", "FirstOrDefault", "FirstOrDefaultAsync",
+        "Single", "SingleAsync", "SingleOrDefault", "SingleOrDefaultAsync", "StreamAsync"
+    };
+
+    internal static ImmutableArray<ResultDemand> Usage(GeneratorSyntaxContext context, CancellationToken cancellation)
     {
         var model = context.SemanticModel;
         if (context.Node is GenericNameSyntax name)
         {
             if (model.GetSymbolInfo(name, cancellation).Symbol is INamedTypeSymbol row && IsBuiltInRow(row)
                 && PortableTypeIdentity.Closed(row))
-                return Demand(row, model.Compilation, name.GetLocation(), false);
-            return null;
+                return [Demand(row, model.Compilation, name.GetLocation(), false)];
+            return [];
         }
-
-        if (model.GetOperation(context.Node, cancellation) is not IInvocationOperation invocation)
-            return null;
-        if (ResultType(invocation.TargetMethod) is not INamedTypeSymbol result ||
-            !PortableTypeIdentity.Closed(result) || IsScalar(result)) return null;
-        return Demand(result, model.Compilation, invocation.Syntax.GetLocation(), true);
+        if (model.GetOperation(context.Node, cancellation) is not IInvocationOperation invocation) return [];
+        return ResultTypes(invocation).OfType<INamedTypeSymbol>()
+            .Where(result => PortableTypeIdentity.Closed(result) && !IsScalar(result))
+            .Select(result => Demand(result, model.Compilation, invocation.Syntax.GetLocation(), true)).ToImmutableArray();
     }
 
-    internal static ITypeSymbol? ResultType(IMethodSymbol called)
+    internal static ImmutableArray<ITypeSymbol> ResultTypes(IInvocationOperation invocation)
     {
-        if (called.TypeArguments.Length != 1) return null;
+        var called = invocation.TargetMethod;
         var target = called.ReducedFrom ?? called;
         var owner = target.ContainingType;
         string method = target.Name;
-        bool mapped = (owner.ContainingAssembly.Name, owner.ToDisplayString()) switch
+        if (owner.ContainingAssembly.Name == "Korda.Orm.Language" && owner.ToDisplayString() == "Korda.Orm.Sql")
+            return method == "Project" && called.Arity == 1 ? called.TypeArguments : [];
+        if (owner.ContainingAssembly.Name != "Korda.Orm.Execution" || owner.ContainingType is not null ||
+            owner.ContainingNamespace.ToDisplayString() != "Korda.Orm.Execution") return [];
+        if (owner.MetadataName == "CompiledQuery`2")
+            return QueryMethods.Contains(method) || method == "AsCommand" ? [owner.TypeArguments[1]] : [];
+        if (owner.Name == "RawExecutionExtensions" &&
+            method is "QueryMultiple" or "QueryMultipleAsync" && called.Arity is 2 or 3)
+            return called.TypeArguments;
+        if (called.Arity != 1) return [];
+
+        bool isQueryExtension = target.Parameters.Length > 0 && target.Parameters[0].Type is INamedTypeSymbol receiver &&
+            receiver.ContainingAssembly.Name == "Korda.Orm.Contracts" && receiver.ContainingType is null &&
+            receiver.ContainingNamespace.ToDisplayString() == "Korda.Orm" &&
+            receiver.MetadataName is "Query`1" or "BoundCommand`1" or "ReturningMutation`1";
+        bool mapped = owner.MetadataName switch
         {
-            ("Korda.Orm.Language", "Korda.Orm.Sql") => method == "Project",
-            ("Korda.Orm.Execution", "Korda.Orm.Execution.RawExecutionExtensions") => RawMethods.Contains(method),
-            ("Korda.Orm.Execution", "Korda.Orm.Execution.ResultReader") => GridMethods.Contains(method),
-            ("Korda.Orm.Execution", "Korda.Orm.Execution.QueryExecutionExtensions") =>
-                target.Parameters.Length > 0 && target.Parameters[0].Type is INamedTypeSymbol receiver &&
-                receiver.OriginalDefinition.ToDisplayString() is ("Korda.Orm.Query<T>" or "Korda.Orm.BoundCommand<T>" or "Korda.Orm.RenderedTemplate<T>") &&
-                !target.Parameters.Any(p => p.Type is INamedTypeSymbol type &&
-                    type.OriginalDefinition.ToDisplayString() == "Korda.Orm.Execution.CompiledMapping<T>"),
+            "RawExecutionExtensions" => RawMethods.Contains(method),
+            "ResultReader" => GridMethods.Contains(method),
+            "QueryExecutionExtensions" => isQueryExtension && QueryMethods.Contains(method),
+            "ExecutionCommandExtensions" => isQueryExtension && method == "AsCommand",
             _ => false
         };
-        return mapped ? called.TypeArguments[0] : null;
+        // The optional AsCommand mapping defaults to null, which requests the default slot.
+        bool explicitMapping = invocation.Arguments.Any(a => a.ArgumentKind != ArgumentKind.DefaultValue &&
+            a.Parameter?.Type is INamedTypeSymbol parameter && parameter.MetadataName == "CompiledMapping`1" &&
+            SymbolEqualityComparer.Default.Equals(parameter.ContainingAssembly, owner.ContainingAssembly) &&
+            !(a.Value.ConstantValue.HasValue && a.Value.ConstantValue.Value is null));
+        return mapped && !explicitMapping ? called.TypeArguments : [];
     }
 
     internal static ImmutableArray<ResultDemand> Hints(Compilation compilation, CancellationToken cancellation)
