@@ -1,0 +1,92 @@
+{
+  "formatVersion": 1,
+  "profile": {
+    "id": "sqlite-3.45",
+    "family": "Sqlite",
+    "serverVersion": "3.45.3",
+    "settings": []
+  },
+  "generation": {
+    "namespace": "Example.Archive",
+    "generateRows": true,
+    "generateMappings": false
+  },
+  "types": [
+    {
+      "id": "type|-1:-1:7:INTEGER",
+      "storeName": {
+        "catalog": null,
+        "schema": null,
+        "name": "INTEGER"
+      },
+      "kind": "scalar",
+      "baseTypeId": null,
+      "elementTypeId": null,
+      "rangeSubtypeId": null,
+      "enumLabels": [],
+      "dimensions": [],
+      "facets": {
+        "length": null,
+        "precision": null,
+        "scale": null,
+        "unsigned": null,
+        "fractionalSeconds": null,
+        "characterSet": null,
+        "collation": null
+      },
+      "binding": {
+        "clrTypeName": "System.Int64",
+        "sqlTypeMember": "Korda.Orm.SqlTypes.Int64",
+        "codecId": null
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "table|-1:-1:7:Archive",
+      "kind": "table",
+      "name": {
+        "catalog": null,
+        "schema": null,
+        "name": "Archive"
+      },
+      "columns": [
+        {
+          "id": "column|21:table|-1:-1:7:Archive2:Id",
+          "ordinal": 0,
+          "name": "Id",
+          "typeId": "type|-1:-1:7:INTEGER",
+          "nullable": false,
+          "facets": {
+            "length": null,
+            "precision": null,
+            "scale": null,
+            "unsigned": null,
+            "fractionalSeconds": null,
+            "characterSet": null,
+            "collation": null
+          },
+          "dimensions": [],
+          "generation": {
+            "kind": "none",
+            "expression": null,
+            "identity": null
+          },
+          "hidden": false,
+          "options": {
+            "sqliteRowIdAlias": true,
+            "sqliteAutoIncrement": false
+          },
+          "clrName": null
+        }
+      ],
+      "keys": [],
+      "foreignKeys": [],
+      "options": {
+        "withoutRowId": false,
+        "strict": true
+      }
+    }
+  ],
+  "overrides": []
+}
