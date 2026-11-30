@@ -1,6 +1,7 @@
 """Exercise the installed host entry point with an offline snapshot and a real compiler response."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -52,3 +53,20 @@ with tempfile.TemporaryDirectory() as directory:
     damaged.write_text("local edit")
     run("generate", "--input", SNAPSHOT, "--output", output, code=2)
     assert damaged.read_text() == "local edit" and original == manifest.read_bytes()
+
+    # Invalid options take precedence over a present, unusable connection string.
+    os.environ["KORDA_SCHEMA_TOOL_CANARY"] = "unexpected-secret-2046"
+    old = root / "old-snapshot.json"
+    old.write_text("original")
+    acquire = ["acquire", "--provider", "sqlite", "--profile", "sqlite-3.45", "--connection-env",
+               "KORDA_SCHEMA_TOOL_CANARY", "--output", old]
+    for extra in (["--profile", "mysql-8.4"], ["--include", '[null, "main", "bad\\\\q"]'],
+                  ["--include", '[null, "main", ""]'], ["--rows", "false"], ["--unknown", "x"]):
+        failure = run(*acquire, *extra, code=2)
+        assert os.environ["KORDA_SCHEMA_TOOL_CANARY"] not in failure.stderr + failure.stdout
+    failure = run(*acquire, code=3)
+    assert os.environ["KORDA_SCHEMA_TOOL_CANARY"] not in failure.stderr + failure.stdout
+    assert old.read_text() == "original"
+    del os.environ["KORDA_SCHEMA_TOOL_CANARY"]
+    run(*acquire, code=2)
+    assert old.read_text() == "original"

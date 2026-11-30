@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
-[[ $# == 1 && $1 == --offline ]]
 root="$(cd "$(dirname "$0")/../../.." && pwd)"
 cd "$root"
-dotnet build src/Orm/SchemaTool -c Release -p:RestoreLockedMode=true
-python3 tests/Orm/SchemaTool/offline.py
+case "$*" in
+    --offline)
+        dotnet build src/Orm/SchemaTool -c Release -p:RestoreLockedMode=true
+        exec python3 tests/Orm/SchemaTool/offline.py ;;
+    "--provider postgresql"|"--provider sqlite"|"--provider mysql"|"--provider mariadb")
+        dotnet build src/Orm/SchemaTool -c Release -p:RestoreLockedMode=true
+        dotnet build tests/Orm/SchemaTool/LiveFixture -c Release -p:RestoreLockedMode=true
+        exec python3 tests/Orm/SchemaTool/live.py "$2" ;;
+    *) exit 2 ;;
+esac

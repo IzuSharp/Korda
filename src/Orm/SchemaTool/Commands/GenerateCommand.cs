@@ -10,6 +10,8 @@ internal static class GenerateCommand
 {
     internal static void Run(SchemaSnapshot snapshot, string? response, string output, string input, CancellationToken token)
     {
+        if (SchemaSnapshotValidator.Validate(snapshot, UnresolvedTypePolicy.Error).Any(d => d.Severity == SchemaDiagnosticSeverity.Error))
+            throw new SchemaGenerationException("ORMGEN007");
         var sources = response == null ? SchemaSourceEmitter.Generate(snapshot) : WithMappings(snapshot, response, token);
         GeneratedFileManifest.Write(output, SchemaSnapshotCodec.Fingerprint(snapshot), sources, input, response, token);
     }
@@ -31,11 +33,16 @@ internal static class GenerateCommand
         var target = CSharpCompilation.Create(args.CompilationName, trees, references, args.CompilationOptions);
         var declarations = SchemaSourceEmitter.GenerateDeclarations(snapshot);
         var (context, error) = SchemaMappingContextBuilder.Bind(snapshot, declarations, target, Location.None, token);
-        if (error != null || context == null) throw new ArgumentException();
+        if (error != null || context == null) throw new SchemaGenerationException(error?.Id ?? "ORMGEN004");
         var sources = SchemaSourceEmitter.Generate(snapshot, context);
         var generated = sources.Select(s => CSharpSyntaxTree.ParseText(s.Text, args.ParseOptions, s.HintName, cancellationToken: token));
         if (target.AddSyntaxTrees(generated).GetDiagnostics(token).Any(d => d.Severity == DiagnosticSeverity.Error))
             throw new ArgumentException();
         return sources;
     }
+}
+
+internal sealed class SchemaGenerationException(string code) : Exception
+{
+    internal string Code { get; } = code;
 }

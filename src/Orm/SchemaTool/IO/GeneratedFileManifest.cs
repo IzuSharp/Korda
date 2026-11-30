@@ -25,6 +25,20 @@ internal static class GeneratedFileManifest
         string input, string? response, CancellationToken token)
     {
         var root = Path.GetFullPath(output);
+        // Serialize cooperating tool processes through publication and any rollback.
+        using var mutex = new Mutex(false, "Korda.Orm.SchemaTool." + Digest(Encoding.UTF8.GetBytes(root)));
+        try
+        {
+            while (!mutex.WaitOne(100)) token.ThrowIfCancellationRequested();
+        }
+        catch (AbandonedMutexException) { } // The current thread now owns the mutex.
+        try { Publish(root, fingerprint, sources, input, response, token); }
+        finally { mutex.ReleaseMutex(); }
+    }
+
+    private static void Publish(string root, string fingerprint, ImmutableArray<GeneratedSource> sources,
+        string input, string? response, CancellationToken token)
+    {
         var manifestPath = Path.Combine(root, Filename);
         var protectedPaths = new HashSet<string>(StringComparer.Ordinal) { Path.GetFullPath(input) };
         if (response != null) protectedPaths.Add(Path.GetFullPath(response));
@@ -73,8 +87,10 @@ internal static class GeneratedFileManifest
 
         string Resolve(string name)
         {
-            if (string.IsNullOrEmpty(name) || !name.EndsWith(".g.cs", StringComparison.Ordinal) ||
-                !name[..^5].All(c => char.IsAsciiLetterOrDigit(c) || c == '_')) throw new IOException();
+            if (string.IsNullOrEmpty(name) || !name.EndsWith(".g.cs", StringComparison.Ordinal)) throw new IOException();
+            int separator = name.LastIndexOf('_');
+            if (separator < 1 || name[..separator] is not ("table" or "tables" or "row" or "Row" or "enum" or "schema" or "schema_roots") ||
+                !IsDigest(name[(separator + 1)..^5])) throw new IOException();
             string path = Path.Combine(root, name);
             if (new FileInfo(path).LinkTarget != null || protectedPaths.Contains(path) || Directory.Exists(path)) throw new IOException();
             return path;
@@ -86,7 +102,7 @@ internal static class GeneratedFileManifest
 
 internal static class AtomicOutput
 {
-    internal static void Write(string path, byte[] data)
+    internal static void Write(string path, byte[] data, CancellationToken token = default)
     {
         var temp = Path.Combine(Path.GetDirectoryName(path)!, ".korda-" + Guid.NewGuid().ToString("N"));
         try
@@ -96,6 +112,7 @@ internal static class AtomicOutput
                 stream.Write(data);
                 stream.Flush(true);
             }
+            token.ThrowIfCancellationRequested();
             File.Move(temp, path, true);
         }
         finally { File.Delete(temp); }
