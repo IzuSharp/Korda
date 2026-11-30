@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup Condition="'$(_KordaOrmPrecompilePropsImported)' != 'true'">
+    <_KordaOrmPrecompilePropsImported>true</_KordaOrmPrecompilePropsImported>
+    <KordaOrmPrecompileMode Condition="'$(KordaOrmPrecompileMode)' == ''">Auto</KordaOrmPrecompileMode>
+    <KordaOrmMaxVariants Condition="'$(KordaOrmMaxVariants)' == ''">32</KordaOrmMaxVariants>
+    <KordaOrmMaxSqlBytes Condition="'$(KordaOrmMaxSqlBytes)' == ''">4194304</KordaOrmMaxSqlBytes>
+    <_KordaOrmBuildTask>$(MSBuildThisFileDirectory)../tasks/net11.0/Korda.Orm.Precompile.Build.dll</_KordaOrmBuildTask>
+    <_KordaOrmCompiler>$(MSBuildThisFileDirectory)../tools/net11.0/any/Korda.Orm.Compiler.dll</_KordaOrmCompiler>
+  </PropertyGroup>
+</Project>
