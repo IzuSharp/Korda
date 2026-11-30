@@ -1,0 +1,65 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Microsoft.Data.Sqlite;
+using System.Runtime.CompilerServices;
+
+if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Native execution required.");
+
+// The unannotated record is discovered from the exact Fluent projection symbol.
+_ = Sql.Project<RecordCtor>(Sql.Value(1L, SqlTypes.Int64).As("Id"));
+var services = new MappingServices();
+using var connection = new SqliteConnection("Data Source=:memory:");
+connection.Open();
+var row = Mapping<RecordCtor>.Get();
+var shape = ResultShape.Flat([
+    new(0, "Score", SqlTypes.NullableInt64.Descriptor),
+    new(1, "Id", SqlTypes.Int64.Descriptor),
+    new(2, "Name", SqlTypes.Text.Descriptor)]);
+var factory = row.Bind(shape, services);
+var actual = Read(factory, "SELECT NULL AS Score, 7 AS Id, 'Sam' AS Name");
+Require(actual == new RecordCtor(7, "Sam", null), "Record constructor and SQL NULL");
+Expect("KORM-MAP-002", () => Read(factory, "SELECT 7 AS Id, NULL AS Score, 'Sam' AS Name"));
+var raw = Read(row.BindRaw(services), "SELECT 'Ada' AS NAME, 42 AS score, 3 AS ID");
+Require(raw == new RecordCtor(3, "Ada", 42), "Raw reordered case-insensitive names");
+Expect("KORM-MAP-002", () => Read(row.BindRaw(services), "SELECT 1 AS Id, 2 AS ID, 3 AS Name"));
+
+var mapped = Mapping<InitClass>.Get();
+var match = ResultShape.Flat([new(0, "column_alias", SqlTypes.Int64.Descriptor, "fixture.identity.int64")]);
+services.BindIds.Clear();
+Require(Read(mapped.Bind(match, services), "SELECT 19 AS column_alias").Id == 19 &&
+    services.BindIds.SequenceEqual(["fixture.identity.int64"]), "One effective read conversion");
+services.BindIds.Clear();
+var conflict = ResultShape.Flat([new(0, "column_alias", SqlTypes.Int64.Descriptor, "fixture.other")]);
+Expect("KORM-MAP-002", () => mapped.Bind(conflict, services));
+Require(services.BindIds.Count == 0, "Conflict must precede any codec binding");
+
+var castShape = ResultShape.Flat([new(0, "Medium", SqlTypes.Int32.Descriptor, "cast.int32.checked"),
+    new(1, "Small", SqlTypes.Int16.Descriptor, "cast.int16.checked")]);
+var cast = Read(Mapping<CastValues>.Get().Bind(castShape, services), "SELECT 456 AS Medium, 123 AS Small");
+Require(cast == new CastValues(123, 456) &&
+    services.BindIds.Order().SequenceEqual(new[] { "cast.int16.checked", "cast.int32.checked" }), "Projection-only conversions");
+var box = Read(Mapping<Box<long>>.Get().BindRaw(services), "SELECT 51 AS Value");
+Require(box.Value == 51, "Explicit closed generic hint and required initializer");
+Require(Mapping<Row<long, long?>>.Get() is not null, "Closed built-in row registration");
+Console.WriteLine("Generated DTO and closed row mappings passed under Linux Native AOT.");
+
+T Read<T>(Dapper.RowFactory<T> factory, string sql)
+{
+    using var command = connection.CreateCommand();
+    command.CommandText = sql;
+    using var reader = command.ExecuteReader();
+    if (!reader.Read()) throw new Exception("Fixture row is missing.");
+    return factory.Read(reader);
+}
+
+static void Require(bool condition, string message)
+{
+    if (!condition) throw new Exception(message);
+}
+
+static void Expect(string code, Action action)
+{
+    try { action(); }
+    catch (KordaOrmException e) when (e.Code == code) { return; }
+    throw new Exception("Missing expected failure " + code);
+}
