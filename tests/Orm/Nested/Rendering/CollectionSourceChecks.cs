@@ -74,6 +74,24 @@ internal static class CollectionSourceChecks
         var shared = named.Column("p", SqlTypes.Int32);
         Check(Sql.Select(v).From(named).Where(shared.Eq(parent)).OrderBy(v.Asc()).With(cte), true, 1, 1, 3);
 
+        var bySequence = Sql.RowNumber().Over(Sql.Window().OrderBy(seq.Asc()));
+        var qualified = source.Qualify(bySequence.Le(Sql.Literal(2L))).DistinctOn(value).OrderBy(value.Asc());
+        Check(qualified, true, 1, 3);
+        var write = Sql.DeleteFrom(children).AllRows().Returning(Sql.Project<int>(value.As("deleted")));
+        var changed = Sql.Cte("changed", write);
+        var deleted = changed.As("d");
+        var nestedWrite = Sql.Select(deleted.Column("deleted", SqlTypes.Int32)).From(deleted).With(changed);
+        foreach (var family in Enum.GetValues<DatabaseFamily>())
+        {
+            var rules = ExpansionFixtureProfiles.For(family) with { Rules = new Rules() };
+            try
+            {
+                SqlRenderer.Render(Sql.Select(Nested.Multiset(nestedWrite).As("result")), rules);
+                throw new Exception($"A modifying CTE escaped its nested query in {family}.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "DmlCteTopLevel") { }
+        }
+
         var other = children.As("other");
         var sameValue = other.Column("value", SqlTypes.Int32);
         var count = Sql.Scalar(Sql.Select(Sql.Count()).From(other).Where(sameValue.Eq(value)));
