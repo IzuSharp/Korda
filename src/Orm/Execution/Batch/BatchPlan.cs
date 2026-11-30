@@ -96,7 +96,7 @@ public sealed partial class BatchPlan
             entry.Arguments.Preflight(services, entry.CommandType);
             entry.Result.Declared?.Preflight(services);
             foreach (var slot in entry.Arguments.OutputSlots)
-                if (!slots.Add(slot)) throw OutputError();
+                if (!slot.IsFresh || !slots.Add(slot)) throw OutputError();
             raw |= entry.Result.Kind == ExecutionResultKind.UnknownRaw;
             declared |= entry.Result.Kind == ExecutionResultKind.DeclaredSingle;
         }
