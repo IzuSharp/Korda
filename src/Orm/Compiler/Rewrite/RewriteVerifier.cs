@@ -1,6 +1,7 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
 
 namespace Korda.Orm.Compiler.Rewrite;
 
@@ -16,7 +17,8 @@ internal static class RewriteVerifier
 {
     // Rebind the entire cohort together. In particular, two generated names that collide must
     // never appear as individually successful sites in the build result.
-    internal static CSharpCompilation Apply(CSharpCompilation original, IReadOnlyList<SiteReplacement> sites)
+    internal static CSharpCompilation Apply(CSharpCompilation original, IReadOnlyList<SiteReplacement> sites,
+        Func<SyntaxTree, SourceText>? originalDebugText = null)
     {
         var rewritten = original;
         var checks = new List<(SyntaxTree Tree, SyntaxAnnotation Marker, Binding Before, bool CompareSymbol)>();
@@ -53,7 +55,7 @@ internal static class RewriteVerifier
                     : CallerInfoPreserver.Preserve(model, node, withChildren);
                 return result.WithAdditionalAnnotations(markers[node]);
             });
-            var changed = tree.WithRootAndOptions(SourceMapWriter.MapDocument(output, tree), tree.Options);
+            var changed = tree.WithRootAndOptions(SourceMapWriter.MapDocument(output, tree, originalDebugText?.Invoke(tree) ?? tree.GetText()), tree.Options);
             rewritten = rewritten.ReplaceSyntaxTree(tree, changed);
             foreach (var (node, marker) in markers)
                 checks.Add((changed, marker, before[node], !replacements.ContainsKey(node)));

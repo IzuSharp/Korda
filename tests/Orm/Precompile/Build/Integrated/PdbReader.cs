@@ -14,11 +14,15 @@ var referenced = metadata.MethodDebugInformation.SelectMany(handle =>
     .Where(handle => !handle.IsNil).ToHashSet();
 foreach (string relative in new[] { "Program.cs", "Views/Orders.korda" })
 {
-    string name = "/_/consumer/" + relative;
+    string name = "/_/映射/" + relative;
     var document = metadata.Documents.Select(handle => (Handle: handle, Record: metadata.GetDocument(handle)))
         .Single(entry => metadata.GetString(entry.Record.Name) == name);
-    var expected = SHA256.HashData(File.ReadAllBytes(Path.Combine(args[1], relative)));
-    if (!referenced.Contains(document.Handle) || metadata.GetGuid(document.Record.HashAlgorithm) !=
-        new Guid("8829D00F-11B8-4213-878B-770E8597AC16") || !metadata.GetBlobBytes(document.Record.Hash).SequenceEqual(expected))
+    var bytes = File.ReadAllBytes(Path.Combine(args[1], relative));
+    // The mapped view uses its explicitly declared checksum even when Csc uses SHA-1 for input documents.
+    bool sha1 = args[2] == "sha1" && relative == "Program.cs";
+    var expected = sha1 ? SHA1.HashData(bytes) : SHA256.HashData(bytes);
+    var algorithm = new Guid(sha1 ? "ff1816ec-aa5e-4d10-87f7-6f4963833460" : "8829D00F-11B8-4213-878B-770E8597AC16");
+    if (!referenced.Contains(document.Handle) || metadata.GetGuid(document.Record.HashAlgorithm) != algorithm ||
+        !metadata.GetBlobBytes(document.Record.Hash).SequenceEqual(expected))
         throw new Exception($"Unexpected source sequence points or checksum for {name}.");
 }

@@ -22,7 +22,7 @@ internal static class Program
     private static int Record(int value, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0,
         [CallerArgumentExpression(nameof(value))] string expression = "")
     {
-        caller = file + "\n" + line + "\n" + expression;
+        caller = file + "\n" + line + "\n" + expression + "\ncafé";
         return value;
     }
 
@@ -34,6 +34,12 @@ internal static class Program
             .First(OrmSession.Borrow(services: Read(services, "services"), connection: Read(connection, "connection"),
                 profile: SqliteProfile.Create(Read(limit, "profile")))));
 #line default
+
+#if PCB26_WARNING
+#line 91 "Views/Orders.korda"
+#warning PCB26 original diagnostic
+#line default
+#endif
 
 #if EXPLICIT_RUNTIME_DTO
     [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Exercise the generated DTO mapper at runtime.")]

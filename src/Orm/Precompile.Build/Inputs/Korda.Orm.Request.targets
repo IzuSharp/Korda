@@ -38,6 +38,7 @@
         <RootNamespace>$(RootNamespace)</RootNamespace>
         <SourceLink>$(SourceLink)</SourceLink>
         <CodePage>$(CodePage)</CodePage>
+        <ChecksumAlgorithm>$(ChecksumAlgorithm)</ChecksumAlgorithm>
         <WarningLevel>$(WarningLevel)</WarningLevel>
         <TreatWarningsAsErrors>$(TreatWarningsAsErrors)</TreatWarningsAsErrors>
         <NoWarn>$(NoWarn)</NoWarn>
