@@ -6264,7 +6264,7 @@ internal static class ExpansionCatalog
         VersionOf(profile.MinimumVersion) < VersionOf(profile.MaximumExclusive) &&
         profile.Settings.GetValueOrDefault("double_quoted_string_literals") is "disallowed" &&
         profile.Settings.GetValueOrDefault("json") is "required" &&
-        profile.Settings.GetValueOrDefault("max_parameters") is "32766" &&
+        int.TryParse(profile.Settings.GetValueOrDefault("max_parameters"), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int maximum) && maximum is > 0 and <= 32766 &&
         profile.Settings.GetValueOrDefault("returning") is "required" &&
         profile.Settings.GetValueOrDefault("rules_version") is "0.3.0";
 
