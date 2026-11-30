@@ -37,6 +37,7 @@ internal static partial class Program
             await Outputs(connection, services);
             await Advanced(connection, services);
             await Elapsed(session);
+            await OffsetTimeAndLocator(session);
             await TupleIdentifiers(connection, services);
             await Lifetime(connection);
             await Catalog(connection, schema);
