@@ -19,6 +19,11 @@ def run(*args, code=0):
 with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
     output = root / "generated"
+    lifecycle_project = Path("tests/Orm/SchemaTool/LifecycleFixture")
+    subprocess.run(["dotnet", "build", str(lifecycle_project), "-c", "Release",
+                    "-p:RestoreLockedMode=true"], check=True)
+    subprocess.run(["dotnet", str(lifecycle_project / "bin/Release/net11.0/Korda.Orm.SchemaTool.LifecycleTests.dll"),
+                    str(root)], check=True)
     run("--help")
     run("--version")
     run("validate", "--input", SNAPSHOT)

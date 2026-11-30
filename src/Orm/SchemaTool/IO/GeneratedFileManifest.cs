@@ -102,7 +102,10 @@ internal static class GeneratedFileManifest
 
 internal static class AtomicOutput
 {
-    internal static void Write(string path, byte[] data, CancellationToken token = default)
+    internal static void Write(string path, byte[] data, CancellationToken token = default) =>
+        Write(path, data, token, File.Move);
+
+    internal static void Write(string path, byte[] data, CancellationToken token, Action<string, string, bool> move)
     {
         var temp = Path.Combine(Path.GetDirectoryName(path)!, ".korda-" + Guid.NewGuid().ToString("N"));
         try
@@ -113,7 +116,7 @@ internal static class AtomicOutput
                 stream.Flush(true);
             }
             token.ThrowIfCancellationRequested();
-            File.Move(temp, path, true);
+            move(temp, path, true);
         }
         finally { File.Delete(temp); }
     }
