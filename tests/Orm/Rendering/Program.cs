@@ -4,6 +4,9 @@ using Korda.Orm;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Native AOT required.");
 
+FluentRenderCases.Run();
+AdvancedRenderCases.Run();
+
 var profile = new SqlProfile(DatabaseFamily.PostgreSql, new(18, 0), new(19, 0),
     PlaceholderStyle.Numbered, ImmutableDictionary<string, string>.Empty.Add("max_parameters", "2"));
 var type = SqlTypes.Int64;

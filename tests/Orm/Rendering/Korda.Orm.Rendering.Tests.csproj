@@ -5,6 +5,7 @@
     <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../LanguageExpansion/ExpansionFixtureProfiles.cs" />
     <ProjectReference Include="../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
   </ItemGroup>
 </Project>
