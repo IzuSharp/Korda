@@ -48,7 +48,7 @@ internal static class RewriteVerifier
                     : CallerInfoPreserver.Preserve(model, node, withChildren);
                 return result.WithAdditionalAnnotations(markers[node]);
             });
-            var changed = tree.WithRootAndOptions(output, tree.Options);
+            var changed = tree.WithRootAndOptions(SourceMapWriter.MapDocument(output, tree), tree.Options);
             rewritten = rewritten.ReplaceSyntaxTree(tree, changed);
             foreach (var (node, marker) in markers)
                 checks.Add((changed, marker, before[node], !replacements.ContainsKey(node)));
