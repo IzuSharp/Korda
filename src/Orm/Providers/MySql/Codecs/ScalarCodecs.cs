@@ -1,0 +1,75 @@
+using System.Text;
+using Korda.Orm.Execution;
+using MySqlConnector;
+
+namespace Korda.Orm.MySql;
+
+internal static class ScalarCodecs
+{
+    internal static bool Text(MySqlDbColumn c) => c.ProviderType is MySqlDbType.String or MySqlDbType.VarChar or
+        MySqlDbType.VarString or MySqlDbType.TinyText or MySqlDbType.Text or MySqlDbType.MediumText or MySqlDbType.LongText;
+    internal static bool Binary(MySqlDbColumn c) => c.ProviderType is MySqlDbType.Binary or MySqlDbType.VarBinary or
+        MySqlDbType.TinyBlob or MySqlDbType.Blob or MySqlDbType.MediumBlob or MySqlDbType.LongBlob;
+    internal static bool DecimalWire(MySqlDbColumn c) => c.ProviderType is MySqlDbType.Decimal or MySqlDbType.NewDecimal;
+
+    internal static ProviderCodecCatalog Build(DatabaseFamily family)
+    {
+        var b = new ProviderCodecCatalogBuilder();
+        Add("int16", MySqlDbType.Int16, (r,i) => r.GetInt16(i));
+        Add("int32", MySqlDbType.Int32, (r,i) => r.GetInt32(i));
+        Add("int64", MySqlDbType.Int64, (r,i) => r.GetInt64(i));
+        Add("uint64", MySqlDbType.UInt64, (r,i) => r.GetUInt64(i));
+        Add("float32", MySqlDbType.Float, (r,i) => r.GetFloat(i));
+        Add("float64", MySqlDbType.Double, (r,i) => r.GetDouble(i), conversions: ["aggregate.floating.double"]);
+        Add("boolean", MySqlDbType.Byte, (r,i) => Boolean(r.GetSByte(i)), v => (sbyte)(v ? 1 : 0),
+            v => Boolean((sbyte)v));
+        Add("decimal", MySqlDbType.NewDecimal, (r,i) => ExactDecimal.Parse(r.GetMySqlDecimal(i).ToString()),
+            accepts: DecimalWire, conversions: ["aggregate.int-sum.decimal", "aggregate.decimal-sum.decimal", "aggregate.numeric-avg.decimal"]);
+        Add("uuid", MySqlDbType.String, (r,i) => Guid.ParseExact(r.GetString(i), "D"), v => v.ToString("D"),
+            v => Guid.ParseExact((string)v, "D"), c => c.ProviderType == MySqlDbType.String && c.ColumnSize == 36);
+        Add("date", MySqlDbType.Date, (r,i) => r.GetDateOnly(i), output: v => DateOnly.FromDateTime((DateTime)v));
+        Add("time", MySqlDbType.Time, (r,i) => r.GetTimeOnly(i), output: v => TimeOnly.FromTimeSpan((TimeSpan)v));
+        Add("timestamp", MySqlDbType.DateTime, (r,i) => r.GetDateTime(i));
+        Add("timestamptz", MySqlDbType.Timestamp, (r,i) => TemporalCodecs.Utc(r.GetDateTime(i)),
+            v => DateTime.SpecifyKind(v, DateTimeKind.Unspecified), v => TemporalCodecs.Utc((DateTime)v));
+        Add("timestamptz", MySqlDbType.Timestamp, (r,i) => new DateTimeOffset(TemporalCodecs.Utc(r.GetDateTime(i))),
+            v => v.UtcDateTime, v => new DateTimeOffset(TemporalCodecs.Utc((DateTime)v)));
+        Add("interval-day-second", MySqlDbType.Int64, (r,i) => TimeSpan.FromTicks(checked(r.GetInt64(i) * 10)),
+            v => v.Ticks / 10, v => TimeSpan.FromTicks(checked((long)v * 10)));
+        Func<MySqlDbColumn, bool> json = family == DatabaseFamily.MySql ? c => c.ProviderType == MySqlDbType.JSON : Text;
+        Add("json", MySqlDbType.JSON, (r,i) => JsonText.Parse(r.GetString(i)), v => v.ToString(), v => JsonText.Parse((string)v), json);
+
+        Register(new ScalarCodec<string>("text", MySqlDbType.Text, Text, (r,i) => r.GetString(i), v => v, v => (string)v), "text");
+        Register(new ScalarCodec<byte[]>("binary", MySqlDbType.Blob, Binary, (r,i) => r.GetFieldValue<byte[]>(i).ToArray(),
+            v => v, v => ((byte[])v).ToArray()), "binary");
+        Add("int16", MySqlDbType.Int64, (r,i) => checked((short)r.GetInt64(i)), readOnly: "cast.int16.checked");
+        Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)), readOnly: "cast.int32.checked");
+
+        var strictUtf8 = new UTF8Encoding(false, true);
+        foreach (var id in family == DatabaseFamily.MySql ? new[]{"json"} : new[]{"json", "text"})
+            b.AddRead<ReadOnlyMemory<byte>>(new(id), "nested.payload.utf8", new ScalarCodec<ReadOnlyMemory<byte>>(id,
+                MySqlDbType.JSON, json, (r,i) => strictUtf8.GetBytes(r.GetString(i)), v => v, v => (byte[])v));
+        return b.Build();
+
+        void Register<T>(ScalarCodec<T> codec, string id, string? readOnly = null, string[]? conversions = null)
+        {
+            if (readOnly is null) b.AddWrite(new(id), codec);
+            b.AddRead(new(id), readOnly, codec);
+            if (conversions is not null) foreach (var conversion in conversions) b.AddRead(new(id), conversion, codec);
+        }
+
+        void Add<T>(string id, MySqlDbType native, Func<MySqlDataReader,int,T> read,
+            Func<T,object?>? encode = null, Func<object,T>? output = null, Func<MySqlDbColumn,bool>? accepts = null,
+            string? readOnly = null, string[]? conversions = null) where T : struct
+        {
+            encode ??= v => v;
+            output ??= v => (T)v;
+            accepts ??= c => c.ProviderType == native;
+            Register(new ScalarCodec<T>(id,native,accepts,read,encode,output), id, readOnly, conversions);
+            Register(new ScalarCodec<T?>(id,native,accepts,(r,i) => read(r,i),v => encode(v!.Value),v => output(v)),
+                id, readOnly, conversions);
+        }
+    }
+
+    private static bool Boolean(sbyte value) => value switch { 0 => false, 1 => true, _ => throw new OverflowException("Expected 0 or 1.") };
+}
