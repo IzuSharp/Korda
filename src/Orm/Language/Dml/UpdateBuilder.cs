@@ -35,7 +35,7 @@ public static partial class DmlOperations
     {
         ArgumentNullException.ThrowIfNull(command);
         ArgumentNullException.ThrowIfNull(predicate);
-        return new(((UpdateNode)command.Node) with { Where = predicate.Node, AllowAllRows = false },
+        return new(((UpdateNode)command.Node) with { Where = predicate.Node is NoConditionNode ? null : predicate.Node, AllowAllRows = false },
             ParameterValues.MergeCaptured(command.Captured, predicate.Captured));
     }
 

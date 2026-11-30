@@ -56,6 +56,8 @@ internal static partial class SqlSemanticBuilder
 
     internal static SqlNode CombineTruth(BooleanKind kind, SqlNode left, SqlNode right)
     {
+        if (left is NoConditionNode) return right;
+        if (right is NoConditionNode) return left;
         if (left is TruthNode a && right is TruthNode b)
             return Truth(kind == BooleanKind.And ? a.Value & b.Value : a.Value | b.Value);
         // Junctions are binary in the shared model. Keep a left-associated sequence in SQL order.
@@ -76,13 +78,15 @@ internal static partial class SqlSemanticBuilder
             throw UnsupportedType("Cast.Type");
         if (target.Id.Value == "decimal" && target.Facets.Precision is null)
             throw UnsupportedType("Cast.Precision");
-        return Cast(value, target, target.Id.Value switch
-        {
-            "int16" => "cast.int16.checked",
-            "int32" => "cast.int32.checked",
-            _ => null
-        });
+        return Cast(value, target, CheckedIntegerConversion(target));
     }
+
+    internal static string? CheckedIntegerConversion(SqlTypeDescriptor target) => target.Id.Value switch
+    {
+        "int16" => "cast.int16.checked",
+        "int32" => "cast.int32.checked",
+        _ => null
+    };
 
     private static bool Numeric(string id) => id is "int16" or "int32" or "int64" or "uint64" or
         "decimal" or "float32" or "float64";

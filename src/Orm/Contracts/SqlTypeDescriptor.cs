@@ -121,6 +121,7 @@ public sealed class SqlType<T>
     /// <summary>Gets the SQL and CLR descriptor of this carrier.</summary>
     public SqlTypeDescriptor Descriptor { get; }
     internal Func<T, T>? Snapshot { get; }
+    internal SqlTypeDescriptor? ArrayBaseType { get; init; }
 
     internal SqlType(SqlTypeDescriptor descriptor, Func<T, T>? snapshot = null)
     {

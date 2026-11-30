@@ -6,7 +6,7 @@ internal static class ExpressionOperand
         Compilation.CompiledSqlValues.FromCaptured(ParameterCapture.Capture(type, value));
 
     internal static Field<T> Parameter<T>(Param<T> parameter) =>
-        new(parameter.Type, SqlSemanticBuilder.Parameter(parameter.Id, parameter.Type.Descriptor), ParameterValues.Empty);
+        new(parameter.Type, SqlSemanticBuilder.Parameter(parameter), ParameterValues.Empty);
 
     internal static SqlType<T> RequireValue<T>(SqlType<T?> type) where T : struct
     {
@@ -33,6 +33,13 @@ public static partial class Sql
     public static ListParam<T> ListParam<T>(string name, SqlType<T> elementType) => new(name, elementType);
 
     /// <summary>Embeds a structural SQL literal of the declared type.</summary>
-    public static Field<T> Literal<T>(T value, SqlType<T> type) =>
-        new(type, SqlSemanticBuilder.Literal(LiteralValue.Create(value, type), type.Descriptor), ParameterValues.Empty);
+    public static Field<T> Literal<T>(T value, SqlType<T> type)
+    {
+        ArgumentNullException.ThrowIfNull(type);
+        TypedLiteral? literal = null;
+        CreateDocumentLiteral(value, type, ref literal);
+        return new(type, SqlSemanticBuilder.Literal(literal ?? LiteralValue.Create(value, type), type.Descriptor), ParameterValues.Empty);
+    }
+
+    static partial void CreateDocumentLiteral<T>(T value, SqlType<T> type, ref TypedLiteral? literal);
 }

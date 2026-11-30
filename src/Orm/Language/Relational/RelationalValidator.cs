@@ -7,12 +7,18 @@ internal static partial class SqlSemanticBuilder
     internal static SqlTypeDescriptor? RelationalFieldType(SqlNode expression) => expression switch
     {
         AliasNode n => RelationalFieldType(n.Expression),
+        PhysicalLocatorNode n => n.Column.Type,
         ColumnNode n => n.Type,
         ParameterNode n => n.Type,
+        SqlFragmentNode n => n.ResultType,
         LiteralNode n => n.Type,
         SqlVariableNode n => n.Type,
         ExcludedNode n => n.Type,
         CastNode n => n.ResultType,
+        TryCastNode n => n.ResultType,
+        CollatedNode n => n.Type,
+        DefaultNode n => n.Type,
+        DomainValueNode n => n.Type,
         NullabilityNode n => n.ResultType,
         ArithmeticNode n => n.ResultType,
         CaseNode n => n.ResultType,
@@ -44,7 +50,10 @@ internal static class RelationalValidator
     internal static bool ProvesAtMostOne(QueryNode query)
     {
         SqlNode? limit = query switch { SelectNode s => s.Limit, SetNode s => s.Limit, _ => null };
-        if (limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 or 1 } }) return true;
+        if (limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } }) return true;
+        if (limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 1 } } &&
+            query is SelectNode { LimitPercent: false, LimitWithTies: false } or SetNode { LimitPercent: false, LimitWithTies: false })
+            return true;
         if (query is not SelectNode select || select.GroupBy.Any(item => item is GroupingNode))
             return false;
         if (select.From is null && select.Joins.IsEmpty) return true;
@@ -86,6 +95,8 @@ internal static class RelationalValidator
     {
         switch (node)
         {
+            case SelectNullTestNode { Columns.Length: 1 } test when profile.Family == DatabaseFamily.Sqlite && !ProvesAtMostOne(test.Query):
+                throw new KordaOrmException("KORM-DIALECT-006", "Select.IsNull", "SQLite requires a scalar cardinality proof.") { Profile = profile };
             case ScalarSubqueryNode scalar when profile.Family == DatabaseFamily.Sqlite && !ProvesAtMostOne(scalar.Query):
                 throw new KordaOrmException("KORM-DIALECT-006", "Scalar", "SQLite requires an at-most-one-row proof.") { Profile = profile };
             case CteDefinitionNode { Materialization: not CteMaterialization.Default } cte

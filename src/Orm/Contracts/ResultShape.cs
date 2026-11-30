@@ -57,8 +57,26 @@ public sealed record NestedShapeDescriptor(string Id, ImmutableArray<ResultColum
     public ImmutableArray<ResultColumn> RowColumns { get; init => field = ResultShape.FreezeColumns(value); }
         = ResultShape.FreezeColumns(RowColumns);
     /// <summary>The logical members of one nested row.</summary>
-    public ImmutableArray<ResultMember> RowMembers { get; init => field = ResultShape.FreezeMembers(value); }
-        = ResultShape.FreezeMembers(RowMembers);
+    public ImmutableArray<ResultMember> RowMembers { get; init => field = ResultShape.FreezeMembers(value, PayloadStart(Presence)); }
+        = ResultShape.FreezeMembers(RowMembers, PayloadStart(Presence));
+    /// <summary>The presence policy determining the starting ordinal of logical payload members.</summary>
+    public NestedPresencePolicy Presence
+    {
+        get;
+        init
+        {
+            var start = PayloadStart(value);
+            if (!RowMembers.IsDefaultOrEmpty && RowMembers[0].FirstOrdinal != start)
+                throw Diagnostics.Argument("KORM-MODEL-001", nameof(value), "Presence policy differs from the payload layout.");
+            field = value;
+        }
+    } = Presence;
+    private static int PayloadStart(NestedPresencePolicy policy) => policy switch
+    {
+        NestedPresencePolicy.Required => 0,
+        NestedPresencePolicy.Key or NestedPresencePolicy.AllNull => 1,
+        _ => throw Diagnostics.Argument("KORM-MODEL-001", nameof(policy), "Invalid nested presence policy.")
+    };
     /// <summary>The cells of the positional nested JSON representation.</summary>
     public ImmutableArray<NestedJsonMember> JsonMembers { get; init => field = FreezeJson(value); }
         = FreezeJson(JsonMembers);
@@ -132,11 +150,11 @@ public sealed record ResultShape
         return result;
     }
 
-    internal static ImmutableArray<ResultMember> FreezeMembers(ImmutableArray<ResultMember> members)
+    internal static ImmutableArray<ResultMember> FreezeMembers(ImmutableArray<ResultMember> members, int firstOrdinal = 0)
     {
         var result = Frozen.Copy(members);
         var names = new HashSet<string>(StringComparer.Ordinal);
-        long end = 0;
+        long end = firstOrdinal;
         foreach (var member in result)
         {
             if (member is null || member.FirstOrdinal != end || member.Width <= 0 || member.LogicalType is null
@@ -171,6 +189,8 @@ public abstract class DynamicCell
 {
     /// <summary>The declared SQL type of the value.</summary>
     public SqlTypeDescriptor Type { get; }
+    internal abstract bool IsNull { get; }
+    internal abstract IField Capture(IFieldInputFactory factory);
     internal DynamicCell(SqlTypeDescriptor type) => Type = type;
 }
 
@@ -179,7 +199,10 @@ public sealed class DynamicCell<T> : DynamicCell
 {
     /// <summary>The value represented by this handle.</summary>
     public T Value { get; }
-    internal DynamicCell(SqlType<T> type, T value) : base(type.Descriptor) => Value = value;
+    internal override bool IsNull => Value is null;
+    private readonly SqlType<T> declaration;
+    internal override IField Capture(IFieldInputFactory factory) => factory.Capture(Value, declaration);
+    internal DynamicCell(SqlType<T> type, T value) : base(type.Descriptor) => (Value, declaration) = (value, type);
 }
 
 /// <summary>Creates result cells through closed generic types.</summary>
@@ -219,4 +242,13 @@ public sealed class DynamicRecord
 
     /// <summary>Retrieves a result cell using exact descriptor and CLR carrier agreement.</summary>
     public T Get<T>(string alias, SqlType<T> type) => Get(Shape.RequireColumn(alias).Ordinal, type);
+
+    /// <summary>Retrieves a scalar logical member, including a name declared by a checked result coercion.</summary>
+    public T GetMember<T>(string name, SqlType<T> type)
+    {
+        foreach (var member in Shape.Members)
+            if (member.Name == name && member.Kind == ResultMemberKind.Scalar && member.Width == 1)
+                return Get(member.FirstOrdinal, type);
+        throw new KordaOrmException("KORM-MAP-002", "DynamicRecord", "The result has no scalar member with the requested name.") { ColumnAlias = name };
+    }
 }

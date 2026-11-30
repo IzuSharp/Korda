@@ -1,0 +1,1043 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "Q08",
+  "Operations": [
+    {
+      "OperationId": "set.except",
+      "FamilyId": "Q08",
+      "NodeKind": "Set",
+      "OrderedChildRoles": [
+        "left operand",
+        "right operand",
+        "local output ordering",
+        "local limit and offset",
+        "ordered CTE definitions"
+      ],
+      "BuilderTransition": "two complete query blocks to an immutable compound query",
+      "TypeRule": "require equal SQL column and member descriptors and degree",
+      "NullRule": "set equality includes NULL according to database set semantics",
+      "ConversionRule": "match conversion identity and nested shape across operands",
+      "ScopeRule": "each arm owns its local clauses; compound ORDER BY references result aliases",
+      "ResultShapeRule": "preserve the first operand projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Combine",
+      "Renderer": "Korda.Orm.CompoundQueryWriter.Write",
+      "AvailabilityId": "set.except",
+      "ValidatorIds": [
+        "set.shape",
+        "set.profile",
+        "set.output-order"
+      ],
+      "ValuePolicy": "Merge frozen input sidecars. Visit operands and pagination parameters in the emitted SQL order.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl.except",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Except",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CompoundOperations",
+          "MethodName": "ExceptDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "set.exceptall",
+      "FamilyId": "Q08",
+      "NodeKind": "Set",
+      "OrderedChildRoles": [
+        "left operand",
+        "right operand",
+        "local output ordering",
+        "local limit and offset",
+        "ordered CTE definitions"
+      ],
+      "BuilderTransition": "two complete query blocks to an immutable compound query",
+      "TypeRule": "require equal SQL column and member descriptors and degree",
+      "NullRule": "set equality includes NULL according to database set semantics",
+      "ConversionRule": "match conversion identity and nested shape across operands",
+      "ScopeRule": "each arm owns its local clauses; compound ORDER BY references result aliases",
+      "ResultShapeRule": "preserve the first operand projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Combine",
+      "Renderer": "Korda.Orm.CompoundQueryWriter.Write",
+      "AvailabilityId": "set.exceptall",
+      "ValidatorIds": [
+        "set.shape",
+        "set.profile",
+        "set.output-order"
+      ],
+      "ValuePolicy": "Merge frozen input sidecars. Visit operands and pagination parameters in the emitted SQL order.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl.exceptAll",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "ExceptAll",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "set.intersect",
+      "FamilyId": "Q08",
+      "NodeKind": "Set",
+      "OrderedChildRoles": [
+        "left operand",
+        "right operand",
+        "local output ordering",
+        "local limit and offset",
+        "ordered CTE definitions"
+      ],
+      "BuilderTransition": "two complete query blocks to an immutable compound query",
+      "TypeRule": "require equal SQL column and member descriptors and degree",
+      "NullRule": "set equality includes NULL according to database set semantics",
+      "ConversionRule": "match conversion identity and nested shape across operands",
+      "ScopeRule": "each arm owns its local clauses; compound ORDER BY references result aliases",
+      "ResultShapeRule": "preserve the first operand projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Combine",
+      "Renderer": "Korda.Orm.CompoundQueryWriter.Write",
+      "AvailabilityId": "set.intersect",
+      "ValidatorIds": [
+        "set.shape",
+        "set.profile",
+        "set.output-order"
+      ],
+      "ValuePolicy": "Merge frozen input sidecars. Visit operands and pagination parameters in the emitted SQL order.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl.intersect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Intersect",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CompoundOperations",
+          "MethodName": "IntersectDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "set.intersectall",
+      "FamilyId": "Q08",
+      "NodeKind": "Set",
+      "OrderedChildRoles": [
+        "left operand",
+        "right operand",
+        "local output ordering",
+        "local limit and offset",
+        "ordered CTE definitions"
+      ],
+      "BuilderTransition": "two complete query blocks to an immutable compound query",
+      "TypeRule": "require equal SQL column and member descriptors and degree",
+      "NullRule": "set equality includes NULL according to database set semantics",
+      "ConversionRule": "match conversion identity and nested shape across operands",
+      "ScopeRule": "each arm owns its local clauses; compound ORDER BY references result aliases",
+      "ResultShapeRule": "preserve the first operand projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Combine",
+      "Renderer": "Korda.Orm.CompoundQueryWriter.Write",
+      "AvailabilityId": "set.intersectall",
+      "ValidatorIds": [
+        "set.shape",
+        "set.profile",
+        "set.output-order"
+      ],
+      "ValuePolicy": "Merge frozen input sidecars. Visit operands and pagination parameters in the emitted SQL order.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl.intersectAll",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "IntersectAll",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "set.union",
+      "FamilyId": "Q08",
+      "NodeKind": "Set",
+      "OrderedChildRoles": [
+        "left operand",
+        "right operand",
+        "local output ordering",
+        "local limit and offset",
+        "ordered CTE definitions"
+      ],
+      "BuilderTransition": "two complete query blocks to an immutable compound query",
+      "TypeRule": "require equal SQL column and member descriptors and degree",
+      "NullRule": "set equality includes NULL according to database set semantics",
+      "ConversionRule": "match conversion identity and nested shape across operands",
+      "ScopeRule": "each arm owns its local clauses; compound ORDER BY references result aliases",
+      "ResultShapeRule": "preserve the first operand projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Combine",
+      "Renderer": "Korda.Orm.CompoundQueryWriter.Write",
+      "AvailabilityId": "set.union",
+      "ValidatorIds": [
+        "set.shape",
+        "set.profile",
+        "set.output-order"
+      ],
+      "ValuePolicy": "Merge frozen input sidecars. Visit operands and pagination parameters in the emitted SQL order.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl.union",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Union",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CompoundOperations",
+          "MethodName": "UnionDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
+      ]
+    },
+    {
+      "OperationId": "set.unionall",
+      "FamilyId": "Q08",
+      "NodeKind": "Set",
+      "OrderedChildRoles": [
+        "left operand",
+        "right operand",
+        "local output ordering",
+        "local limit and offset",
+        "ordered CTE definitions"
+      ],
+      "BuilderTransition": "two complete query blocks to an immutable compound query",
+      "TypeRule": "require equal SQL column and member descriptors and degree",
+      "NullRule": "set equality includes NULL according to database set semantics",
+      "ConversionRule": "match conversion identity and nested shape across operands",
+      "ScopeRule": "each arm owns its local clauses; compound ORDER BY references result aliases",
+      "ResultShapeRule": "preserve the first operand projection and row shape",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.Combine",
+      "Renderer": "Korda.Orm.CompoundQueryWriter.Write",
+      "AvailabilityId": "set.unionall",
+      "ValidatorIds": [
+        "set.shape",
+        "set.profile",
+        "set.output-order"
+      ],
+      "ValuePolicy": "Merge frozen input sidecars. Visit operands and pagination parameters in the emitted SQL order.",
+      "Upstream": "org.jooq.impl.SelectQueryImpl.unionAll",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "UnionAll",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Compounds/Program.cs",
+        "Compounds/verify.py"
+      ]
+    }
+  ],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Select.except.7347101a8bd4291d5216629d",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "Select<R> except(Select<? extends R> select)",
+      "OperationId": "set.except",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Except",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Select.exceptAll.24a9cf51369d14b5315fbc1e",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "Select<R> exceptAll(Select<? extends R> select)",
+      "OperationId": "set.exceptall",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "ExceptAll",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Select.exceptDistinct.1e43f1b804df2ce118c93b2f",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "Select<R> exceptDistinct(Select<? extends R> select)",
+      "OperationId": "set.except",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CompoundOperations",
+          "MethodName": "ExceptDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Select.intersect.ff50345ff9d0cfbaee3ce3a1",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "Select<R> intersect(Select<? extends R> select)",
+      "OperationId": "set.intersect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Intersect",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Select.intersectAll.c43244671a0039637adb5ca6",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "Select<R> intersectAll(Select<? extends R> select)",
+      "OperationId": "set.intersectall",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "IntersectAll",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Select.intersectDistinct.2f3d73b7b00895e485e184f8",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "Select<R> intersectDistinct(Select<? extends R> select)",
+      "OperationId": "set.intersect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CompoundOperations",
+          "MethodName": "IntersectDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Select.union.b63a7044940d123d6b13db9f",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "Select<R> union(Select<? extends R> select)",
+      "OperationId": "set.union",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Union",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Select.unionAll.0fa7935c197e79943210b0ab",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "Select<R> unionAll(Select<? extends R> select)",
+      "OperationId": "set.unionall",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "UnionAll",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Select.unionDistinct.808db5388373ad8073d53356",
+      "DeclaringType": "org.jooq.Select",
+      "File": "jOOQ/src/main/java/org/jooq/Select.java",
+      "Signature": "Select<R> unionDistinct(Select<? extends R> select)",
+      "OperationId": "set.union",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CompoundOperations",
+          "MethodName": "UnionDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectUnionStep.except.4908c61d2633428d98084980",
+      "DeclaringType": "org.jooq.SelectUnionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectUnionStep.java",
+      "Signature": "SelectOrderByStep<R> except(Select<? extends R> select)",
+      "OperationId": "set.except",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Except",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectUnionStep.exceptAll.c5ab7d860af4cb634336a2e6",
+      "DeclaringType": "org.jooq.SelectUnionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectUnionStep.java",
+      "Signature": "SelectOrderByStep<R> exceptAll(Select<? extends R> select)",
+      "OperationId": "set.exceptall",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "ExceptAll",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectUnionStep.exceptDistinct.3666b265302d5c63dee45382",
+      "DeclaringType": "org.jooq.SelectUnionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectUnionStep.java",
+      "Signature": "SelectOrderByStep<R> exceptDistinct(Select<? extends R> select)",
+      "OperationId": "set.except",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CompoundOperations",
+          "MethodName": "ExceptDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectUnionStep.intersect.63761861243e465aa1af60f0",
+      "DeclaringType": "org.jooq.SelectUnionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectUnionStep.java",
+      "Signature": "SelectOrderByStep<R> intersect(Select<? extends R> select)",
+      "OperationId": "set.intersect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Intersect",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectUnionStep.intersectAll.1b58c6545899ca67bcdb600a",
+      "DeclaringType": "org.jooq.SelectUnionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectUnionStep.java",
+      "Signature": "SelectOrderByStep<R> intersectAll(Select<? extends R> select)",
+      "OperationId": "set.intersectall",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "IntersectAll",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectUnionStep.intersectDistinct.ee8561c6c3abf446bf08aa76",
+      "DeclaringType": "org.jooq.SelectUnionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectUnionStep.java",
+      "Signature": "SelectOrderByStep<R> intersectDistinct(Select<? extends R> select)",
+      "OperationId": "set.intersect",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CompoundOperations",
+          "MethodName": "IntersectDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectUnionStep.union.848c1be252baa16e5ebbeee3",
+      "DeclaringType": "org.jooq.SelectUnionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectUnionStep.java",
+      "Signature": "SelectOrderByStep<R> union(Select<? extends R> select)",
+      "OperationId": "set.union",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "Union",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectUnionStep.unionAll.a7160121d281327f0ee294c9",
+      "DeclaringType": "org.jooq.SelectUnionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectUnionStep.java",
+      "Signature": "SelectOrderByStep<R> unionAll(Select<? extends R> select)",
+      "OperationId": "set.unionall",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.QueryOperations",
+          "MethodName": "UnionAll",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.SelectUnionStep.unionDistinct.0e016f4f8e22a6ddbb05a9a7",
+      "DeclaringType": "org.jooq.SelectUnionStep",
+      "File": "jOOQ/src/main/java/org/jooq/SelectUnionStep.java",
+      "Signature": "SelectOrderByStep<R> unionDistinct(Select<? extends R> select)",
+      "OperationId": "set.union",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.CompoundOperations",
+          "MethodName": "UnionDistinct",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "other",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "public-type.SelectUnionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/SelectUnionStep.java",
+      "Symbol": "org.jooq.SelectUnionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "N01",
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record"
+      ],
+      "SuperTypes": [
+        "SelectCorrelatedSubqueryStep<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    }
+  ]
+}

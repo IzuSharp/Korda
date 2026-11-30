@@ -11,7 +11,7 @@
     "shared_inputs": ["Directory.Build.props", "global.json", "NuGet.Config"]
   },
   "orm-foundation-tests": {
-    "tests": ["tests/Orm/Contracts/", "eng/ci/modules/orm.json"],
+    "tests": ["tests/Orm/Contracts/", "tests/Orm/verify.py", "eng/ci/modules/orm.json"],
     "depends": ["orm-contracts", "orm-compiler", "orm-precompile-build", "orm-schema-tool", "orm-parser", "orm-generator"],
     "run": ["python3", "tests/Orm/Contracts/verify.py"],
     "resources": ["dotnet", "native"]
@@ -88,7 +88,48 @@
   },
   "orm-language-expansion-tests": {
     "tests": ["tests/Orm/LanguageExpansion/"],
-    "depends": ["orm-language-expansion", "orm-render", "orm-render-expansion"]
+    "shared_tests": ["eng/ci/modules/orm_language.py", "eng/ci/modules/orm_language_servers.py"],
+    "depends": ["orm-language-expansion", "orm-render", "orm-render-expansion"],
+    "run": ["python3", "tests/Orm/LanguageExpansion/verify.py", "--catalog-only"],
+    "checks": [
+      "orm.language.aggregates",
+      "orm.language.aggregates.mariadb",
+      "orm.language.aggregates.mysql",
+      "orm.language.aggregates.postgres",
+      "orm.language.api",
+      "orm.language.atoms",
+      "orm.language.atoms.mariadb",
+      "orm.language.atoms.mysql",
+      "orm.language.atoms.postgres",
+      "orm.language.compounds",
+      "orm.language.ddl",
+      "orm.language.ddl.postgres",
+      "orm.language.documents",
+      "orm.language.documents.mariadb",
+      "orm.language.documents.mysql",
+      "orm.language.fetch",
+      "orm.language.grouping",
+      "orm.language.insert",
+      "orm.language.joins",
+      "orm.language.lowering",
+      "orm.language.merge",
+      "orm.language.nested",
+      "orm.language.nested.mariadb",
+      "orm.language.nested.mysql",
+      "orm.language.operands",
+      "orm.language.returning",
+      "orm.language.rows",
+      "orm.language.scalar",
+      "orm.language.scalar.mariadb",
+      "orm.language.scalar.mysql",
+      "orm.language.scalar.postgres",
+      "orm.language.tables",
+      "orm.language.tables.mariadb",
+      "orm.language.tables.mysql",
+      "orm.language.tables.postgres",
+      "orm.language.templates",
+      "orm.language.update"
+    ]
   },
   "orm-postgres-dialect": {
     "sources": ["src/Orm/Dialects/PostgreSql/"],

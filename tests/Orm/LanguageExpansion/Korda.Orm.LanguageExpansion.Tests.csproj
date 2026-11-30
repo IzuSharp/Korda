@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ExpansionFixtureProfiles.cs" />
+    <Compile Include="LoweringTests.cs" />
+    <ProjectReference Include="../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
+  </ItemGroup>
+  <Target Name="RunNativeLanguageExpansionTests" AfterTargets="VSTest">
+    <Exec Command="python3 &quot;$(MSBuildProjectDirectory)/verify.py&quot; --lowerings --truth-tables" />
+  </Target>
+</Project>

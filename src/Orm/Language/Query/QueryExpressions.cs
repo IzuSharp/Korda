@@ -2,17 +2,26 @@ namespace Korda.Orm;
 
 internal static partial class QueryExpressions
 {
+    // List bindings own a logical slot even when SQL rendering eliminates all physical occurrences.
+    internal static IEnumerable<SlotId> CapturedSlots(SqlNode node)
+    {
+        if (node is ParameterNode parameter) yield return parameter.Slot;
+        if (node is InNode list) yield return list.ListSlot;
+        foreach (var child in Children(node))
+            foreach (var slot in CapturedSlots(child)) yield return slot;
+    }
+
     // Subqueries introduce new grouping contexts. An aggregate evaluated OVER a
     // window is not an ordinary grouping aggregate in the enclosing SELECT.
     internal static bool IsAggregate(SqlNode node) => node is AggregateCallNode
         or NamedFunctionNode { Category: FunctionCategory.Aggregate }
-        or FunctionNode { Function: FunctionId.Count or FunctionId.Sum or FunctionId.Avg or FunctionId.Min or FunctionId.Max };
+        or FunctionNode { Function: FunctionId.Count or FunctionId.Sum or FunctionId.Avg or FunctionId.Min or FunctionId.Max or FunctionId.Grouping };
 
     internal static bool IsWindow(SqlNode node) => node is OverNode or WindowCallNode;
     internal static bool ContainsAggregate(SqlNode node) =>
-        node is not QueryNode && !IsWindow(node) && (IsAggregate(node) || Children(node).Any(ContainsAggregate));
+        node is not (QueryNode or NestedMultisetNode) && !IsWindow(node) && (IsAggregate(node) || Children(node).Any(ContainsAggregate));
     internal static bool ContainsWindow(SqlNode node) =>
-        node is not QueryNode && (IsWindow(node) || Children(node).Any(ContainsWindow));
+        node is not (QueryNode or NestedMultisetNode) && (IsWindow(node) || Children(node).Any(ContainsWindow));
 
     // Repeated declarations of a column allocate fresh SqlName arrays. Match the
     // relation ID and identifier segments, and never identify columns by spelling alone.
@@ -23,8 +32,10 @@ internal static partial class QueryExpressions
         if (Equals(left, right)) return true;
         bool metadata = (left, right) switch
         {
+            (SqlFragmentNode a, SqlFragmentNode b) => a.Profile == b.Profile && a.ResultType == b.ResultType && a.ConversionId == b.ConversionId &&
+                a.TextSegments.SequenceEqual(b.TextSegments, StringComparer.Ordinal),
             (ColumnNode a, ColumnNode b) => a.Relation == b.Relation && a.Type == b.Type &&
-                a.ConversionId == b.ConversionId && a.Name.Segments.SequenceEqual(b.Name.Segments, StringComparer.Ordinal),
+                a.ConversionId == b.ConversionId && a.Name == b.Name,
             (ArithmeticNode a, ArithmeticNode b) => a.Operation == b.Operation && a.ResultType == b.ResultType && a.ConversionId == b.ConversionId,
             (FunctionNode a, FunctionNode b) => a.Function == b.Function && a.Distinct == b.Distinct && a.ResultType == b.ResultType && a.ConversionId == b.ConversionId,
             (CastNode a, CastNode b) => a.ResultType == b.ResultType && a.ConversionId == b.ConversionId,
@@ -70,8 +81,17 @@ internal static partial class QueryExpressions
 
     internal static IEnumerable<SqlNode> Children(SqlNode node) => node switch
     {
-        ParameterNode or LiteralNode or ColumnNode or TruthNode or TableNode or CteReferenceNode or ExcludedNode
-            or JsonPathNode or SqlVariableNode or SequenceValueNode => [],
+        ParameterNode or DomainValueNode or LiteralNode or ColumnNode or TruthNode or TableNode or CteReferenceNode or ExcludedNode
+            or JsonPathNode or SqlVariableNode or SequenceValueNode or DefaultNode or QualifiedAsteriskNode or NoConditionNode => [],
+        TryCastNode n => [n.Value],
+        SqlFragmentCommandNode n => [n.Fragment],
+        SqlFragmentStorageNode n => [n.Fragment],
+        SqlPartListNode n => n.Parts,
+        PhysicalLocatorNode n => [n.Column],
+        SqlFragmentTableNode n => [n.Fragment],
+        SqlFragmentQueryNode n => [n.Fragment],
+        SqlFragmentNode n => n.Slots.Select(slot => n.Children[slot]),
+        CollatedNode n => [n.Value],
         AliasNode n => [n.Expression],
         CompareNode n => [n.Left, n.Right],
         JunctionNode n => [n.Left, n.Right],
@@ -92,9 +112,11 @@ internal static partial class QueryExpressions
         RowInNode n => [n.Row, n.Query],
         ScalarSubqueryNode n => [n.Query],
         ExistsNode n => [n.Query],
+        SelectNullTestNode n => [n.Query],
         NamedWindowNode n => [n.Definition],
         WindowNode n => n.Partition.Concat(Order(n.Order)).Concat(Present(n.Frame?.Start.OffsetExpression, n.Frame?.End.OffsetExpression)),
         OverNode n => Present(n.Function, n.InlineWindow),
+        DataChangeDeltaNode n => [n.Mutation],
         ReturningProjectionNode n => Items(n.Items),
         DmlNode n => MutationChildren(n),
         SelectNode n => n.Ctes.Cast<SqlNode>().Concat(Items(n.Projection)).Concat(Present(n.From)).Concat(n.Joins)
@@ -102,8 +124,10 @@ internal static partial class QueryExpressions
             .Concat(Present(n.Qualify)).Concat(n.Distinct.Keys).Concat(Order(n.OrderBy)).Concat(Present(n.Seek, n.Limit, n.Offset)),
         SetNode n => n.Ctes.Cast<SqlNode>().Append(n.Left).Append(n.Right).Concat(Order(n.OrderBy)).Concat(Present(n.Limit, n.Offset)),
         CteDefinitionNode n => [n.Body],
+        TableProjectionNode n => Present(n.Source, n.Predicate),
         DerivedTableNode n => [n.Query],
-        JoinNode n => Present(n.Right, n.On, n.Constraint?.Predicate)
+        JoinedRelationNode n => Present(n.Left, n.Join, n.Filter),
+        JoinNode n => Present(n.Right, n.On, n.Constraint?.Predicate).Concat(n.LeftPartition).Concat(n.RightPartition)
             .Concat(n.Constraint?.Using ?? []).Concat(n.Constraint?.Keys.SelectMany(k => Present(k.Target, k.Value)) ?? []),
         AggregateCallNode n => n.Arguments.Concat(Present(n.Filter)).Concat(Order(n.WithinGroup)),
         WindowCallNode n => Present(n.Function, n.InlineWindow, n.Offset, n.Default),

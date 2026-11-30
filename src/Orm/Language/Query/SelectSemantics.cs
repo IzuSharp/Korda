@@ -7,21 +7,21 @@ namespace Korda.Orm;
 internal static partial class SqlSemanticBuilder
 {
     internal static SelectNode From(QueryNode query, SqlNode relation) =>
-        QueryOperations.RequireSelect(query, "From") with { From = relation };
+        QueryOperations.RequireSelect(query, "From") with { From = relation, OmittedFrom = false };
     internal static SelectNode Where(QueryNode query, SqlNode condition) =>
-        QueryOperations.RequireSelect(query, "Where") with { Where = condition };
+        QueryOperations.RequireSelect(query, "Where") with { Where = condition is NoConditionNode ? null : condition };
     internal static SelectNode GroupBy(QueryNode query, ImmutableArray<SqlNode> fields) =>
-        QueryOperations.RequireSelect(query, "GroupBy") with { GroupBy = fields };
+        QueryOperations.RequireSelect(query, "GroupBy") with { GroupBy = fields, GroupByDistinct = false };
     internal static SelectNode Having(QueryNode query, SqlNode condition) =>
-        QueryOperations.RequireSelect(query, "Having") with { Having = condition };
+        QueryOperations.RequireSelect(query, "Having") with { Having = condition is NoConditionNode ? null : condition };
     internal static SelectNode Qualify(QueryNode query, SqlNode condition) =>
-        QueryOperations.RequireSelect(query, "Qualify") with { Qualify = condition };
+        QueryOperations.RequireSelect(query, "Qualify") with { Qualify = condition is NoConditionNode ? null : condition };
 
     internal static SelectNode AppendJoin(QueryNode query, SqlNode right, JoinKind kind, SqlNode? on)
     {
         var select = QueryOperations.RequireSelect(query, "Join");
-        if (!Enum.IsDefined(kind) || (kind == JoinKind.Cross) != (on is null))
-            throw Diagnostics.Argument("KORM-QUERY-002", nameof(kind), "A cross join has no ON; a qualified join requires ON.");
+        if (!Enum.IsDefined(kind) || (kind == JoinKind.Cross || NaturalJoinKind(kind)) != (on is null))
+            throw Diagnostics.Argument("KORM-QUERY-002", nameof(kind), "CROSS and NATURAL joins exclude ON. Other qualified joins require an explicit join condition.");
         return select with { Joins = select.Joins.Add(Join(kind, right, on)) };
     }
 
@@ -34,11 +34,16 @@ internal static partial class SqlSemanticBuilder
 
     internal static QueryNode Page(QueryNode query, SqlNode count, bool offset)
     {
-        bool int32 = count is ParameterNode { Type.Id.Value: "int32", Type.Nullability: SqlNullability.NonNull };
-        bool literal = count is LiteralNode { Value: TypedLiteral.IntegerValue { Value: >= 0 and <= int.MaxValue },
-            Type.Id.Value: "int32", Type.Nullability: SqlNullability.NonNull };
-        if (!int32 && (offset || !literal))
+        bool parameter = count is ParameterNode { Type.Id.Value: "int32" or "int64", Type.Nullability: SqlNullability.NonNull };
+        bool literal = count is LiteralNode { Value: TypedLiteral.IntegerValue { Value: >= 0 },
+            Type.Id.Value: "int32" or "int64", Type.Nullability: SqlNullability.NonNull };
+        if (!parameter && !literal)
             throw Diagnostics.Argument("KORM-QUERY-001", nameof(count), "Invalid pagination expression.");
+        if (!offset && literal && count is LiteralNode { Value: TypedLiteral.IntegerValue { Value: > 100 } } &&
+            query is SelectNode { LimitPercent: true } or SetNode { LimitPercent: true })
+            throw Diagnostics.Range("KORM-QUERY-001", nameof(count), "The percentage cannot exceed one hundred.");
+        if (count is ParameterNode input)
+            count = input with { Constraint = input.Type.Id.Value == "int64" ? ParameterValueConstraint.NonNegativeInt64 : ParameterValueConstraint.NonNegativeInt32 };
         return query switch
         {
             SelectNode select => offset ? select with { Offset = count } : select with { Limit = count },
@@ -50,18 +55,17 @@ internal static partial class SqlSemanticBuilder
     internal static QueryNode OrderBy(QueryNode query, ImmutableArray<SortNode> fields)
     {
         if (query is SelectNode select) return select with { OrderBy = fields };
-        var set = (SetNode)query;
-        var left = set.Left;
-        while (left is SetNode nested) left = nested.Left;
-        var output = ((SelectNode)left).Projection;
+        if (query is not SetNode set)
+            throw new KordaOrmException("KORM-QUERY-001", "OrderBy", "Order a declared query through an outer SELECT.");
+        var output = QueryOutputs(set.Left);
         var order = ImmutableArray.CreateBuilder<SortNode>(fields.Length);
         foreach (var field in fields)
         {
             var key = field.Expression;
-            ProjectionItem? match = null;
+            ProjectionItem? match = OrderPosition(key, output);
             foreach (var item in output)
-                if (key is AliasNode alias && alias.Alias == item.Alias ||
-                    QueryExpressions.Equivalent(Unalias(key), item.Expression))
+                if (match is null && (key is AliasNode alias && alias.Alias == item.Alias ||
+                    QueryExpressions.Equivalent(Unalias(key), item.Expression)))
                 {
                     match = item;
                     break;

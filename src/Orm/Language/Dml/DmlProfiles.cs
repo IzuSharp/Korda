@@ -25,6 +25,21 @@ internal static partial class DmlValidator
 
     private static void CheckProfile(DmlNode node, SqlProfile profile)
     {
+        if (node is UpdateNode or DeleteNode) MutationTail.ValidateProfile(node, profile);
+        if (node is DeleteNode { Using.IsEmpty: false, Returning: { } output } limited && MutationTail.KeySelection(limited, profile))
+        {
+            foreach (var item in output.Items)
+            {
+                // The bounded deletion moves USING inside the key selector. Recheck the result
+                // with just the target and its own subqueries; lexical CTEs were validated at finalization.
+                var ctes = Descendants(item.Expression).OfType<CteReferenceNode>().Select(cte => cte.Cte).ToImmutableHashSet();
+                try { QueryValidator.ValidateExpression(item.Expression, [limited.Target.Relation], ctes, "Delete.Returning"); }
+                catch (KordaOrmException error) when (error.Code == "KORM-SCOPE-001")
+                {
+                    throw Unsupported(profile, "KORM-DIALECT-005", "DeleteLimitSourceReturning");
+                }
+            }
+        }
         var family = profile.Family;
         bool duplicateKey = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
         if (!Ctes(node).IsEmpty && (family == DatabaseFamily.MariaDb || family == DatabaseFamily.MySql && node is InsertNode))
@@ -36,12 +51,12 @@ internal static partial class DmlValidator
                 (node is UpdateNode || node is DeleteNode { Using.IsEmpty: false });
             if (unsupported)
                 throw Unsupported(profile, "KORM-DIALECT-005", node.Kind + "Returning");
-            if (family == DatabaseFamily.Sqlite)
+            if (family is DatabaseFamily.Sqlite or DatabaseFamily.MariaDb)
                 foreach (var item in returning.Items)
                 {
                     if (QueryExpressions.ContainsAggregate(item.Expression) || QueryExpressions.ContainsWindow(item.Expression))
                         throw Unsupported(profile, "KORM-DIALECT-005", "AggregateOrWindowReturning");
-                    if (Descendants(item.Expression, enterQueries: false).Any(expression =>
+                    if (family == DatabaseFamily.Sqlite && Descendants(item.Expression, enterQueries: false).Any(expression =>
                         expression is ColumnNode column && column.Relation != returning.Target))
                         throw Unsupported(profile, "KORM-DIALECT-005", "NonTargetRelation");
                 }
@@ -50,7 +65,7 @@ internal static partial class DmlValidator
         if (node is DeleteNode { Using.IsEmpty: false } && family == DatabaseFamily.Sqlite)
             throw Unsupported(profile, "KORM-DIALECT-001", "DeleteUsing");
         if (node is UpdateNode update && duplicateKey)
-            CheckOldRowReferences(update.Assignments, profile);
+            CheckOldRowReferences(ScalarAssignments(update.Assignments, profile), profile);
         if (node is InsertNode { Conflict: { } conflict } insert)
             CheckConflictProfile(insert, conflict, profile);
     }
@@ -81,7 +96,38 @@ internal static partial class DmlValidator
         }
     }
 
-    private static void CheckOldRowReferences(ImmutableArray<AssignmentNode> assignments, SqlProfile profile)
+    // Row-valued SELECT must be evaluated once per target row. Never duplicate a general
+    // query across output columns: volatile expressions, cardinality and locks are observable.
+    internal static IEnumerable<AssignmentNode> ScalarAssignments(IEnumerable<UpdateAssignment> assignments, SqlProfile profile)
+    {
+        foreach (var assignment in assignments)
+        {
+            if (assignment is AssignmentNode scalar)
+            {
+                yield return scalar;
+                continue;
+            }
+            var row = (RowAssignmentNode)assignment;
+            var columns = AssignedColumns(row).ToArray();
+            if (row.Value is RowValueNode values)
+                for (int i = 0; i < columns.Length; i++)
+                    yield return new(columns[i], values.Items[i]);
+            else if (columns.Length == 1)
+                yield return new(columns[0], row.Value);
+            else if (row.Value is SelectNode { From: null, Where: null, Having: null, Qualify: null,
+                Joins.IsEmpty: true, GroupBy.IsEmpty: true, Windows.IsEmpty: true, OrderBy.IsEmpty: true,
+                Limit: null, Offset: null, Ctes.IsEmpty: true, Seek: null, LockClause: null,
+                Distinct.Kind: SelectDistinctKind.All } select &&
+                select.Projection.All(item => item.Expression is ParameterNode or LiteralNode))
+            {
+                for (int i = 0; i < columns.Length; i++)
+                    yield return new(columns[i], select.Projection[i].Expression);
+            }
+            else throw Unsupported(profile, "KORM-DIALECT-001", "UpdateRowQuerySingleEvaluation");
+        }
+    }
+
+    private static void CheckOldRowReferences(IEnumerable<AssignmentNode> assignments, SqlProfile profile)
     {
         var written = assignments.Select(a => a.Target.Name.Segments[0]).ToHashSet(StringComparer.Ordinal);
         foreach (var assignment in assignments)
@@ -143,12 +189,16 @@ internal static partial class DmlValidator
                     yield return from;
                 if (update.Where is { } updateWhere)
                     yield return updateWhere;
+                foreach (var term in update.OrderBy) yield return term.Expression;
+                if (update.Limit is { } updateLimit) yield return updateLimit;
                 break;
             case DeleteNode delete:
                 foreach (var source in delete.Using)
                     yield return source;
                 if (delete.Where is { } deleteWhere)
                     yield return deleteWhere;
+                foreach (var term in delete.OrderBy) yield return term.Expression;
+                if (delete.Limit is { } deleteLimit) yield return deleteLimit;
                 break;
         }
         if (Returning(mutation) is { } result)

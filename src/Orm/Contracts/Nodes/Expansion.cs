@@ -18,22 +18,50 @@ internal enum AggregateId
 
 internal enum SqlVolatility { Immutable, StablePerStatement, Volatile, Unknown }
 internal enum FunctionCategory { Scalar, Aggregate, Window, Table }
-internal enum NullTreatment { Default, RespectNulls, IgnoreNulls }
-internal enum WindowValueOrigin { Default, First, Last }
-internal enum Quantifier { Any, All }
+/// <summary>The SQL treatment of NULL inputs in a value window function.</summary>
+public enum NullTreatment
+{
+    /// <summary>Omit the modifier.</summary>
+    Default,
+    /// <summary>Include NULL inputs.</summary>
+    RespectNulls,
+    /// <summary>Skip NULL inputs.</summary>
+    IgnoreNulls
+}
+/// <summary>The end from which NTH_VALUE counts rows.</summary>
+public enum WindowValueOrigin
+{
+    /// <summary>Omit the modifier.</summary>
+    Default,
+    /// <summary>Count from the beginning.</summary>
+    First,
+    /// <summary>Count from the end.</summary>
+    Last
+}
+/// <summary>The comparison quantifier of a SQL set.</summary>
+public enum Quantifier
+{
+    /// <summary>At least one input must match.</summary>
+    Any,
+    /// <summary>Every input must match.</summary>
+    All
+}
 internal enum GroupingKind { Empty, Rollup, Cube, GroupingSets }
 internal enum SeekDirection { Before, After }
 internal enum ComparisonSource { Query, Array }
 internal enum PatternQuantifier { One, Any, All }
-internal enum PredicateOperation { Xor, IsDocument, IsJson, BinaryLike, BinaryNotLike, Like, NotLike, Similar, Overlaps, RowIsDistinctFrom, RowIsNotDistinctFrom }
+internal enum PredicateOperation
+{
+    Xor, IsDocument, IsJson, BinaryLike, BinaryNotLike, Like, NotLike, Similar, Overlaps,
+    RowIsDistinctFrom, RowIsNotDistinctFrom, LikeIgnoreCase, Regex, Contains, StartsWith, EndsWith,
+    ContainsIgnoreCase, StartsWithIgnoreCase, EndsWithIgnoreCase, EqualIgnoreCase, BetweenSymmetric, NotSimilar, InFields
+}
 internal enum RelationJoinConstraint { On, Using, Key }
-internal enum RelationSampleMethod { Bernoulli, System }
-internal enum RelationSampleUnit { Rows, Percent }
-internal enum TableFunctionKind { Named, GenerateSeries, Unnest, JsonEach, JsonTree }
+internal enum TableFunctionKind { Named, GenerateSeries, Unnest, JsonEach, JsonTree, RowsFrom }
 internal enum DocumentNullPolicy { Default, Null, Absent }
 internal enum DocumentOnOutcome { Default, Null, Error, EmptyArray, EmptyObject, Value }
 internal enum JsonWrapper { Default, Without, Conditional, Unconditional }
-internal enum XmlConstruction { Document, Content, Element, Attributes, Forest, Pi, Serialize }
+internal enum XmlConstruction { Document, Content, Element, Attributes, Forest, Pi, Serialize, SerializeDocument, SerializeContent, Query, Exists }
 internal enum XmlPassing { Default, ByValue, ByReference }
 internal enum SequenceAction { Current, Next }
 
@@ -41,17 +69,34 @@ internal sealed record AggregateCallNode(AggregateId Operation, ImmutableArray<S
     bool Distinct, SqlNode? Filter, ImmutableArray<SortNode> WithinGroup,
     SqlTypeDescriptor ResultType, string? ConversionId) : SqlNode(NodeKind.AggregateCall)
 {
+    internal NestedShapeDescriptor? CollectionShape
+    {
+        get;
+        init
+        {
+            if (value is not null && Operation is not (AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct))
+                throw new KordaOrmException("KORM-NESTED-001", "Aggregate", "Only a multiset aggregate carries an element shape.");
+            field = value;
+        }
+    }
+    internal DocumentNullPolicy DocumentNulls { get; init; }
+    internal SqlTypeDescriptor? Returning { get; init; }
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
     public ImmutableArray<SortNode> WithinGroup { get; init => field = Frozen.Copy(value); } = Frozen.Copy(WithinGroup);
 }
 internal sealed record WindowCallNode(SqlNode Function, string? WindowName, WindowNode? InlineWindow,
     NullTreatment NullTreatment, WindowValueOrigin Origin, SqlNode? Offset, SqlNode? Default,
-    SqlTypeDescriptor ResultType, string? ConversionId) : SqlNode(NodeKind.WindowCall);
+    SqlTypeDescriptor ResultType, string? ConversionId) : SqlNode(NodeKind.WindowCall)
+{
+    internal NamedWindowNode? DeclaredWindow { get; init; }
+}
 internal sealed record NamedFunctionNode(SqlName Name, FunctionCategory Category,
     ImmutableArray<SqlTypeDescriptor> ParameterTypes, SqlTypeDescriptor ResultType,
     ImmutableArray<SqlNode> Arguments, SqlVolatility Volatility, string CapabilityId)
     : SqlNode(NodeKind.NamedFunction)
 {
+    // DISTINCT applies to a declared aggregate call as a whole, including multi-column input.
+    internal bool Distinct { get; init; }
     public ImmutableArray<SqlTypeDescriptor> ParameterTypes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(ParameterTypes);
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
 }
@@ -92,16 +137,20 @@ internal sealed record JoinConstraintNode(RelationJoinConstraint Constraint, Sql
     public ImmutableArray<ColumnNode> Using { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Using);
     public ImmutableArray<AssignmentNode> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
 }
-internal sealed record SampleNode(RelationSampleMethod Method, SqlNode Size, RelationSampleUnit Unit, SqlNode? Seed);
+internal sealed record SampleNode(SampleMethod? Method, SqlNode Size, SampleSizeType? Unit, SqlNode? Seed);
 internal sealed record RelationDecorationNode(SqlNode Source, ResultShape Shape,
     bool Lateral, SampleNode? Sample, bool WithOrdinality, string? OrdinalityColumn,
     RelationId Relation, string Alias, ImmutableArray<SqlName> Hints) : SqlNode(NodeKind.RelationDecoration)
 {
+    internal bool Only { get; init; }
     public ImmutableArray<SqlName> Hints { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Hints);
 }
 internal readonly record struct SqlVariableId(int Value);
 internal sealed record SqlVariable(SqlVariableId Id, string Name, SqlTypeDescriptor Type);
-internal sealed record SqlVariableNode(SqlVariableId Id, SqlTypeDescriptor Type) : SqlNode(NodeKind.SqlVariable);
+internal sealed record SqlVariableNode(SqlVariableId Id, SqlTypeDescriptor Type) : SqlNode(NodeKind.SqlVariable)
+{
+    internal string? DeclaredName { get; init; }
+}
 internal sealed record SQLLambdaNode(ImmutableArray<SqlVariable> Parameters, SqlNode Body,
     ImmutableArray<SlotId> CapturedSlots, SqlTypeDescriptor ResultType) : SqlNode(NodeKind.SQLLambda)
 {
@@ -115,6 +164,8 @@ internal sealed record JsonConstructionNode(FunctionId Operation, ImmutableArray
     ImmutableArray<SqlNode> Arguments, DocumentNullPolicy NullPolicy, SqlTypeDescriptor ResultType,
     JsonWrapper Wrapper, DocumentOutcome OnEmpty, DocumentOutcome OnError) : SqlNode(NodeKind.JsonConstruction)
 {
+    internal SqlTypeDescriptor BaseType { get; init; } = ResultType;
+    internal SqlTypeDescriptor? Returning { get; init; }
     /// <summary>The logical result members in projection order.</summary>
     public ImmutableArray<DocumentMemberNode> Members { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Members);
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);

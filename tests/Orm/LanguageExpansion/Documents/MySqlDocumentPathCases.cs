@@ -1,0 +1,126 @@
+using Korda.Orm;
+
+internal static class MySqlDocumentPathCases
+{
+    internal static void Run(string directory, params DatabaseFamily[] families)
+    {
+        foreach (var family in families)
+        {
+            var declared = ExpansionFixtureProfiles.For(family);
+            var profile = declared with {
+                MinimumVersion = new Version(declared.MinimumVersion.Major, declared.MinimumVersion.Minor, 0),
+                MaximumExclusive = new Version(declared.MaximumExclusive.Major, declared.MaximumExclusive.Minor, 0, 0)
+            };
+            var caps = ExpansionCatalog.Describe(profile);
+            if (caps.Require("document.json-query", "json-query.singular-path.json").State != SqlCapabilityState.Emulated ||
+                caps.Require("document.default-on-empty", "json-value.singular-path.bound-json-default").State != SqlCapabilityState.Emulated ||
+                caps.Require("document.json-value", "json-value.singular-path.correlated-default").ReasonId != "document.json-table-path.default-scope")
+                throw new Exception("Missing JSON path representation or effect-specific capability.");
+            var document = Sql.Param("payload", Sql.NullableJsonType);
+            var input = Sql.Value(document);
+            var path = Sql.Literal("$.n", SqlTypes.Text);
+            var query = Sql.JsonQuery(input, path).Returning(Sql.NullableJsonType);
+            foreach (var outside in new[] {
+                profile with { MinimumVersion = new Version(profile.MinimumVersion.Major, profile.MinimumVersion.Minor - 1, 0) },
+                profile with { MaximumExclusive = new Version(profile.MaximumExclusive.Major, profile.MaximumExclusive.Minor, 0, 1) }
+            })
+            {
+                void Outside<T>(Field<T> expression, string reason)
+                {
+                    try { new TestWriter(outside, _ => throw new Exception("Out-of-range profile visited a bind.")).Render(expression.Node); }
+                    catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == reason) { return; }
+                    throw new Exception("An unverified version entered path lowering.");
+                }
+                Outside(query.NullOnEmpty(), "document.json-table-path.version");
+                if (family == DatabaseFamily.MySql)
+                    Outside(Sql.JsonValue(input,path).Returning(SqlTypes.NullableInt64), "document.mysql.json-value.version");
+            }
+            Emit("query", query.WithoutWrapper().NullOnEmpty().ErrorOnError());
+            Emit("quoted-member", Sql.JsonQuery(input, Sql.Literal("$.\"o'clock.🍑\"", SqlTypes.Text)).NullOnEmpty());
+            Emit("composed", Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty()));
+            Emit("nested", Sql.JsonArray(Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty())));
+            var sub = Sql.Select(query.WithoutWrapper().As("payload"));
+            var derived = sub.AsTable("results");
+            RequireRejection(Sql.Select(Sql.JsonArray(derived.Column("payload", Sql.NullableJsonType))).From(derived).Node);
+            var definition = Sql.Cte("paths", sub);
+            var cte = definition.As("p");
+            RequireRejection(Sql.Select(Sql.JsonArray(cte.Column("payload", Sql.NullableJsonType))).From(cte).With(definition).Node);
+            RequireRejection(Sql.Select(Sql.JsonArray(query, Sql.Literal(5,SqlTypes.Int32))).Node);
+            void RequireRejection(QueryNode select)
+            {
+                try { StoredAggregateInputs.Validate(select,profile); }
+                catch (KordaOrmException e) when (e.Code=="KORM-DIALECT-001" && e.Operation=="document.json-table-path.enclosing-packet") { return; }
+                throw new Exception("The outer JSON representation has no validated packet budget.");
+            }
+            Emit("conditional", query.WithConditionalWrapper().NullOnEmpty());
+            Emit("wrapped", query.WithUnconditionalWrapper().WithJsonOnEmpty(JsonPathOutcome.EmptyObject));
+            Emit("query-error", query.ErrorOnEmpty().NullOnError());
+            Reject(Sql.JsonQuery(input, Sql.Value("$.n", SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-parameter");
+            Reject(Sql.JsonQuery(input, Sql.Literal("$[*]", SqlTypes.Text)).WithConditionalWrapper(), "document.json-table-path.path-cardinality");
+            Reject(query.Returning(SqlTypes.NullableText), "document.json-table-path.returning");
+            var scalar = Sql.JsonValue(input, path);
+            Emit("scalar", scalar.NullOnEmpty().NullOnError());
+            Emit("scalar-error", scalar.ErrorOnError());
+            Reject(scalar.DefaultOnError(Table.Define(Sql.Name("j")).Column("outer_json", Sql.NullableJsonType)), "document.json-table-path.default-scope");
+            var empty = Sql.Param("on_empty", Sql.NullableJsonType);
+            var error = Sql.Param("on_error", Sql.NullableJsonType);
+            var withDefaults = scalar.DefaultOnEmpty(Sql.Value(empty)).DefaultOnError(Sql.Value(error));
+            var slots = new List<SlotId>();
+            var defaultsSql = new TestWriter(profile, p => slots.Add(p.Slot)).Render(withDefaults.Node);
+            if (!slots.SequenceEqual(new[] { empty.Id, error.Id, document.Id }))
+                throw new Exception("Fallback/document SQL parameter order or identity changed.");
+            File.WriteAllText(Path.Combine(directory, family + "-path-scalar-default.sql"), "SELECT " + defaultsSql);
+            {
+                var text = Sql.JsonValue(input, path).Returning(SqlTypes.NullableText);
+                Emit("text", text.NullOnEmpty().NullOnError());
+                Emit("text-default", text.DefaultOnEmpty(Sql.Literal("missing's", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("bad", SqlTypes.NullableText)));
+                Emit("type-error", text.ErrorOnError());
+                Emit("missing-error", text.ErrorOnEmpty());
+                Reject(text.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)), "document.json-table-path.default");
+                if (family == DatabaseFamily.MariaDb)
+                    Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt64), "document.maria.json-value.conversion-warning");
+            }
+            if (family == DatabaseFamily.MySql)
+            {
+                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDecimal), "document.mysql.json-value.decimal-facets");
+                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableTime), "document.mysql.json-value.temporal-domain");
+                var amount = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 28, Scale: 4) });
+                var numeric = Sql.JsonValue(input, path).Returning(amount);
+                Emit("decimal", numeric.DefaultOnEmpty(Sql.Literal((decimal?)1.1250m, amount)).NullOnError());
+                try
+                {
+                    _ = Sql.Literal((decimal?)0.12345m, amount);
+                    throw new Exception("A JSON decimal fallback lost its declared scale.");
+                }
+                catch (KordaOrmException e) when (e.Code == "KORM-BIND-005") { }
+                var unsigned = Sql.JsonValue(input, path).Returning(SqlTypes.NullableUInt64);
+                var floating = Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64);
+                Emit("unsigned", unsigned.DefaultOnEmpty(Sql.Literal((ulong?)ulong.MaxValue, SqlTypes.NullableUInt64)).NullOnError());
+                Emit("double", floating.DefaultOnError(Sql.Literal((double?)-1.25, SqlTypes.NullableFloat64)).NullOnEmpty());
+            }
+
+            void Emit<T>(string name, Field<T> field)
+            {
+                StoredAggregateInputs.Validate(Sql.Select(field).Node, profile);
+                int count = 0;
+                var writer = new TestWriter(profile, parameter =>
+                {
+                    if (parameter.Slot != document.Id || parameter.Type != Sql.NullableJsonType.Descriptor)
+                        throw new Exception("Path lowering changed the document parameter identity or carrier.");
+                    count++;
+                });
+                var sql = writer.Render(field.Node);
+                if (count != 1) throw new Exception("Document expression was not visited exactly once.");
+                File.WriteAllText(Path.Combine(directory, family + "-path-" + name + ".sql"), "SELECT " + sql);
+            }
+
+            void Reject<T>(Field<T> field, string expected)
+            {
+                var writer = new TestWriter(profile, _ => throw new Exception("Rejected shape visited a parameter."));
+                try { writer.Render(field.Node); }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == expected) { return; }
+                throw new Exception("Missing exact JSON path rejection: " + expected);
+            }
+        }
+    }
+}

@@ -1,0 +1,1843 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "E00",
+  "Operations": [
+    {
+      "OperationId": "aggregate.filter",
+      "Upstream": "impl.AbstractAggregateFunction.acceptArguments3",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "ArgumentBindings": [
+        "arguments",
+        "filter",
+        "withinGroup"
+      ],
+      "SemanticConstructor": {
+        "NodeKind": "AggregateCall",
+        "RecipeId": "aggregate.filter",
+        "ResultRule": "Keep the aggregate result descriptor and empty-set/NULL policy"
+      },
+      "Renderer": {
+        "LoweringRuleId": "aggregate.filter.case"
+      },
+      "ValuePolicy": {
+        "Captures": "existing-slots",
+        "SqlEffects": "derived-from-operands"
+      },
+      "Acceptance": {
+        "Positive": [
+          "LANGX-03"
+        ],
+        "Negative": [
+          "LANGX-03"
+        ]
+      },
+      "Disposition": "required-planned"
+    },
+    {
+      "OperationId": "aggregate.modifier.orderBy",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "aggregate",
+        "sortFields"
+      ],
+      "BuilderTransition": "Apply a typed modifier to an immutable expression.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Preserve the receiver result and conversion.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.OrderAggregate",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.modifier.orderBy",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.orderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E00"
+      ]
+    },
+    {
+      "OperationId": "aggregate.modifier.withinGroupOrderBy",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "aggregate",
+        "sortFields"
+      ],
+      "BuilderTransition": "Apply a typed modifier to an immutable expression.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Preserve the receiver result and conversion.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.OrderAggregate",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.modifier.withinGroupOrderBy",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.withinGroupOrderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "WithinGroupOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "WithinGroupOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E00"
+      ]
+    },
+    {
+      "OperationId": "aggregate.withinGroupOrderBy.deferred",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "aggregate",
+        "sortFields"
+      ],
+      "BuilderTransition": "Create a typed SQL expression from ordered operands.",
+      "TypeRule": "Use the closed CLR result carrier and SQL descriptor selected by the public overload.",
+      "NullRule": "Nullable on empty input.",
+      "ConversionRule": "Carry the stored ResultType/ConversionId into projection and OVER; distinct variants preserve their aggregate reader.",
+      "ScopeRule": "Children retain their source relation and grouping or window phase.",
+      "ResultShapeRule": "One typed scalar result.",
+      "SemanticConstructor": "Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderBy|Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderByReference",
+      "Renderer": "Korda.Orm.AggregateSqlWriter.TryWrite",
+      "AvailabilityId": "aggregate.withinGroupOrderBy.deferred",
+      "ValidatorIds": [
+        "aggregate.operand-type",
+        "aggregate.modifier"
+      ],
+      "ValuePolicy": "Evaluate CLR arguments in source order. Preserve frozen field/slot identity and visit SQL operands in emitted order.",
+      "Upstream": "org.jooq.withinGroupOrderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType",
+          "MethodName": "WithinGroupOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "direction",
+              "Type": "Korda.Orm.SortDirection",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "nulls",
+              "Type": "Korda.Orm.NullOrder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType",
+          "MethodName": "WithinGroupOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "direction",
+              "Type": "Korda.Orm.SortDirection",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "nulls",
+              "Type": "Korda.Orm.NullOrder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType",
+          "MethodName": "WithinGroupOrderByReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "direction",
+              "Type": "Korda.Orm.SortDirection",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "nulls",
+              "Type": "Korda.Orm.NullOrder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "AGG-E00"
+      ]
+    },
+    {
+      "OperationId": "model.e00.field-model",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "field"
+      ],
+      "BuilderTransition": "Recover or preserve the closed SQL operand and its captures.",
+      "TypeRule": "Retain the originating field, its declared type and only its referenced slots.",
+      "NullRule": "Preserve the declared SQL nullability.",
+      "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
+      "ScopeRule": "Freeze the original captured slots used by this operand.",
+      "ResultShapeRule": "Retain the originating field, its declared type and only its referenced slots.",
+      "SemanticConstructor": "Korda.Orm.SqlFieldOperand.From|Korda.Orm.SqlFieldOperand.get_Type|Korda.Orm.SqlFieldOperand.get_ConversionId",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.e00.field-model",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "ValuePolicy": "Copy the surviving slot identities and frozen values.",
+      "Upstream": "org.jooq.impl.QOM.FieldAlias.$field (closed CLR operand adapter)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFieldOperand",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.IField",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFieldOperand",
+          "MethodName": "get_Type",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFieldOperand",
+          "MethodName": "get_ConversionId",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "Operands/AtomModels.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "model.e00.field-witness",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Recover or preserve the closed SQL operand and its captures.",
+      "TypeRule": "Recover a typed field only after exact SQL descriptor agreement.",
+      "NullRule": "Preserve the declared SQL nullability.",
+      "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
+      "ScopeRule": "Freeze the original captured slots used by this operand.",
+      "ResultShapeRule": "Recover a typed field only after exact SQL descriptor agreement.",
+      "SemanticConstructor": "Korda.Orm.SqlFieldOperand.AsField",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.e00.field-witness",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "ValuePolicy": "Copy the surviving slot identities and frozen values.",
+      "Upstream": "org.jooq.impl.QOM.FieldAlias.$field (closed CLR operand adapter)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlFieldOperand",
+          "MethodName": "AsField",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Aggregates/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "model.e00.filterWhere.template",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "aggregate",
+        "predicate"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Apply the profile-owned SQL template to aggregate inputs, preserving typed template children and binding occurrences.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.FilterWhere",
+      "Renderer": "Korda.Orm.AggregateModel.FilterWhere",
+      "AvailabilityId": "model.e00.filterWhere.template",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.AggregateFilterStep.filterWhere",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
+    },
+    {
+      "OperationId": "model.e00.filterWhere.text",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "aggregate",
+        "profile",
+        "sql",
+        "children"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Apply the profile-owned SQL template to aggregate inputs, preserving typed template children and binding occurrences.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.FilterWhere",
+      "Renderer": "Korda.Orm.AggregateModel.FilterWhere",
+      "AvailabilityId": "model.e00.filterWhere.text",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.AggregateFilterStep.filterWhere",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
+    },
+    {
+      "OperationId": "model.e00.getFilterWhere",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Inspect or immutably replace the named SQL operands, validating their descriptor, conversion and ordering constraints. Frozen captures are selected only from surviving children.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.GetFilterWhere",
+      "Renderer": "Korda.Orm.AggregateModel.GetFilterWhere",
+      "AvailabilityId": "model.e00.getFilterWhere",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.AggregateFunction.$filterWhere, org.jooq.impl.QOM.AggregateFunction.$filterWhere",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetFilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
+    },
+    {
+      "OperationId": "model.e00.getWithinGroupOrderBy",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Inspect or immutably replace the named SQL operands, validating their descriptor, conversion and ordering constraints. Frozen captures are selected only from surviving children.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.GetWithinGroupOrderBy",
+      "Renderer": "Korda.Orm.AggregateModel.GetWithinGroupOrderBy",
+      "AvailabilityId": "model.e00.getWithinGroupOrderBy",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.impl.QOM.OrderedAggregateFunction.$withinGroupOrderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetWithinGroupOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlSortOperand>"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
+    },
+    {
+      "OperationId": "model.e00.query-witness",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "projection"
+      ],
+      "BuilderTransition": "Recover or preserve the closed SQL operand and its captures.",
+      "TypeRule": "Check projected degree, descriptor, conversion and mapped output before recovering the query.",
+      "NullRule": "Preserve the declared SQL nullability.",
+      "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
+      "ScopeRule": "Freeze the original captured slots used by this operand.",
+      "ResultShapeRule": "Check projected degree, descriptor, conversion and mapped output before recovering the query.",
+      "SemanticConstructor": "Korda.Orm.SqlQueryOperand.AsQuery|Korda.Orm.SqlQueryOperand.get_Columns",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.e00.query-witness",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "ValuePolicy": "Copy the surviving slot identities and frozen values.",
+      "Upstream": "org.jooq.impl.QOM.Exists.$query (closed CLR operand adapter)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueryOperand",
+          "MethodName": "AsQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "projection",
+              "Type": "Korda.Orm.Projection`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueryOperand",
+          "MethodName": "get_Columns",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.ResultColumn>"
+        }
+      ],
+      "Fixtures": [
+        "Operands/AtomModels.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "model.e00.scalar-query-witness",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Recover or preserve the closed SQL operand and its captures.",
+      "TypeRule": "Check that this subquery has exactly one column matching the declared type.",
+      "NullRule": "Preserve the declared SQL nullability.",
+      "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
+      "ScopeRule": "Freeze the original captured slots used by this operand.",
+      "ResultShapeRule": "Check that this subquery has exactly one column matching the declared type.",
+      "SemanticConstructor": "Korda.Orm.SqlQueryOperand.AsScalarQuery",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.e00.scalar-query-witness",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "ValuePolicy": "Copy the surviving slot identities and frozen values.",
+      "Upstream": "org.jooq.impl.QOM.Exists.$query (closed CLR operand adapter)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlQueryOperand",
+          "MethodName": "AsScalarQuery",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Operands/AtomModels.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "model.e00.sort-witness",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "type"
+      ],
+      "BuilderTransition": "Recover or preserve the closed SQL operand and its captures.",
+      "TypeRule": "Recover the typed sort field with its declared order and NULL placement.",
+      "NullRule": "Preserve the declared SQL nullability.",
+      "ConversionRule": "Check the effective conversion and complete descriptor when recovering a typed operand.",
+      "ScopeRule": "Freeze the original captured slots used by this operand.",
+      "ResultShapeRule": "Recover the typed sort field with its declared order and NULL placement.",
+      "SemanticConstructor": "Korda.Orm.SqlSortOperand.AsSort|Korda.Orm.SqlSortOperand.get_Field|Korda.Orm.SqlSortOperand.get_Direction|Korda.Orm.SqlSortOperand.get_Nulls",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.e00.sort-witness",
+      "ValidatorIds": [
+        "model.operand-witness"
+      ],
+      "ValuePolicy": "Copy the surviving slot identities and frozen values.",
+      "Upstream": "org.jooq.impl.QOM.OrderedAggregateFunction.$withinGroupOrderBy (closed CLR operand adapter)",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSortOperand",
+          "MethodName": "AsSort",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SortField"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSortOperand",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSortOperand",
+          "MethodName": "get_Direction",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SortDirection"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSortOperand",
+          "MethodName": "get_Nulls",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.NullOrder"
+        }
+      ],
+      "Fixtures": [
+        "Aggregates/Program.cs"
+      ]
+    },
+    {
+      "OperationId": "model.e00.withFilterWhere",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "value",
+        "filter"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Inspect or immutably replace the named SQL operands, validating their descriptor, conversion and ordering constraints. Frozen captures are selected only from surviving children.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.WithFilterWhere",
+      "Renderer": "Korda.Orm.AggregateModel.WithFilterWhere",
+      "AvailabilityId": "model.e00.withFilterWhere",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.impl.QOM.AggregateFunction.$filterWhere",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithFilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "filter",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
+    },
+    {
+      "OperationId": "model.e00.withWithinGroupOrderBy",
+      "FamilyId": "E00",
+      "NodeKind": "AggregateCall",
+      "OrderedChildRoles": [
+        "value",
+        "order"
+      ],
+      "BuilderTransition": "Return frozen operand metadata or a reconstructed typed expression.",
+      "TypeRule": "Inspect or immutably replace the named SQL operands, validating their descriptor, conversion and ordering constraints. Frozen captures are selected only from surviving children.",
+      "NullRule": "Preserve SQL NULL, explicit fallback and missing optional modifier as separate model states.",
+      "ConversionRule": "Retain effective conversions and check the exact declared type when recovering a scalar.",
+      "ScopeRule": "Retain the relation identity and lexical window name of each unchanged child.",
+      "ResultShapeRule": "Replacements preserve the closed result carrier and declared nullability.",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.WithWithinGroupOrderBy",
+      "Renderer": "Korda.Orm.AggregateModel.WithWithinGroupOrderBy",
+      "AvailabilityId": "model.e00.withWithinGroupOrderBy",
+      "ValidatorIds": [
+        "model.typed-operands"
+      ],
+      "ValuePolicy": "Rebuild the captured input set from surviving and replacement operands.",
+      "Upstream": "org.jooq.impl.QOM.OrderedAggregateFunction.$withinGroupOrderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithWithinGroupOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "order",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Operands"
+      ]
+    }
+  ],
+  "Signatures": [
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.0b30eaa0a7e0355193d2f9cd",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(SQL sql)",
+      "OperationId": "model.e00.filterWhere.template",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "predicate",
+              "Type": "Korda.Orm.SqlFragment",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.5dac6b5fe23776eb23264fac",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(Field<Boolean> field)",
+      "OperationId": "aggregate.filter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Boolean>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.5dfed2329e10325af44dbd5e",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(Condition condition)",
+      "OperationId": "aggregate.filter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "condition",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.6432f4dbfc635dc86138b09e",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(Collection<? extends Condition> conditions)",
+      "OperationId": "aggregate.filter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.695325f8c7577ce431d6b9c1",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(Condition... conditions)",
+      "OperationId": "aggregate.filter",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conditions",
+              "Type": "Korda.Orm.Condition[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.79afd01e3140c96cca6775e7",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(String sql, QueryPart... parts)",
+      "OperationId": "model.e00.filterWhere.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.9ca4b6d55484273567832a5a",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(String sql, Object... bindings)",
+      "OperationId": "model.e00.filterWhere.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFilterStep.filterWhere.f98aebfff309617dc37308c0",
+      "DeclaringType": "org.jooq.AggregateFilterStep",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Signature": "WindowBeforeOverStep<T> filterWhere(String sql)",
+      "OperationId": "model.e00.filterWhere.text",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "FilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "aggregate",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "profile",
+              "Type": "Korda.Orm.SqlProfile",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "sql",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "children",
+              "Type": "Korda.Orm.SqlTemplatePart[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.AggregateFunction.$filterWhere.944fcdb0de2273e3051f8c94",
+      "DeclaringType": "org.jooq.AggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFunction.java",
+      "Signature": "Condition $filterWhere()",
+      "OperationId": "model.e00.getFilterWhere",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetFilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.OrderedAggregateFunction.orderBy.3c2d44b4fa318ea07a70effb",
+      "DeclaringType": "org.jooq.OrderedAggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunction.java",
+      "Signature": "AggregateFilterStep<T> orderBy(Collection<? extends OrderField<?>> fields)",
+      "OperationId": "aggregate.modifier.orderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.OrderedAggregateFunction.orderBy.bef6bfbc8d3dde92a0a7ca85",
+      "DeclaringType": "org.jooq.OrderedAggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunction.java",
+      "Signature": "AggregateFilterStep<T> orderBy(OrderField<?>... fields)",
+      "OperationId": "aggregate.modifier.orderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "OrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.OrderedAggregateFunction.withinGroupOrderBy.0cf1da5325f0c6435d4236c6",
+      "DeclaringType": "org.jooq.OrderedAggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunction.java",
+      "Signature": "AggregateFilterStep<T> withinGroupOrderBy(Collection<? extends OrderField<?>> fields)",
+      "OperationId": "aggregate.modifier.withinGroupOrderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "WithinGroupOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.OrderedAggregateFunction.withinGroupOrderBy.30c03e22a0c6237ca67b4781",
+      "DeclaringType": "org.jooq.OrderedAggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunction.java",
+      "Signature": "AggregateFilterStep<T> withinGroupOrderBy(OrderField<?>... fields)",
+      "OperationId": "aggregate.modifier.withinGroupOrderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+          "MethodName": "WithinGroupOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "fields",
+              "Type": "Korda.Orm.SortField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.OrderedAggregateFunctionOfDeferredType.withinGroupOrderBy.24c14c45e0f42f556e504644",
+      "DeclaringType": "org.jooq.OrderedAggregateFunctionOfDeferredType",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunctionOfDeferredType.java",
+      "Signature": "<T> AggregateFilterStep<T> withinGroupOrderBy(OrderField<T> field)",
+      "OperationId": "aggregate.withinGroupOrderBy.deferred",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType",
+          "MethodName": "WithinGroupOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "direction",
+              "Type": "Korda.Orm.SortDirection",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "nulls",
+              "Type": "Korda.Orm.NullOrder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType",
+          "MethodName": "WithinGroupOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "direction",
+              "Type": "Korda.Orm.SortDirection",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "nulls",
+              "Type": "Korda.Orm.NullOrder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType",
+          "MethodName": "WithinGroupOrderByReference",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "direction",
+              "Type": "Korda.Orm.SortDirection",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "nulls",
+              "Type": "Korda.Orm.NullOrder",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AggregateFunction.$filterWhere.944fcdb0de2273e3051f8c94",
+      "DeclaringType": "org.jooq.impl.QOM.AggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Condition $filterWhere()",
+      "OperationId": "model.e00.getFilterWhere",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetFilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Condition"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.AggregateFunction.$filterWhere.e4d4e5a32f80afb8e7bf720c",
+      "DeclaringType": "org.jooq.impl.QOM.AggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Q $filterWhere(Condition condition)",
+      "OperationId": "model.e00.withFilterWhere",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithFilterWhere",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "filter",
+              "Type": "Korda.Orm.Condition",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.OrderedAggregateFunction.$withinGroupOrderBy.4db423ed7aea73312f1529c8",
+      "DeclaringType": "org.jooq.impl.QOM.OrderedAggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Q $withinGroupOrderBy(Collection<? extends SortField<?>> orderBy)",
+      "OperationId": "model.e00.withWithinGroupOrderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithWithinGroupOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "order",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.OrderedAggregateFunction.$withinGroupOrderBy.8085a96a8118384342ba5fab",
+      "DeclaringType": "org.jooq.impl.QOM.OrderedAggregateFunction",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends SortField<?>> $withinGroupOrderBy()",
+      "OperationId": "model.e00.getWithinGroupOrderBy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetWithinGroupOrderBy",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlSortOperand>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "public-type.AggregateFilterStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFilterStep.java",
+      "Symbol": "org.jooq.AggregateFilterStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q07",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "WindowBeforeOverStep<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.AggregateFunction",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/AggregateFunction.java",
+      "Symbol": "org.jooq.AggregateFunction",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q07",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [
+        "AggregateFilterStep<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.OrderedAggregateFunction",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunction.java",
+      "Symbol": "org.jooq.OrderedAggregateFunction",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T"
+      ],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.OrderedAggregateFunctionOfDeferredType",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/OrderedAggregateFunctionOfDeferredType.java",
+      "Symbol": "org.jooq.OrderedAggregateFunctionOfDeferredType",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "qom.AggregateFunction",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.AggregateFunction",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T",
+        "Q extends AggregateFunction<T, Q>"
+      ],
+      "SuperTypes": [
+        "org.jooq.AggregateFunction<T>",
+        "WindowFunction<T, Q>"
+      ]
+    },
+    {
+      "Id": "qom.OrderedAggregateFunction",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.OrderedAggregateFunction",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "T",
+        "Q extends OrderedAggregateFunction<T, Q>"
+      ],
+      "SuperTypes": [
+        "AggregateFunction<T, Q>"
+      ]
+    },
+    {
+      "Id": "renderer.AbstractAggregateFunction",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractAggregateFunction.java",
+      "Symbol": "org.jooq.impl.AbstractAggregateFunction.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

@@ -1,12 +1,18 @@
 namespace Korda.Orm;
 
 /// <summary>A typed immutable query expression.</summary>
-public sealed class Query<TRow>
+public sealed class Query<TRow> : IStatementPart
 {
+    SqlNode IStatementPart.StatementNode => Node;
+    ParameterValues IStatementPart.StatementCaptures => Captured;
+    ResultShape? IStatementPart.DeclaredResult => Projection.Shape;
+
     /// <summary>The fields and shape produced by this operation.</summary>
     public Projection<TRow> Projection { get; }
     internal QueryNode Node { get; }
     internal ParameterValues Captured { get; }
+    // AND/OR immediately following an omitted join belong to its discarded qualification.
+    internal bool OmittedJoinCondition { get; init; }
 
     internal Query(Projection<TRow> projection, QueryNode node, ParameterValues captured) =>
         (Projection, Node, Captured) = (projection, node, captured);
@@ -19,6 +25,8 @@ public enum SortDirection
     Ascending,
     /// <summary>The descending option.</summary>
     Descending,
+    /// <summary>Omit the direction keyword and use the SQL default.</summary>
+    Default,
 }
 /// <summary>The position of NULLs in an ordered result.</summary>
 public enum NullOrder
@@ -62,5 +70,14 @@ public enum JoinKind
     /// <summary>Require the database to respect the declared join order.</summary>
     Straight,
 }
+/// <summary>A scalar expression or explicitly directed SQL ordering key.</summary>
+public interface IOrderField { }
+
+/// <summary>An order field retaining its declared scalar CLR carrier.</summary>
+public interface IOrderField<T> : IOrderField { }
+
 /// <summary>An order key, direction and explicit or default NULL placement.</summary>
-public sealed record SortField(IField Field, SortDirection Direction, NullOrder Nulls);
+public sealed record SortField(IField Field, SortDirection Direction, NullOrder Nulls) : IOrderField
+{
+    internal bool Omit { get; init; }
+}

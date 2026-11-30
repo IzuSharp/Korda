@@ -31,7 +31,7 @@ internal static partial class SqlSemanticBuilder
     {
         FunctionId.Count or FunctionId.Sum or FunctionId.Avg or FunctionId.Min or FunctionId.Max => FunctionCategory.Aggregate,
         FunctionId.RowNumber or FunctionId.DenseRank or FunctionId.Rank => FunctionCategory.Window,
-        FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Concat or FunctionId.Lower or FunctionId.Upper or FunctionId.Length => FunctionCategory.Scalar,
+        FunctionId.Decode or FunctionId.FieldPosition or FunctionId.Greatest or FunctionId.Least or FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Concat or FunctionId.Lower or FunctionId.Upper or FunctionId.Length => FunctionCategory.Scalar,
         _ => RegisteredFunction(function).Category ?? throw UnsupportedType("Function.Context")
     };
 
@@ -40,7 +40,7 @@ internal static partial class SqlSemanticBuilder
         ExpressionEffects pure = new(SqlVolatility.Immutable, false);
         return node switch
         {
-            TruthNode or LiteralNode or ParameterNode or ColumnNode or SqlVariableNode => pure,
+            TruthNode or LiteralNode or ParameterNode or ColumnNode or PhysicalLocatorNode or SqlVariableNode => pure,
             AliasNode n => Effects(n.Expression),
             NullabilityNode n => Effects(n.Value),
             NullTestNode n => Effects(n.Expression),
@@ -56,7 +56,7 @@ internal static partial class SqlSemanticBuilder
             CastNode n => Effects(n.Value).With(new(SqlVolatility.Immutable, true)),
             ArithmeticNode n => Effects(n.Left).With(n.Right is null ? pure : Effects(n.Right)).With(new(SqlVolatility.Immutable, true)),
             CaseNode n => CaseEffects(n),
-            FunctionNode n when n.Function is FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length =>
+            FunctionNode n when n.Function is FunctionId.Decode or FunctionId.FieldPosition or FunctionId.Greatest or FunctionId.Least or FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length =>
                 Children(n.Arguments, pure),
             FunctionNode n when n.Function is FunctionId.Rand or FunctionId.Uuid => Children(n.Arguments, new(SqlVolatility.Volatile, false)),
             FunctionNode n => Children(n.Arguments, RegisteredFunction(n.Function).Effects),
@@ -104,7 +104,11 @@ internal static partial class SqlSemanticBuilder
     {
         if (operation is not (AggregateId.Count or AggregateId.CountDistinct or AggregateId.Sum or
             AggregateId.SumDistinct or AggregateId.Avg or AggregateId.AvgDistinct or AggregateId.Min or
-            AggregateId.MinDistinct or AggregateId.Max or AggregateId.MaxDistinct))
+            AggregateId.MinDistinct or AggregateId.Max or AggregateId.MaxDistinct or AggregateId.AnyValue or
+            AggregateId.ApproxCountDistinct or AggregateId.ApproxCountLargeDistinct or AggregateId.BoolAnd or
+            AggregateId.BoolOr or AggregateId.Every or AggregateId.VarPop or AggregateId.VarSamp or
+            AggregateId.StddevPop or AggregateId.StddevSamp or AggregateId.BitAndAgg or AggregateId.BitOrAgg or
+            AggregateId.BitXorAgg or AggregateId.BitNandAgg or AggregateId.BitNorAgg or AggregateId.BitXNorAgg))
             throw new KordaOrmException("KORM-DIALECT-001", "aggregate.filter.case",
                 "This aggregate requires an operation-specific FILTER lowering.") { Profile = profile };
     }

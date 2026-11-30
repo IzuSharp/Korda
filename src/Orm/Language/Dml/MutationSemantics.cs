@@ -4,7 +4,7 @@ namespace Korda.Orm;
 
 internal static partial class SqlSemanticBuilder
 {
-    internal static UpdateNode AppendAssignment(UpdateNode update, AssignmentNode assignment)
+    internal static UpdateNode AppendAssignment(UpdateNode update, UpdateAssignment assignment)
     {
         var ordered = update.Assignments.Add(assignment);
         DmlValidator.Assignments(update.Target, ordered, "Set");

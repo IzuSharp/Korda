@@ -5,8 +5,29 @@ namespace Korda.Orm;
 /// <summary>Builds immutable SELECT clauses while preserving the result type.</summary>
 public static partial class QueryOperations
 {
-    internal static Query<T> Replace<T>(Query<T> query, QueryNode node, ParameterValues? captures = null) =>
-        new(query.Projection, node, captures is null ? query.Captured : ParameterValues.MergeCaptured(query.Captured, captures));
+    internal static Query<T> Replace<T>(Query<T> query, QueryNode node, ParameterValues? captures = null, ParameterValues? retained = null)
+    {
+        retained ??= query.Captured;
+        var values = captures is null ? retained : ParameterValues.MergeCaptured(retained, captures);
+        if (node is SelectNode select)
+        {
+            var normalized = SqlSemanticBuilder.OmitAbsentSources(select);
+            if (!ReferenceEquals(select, normalized))
+                return new(query.Projection, normalized, values.SelectCaptured(QueryExpressions.CapturedSlots(normalized)));
+        }
+        return new(query.Projection, node, values);
+    }
+
+    internal static Query<T>? OmitJoin<T>(Query<T> query, TableLike right)
+    {
+        ArgumentNullException.ThrowIfNull(right);
+        var select = RequireSelect(query.Node, "Join");
+        if (right.Node is NoTableNode)
+            return new(query.Projection, select, query.Captured) { OmittedJoinCondition = true };
+        if (!select.OmittedFrom || select.From is not null) return null;
+        return new(query.Projection, select with { From = right.Node, OmittedFrom = false },
+            ParameterValues.MergeCaptured(query.Captured, right.Captured)) { OmittedJoinCondition = true };
+    }
 
     internal static SelectNode RequireSelect(QueryNode node, string operation) => node as SelectNode
         ?? throw new KordaOrmException("KORM-QUERY-001", operation, "This clause requires a SELECT; apply it to an outer query.");
@@ -27,19 +48,19 @@ public static partial class QueryOperations
     {
         ArgumentNullException.ThrowIfNull(table);
         ArgumentNullException.ThrowIfNull(on);
-        return Replace(query, SqlSemanticBuilder.AppendJoin(query.Node, table.Node, kind, on.Node),
+        return OmitJoin(query, table) ?? Replace(query, SqlSemanticBuilder.AppendJoin(query.Node, table.Node, kind, on.Node),
             ParameterValues.MergeCaptured(table.Captured, on.Captured));
     }
 
     /// <summary>Appends an unqualified Cartesian join.</summary>
     public static Query<T> CrossJoin<T>(this Query<T> query, TableLike table) =>
-        Replace(query, SqlSemanticBuilder.AppendJoin(query.Node, table.Node, JoinKind.Cross, null), table.Captured);
+        OmitJoin(query, table) ?? Replace(query, SqlSemanticBuilder.AppendJoin(query.Node, table.Node, JoinKind.Cross, null), table.Captured);
 
     /// <summary>Replaces the grouping expressions.</summary>
     public static Query<TRow> GroupBy<TRow>(this Query<TRow> query, params IField[] fields)
     {
         var (nodes, captures) = Fields(fields);
-        return Replace(query, SqlSemanticBuilder.GroupBy(query.Node, nodes), captures);
+        return GroupingOperations.ReplaceGrouping(query, SqlSemanticBuilder.GroupItems(query.Node, nodes, append: false, distinct: false), captures);
     }
 
     /// <summary>Replaces the post-group filter.</summary>
@@ -53,7 +74,14 @@ public static partial class QueryOperations
     /// <summary>Replaces the output ordering. A compound query orders its own output.</summary>
     public static Query<TRow> OrderBy<TRow>(this Query<TRow> query, params SortField[] fields)
     {
+        var (nodes, captures) = OrderTerms(fields);
+        return QueryOrderModel.SetOrder(query, nodes, captures);
+    }
+
+    internal static (ImmutableArray<SortNode> Nodes, ParameterValues Captures) OrderTerms(SortField[] fields)
+    {
         ArgumentNullException.ThrowIfNull(fields);
+        fields = PreferenceSort.Present(fields);
         var nodes = ImmutableArray.CreateBuilder<SortNode>(fields.Length);
         var captures = ParameterValues.Empty;
         foreach (var field in fields)
@@ -62,21 +90,30 @@ public static partial class QueryOperations
             var payload = QueryProjection.Payload(field.Field);
             if (!Enum.IsDefined(field.Direction) || !Enum.IsDefined(field.Nulls))
                 throw Diagnostics.Argument("KORM-QUERY-002", nameof(fields), "Invalid ordering policy.");
-            nodes.Add(new(payload.Node, field.Direction, field.Nulls));
+            nodes.Add(new(payload.Node, field.Direction, field.Nulls) { Type = field.Field.TypeDescriptor });
             captures = ParameterValues.MergeCaptured(captures, payload.Captured);
         }
-        return Replace(query, SqlSemanticBuilder.OrderBy(query.Node, nodes.MoveToImmutable()), captures);
+        return (nodes.MoveToImmutable(), captures);
     }
 
     /// <summary>Eliminates duplicate result rows.</summary>
     public static Query<TRow> Distinct<TRow>(this Query<TRow> query) =>
-        Replace(query, SqlSemanticBuilder.Distinct(query.Node, new(SelectDistinctKind.Distinct, [])));
+        ReplaceDistinct(query, SqlSemanticBuilder.Distinct(query.Node, new(SelectDistinctKind.Distinct, [])), ParameterValues.Empty);
 
     /// <summary>Eliminates duplicates using an ordered list of explicit keys.</summary>
     public static Query<T> DistinctOn<T>(this Query<T> query, params IField[] keys)
     {
         var (nodes, captures) = Fields(keys);
-        return Replace(query, SqlSemanticBuilder.Distinct(query.Node, new(SelectDistinctKind.On, nodes)), captures);
+        var select = RequireSelect(query.Node, "DistinctOn");
+        return ReplaceDistinct(query, SqlSemanticBuilder.Distinct(select, new(SelectDistinctKind.On, nodes)
+            { PlainDistinct = select.Distinct.PlainDistinct }), captures);
+    }
+
+    private static Query<T> ReplaceDistinct<T>(Query<T> query, SelectNode next, ParameterValues captures)
+    {
+        var retained = ((SelectNode)query.Node).Distinct.Keys.IsEmpty ? query.Captured :
+            query.Captured.SelectCaptured(QueryExpressions.CapturedSlots(next with { Distinct = new(SelectDistinctKind.All, []) }));
+        return Replace(query, next, captures, retained);
     }
 
     /// <summary>Replaces the parameterized row limit, freezing its value immediately.</summary>
@@ -87,8 +124,7 @@ public static partial class QueryOperations
     public static Query<TRow> LimitLiteral<TRow>(this Query<TRow> query, int count)
     {
         if (count < 0) throw Diagnostics.Range("KORM-QUERY-001", nameof(count), "A row limit must be nonnegative.");
-        return Replace(query, SqlSemanticBuilder.Page(query.Node,
-            SqlSemanticBuilder.Literal(new TypedLiteral.IntegerValue(count), SqlTypes.Int32.Descriptor), offset: false));
+        return query.WithLimit(Sql.Literal(count));
     }
 
     /// <summary>Replaces the parameterized offset, freezing its value immediately.</summary>

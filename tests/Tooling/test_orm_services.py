@@ -36,7 +36,7 @@ def option(name):
     return next(arg.split("=",1)[1] for arg in args if arg.startswith(name+"="))
 if role == "init":
     data = args[args.index("-D")+1] if family == "postgres" else option("--datadir")
-    record("init", data=data)
+    record("init", data=data, args=args)
     if case == "init-timeout":
         time.sleep(90)
     Path(data).mkdir()
@@ -154,6 +154,24 @@ class OwnedServices(unittest.TestCase):
                         self.assertNotIn(service.FIXTURE_PASSWORD, " ".join(servers[0]["args"]))
                         self.assertEqual("--mysqlx=0" in servers[0]["args"], family == "mysql")
                 self.assertNotIn(env_key, os.environ)
+                self.assert_clean()
+
+    def test_document_packet_fixture_changes_only_the_owned_server_startup(self):
+        for family in ("mysql", "mariadb"):
+            with self.subTest(family=family):
+                self.trace.unlink(missing_ok=True)
+                resources = [f"orm-{family}-server"]
+                with service.orm_services(self.ctx, resources) as managed:
+                    self.assertEqual(managed, {family})
+                    original = os.environ["KORDA_TEST_" + family.upper()]
+                    with service.orm_services(self.ctx, resources, low_packet=True) as borrowed:
+                        self.assertEqual(borrowed, set())
+                        self.assertEqual(os.environ["KORDA_TEST_" + family.upper()], original)
+                with service.orm_services(self.ctx, resources, low_packet=True) as managed:
+                    self.assertEqual(managed, {family})
+                option = "--max-allowed-packet=4096"
+                self.assertEqual([option in s["args"] for s in self.events("server")], [False, True])
+                self.assertTrue(all(option not in s["args"] for s in self.events("init")))
                 self.assert_clean()
 
     def test_borrowed_endpoint_is_preserved_and_never_logged(self):

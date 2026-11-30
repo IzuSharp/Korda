@@ -46,6 +46,13 @@ jobs:
         env:
           NUGET_PUBLISH_ENABLED: ${{ vars.NUGET_PUBLISH_ENABLED }}
         run: python3 eng/ci/plan_run.py
+      - name: Save the execution plan
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: ci-plan
+          path: artifacts/plan.json
+          if-no-files-found: error
+          overwrite: true
   build:
     needs: plan
     if: fromJSON(needs.plan.outputs.plan).build_scopes[0] != null
@@ -56,12 +63,16 @@ jobs:
     uses: ./.github/workflows/build.yml
     with:
       version: ${{ fromJSON(needs.plan.outputs.plan).versions[matrix.scope] || '0.1.0-ci.1' }}
+      mode: ${{ contains(fromJSON(needs.plan.outputs.plan).build_packages, matrix.scope) && 'module-pack' || 'run' }}
       scope: ${{ matrix.scope }}
       resources: ${{ toJSON(fromJSON(needs.plan.outputs.plan).resources[matrix.scope]) }}
       plan: ${{ needs.plan.outputs.plan }}
   modules:
-    needs: plan
-    if: fromJSON(needs.plan.outputs.plan).modules[0] != null || fromJSON(needs.plan.outputs.plan).module_packages[0] != null
+    needs: [plan, build]
+    if: >-
+      !cancelled() && needs.plan.result == 'success' &&
+      (needs.build.result == 'success' || needs.build.result == 'skipped') &&
+      (fromJSON(needs.plan.outputs.plan).modules[0] != null || fromJSON(needs.plan.outputs.plan).module_package_jobs[0] != null)
     uses: ./.github/workflows/modules.yml
     with:
       plan: ${{ needs.plan.outputs.plan }}
@@ -83,11 +94,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Read the execution plan
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: ci-plan
+          path: artifacts
       - name: Require selected jobs and verified package artifacts
         env:
           GH_TOKEN: ${{ github.token }}
           RESULTS: ${{ toJSON(needs) }}
-          PLAN: ${{ needs.plan.outputs.plan }}
         run: python3 eng/ci/plan_run.py --verify
   publish:
     needs: [plan, verify]

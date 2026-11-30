@@ -1,0 +1,1028 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "E06",
+  "Operations": [
+    {
+      "OperationId": "model.scalar.getBinToUuidBytes",
+      "FamilyId": "E06",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
+      "TypeRule": "Validate the BinToUuid model and source operand bytes at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.scalar.getBinToUuidBytes",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
+      "Upstream": "org.jooq.impl.QOM.BinToUuid.$bytes",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetBinToUuidBytes",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-BinToUuid-bytes-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.getUuidToBinUuid",
+      "FamilyId": "E06",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model"
+      ],
+      "BuilderTransition": "Inspect the validated scalar model and read the requested source operand.",
+      "TypeRule": "Validate the UuidToBin model and source operand uuid at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Return the original typed operand and its referenced captures, preserving an omitted optional operand.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Read",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.scalar.getUuidToBinUuid",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read the frozen scalar operands without allocating bind slots or changing their source.",
+      "Upstream": "org.jooq.impl.QOM.UuidToBin.$uuid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetUuidToBinUuid",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-UuidToBin-uuid-read"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.withBinToUuidBytes",
+      "FamilyId": "E06",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model",
+        "replacement"
+      ],
+      "BuilderTransition": "Immutable scalar model + typed replacement -> rebuilt model",
+      "TypeRule": "Validate the BinToUuid model and source operand bytes at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Replace",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.withBinToUuidBytes",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.BinToUuid.$bytes",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithBinToUuidBytes",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-BinToUuid-bytes-replace"
+      ]
+    },
+    {
+      "OperationId": "model.scalar.withUuidToBinUuid",
+      "FamilyId": "E06",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "model",
+        "replacement"
+      ],
+      "BuilderTransition": "Immutable scalar model + typed replacement -> rebuilt model",
+      "TypeRule": "Validate the UuidToBin model and source operand uuid at QOM ordinal 1. Preserve exact child SQL descriptors and conversions.",
+      "NullRule": "The operand is required. Retain its own SQL nullability.",
+      "ConversionRule": "Preserve child read conversion and validate rebuilt result identity under its original constructor.",
+      "ScopeRule": "Retain the surviving expressions and their lexical relation identities.",
+      "ResultShapeRule": "Read one declared model role or return an immutable rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.ScalarModel.Replace",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "model.scalar.withUuidToBinUuid",
+      "ValidatorIds": [
+        "model.scalar.opcode",
+        "model.scalar.role",
+        "model.scalar.type"
+      ],
+      "ValuePolicy": "Read frozen operands, retain surviving parameter slots, and merge replacement captures once. The source remains unchanged.",
+      "Upstream": "org.jooq.impl.QOM.UuidToBin.$uuid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithUuidToBinUuid",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-QOM-UuidToBin-uuid-replace"
+      ]
+    },
+    {
+      "OperationId": "scalar.binToUuid",
+      "FamilyId": "E06",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(binary) -> uuid; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "Result may be NULL even for non-NULL operands.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.binToUuid",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.binToUuid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BinToUuid",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Byte[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Guid>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BinToUuid",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Byte[]>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Guid>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BinToUuidNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Byte[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Guid>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BinToUuidNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Byte[]>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Guid>>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E06"
+      ]
+    },
+    {
+      "OperationId": "scalar.currentCatalog",
+      "FamilyId": "E06",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(no operands) -> text; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "Result may be NULL even for non-NULL operands.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.currentCatalog",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility StablePerStatement.",
+      "Upstream": "org.jooq.impl.DSL.currentCatalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentCatalog",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E06"
+      ]
+    },
+    {
+      "OperationId": "scalar.currentSchema",
+      "FamilyId": "E06",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(no operands) -> text; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "Result may be NULL even for non-NULL operands.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.currentSchema",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility StablePerStatement.",
+      "Upstream": "org.jooq.impl.DSL.currentSchema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentSchema",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E06"
+      ]
+    },
+    {
+      "OperationId": "scalar.currentUser",
+      "FamilyId": "E06",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(no operands) -> text; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.currentUser",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility StablePerStatement.",
+      "Upstream": "org.jooq.impl.DSL.currentUser",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentUser",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E06"
+      ]
+    },
+    {
+      "OperationId": "scalar.uuid",
+      "FamilyId": "E06",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(no operands) -> uuid; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.uuid",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Volatile.",
+      "Upstream": "org.jooq.impl.DSL.uuid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Uuid",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.Guid>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E06"
+      ]
+    },
+    {
+      "OperationId": "scalar.uuidToBin",
+      "FamilyId": "E06",
+      "NodeKind": "Function",
+      "OrderedChildRoles": [
+        "value"
+      ],
+      "BuilderTransition": "SQL operands -> Field",
+      "TypeRule": "(uuid) -> binary; validate exact built-in carriers and reject domain and array descriptors.",
+      "NullRule": "A nullable operand produces a nullable result.",
+      "ConversionRule": "Use the declared result SQL identity and neutral reader. Do not carry a source codec into the computed field.",
+      "ScopeRule": "Every child retains its lexical relation scope.",
+      "ResultShapeRule": "One scalar field.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.ScalarFunction",
+      "Renderer": "Korda.Orm.ScalarFunctionWriter.TryWrite",
+      "AvailabilityId": "scalar.uuidToBin",
+      "ValidatorIds": [
+        "scalar.arity",
+        "scalar.operands",
+        "scalar.result"
+      ],
+      "ValuePolicy": "Evaluate arguments at their source boundary, capture raw CLR values into distinct slots, and reuse Field captures. Volatility Immutable.",
+      "Upstream": "org.jooq.impl.DSL.uuidToBin",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UuidToBin",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Guid",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UuidToBin",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Guid>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UuidToBinNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Guid>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UuidToBinNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Guid>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
+        }
+      ],
+      "Fixtures": [
+        "SCALAR-CATALOG",
+        "SCALAR-E06"
+      ]
+    }
+  ],
+  "Signatures": [
+    {
+      "Id": "org.jooq.impl.DSL.binToUuid.39a9d21a817f5049c976ece7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<UUID> binToUuid(Field<byte[]> bytes)",
+      "OperationId": "scalar.binToUuid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BinToUuid",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Byte[]>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Guid>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BinToUuidNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Byte[]>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Guid>>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.binToUuid.3ad9f822bf933f7e09341390",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<UUID> binToUuid(byte[] bytes)",
+      "OperationId": "scalar.binToUuid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BinToUuid",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Byte[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Guid>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "BinToUuidNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Byte[]",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Guid>>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.currentCatalog.88f1f8d3bfcae9d1be61026d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> currentCatalog()",
+      "OperationId": "scalar.currentCatalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentCatalog",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.currentSchema.4e3f42825ec765ef73887add",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> currentSchema()",
+      "OperationId": "scalar.currentSchema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentSchema",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.currentUser.adfde68b6a6244fe52bfb57c",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<String> currentUser()",
+      "OperationId": "scalar.currentUser",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CurrentUser",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.String>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.uuid.ae18a42928b733679c7dcb1a",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<UUID> uuid()",
+      "OperationId": "scalar.uuid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Uuid",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<System.Guid>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.uuidToBin.bc2f111a74a6352a1908449d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<byte[]> uuidToBin(Field<UUID> uuid)",
+      "OperationId": "scalar.uuidToBin",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UuidToBin",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Guid>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UuidToBinNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Guid>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.uuidToBin.cfabd70a862074a0f4bd8436",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Field<byte[]> uuidToBin(UUID uuid)",
+      "OperationId": "scalar.uuidToBin",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UuidToBin",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Guid",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "UuidToBinNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "System.Nullable`1<System.Guid>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinToUuid.$bytes.2fb2722bd96694b436f5959a",
+      "DeclaringType": "org.jooq.impl.QOM.BinToUuid",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "BinToUuid $bytes(Field<byte[]> newBytes)",
+      "OperationId": "model.scalar.withBinToUuidBytes",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithBinToUuidBytes",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Named BinToUuid bytes replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.BinToUuid.$bytes.c8d72fca1113efb8274415c5",
+      "DeclaringType": "org.jooq.impl.QOM.BinToUuid",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<byte[]> $bytes()",
+      "OperationId": "model.scalar.getBinToUuidBytes",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetBinToUuidBytes",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Named BinToUuid bytes accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UuidToBin.$uuid.c0372c5cc02b8fac7d3e9e89",
+      "DeclaringType": "org.jooq.impl.QOM.UuidToBin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UuidToBin $uuid(Field<UUID> newUuid)",
+      "OperationId": "model.scalar.withUuidToBinUuid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "WithUuidToBinUuid",
+          "GenericArity": 2,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!1>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Named UuidToBin uuid replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UuidToBin.$uuid.c2203fbd97d14a0cc43f5d89",
+      "DeclaringType": "org.jooq.impl.QOM.UuidToBin",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Field<UUID> $uuid()",
+      "OperationId": "model.scalar.getUuidToBinUuid",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ScalarModelOperations",
+          "MethodName": "GetUuidToBinUuid",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "model",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Named UuidToBin uuid accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "qom.BinToUuid",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.BinToUuid",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<byte[]>, BinToUuid>",
+        "org.jooq.Field<UUID>"
+      ]
+    },
+    {
+      "Id": "qom.CurrentCatalog",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CurrentCatalog",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator0<CurrentCatalog>",
+        "org.jooq.Field<String>"
+      ]
+    },
+    {
+      "Id": "qom.CurrentSchema",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CurrentSchema",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator0<CurrentSchema>",
+        "org.jooq.Field<String>"
+      ]
+    },
+    {
+      "Id": "qom.CurrentUser",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.CurrentUser",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator0<CurrentUser>",
+        "org.jooq.Field<String>"
+      ]
+    },
+    {
+      "Id": "qom.Uuid",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Uuid",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UOperator0<Uuid>",
+        "org.jooq.Field<UUID>"
+      ]
+    },
+    {
+      "Id": "qom.UuidToBin",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.UuidToBin",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UReturnsNullOnNullInput",
+        "UOperator1<Field<UUID>, UuidToBin>",
+        "org.jooq.Field<byte[]>"
+      ]
+    },
+    {
+      "Id": "renderer.BinToUuid",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BinToUuid.java",
+      "Symbol": "org.jooq.impl.BinToUuid.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CurrentCatalog",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CurrentCatalog.java",
+      "Symbol": "org.jooq.impl.CurrentCatalog.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CurrentSchema",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CurrentSchema.java",
+      "Symbol": "org.jooq.impl.CurrentSchema.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.CurrentUser",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CurrentUser.java",
+      "Symbol": "org.jooq.impl.CurrentUser.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Uuid",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Uuid.java",
+      "Symbol": "org.jooq.impl.Uuid.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UuidToBin",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UuidToBin.java",
+      "Symbol": "org.jooq.impl.UuidToBin.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

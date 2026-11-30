@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Korda.Orm.LanguageExpansion.Tests</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs;RenderCases.cs;StatementCases.cs;TableOperandCases.cs;*ProfileCases.cs;CapabilityCases.*.cs" />
+    <Compile Include="Rejected.cs" Condition="'$(CheckInvalidDdl)' == 'true'" />
+    <ProjectReference Include="../../../../src/Orm/Language/Korda.Orm.Language.csproj" />
+    <ProjectReference Include="../../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
+  </ItemGroup>
+</Project>

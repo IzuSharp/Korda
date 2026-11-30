@@ -95,7 +95,13 @@ internal enum FunctionId
     ToDate, ToHex, ToLocalDate, ToLocalDateTime, ToTimestamp, Translate, Trim, Trunc, Uuid, UuidToBin, VarPop,
     VarSamp, Week, When, WidthBucket, Xmlagg, Xmlattributes, Xmlcomment, Xmlconcat, Xmlelement, Xmlexists,
     Xmlforest, XmlparseContent, XmlparseDocument, Xmlpi, Xmlquery, XmlserializeContent, XmlserializeDocument,
-    Year
+    Year, Grouping, ArrayFill, ArrayLength, FieldPosition,
+
+    // Vendor-specific semantics keep distinct discriminants from equally named portable operations.
+    VendorAesDecrypt = 1024, VendorAesEncrypt, VendorCompress, VendorDecode, VendorDesDecrypt,
+    VendorDesEncrypt, VendorEncode, VendorPassword, VendorSha1, VendorSha2, VendorUncompress,
+    VendorUncompressedLength, CubridDecr, CubridIncr,
+
 }
 internal sealed record BetweenNode(SqlNode Value, SqlNode Lower, SqlNode Upper,
     bool Negated) : SqlNode(NodeKind.Between);
@@ -106,10 +112,14 @@ internal sealed record FunctionNode(FunctionId Function, ImmutableArray<SqlNode>
     SqlTypeDescriptor ResultType, string? ConversionId, bool Distinct)
     : SqlNode(NodeKind.Function)
 {
+    internal bool DecodeHasImplicitElse { get; init; }
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
 }
 internal sealed record CastNode(SqlNode Value, SqlTypeDescriptor ResultType,
-    string? ConversionId) : SqlNode(NodeKind.Cast);
+    string? ConversionId) : SqlNode(NodeKind.Cast)
+{
+    internal bool ValuesParameterType { get; init; }
+}
 internal sealed record NullabilityNode(SqlNode Value, SqlTypeDescriptor ResultType,
     string? ConversionId) : SqlNode(NodeKind.Nullability);
 internal sealed record CaseBranchNode(SqlNode Test, SqlNode Result);

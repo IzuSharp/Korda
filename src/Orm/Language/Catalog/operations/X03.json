@@ -1,0 +1,841 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "X03",
+  "Operations": [],
+  "Signatures": [
+    {
+      "Id": "org.jooq.DSLContext.parser.dbafb499df886beedc6f3041",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Parser parser()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.parsingConnection.2694599c2b1920d75505d6e3",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Connection parsingConnection()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.parsingConnectionFactory.bc2b69e5c4ca82e29fb5bc07",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "ConnectionFactory parsingConnectionFactory()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.DSLContext.parsingDataSource.5663a8ddf541e8721eb87283",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "DataSource parsingDataSource()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language"
+    },
+    {
+      "Id": "org.jooq.ParseContext.character.81d0da553c71f701efca07a1",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "char character(int pos)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.character.bab1e9c7a0c871eb0d9b5620",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "char character()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.characters.7aeb9c9bf61116a543a7bbd7",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "ParseContext characters(char[] newCharacters)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.characters.c0c991b6dfaa0dccc4cbecc8",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "char @NotNull [] characters()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.exception.e468e2a49a2a05bdf930346d",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "ParserException exception(String message)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.languageContext.2b4a601eb3e8b2ec10ab8b65",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "LanguageContext languageContext()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parse.9c0540e01beb555db89962ec",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean parse(String string) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parse.e899e0c5241ede996cc1a708",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean parse(char c) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseCategory.12d94d560c0ac3f5f4e2d437",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "SQLDialectCategory parseCategory()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseCondition.154bb7fb1d3eec8119ab4978",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "Condition parseCondition() throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseDataType.6072b074460291f2fe1354df",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "DataType<?> parseDataType() throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseDialect.0cc9055869a345a74f47baed",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "SQLDialect parseDialect()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseFamily.5cbc3c81dc97ec1ddb3c9718",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "SQLDialect parseFamily()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseField.b5f2b969ba4b2a66abb49f3c",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "Field<?> parseField() throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseFunctionNameIf.00faf87382abde1fbdd86fa4",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean parseFunctionNameIf(String name)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseFunctionNameIf.9e2b401606b6ef7be1d688f6",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean parseFunctionNameIf(String... names)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseIdentifier.52ac98fcd53f00dd31c06446",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "Name parseIdentifier() throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseIdentifierIf.044366c1dbd25d54978468cd",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "Name parseIdentifierIf()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseIf.2a04a3165a49057cb5fec09b",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean parseIf(char c)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseIf.d5b84a7a085c6f8900e580e2",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean parseIf(String string)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseKeyword.78a2d8cf6d39da556c4c7fe8",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean parseKeyword(String keyword) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseKeyword.e0627af6d382393d948985bc",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean parseKeyword(String... keywords) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseKeywordIf.6c8518826b4ce5749552ce6a",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean parseKeywordIf(String... keywords)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseKeywordIf.ff7c4e55fe0f96270e8f0557",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean parseKeywordIf(String keyword)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseList.43fff6d1ef96c79a3315e6e8",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "<T> List<T> parseList(String separator, Function<? super ParseContext, ? extends T> element)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseList.9526fe687dbaab0befc31cc0",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "<T> List<T> parseList(Predicate<? super ParseContext> separator, Function<? super ParseContext, ? extends T> element)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseName.04e3e5e8a1de310c5f331816",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "Name parseName() throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseNameIf.158c90adf687fb542a6bcdde",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "Name parseNameIf()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseParenthesised.4840ea614b9ee3b61021b504",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "<T> T parseParenthesised(String open, Function<? super ParseContext, ? extends T> content, String close)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseParenthesised.8bfe4f627523780978a1d1d1",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "<T> T parseParenthesised(char open, Function<? super ParseContext, ? extends T> content, char close)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseParenthesised.dec225d80afe916df829b4ae",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "<T> T parseParenthesised(Function<? super ParseContext, ? extends T> content)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseResult.870ea359a34ed65885c95876",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "QueryPart parseResult()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseResult.eb28c1bd0bbc0eb2e275faae",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "ParseContext parseResult(QueryPart part)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseSignedIntegerLiteral.273375986ce9bf3fe86a22ef",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "Long parseSignedIntegerLiteral() throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseSignedIntegerLiteralIf.96f251acd7883fd8bd134e37",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "Long parseSignedIntegerLiteralIf()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseSortField.460e2861ff04e1240e62154f",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "SortField<?> parseSortField() throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseStringLiteral.007b2fd1893b18068954402a",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "String parseStringLiteral() throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseStringLiteralIf.fb7b35fa2f460df4f97ad508",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "String parseStringLiteralIf()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseTable.9c9e4c04ad80b6f2a9cf97d7",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "Table<?> parseTable() throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseUnsignedIntegerLiteral.bc721a1658fd031d46a91e0e",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "Long parseUnsignedIntegerLiteral() throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.parseUnsignedIntegerLiteralIf.97c62ee385768bf7af5fe316",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "Long parseUnsignedIntegerLiteralIf()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.peek.36e33dfdc279164ddc12cebc",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean peek(String string)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.peek.7e510146c5c05f04f1e4089d",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean peek(char c)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.peekKeyword.3cadb670ad31ffeb4b2728ea",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean peekKeyword(String... keywords)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.peekKeyword.68c5f301dd9fa8d1e97c6fee",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean peekKeyword(String keyword)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.position.6a39f765a9e1366cf66b3eee",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "int position()",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParseContext.position.ecafd2727a3e739080f0a3bf",
+      "DeclaringType": "org.jooq.ParseContext",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Signature": "boolean position(int newPosition)",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parse.d7a763a3f14e860ff9b03963",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Queries parse(String sql, Object... bindings) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parse.ea243fde483d9cb9bf87f207",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Queries parse(String sql) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseCondition.ea8860db07974d3069621ff3",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Condition parseCondition(String sql) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseCondition.f9beeadc49855300023db9aa",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Condition parseCondition(String sql, Object... bindings) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseField.0c2fd016fc8bc31a1a70b775",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Field<?> parseField(String sql) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseField.f3e0183b78578eb8bec0e58b",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Field<?> parseField(String sql, Object... bindings) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseName.29d782c79bf58351f3bf862f",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Name parseName(String sql) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseName.9c1cc11150e9d3d91276fe5c",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Name parseName(String sql, Object... bindings) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseQuery.8558156e07105209db40c157",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Query parseQuery(String sql) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseQuery.8ad318beb90f18059ba9c57c",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Query parseQuery(String sql, Object... bindings) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseResultQuery.a44380bef6095dc723bf7db6",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "ResultQuery<?> parseResultQuery(String sql) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseResultQuery.cda7ac5056ab1946516d7bed",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "ResultQuery<?> parseResultQuery(String sql, Object... bindings) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseRow.9fb9429456ab8e4accc3d3d6",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Row parseRow(String sql, Object... bindings) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseRow.f90aefa35eb46c4865e2e301",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Row parseRow(String sql) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseSelect.2f018fb687100755beaab150",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Select<?> parseSelect(String sql, Object... bindings) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseSelect.3c8439315a0e8d69a29b10cb",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Select<?> parseSelect(String sql) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseStatement.e885ad844371c058dd53c673",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Statement parseStatement(String sql, Object... bindings) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseStatement.ee59a2290976c14776aeb469",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Statement parseStatement(String sql) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseTable.b90b56582f54e73bd821af18",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Table<?> parseTable(String sql, Object... bindings) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.Parser.parseTable.db84bbc7d577afb739f80a21",
+      "DeclaringType": "org.jooq.Parser",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Signature": "Table<?> parseTable(String sql) throws ParserException",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    },
+    {
+      "Id": "org.jooq.ParserCLI.main.b0d8f5e9cc28996940a84327",
+      "DeclaringType": "org.jooq.ParserCLI",
+      "File": "jOOQ/src/main/java/org/jooq/ParserCLI.java",
+      "Signature": "void main(String... args) throws Exception",
+      "OperationId": null,
+      "CSharpMethods": [],
+      "Disposition": "non-language",
+      "DispositionReason": "The independent optional SQL-text frontend owns parsing."
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "boundary.parser",
+      "Kind": "documented-boundary",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ParserImpl.java",
+      "Symbol": "org.jooq.impl.ParserImpl",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "Evidence": "SQL text parsing is an optional frontend with independent acceptance.",
+      "Owner": "ORM-PARSER",
+      "RuleSets": [
+        "mariadb-11.8",
+        "mysql-8.4",
+        "postgresql-18",
+        "sqlite-3.45"
+      ],
+      "Prerequisites": []
+    },
+    {
+      "Id": "no-type.impl.CallbackParseListener",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/CallbackParseListener.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DefaultParseListener",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DefaultParseListener.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DefaultParseListenerProvider",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DefaultParseListenerProvider.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.ParseListeners",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ParseListeners.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ParseListener",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ParseListener.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ParseListenerProvider",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ParseListenerProvider.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "public-type.ParseContext",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ParseContext.java",
+      "Symbol": "org.jooq.ParseContext",
+      "Disposition": "non-language",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Scope"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Parser",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Parser.java",
+      "Symbol": "org.jooq.Parser",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.ParserCLI",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/ParserCLI.java",
+      "Symbol": "org.jooq.ParserCLI",
+      "Disposition": "non-language",
+      "RelatedFamilies": [],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "renderer.DefaultParseContext.IgnoreQuery",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ParserImpl.java",
+      "Symbol": "org.jooq.impl.DefaultParseContext.IgnoreQuery.accept",
+      "Disposition": "non-language",
+      "RelatedFamilies": []
+    }
+  ]
+}

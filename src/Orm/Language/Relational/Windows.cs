@@ -11,7 +11,7 @@ public static partial class Sql
 
     /// <summary>Refines a named window declared by the enclosing query.</summary>
     public static WindowSpec Window(NamedWindow parent) =>
-        new(SqlSemanticBuilder.Window([], [], null, parent.Node.Name), parent.Captured);
+        new(SqlSemanticBuilder.Window([], [], null, parent.Node.Name), parent.Captured, parent);
 
     /// <summary>Creates the row-number function for use with OVER.</summary>
     public static Field<long> RowNumber() => Ranking(FunctionId.RowNumber);
@@ -37,16 +37,18 @@ public static partial class RelationalOperations
         foreach (var field in fields)
         {
             var payload = QueryProjection.Payload(field);
+            if (payload.Node is LiteralNode { IsOmittedField: true }) continue;
             partition.Add(payload.Node);
             captured = ParameterValues.MergeCaptured(captured, payload.Captured);
         }
-        return new(window.Node with { Partition = partition.MoveToImmutable() }, captured);
+        return WindowSpecificationModel.Changed(window, window.Node with { Partition = partition.ToImmutable() }, captured);
     }
 
     /// <summary>Replaces the order keys of this window.</summary>
     public static WindowSpec OrderBy(this WindowSpec window, params SortField[] fields)
     {
         ArgumentNullException.ThrowIfNull(fields);
+        fields = PreferenceSort.Present(fields);
         var order = ImmutableArray.CreateBuilder<SortNode>(fields.Length);
         var captured = window.Captured;
         foreach (var sort in fields)
@@ -60,7 +62,7 @@ public static partial class RelationalOperations
         }
         var node = window.Node with { Order = order.MoveToImmutable() };
         SqlSemanticBuilder.ValidateFrame(node);
-        return new(node, captured);
+        return WindowSpecificationModel.Changed(window, node, captured);
     }
 
     /// <summary>Uses a physical row count for both inclusive frame bounds.</summary>
@@ -82,7 +84,7 @@ public static partial class RelationalOperations
         var node = window.Node with { Frame = new(unit, start, end, null) };
         SqlSemanticBuilder.ValidateFrame(node);
         var captured = ParameterValues.MergeCaptured(window.Captured, start.Captured);
-        return new(node, ParameterValues.MergeCaptured(captured, end.Captured));
+        return WindowSpecificationModel.Changed(window, node, ParameterValues.MergeCaptured(captured, end.Captured));
     }
 
     /// <summary>Replaces the exclusion of an existing frame. Explicit NO OTHERS remains observable.</summary>
@@ -90,12 +92,12 @@ public static partial class RelationalOperations
     {
         if (window.Node.Frame is not { } frame || !Enum.IsDefined(exclusion))
             throw SqlSemanticBuilder.InvalidWindow("Exclusion requires an existing frame and a known policy.");
-        return new(window.Node with { Frame = frame with { Exclusion = exclusion } }, window.Captured);
+        return WindowSpecificationModel.Changed(window, window.Node with { Frame = frame with { Exclusion = exclusion } }, window.Captured);
     }
 
     /// <summary>Declares a query-local name for this specification.</summary>
     public static NamedWindow As(this WindowSpec window, string name) =>
-        new(new(SqlName.Segment(name), window.Node), window.Captured);
+        new(new(SqlName.Segment(name), window.Node), window.Captured, window);
 
     /// <summary>Adds a named window definition to this SELECT.</summary>
     public static Query<T> Window<T>(this Query<T> query, NamedWindow window)
@@ -119,6 +121,12 @@ public static partial class RelationalOperations
     private static Field<T> ApplyWindow<T>(Field<T> function, WindowNode definition, string? name, ParameterValues captured)
     {
         SqlNode node = SqlSemanticBuilder.ApplyWindow(function.Node, definition, name, function.TypeDescriptor);
+        if (name is not null)
+        {
+            var binding = new NamedWindowNode(name, definition);
+            node = node switch { OverNode over => over with { DeclaredWindow = binding },
+                WindowCallNode call => call with { DeclaredWindow = binding }, _ => node };
+        }
         return new(function.Type, node, ParameterValues.MergeCaptured(function.Captured, captured));
     }
 }

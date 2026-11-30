@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Korda.Orm.LanguageExpansion.Tests</AssemblyName>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../ExpansionFixtureProfiles.cs" />
+    <Compile Include="../AtomCompileCases/$(NegativeCase).cs" Condition="'$(NegativeCase)' != ''" />
+    <ProjectReference Include="../../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,285 @@
+[
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ArrayType",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "element",
+          "Type": "Korda.Orm.SqlType`1<!!0>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.SqlArrayType`2<Korda.Orm.SqlArray`1<!!0>,!!0>"
+    },
+    "Reason": "Constructs the closed rank-one SqlArray<T> type plus its element descriptor and frozen copy policy. No SqlNode or SQL array constructor is produced."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlArrayType`2",
+      "MethodName": "get_Type",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlType`1<!0>"
+    },
+    "Reason": "Exposes closed array and element type witnesses used by the codec and the SQL array factories."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlArrayType`2",
+      "MethodName": "get_Element",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlType`1<!1>"
+    },
+    "Reason": "Exposes closed array and element type witnesses used by the codec and the SQL array factories."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlFunctionSignature`1",
+      "MethodName": "get_Name",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlName"
+    },
+    "Reason": "Reads the frozen name, exact type declarations, availability ID or declared volatility of a routine; invocation builds the SQL function node."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlFunctionSignature`1",
+      "MethodName": "get_Result",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlType`1<!0>"
+    },
+    "Reason": "Reads the frozen name, exact type declarations, availability ID or declared volatility of a routine; invocation builds the SQL function node."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlFunctionSignature`1",
+      "MethodName": "get_ParameterTypes",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlTypeDescriptor>"
+    },
+    "Reason": "Reads the frozen name, exact type declarations, availability ID or declared volatility of a routine; invocation builds the SQL function node."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlFunctionSignature`1",
+      "MethodName": "get_CapabilityId",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "System.String"
+    },
+    "Reason": "Reads the frozen name, exact type declarations, availability ID or declared volatility of a routine; invocation builds the SQL function node."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlFunctionSignature`1",
+      "MethodName": "get_Volatility",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.RoutineVolatility"
+    },
+    "Reason": "Reads the frozen name, exact type declarations, availability ID or declared volatility of a routine; invocation builds the SQL function node."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlXml",
+      "MethodName": "get_Type",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlType`1<Korda.Orm.SqlXml>"
+    },
+    "Reason": "Retrieves the SQL/XML type witness for the immutable lexical carrier."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.ISqlSequenceDeclaration",
+      "MethodName": "get_Name",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlName"
+    },
+    "Reason": "Reads the static sequence name or SQL type declaration without advancing its value."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.ISqlSequenceDeclaration",
+      "MethodName": "get_Descriptor",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+    },
+    "Reason": "Reads the static sequence name or SQL type declaration without advancing its value."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlCompositeAttribute`1",
+      "MethodName": "get_Type",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlType`1<!0>"
+    },
+    "Reason": "Retrieves the declared member type witness; no composite field is read."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlComposite`1",
+      "MethodName": "get_Type",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlType`1<!0>"
+    },
+    "Reason": "Retrieves the composite carrier type witness; no construction or member access occurs."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlSequence`1",
+      "MethodName": "get_Name",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlName"
+    },
+    "Reason": "Reads the closed sequence descriptor or name without performing SQL."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlSequence`1",
+      "MethodName": "get_Type",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlType`1<!0>"
+    },
+    "Reason": "Reads the closed sequence descriptor or name without performing SQL."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+      "MethodName": "get_Name",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlName"
+    },
+    "Reason": "Reads the qualified name of a declared composite."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.DocumentTable",
+      "MethodName": "get_Shape",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.ResultShape"
+    },
+    "Reason": "Reads the static output shape of an already-built document table."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+      "MethodName": "get_Family",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.PostgresTypeFamily"
+    },
+    "Reason": "Reads declared PostgreSQL type family, name, carrier, codec or range subtype; binding/decoding belongs to the declared codec/provider."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+      "MethodName": "get_Name",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlName"
+    },
+    "Reason": "Reads declared PostgreSQL type family, name, carrier, codec or range subtype; binding/decoding belongs to the declared codec/provider."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+      "MethodName": "get_Type",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlType`1<!0>"
+    },
+    "Reason": "Reads declared PostgreSQL type family, name, carrier, codec or range subtype; binding/decoding belongs to the declared codec/provider."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+      "MethodName": "get_CodecId",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "System.String"
+    },
+    "Reason": "Reads declared PostgreSQL type family, name, carrier, codec or range subtype; binding/decoding belongs to the declared codec/provider."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+      "MethodName": "get_RangeElement",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+    },
+    "Reason": "Reads declared PostgreSQL type family, name, carrier, codec or range subtype; binding/decoding belongs to the declared codec/provider."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlRowOperand",
+      "MethodName": "get_Types",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlTypeDescriptor>"
+    },
+    "Reason": "Inspects ordered closed component descriptors without reading any component expression."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.SqlRowMapping`2",
+      "MethodName": "get_MappingId",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "System.String"
+    },
+    "Reason": "Reads the frozen static projection mapping identity used by nested materialization."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.RecordTable",
+      "MethodName": "get_Shape",
+      "GenericArity": 0,
+      "Parameters": [],
+      "ReturnType": "Korda.Orm.ResultShape"
+    },
+    "Reason": "Reads the static output shape of the typed record relation."
+  }
+]

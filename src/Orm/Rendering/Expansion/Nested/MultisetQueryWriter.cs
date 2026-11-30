@@ -1,0 +1,127 @@
+using System.Collections.Immutable;
+
+namespace Korda.Orm;
+
+// An ordered scalar collection must apply its sort at the aggregate/window even
+// when the source also has ORDER BY to define LIMIT or OFFSET.
+internal static class MultisetQueryWriter
+{
+    internal static void Write(NestedMultisetNode node, ISqlWriter writer)
+    {
+        var query = node.Query;
+        var items = SqlSemanticBuilder.QueryOutputs(query);
+        if (node.Shape.JsonMembers.Length != items.Length)
+            throw Error("KORM-NESTED-001", "collection.shape", "The source projection and logical collection shape have different arity.");
+        if (node.Ordered && node.Order.IsEmpty)
+            throw Error("KORM-NESTED-004", "collection.order", "An ordered collection needs an ORDER BY.");
+        foreach (var field in items) CheckStable(field.Expression);
+        foreach (var key in node.Order) CheckStable(key.Expression);
+        var names = new ExpansionNames(node);
+        bool mysqlWindow = writer.Profile.Family == DatabaseFamily.MySql && !node.Order.IsEmpty;
+        SelectNode outer;
+        AggregateCallNode agg;
+        if (query is SelectNode { Distinct.Kind: SelectDistinctKind.All, GroupBy.IsEmpty: true, Having: null,
+                Qualify: null, Windows.IsEmpty: true, Limit: null, Offset: null, LockClause: null, Seek: null } simple &&
+                !items.Any(x => QueryExpressions.ContainsAggregate(x.Expression) || QueryExpressions.ContainsWindow(x.Expression)))
+        {
+            agg = Aggregate(items.Select(i => i.Expression).ToImmutableArray(), node.Order);
+            outer = simple with { OrderBy = [] };
+        }
+        else
+        {
+            if (writer.Profile.Family == DatabaseFamily.MariaDb && HasOuterRelation(query))
+                throw Error("KORM-DIALECT-001", "collection.correlated-derived", "This profile cannot correlate the complete derived collection source.");
+            var additional = items.ToBuilder();
+            var derived = ExpansionSelect.Derived(query, names.Take("nested_input"));
+            var order = ImmutableArray.CreateBuilder<SortNode>(node.Order.Length);
+            foreach (var key in node.Order)
+            {
+                var rebind = new Rebind(items, derived.Relation);
+                var expression = rebind.Visit(key.Expression);
+                if (rebind.Unbound)
+                {
+                    if (query is not SelectNode { Distinct.Kind: SelectDistinctKind.All })
+                        throw Error("KORM-NESTED-004", "collection.order-not-projectable", "The collection sort key is unavailable in this distinct or compound output.");
+                    var hidden = new ProjectionItem(key.Expression, names.Take("nested_order"), SqlSemanticBuilder.RelationalFieldType(key.Expression)
+                        ?? throw Error("KORM-NESTED-004", "collection.order-not-projectable", "The hidden sort key requires a known SQL type."));
+                    additional.Add(hidden); expression = ExpansionSelect.Column(derived.Relation, hidden);
+                }
+                order.Add(key with { Expression = expression });
+            }
+            if (additional.Count > items.Length)
+                derived = derived with { Query = ((SelectNode)query) with { Projection = additional.ToImmutable() } };
+            agg = Aggregate(items.Select(i => (SqlNode)ExpansionSelect.Column(derived.Relation, i)).ToImmutableArray(), order.MoveToImmutable());
+            outer = ExpansionSelect.From(derived, []);
+        }
+        SqlNode result = agg;
+        if (mysqlWindow)
+        {
+            var frame = new WindowFrameNode(WindowFrameUnit.Rows, new(WindowBoundKind.UnboundedPreceding, 0),
+                new(WindowBoundKind.UnboundedFollowing, 0), null);
+            var window = new WindowNode([], agg.WithinGroup, frame, null);
+            result = new OverNode(agg with { WithinGroup = [] }, window, null, agg.ResultType, null);
+            outer = outer with { Limit = ExpansionSelect.Number(1) };
+            writer.Write("COALESCE(");
+        }
+        outer = outer with { Projection = [new(result, names.Take("nested_payload"), agg.ResultType)] };
+        writer.Write("("); writer.Visit(outer, 0); writer.Write(")");
+        if (mysqlWindow) writer.Write(", JSON_ARRAY())");
+
+        AggregateCallNode Aggregate(ImmutableArray<SqlNode> args, ImmutableArray<SortNode> order) =>
+            SqlSemanticBuilder.AggregateCall(AggregateId.MultisetAgg, args, false, null, order, Sql.JsonType.Descriptor, null) with { CollectionShape = node.Shape };
+        KordaOrmException Error(string code, string role, string detail) => new(code, role, detail) { Profile = writer.Profile };
+    }
+
+    internal static bool TryWriteWindow(OverNode n, ISqlWriter writer)
+    {
+        if (n is not { Function: AggregateCallNode { Operation: AggregateId.MultisetAgg } aggregate, WindowName: null,
+            InlineWindow: { Partition.IsEmpty: true, Order.IsEmpty: false, BaseWindowName: null, Frame: {
+                Unit: WindowFrameUnit.Rows, Start.Kind: WindowBoundKind.UnboundedPreceding, End.Kind: WindowBoundKind.UnboundedFollowing, Exclusion: null } } window } ||
+            writer.Profile.Family != DatabaseFamily.MySql) return false;
+        MultisetAggregateWriter.Write(aggregate with { WithinGroup = window.Order }, writer, mysqlWindow: true);
+        return true;
+    }
+
+    internal static void CheckStable(SqlNode value)
+    {
+        var effects = SqlSemanticBuilder.Effects(value);
+        if (effects.Volatility <= SqlVolatility.StablePerStatement) return;
+        if (value is NestedMultisetNode or NestedRowNode or NestedOptionalRowNode or ScalarSubqueryNode or QueryNode or AggregateCallNode or OverNode or WindowCallNode or WindowNode ||
+            QueryExpressions.IsAggregate(value))
+        {
+            foreach (var child in QueryExpressions.Children(value)) CheckStable(child);
+            return;
+        }
+        if (value is TableNode or CteReferenceNode or DerivedTableNode)
+        {
+            foreach (var child in QueryExpressions.Children(value)) CheckStable(child);
+            return;
+        }
+        throw new KordaOrmException("KORM-NESTED-004", "collection.stability", "The collection cell or sort expression has unknown or volatile evaluation.");
+    }
+
+    internal static bool HasOuterRelation(SqlNode source)
+    {
+        var declared = new HashSet<RelationId>(); var referenced = new HashSet<RelationId>();
+        void Walk(SqlNode node)
+        {
+            if (node is SelectNode s) declared.UnionWith(ExpansionSelect.Locals(s));
+            if (node is ColumnNode c) referenced.Add(c.Relation);
+            foreach (var child in QueryExpressions.Children(node)) Walk(child);
+        }
+        Walk(source);
+        return !referenced.IsSubsetOf(declared);
+    }
+
+    private sealed class Rebind(ImmutableArray<ProjectionItem> output, RelationId derived) : ExpansionTree
+    {
+        internal bool Unbound { get; private set; }
+        protected override SqlNode RewriteNode(SqlNode node)
+        {
+            foreach (var item in output)
+                if (QueryExpressions.Equivalent(node, item.Expression)) return ExpansionSelect.Column(derived, item);
+            if (node is ColumnNode or QueryNode) Unbound = true;
+            return Children(node);
+        }
+    }
+}

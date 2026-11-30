@@ -150,14 +150,14 @@ public static class SqlTypes
         ArgumentNullException.ThrowIfNull(type);
         var descriptor = type.Descriptor;
         return new(new(descriptor.Id, typeof(T?), SqlNullability.Nullable, descriptor.Facets),
-            type.Snapshot is { } copy ? value => value is T present ? copy(present) : null : null);
+            type.Snapshot is { } copy ? value => value is T present ? copy(present) : null : null) { ArrayBaseType = type.ArrayBaseType };
     }
 
     /// <summary>Allows SQL NULL for a reference type while preserving its non-null capture policy.</summary>
-    public static SqlType<T?> NullableReference<T>(SqlType<T> type) where T : class
+    public static SqlType<T?> NullableReference<T>(SqlType<T> type) where T : class?
     {
         ArgumentNullException.ThrowIfNull(type);
         return new(type.Descriptor with { Nullability = SqlNullability.Nullable },
-            type.Snapshot is { } copy ? value => value is null ? null : copy(value) : null);
+            type.Snapshot is { } copy ? value => value is null ? null : copy(value) : null) { ArrayBaseType = type.ArrayBaseType };
     }
 }

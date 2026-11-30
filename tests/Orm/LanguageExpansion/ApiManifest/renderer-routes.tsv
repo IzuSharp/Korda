@@ -1,0 +1,406 @@
+Family	NodeKind	Operations	Renderer
+A00	Field	*	none (static metadata)
+A00	Immutable SQL operator model	model.a00.inspect-json-query model.a00.inspect-json-value model.a00.inspect-sample model.operator-arguments model.operator-constructor model.operator-get	none (static metadata)
+A00	Immutable SQL operator model	model.operator-converse model.operator-replace model.operator-swap	The reconstructed SQL node uses its registered expression or relation renderer.
+A00	ImmutableArray	*	none (static metadata)
+A00	Model	*	none (static metadata)
+A01	Alias	*	Korda.Orm.SqlSemanticBuilder
+A01	Cast	metadata.a01.dialect.getCastTypeName metadata.a01.dialect.getDdlTypeName metadata.a01.dialect.getTypeName	Korda.Orm.SqlTypeSpellings.Get
+A01	Cast	metadata.a01.dialect.getDataType metadata.a01.dialect.getDialect metadata.a01.dialect.getSqlDataType	none (static metadata)
+A01	Collated	*	Korda.Orm.SqlSemanticBuilder
+A01	Column	atom.a01.append atom.a01.equalsIgnoreCase atom.a01.first atom.a01.last atom.a01.name atom.a01.parts atom.a01.partsCount atom.a01.qualified atom.a01.qualifier atom.a01.qualifierQualified atom.a01.quotedName atom.a01.unqualifiedName	Korda.Orm.SqlSemanticBuilder
+A01	Column	identifier.named-field metadata.a01.array.declaration metadata.a01.asterisk.qualifier metadata.a01.asterisk.table metadata.a01.collated.collation metadata.a01.collated.field metadata.a01.datatype.getarraybasedatatype metadata.a01.datatype.getarraybasetype metadata.a01.datatype.getarraycomponentdatatype metadata.a01.datatype.getarraycomponenttype metadata.a01.datatype.getarraytype metadata.a01.datatype.getfromtype metadata.a01.datatype.gettotype metadata.a01.datatype.gettype metadata.a01.datatype.hasfixedlength metadata.a01.datatype.isassociativearray metadata.a01.datatype.isenum metadata.a01.datatype.islob metadata.a01.datatype.ismultiset metadata.a01.datatype.isnstring metadata.a01.datatype.isother metadata.a01.datatype.isqualifiedrecord metadata.a01.datatype.isrecord metadata.a01.datatype.isrowid metadata.a01.datatype.isspatial metadata.a01.datatype.isudt metadata.a01.datatype.isudtrecord metadata.a01.field.aliasFunction metadata.a01.field.as metadata.a01.field.carrier metadata.a01.field.comment metadata.a01.field.getcomment metadata.a01.field.getname metadata.a01.field.record metadata.a01.logical.asEnumDataType metadata.a01.logical.domainDeclaration metadata.a01.logical.getDomain metadata.a01.logical.getRecordType metadata.a01.logical.getRow metadata.a01.logical.getSQLType metadata.a01.logical.nullability metadata.a01.logical.nullable metadata.a01.name.compareto metadata.a01.name.empty metadata.a01.name.equals metadata.a01.name.fieldsFunction metadata.a01.name.getname metadata.a01.name.parts metadata.a01.name.segments metadata.a01.nullability.nullable metadata.a01.nullability.of metadata.a01.type.closed metadata.a01.type.named	<semantic accessor>
+A01	Column	metadata.a01.alias.getalias	Korda.Orm.NamedFieldOperations.GetAlias
+A01	Column	metadata.a01.alias.getaliased	Korda.Orm.NamedFieldOperations.GetAliased
+A01	Column	metadata.a01.asterisk.except	Korda.Orm.Asterisk.Except
+A01	Column	metadata.a01.asterisk.projection	Korda.Orm.Asterisk.get_Fields
+A01	Column	metadata.a01.binding.transport metadata.a01.generator.evaluate	Operand renderer
+A01	Column	metadata.a01.embedding.projection	The reconstructed SQL node uses its registered expression or relation renderer.
+A01	Column	metadata.a01.embeddableTypes.isEmbeddable metadata.a01.embedding.declaration metadata.a01.generator.context metadata.a01.typedBindings.getBinding metadata.a01.typedBindings.getConverter	none (static metadata)
+A01	Column	metadata.a01.field.dataType	Korda.Orm.DataTypeOperations.GetDataType
+A01	Column	metadata.a01.logical.notNull	Korda.Orm.LogicalDataTypes.AsNotNull
+A01	Column	metadata.a01.logical.null	Korda.Orm.LogicalDataTypes.AsNullable
+A01	Column	metadata.a01.type.reference	Korda.Orm.SqlNamedType.get_DataType
+A01	CteDefinition	*	Korda.Orm.SqlSemanticBuilder
+A01	DdlCommand	*	Korda.Orm.DdlStatementRenderer.TryWrite
+A01	DdlModel	*	none (static metadata)
+A01	DerivedTable	*	Ordinary SELECT, derived table and scalar comparisons after Korda.Orm.NavigationSide`1.Filter
+A01	Function	*	Korda.Orm.AtomSqlWriter.TryWrite
+A01	IdentifierPart	identifier.quoted identifier.system identifier.unquoted	Korda.Orm.ISqlWriter.Identifier
+A01	IdentifierPart	identifier.quoting	<semantic accessor>
+A01	IdentifierPart	identifier.template-part	Korda.Orm.ExpansionSqlWriter.TryWrite
+A01	KeywordPart	identifier.keyword identifier.keyword-part	Korda.Orm.ExpansionSqlWriter.TryWrite
+A01	Literal	identifier.no-field	Korda.Orm.Sql.Omitted
+A01	NamedWindow	*	Korda.Orm.SqlSemanticBuilder
+A01	NestedRow	*	Korda.Orm.MultisetAggregateWriter.WriteRow
+A01	NoTable	*	Normalize via Korda.Orm.SqlSemanticBuilder.OmitAbsentSources before rendering SELECT.
+A01	Nullability	*	Korda.Orm.SqlSemanticBuilder
+A01	Ordered SQL fields	metadata.record.ordered-fields	none (static metadata)
+A01	Projection	*	Korda.Orm.SqlSemanticBuilder
+A01	ScalarSubquery	*	Core scalar subquery and field alias renderers
+A01	SchemaMetadata	*	none (static metadata)
+A01	Select	*	Korda.Orm.Sql.Select
+A01	SqlCatalog	*	none (static metadata)
+A01	SqlCharacterSet	*	none (static metadata)
+A01	SqlConstraintMetadata	* metadata.constraint.name	none (static metadata)
+A01	SqlDomain	* metadata.domain.typed-type	none (static metadata)
+A01	SqlEnumLabel	* metadata.enum-label.value	none (static metadata)
+A01	SqlEnumLabels	*	none (static metadata)
+A01	SqlIdentity	*	none (static metadata)
+A01	SqlNamedDeclaration	*	none (static metadata)
+A01	SqlRecordReference	*	none (static metadata)
+A01	SqlRecordType	*	none (static metadata)
+A01	SqlSchema	*	none (static metadata)
+A01	SqlSequence	*	none (static metadata)
+A01	SqlTableMetadata	*	none (static metadata)
+A01	SqlTableRecord	*	none (static metadata)
+A01	SqlTableRow	*	none (static metadata)
+A01	SqlTypeDescriptor	*	Korda.Orm.SqlSemanticBuilder
+A01	TableIdentity	*	none (static metadata)
+A02	Cast	*	Korda.Orm.SqlSemanticBuilder
+A02	Default	*	Korda.Orm.AtomSqlWriter.TryWrite
+A02	DomainValue	*	Korda.Orm.DdlStatementRenderer.TryWrite
+A02	ListParameter	*	none (static metadata)
+A02	Literal	*	Korda.Orm.SqlSemanticBuilder
+A02	Parameter	atom.a02.param atom.a02.value	Korda.Orm.SqlSemanticBuilder
+A02	Parameter	model.a02.bound-slot	none (static metadata)
+A02	Parameter	model.a02.getParamMode model.a02.getParamName model.a02.getParamType model.a02.isInline model.a02.withConvertedValue model.a02.withValue	<semantic accessor>
+A03	Cast	atom.a03.cast model.a03.castmodel.withcastfield model.a03.castmodel.withcasttype model.a03.field.nullable model.a03.field.nullablereference	Korda.Orm.AtomSqlWriter.TryWrite
+A03	Cast	model.a03.castmodel.getcastfield model.a03.castmodel.getcasttype	none (static metadata)
+A03	Nullability	*	Korda.Orm.AtomSqlWriter.TryWrite
+A03	Projection	*	Operand renderer
+A03	TryCast	*	Korda.Orm.AtomSqlWriter.TryWrite
+A04	Junction	*	Korda.Orm.AtomSqlWriter.TryWrite
+A04	Model	*	none (static metadata)
+A04	NoCondition	*	Korda.Orm.AtomSqlWriter.TryWrite
+A04	Not	*	Korda.Orm.AtomSqlWriter.TryWrite
+A04	Predicate	atom.a04.xor atom.a04.xorExists atom.a04.xorNot atom.a04.xorNotExists model.a04.conditionoperations.addconditions model.a04.conditionoperations.and.template model.a04.conditionoperations.and.text model.a04.conditionoperations.or.template model.a04.conditionoperations.or.text model.a04.conditionoperations.withnotcondition model.a04.conditionoperations.withnotfield model.a04.conditionoperations.xor.template model.a04.conditionoperations.xor.text model.a04.operatormetadata.identity.connective	Korda.Orm.AtomSqlWriter.TryWrite
+A04	Predicate	model.a04.conditionoperations.getbooleanfield model.a04.conditionoperations.getcondition model.a04.conditionoperations.getnotcondition model.a04.conditionoperations.getnotfield model.a04.operatormetadata.tokeyword.connective model.a04.operatormetadata.tosql.connective	none (static metadata)
+A04	Predicate	model.a04.conditionoperations.withbooleanfield model.a04.conditionoperations.withcondition model.a04.sql.condition	Operand renderer
+A04	Truth	*	Korda.Orm.AtomSqlWriter.TryWrite
+A05	Between	*	Korda.Orm.ScalarPredicateWriter.TryWrite
+A05	Compare	atom.a05.compare atom.a05.compare.subquery	Korda.Orm.ScalarPredicateWriter.TryWrite, Korda.Orm.AtomSqlWriter.TryWrite, Korda.Orm.QuantifiedPatterns.Lower
+A05	Compare	atom.a05.eq atom.a05.eq.subquery atom.a05.ge atom.a05.ge.subquery atom.a05.gt atom.a05.gt.subquery atom.a05.isDistinctFrom atom.a05.isDistinctFrom.subquery atom.a05.isNotDistinctFrom atom.a05.isNotDistinctFrom.subquery atom.a05.le atom.a05.le.subquery atom.a05.lt atom.a05.lt.subquery atom.a05.ne atom.a05.ne.subquery	Korda.Orm.ScalarPredicateWriter.TryWrite
+A05	DdlCommand	*	<semantic accessor>
+A05	Exists	*	Korda.Orm.SubqueryWriter.Exists
+A05	In	*	Korda.Orm.ScalarPredicateWriter.TryWrite
+A05	InSubquery	*	Korda.Orm.SubqueryWriter.Membership
+A05	NullTest	*	Korda.Orm.ScalarPredicateWriter.TryWrite
+A05	Predicate	atom.a05.betweenSymmetric atom.a05.in.fields atom.a05.notBetweenSymmetric atom.a05.notIn.fields	Korda.Orm.AtomSqlWriter.WriteRange
+A05	Predicate	model.a05.extendedrowoperations.converse model.a05.fieldoperations.in model.a05.fieldoperations.notin model.a05.operatormetadata.inverse model.a05.operatormetadata.mirror model.a05.operatormetadata.supportsnulls model.a05.operatormetadata.supportsquantifier model.a05.operatormetadata.supportssubselect model.a05.operatormetadata.tokeyword model.a05.operatormetadata.tosql model.a05.predicatemodel.getarray.array model.a05.predicatemodel.getexistsquery model.a05.predicatemodel.getinfield model.a05.predicatemodel.getinlist model.a05.predicatemodel.getnulltestfield model.a05.predicatemodel.getnulltestquery model.a05.predicatemodel.getquantifier.array model.a05.predicatemodel.getquantifier.query model.a05.predicatemodel.getquery.query model.a05.predicatemodel.getsymmetric model.a05.predicatemodel.getuniquequery model.a05.predicatemodel.witharray.array model.a05.predicatemodel.withexistsquery model.a05.predicatemodel.withnulltestfield model.a05.predicatemodel.withquantifier.array model.a05.predicatemodel.withquantifier.query model.a05.predicatemodel.withquery.query model.a05.predicatemodel.withsymmetric model.a05.predicatemodel.withuniquequery	<semantic accessor>
+A05	QuantifiedComparison	atom.a05.all atom.a05.any atom.a05.eq.quantified atom.a05.ge.quantified atom.a05.gt.quantified atom.a05.le.quantified atom.a05.lt.quantified atom.a05.ne.quantified	Korda.Orm.ScalarPredicateWriter.TryWrite; Korda.Orm.QuantifiedComparisons.Lower; Korda.Orm.AtomSqlWriter.WriteRange
+A05	QuantifiedComparison	atom.a05.compare.quantified	Korda.Orm.ScalarPredicateWriter.TryWrite, Korda.Orm.AtomSqlWriter.TryWrite, Korda.Orm.QuantifiedPatterns.Lower
+A06	Function	*	Korda.Orm.AtomSqlWriter.TryWrite
+A06	Literal	*	Korda.Orm.Sql.Escape (host string transformation)
+A06	Predicate	atom.a06.binaryLike atom.a06.binaryLike.quantified atom.a06.contains atom.a06.containsIgnoreCase atom.a06.endsWith atom.a06.endsWithIgnoreCase atom.a06.equalIgnoreCase atom.a06.escape atom.a06.like atom.a06.like.quantified atom.a06.likeIgnoreCase atom.a06.likeRegex atom.a06.notBinaryLike atom.a06.notBinaryLike.quantified atom.a06.notContains atom.a06.notContainsIgnoreCase atom.a06.notEqualIgnoreCase atom.a06.notLike atom.a06.notLike.quantified atom.a06.notLikeIgnoreCase atom.a06.notLikeRegex atom.a06.notSimilarTo atom.a06.notSimilarTo.quantified atom.a06.similarTo atom.a06.similarTo.quantified atom.a06.startsWith atom.a06.startsWithIgnoreCase model.a06.patternmodel.withpattern model.a06.patternmodel.withpatternescape model.a06.patternmodel.withpatternvalue model.a06.patternmodel.withquantifiedpattern	Korda.Orm.AtomSqlWriter.TryWrite
+A06	Predicate	model.a06.patternmodel.getpattern model.a06.patternmodel.getpatternescape model.a06.patternmodel.getpatternvalue model.a06.patternmodel.getquantifiedpattern	none (static metadata)
+A07	Case	atom.a07.case.deferred atom.a07.case.operand atom.a07.choose atom.a07.choose.deferred atom.a07.choose.operand atom.a07.decode atom.a07.decode.deferred atom.a07.else.searched atom.a07.else.simple atom.a07.end.searched atom.a07.end.simple atom.a07.if atom.a07.iif atom.a07.mapFields.first atom.a07.mapFields.simple atom.a07.mapValues.first atom.a07.mapValues.simple atom.a07.nvl2 atom.a07.value.start atom.a07.when atom.a07.when.first atom.a07.when.searched atom.a07.when.simple atom.a07.when.start model.a07.casemodel.withcaseelse model.a07.casemodel.withcasevalue model.a07.casemodel.withifcondition model.a07.casemodel.withiffalse model.a07.casemodel.withiftrue model.a07.casemodel.withnvl2value model.a07.casemodel.withsearchedbranches model.a07.casemodel.withvaluebranches model.a07.fieldoperations.decode.fields model.a07.fieldoperations.decode.raw model.a07.nullfunctionmodel.withnullfunctionvalue model.a07.nullfunctionmodel.withnullifother model.a07.nullfunctionmodel.withnvldefault model.a07.sql.decode.fields model.a07.sql.decode.raw model.a07.sql.firstnonnull.fields model.a07.sql.firstnonnull.values	Korda.Orm.AtomSqlWriter.TryWrite
+A07	Case	model.a07.casemodel.getcaseelse model.a07.casemodel.getcasevalue model.a07.casemodel.getifcondition model.a07.casemodel.getiffalse model.a07.casemodel.getiftrue model.a07.casemodel.getnvl2value model.a07.casemodel.getsearchedbranches model.a07.casemodel.getvaluebranches model.a07.nullfunctionmodel.getnullfunctionvalue model.a07.nullfunctionmodel.getnullifother model.a07.nullfunctionmodel.getnvldefault	none (static metadata)
+A07	Function	*	Korda.Orm.AtomSqlWriter.TryWrite
+D01	DdlColumn	*	none (static metadata)
+D01	DdlCommand	d01.alter-table-add.after d01.alter-table-add.before d01.alter-table-add.first d01.alter-table-alter-constraint.enforced d01.alter-table-alter-constraint.not-enforced d01.alter-table-alter.default d01.alter-table-alter.default-value d01.alter-table-alter.drop-default d01.alter-table-alter.drop-generated d01.alter-table-alter.drop-identity d01.alter-table-alter.drop-not-null d01.alter-table-alter.set d01.alter-table-alter.set-default d01.alter-table-alter.set-generated-always-as d01.alter-table-alter.set-generated-always-as-identity d01.alter-table-alter.set-generated-by-default-as-identity d01.alter-table-alter.set-not-null d01.alter-table-change.set d01.alter-table-drop.cascade d01.alter-table-drop.restrict d01.alter-table-rename-column-to.to d01.alter-table-rename-constraint-to.to d01.alter-table-rename-index-to.to d01.alter-table.add d01.alter-table.add-column d01.alter-table.add-column-if-not-exists d01.alter-table.add-if-not-exists d01.alter-table.alter d01.alter-table.alter-column d01.alter-table.alter-column-if-exists d01.alter-table.alter-constraint d01.alter-table.alter-if-exists d01.alter-table.change d01.alter-table.change-column d01.alter-table.change-column-if-exists d01.alter-table.change-if-exists d01.alter-table.comment d01.alter-table.drop d01.alter-table.drop-column d01.alter-table.drop-column-if-exists d01.alter-table.drop-columns d01.alter-table.drop-constraint d01.alter-table.drop-constraint-if-exists d01.alter-table.drop-foreign-key d01.alter-table.drop-if-exists d01.alter-table.drop-primary-key d01.alter-table.drop-unique d01.alter-table.rename-column d01.alter-table.rename-column-if-exists d01.alter-table.rename-constraint d01.alter-table.rename-index d01.alter-table.rename-to d01.create-table-as.as d01.create-table-comment.comment d01.create-table-element-list.check d01.create-table-element-list.column d01.create-table-element-list.columns d01.create-table-element-list.constraint d01.create-table-element-list.constraints d01.create-table-element-list.index d01.create-table-element-list.indexes d01.create-table-element-list.primary-key d01.create-table-element-list.table-elements d01.create-table-element-list.unique d01.create-table-on-commit.on-commit-delete-rows d01.create-table-on-commit.on-commit-drop d01.create-table-on-commit.on-commit-preserve-rows d01.create-table-with-data.with-data d01.create-table-with-data.with-no-data d01.drop-table.cascade d01.drop-table.restrict d01.entry.alter-table d01.entry.alter-table-if-exists d01.entry.create-global-temporary-table d01.entry.create-global-temporary-table-if-not-exists d01.entry.create-local-temporary-table d01.entry.create-local-temporary-table-if-not-exists d01.entry.create-table d01.entry.create-table-if-not-exists d01.entry.create-temporary-table d01.entry.create-temporary-table-if-not-exists d01.entry.drop-global-temporary-table d01.entry.drop-global-temporary-table-if-exists d01.entry.drop-local-temporary-table d01.entry.drop-local-temporary-table-if-exists d01.entry.drop-table d01.entry.drop-table-if-exists d01.entry.drop-temporary-table d01.entry.drop-temporary-table-if-exists d01.entry.truncate d01.entry.truncate-table d01.truncate-cascade.cascade d01.truncate-cascade.restrict d01.truncate-identity.continue-identity d01.truncate-identity.restart-identity	Korda.Orm.DdlStatementRenderer.TryWrite
+D01	DdlCommand	public.d01.complete-command	none (static metadata)
+D01	DdlCommandNode	*	none (static metadata)
+D01	SqlColumnDefinition	public.d01.column-definition.get-data-type public.d01.column-definition.get-name public.d01.column-definition.get-source-field	none (static metadata)
+D01	SqlInlineIndex	*	none (static metadata)
+D01	SqlTableOptions	*	none (static metadata)
+D01	SqlTableOutput	*	none (static metadata)
+D02	DdlCommand	*	Korda.Orm.DdlStatementRenderer.TryWrite
+D02	DdlCommandNode	*	none (static metadata)
+D03	DdlCommand	*	Korda.Orm.DdlStatementRenderer.TryWrite
+D03	DdlCommandNode	*	none (static metadata)
+D03	SqlConstraintReference	*	none (static metadata)
+D03	SqlDomain	*	none (static metadata)
+D03	SqlDomainDeclaration	*	none (static metadata)
+D03	SqlNamedType	*	none (static metadata)
+D04	DdlCommand	d04.alter-index-on.on d04.alter-index.rename-to d04.create-index-include.include d04.create-index-where.exclude-null-keys d04.create-index-where.where d04.create-index.on d04.drop-index-cascade.cascade d04.drop-index-cascade.restrict d04.drop-index-on.on d04.entry.alter-index d04.entry.alter-index-if-exists d04.entry.create-index d04.entry.create-index-if-not-exists d04.entry.create-unique-index d04.entry.create-unique-index-if-not-exists d04.entry.drop-index d04.entry.drop-index-if-exists	Korda.Orm.DdlStatementRenderer.TryWrite
+D04	DdlCommand	d04.entry.index	none (static metadata)
+D04	DdlCommandNode	*	none (static metadata)
+D04	SqlIndex	*	none (static metadata)
+D04	SqlIndexKey	*	none (static metadata)
+D05	DdlCommand	*	Korda.Orm.DdlStatementRenderer.TryWrite
+D05	DdlCommandNode	*	none (static metadata)
+D05	SqlViewField	*	none (static metadata)
+D06	DdlCommand	*	Korda.Orm.DdlStatementRenderer.TryWrite
+D06	DdlCommandNode	*	none (static metadata)
+D06	SqlSequence	*	none (static metadata)
+D07	DdlCommand	d07.constraint-enforcement.enforced d07.constraint-enforcement.not-enforced d07.constraint-foreign-key-on.on-delete d07.constraint-foreign-key-on.on-delete-cascade d07.constraint-foreign-key-on.on-delete-no-action d07.constraint-foreign-key-on.on-delete-restrict d07.constraint-foreign-key-on.on-delete-set-default d07.constraint-foreign-key-on.on-delete-set-null d07.constraint-foreign-key-on.on-update d07.constraint-foreign-key-on.on-update-cascade d07.constraint-foreign-key-on.on-update-no-action d07.constraint-foreign-key-on.on-update-restrict d07.constraint-foreign-key-on.on-update-set-default d07.constraint-foreign-key-on.on-update-set-null d07.constraint-foreign-key-references-step-n.references d07.constraint-foreign-key-references-step1.references d07.constraint-foreign-key-references-step10.references d07.constraint-foreign-key-references-step11.references d07.constraint-foreign-key-references-step12.references d07.constraint-foreign-key-references-step13.references d07.constraint-foreign-key-references-step14.references d07.constraint-foreign-key-references-step15.references d07.constraint-foreign-key-references-step16.references d07.constraint-foreign-key-references-step17.references d07.constraint-foreign-key-references-step18.references d07.constraint-foreign-key-references-step19.references d07.constraint-foreign-key-references-step2.references d07.constraint-foreign-key-references-step20.references d07.constraint-foreign-key-references-step21.references d07.constraint-foreign-key-references-step22.references d07.constraint-foreign-key-references-step3.references d07.constraint-foreign-key-references-step4.references d07.constraint-foreign-key-references-step5.references d07.constraint-foreign-key-references-step6.references d07.constraint-foreign-key-references-step7.references d07.constraint-foreign-key-references-step8.references d07.constraint-foreign-key-references-step9.references d07.constraint-type.check d07.constraint-type.foreign-key d07.constraint-type.primary-key d07.constraint-type.unique d07.entry.check d07.entry.foreign-key d07.entry.primary-key	Korda.Orm.DdlStatementRenderer.TryWrite
+D07	DdlCommand	d07.entry.constraint	none (static metadata)
+D07	DdlConstraint	d07.constraint-type.foreign-key d07.constraint-type.primary-key d07.constraint-type.unique public.d07.constraint.deferrable	Korda.Orm.DdlStatementRenderer.TryWrite
+D07	DdlConstraint	model.d07.check.GetCondition model.d07.check.GetEnforced model.d07.check.GetName model.d07.check.WithCondition model.d07.check.WithEnforced model.d07.check.WithName model.d07.foreignkey.GetDeleteRule model.d07.foreignkey.GetEnforced model.d07.foreignkey.GetFields model.d07.foreignkey.GetName model.d07.foreignkey.GetReferencesFields model.d07.foreignkey.GetReferencesTable model.d07.foreignkey.GetUpdateRule model.d07.foreignkey.WithDeleteRule model.d07.foreignkey.WithEnforced model.d07.foreignkey.WithFields model.d07.foreignkey.WithName model.d07.foreignkey.WithReferencesFields model.d07.foreignkey.WithReferencesTable model.d07.foreignkey.WithUpdateRule model.d07.primarykey.GetEnforced model.d07.primarykey.GetFields model.d07.primarykey.GetName model.d07.primarykey.WithEnforced model.d07.primarykey.WithFields model.d07.primarykey.WithName model.d07.uniquekey.GetEnforced model.d07.uniquekey.GetFields model.d07.uniquekey.GetName model.d07.uniquekey.WithEnforced model.d07.uniquekey.WithFields model.d07.uniquekey.WithName public.d07.constraint.name	none (static metadata)
+D07	DocumentMemberNode	*	none (static metadata)
+D07	SqlKeyColumn	*	none (static metadata)
+D08	CommentOn	*	none (static metadata)
+D08	DdlCommand	d08.comment-on-is.is d08.comment-on-routine-parameters.parameters d08.entry.comment-on-column d08.entry.comment-on-materialized-view d08.entry.comment-on-table d08.entry.comment-on-view public.d08.comment.constraint public.d08.comment.database public.d08.comment.domain public.d08.comment.function public.d08.comment.index public.d08.comment.procedure public.d08.comment.schema public.d08.comment.sequence public.d08.comment.type	Korda.Orm.DdlStatementRenderer.TryWrite
+D08	DdlCommand	d08.entry.comment	none (static metadata)
+D08	DdlCommandNode	*	none (static metadata)
+D08	SqlCommentColumn	*	none (static metadata)
+D09	DdlCommand	d09.entry.grant d09.entry.revoke d09.entry.revoke-grant-option-for d09.grant-on.on d09.grant-to.to d09.grant-to.to-public d09.grant-with-grant-option.with-grant-option d09.revoke-from.from d09.revoke-from.from-public d09.revoke-on.on	Korda.Orm.DdlStatementRenderer.TryWrite
+D09	DdlCommand	d09.entry.privilege d09.entry.role d09.entry.user	none (static metadata)
+D09	DdlCommandNode	*	none (static metadata)
+D09	SqlPrincipal	* public.d09.principal.get-is-role	none (static metadata)
+E00	AggregateCall	aggregate.modifier.orderBy aggregate.modifier.withinGroupOrderBy aggregate.withinGroupOrderBy.deferred	Korda.Orm.AggregateSqlWriter.TryWrite
+E00	AggregateCall	model.e00.field-model model.e00.field-witness model.e00.query-witness model.e00.scalar-query-witness model.e00.sort-witness	none (static metadata)
+E00	AggregateCall	model.e00.filterWhere.template model.e00.filterWhere.text model.e00.getFilterWhere model.e00.getWithinGroupOrderBy model.e00.withFilterWhere model.e00.withWithinGroupOrderBy	<semantic accessor>
+E01	Arithmetic	*	Korda.Orm.ArithmeticScalarWriter.Write
+E01	Arithmetic	model.scalar.getModDividend model.scalar.getModDivisor	none (static metadata)
+E01	Function	model.scalar.getAbsValue model.scalar.getAcosValue model.scalar.getAcoshValue model.scalar.getAcotValue model.scalar.getAcothValue model.scalar.getAsinValue model.scalar.getAsinhValue model.scalar.getAtan2X model.scalar.getAtan2Y model.scalar.getAtanValue model.scalar.getAtanhValue model.scalar.getCbrtValue model.scalar.getCeilValue model.scalar.getCosValue model.scalar.getCoshValue model.scalar.getCotValue model.scalar.getCothValue model.scalar.getDegreesRadians model.scalar.getExpValue model.scalar.getFloorValue model.scalar.getLnValue model.scalar.getLog10Value model.scalar.getLogBase model.scalar.getLogValue model.scalar.getPowerBase model.scalar.getPowerExponent model.scalar.getRadiansDegrees model.scalar.getRootDegree model.scalar.getRootValue model.scalar.getRoundDecimals model.scalar.getRoundValue model.scalar.getSignValue model.scalar.getSinValue model.scalar.getSinhValue model.scalar.getSqrtValue model.scalar.getSquareValue model.scalar.getTanValue model.scalar.getTanhValue model.scalar.getTruncDecimals model.scalar.getTruncValue model.scalar.getWidthBucketBuckets model.scalar.getWidthBucketField model.scalar.getWidthBucketHigh model.scalar.getWidthBucketLow scalar.operator-view	none (static metadata)
+E01	Function	model.scalar.withAbsValue model.scalar.withAcosValue model.scalar.withAcoshValue model.scalar.withAcotValue model.scalar.withAcothValue model.scalar.withAsinValue model.scalar.withAsinhValue model.scalar.withAtan2X model.scalar.withAtan2Y model.scalar.withAtanValue model.scalar.withAtanhValue model.scalar.withCbrtValue model.scalar.withCeilValue model.scalar.withCosValue model.scalar.withCoshValue model.scalar.withCotValue model.scalar.withCothValue model.scalar.withDegreesRadians model.scalar.withExpValue model.scalar.withFloorValue model.scalar.withLnValue model.scalar.withLog10Value model.scalar.withLogBase model.scalar.withLogValue model.scalar.withPowerBase model.scalar.withPowerExponent model.scalar.withRadiansDegrees model.scalar.withRootDegree model.scalar.withRootValue model.scalar.withRoundDecimals model.scalar.withRoundValue model.scalar.withSignValue model.scalar.withSinValue model.scalar.withSinhValue model.scalar.withSqrtValue model.scalar.withSquareValue model.scalar.withTanValue model.scalar.withTanhValue model.scalar.withTruncDecimals model.scalar.withTruncValue model.scalar.withWidthBucketBuckets model.scalar.withWidthBucketField model.scalar.withWidthBucketHigh model.scalar.withWidthBucketLow scalar.abs scalar.acos scalar.acosh scalar.acot scalar.acoth scalar.asin scalar.asinh scalar.atan scalar.atan2 scalar.atanh scalar.cbrt scalar.ceil scalar.cos scalar.cosh scalar.cot scalar.coth scalar.cubridDecr scalar.cubridIncr scalar.deg scalar.e scalar.exp scalar.floor scalar.ln scalar.log scalar.log10 scalar.minus scalar.neg scalar.pi scalar.power scalar.rad scalar.rand scalar.root scalar.round scalar.sign scalar.sin scalar.sinh scalar.sqrt scalar.square scalar.tan scalar.tanh scalar.tau scalar.trunc scalar.widthBucket	Korda.Orm.ScalarFunctionWriter.TryWrite
+E01	Function	temporal.trunc	Korda.Orm.TemporalPartWriter.TryWrite
+E01	Operand	*	Operand renderer
+E02	Function	*	Korda.Orm.ScalarFunctionWriter.TryWrite
+E02	Function	model.scalar.getBitCountValue model.scalar.getBitGetBit model.scalar.getBitGetValue model.scalar.getBitSetBit model.scalar.getBitSetNewValue model.scalar.getBitSetValue model.scalar.getShlCount model.scalar.getShlValue model.scalar.getShrCount model.scalar.getShrValue	none (static metadata)
+E03	Function	*	Korda.Orm.ScalarFunctionWriter.TryWrite
+E03	Function	model.scalar.getAsciiString model.scalar.getBitLengthString model.scalar.getCharLengthString model.scalar.getChrValue model.scalar.getConcatWsSeparator model.scalar.getConcatWsValues model.scalar.getDigitsValue model.scalar.getLeftLength model.scalar.getLeftString model.scalar.getLowerString model.scalar.getLpadCharacter model.scalar.getLpadLength model.scalar.getLpadString model.scalar.getLtrimCharacters model.scalar.getLtrimString model.scalar.getMd5String model.scalar.getOctetLengthString model.scalar.getOverlayIn model.scalar.getOverlayLength model.scalar.getOverlayPlacing model.scalar.getOverlayStartIndex model.scalar.getPositionIn model.scalar.getPositionSearch model.scalar.getPositionStartIndex model.scalar.getRepeatCount model.scalar.getRepeatString model.scalar.getReplaceReplace model.scalar.getReplaceSearch model.scalar.getReplaceString model.scalar.getReverseString model.scalar.getRightLength model.scalar.getRightString model.scalar.getRpadCharacter model.scalar.getRpadLength model.scalar.getRpadString model.scalar.getRtrimCharacters model.scalar.getRtrimString model.scalar.getSpaceCount model.scalar.getSplitPartDelimiter model.scalar.getSplitPartN model.scalar.getSplitPartString model.scalar.getSubstringIndexDelimiter model.scalar.getSubstringIndexN model.scalar.getSubstringIndexString model.scalar.getSubstringLength model.scalar.getSubstringStartingPosition model.scalar.getSubstringString model.scalar.getToHexValue model.scalar.getTranslateFrom model.scalar.getTranslateString model.scalar.getTranslateTo model.scalar.getTrimCharacters model.scalar.getTrimString model.scalar.getUpperString	none (static metadata)
+E04	Function	*	Korda.Orm.ScalarFunctionWriter.TryWrite
+E04	Function	model.scalar.getBinaryBitLengthBytes model.scalar.getBinaryConcatBytes1 model.scalar.getBinaryConcatBytes2 model.scalar.getBinaryLengthBytes model.scalar.getBinaryLtrimBytes model.scalar.getBinaryLtrimCharacters model.scalar.getBinaryMd5Bytes model.scalar.getBinaryOctetLengthBytes model.scalar.getBinaryOverlayIn model.scalar.getBinaryOverlayLength model.scalar.getBinaryOverlayPlacing model.scalar.getBinaryOverlayStartIndex model.scalar.getBinaryPositionIn model.scalar.getBinaryPositionSearch model.scalar.getBinaryPositionStartIndex model.scalar.getBinaryRtrimBytes model.scalar.getBinaryRtrimCharacters model.scalar.getBinarySubstringLength model.scalar.getBinarySubstringStartingPosition model.scalar.getBinarySubstringString model.scalar.getBinaryTrimBytes model.scalar.getBinaryTrimCharacters	none (static metadata)
+E05	Function	clock.currentLocalDateTime clock.currentTimestamp clock.now	Korda.Orm.TemporalPartWriter.WriteClock
+E05	Function	duration.localDateTimeDiff duration.timestampDiff temporal.dateAdd temporal.dateDiff temporal.dateSub temporal.localDateAdd temporal.localDateDiff temporal.localDateSub temporal.localDateTimeAdd temporal.localDateTimeDiff temporal.localDateTimeSub temporal.timestampAdd temporal.timestampDiff temporal.timestampSub	Korda.Orm.TemporalPartWriter.TryWrite
+E05	Function	model.scalar.datePartToKeyword model.scalar.datePartToName model.scalar.datePartToSql model.scalar.getDateAddDate model.scalar.getDateAddDatePart model.scalar.getDateAddInterval model.scalar.getExtractDatePart model.scalar.getExtractField model.scalar.getTimestampDiffMinuend model.scalar.getTimestampDiffSubtrahend model.scalar.getToCharFormatMask model.scalar.getToCharValue model.scalar.getToDateFormatMask model.scalar.getToDateValue model.scalar.getToTimestampFormatMask model.scalar.getToTimestampValue scalar.datepart-token scalar.datepart-token.part	none (static metadata)
+E05	Function	model.scalar.withDateAddDate model.scalar.withDateAddDatePart model.scalar.withDateAddInterval model.scalar.withToCharFormatMask model.scalar.withToCharValue model.scalar.withToDateFormatMask model.scalar.withToDateValue model.scalar.withToTimestampFormatMask model.scalar.withToTimestampValue scalar.century scalar.currentDate scalar.currentInstant scalar.currentLocalDate scalar.currentLocalDateTime scalar.currentLocalTime scalar.currentOffsetDateTime scalar.currentOffsetTime scalar.currentTime scalar.currentTimestamp scalar.date scalar.dateAdd scalar.dateDiff scalar.dateSub scalar.day scalar.dayOfWeek scalar.dayOfYear scalar.decade scalar.epoch scalar.epochLarge scalar.hour scalar.instant scalar.isoDayOfWeek scalar.localDate scalar.localDateAdd scalar.localDateDiff scalar.localDateSub scalar.localDateTime scalar.localTime scalar.microsecond scalar.millennium scalar.millisecond scalar.minute scalar.month scalar.now scalar.offsetDateTime scalar.offsetTime scalar.quarter scalar.second scalar.time scalar.timestamp scalar.timezone scalar.timezoneHour scalar.timezoneMinute scalar.toChar scalar.toDate scalar.toLocalDate scalar.toLocalDateTime scalar.toTimestamp scalar.week scalar.year	Korda.Orm.ScalarFunctionWriter.TryWrite
+E05	Function	temporal.extract temporal.extractLarge	Korda.Orm.TemporalExtractWriter.Write
+E06	Function	*	Korda.Orm.ScalarFunctionWriter.TryWrite
+E06	Function	model.scalar.getBinToUuidBytes model.scalar.getUuidToBinUuid	none (static metadata)
+E07	AggregateCall	aggregate.anyValue aggregate.approxCountDistinct aggregate.approxCountLargeDistinct aggregate.avgDistinct aggregate.count.asterisk aggregate.count.table aggregate.countDistinct.asterisk aggregate.countDistinct.row aggregate.countDistinct.table aggregate.countLarge aggregate.countLarge.asterisk aggregate.countLarge.table aggregate.countLargeDistinct aggregate.countLargeDistinct.asterisk aggregate.countLargeDistinct.row aggregate.countLargeDistinct.table aggregate.maxDistinct aggregate.minDistinct aggregate.sumDistinct	Korda.Orm.AggregateSqlWriter.TryWrite
+E07	AggregateCall	aggregate.product aggregate.productDistinct	Korda.Orm.ProductSqlWriter.TryWrite
+E07	AggregateCall	model.e07.getAggregateDistinct model.e07.getAggregateField model.e07.getAggregateFields model.e07.getCountTable model.e07.withAggregateDistinct model.e07.withAggregateField model.e07.withAggregateFields	<semantic accessor>
+E07	Function	*	Korda.Orm.AggregateSqlWriter.TryWrite
+E08	AggregateCall	aggregate.approxPercentileCont aggregate.approxPercentileDisc aggregate.corr aggregate.covarPop aggregate.covarSamp aggregate.maxBy aggregate.median aggregate.minBy aggregate.mode aggregate.mode.builder aggregate.percentileCont aggregate.percentileDisc aggregate.regrAvgX aggregate.regrAvgY aggregate.regrCount aggregate.regrIntercept aggregate.regrR2 aggregate.regrSXX aggregate.regrSXY aggregate.regrSYY aggregate.regrSlope aggregate.stddevPop aggregate.stddevSamp aggregate.varPop aggregate.varSamp	Korda.Orm.AggregateSqlWriter.TryWrite
+E08	AggregateCall	model.e08.getAggregateBy model.e08.getAggregateField model.e08.getAggregatePercentile model.e08.getAggregateValue model.e08.getAggregateX model.e08.getAggregateY model.e08.withAggregateBy model.e08.withAggregateField model.e08.withAggregatePercentile model.e08.withAggregateValue model.e08.withAggregateX model.e08.withAggregateY	<semantic accessor>
+E09	AggregateCall	aggregate.arrayAgg aggregate.arrayAggDistinct aggregate.binaryListAgg aggregate.binaryListAggDistinct aggregate.bitAndAgg aggregate.bitNandAgg aggregate.bitNorAgg aggregate.bitOrAgg aggregate.bitXNorAgg aggregate.bitXorAgg aggregate.boolAnd aggregate.boolOr aggregate.every aggregate.groupConcat aggregate.groupConcatDistinct aggregate.listAgg aggregate.listAggDistinct aggregate.orderBy aggregate.separator aggregate.stringAgg aggregate.stringAggDistinct	Korda.Orm.AggregateSqlWriter.TryWrite
+E09	AggregateCall	model.e09.getAggregateCondition model.e09.getAggregateDistinct model.e09.getAggregateField model.e09.getAggregateSeparator model.e09.getAggregateValue model.e09.withAggregateCondition model.e09.withAggregateField model.e09.withAggregateSeparator model.e09.withAggregateValue	<semantic accessor>
+E10	AggregateCall	aggregate.cumeDist.hypothetical aggregate.denseRank.hypothetical aggregate.percentRank.hypothetical aggregate.rank.hypothetical	Korda.Orm.AggregateSqlWriter.TryWrite
+E10	AggregateCall	model.e10.getAggregateFields model.e10.withAggregateFields	<semantic accessor>
+E10	Function	*	Korda.Orm.AggregateSqlWriter.TryWrite
+E10	Over	*	Korda.Orm.AggregateSqlWriter.TryWrite
+E10	WindowCall	aggregate.fromFirst aggregate.fromLast aggregate.ignoreNulls aggregate.respectNulls window.lag.windowArgs window.lead.windowArgs window.nthValue.windowArgs	Korda.Orm.AggregateSqlWriter.TryWrite
+E10	WindowCall	model.e10.getFromFirstOrLast model.e10.getNullTreatment model.e10.getTiles model.e10.getWindowDefault model.e10.getWindowDefinition model.e10.getWindowField model.e10.getWindowName model.e10.getWindowOffset model.e10.getWindowSpecification model.e10.withFromFirstOrLast model.e10.withNullTreatment model.e10.withTiles model.e10.withWindowDefault model.e10.withWindowDefinition model.e10.withWindowField model.e10.withWindowName model.e10.withWindowOffset model.e10.withWindowSpecification	<semantic accessor>
+E11	Function	array.all-match array.any-match array.filter array.map array.none-match	Korda.Orm.ArrayLambdaLowering.Lower
+E11	Function	array.append array.cardinality array.concat array.construct array.contains array.fill array.from-string array.get array.length array.overlap array.prepend array.remove array.replace array.reverse array.to-string	Korda.Orm.ArrayFunctionWriter.Write
+E11	Function	model.e11.array.read-elements model.e11.arrayallmatch.read-array model.e11.arrayallmatch.read-predicate model.e11.arrayanymatch.read-array model.e11.arrayanymatch.read-predicate model.e11.arrayappend.read-append model.e11.arrayappend.read-array model.e11.arrayconcat.read-array1 model.e11.arrayconcat.read-array2 model.e11.arraycontains.read-array model.e11.arraycontains.read-value model.e11.arrayfilter.read-array model.e11.arrayfilter.read-predicate model.e11.arrayget.read-array model.e11.arrayget.read-index model.e11.arraymap.read-array model.e11.arraymap.read-mapper model.e11.arraynonematch.read-array model.e11.arraynonematch.read-predicate model.e11.arrayoverlap.read-array1 model.e11.arrayoverlap.read-array2 model.e11.arrayprepend.read-array model.e11.arrayprepend.read-prepend model.e11.arrayquery.read-query model.e11.arrayremove.read-array model.e11.arrayremove.read-remove model.e11.arrayreplace.read-array model.e11.arrayreplace.read-replace model.e11.arrayreplace.read-search model.e11.arrayreverse.read-array model.e11.arraytostring.read-array model.e11.arraytostring.read-delimiter model.e11.arraytostring.read-nullstring model.e11.cardinality.read-array model.e11.stringtoarray.read-delimiter model.e11.stringtoarray.read-nullstring model.e11.stringtoarray.read-string	none (static metadata)
+E11	Function	model.e11.arrayallmatch.replace-array model.e11.arrayallmatch.replace-predicate model.e11.arrayanymatch.replace-array model.e11.arrayanymatch.replace-predicate model.e11.arrayappend.replace-append model.e11.arrayappend.replace-array model.e11.arrayconcat.replace-array1 model.e11.arrayconcat.replace-array2 model.e11.arraycontains.replace-array model.e11.arraycontains.replace-value model.e11.arrayfilter.replace-array model.e11.arrayfilter.replace-predicate model.e11.arrayget.replace-array model.e11.arrayget.replace-index model.e11.arraymap.replace-array model.e11.arraymap.replace-mapper model.e11.arraynonematch.replace-array model.e11.arraynonematch.replace-predicate model.e11.arrayoverlap.replace-array1 model.e11.arrayoverlap.replace-array2 model.e11.arrayprepend.replace-array model.e11.arrayprepend.replace-prepend model.e11.arrayremove.replace-array model.e11.arrayremove.replace-remove model.e11.arrayreplace.replace-array model.e11.arrayreplace.replace-replace model.e11.arrayreplace.replace-search model.e11.arrayreverse.replace-array model.e11.arraytostring.replace-array model.e11.arraytostring.replace-delimiter model.e11.arraytostring.replace-nullstring model.e11.cardinality.replace-array model.e11.stringtoarray.replace-delimiter model.e11.stringtoarray.replace-nullstring model.e11.stringtoarray.replace-string	The reconstructed SQL node uses its registered expression or relation renderer.
+E12	SQLLambda	*	Korda.Orm.ArrayLambdaLowering.Lower
+E12	SQLLambda	array.lambda-result model.e12.lambda1.read-arg1	none (static metadata)
+E13	AggregateCall	*	Korda.Orm.DocumentAggregateWriter.Write
+E13	AggregateCall	model.e13.jsonarrayagg.read-distinct model.e13.jsonarrayagg.read-field model.e13.jsonarrayagg.read-onnull model.e13.jsonarrayagg.read-returning model.e13.jsonobjectagg.read-entry model.e13.jsonobjectagg.read-onnull model.e13.jsonobjectagg.read-returning	none (static metadata)
+E13	AggregateCall	model.e13.jsonarrayagg.replace-field model.e13.jsonarrayagg.replace-onnull model.e13.jsonarrayagg.replace-returning model.e13.jsonobjectagg.replace-entry model.e13.jsonobjectagg.replace-onnull model.e13.jsonobjectagg.replace-returning	The reconstructed SQL node uses its registered expression or relation renderer.
+E13	JsonConstruction	document.absent-on-null document.default-on-empty document.default-on-error document.entry-value document.error-on-empty document.error-on-error document.json-array document.json-array-length document.json-entry document.json-exists document.json-get-attribute document.json-get-attribute-as-text document.json-get-element document.json-get-element-as-text document.json-insert document.json-key-exists document.json-keys document.json-object document.json-query document.json-remove document.json-replace document.json-set document.json-value document.jsonb-array document.jsonb-array-length document.jsonb-exists document.jsonb-get-attribute document.jsonb-get-attribute-as-text document.jsonb-get-element document.jsonb-get-element-as-text document.jsonb-insert document.jsonb-key-exists document.jsonb-keys document.jsonb-object document.jsonb-query document.jsonb-remove document.jsonb-replace document.jsonb-set document.jsonb-value document.no-json-entry document.null-on-empty document.null-on-error document.null-on-null document.returning	Korda.Orm.JsonFunctionWriter.Write
+E13	JsonConstruction	document.entry-key model.e13.jsonarray.read-fields model.e13.jsonarray.read-onnull model.e13.jsonarray.read-returning model.e13.jsonarray.read-type model.e13.jsonarraylength.read-field model.e13.jsonarrayquery.read-onnull model.e13.jsonarrayquery.read-returning model.e13.jsonarrayquery.read-select model.e13.jsonarrayquery.read-type model.e13.jsonbarraylength.read-field model.e13.jsonbgetattribute.read-attribute model.e13.jsonbgetattribute.read-field model.e13.jsonbgetattributeastext.read-attribute model.e13.jsonbgetattributeastext.read-field model.e13.jsonbgetelement.read-field model.e13.jsonbgetelement.read-index model.e13.jsonbgetelementastext.read-field model.e13.jsonbgetelementastext.read-index model.e13.jsonbinsert.read-field model.e13.jsonbinsert.read-path model.e13.jsonbinsert.read-value model.e13.jsonbkeyexists.read-json model.e13.jsonbkeyexists.read-key model.e13.jsonbkeys.read-field model.e13.jsonbremove.read-field model.e13.jsonbremove.read-path model.e13.jsonbreplace.read-field model.e13.jsonbreplace.read-path model.e13.jsonbreplace.read-value model.e13.jsonbset.read-field model.e13.jsonbset.read-path model.e13.jsonbset.read-value model.e13.jsonentry.read-value model.e13.jsongetattribute.read-attribute model.e13.jsongetattribute.read-field model.e13.jsongetattributeastext.read-attribute model.e13.jsongetattributeastext.read-field model.e13.jsongetelement.read-field model.e13.jsongetelement.read-index model.e13.jsongetelementastext.read-field model.e13.jsongetelementastext.read-index model.e13.jsoninsert.read-field model.e13.jsoninsert.read-path model.e13.jsoninsert.read-value model.e13.jsonkeyexists.read-json model.e13.jsonkeyexists.read-key model.e13.jsonkeys.read-field model.e13.jsonobject.read-entries model.e13.jsonobject.read-onnull model.e13.jsonobject.read-returning model.e13.jsonobject.read-type model.e13.jsonquery.read-json model.e13.jsonquery.read-onempty model.e13.jsonquery.read-onerror model.e13.jsonquery.read-path model.e13.jsonquery.read-returning model.e13.jsonquery.read-type model.e13.jsonremove.read-field model.e13.jsonremove.read-path model.e13.jsonreplace.read-field model.e13.jsonreplace.read-path model.e13.jsonreplace.read-value model.e13.jsonset.read-field model.e13.jsonset.read-path model.e13.jsonset.read-value model.e13.jsonvalue.read-json model.e13.jsonvalue.read-onempty model.e13.jsonvalue.read-onemptydefault model.e13.jsonvalue.read-onerror model.e13.jsonvalue.read-onerrordefault model.e13.jsonvalue.read-path model.e13.jsonvalue.read-returning model.e13.jsonvalue.read-type	none (static metadata)
+E13	JsonConstruction	document.json-array-query document.jsonb-array-query	Korda.Orm.JsonArrayQueryWriter.Write
+E13	JsonConstruction	model.e13.jsonarray.replace-fields model.e13.jsonarray.replace-onnull model.e13.jsonarray.replace-returning model.e13.jsonarray.replace-type model.e13.jsonarraylength.replace-field model.e13.jsonarrayquery.replace-onnull model.e13.jsonarrayquery.replace-returning model.e13.jsonarrayquery.replace-select model.e13.jsonarrayquery.replace-type model.e13.jsonbarraylength.replace-field model.e13.jsonbgetattribute.replace-attribute model.e13.jsonbgetattribute.replace-field model.e13.jsonbgetattributeastext.replace-attribute model.e13.jsonbgetattributeastext.replace-field model.e13.jsonbgetelement.replace-field model.e13.jsonbgetelement.replace-index model.e13.jsonbgetelementastext.replace-field model.e13.jsonbgetelementastext.replace-index model.e13.jsonbinsert.replace-field model.e13.jsonbinsert.replace-path model.e13.jsonbinsert.replace-value model.e13.jsonbkeyexists.replace-json model.e13.jsonbkeyexists.replace-key model.e13.jsonbkeys.replace-field model.e13.jsonbremove.replace-field model.e13.jsonbremove.replace-path model.e13.jsonbreplace.replace-field model.e13.jsonbreplace.replace-path model.e13.jsonbreplace.replace-value model.e13.jsonbset.replace-field model.e13.jsonbset.replace-path model.e13.jsonbset.replace-value model.e13.jsongetattribute.replace-attribute model.e13.jsongetattribute.replace-field model.e13.jsongetattributeastext.replace-attribute model.e13.jsongetattributeastext.replace-field model.e13.jsongetelement.replace-field model.e13.jsongetelement.replace-index model.e13.jsongetelementastext.replace-field model.e13.jsongetelementastext.replace-index model.e13.jsoninsert.replace-field model.e13.jsoninsert.replace-path model.e13.jsoninsert.replace-value model.e13.jsonkeyexists.replace-json model.e13.jsonkeyexists.replace-key model.e13.jsonkeys.replace-field model.e13.jsonobject.replace-entries model.e13.jsonobject.replace-onnull model.e13.jsonobject.replace-returning model.e13.jsonobject.replace-type model.e13.jsonquery.replace-json model.e13.jsonquery.replace-onempty model.e13.jsonquery.replace-onerror model.e13.jsonquery.replace-path model.e13.jsonquery.replace-returning model.e13.jsonquery.replace-type model.e13.jsonremove.replace-field model.e13.jsonremove.replace-path model.e13.jsonreplace.replace-field model.e13.jsonreplace.replace-path model.e13.jsonreplace.replace-value model.e13.jsonset.replace-field model.e13.jsonset.replace-path model.e13.jsonset.replace-value model.e13.jsonvalue.replace-json model.e13.jsonvalue.replace-onempty model.e13.jsonvalue.replace-onemptydefault model.e13.jsonvalue.replace-onerror model.e13.jsonvalue.replace-onerrordefault model.e13.jsonvalue.replace-path model.e13.jsonvalue.replace-returning model.e13.jsonvalue.replace-type	The reconstructed SQL node uses its registered expression or relation renderer.
+E13	Predicate	*	Korda.Orm.DocumentPredicateWriter.Write
+E13	Predicate	model.e13.isjson.read-field model.e13.isnotjson.read-field	none (static metadata)
+E13	Predicate	model.e13.isjson.replace-field model.e13.isnotjson.replace-field	The reconstructed SQL node uses its registered expression or relation renderer.
+E13	Value	*	Korda.Orm.Sql.JsonData
+E14	AggregateCall	*	Korda.Orm.DocumentAggregateWriter.Write
+E14	AggregateCall	model.e14.xmlagg.read-field	none (static metadata)
+E14	AggregateCall	model.e14.xmlagg.replace-field	The reconstructed SQL node uses its registered expression or relation renderer.
+E14	Function	*	Korda.Orm.XmlFunctionWriter.Write
+E14	Function	model.e14.xmlcomment.read-comment	none (static metadata)
+E14	Function	model.e14.xmlcomment.replace-comment	The reconstructed SQL node uses its registered expression or relation renderer.
+E14	Predicate	*	Korda.Orm.DocumentPredicateWriter.Write
+E14	Predicate	model.e14.isdocument.read-field model.e14.isnotdocument.read-field	none (static metadata)
+E14	Predicate	model.e14.isdocument.replace-field model.e14.isnotdocument.replace-field	The reconstructed SQL node uses its registered expression or relation renderer.
+E14	Value	*	Korda.Orm.SqlData.Data
+E14	XmlConstruction	*	Korda.Orm.XmlFunctionWriter.Write
+E14	XmlConstruction	model.e14.xmlattributes.read-attributes model.e14.xmlelement.read-attributes model.e14.xmlelement.read-content model.e14.xmlelement.read-elementname model.e14.xmlexists.read-passing model.e14.xmlexists.read-passingmechanism model.e14.xmlexists.read-xpath model.e14.xmlforest.read-fields model.e14.xmlparse.read-content model.e14.xmlparse.read-documentorcontent model.e14.xmlpi.read-content model.e14.xmlpi.read-target model.e14.xmlquery.read-passing model.e14.xmlquery.read-passingmechanism model.e14.xmlquery.read-xpath model.e14.xmlserialize.read-content model.e14.xmlserialize.read-type model.e14.xmlserialize.read-value	none (static metadata)
+E14	XmlConstruction	model.e14.xmlforest.replace-fields model.e14.xmlpi.replace-content model.e14.xmlpi.replace-target model.e14.xmlserialize.replace-content model.e14.xmlserialize.replace-type model.e14.xmlserialize.replace-value	The reconstructed SQL node uses its registered expression or relation renderer.
+E15	NamedFunction	*	Korda.Orm.NamedFunctionWriter.Write
+M01	ConflictTarget	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M01	ConflictTarget	insert.any-key-target	none (static metadata)
+M01	Excluded	insert.excluded	Korda.Orm.InsertStatementRenderer.WriteExcluded
+M01	Excluded	insert.model-excluded-get-field insert.model-excluded-with-field	Core.Insert
+M01	Function	*	Korda.Orm.ScalarFunctionWriter.TryWrite
+M01	Insert	insert.add-record insert.any-ignore insert.any-update insert.columns insert.conflict-columns insert.conflict-constraint insert.conflict-nothing insert.conflict-update.complete insert.defaults insert.option-update-where insert.records insert.rows insert.rows.as-insert insert.select insert.set.as-insert insert.source.apply-default-values insert.target insert.target-columns insert.target-where insert.update-all-excluded insert.update-nonconflictingkey-excluded insert.update-nonkey-excluded insert.update-nonprimarykey-excluded insert.update-set insert.update-where insert.values	Korda.Orm.InsertStatementRenderer.Write
+M01	Insert	insert.conflict-update insert.model-insert-get-default-values insert.model-insert-with-default-values insert.option-flags insert.set insert.start-row	none (static metadata)
+M01	Insert	insert.model-insert-get-columns insert.model-insert-get-into insert.model-insert-get-on-conflict insert.model-insert-get-on-conflict-where insert.model-insert-get-on-duplicate-key-ignore insert.model-insert-get-on-duplicate-key-update insert.model-insert-get-select insert.model-insert-get-update-set insert.model-insert-get-update-where insert.model-insert-get-values insert.model-insert-get-with insert.model-insert-returning-get-insert insert.model-insert-returning-get-returning insert.model-insert-returning-with-insert insert.model-insert-returning-with-returning insert.model-insert-with-columns insert.model-insert-with-into insert.model-insert-with-on-conflict insert.model-insert-with-on-conflict-where insert.model-insert-with-on-duplicate-key-ignore insert.model-insert-with-on-duplicate-key-update insert.model-insert-with-select insert.model-insert-with-update-set insert.model-insert-with-update-where insert.model-insert-with-values	Core.Insert
+M01	InsertConflictOptions	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M01	InsertConflictOptions	insert.conflict-options	none (static metadata)
+M01	InsertConflictOptions	insert.conflict-options.as-insert	Korda.Orm.InsertStatementRenderer.Write
+M01	InsertSourceOptions	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M01	InsertSourceOptions	insert.source-options	none (static metadata)
+M01	InsertSourceOptions	insert.source-options.as-insert	Korda.Orm.InsertStatementRenderer.Write
+M01	MutationAssignment	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M01	MutationAssignment	mutation.model-assignment.select mutation.model-assignment.targets mutation.model-assignment.uses-select mutation.model-assignment.values	none (static metadata)
+M01	MutationField	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M01	MutationField	mutation.model-field mutation.model-field.as-field mutation.model-field.column-name mutation.model-field.type	none (static metadata)
+M01	MutationRow	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M01	MutationRow	mutation.model-row mutation.model-row.fields	none (static metadata)
+M01	MutationSelect	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M01	MutationSelect	mutation.model-select.aliases mutation.model-select.fields	none (static metadata)
+M01	MutationSort	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M01	MutationSort	mutation.model-sort mutation.model-sort.direction mutation.model-sort.field mutation.model-sort.nulls	none (static metadata)
+M02	AssignmentNode	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M02	Update	update.add-order update.and update.and-exists update.and-not update.and-not-exists update.append-conditions update.append-source update.limit update.or update.or-exists update.or-not update.or-not-exists update.order update.order-position update.source update.target update.where update.where-exists update.where-not-exists	Korda.Orm.MutationStatementRenderer.Write
+M02	Update	update.model-update-get-from update.model-update-get-limit update.model-update-get-order-by update.model-update-get-set update.model-update-get-table update.model-update-get-where update.model-update-get-with update.model-update-returning-get-returning update.model-update-returning-get-update update.model-update-returning-with-returning update.model-update-returning-with-update update.model-update-with-from update.model-update-with-limit update.model-update-with-order-by update.model-update-with-set update.model-update-with-table update.model-update-with-where	Core.Update
+M02	Update	update.set update.set-null update.set-row-query update.set-row-value	Korda.Orm.UpdateAssignmentRenderer.Write
+M02	UpdateNode	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M03	Delete	delete.add-order delete.and delete.and-exists delete.and-not delete.and-not-exists delete.append-conditions delete.append-source delete.limit delete.or delete.or-exists delete.or-not delete.or-not-exists delete.order delete.order-position delete.source delete.target delete.where delete.where-exists delete.where-not-exists	Korda.Orm.MutationStatementRenderer.Write
+M03	Delete	delete.model-delete-get-from delete.model-delete-get-limit delete.model-delete-get-order-by delete.model-delete-get-using delete.model-delete-get-where delete.model-delete-get-with delete.model-delete-returning-get-delete delete.model-delete-returning-get-returning delete.model-delete-returning-with-delete delete.model-delete-returning-with-returning delete.model-delete-with-from delete.model-delete-with-limit delete.model-delete-with-order-by delete.model-delete-with-using delete.model-delete-with-where	Core.Delete
+M03	DeleteNode	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M04	KeyedMerge	*	Korda.Orm.KeyedMergeRenderer.Write
+M04	Merge	merge.by-source merge.by-target merge.clause-where merge.default-values merge.delete merge.delete-where merge.insert-columns merge.insert-values merge.matched merge.matched-delete merge.matched-update merge.new-insert merge.nothing merge.on merge.on-and merge.on-and-exists merge.on-and-not merge.on-and-not-exists merge.on-or merge.on-or-exists merge.on-or-not merge.on-or-not-exists merge.override-system merge.override-user merge.returning merge.set merge.set-null merge.set-scalar-reference merge.target merge.update merge.using merge.using-dual merge.with	Korda.Orm.MergeRenderer.Write
+M04	Merge	merge.model-merge-get-into merge.model-merge-get-on merge.model-merge-get-using merge.model-merge-get-when-matched merge.model-merge-get-when-not-matched merge.model-merge-get-when-not-matched-by-source merge.model-merge-get-with merge.model-merge-matched-get-delete merge.model-merge-matched-get-update-set merge.model-merge-matched-get-where merge.model-merge-matched-with-delete merge.model-merge-matched-with-update-set merge.model-merge-matched-with-where merge.model-merge-not-matched-by-source-get-delete merge.model-merge-not-matched-by-source-get-update-set merge.model-merge-not-matched-by-source-get-where merge.model-merge-not-matched-by-source-with-delete merge.model-merge-not-matched-by-source-with-update-set merge.model-merge-not-matched-by-source-with-where merge.model-merge-not-matched-get-columns merge.model-merge-not-matched-get-values merge.model-merge-not-matched-get-where merge.model-merge-not-matched-with-columns merge.model-merge-not-matched-with-values merge.model-merge-not-matched-with-where merge.model-merge-with-into merge.model-merge-with-on merge.model-merge-with-using merge.model-merge-with-when-matched merge.model-merge-with-when-not-matched merge.model-merge-with-when-not-matched-by-source	The reconstructed SQL node uses its registered expression or relation renderer.
+M04	MergeNode	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M05	ColumnNode	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M05	ColumnNode	data-change.shape	none (static metadata)
+M05	DataChangeDelta	*	Korda.Orm.DataChangeDeltaLowering.Apply
+M05	DataChangeDeltaNode	*	The reconstructed SQL node uses its registered expression or relation renderer.
+M05	ReturningProjection	*	Korda.Orm.DmlValidator.ValidateProfile
+M06	StatementSequence	*	Korda.Orm.SqlQueries
+M06	StatementSequence	statement-collection.count statement-collection.enumerate statement-collection.item	none (static metadata)
+N01	AggregateCall	*	Korda.Orm.MultisetAggregateWriter.Write
+N01	AggregateCall	model.n01.multisetagg.read-row	none (static metadata)
+N01	Between	*	Korda.Orm.AtomSqlWriter.TryWrite
+N01	Compare	*	Korda.Orm.RowPredicatesWriter.TryWrite
+N01	NestedMultiset	*	Korda.Orm.MultisetQueryWriter.Write
+N01	NestedMultiset	model.n01.multiset.read-table	none (static metadata)
+N01	NestedOptionalRow	*	Korda.Orm.OptionalRowWriter.Write
+N01	NestedRow	*	Korda.Orm.MultisetAggregateWriter.WriteRow
+N01	NestedRow	model.n01.rowasfield.read-row model.n01.tableasfield.read-table	none (static metadata)
+N01	Predicate	*	Korda.Orm.AtomSqlWriter.TryWrite
+N01	QuantifiedComparison	*	Korda.Orm.QuantifiedComparisons.Lower
+N01	RowCompare	*	Korda.Orm.RowPredicatesWriter.TryWrite
+N01	RowCompare	model.n01.rowge.read-converse model.n01.rowgt.read-converse model.n01.rowle.read-converse model.n01.rowlt.read-converse	none (static metadata)
+N01	RowIn	*	Korda.Orm.RowPredicatesWriter.TryWrite
+N01	RowNullTest	*	Korda.Orm.RowPredicatesWriter.TryWrite
+N01	RowNullTest	model.n01.rowisnotnull.read-field model.n01.rowisnull.read-field	none (static metadata)
+N01	RowValue	*	Korda.Orm.RowPredicatesWriter.TryWrite
+N01	RowValue	model.n01.multisetagg.read-fields model.n01.record.read-field model.n01.record.read-fieldsrow model.n01.record.read-valuesrow	none (static metadata)
+N01	RowValue	model.n01.multisetagg.replace-fields	The reconstructed SQL node uses its registered expression or relation renderer.
+N01	SqlMultisetSource	model.n01.multisetsource.read-fields model.n01.multisetsource.read-query	none (static metadata)
+N02	JsonTable	*	Korda.Orm.DocumentTableWriter.Write
+N03	XmlTable	*	Korda.Orm.DocumentTableWriter.Write
+N04	RowValue	*	Korda.Orm.RowPredicatesWriter.TryWrite
+N04	Select	*	Korda.Orm.TableFunctionWriter.TryWrite
+N04	SequenceValue	*	Korda.Orm.CompositeWriter.Write
+N04	SequenceValue	sequence.declaration	none (static metadata)
+N04	SqlCompositeDeclaration	model.n04.composite.declare model.n04.udtrecord.read-udt	none (static metadata)
+N04	UdtConstructor	*	Korda.Orm.CompositeWriter.Write
+N04	UdtConstructor	model.n04.udtconstructor.read-args model.n04.udtconstructor.read-udt	none (static metadata)
+N04	UdtMember	*	Korda.Orm.CompositeWriter.Write
+N04	UdtMember	model.n04.qualifiedrecord.read-getqualifier model.n04.recordqualifier.read-getdatatype model.n04.recordqualifier.read-getpackage model.n04.tablerecord.read-gettable model.n04.udtfield.read-getudt model.n04.udtpathfield.read-asqualifier model.n04.udtpathfield.read-getparentfield model.n04.udtpathfield.read-getqualifier model.n04.udtpathfield.read-gettablefield model.n04.udtpathtablefield.read-getqualifier	none (static metadata)
+N04	Value	enum.index	<semantic accessor>
+N04	Value	value.decfloat value.geography value.geometry	Korda.Orm.SqlData.Data
+N04	Value	value.serialized-data	none (static metadata)
+N05	Parameter	*	Korda.Orm.PostgresTypeDeclaration.Value
+N05	RangeContains	*	Korda.Orm.PostgresTypeWriter.Write
+Q01	DdlCommand	select.into	Korda.Orm.DdlStatementRenderer.TryWrite
+Q01	DdlCommand	select.into-command	none (static metadata)
+Q01	Model	*	none (static metadata)
+Q01	Projection	*	none (static metadata)
+Q01	Select	select.append-fields select.append-from select.count select.distinct-all-fields select.distinct-projection select.filter-model select.from select.from-declared-output select.from-model select.from-table select.having select.one select.plain-distinct select.projection select.replace-fields select.start select.start-typed-output select.where select.zero	Korda.Orm.ISqlWriter.VisitCore
+Q01	Select	select.get select.read-fields	none (static metadata)
+Q01	Select	select.hint	Korda.Orm.SelectModifierWriter.WriteHintedBlock
+Q01	Select	select.option	Korda.Orm.SelectModifierWriter.WriteOption
+Q01	Select	select.with-model	Korda.Orm.CteClauseWriter.Write
+Q01	SelectNullTest	*	Korda.Orm.SelectNullTestWriter.Write
+Q01	SelectQueryStart	*	none (static metadata)
+Q02	DerivedTable	join.project-as	Korda.Orm.ISqlWriter.VisitCore (DerivedTable), Korda.Orm.JoinClauseWriter.Write
+Q02	Join	join.append join.complete-optional join.cross join.cross-apply join.extend-predicate join.full join.inner join.left join.natural join.natural-full join.natural-left join.natural-right join.on join.on-key join.outer-apply join.right join.straight join.using	Korda.Orm.JoinClauseWriter.Write
+Q02	Join	join.model-hint join.model-on join.model-partition join.model-partition.replace-right join.model-table1 join.model-table2 join.model-using	The reconstructed SQL node uses its registered expression or relation renderer.
+Q02	JoinOnStep	join.by-kind join.stage.full join.stage.inner join.stage.left join.stage.left-anti join.stage.left-semi join.stage.right join.stage.straight	none (static metadata)
+Q02	Select	join.distinct-on-keys	Korda.Orm.RankedSelections.DistinctOn
+Q02	Select	join.divide-by	Korda.Orm.SubqueryWriter.Exists
+Q02	StaticMetadata	join.divide-on join.divide-predicate join.divide-predicate.and-exists join.divide-predicate.and-not join.divide-predicate.and-not-exists join.divide-predicate.or join.divide-predicate.or-exists join.divide-predicate.or-not join.divide-predicate.or-not-exists join.divide-start join.inverse-key join.inverse-key.copied-fields join.inverse-key.ordered-fields join.kind-metadata join.kind-metadata.correlated join.kind-metadata.optional-keywords join.kind-metadata.qualified join.kind-metadata.sql join.model-hint.read join.model-on.read join.model-partition.read-left join.model-partition.read-right join.model-table1.read join.model-table2.read join.model-using.read join.using-column-pair	none (static metadata)
+Q02	Table	join.index-hint	Korda.Orm.TableIndexWriter.Write
+Q02	Table	join.path-endpoint	none (static metadata)
+Q03	Column	*	Operand renderer
+Q03	DerivedTable	relation.derived relation.record	<delegated>
+Q03	DerivedTable	relation.dual	Korda.Orm.ExpansionSqlWriter.TryWrite
+Q03	DerivedTable	relation.values	Korda.Orm.SqlSemanticBuilder.Set
+Q03	DerivedTable / TableProjection / Select	*	Korda.Orm.ExpansionSqlWriter.WriteTableProjection and the shared SELECT renderer
+Q03	NoTable	relation.optional	<delegated>
+Q03	PhysicalLocator	*	Korda.Orm.PhysicalLocatorWriter.Write
+Q03	PhysicalLocator	relation.rowid.get-row-id-table	none (static metadata)
+Q03	RelationDecoration	relation.lateral relation.only	Korda.Orm.ExpansionSqlWriter.TryWrite
+Q03	RelationDecoration	relation.sample	Korda.Orm.TableSampleWriter.Write
+Q03	RelationDecoration	relation.sample.get-method relation.sample.get-seed relation.sample.get-size relation.sample.get-size-type relation.sample.get-table	none (static metadata)
+Q03	ResultShape	*	none (static metadata)
+Q03	Table	relation.hint-model relation.physical	<delegated>
+Q03	Table	relation.hint-model.get-hinted-table relation.physical-witness	none (static metadata)
+Q03	Table	relation.index-hint	Korda.Orm.TableIndexWriter.Write
+Q03	TableFunction	relation.generate-series relation.rows-from relation.unnest relation.with-ordinality	Korda.Orm.TableFunctionWriter.TryWrite
+Q03	TableFunction	relation.ordinal-model relation.series-operands	<delegated>
+Q03	TableFunction	relation.ordinal-model.get-ordinality-table relation.rows-from.get-tables	none (static metadata)
+Q03	TableFunction	sqlite.json_each sqlite.json_tree	Korda.Orm.SqliteTableFunctionWriter.JsonTable
+Q04	Between	*	Korda.Orm.SelectComparisonWriter.TryWrite
+Q04	Compare	subquery.compare	Korda.Orm.SubqueryWriter.Scalar
+Q04	Compare	subquery.membership	Korda.Orm.SubqueryWriter.Membership
+Q04	QuantifiedComparison	*	Korda.Orm.SelectComparisonWriter.TryWrite
+Q04	ScalarSubquery	*	Korda.Orm.SubqueryWriter.Scalar
+Q05	CteDefinition	cte.append cte.as cte.as-materialized cte.as-not-materialized cte.change-recursive cte.recursive cte.recursive-definition cte.replace-definitions cte.replace-materialization cte.start	Korda.Orm.CteClauseWriter.Write
+Q05	CteDefinition	cte.model-body cte.model-columns cte.model-definitions cte.model-materialization cte.model-name cte.model-names cte.model-recursive	none (static metadata)
+Q05	CteReference	cte.reference-alias	Korda.Orm.ISqlWriter.VisitCore
+Q05	Delete	*	Korda.Orm.MutationStatementRenderer.Write
+Q05	Insert	*	Korda.Orm.InsertStatementRenderer.Write
+Q05	KeyedMerge	*	Korda.Orm.KeyedMergeRenderer.Write
+Q05	Merge	*	Korda.Orm.MergeRenderer.Write
+Q05	Model	*	none (static metadata)
+Q05	Select	*	Korda.Orm.CteClauseWriter.WriteSelect
+Q05	Update	*	Korda.Orm.MutationStatementRenderer.Write
+Q06	Function	*	Korda.Orm.GroupingRenderer.WriteIndicator
+Q06	Grouping	*	Korda.Orm.GroupingRenderer.WriteClause
+Q06	Select	grouping.append grouping.apply grouping.distinct grouping.replace grouping.set-distinct	Korda.Orm.GroupingRenderer.WriteClause
+Q06	Select	grouping.inspect grouping.inspect-distinct	none (static metadata)
+Q07	NamedWindow	window.definition	Korda.Orm.WindowSpecificationWriter.WriteDefinitions
+Q07	NamedWindow	window.specification-model	Korda.Orm.WindowSpecificationWriter.Write
+Q07	NamedWindow	window.specification-model.get-exclude window.specification-model.get-frame-end window.specification-model.get-frame-start window.specification-model.get-frame-units window.specification-model.get-name window.specification-model.get-order-by window.specification-model.get-partition-by window.specification-model.get-specification window.specification-model.get-window-definition window.specification-model.get-windows	none (static metadata)
+Q07	Window	*	Korda.Orm.WindowSpecificationWriter.Write
+Q08	Set	*	Korda.Orm.CompoundQueryWriter.Write
+Q09	Parameter	*	none (static metadata)
+Q09	Seek	*	Korda.Orm.SeekLowering.Lower
+Q09	Select	query.fetch-percent query.fetch-ties	Korda.Orm.FetchPageLowering.Apply
+Q09	Select	query.fetch-percent.get-limit-percent query.fetch-ties.get-limit-with-ties query.limit.get-limit query.offset.get-offset query.order.get-order-by	none (static metadata)
+Q09	Select	query.limit query.offset	Korda.Orm.QueryTailWriter.Write
+Q09	Select	query.order	Korda.Orm.WindowSpecificationWriter.Sort
+Q09	Sort	order.directed.field order.directed.term order.key.get-field order.key.get-name order.key.get-null-ordering order.key.get-sort-order order.key.to-keyword order.key.to-sql order.model-operand order.operand.direction order.operand.field order.operand.nulls	none (static metadata)
+Q09	Sort	order.key order.preference	Korda.Orm.WindowSpecificationWriter.Sort
+Q10	Select	query.lock query.lock-configuration	Korda.Orm.ExpansionSqlWriter.WriteLock
+Q10	Select	view.check-option view.read-only	Korda.Orm.ViewQueryWriter.Body
+R01	RoutineParameter	*	none (static metadata)
+R01	RoutineParameterMetadata	*	none (static metadata)
+R01	RoutineParameter`1	public.r01.typed-routine-parameter.get-metadata public.r01.typed-routine-parameter.get-name public.r01.typed-routine-parameter.get-type	none (static metadata)
+R02	ControlStatement	*	Korda.Orm.DdlStatementRenderer.TryWrite
+R02	ControlStatementNode	*	none (static metadata)
+R03	ControlStatement	*	Korda.Orm.DdlStatementRenderer.TryWrite
+R03	SqlStatement	*	none (static metadata)
+R03	StatementBlock	r03.block.statements	none (static metadata)
+R03	StatementBlock	r03.entry.begin	Korda.Orm.DdlStatementRenderer.TryWrite
+X01	SqlFragment	declared.condition declared.field declared.fragment declared.inferred-field declared.raw	Korda.Orm.SqlFragmentWriter.Write
+X01	SqlFragment	declared.template-child	none (static metadata)
+X01	SqlFragmentCommand	*	Korda.Orm.SqlFragmentWriter.WriteComplete
+X01	SqlFragmentCommand	declared.command-effect	none (static metadata)
+X01	SqlFragmentQuery	*	Korda.Orm.SqlFragmentWriter.WriteQuery
+X01	SqlFragmentStorage	*	Korda.Orm.SqlFragmentWriter.WriteComplete
+X01	SqlFragmentTable	*	Korda.Orm.SqlFragmentWriter.WriteTable
+X01	SqlPartList	*	Korda.Orm.SqlFragmentWriter.WriteParts
+E15	NamedFunction	function.scalar.read-arguments	none (static metadata)
+N01	NestedRow	model.n01.tableasfield.read-field	none (static metadata)
+N02	Column	nested.json-table.column-reference	none (static metadata)
+N02	DocumentTableColumn	nested.json-table.column-declaration	none (static metadata)
+N02	DocumentTableColumn	nested.json-table.column-outcome	none (static metadata)
+N02	DocumentTableColumn	nested.json-table.column-path	none (static metadata)
+N02	DocumentTableColumn	nested.json-table.ordinality	none (static metadata)
+N03	Column	nested.xml-table.column-reference	none (static metadata)
+N03	DocumentTableColumn	nested.xml-table.column-declaration	none (static metadata)
+N03	DocumentTableColumn	nested.xml-table.column-outcome	none (static metadata)
+N03	DocumentTableColumn	nested.xml-table.column-path	none (static metadata)
+N03	DocumentTableColumn	nested.xml-table.ordinality	none (static metadata)
+N04	Field	composite.construct.read-field	none (static metadata)
+N04	Field	composite.path.read-field	none (static metadata)
+N04	SqlCompositeDeclaration	composite.hierarchy.flags	none (static metadata)
+N04	SqlCompositeHierarchy	composite.hierarchy	none (static metadata)
+N04	SqlCompositeQualifier	composite.path.read-path	none (static metadata)
+N04	SqlCompositeQualifier	composite.path.read-table	none (static metadata)
+N05	Parameter	pg-type.cidr	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.citext	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.domain	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.enum	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.hstore	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.inet	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.ltree	Korda.Orm.ISqlWriter.NextParameter
+N05	Parameter	pg-type.range	Korda.Orm.ISqlWriter.NextParameter
+N05	PostgresTypeDeclaration	pg-type.declaration	none (static metadata)
+Q04	Predicate	subquery.membership.records	Korda.Orm.AtomSqlWriter.TryWrite
+Q04	QuantifiedComparison	subquery.compare.quantified	Korda.Orm.QuantifiedComparisons.Lower

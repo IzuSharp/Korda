@@ -1,0 +1,3264 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "N04",
+  "Operations": [
+    {
+      "OperationId": "composite.construct",
+      "FamilyId": "N04",
+      "NodeKind": "UdtConstructor",
+      "OrderedChildRoles": [
+        "type",
+        "members",
+        "arguments"
+      ],
+      "BuilderTransition": "SqlSemanticBuilder.CompositeConstructor",
+      "TypeRule": "Require the declared qualified type and closed CLR carrier; retain operator and volatility semantics.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Require the declared qualified type and closed CLR carrier; retain operator and volatility semantics.",
+      "SemanticConstructor": "Korda.Orm.SqlSemanticBuilder.CompositeConstructor",
+      "Renderer": "Korda.Orm.CompositeWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.UDT.construct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlComposite`1",
+          "MethodName": "Construct",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "values",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlComposite`1",
+          "MethodName": "Constructor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositeConstructor`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "composite.construct.read-field",
+      "FamilyId": "N04",
+      "NodeKind": "Field",
+      "OrderedChildRoles": [
+        "declaration"
+      ],
+      "BuilderTransition": "Return the typed field stored on the original constructor or path, including its closed descriptor and captured values.",
+      "TypeRule": "Return the closed field type from the stored constructor or path.",
+      "NullRule": "Keep the source expression’s declared nullability.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Keep the original relation identity and path.",
+      "ResultShapeRule": "One typed field handle.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeConstructor`1.get_Field",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "composite.construct.read-field",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Retain the field and its existing capture snapshot.",
+      "Upstream": "org.jooq.UDT.construct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "composite.hierarchy",
+      "FamilyId": "N04",
+      "NodeKind": "SqlCompositeHierarchy",
+      "OrderedChildRoles": [
+        "declaration",
+        "qualified-name"
+      ],
+      "BuilderTransition": "Freeze a validated finite declaration hierarchy, or read a parent, ordered direct subtypes or ancestry relation.",
+      "TypeRule": "Use immutable schema-declared metadata; preserve type, root relation and immediate parent.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Every type and parent identity must resolve to its closed descriptor in this hierarchy.",
+      "ResultShapeRule": "Return the hierarchy, an optional parent, ordered direct children or an assignability flag.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeHierarchy.ParentOf",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.UDT.getSubtypes",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeHierarchy",
+          "MethodName": "IsAssignableFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlCompositeDeclaration",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "candidate",
+              "Type": "Korda.Orm.SqlCompositeDeclaration",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeHierarchy",
+          "MethodName": "ParentOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlCompositeDeclaration",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositeDeclaration"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeHierarchy",
+          "MethodName": "SubtypesOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlCompositeDeclaration",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlCompositeDeclaration>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CompositeHierarchy",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "declarations",
+              "Type": "System.ValueTuple`2<Korda.Orm.SqlCompositeDeclaration,Korda.Orm.SqlCompositeDeclaration>[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositeHierarchy"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "composite.hierarchy.flags",
+      "FamilyId": "N04",
+      "NodeKind": "SqlCompositeDeclaration",
+      "OrderedChildRoles": [
+        "declaration"
+      ],
+      "BuilderTransition": "Read the SQL-usability and synthetic-origin flags of the original schema declaration.",
+      "TypeRule": "Read the flags of the exact declared composite type.",
+      "NullRule": "These flags are non-null Booleans.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "The flags belong to a schema declaration.",
+      "ResultShapeRule": "One Boolean flag.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeDeclaration.get_IsSqlUsable | Korda.Orm.SqlCompositeDeclaration.get_IsSynthetic",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "composite.hierarchy.flags",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Read immutable declaration metadata without binding SQL values.",
+      "Upstream": "org.jooq.UDT.isSQLUsable and org.jooq.UDT.isSynthetic",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_IsSqlUsable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_IsSynthetic",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "composite.member",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [
+        "composite",
+        "member-path"
+      ],
+      "BuilderTransition": "SqlComposite.Member",
+      "TypeRule": "Require the declared qualified type and closed CLR carrier; retain operator and volatility semantics.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Require the declared qualified type and closed CLR carrier; retain operator and volatility semantics.",
+      "SemanticConstructor": "Korda.Orm.SqlComposite.Member",
+      "Renderer": "Korda.Orm.CompositeWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.impl.UDTPathFieldImpl",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlComposite`1",
+          "MethodName": "Member",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "source",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "attribute",
+              "Type": "Korda.Orm.SqlCompositeAttribute`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "composite.path",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [
+        "declaration",
+        "qualified-name"
+      ],
+      "BuilderTransition": "Sql.CompositePath",
+      "TypeRule": "Use immutable schema-declared metadata; preserve type, root relation and immediate parent.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Use immutable schema-declared metadata; preserve type, root relation and immediate parent.",
+      "SemanticConstructor": "Korda.Orm.Sql.CompositePath | Korda.Orm.SqlCompositePath`1.Member",
+      "Renderer": "Korda.Orm.CompositeWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.QualifiedRecord.getQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CompositePath",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlComposite`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.TableLike",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "field",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositePath`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath`1",
+          "MethodName": "Member",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlComposite`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "attribute",
+              "Type": "Korda.Orm.SqlCompositeAttribute`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositePath`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "composite.path.read-field",
+      "FamilyId": "N04",
+      "NodeKind": "Field",
+      "OrderedChildRoles": [
+        "declaration"
+      ],
+      "BuilderTransition": "Return the typed field stored on the original constructor or path, including its closed descriptor and captured values.",
+      "TypeRule": "Return the closed field type from the stored constructor or path.",
+      "NullRule": "Keep the source expression’s declared nullability.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Keep the original relation identity and path.",
+      "ResultShapeRule": "One typed field handle.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath`1.get_Field",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "composite.path.read-field",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Retain the field and its existing capture snapshot.",
+      "Upstream": "org.jooq.QualifiedRecord.getQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath`1",
+          "MethodName": "get_Field",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "composite.path.read-path",
+      "FamilyId": "N04",
+      "NodeKind": "SqlCompositeQualifier",
+      "OrderedChildRoles": [
+        "declaration"
+      ],
+      "BuilderTransition": "Return the immediate containing path, or null when this qualifier refers directly to a table column.",
+      "TypeRule": "Return the actual parent path stored on the qualifier.",
+      "NullRule": "A root qualifier has no containing path.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Preserve the original parent and table identities.",
+      "ResultShapeRule": "One optional composite path.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeQualifier.get_Path",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "composite.path.read-path",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Reading an existing qualifier introduces no bind slots.",
+      "Upstream": "org.jooq.QualifiedRecord.getQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeQualifier",
+          "MethodName": "get_Path",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositePath"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "composite.path.read-table",
+      "FamilyId": "N04",
+      "NodeKind": "SqlCompositeQualifier",
+      "OrderedChildRoles": [
+        "declaration"
+      ],
+      "BuilderTransition": "Return the original table identity that declares this qualified composite path.",
+      "TypeRule": "Return the schema or query relation stored on the qualifier.",
+      "NullRule": "The original table is required.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Preserve the original relation identity.",
+      "ResultShapeRule": "One table handle.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeQualifier.get_Table",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "composite.path.read-table",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "The relation handle carries its existing captures.",
+      "Upstream": "org.jooq.QualifiedRecord.getQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeQualifier",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "enum.index",
+      "FamilyId": "N04",
+      "NodeKind": "Value",
+      "OrderedChildRoles": [
+        "declared-labels",
+        "one-based-index"
+      ],
+      "BuilderTransition": "Sql.EnumType",
+      "TypeRule": "Require the declared qualified type and closed CLR carrier; retain operator and volatility semantics.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Require the declared qualified type and closed CLR carrier; retain operator and volatility semantics.",
+      "SemanticConstructor": "Korda.Orm.Sql.EnumType",
+      "Renderer": "Korda.Orm.Sql.EnumType",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.util.mysql.MySQLDSL.enumType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "EnumType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "labels",
+              "Type": "System.Collections.Generic.IReadOnlyList`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "index",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.composite.declare",
+      "FamilyId": "N04",
+      "NodeKind": "SqlCompositeDeclaration",
+      "OrderedChildRoles": [
+        "name",
+        "snapshot",
+        "attributes",
+        "synthetic",
+        "type",
+        "conversionId"
+      ],
+      "BuilderTransition": "Declare a named composite and its typed attributes without requiring a provider codec.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.Sql.Composite | Korda.Orm.Sql.CompositeAttribute",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.composite.declare",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "Korda typed declaration or source operand.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Composite",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "snapshot",
+              "Type": "System.Func`2<!!0,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "attributes",
+              "Type": "Korda.Orm.SqlCompositeAttribute[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Composite",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "snapshot",
+              "Type": "System.Func`2<!!0,!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "synthetic",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "attributes",
+              "Type": "Korda.Orm.SqlCompositeAttribute[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "CompositeAttribute",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlType`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "conversionId",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositeAttribute`1<!!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.qualifiedrecord.read-getqualifier",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the QualifiedRecord.getQualifier component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlTableRecord`1.get_Table",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.qualifiedrecord.read-getqualifier",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.QualifiedRecord.getQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.recordqualifier.read-getdatatype",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the RecordQualifier.getDataType component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeDeclaration.get_Descriptor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.recordqualifier.read-getdatatype",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.RecordQualifier.getDataType",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_Descriptor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.recordqualifier.read-getpackage",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the RecordQualifier.getPackage component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeDeclaration.get_Package",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.recordqualifier.read-getpackage",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.RecordQualifier.getPackage",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_Package",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.tablerecord.read-gettable",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the TableRecord.getTable component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlTableRecord`1.get_Table",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.tablerecord.read-gettable",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.TableRecord.getTable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtconstructor.read-args",
+      "FamilyId": "N04",
+      "NodeKind": "UdtConstructor",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTConstructor.args component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeConstructor`1.get_Arguments",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.udtconstructor.read-args",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.UDTConstructor.$args",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Arguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtconstructor.read-udt",
+      "FamilyId": "N04",
+      "NodeKind": "UdtConstructor",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTConstructor.udt component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeConstructor`1.get_Declaration",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.udtconstructor.read-udt",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.impl.QOM.UDTConstructor.$udt",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Declaration",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtfield.read-getudt",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTField.getUDT component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_Declaration",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.udtfield.read-getudt",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTField.getUDT",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_Declaration",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositeDeclaration"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtpathfield.read-asqualifier",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [
+        "declaration"
+      ],
+      "BuilderTransition": "Read the UDTPathField.asQualifier component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath`1.AsQualifier",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.udtpathfield.read-asqualifier",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTPathField.asQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath`1",
+          "MethodName": "AsQualifier",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlComposite`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositeQualifier"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtpathfield.read-getparentfield",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTPathField.getParentField component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_ParentField",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.udtpathfield.read-getparentfield",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTPathField.getParentField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_ParentField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositePath"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtpathfield.read-getqualifier",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTPathField.getQualifier component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_Qualifier",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.udtpathfield.read-getqualifier",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTPathField.getQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_Qualifier",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositeQualifier"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtpathfield.read-gettablefield",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTPathField.getTableField component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_TableField",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.udtpathfield.read-gettablefield",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTPathField.getTableField",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_TableField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.IField"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtpathtablefield.read-getqualifier",
+      "FamilyId": "N04",
+      "NodeKind": "UdtMember",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the UDTPathTableField.getQualifier component of the immutable SQL model.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositePath.get_Qualifier",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.udtpathtablefield.read-getqualifier",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTPathTableField.getQualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_Qualifier",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositeQualifier"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "model.n04.udtrecord.read-udt",
+      "FamilyId": "N04",
+      "NodeKind": "SqlCompositeDeclaration",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read the original declaration of the composite record.",
+      "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
+      "NullRule": "Preserve component nullability and the absence of optional operands.",
+      "ConversionRule": "Keep the effective conversion on the surviving expression.",
+      "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
+      "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
+      "SemanticConstructor": "Korda.Orm.SqlCompositeConstructor`1.get_Declaration",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.n04.udtrecord.read-udt",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Preserve the evaluation order of surviving SQL nodes and their frozen inputs.",
+      "Upstream": "org.jooq.UDTRecord.getUDT",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Declaration",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "row.record-key",
+      "FamilyId": "N04",
+      "NodeKind": "RowValue",
+      "OrderedChildRoles": [
+        "schema",
+        "key-columns",
+        "captured-values"
+      ],
+      "BuilderTransition": "SqlTableRecord.Key",
+      "TypeRule": "Select primary key fields and current values in declared key order.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Select primary key fields and current values in declared key order.",
+      "SemanticConstructor": "Korda.Orm.SqlTableRecord.Key",
+      "Renderer": "Korda.Orm.RowPredicatesWriter.TryWrite",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.UpdatableRecord.key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "Key",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlRowRecord`1<Korda.Orm.RowExpressionN>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "sequence.current",
+      "FamilyId": "N04",
+      "NodeKind": "SequenceValue",
+      "OrderedChildRoles": [
+        "qualified-sequence",
+        "type"
+      ],
+      "BuilderTransition": "SqlSequence.CurrVal",
+      "TypeRule": "Require the declared qualified type and closed CLR carrier; retain operator and volatility semantics.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Require the declared qualified type and closed CLR carrier; retain operator and volatility semantics.",
+      "SemanticConstructor": "Korda.Orm.SqlSequence.CurrVal",
+      "Renderer": "Korda.Orm.CompositeWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Sequence.currval",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "CurrVal",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "sequence.declaration",
+      "FamilyId": "N04",
+      "NodeKind": "SequenceValue",
+      "OrderedChildRoles": [
+        "declaration",
+        "qualified-name"
+      ],
+      "BuilderTransition": "SqlSequence.WithOptions",
+      "TypeRule": "Use immutable schema-declared metadata; preserve type, root relation and immediate parent.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Use immutable schema-declared metadata; preserve type, root relation and immediate parent.",
+      "SemanticConstructor": "Korda.Orm.SqlSequence`1.get_Cache | Korda.Orm.SqlSequence`1.get_Cycle | Korda.Orm.SqlSequence`1.get_IncrementBy | Korda.Orm.SqlSequence`1.get_MaxValue | Korda.Orm.SqlSequence`1.get_MinValue | Korda.Orm.SqlSequence`1.get_StartWith | Korda.Orm.SqlSequence`1.WithOptions",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Sequence.getCache",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "get_Cache",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "get_Cycle",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "get_IncrementBy",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "get_MaxValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "get_MinValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "get_StartWith",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "WithOptions",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "start",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "increment",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "min",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "max",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "cache",
+              "Type": "Korda.Orm.Field`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            },
+            {
+              "Name": "cycle",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlSequence`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "sequence.next",
+      "FamilyId": "N04",
+      "NodeKind": "SequenceValue",
+      "OrderedChildRoles": [
+        "qualified-sequence",
+        "type"
+      ],
+      "BuilderTransition": "SqlSequence.NextVal",
+      "TypeRule": "Require the declared qualified type and closed CLR carrier; retain operator and volatility semantics.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Require the declared qualified type and closed CLR carrier; retain operator and volatility semantics.",
+      "SemanticConstructor": "Korda.Orm.SqlSequence.NextVal",
+      "Renderer": "Korda.Orm.CompositeWriter.Write",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Sequence.nextval",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "NextVal",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "sequence.next-values",
+      "FamilyId": "N04",
+      "NodeKind": "Select",
+      "OrderedChildRoles": [
+        "size",
+        "sequence"
+      ],
+      "BuilderTransition": "SqlSequence.NextVals",
+      "TypeRule": "Advance once per generated row inside a single query.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Advance once per generated row inside a single query.",
+      "SemanticConstructor": "Korda.Orm.SqlSequence.NextVals",
+      "Renderer": "Korda.Orm.TableFunctionWriter.TryWrite",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "sequence.result"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Sequence.nextvals",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "NextVals",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "size",
+              "Type": "Korda.Orm.Field`1<System.Int32>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!0>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "NextVals",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "size",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!0>"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "value.decfloat",
+      "FamilyId": "N04",
+      "NodeKind": "Value",
+      "OrderedChildRoles": [
+        "serialized-data"
+      ],
+      "BuilderTransition": "SqlDecfloat.ValueOf",
+      "TypeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "SemanticConstructor": "Korda.Orm.SqlDecfloat.ValueOf | Korda.Orm.SqlDecfloat.DoubleValue | Korda.Orm.SqlDecfloat.FloatValue | Korda.Orm.SqlDecfloat.OrNull | Korda.Orm.SqlDecfloat.get_IsNaN | Korda.Orm.SqlDecfloat.get_IsNegativeInfinity | Korda.Orm.SqlDecfloat.get_IsPositiveInfinity",
+      "Renderer": "Korda.Orm.SqlData.Data",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "value.closed-carrier"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Decfloat.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "DoubleValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Double"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "FloatValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Single"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "IntValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Int32"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "LongValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Int64"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "OrNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDecfloat"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDecfloat"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "get_IsNaN",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "get_IsNegativeInfinity",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "get_IsPositiveInfinity",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "value.geography",
+      "FamilyId": "N04",
+      "NodeKind": "Value",
+      "OrderedChildRoles": [
+        "serialized-data"
+      ],
+      "BuilderTransition": "SqlGeography.ValueOf",
+      "TypeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "SemanticConstructor": "Korda.Orm.SqlGeography.ValueOf | Korda.Orm.SqlGeography.OrNull",
+      "Renderer": "Korda.Orm.SqlData.Data",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "value.closed-carrier"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Geography.geography",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeography",
+          "MethodName": "OrNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeography"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeography",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeography"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "value.geometry",
+      "FamilyId": "N04",
+      "NodeKind": "Value",
+      "OrderedChildRoles": [
+        "serialized-data"
+      ],
+      "BuilderTransition": "SqlGeometry.ValueOf",
+      "TypeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "SemanticConstructor": "Korda.Orm.SqlGeometry.ValueOf | Korda.Orm.SqlGeometry.OrNull",
+      "Renderer": "Korda.Orm.SqlData.Data",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "value.closed-carrier"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Geometry.geometry",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeometry",
+          "MethodName": "OrNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeometry"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeometry",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeometry"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    },
+    {
+      "OperationId": "value.serialized-data",
+      "FamilyId": "N04",
+      "NodeKind": "Value",
+      "OrderedChildRoles": [
+        "serialized-data"
+      ],
+      "BuilderTransition": "SqlData",
+      "TypeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "NullRule": "Preserve the declared SQL nullability and distinguish predicate UNKNOWN from false.",
+      "ConversionRule": "Retain each declared SQL/CLR descriptor and effective read conversion.",
+      "ScopeRule": "Check relation and query references in their lexical evaluation scope.",
+      "ResultShapeRule": "Keep the exact lexical spelling and the distinct CLR carrier. Numeric conversions use the pinned Java Float/Double and narrowing rules.",
+      "SemanticConstructor": "Korda.Orm.SqlData.get_Data",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "default",
+      "ValidatorIds": [
+        "model.operand-identity"
+      ],
+      "ValuePolicy": "Use typed immutable nodes and capture every CLR input with the field snapshot policy before rendering.",
+      "Upstream": "org.jooq.Data.data",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlData",
+          "MethodName": "get_Data",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Fixtures": [
+        "tests/Orm/LanguageExpansion/Nested/verify.py"
+      ]
+    }
+  ],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Data.data.900e8f911b6d6c81b28191ae",
+      "DeclaringType": "org.jooq.Data",
+      "File": "jOOQ/src/main/java/org/jooq/Data.java",
+      "Signature": "String data()",
+      "OperationId": "value.serialized-data",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlData",
+          "MethodName": "get_Data",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Source value-carrier data accessor."
+    },
+    {
+      "Id": "org.jooq.Decfloat.data.900e8f911b6d6c81b28191ae",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "String data()",
+      "OperationId": "value.serialized-data",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlData",
+          "MethodName": "get_Data",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.decfloat.209ef061ebdd20feef1b66c0",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "Decfloat decfloat(String data)",
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDecfloat"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.decfloatOrNull.32afe3b062b85b255a29de0e",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "Decfloat decfloatOrNull(String data)",
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "OrNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDecfloat"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.doubleValue.25655f810915f4a07c792d09",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "double doubleValue()",
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "DoubleValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Double"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.floatValue.943c5df3cf80ef087e56bd1d",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "float floatValue()",
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "FloatValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Single"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.intValue.adb3e2a5484779833ddb6ed4",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "int intValue()",
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "IntValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Int32"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.isNaN.080742c792da140d949132b6",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "boolean isNaN()",
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "get_IsNaN",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.isNegativeInfinity.6a51dcc13679bec377de5870",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "boolean isNegativeInfinity()",
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "get_IsNegativeInfinity",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.isPositiveInfinity.4acd8edda82f02e2a4bcefa3",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "boolean isPositiveInfinity()",
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "get_IsPositiveInfinity",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.longValue.6ea9aec13cc450e385cd4376",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "long longValue()",
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "LongValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Int64"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Decfloat.valueOf.4c1423c3aec5d75b8463cb86",
+      "DeclaringType": "org.jooq.Decfloat",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Signature": "Decfloat valueOf(String data)",
+      "OperationId": "value.decfloat",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlDecfloat",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlDecfloat"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+    },
+    {
+      "Id": "org.jooq.Geography.data.900e8f911b6d6c81b28191ae",
+      "DeclaringType": "org.jooq.Geography",
+      "File": "jOOQ/src/main/java/org/jooq/Geography.java",
+      "Signature": "String data()",
+      "OperationId": "value.serialized-data",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlData",
+          "MethodName": "get_Data",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geography.geography.6192f7528c11a4f8a83c647d",
+      "DeclaringType": "org.jooq.Geography",
+      "File": "jOOQ/src/main/java/org/jooq/Geography.java",
+      "Signature": "Geography geography(String data)",
+      "OperationId": "value.geography",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeography",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeography"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geography.geographyOrNull.98481dc923b5e247e8deac38",
+      "DeclaringType": "org.jooq.Geography",
+      "File": "jOOQ/src/main/java/org/jooq/Geography.java",
+      "Signature": "Geography geographyOrNull(String data)",
+      "OperationId": "value.geography",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeography",
+          "MethodName": "OrNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeography"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geography.valueOf.c212dd3fef26d8ce7647f64b",
+      "DeclaringType": "org.jooq.Geography",
+      "File": "jOOQ/src/main/java/org/jooq/Geography.java",
+      "Signature": "Geography valueOf(String data)",
+      "OperationId": "value.geography",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeography",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeography"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geometry.data.900e8f911b6d6c81b28191ae",
+      "DeclaringType": "org.jooq.Geometry",
+      "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
+      "Signature": "String data()",
+      "OperationId": "value.serialized-data",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlData",
+          "MethodName": "get_Data",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.String"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geometry.geometry.9694977d9ce18d5dd5e9a42d",
+      "DeclaringType": "org.jooq.Geometry",
+      "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
+      "Signature": "Geometry geometry(String data)",
+      "OperationId": "value.geometry",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeometry",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeometry"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geometry.geometryOrNull.66f61816379b5f35e0016316",
+      "DeclaringType": "org.jooq.Geometry",
+      "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
+      "Signature": "Geometry geometryOrNull(String data)",
+      "OperationId": "value.geometry",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeometry",
+          "MethodName": "OrNull",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeometry"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.Geometry.valueOf.47a1eae131038a9388ab694e",
+      "DeclaringType": "org.jooq.Geometry",
+      "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
+      "Signature": "Geometry valueOf(String data)",
+      "OperationId": "value.geometry",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlGeometry",
+          "MethodName": "ValueOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "data",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlGeometry"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
+    },
+    {
+      "Id": "org.jooq.QualifiedRecord.getQualifier.04e8f16dd159d4171683284d",
+      "DeclaringType": "org.jooq.QualifiedRecord",
+      "File": "jOOQ/src/main/java/org/jooq/QualifiedRecord.java",
+      "Signature": "RecordQualifier<R> getQualifier()",
+      "OperationId": "model.n04.qualifiedrecord.read-getqualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
+    },
+    {
+      "Id": "org.jooq.RecordQualifier.getDataType.fbe3d354dd2141969a5ebfdf",
+      "DeclaringType": "org.jooq.RecordQualifier",
+      "File": "jOOQ/src/main/java/org/jooq/RecordQualifier.java",
+      "Signature": "DataType<R> getDataType()",
+      "OperationId": "model.n04.recordqualifier.read-getdatatype",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_Descriptor",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlTypeDescriptor"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
+    },
+    {
+      "Id": "org.jooq.RecordQualifier.getPackage.705794effb056de619ffbae0",
+      "DeclaringType": "org.jooq.RecordQualifier",
+      "File": "jOOQ/src/main/java/org/jooq/RecordQualifier.java",
+      "Signature": "Package getPackage()",
+      "OperationId": "model.n04.recordqualifier.read-getpackage",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_Package",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
+    },
+    {
+      "Id": "org.jooq.Sequence.currval.3b080584ad21125ea3e7ade5",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> currval()",
+      "OperationId": "sequence.current",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "CurrVal",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.getCache.d9a88e296c84655872cb408d",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> getCache()",
+      "OperationId": "sequence.declaration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "get_Cache",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.getCycle.9f1e593fada3c687ac328be1",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "boolean getCycle()",
+      "OperationId": "sequence.declaration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "get_Cycle",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.getIncrementBy.86a21cacb00210448394f2b9",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> getIncrementBy()",
+      "OperationId": "sequence.declaration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "get_IncrementBy",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.getMaxvalue.23774307843227551aaecfd5",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> getMaxvalue()",
+      "OperationId": "sequence.declaration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "get_MaxValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.getMinvalue.282d30fb0bfefec3aa006d82",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> getMinvalue()",
+      "OperationId": "sequence.declaration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "get_MinValue",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.getStartWith.6f6da94ef25f4a46b7b5b392",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> getStartWith()",
+      "OperationId": "sequence.declaration",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "get_StartWith",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.nextval.70fc6f4e21f73b211401f238",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Field<T> nextval()",
+      "OperationId": "sequence.next",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "NextVal",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.Sequence.nextvals.81d8263478feb28ac3199891",
+      "DeclaringType": "org.jooq.Sequence",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Signature": "Select<Record1<T>> nextvals(int size)",
+      "OperationId": "sequence.next-values",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlSequence`1",
+          "MethodName": "NextVals",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "size",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Query`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.TableRecord.getTable.9e2470f32aac158e05e33933",
+      "DeclaringType": "org.jooq.TableRecord",
+      "File": "jOOQ/src/main/java/org/jooq/TableRecord.java",
+      "Signature": "Table<R> getTable()",
+      "OperationId": "model.n04.tablerecord.read-gettable",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "get_Table",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.TableLike"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
+    },
+    {
+      "Id": "org.jooq.UDT.construct.c9d03b2d6a1311f9e8fbd031",
+      "DeclaringType": "org.jooq.UDT",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Signature": "Field<R> construct(Field<?>... args)",
+      "OperationId": "composite.construct",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlComposite`1",
+          "MethodName": "Construct",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "values",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDT.getSubtypes.3864661fd878c4bec488d013",
+      "DeclaringType": "org.jooq.UDT",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Signature": "List<UDT<?>> getSubtypes()",
+      "OperationId": "composite.hierarchy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeHierarchy",
+          "MethodName": "SubtypesOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlCompositeDeclaration",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlCompositeDeclaration>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDT.getSupertype.6de16cb1f273ec5de27752a8",
+      "DeclaringType": "org.jooq.UDT",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Signature": "UDT<?> getSupertype()",
+      "OperationId": "composite.hierarchy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeHierarchy",
+          "MethodName": "ParentOf",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlCompositeDeclaration",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositeDeclaration"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDT.isAssignableFrom.d104d1f6fc9fe572d86ceaae",
+      "DeclaringType": "org.jooq.UDT",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Signature": "boolean isAssignableFrom(UDT<?> other)",
+      "OperationId": "composite.hierarchy",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeHierarchy",
+          "MethodName": "IsAssignableFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "type",
+              "Type": "Korda.Orm.SqlCompositeDeclaration",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "candidate",
+              "Type": "Korda.Orm.SqlCompositeDeclaration",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDT.isSQLUsable.69cc69a68af14b2f174c385d",
+      "DeclaringType": "org.jooq.UDT",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Signature": "boolean isSQLUsable()",
+      "OperationId": "composite.hierarchy.flags",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_IsSqlUsable",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDT.isSynthetic.606c5e53ff41cdc8c06954a6",
+      "DeclaringType": "org.jooq.UDT",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Signature": "boolean isSynthetic()",
+      "OperationId": "composite.hierarchy.flags",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+          "MethodName": "get_IsSynthetic",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTField.getUDT.a5968f75a6a816e18dc0de8d",
+      "DeclaringType": "org.jooq.UDTField",
+      "File": "jOOQ/src/main/java/org/jooq/UDTField.java",
+      "Signature": "UDT<R> getUDT()",
+      "OperationId": "model.n04.udtfield.read-getudt",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_Declaration",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositeDeclaration"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTPathField.asQualifier.d0fe42e2b7d58d4cef1d7d28",
+      "DeclaringType": "org.jooq.UDTPathField",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
+      "Signature": "RecordQualifier<U> asQualifier()",
+      "OperationId": "model.n04.udtpathfield.read-asqualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath`1",
+          "MethodName": "AsQualifier",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "declaration",
+              "Type": "Korda.Orm.SqlComposite`1<!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlCompositeQualifier"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTPathField.getParentField.ed5b97061eafac00d0573628",
+      "DeclaringType": "org.jooq.UDTPathField",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
+      "Signature": "UDTPathField<?, ?, ? extends UDTRecord<?>> getParentField()",
+      "OperationId": "model.n04.udtpathfield.read-getparentfield",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_ParentField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositePath"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTPathField.getQualifier.04e8f16dd159d4171683284d",
+      "DeclaringType": "org.jooq.UDTPathField",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
+      "Signature": "RecordQualifier<R> getQualifier()",
+      "OperationId": "model.n04.udtpathfield.read-getqualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_Qualifier",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositeQualifier"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTPathField.getTableField.11259cfc6e80401b6277e9d5",
+      "DeclaringType": "org.jooq.UDTPathField",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
+      "Signature": "UDTPathTableField<?, ?, ?> getTableField()",
+      "OperationId": "model.n04.udtpathfield.read-gettablefield",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_TableField",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.IField"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTPathTableField.getQualifier.04e8f16dd159d4171683284d",
+      "DeclaringType": "org.jooq.UDTPathTableField",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathTableField.java",
+      "Signature": "RecordQualifier<R> getQualifier()",
+      "OperationId": "model.n04.udtpathtablefield.read-getqualifier",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositePath",
+          "MethodName": "get_Qualifier",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlCompositeQualifier"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.UDTRecord.getUDT.a5968f75a6a816e18dc0de8d",
+      "DeclaringType": "org.jooq.UDTRecord",
+      "File": "jOOQ/src/main/java/org/jooq/UDTRecord.java",
+      "Signature": "UDT<R> getUDT()",
+      "OperationId": "model.n04.udtrecord.read-udt",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Declaration",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared UDT type identity."
+    },
+    {
+      "Id": "org.jooq.UpdatableRecord.key.a11f58174e9a0720356ea81e",
+      "DeclaringType": "org.jooq.UpdatableRecord",
+      "File": "jOOQ/src/main/java/org/jooq/UpdatableRecord.java",
+      "Signature": "Record key()",
+      "OperationId": "row.record-key",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+          "MethodName": "Key",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlRowRecord`1<Korda.Orm.RowExpressionN>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared schema/record metadata used to identify a typed relation, key or composite."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UDTConstructor.$args.4a62c48d6f233edd23be26d2",
+      "DeclaringType": "org.jooq.impl.QOM.UDTConstructor",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<Field<?>> $args()",
+      "OperationId": "model.n04.udtconstructor.read-args",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Arguments",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.UDTConstructor.$udt.66591e8f920757bbd7f2a04c",
+      "DeclaringType": "org.jooq.impl.QOM.UDTConstructor",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UDT<R> $udt()",
+      "OperationId": "model.n04.udtconstructor.read-udt",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+          "MethodName": "get_Declaration",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlComposite`1<!0>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.util.mariadb.MariaDBDSL.enumType.c32e553d495eeeb53f13e0db",
+      "DeclaringType": "org.jooq.util.mariadb.MariaDBDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/mariadb/MariaDBDSL.java",
+      "Signature": "<E extends java.lang.Enum<E> & org.jooq.EnumType> E enumType(Class<E> type, int index)",
+      "OperationId": "enum.index",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "EnumType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "labels",
+              "Type": "System.Collections.Generic.IReadOnlyList`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "index",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.util.mysql.MySQLDSL.enumType.c32e553d495eeeb53f13e0db",
+      "DeclaringType": "org.jooq.util.mysql.MySQLDSL",
+      "File": "jOOQ/src/main/java/org/jooq/util/mysql/MySQLDSL.java",
+      "Signature": "<E extends java.lang.Enum<E> & org.jooq.EnumType> E enumType(Class<E> type, int index)",
+      "OperationId": "enum.index",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "EnumType",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "labels",
+              "Type": "System.Collections.Generic.IReadOnlyList`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "index",
+              "Type": "System.Int32",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Nullable`1<!!0>"
+        }
+      ],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "no-type.impl.ArrayConstant",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayConstant.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.ArrayRecordImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ArrayRecordImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.AssociativeArrayConstant",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AssociativeArrayConstant.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.AssociativeArrayRecordImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AssociativeArrayRecordImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.FlashbackTable",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/FlashbackTable.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.PeriodImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PeriodImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.PeriodRange",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PeriodRange.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.PeriodSpecificationImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PeriodSpecificationImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.PeriodTable",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PeriodTable.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ArrayOrAssociativeArrayRecord",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ArrayOrAssociativeArrayRecord.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ArrayRecord",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ArrayRecord.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.AssociativeArrayRecord",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/AssociativeArrayRecord.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Period",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Period.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.PeriodSpecification",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/PeriodSpecification.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.PeriodSpecificationBetweenAndStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/PeriodSpecificationBetweenAndStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.PeriodSpecificationFromToStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/PeriodSpecificationFromToStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.VersionsBetweenAndStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/VersionsBetweenAndStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "public-type.Data",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Data.java",
+      "Symbol": "org.jooq.Data",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Serializable"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Decfloat",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Decfloat.java",
+      "Symbol": "org.jooq.Decfloat",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Number",
+        "Data"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Geography",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Geography.java",
+      "Symbol": "org.jooq.Geography",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Spatial"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Geometry",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Geometry.java",
+      "Symbol": "org.jooq.Geometry",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "CLASS",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Spatial"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Sequence",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Sequence.java",
+      "Symbol": "org.jooq.Sequence",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "T extends Number"
+      ],
+      "SuperTypes": [
+        "Qualified",
+        "Typed<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.Spatial",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Spatial.java",
+      "Symbol": "org.jooq.Spatial",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Data"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UDT",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UDT.java",
+      "Symbol": "org.jooq.UDT",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends UDTRecord<R>"
+      ],
+      "SuperTypes": [
+        "RecordQualifier<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UDTField",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UDTField.java",
+      "Symbol": "org.jooq.UDTField",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends UDTRecord<R>",
+        "T"
+      ],
+      "SuperTypes": [
+        "Field<T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UDTPathField",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathField.java",
+      "Symbol": "org.jooq.UDTPathField",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "U extends UDTRecord<U>",
+        "T"
+      ],
+      "SuperTypes": [
+        "UDTField<U, T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UDTPathTableField",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UDTPathTableField.java",
+      "Symbol": "org.jooq.UDTPathTableField",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E07",
+        "E08",
+        "E10",
+        "E13",
+        "E14",
+        "Q09",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends Record",
+        "U extends UDTRecord<U>",
+        "T"
+      ],
+      "SuperTypes": [
+        "TableField<R, T>",
+        "UDTPathField<R, U, T>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.UDTRecord",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/UDTRecord.java",
+      "Symbol": "org.jooq.UDTRecord",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "A01",
+        "N01",
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [
+        "R extends UDTRecord<R>"
+      ],
+      "SuperTypes": [
+        "QualifiedRecord<R>"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "qom.UDTConstructor",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.UDTConstructor",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [
+        "R extends UDTRecord<R>"
+      ],
+      "SuperTypes": [
+        "Field<R>"
+      ]
+    },
+    {
+      "Id": "renderer.AbstractDataType",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/AbstractDataType.java",
+      "Symbol": "org.jooq.impl.AbstractDataType.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.DomainImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DomainImpl.java",
+      "Symbol": "org.jooq.impl.DomainImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.QualifiedRecordConstant",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QualifiedRecordConstant.java",
+      "Symbol": "org.jooq.impl.QualifiedRecordConstant.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.SequenceImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/SequenceImpl.java",
+      "Symbol": "org.jooq.impl.SequenceImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.SequenceImpl.SequenceFunction",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/SequenceImpl.java",
+      "Symbol": "org.jooq.impl.SequenceImpl.SequenceFunction.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.TypeImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/TypeImpl.java",
+      "Symbol": "org.jooq.impl.TypeImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UDTConstructor",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UDTConstructor.java",
+      "Symbol": "org.jooq.impl.UDTConstructor.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UDTFieldImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UDTFieldImpl.java",
+      "Symbol": "org.jooq.impl.UDTFieldImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UDTImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UDTImpl.java",
+      "Symbol": "org.jooq.impl.UDTImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UDTPathFieldImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UDTPathFieldImpl.java",
+      "Symbol": "org.jooq.impl.UDTPathFieldImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UDTPathFieldImpl.UDTPathFieldImplAsQualifier",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UDTPathFieldImpl.java",
+      "Symbol": "org.jooq.impl.UDTPathFieldImpl.UDTPathFieldImplAsQualifier.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

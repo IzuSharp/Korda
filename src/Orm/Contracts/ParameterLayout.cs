@@ -11,8 +11,12 @@ public enum ParameterValueConstraint
 {
     /// <summary>No additional use-site constraint.</summary>
     None = 0,
-    /// <summary>A direct window-frame offset must be a nonnegative Int64.</summary>
-    NonNegativeInt64 = 1
+    /// <summary>A direct Int64 count or frame offset must be nonnegative.</summary>
+    NonNegativeInt64 = 1,
+    /// <summary>A direct Int32 row count must be nonnegative.</summary>
+    NonNegativeInt32 = 2,
+    /// <summary>A direct Int32 percentage must be between zero and one hundred inclusive.</summary>
+    PercentageInt32 = 3
 }
 
 /// <summary>One physical parameter occurrence, in final SQL order.</summary>
@@ -90,6 +94,19 @@ public sealed class RenderedTemplate<TRow>
     }
 }
 
+/// <summary>Session preflight required by a typed SQL statement.</summary>
+public enum StatementSessionRequirement : byte
+{
+    /// <summary>The ordinary nonquery admission rules apply.</summary>
+    None = 0,
+    /// <summary>The session must borrow an active caller transaction.</summary>
+    CallerTransaction = 1,
+    /// <summary>The session must borrow an active caller transaction with native savepoint support.</summary>
+    CallerSavepoints = 2,
+    /// <summary>The operation belongs to the driver or requires unverified session effects.</summary>
+    DriverOnly = 3
+}
+
 /// <summary>A reusable nonquery template carrying SQL and structural metadata only.</summary>
 public sealed class RenderedMutationTemplate
 {
@@ -105,12 +122,22 @@ public sealed class RenderedMutationTemplate
     /// <inheritdoc cref="RenderedTemplate{TRow}.ListParameters"/>
     public ImmutableArray<ListParameterShape> ListParameters => layout.ListParameters;
 
+    /// <summary>Gets the execution admission requirement of a typed statement.</summary>
+    public StatementSessionRequirement SessionRequirement { get; }
+
     internal RenderedMutationTemplate(TemplateId id, string sql, SqlProfile profile, ImmutableArray<ParameterOccurrence> parameters)
         : this(id, sql, profile, parameters, []) { }
 
     internal RenderedMutationTemplate(TemplateId id, string sql, SqlProfile profile,
         ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters)
+        : this(id, sql, profile, parameters, listParameters, StatementSessionRequirement.None) { }
+
+    internal RenderedMutationTemplate(TemplateId id, string sql, SqlProfile profile,
+        ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
+        StatementSessionRequirement sessionRequirement)
     {
+        if (!Enum.IsDefined(sessionRequirement)) throw Diagnostics.Conflict();
+        SessionRequirement = sessionRequirement;
         ArgumentException.ThrowIfNullOrWhiteSpace(sql);
         ArgumentNullException.ThrowIfNull(profile);
         layout = new TemplateLayout(parameters, listParameters, profile);

@@ -1,0 +1,123 @@
+using System.Globalization;
+
+namespace Korda.Orm;
+
+// The pinned JSONValue/JSONQuery SQLite visitors extract a JSON1 path but omit explicit
+// outcome options. This lowering admits only a single fixed target and the nullable JSON carrier.
+internal static class SqliteJsonPathWriter
+{
+    internal static void Write(JsonConstructionNode node, ISqlWriter writer)
+    {
+        if (writer.Profile.MinimumVersion < new Version(3, 45) || writer.Profile.MaximumExclusive > new Version(4, 0, 0, 0)
+            || !writer.Profile.Settings.TryGetValue("json", out var json) || json != "required")
+            throw Reject("profile", "This lowering requires the SQLite 3.45 JSON1 profile.");
+        if (node.ResultType != Sql.NullableJsonType.Descriptor)
+            throw Reject("returning", "The verified result is nullable JsonText.");
+        if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
+            || pathNode.Type != SqlTypes.Text.Descriptor || !SingleTarget(path.Value))
+            throw Reject("path", "A fixed root, simple member or nonnegative array index is required.");
+        var inputType = SqlSemanticBuilder.RelationalFieldType(document);
+        if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
+            throw Reject("input", "The input requires the declared JSON text storage representation.");
+        // An uncorrelated SQLite scalar subquery can be reused across outer rows. A
+        // direct column argument makes a scalar routine correlated, including a volatile
+        // routine. Other inputs require a proof that reuse is unobservable.
+        bool correlatedRoutine = document is NamedFunctionNode { Category: FunctionCategory.Scalar } routine
+            && routine.Arguments.Any(a => a is ColumnNode)
+            && routine.Arguments.All(a => a is LiteralNode or ParameterNode or ColumnNode);
+        if (!correlatedRoutine && !SqlSemanticBuilder.Effects(document).CanDuplicate)
+            throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
+        if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
+            throw Reject("default", "This fallback requires an unverified SQL evaluation phase.");
+        bool query = node.Operation == FunctionId.JsonQuery;
+        if (!query && node.Wrapper != JsonWrapper.Default)
+            throw Reject("wrapper", "A JSON_VALUE result cannot have an array wrapper.");
+
+        // Valid JSON text is never the empty string or '!'. Reserve them for a SQL NULL
+        // input/result and an error. A SQL NULL match denotes a missing path. Apply the
+        // lazy outcomes outside both derived tables so correlated fallbacks retain their
+        // original scope. Protect SQL NULL from a selected empty fallback against ON ERROR.
+        writer.Write("nullif(coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN '' " +
+            "WHEN typeof(d) <> 'text' OR instr(d, char(0)) <> 0 OR NOT json_valid(d) THEN '!' ELSE (SELECT ");
+        if (query)
+            writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
+        else
+            writer.Write("CASE json_type(j) WHEN 'null' THEN '' WHEN 'array' THEN '!' WHEN 'object' THEN '!' ELSE j END");
+        // OFFSET prevents flattening: the document and extracted item each evaluate once.
+        // The derived-table aliases aren't in scope inside their input SELECTs.
+        writer.Write(" FROM (SELECT d -> ");
+        writer.Visit(pathNode, 0);
+        writer.Write(" AS j LIMIT 1 OFFSET 0)) END FROM (SELECT ");
+        writer.Visit(document, 0);
+        writer.Write(" AS d LIMIT 1 OFFSET 0)), coalesce(");
+        Outcome(node.OnEmpty, "empty");
+        writer.Write(", '')), '!'), ");
+        Outcome(node.OnError, "error");
+        writer.Write("), '')");
+
+        void Outcome(DocumentOutcome outcome, string role)
+        {
+            switch (outcome.Policy)
+            {
+                case DocumentOnOutcome.Default:
+                case DocumentOnOutcome.Null: writer.Write("NULL"); break;
+                case DocumentOnOutcome.Value: writer.Visit(outcome.DefaultValue!, 0); break;
+                case DocumentOnOutcome.Error:
+                    // SQLite RAISE() is limited to triggers. json() raises SQLITE_ERROR
+                    // only when this selected branch is evaluated.
+                    writer.Write("json('JSON path " + role + "')");
+                    break;
+                case DocumentOnOutcome.EmptyArray when query: writer.Write("'[]'"); break;
+                case DocumentOnOutcome.EmptyObject when query: writer.Write("'{}'"); break;
+                default: throw Reject("outcome", "This outcome is not defined for the selected JSON operation.");
+            }
+        }
+
+        KordaOrmException Reject(string kind, string message) =>
+            new("KORM-DIALECT-001", "document.sqlite.json-path." + kind, message) { Profile = writer.Profile };
+    }
+
+    // CASE/COALESCE are lazy for scalar values. An aggregate or window expression
+    // may evaluate its arguments before the selected result branch, even outside a subquery.
+    private static bool LazyFallback(DocumentOutcome outcome) =>
+        outcome.Policy != DocumentOnOutcome.Value || outcome.DefaultValue is { } value && Scalar(value);
+
+    private static bool Scalar(SqlNode node) => node switch
+    {
+        LiteralNode or ParameterNode or ColumnNode => true,
+        AliasNode alias => Scalar(alias.Expression),
+        NullabilityNode nullable => Scalar(nullable.Value),
+        NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
+        JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json =>
+            json.Arguments.All(Scalar) && json.Members.All(m => Scalar(m.Key!) && Scalar(m.Value)),
+        _ => false
+    };
+
+    private static bool SingleTarget(string path)
+    {
+        if (path.Length == 0 || path[0] != '$') return false;
+        int i = 1;
+        while (i < path.Length)
+        {
+            if (path[i] == '.')
+            {
+                i++;
+                if (i == path.Length || !(char.IsAsciiLetter(path[i]) || path[i] == '_')) return false;
+                i++;
+                while (i < path.Length && (char.IsAsciiLetterOrDigit(path[i]) || path[i] == '_')) i++;
+            }
+            else
+            {
+                if (path[i] != '[') return false;
+                int start = ++i;
+                while (i < path.Length && char.IsAsciiDigit(path[i])) i++;
+                if (i == start || i == path.Length || path[i] != ']' ||
+                    (i - start > 1 && path[start] == '0') ||
+                    !int.TryParse(path.AsSpan(start, i - start), NumberStyles.None, CultureInfo.InvariantCulture, out _))
+                    return false;
+                i++;
+            }
+        }
+        return true;
+    }
+}

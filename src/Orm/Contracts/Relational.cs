@@ -12,21 +12,26 @@ public abstract class Cte
 public sealed class Cte<T> : Cte
 {
     internal Projection<T> Projection { get; }
-    internal Cte(CteDefinitionNode node, Projection<T> projection, ParameterValues captured) : base(node, captured) =>
-        Projection = projection;
+    internal Projection<T> BodyProjection { get; }
+    internal Cte(CteDefinitionNode node, Projection<T> projection, ParameterValues captured, Projection<T>? bodyProjection = null)
+        : base(node, captured) => (Projection, BodyProjection) = (projection, bodyProjection ?? projection);
 }
 
+internal interface ICteReferenceShape { ResultShape DeclaredShape { get; } }
+
 /// <summary>A named reference to a common table expression in the enclosing query.</summary>
-public sealed class CteReference<T> : TableLike
+public sealed class CteReference<T> : TableLike, ICteReferenceShape
 {
+    ResultShape ICteReferenceShape.DeclaredShape => Shape;
     internal new CteReferenceNode Node => (CteReferenceNode)base.Node;
     internal ResultShape Shape { get; }
+    internal override ResultShape ProjectedShape => Shape;
 
     internal CteReference(CteReferenceNode node, ResultShape shape, ParameterValues captured)
-        : base(node.Relation, node, captured) => Shape = shape;
+        : base(node.Relation, node with { Columns = shape }, captured) => Shape = shape;
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<U> Column<U>(string alias, SqlType<U> type) =>
-        ProjectedColumn.Create(Id, Shape, Captured, alias, type);
+        ProjectedColumn.Create(this, Node.Alias, Shape, alias, type);
 }
 
 /// <summary>An aliased subquery whose columns retain their projected types.</summary>
@@ -34,23 +39,25 @@ public sealed class DerivedTable<T> : TableLike
 {
     internal new DerivedTableNode Node => (DerivedTableNode)base.Node;
     internal ResultShape Shape { get; }
+    internal override ResultShape ProjectedShape => Shape;
 
     internal DerivedTable(DerivedTableNode node, ResultShape shape, ParameterValues captured)
-        : base(node.Relation, node, captured) => Shape = shape;
+        : base(node.Relation, node with { Columns = shape }, captured) => Shape = shape;
     /// <summary>Gets a typed column bound to this relation instance.</summary>
     public Field<U> Column<U>(string alias, SqlType<U> type) =>
-        ProjectedColumn.Create(Id, Shape, Captured, alias, type);
+        ProjectedColumn.Create(this, Node.Alias, Shape, alias, type);
 }
 
 internal static class ProjectedColumn
 {
-    internal static Field<T> Create<T>(RelationId relation, ResultShape shape, ParameterValues captured,
+    internal static Field<T> Create<T>(TableLike owner, string qualifier, ResultShape shape,
         string alias, SqlType<T> type)
     {
         var column = shape.RequireColumn(alias);
         if (column.Type != type.Descriptor)
             throw new KordaOrmException("KORM-QUERY-002", "Column", "Projection type differs from the requested column type.");
-        return new(type, new ColumnNode(relation, new SqlName([alias]), column.Type, column.ConversionId), captured);
+        return new(type, new ColumnNode(owner.Id, new SqlName([alias]), column.Type, column.ConversionId),
+            owner.Captured, null, owner, new SqlName([qualifier]));
     }
 }
 
@@ -106,7 +113,9 @@ public sealed class WindowSpec
 {
     internal WindowNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal WindowSpec(WindowNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
+    internal NamedWindow? DeclaredParent { get; }
+    internal WindowSpec(WindowNode node, ParameterValues captured, NamedWindow? parent = null) =>
+        (Node, Captured, DeclaredParent) = (node, captured, parent);
 }
 
 /// <summary>A query-local name and its window definition.</summary>
@@ -114,7 +123,9 @@ public sealed class NamedWindow
 {
     internal NamedWindowNode Node { get; }
     internal ParameterValues Captured { get; }
-    internal NamedWindow(NamedWindowNode node, ParameterValues captured) => (Node, Captured) = (node, captured);
+    internal WindowSpec Specification { get; }
+    internal NamedWindow(NamedWindowNode node, ParameterValues captured, WindowSpec? specification = null) =>
+        (Node, Captured, Specification) = (node, captured, specification ?? new WindowSpec(node.Definition, captured));
 }
 
 /// <summary>One inclusive boundary of a SQL window frame.</summary>

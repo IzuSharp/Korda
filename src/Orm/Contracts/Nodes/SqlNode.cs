@@ -4,15 +4,44 @@ using System.Collections.Immutable;
 namespace Korda.Orm;
 
 internal abstract record SqlNode(NodeKind Kind);
-internal abstract record QueryNode(NodeKind Kind) : SqlNode(Kind);
+internal abstract record QueryNode(NodeKind Kind) : SqlNode(Kind)
+{
+    internal FixedSelectText? SelectOption { get; init; }
+}
 internal abstract record DmlNode(NodeKind Kind) : SqlNode(Kind);
 
-internal sealed record ParameterNode(SlotId Slot, SqlTypeDescriptor Type) : SqlNode(NodeKind.Parameter);
-internal sealed record LiteralNode(TypedLiteral Value, SqlTypeDescriptor Type) : SqlNode(NodeKind.Literal);
+internal sealed record ParameterNode(SlotId Slot, SqlTypeDescriptor Type) : SqlNode(NodeKind.Parameter)
+{
+    internal string? DeclaredName { get; init; }
+    internal ParameterValueConstraint Constraint { get; init; }
+
+    // The declared name is diagnostic metadata. Runtime and precompiled references
+    // compare by logical slot, SQL descriptor and binding constraint.
+    public bool Equals(ParameterNode? other) =>
+        other is not null && Slot == other.Slot && Type == other.Type && Constraint == other.Constraint;
+
+    public override int GetHashCode() => HashCode.Combine(Slot, Type, Constraint);
+}
+internal sealed record LiteralNode(TypedLiteral Value, SqlTypeDescriptor Type) : SqlNode(NodeKind.Literal)
+{
+    internal bool IsOmittedField { get; init; }
+}
 internal sealed record AliasNode(SqlNode Expression, string Alias) : SqlNode(NodeKind.Alias);
+internal sealed record NoTableNode() : SqlNode(NodeKind.NoTable)
+{
+    internal static readonly NoTableNode Value = new();
+}
 internal sealed record TableNode(RelationId Relation, SqlName Name, string? Alias,
     ImmutableArray<TableKeyDefinition> Keys) : SqlNode(NodeKind.Table)
 {
+    internal bool? SqliteRowIdTable { get; init; }
+    internal bool PostgresHeap { get; init; }
+    internal string? DeclaredComment { get; init; }
+    internal ImmutableArray<ColumnNode> DeclaredColumns { get; init => field = Frozen.Copy(value); } = [];
+    internal RelationId? DeclarationRelation { get; init; }
+    internal ImmutableArray<TableIndexHint> IndexHints { get; init => field = Frozen.Copy(value); } = [];
+    internal bool InsertImageIsFinal { get; init; }
+    internal bool UpdateImageIsFinal { get; init; }
     public ImmutableArray<TableKeyDefinition> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
 }
 

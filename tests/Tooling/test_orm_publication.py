@@ -214,6 +214,11 @@ class PublicationTests(unittest.TestCase):
                     result = json.loads((repo / "artifacts/plan.json").read_text())
                     self.assertEqual(result["module_packages"], ["core"])
                     self.assertEqual(any(result["publication_stages"]), expected)
+                    route = json.loads((self.directory / "output").read_text().splitlines()[-1].removeprefix("plan="))
+                    if expected:
+                        self.assertEqual(route["inputs"], result["inputs"])
+                        self.assertEqual(route["payload_inputs"], result["payload_inputs"])
+                        self.assertEqual(route["module_metadata_only"], result["module_metadata_only"])
                     self.assertEqual(registry.called, event == "push" and ref == "refs/heads/main")
 
     def test_prelogin_reads_exact_owned_archive_and_rejects_missing_or_changed_registry_bytes(self):

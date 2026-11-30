@@ -1,0 +1,3047 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "R02",
+  "Operations": [
+    {
+      "OperationId": "r02.entry.commit",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatement",
+      "OrderedChildRoles": [
+        "optional setting name",
+        "expression or savepoint"
+      ],
+      "BuilderTransition": "entry -> SqlStatement",
+      "TypeRule": "The closed statement operation determines its legal name and value operands.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "The closed statement operation determines its legal name and value operands.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.Commit",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "r02.entry.commit",
+      "ValidatorIds": [
+        "ddl.r02.shape",
+        "ddl.r02.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Commit",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/StatementCases.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "r02.entry.release-savepoint",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatement",
+      "OrderedChildRoles": [
+        "optional setting name",
+        "expression or savepoint"
+      ],
+      "BuilderTransition": "entry -> SqlStatement",
+      "TypeRule": "The closed statement operation determines its legal name and value operands.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "The closed statement operation determines its legal name and value operands.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.ReleaseSavepoint",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "r02.entry.release-savepoint",
+      "ValidatorIds": [
+        "ddl.r02.shape",
+        "ddl.r02.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ReleaseSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ReleaseSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/StatementCases.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "r02.entry.rollback",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatement",
+      "OrderedChildRoles": [
+        "optional setting name",
+        "expression or savepoint"
+      ],
+      "BuilderTransition": "entry -> RollbackStatement",
+      "TypeRule": "The closed statement operation determines its legal name and value operands.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "The closed statement operation determines its legal name and value operands.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.Rollback",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "r02.entry.rollback",
+      "ValidatorIds": [
+        "ddl.r02.shape",
+        "ddl.r02.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Rollback",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.RollbackStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/StatementCases.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "r02.entry.savepoint",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatement",
+      "OrderedChildRoles": [
+        "optional setting name",
+        "expression or savepoint"
+      ],
+      "BuilderTransition": "entry -> SqlStatement",
+      "TypeRule": "The closed statement operation determines its legal name and value operands.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "The closed statement operation determines its legal name and value operands.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.Savepoint",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "r02.entry.savepoint",
+      "ValidatorIds": [
+        "ddl.r02.shape",
+        "ddl.r02.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Savepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Savepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/StatementCases.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "r02.entry.set",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatement",
+      "OrderedChildRoles": [
+        "optional setting name",
+        "expression or savepoint"
+      ],
+      "BuilderTransition": "entry -> SqlStatement",
+      "TypeRule": "The closed statement operation determines its legal name and value operands.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "The closed statement operation determines its legal name and value operands.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.Set",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "r02.entry.set",
+      "ValidatorIds": [
+        "ddl.r02.shape",
+        "ddl.r02.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/StatementCases.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "r02.entry.set-catalog",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatement",
+      "OrderedChildRoles": [
+        "optional setting name",
+        "expression or savepoint"
+      ],
+      "BuilderTransition": "entry -> SqlStatement",
+      "TypeRule": "The closed statement operation determines its legal name and value operands.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "The closed statement operation determines its legal name and value operands.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.SetCatalog",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "r02.entry.set-catalog",
+      "ValidatorIds": [
+        "ddl.r02.shape",
+        "ddl.r02.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.SetCatalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ControlProfileCases.cs#WriteControlProfileFixtures"
+      ]
+    },
+    {
+      "OperationId": "r02.entry.set-local",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatement",
+      "OrderedChildRoles": [
+        "optional setting name",
+        "expression or savepoint"
+      ],
+      "BuilderTransition": "entry -> SqlStatement",
+      "TypeRule": "The closed statement operation determines its legal name and value operands.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "The closed statement operation determines its legal name and value operands.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.SetLocal",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "r02.entry.set-local",
+      "ValidatorIds": [
+        "ddl.r02.shape",
+        "ddl.r02.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetLocal",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetLocal",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetLocal",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/StatementCases.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "r02.entry.set-schema",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatement",
+      "OrderedChildRoles": [
+        "optional setting name",
+        "expression or savepoint"
+      ],
+      "BuilderTransition": "entry -> SqlStatement",
+      "TypeRule": "The closed statement operation determines its legal name and value operands.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "The closed statement operation determines its legal name and value operands.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.SetSchema",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "r02.entry.set-schema",
+      "ValidatorIds": [
+        "ddl.r02.shape",
+        "ddl.r02.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL, org.jooq.impl.SetSchema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ControlProfileCases.cs#WriteControlProfileFixtures"
+      ]
+    },
+    {
+      "OperationId": "r02.entry.start-transaction",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatement",
+      "OrderedChildRoles": [
+        "optional setting name",
+        "expression or savepoint"
+      ],
+      "BuilderTransition": "entry -> SqlStatement",
+      "TypeRule": "The closed statement operation determines its legal name and value operands.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "The closed statement operation determines its legal name and value operands.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.StartTransaction",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "r02.entry.start-transaction",
+      "ValidatorIds": [
+        "ddl.r02.shape",
+        "ddl.r02.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StartTransaction",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/StatementCases.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "r02.model.releasesavepoint.name",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement"
+      ],
+      "BuilderTransition": "Read the savepoint name of the validated control statement.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.releasesavepoint.name",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ReleaseSavepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.releasesavepoint.name.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "savepoint name"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement savepoint name.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.releasesavepoint.name.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.ReleaseSavepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.rollback.tosavepoint",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement"
+      ],
+      "BuilderTransition": "Read the optional savepoint name of the validated control statement.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.rollback.tosavepoint",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Rollback",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetToSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.rollback.tosavepoint.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "optional savepoint name"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement optional savepoint name.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.rollback.tosavepoint.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Rollback",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithToSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.savepoint.name",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement"
+      ],
+      "BuilderTransition": "Read the savepoint name of the validated control statement.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.savepoint.name",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Savepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.savepoint.name.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "savepoint name"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement savepoint name.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.savepoint.name.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Savepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setcatalog.catalog",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement"
+      ],
+      "BuilderTransition": "Read the catalog name of the validated control statement.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setcatalog.catalog",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetCatalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setcatalog.catalog.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "catalog name"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement catalog name.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setcatalog.catalog.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetCatalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "catalog",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setcommand.local",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement"
+      ],
+      "BuilderTransition": "Read the transaction-local flag of the validated control statement.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Operation",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setcommand.local",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetCommand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetLocal",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setcommand.local.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "transaction-local flag"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement transaction-local flag.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setcommand.local.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetCommand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithLocal",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "local",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setcommand.name",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement"
+      ],
+      "BuilderTransition": "Read the setting name of the validated control statement.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setcommand.name",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetCommand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setcommand.name.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "setting name"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement setting name.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setcommand.name.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetCommand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setcommand.value",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement"
+      ],
+      "BuilderTransition": "Read the setting value of the validated control statement.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.SqlFieldOperand..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setcommand.value",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetCommand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setcommand.value.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "setting value"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement setting value.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setcommand.value.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetCommand",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setschema.schema",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement"
+      ],
+      "BuilderTransition": "Read the schema name of the validated control statement.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return the selected operand without modifying its statement or captures.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setschema.schema",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetSchema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.model.setschema.schema.replace",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatementNode",
+      "OrderedChildRoles": [
+        "control statement",
+        "schema name"
+      ],
+      "BuilderTransition": "Rebuild the validated control statement with its replacement schema name.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Return an independent command with the updated operand, preserving the applicable control variant and surviving bindings.",
+      "SemanticConstructor": "Korda.Orm.ControlStatementNode..ctor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r02.model.setschema.schema.replace",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.SetSchema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "schema",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+      ]
+    },
+    {
+      "OperationId": "r02.rollback-to-savepoint.to-savepoint",
+      "FamilyId": "R02",
+      "NodeKind": "ControlStatement",
+      "OrderedChildRoles": [
+        "optional setting name",
+        "expression or savepoint"
+      ],
+      "BuilderTransition": "RollbackToSavepointStep -> SqlStatement",
+      "TypeRule": "The closed statement operation determines its legal name and value operands.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "The closed statement operation determines its legal name and value operands.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.RollbackStatement.ToSavepoint",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "r02.rollback-to-savepoint.to-savepoint",
+      "ValidatorIds": [
+        "ddl.r02.shape",
+        "ddl.r02.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.RollbackToSavepointStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RollbackStatement",
+          "MethodName": "ToSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RollbackStatement",
+          "MethodName": "ToSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/StatementCases.cs#Run"
+      ]
+    }
+  ],
+  "Signatures": [
+    {
+      "Id": "org.jooq.DSLContext.commit.652ce6b7320affa744d9aa12",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery commit()",
+      "OperationId": "r02.entry.commit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Commit",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.releaseSavepoint.4699fd5491bf1e565d155214",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery releaseSavepoint(String name)",
+      "OperationId": "r02.entry.release-savepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ReleaseSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.releaseSavepoint.edfb194789a51be942f85c77",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery releaseSavepoint(Name name)",
+      "OperationId": "r02.entry.release-savepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ReleaseSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.rollback.e79fe43bf39e6b665b20f29f",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RollbackToSavepointStep rollback()",
+      "OperationId": "r02.entry.rollback",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Rollback",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.RollbackStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.savepoint.76d8c5fb0750af1b4e6cbaee",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery savepoint(String name)",
+      "OperationId": "r02.entry.savepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Savepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.savepoint.93f745a1034005c6ddf4f67c",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery savepoint(Name name)",
+      "OperationId": "r02.entry.savepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Savepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.set.b0413a78f713a83f0aed17e7",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery set(String name, Param<?> value)",
+      "OperationId": "r02.entry.set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.set.d023c0f10646c008a6db8c7d",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery set(Name name, Param<?> value)",
+      "OperationId": "r02.entry.set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.setCatalog.9c001295d1fca290631cb9f4",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery setCatalog(Catalog catalog)",
+      "OperationId": "r02.entry.set-catalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.setCatalog.ae22a62916013aa5ca54c523",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery setCatalog(Name catalog)",
+      "OperationId": "r02.entry.set-catalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.setCatalog.d0a3d4b33d81286560f49c31",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery setCatalog(String catalog)",
+      "OperationId": "r02.entry.set-catalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.setLocal.5ee7c5d26f0ec0e488f79b70",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery setLocal(Name name, Param<?> value)",
+      "OperationId": "r02.entry.set-local",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetLocal",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.setLocal.ea783d3f1a5b62bbd4098221",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery setLocal(String name, Param<?> value)",
+      "OperationId": "r02.entry.set-local",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetLocal",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.setSchema.028fc83ba695c2597cb4caba",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery setSchema(Schema schema)",
+      "OperationId": "r02.entry.set-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.setSchema.0c1349b92531ab4e7d526810",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery setSchema(Name schema)",
+      "OperationId": "r02.entry.set-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.setSchema.a5a5e508ab61ea75cfd6eab0",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery setSchema(String schema)",
+      "OperationId": "r02.entry.set-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.startTransaction.67c447ee330b7b7ec3c7ee5a",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RowCountQuery startTransaction()",
+      "OperationId": "r02.entry.start-transaction",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StartTransaction",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RollbackToSavepointStep.toSavepoint.1827c868dc6d3ea396d7fc92",
+      "DeclaringType": "org.jooq.RollbackToSavepointStep",
+      "File": "jOOQ/src/main/java/org/jooq/RollbackToSavepointStep.java",
+      "Signature": "RowCountQuery toSavepoint(String toSavepoint)",
+      "OperationId": "r02.rollback-to-savepoint.to-savepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RollbackStatement",
+          "MethodName": "ToSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RollbackToSavepointStep.toSavepoint.a2d41302d9f505367ac9a09a",
+      "DeclaringType": "org.jooq.RollbackToSavepointStep",
+      "File": "jOOQ/src/main/java/org/jooq/RollbackToSavepointStep.java",
+      "Signature": "RowCountQuery toSavepoint(Name toSavepoint)",
+      "OperationId": "r02.rollback-to-savepoint.to-savepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.RollbackStatement",
+          "MethodName": "ToSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.commit.057d406fdc613fe456df5eb3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery commit()",
+      "OperationId": "r02.entry.commit",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Commit",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.releaseSavepoint.154937aea1c9d7ab948dd8a8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery releaseSavepoint(String name)",
+      "OperationId": "r02.entry.release-savepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ReleaseSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.releaseSavepoint.5ed9ab2de3eec75922f2a27f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery releaseSavepoint(Name name)",
+      "OperationId": "r02.entry.release-savepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "ReleaseSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.rollback.ce973f3a5eed85a8249dbad3",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RollbackToSavepointStep rollback()",
+      "OperationId": "r02.entry.rollback",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Rollback",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.RollbackStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.savepoint.1602212edcb5a59eb9883e0f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery savepoint(String name)",
+      "OperationId": "r02.entry.savepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Savepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.savepoint.daa387168c3a57a8d66a53d0",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery savepoint(Name name)",
+      "OperationId": "r02.entry.savepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Savepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.set.762a42053111b33e763f80c7",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery set(String name, Param<?> value)",
+      "OperationId": "r02.entry.set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.set.fbb3e3764795261e7386068b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery set(Name name, Param<?> value)",
+      "OperationId": "r02.entry.set",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Set",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.setCatalog.a5062cd8f71a5a2fa4de8cf2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery setCatalog(String catalog)",
+      "OperationId": "r02.entry.set-catalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.setCatalog.d61b41739c98f9ba8272b8d2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery setCatalog(Name catalog)",
+      "OperationId": "r02.entry.set-catalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.setCatalog.dc0cee779bf5944f47174914",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery setCatalog(Catalog catalog)",
+      "OperationId": "r02.entry.set-catalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.setLocal.ddf49650f10091a0bf9c9485",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery setLocal(String name, Param<?> value)",
+      "OperationId": "r02.entry.set-local",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetLocal",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.setLocal.e658967db5665d8b45ff7ac2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery setLocal(Name name, Param<?> value)",
+      "OperationId": "r02.entry.set-local",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetLocal",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.setSchema.068698450d9450c6c67b9ef6",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery setSchema(String schema)",
+      "OperationId": "r02.entry.set-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.setSchema.63f7af617525208458d2e35b",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery setSchema(Name schema)",
+      "OperationId": "r02.entry.set-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.setSchema.89654ff23fb04eb54f1b0b4d",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery setSchema(Schema schema)",
+      "OperationId": "r02.entry.set-schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "SetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.startTransaction.8dd0d06174fefc7dc3b40d6f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RowCountQuery startTransaction()",
+      "OperationId": "r02.entry.start-transaction",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "StartTransaction",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ReleaseSavepoint.$name.6e30b0924d2517490e1e3182",
+      "DeclaringType": "org.jooq.impl.QOM.ReleaseSavepoint",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $name()",
+      "OperationId": "r02.model.releasesavepoint.name",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.ReleaseSavepoint.$name.7cc621973088d7c98e6bd04d",
+      "DeclaringType": "org.jooq.impl.QOM.ReleaseSavepoint",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "ReleaseSavepoint $name(Name name)",
+      "OperationId": "r02.model.releasesavepoint.name.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Rollback.$toSavepoint.8634914ecf3420a1d9c4c6bf",
+      "DeclaringType": "org.jooq.impl.QOM.Rollback",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $toSavepoint()",
+      "OperationId": "r02.model.rollback.tosavepoint",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetToSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Rollback.$toSavepoint.9c9cb42530f6d3801f5d5547",
+      "DeclaringType": "org.jooq.impl.QOM.Rollback",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Rollback $toSavepoint(Name toSavepoint)",
+      "OperationId": "r02.model.rollback.tosavepoint.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithToSavepoint",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Savepoint.$name.126aabf203eebe56595d5c38",
+      "DeclaringType": "org.jooq.impl.QOM.Savepoint",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Savepoint $name(Name name)",
+      "OperationId": "r02.model.savepoint.name.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Savepoint.$name.6e30b0924d2517490e1e3182",
+      "DeclaringType": "org.jooq.impl.QOM.Savepoint",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $name()",
+      "OperationId": "r02.model.savepoint.name",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SetCatalog.$catalog.76e17bc69a78d95b0abb4d48",
+      "DeclaringType": "org.jooq.impl.QOM.SetCatalog",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Catalog $catalog()",
+      "OperationId": "r02.model.setcatalog.catalog",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SetCatalog.$catalog.c11d02f05f25bf3a90c8d6ad",
+      "DeclaringType": "org.jooq.impl.QOM.SetCatalog",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SetCatalog $catalog(Catalog catalog)",
+      "OperationId": "r02.model.setcatalog.catalog.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithCatalog",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "catalog",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SetCommand.$local.39da18a392a0346df1632cf1",
+      "DeclaringType": "org.jooq.impl.QOM.SetCommand",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $local()",
+      "OperationId": "r02.model.setcommand.local",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetLocal",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SetCommand.$local.d30bc2f652d49e37d030ee31",
+      "DeclaringType": "org.jooq.impl.QOM.SetCommand",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SetCommand $local(boolean local)",
+      "OperationId": "r02.model.setcommand.local.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithLocal",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "local",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SetCommand.$name.62132470a5af24e4137dd219",
+      "DeclaringType": "org.jooq.impl.QOM.SetCommand",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SetCommand $name(Name name)",
+      "OperationId": "r02.model.setcommand.name.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SetCommand.$name.6e30b0924d2517490e1e3182",
+      "DeclaringType": "org.jooq.impl.QOM.SetCommand",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Name $name()",
+      "OperationId": "r02.model.setcommand.name",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetName",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SetCommand.$value.10872a1d142280e7084c5d1a",
+      "DeclaringType": "org.jooq.impl.QOM.SetCommand",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SetCommand $value(Param<?> value)",
+      "OperationId": "r02.model.setcommand.value.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithValue",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Param`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SetCommand.$value.a6a90c32f71f5476de325a2a",
+      "DeclaringType": "org.jooq.impl.QOM.SetCommand",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Param<?> $value()",
+      "OperationId": "r02.model.setcommand.value",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetValue",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlFieldOperand"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SetSchema.$schema.a1f625a3e5a98c84dfd587e2",
+      "DeclaringType": "org.jooq.impl.QOM.SetSchema",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "SetSchema $schema(Schema schema)",
+      "OperationId": "r02.model.setschema.schema.replace",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "WithSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "schema",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.SetSchema.$schema.abc621cd4b6775f872592e48",
+      "DeclaringType": "org.jooq.impl.QOM.SetSchema",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Schema $schema()",
+      "OperationId": "r02.model.setschema.schema",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.ControlStatementModel",
+          "MethodName": "GetSchema",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statement",
+              "Type": "Korda.Orm.SqlStatement",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "public-type.RollbackToSavepointStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/RollbackToSavepointStep.java",
+      "Symbol": "org.jooq.RollbackToSavepointStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "RowCountQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "qom.Commit",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Commit",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UEmpty",
+        "org.jooq.RowCountQuery"
+      ]
+    },
+    {
+      "Id": "qom.ReleaseSavepoint",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.ReleaseSavepoint",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.RowCountQuery"
+      ]
+    },
+    {
+      "Id": "qom.Rollback",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Rollback",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "RowCountQuery"
+      ]
+    },
+    {
+      "Id": "qom.Savepoint",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Savepoint",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.RowCountQuery"
+      ]
+    },
+    {
+      "Id": "qom.SetCatalog",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.SetCatalog",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.RowCountQuery"
+      ]
+    },
+    {
+      "Id": "qom.SetCommand",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.SetCommand",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.RowCountQuery"
+      ]
+    },
+    {
+      "Id": "qom.SetSchema",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.SetSchema",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "org.jooq.RowCountQuery"
+      ]
+    },
+    {
+      "Id": "qom.StartTransaction",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.StartTransaction",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "UEmpty",
+        "org.jooq.RowCountQuery"
+      ]
+    },
+    {
+      "Id": "renderer.Commit",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Commit.java",
+      "Symbol": "org.jooq.impl.Commit.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.ReleaseSavepoint",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ReleaseSavepoint.java",
+      "Symbol": "org.jooq.impl.ReleaseSavepoint.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Rollback",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Rollback.java",
+      "Symbol": "org.jooq.impl.Rollback.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.Savepoint",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Savepoint.java",
+      "Symbol": "org.jooq.impl.Savepoint.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.SetCatalog",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/SetCatalog.java",
+      "Symbol": "org.jooq.impl.SetCatalog.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.SetCommand",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/SetCommand.java",
+      "Symbol": "org.jooq.impl.SetCommand.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.SetSchema",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/SetSchema.java",
+      "Symbol": "org.jooq.impl.SetSchema.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.StartTransaction",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/StartTransaction.java",
+      "Symbol": "org.jooq.impl.StartTransaction.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

@@ -20,7 +20,7 @@ internal static partial class DmlValidator
         return columns;
     }
 
-    private static void CheckColumns(TableNode target, IEnumerable<ColumnNode> columns, string operation)
+    internal static void CheckColumns(TableNode target, IEnumerable<ColumnNode> columns, string operation)
     {
         var names = new HashSet<string>(StringComparer.Ordinal);
         foreach (var column in columns)
@@ -34,6 +34,17 @@ internal static partial class DmlValidator
 
     internal static void Assignments(TableNode target, ImmutableArray<AssignmentNode> assignments, string operation) =>
         CheckColumns(target, assignments.Select(assignment => assignment.Target), operation);
+
+    internal static void Assignments(TableNode target, ImmutableArray<UpdateAssignment> assignments, string operation) =>
+        CheckColumns(target, assignments.SelectMany(AssignedColumns), operation);
+
+    internal static IEnumerable<ColumnNode> AssignedColumns(UpdateAssignment assignment) => assignment switch
+    {
+        AssignmentNode scalar => [scalar.Target],
+        RowAssignmentNode row => row.Target.Items.Select(item => item as ColumnNode ??
+            throw Invalid("Set", "A row assignment must target physical columns.")),
+        _ => throw Invalid("Set", "Unknown update assignment.")
+    };
 
     internal static void RequireRow(ImmutableArray<ColumnNode> columns, ImmutableArray<SqlTypeDescriptor> types, string operation)
     {
@@ -77,6 +88,7 @@ internal static partial class DmlValidator
         UpdateNode update => update.Ctes,
         DeleteNode delete => delete.Ctes,
         MergeNode merge => merge.Ctes,
+        KeyedMergeNode keyed => keyed.Ctes,
         _ => throw Invalid("With", "Expected an INSERT, UPDATE or DELETE.")
     };
 
@@ -92,6 +104,13 @@ internal static partial class DmlValidator
     // Called at statement finalization. Fluent UPDATE and DELETE may still acquire their WHERE later.
     internal static void Validate(DmlNode node, ImmutableHashSet<CteId> visibleCtes, string path)
     {
+        if (node is KeyedMergeNode keyed)
+        {
+            bool validated = false;
+            ValidateKeyedMerge(keyed, visibleCtes, path, ref validated);
+            if (!validated) throw Invalid("KeyedMerge", "The keyed MERGE validator is unavailable.");
+            return;
+        }
         if (node is MergeNode merge)
         {
             bool validated = false;
@@ -113,11 +132,13 @@ internal static partial class DmlValidator
                 scope = SourceScope(target, update.From, ctes, path);
                 Assignments(target, update.Assignments, "Update");
                 foreach (var assignment in update.Assignments)
-                    QueryValidator.ValidateExpression(assignment.Value, scope, ctes, path + ".Set");
+                    QueryValidator.ValidateExpression(assignment.Value, scope, ctes, path + ".Set", allowRootDefault: true);
+                ValidateTail(update.OrderBy, update.Limit, scope, ctes, path);
                 CheckFilter(update.Where, update.AllowAllRows, scope, ctes, path);
                 break;
             case DeleteNode delete:
                 scope = SourceScope(target, delete.Using, ctes, path);
+                ValidateTail(delete.OrderBy, delete.Limit, scope, ctes, path);
                 CheckFilter(delete.Where, delete.AllowAllRows, scope, ctes, path);
                 break;
         }
@@ -131,6 +152,7 @@ internal static partial class DmlValidator
         }
     }
 
+    static partial void ValidateKeyedMerge(KeyedMergeNode node, ImmutableHashSet<CteId> visibleCtes, string path, ref bool validated);
     static partial void ValidateMerge(MergeNode node, ImmutableHashSet<CteId> visibleCtes, string path, ref bool validated);
 
     private static ImmutableHashSet<RelationId> SourceScope(TableNode target, ImmutableArray<SqlNode> sources,
@@ -140,8 +162,8 @@ internal static partial class DmlValidator
         relations.Add(target.Relation);
         var names = new HashSet<string>(StringComparer.Ordinal) { target.Alias ?? target.Name.Segments[^1] };
         foreach (var source in sources)
+        foreach (var binding in QueryValidator.ValidateSourceBindings(source, [], ctes, path + ".Source"))
         {
-            var binding = QueryValidator.ValidateSource(source, [], ctes, path + ".Source");
             if (!relations.Add(binding.Relation) || !names.Add(binding.Alias))
                 throw new KordaOrmException("KORM-SCOPE-002", "Mutation", "Source identity or alias occurs twice.")
                     { ExpressionPath = path + ".Source" };
@@ -171,7 +193,7 @@ internal static partial class DmlValidator
                     if (row.IsEmpty || row.Length != insert.Columns.Length)
                         throw Invalid("Values", "Row degree differs from target column count.");
                     foreach (var expression in row)
-                        QueryValidator.ValidateExpression(expression, [], ctes, path + ".Values");
+                        QueryValidator.ValidateExpression(expression, [], ctes, path + ".Values", allowRootDefault: true);
                 }
                 break;
             case QuerySource source when !insert.Columns.IsEmpty:
@@ -191,7 +213,7 @@ internal static partial class DmlValidator
             QueryValidator.ValidateExpression(indexPredicate, scope, ctes, path + ".TargetWhere");
         Assignments(insert.Target, conflict.Assignments, "Conflict");
         foreach (var assignment in conflict.Assignments)
-            QueryValidator.ValidateExpression(assignment.Value, scope, ctes, path + ".DoUpdate", insert.Target.Relation);
+            QueryValidator.ValidateExpression(assignment.Value, scope, ctes, path + ".DoUpdate", insert.Target.Relation, allowRootDefault: true);
         if (conflict.UpdateWhere is { } updateWhere)
             QueryValidator.ValidateExpression(updateWhere, scope, ctes, path + ".ConflictUpdateWhere", insert.Target.Relation);
     }
@@ -217,6 +239,13 @@ internal static partial class QueryExpressions
             children = DmlValidator.Children(node);
         else if (node is MergeNode merge)
             MergeChildren(merge, ref children);
+        else if (node is KeyedMergeNode keyed)
+            children = keyed.Ctes.Cast<SqlNode>().Concat(keyed.Source switch
+            {
+                ValuesSource { Rows: [var row] } => row,
+                QuerySource query => [query.Query],
+                _ => throw DmlValidator.Invalid("KeyedMerge", "Invalid keyed source.")
+            });
     }
 
     static partial void MergeChildren(MergeNode node, ref IEnumerable<SqlNode>? children);

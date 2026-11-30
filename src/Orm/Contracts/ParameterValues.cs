@@ -146,6 +146,17 @@ public sealed class ParameterValues
         return result;
     }
 
+    internal ParameterValues SelectCaptured(IEnumerable<SlotId> slots)
+    {
+        if (cells.IsEmpty) return Empty;
+        var result = Empty;
+        foreach (var slot in slots)
+            if (indices.TryGetValue(slot, out int index) && !result.indices.ContainsKey(slot))
+                result = result.Store(cells[index]);
+        // Preserve the frozen container when pruning leaves its exact ordered cells intact.
+        return result.cells.AsSpan().SequenceEqual(cells.AsSpan()) ? this : result;
+    }
+
     // Frozen replay paths reuse tokens directly. They never call a user copy policy.
     internal static ParameterValues FromCaptured<T>(Param<T> slot, in CapturedParameter<T> token) =>
         Empty.Store(new BoundValue<T>(slot, token));

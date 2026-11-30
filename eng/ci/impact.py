@@ -13,6 +13,8 @@ from facts import IDS as IDS, PROVIDERS, files, fingerprints, inputs as inputs
 from facts import manifest_payload_entry
 from language import language, purpose
 from database_plan import plan_actions
+from modules import orm_language
+from orm_test_plan import assign_orm_checks
 
 
 def changed_paths(base, tree):
@@ -203,6 +205,15 @@ def make_plan(
     payload_changes.update(p for p in pending if published[p].get("payload_inputs") != payloads[p])
     package_checks = set(touched) | pending
     selected = set(catalog.modules) if full else direct | consumers
+    language_actions = None
+    if not full and orm_language.MODULE in selected and catalog.modules[orm_language.MODULE].get("checks"):
+        upstream = catalog.dependencies(orm_language.MODULE)
+        relevant = set(reasons.get(orm_language.MODULE, ()))
+        for owner in upstream:
+            if "sources" in roles.get(owner, ()):
+                relevant.update(path for path in reasons[owner] if purpose(path, catalog.owner(path)[1]) == "sources")
+        if relevant:
+            language_actions = orm_language.select(relevant, entries, old_entries)
     result = plan_actions(
         catalog,
         reasons,
@@ -213,6 +224,7 @@ def make_plan(
         roles_by_module=roles,
         full=full,
         images=images,
+        language_actions=language_actions,
     )
     # A first or missed release may have no changed files in this push. Build any
     # registered internal artifacts needed to package it in this run.
@@ -250,7 +262,7 @@ def make_plan(
             and p not in direct
         }
     )
-    return dict(
+    plan = dict(
         result,
         changed_languages=changed_languages,
         inputs=hashes,
@@ -269,6 +281,7 @@ def make_plan(
         module_packages=module_packages,
         module_metadata_only=sorted(metadata_only),
         reasons=reasons,
+        language_action_reasons=language_actions or {},
         module_resources={
             n: (["dotnet"] if n in metadata_only else catalog.resources(n))
             for n in set(modules) | set(module_packages)
@@ -280,6 +293,8 @@ def make_plan(
             for p in module_packages
         },
     )
+    plan["orm_jobs"] = assign_orm_checks(plan, catalog, selected)
+    return plan
 
 
 def plan_tree(base, tree="HEAD", *, replay=None, full=False, images=False, reconcile=False):

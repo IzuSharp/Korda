@@ -53,11 +53,19 @@ public enum SetOperationKind
     ExceptAll,
 }
 
-internal sealed record SortNode(SqlNode Expression, SortDirection Direction, NullOrder Nulls);
+internal enum ViewAccess { Default, CheckOption, ReadOnly }
+
+internal sealed record FixedSelectText(SqlProfile Profile, string Text);
+internal sealed record SortNode(SqlNode Expression, SortDirection Direction, NullOrder Nulls)
+{
+    internal SqlTypeDescriptor? Type { get; init; }
+}
 internal sealed record ColumnNode(RelationId Relation, SqlName Name,
     SqlTypeDescriptor Type, string? ConversionId = null) : SqlNode(NodeKind.Column);
 internal sealed record DistinctSpecNode(SelectDistinctKind Kind, ImmutableArray<SqlNode> Keys)
 {
+    // DISTINCT ON takes precedence during rendering; clearing its keys restores the independent DISTINCT flag.
+    internal bool PlainDistinct { get; init; } = Kind == SelectDistinctKind.Distinct;
     public ImmutableArray<SqlNode> Keys { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Keys);
 }
 internal sealed record LockClauseNode(LockStrength Strength,
@@ -74,7 +82,13 @@ internal sealed record SelectNode(
     DistinctSpecNode Distinct, ImmutableArray<CteDefinitionNode> Ctes,
     LockClauseNode? LockClause) : QueryNode(NodeKind.Select)
 {
+    internal FixedSelectText? Hint { get; init; }
+    internal ViewAccess ViewAccess { get; init; }
+    internal bool LimitPercent { get; init; }
+    internal bool LimitWithTies { get; init; }
     internal SeekNode? Seek { get; init; }
+    internal bool OmittedFrom { get; init; }
+    internal bool GroupByDistinct { get; init; }
 
     /// <summary>The fields and shape produced by this operation.</summary>
     public ImmutableArray<ProjectionItem> Projection { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Projection);
@@ -84,9 +98,22 @@ internal sealed record SelectNode(
     public ImmutableArray<SortNode> OrderBy { get; init => field = Frozen.Copy(value); } = Frozen.Copy(OrderBy);
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }
+// The raw degree of an undeclared relation is known only to the database. This query is internal to a table source.
+internal sealed record TableProjectionNode(SqlNode Source, SqlNode? Predicate) : QueryNode(NodeKind.TableProjection);
+
+// A parenthesized table expression exports the names of its unaliased constituents.
+internal sealed record JoinedRelationNode(SqlNode Left, JoinNode Join) : SqlNode(NodeKind.JoinedRelation)
+{
+    // Applied to the completed group before it joins a surrounding relation.
+    internal SqlNode? Filter { get; init; }
+}
+
 internal sealed record JoinNode(JoinKind JoinKind, SqlNode Right, SqlNode? On)
     : SqlNode(NodeKind.Join)
 {
+    internal JoinHint? Hint { get; init; }
+    internal ImmutableArray<SqlNode> LeftPartition { get; init => field = Frozen.Copy(value); } = [];
+    internal ImmutableArray<SqlNode> RightPartition { get; init => field = Frozen.Copy(value); } = [];
     // USING and declared key joins carry column mappings instead of an ON expression.
     internal JoinConstraintNode? Constraint { get; init; }
 }
@@ -95,6 +122,9 @@ internal sealed record SetNode(SetOperationKind Operation, QueryNode Left,
     SqlNode? Offset, ImmutableArray<CteDefinitionNode> Ctes)
     : QueryNode(NodeKind.Set)
 {
+    internal ViewAccess ViewAccess { get; init; }
+    internal bool LimitPercent { get; init; }
+    internal bool LimitWithTies { get; init; }
     public ImmutableArray<SortNode> OrderBy { get; init => field = Frozen.Copy(value); } = Frozen.Copy(OrderBy);
     public ImmutableArray<CteDefinitionNode> Ctes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Ctes);
 }

@@ -1,0 +1,584 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "R03",
+  "Operations": [
+    {
+      "OperationId": "public.r03.block.null-statement",
+      "FamilyId": "R03",
+      "NodeKind": "ControlStatement",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Construct an explicit procedural no-op. The enclosing block selects the profile grammar.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Construct an explicit procedural no-op. The enclosing block selects the profile grammar.",
+      "ResultShapeRule": "A completed nonquery statement or component of its typed definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.NullStatement",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "public.r03.block.null-statement",
+      "ValidatorIds": [
+        "ddl.r03.shape",
+        "ddl.r03.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "NullStatement",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-SQL"
+      ]
+    },
+    {
+      "OperationId": "public.r03.block.statement",
+      "FamilyId": "R03",
+      "NodeKind": "SqlStatement",
+      "OrderedChildRoles": [
+        "command",
+        "mutation"
+      ],
+      "BuilderTransition": "Adapt a completed DDL command or nonreturning mutation to a block child without replacing its graph or captures.",
+      "TypeRule": "Preserve the declared CLR/SQL type of each typed operand.",
+      "NullRule": "Keep missing declaration operands distinct from a structural SQL NULL.",
+      "ConversionRule": "Preserve operand descriptor and conversion identity.",
+      "ScopeRule": "Adapt a completed DDL command or nonreturning mutation to a block child without replacing its graph or captures.",
+      "ResultShapeRule": "Return the closed immutable declaration.",
+      "SemanticConstructor": "Korda.Orm.Sql.Statement",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.r03.block.statement",
+      "ValidatorIds": [
+        "ddl.r03.shape",
+        "ddl.r03.scope"
+      ],
+      "ValuePolicy": "Preserve operand order and merge only captures belonging to active SQL.",
+      "Upstream": "Korda public adapter; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Statement",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "command",
+              "Type": "Korda.Orm.DdlCommand",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Statement",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "mutation",
+              "Type": "Korda.Orm.Mutation",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlStatement"
+        }
+      ],
+      "Fixtures": [
+        "DDL-PUBLIC-ADAPTERS"
+      ]
+    },
+    {
+      "OperationId": "r03.block.statements",
+      "FamilyId": "R03",
+      "NodeKind": "StatementBlock",
+      "OrderedChildRoles": [
+        "ordered statements"
+      ],
+      "BuilderTransition": "Block -> Collections.Immutable.ImmutableArray`1<SqlStatement>",
+      "TypeRule": "Only completed nonquery statements and nested static blocks are admitted.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Only completed nonquery statements and nested static blocks are admitted.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.SqlBlock.get_Statements",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "r03.block.statements",
+      "ValidatorIds": [
+        "ddl.r03.shape",
+        "ddl.r03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.Block",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlBlock",
+          "MethodName": "get_Statements",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlStatement>"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/StatementCases.cs#Run"
+      ]
+    },
+    {
+      "OperationId": "r03.entry.begin",
+      "FamilyId": "R03",
+      "NodeKind": "StatementBlock",
+      "OrderedChildRoles": [
+        "ordered statements"
+      ],
+      "BuilderTransition": "entry -> SqlBlock",
+      "TypeRule": "Only completed nonquery statements and nested static blocks are admitted.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Only completed nonquery statements and nested static blocks are admitted.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.Begin",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "r03.entry.begin",
+      "ValidatorIds": [
+        "ddl.r03.shape",
+        "ddl.r03.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Begin",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statements",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlStatement>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlBlock"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Begin",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statements",
+              "Type": "Korda.Orm.SqlStatement[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlBlock"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/ControlProfileCases.cs#WriteControlProfileFixtures"
+      ]
+    }
+  ],
+  "Signatures": [
+    {
+      "Id": "org.jooq.Block.$statements.7728d68c293d62c2ed8c1b4c",
+      "DeclaringType": "org.jooq.Block",
+      "File": "jOOQ/src/main/java/org/jooq/Block.java",
+      "Signature": "UnmodifiableList<? extends Statement> $statements()",
+      "OperationId": "r03.block.statements",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlBlock",
+          "MethodName": "get_Statements",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlStatement>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.begin.0bfb815d80665959b050e384",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Block begin(Collection<? extends Statement> statements)",
+      "OperationId": "r03.entry.begin",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Begin",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statements",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlStatement>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlBlock"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.begin.fd87b77ff2959ef15484ce10",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "Block begin(Statement... statements)",
+      "OperationId": "r03.entry.begin",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Begin",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statements",
+              "Type": "Korda.Orm.SqlStatement[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlBlock"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.begin.0bfb815d80665959b050e384",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Block begin(Collection<? extends Statement> statements)",
+      "OperationId": "r03.entry.begin",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Begin",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statements",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlStatement>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlBlock"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.begin.fd87b77ff2959ef15484ce10",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Block begin(Statement... statements)",
+      "OperationId": "r03.entry.begin",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Begin",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "statements",
+              "Type": "Korda.Orm.SqlStatement[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlBlock"
+        }
+      ],
+      "Disposition": "required-planned"
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "no-type.impl.Assignment",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Assignment.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Continue",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Continue.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DBMS_SQL",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DBMS_SQL.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.DeclarationImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DeclarationImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Execute",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Execute.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Exit",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Exit.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.ForImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/ForImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Goto",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Goto.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.IfImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/IfImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.LabelImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/LabelImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.LabelledStatement",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/LabelledStatement.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.LoopImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/LoopImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Return",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Return.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.Signal",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/Signal.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.impl.VariableImpl",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/impl/VariableImpl.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ContinueWhenStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ContinueWhenStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Declaration",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Declaration.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ExitWhenStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ExitWhenStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ForByStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ForByStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.ForInStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/ForInStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.IfElseStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/IfElseStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.IfThenStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/IfThenStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Label",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Label.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.LoopStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/LoopStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.RepeatUntilStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/RepeatUntilStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.SignalSetStep",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/SignalSetStep.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "no-type.public.Variable",
+      "Kind": "no-type-file",
+      "File": "jOOQ/src/main/java/org/jooq/Variable.java",
+      "Symbol": null,
+      "Disposition": "source-unavailable",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "public-type.Block",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/Block.java",
+      "Symbol": "org.jooq.Block",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "RowCountQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "qom.NullStatement",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.NullStatement",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "Statement"
+      ]
+    },
+    {
+      "Id": "renderer.BlockImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/BlockImpl.java",
+      "Symbol": "org.jooq.impl.BlockImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.NullStatement",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/NullStatement.java",
+      "Symbol": "org.jooq.impl.NullStatement.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

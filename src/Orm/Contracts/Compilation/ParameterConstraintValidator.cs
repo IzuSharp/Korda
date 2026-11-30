@@ -9,11 +9,15 @@ internal static class ParameterConstraintValidator
     {
         if (occurrence.Constraint == ParameterValueConstraint.None)
             return;
-        if (occurrence.Constraint != ParameterValueConstraint.NonNegativeInt64 ||
-            occurrence.ElementIndex != -1 ||
-            occurrence.Type.Nullability != SqlNullability.NonNull ||
-            occurrence.Type.Id.Value != "int64" ||
-            occurrence.Type.ClrIdentity != Int64Identity)
+        bool valid = occurrence.Constraint switch
+        {
+            ParameterValueConstraint.NonNegativeInt64 => occurrence.Type.Id.Value == "int64" &&
+                occurrence.Type.ClrIdentity == Int64Identity,
+            ParameterValueConstraint.NonNegativeInt32 or ParameterValueConstraint.PercentageInt32 => occurrence.Type.Id.Value == "int32" &&
+                occurrence.Type.ClrIdentity == Int32Identity,
+            _ => false
+        };
+        if (!valid || occurrence.ElementIndex != -1 || occurrence.Type.Nullability != SqlNullability.NonNull)
             throw Diagnostics.Conflict();
     }
 
@@ -21,14 +25,29 @@ internal static class ParameterConstraintValidator
     private static readonly ClrTypeIdentity Int64Identity =
         ClrTypeIdentity.FromRuntime(typeof(long));
 
+    private static readonly ClrTypeIdentity Int32Identity =
+        ClrTypeIdentity.FromRuntime(typeof(int));
+
     internal static void Validate<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)
     {
         if (occurrence.Constraint == ParameterValueConstraint.None)
             return;
         ValidateMetadata(occurrence);
-        if (typeof(T) != typeof(long) || type.Descriptor != occurrence.Type)
+        if (type.Descriptor != occurrence.Type)
             throw Diagnostics.Conflict();
-        if (Unsafe.As<T, long>(ref value) < 0)
-            throw new KordaOrmException("KORM-BIND-005", "Bind", "The frame offset must be nonnegative.");
+        if (occurrence.Constraint == ParameterValueConstraint.PercentageInt32 && typeof(T) == typeof(int))
+        {
+            if (Unsafe.As<T, int>(ref value) is < 0 or > 100)
+                throw new KordaOrmException("KORM-BIND-005", "Bind", "The percentage must be between zero and one hundred.");
+            return;
+        }
+        bool negative = occurrence.Constraint switch
+        {
+            ParameterValueConstraint.NonNegativeInt64 when typeof(T) == typeof(long) => Unsafe.As<T, long>(ref value) < 0,
+            ParameterValueConstraint.NonNegativeInt32 when typeof(T) == typeof(int) => Unsafe.As<T, int>(ref value) < 0,
+            _ => throw Diagnostics.Conflict()
+        };
+        if (negative)
+            throw new KordaOrmException("KORM-BIND-005", "Bind", "The parameter must be nonnegative.");
     }
 }

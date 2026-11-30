@@ -1,0 +1,3616 @@
+{
+  "FormatVersion": 1,
+  "FamilyId": "D09",
+  "Operations": [
+    {
+      "OperationId": "d09.entry.grant",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Grant,Ddl.PrivilegeTarget>",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.Grant",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d09.entry.grant",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Grant",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Grant",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d09.entry.privilege",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "entry -> SqlPrivilege",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.Sql.Privilege",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "d09.entry.privilege",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Privilege",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "keyword",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrivilege"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d09.entry.revoke",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Revoke,Ddl.PrivilegeTarget>",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.Revoke",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d09.entry.revoke",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Revoke",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Revoke",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d09.entry.revoke-grant-option-for",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "entry -> DdlBuilder`2<Ddl.Revoke,Ddl.PrivilegeTarget>",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.Sql.RevokeGrantOptionFor",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d09.entry.revoke-grant-option-for",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.DSLContext, org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RevokeGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RevokeGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d09.entry.role",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "entry -> SqlPrincipal",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.Sql.Role",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "d09.entry.role",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Role",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Role",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d09.entry.user",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "entry -> SqlPrincipal",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.Sql.User",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "d09.entry.user",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.impl.DSL",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "User",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "User",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d09.grant-on.on",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "GrantOnStep -> DdlBuilder`2<Ddl.Grant,Ddl.PrivilegeTarget>",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.On",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d09.grant-on.on",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.GrantOnStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d09.grant-to.to",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "GrantToStep -> DdlBuilder`2<Ddl.Grant,Ddl.PrivilegeTarget>",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.To",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d09.grant-to.to",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.GrantToStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "To",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "principal",
+              "Type": "Korda.Orm.SqlPrincipal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d09.grant-to.to-public",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "GrantToStep -> DdlBuilder`2<Ddl.Grant,Ddl.PrivilegeTarget>",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.ToPublic",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d09.grant-to.to-public",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.GrantToStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ToPublic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d09.grant-with-grant-option.with-grant-option",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "GrantWithGrantOptionStep -> DdlBuilder`2<Ddl.Grant,Ddl.PrivilegeTarget>",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.WithGrantOption",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d09.grant-with-grant-option.with-grant-option",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.GrantWithGrantOptionStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "WithGrantOption",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d09.revoke-from.from",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "RevokeFromStep -> DdlBuilder`2<Ddl.Revoke,Ddl.PrivilegeTarget>",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.From",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d09.revoke-from.from",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.RevokeFromStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "principal",
+              "Type": "Korda.Orm.SqlPrincipal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d09.revoke-from.from-public",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "RevokeFromStep -> DdlBuilder`2<Ddl.Revoke,Ddl.PrivilegeTarget>",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.FromPublic",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d09.revoke-from.from-public",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.RevokeFromStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "FromPublic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "d09.revoke-on.on",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommand",
+      "OrderedChildRoles": [
+        "ordered privileges",
+        "target object and principal"
+      ],
+      "BuilderTransition": "RevokeOnStep -> DdlBuilder`2<Ddl.Revoke,Ddl.PrivilegeTarget>",
+      "TypeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "NullRule": "Preserve declared nullability and distinguish absent operands from structural SQL NULL.",
+      "ConversionRule": "Preserve exact SQL descriptors and conversion IDs for typed operands.",
+      "ScopeRule": "Privileges form a nonempty closed set and the grantee retains its role, user or public identity.",
+      "ResultShapeRule": "A completed nonquery statement or a component of its definition.",
+      "SemanticConstructor": "Korda.Orm.DdlOperations.On",
+      "Renderer": "Korda.Orm.DdlStatementRenderer.TryWrite",
+      "AvailabilityId": "d09.revoke-on.on",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Freeze identifiers and declaration order. Typed expressions preserve the capture bag of each input.",
+      "Upstream": "org.jooq.RevokeOnStep",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "LANGX-11"
+      ]
+    },
+    {
+      "OperationId": "model.d09.grant.GetOn",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetOn",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.grant.GetOn",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetOn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.grant.GetPrivileges",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetPrivileges",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.grant.GetPrivileges",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetPrivileges",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlPrivilege>"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.grant.GetTo",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetTo",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.grant.GetTo",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.grant.GetToPublic",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetToPublic",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.grant.GetToPublic",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetToPublic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.grant.GetWithGrantOption",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetWithGrantOption",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.grant.GetWithGrantOption",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetWithGrantOption",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.grant.WithGrantOption",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithGrantOption",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.grant.WithGrantOption",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithGrantOption",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.grant.WithOn",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithOn",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.grant.WithOn",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithOn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.grant.WithPrivileges",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithPrivileges",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.grant.WithPrivileges",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithPrivileges",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.grant.WithTo",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithTo",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.grant.WithTo",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "role",
+              "Type": "Korda.Orm.SqlPrincipal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.grant.WithToPublic",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithToPublic",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.grant.WithToPublic",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithToPublic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.revoke.GetFrom",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetFrom",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.revoke.GetFrom",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.revoke.GetFromPublic",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetFromPublic",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.revoke.GetFromPublic",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetFromPublic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.revoke.GetGrantOptionFor",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetGrantOptionFor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.revoke.GetGrantOptionFor",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.revoke.GetOn",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetOn",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.revoke.GetOn",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetOn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.revoke.GetPrivileges",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.GetPrivileges",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.revoke.GetPrivileges",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetPrivileges",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlPrivilege>"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.revoke.WithFrom",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithFrom",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.revoke.WithFrom",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "role",
+              "Type": "Korda.Orm.SqlPrincipal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.revoke.WithFromPublic",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithFromPublic",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.revoke.WithFromPublic",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithFromPublic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.revoke.WithGrantOptionFor",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithGrantOptionFor",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.revoke.WithGrantOptionFor",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.revoke.WithOn",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithOn",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.revoke.WithOn",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithOn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "model.d09.revoke.WithPrivileges",
+      "FamilyId": "D09",
+      "NodeKind": "DdlCommandNode",
+      "OrderedChildRoles": [
+        "closed source declaration",
+        "selected typed operand"
+      ],
+      "BuilderTransition": "Inspect this source operand or replace it on an immutable copy.",
+      "TypeRule": "Preserve the exact operand declaration and SQL type.",
+      "NullRule": "Only an optional source operand may be cleared.",
+      "ConversionRule": "Retain the original conversion for surviving scalar operands.",
+      "ScopeRule": "The accessor requires its declared statement variant.",
+      "ResultShapeRule": "Read or replace the closed declaration operand. Rendering a completed statement uses the enclosing SQL operation and its profile guards.",
+      "SemanticConstructor": "Korda.Orm.DdlModel.WithPrivileges",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "model.d09.revoke.WithPrivileges",
+      "ValidatorIds": [
+        "ddl.model-variant",
+        "ddl.typed-operands"
+      ],
+      "ValuePolicy": "Only surviving captured operands are retained. Source instances are immutable.",
+      "Upstream": "org.jooq.impl.QOM.Revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithPrivileges",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Fixtures": [
+        "D09-PRIVILEGE-MODEL"
+      ]
+    },
+    {
+      "OperationId": "public.d09.principal.get-is-role",
+      "FamilyId": "D09",
+      "NodeKind": "SqlPrincipal",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Read whether this principal was explicitly declared as a role or user.",
+      "TypeRule": "Preserve declared types and conversion identity.",
+      "NullRule": "Optional metadata remains absent when no field witness was supplied.",
+      "ConversionRule": "Operand inspection performs no conversion.",
+      "ScopeRule": "The static declaration owns its immutable metadata.",
+      "ResultShapeRule": "Read whether this principal was explicitly declared as a role or user.",
+      "SemanticConstructor": "Korda.Orm.SqlPrincipal.get_Kind",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d09.principal.get-is-role",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Read the frozen declaration without changing SQL, capture order or a statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlPrincipal",
+          "MethodName": "get_IsRole",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#TypedDeclarationGetters"
+      ]
+    },
+    {
+      "OperationId": "public.d09.principal.get-name",
+      "FamilyId": "D09",
+      "NodeKind": "SqlPrincipal",
+      "OrderedChildRoles": [],
+      "BuilderTransition": "Return the identifier retained for a declared user or role in GRANT and REVOKE.",
+      "TypeRule": "Keep the declared type and conversion of a typed operand.",
+      "NullRule": "Preserve the presence or absence of optional declaration metadata.",
+      "ConversionRule": "Operand inspection performs no SQL or CLR conversion.",
+      "ScopeRule": "The immutable source declaration owns this operand.",
+      "ResultShapeRule": "Return the identifier retained for a declared user or role in GRANT and REVOKE.",
+      "SemanticConstructor": "Korda.Orm.SqlPrincipal.get_Name",
+      "Renderer": "none (static metadata)",
+      "AvailabilityId": "public.d09.principal.get-name",
+      "ValidatorIds": [
+        "ddl.d09.shape",
+        "ddl.d09.scope"
+      ],
+      "ValuePolicy": "Read frozen declaration metadata without adding bind occurrences or changing the statement.",
+      "Upstream": "Korda public declaration inspection; no additional jOOQ source declaration.",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlPrincipal",
+          "MethodName": "get_Name",
+          "GenericArity": 0,
+          "Parameters": [],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Fixtures": [
+        "Ddl/GetterProfileCases.cs#DeclarationGetterCases"
+      ]
+    }
+  ],
+  "Signatures": [
+    {
+      "Id": "org.jooq.DSLContext.grant.07dacb60a8c8fb89c001b8b5",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "GrantOnStep grant(Privilege privileges)",
+      "OperationId": "d09.entry.grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Grant",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.grant.7d177f0cfbb9f710ad28dd12",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "GrantOnStep grant(Privilege... privileges)",
+      "OperationId": "d09.entry.grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Grant",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.grant.99ecba3cdb4d9830b4da4e42",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "GrantOnStep grant(Collection<? extends Privilege> privileges)",
+      "OperationId": "d09.entry.grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Grant",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.revoke.72a18afa6c5b789ce0b784d9",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RevokeOnStep revoke(Privilege... privileges)",
+      "OperationId": "d09.entry.revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Revoke",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.revoke.967ce63bf7f6dc76ad0ca8bb",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RevokeOnStep revoke(Privilege privileges)",
+      "OperationId": "d09.entry.revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Revoke",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.revoke.c2a707ca4d0c12e3a449af9e",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RevokeOnStep revoke(Collection<? extends Privilege> privileges)",
+      "OperationId": "d09.entry.revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Revoke",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.revokeGrantOptionFor.265771d39f7b405692ba40f0",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RevokeOnStep revokeGrantOptionFor(Privilege privileges)",
+      "OperationId": "d09.entry.revoke-grant-option-for",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RevokeGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.revokeGrantOptionFor.82fc802f293a28bf863183d2",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RevokeOnStep revokeGrantOptionFor(Privilege... privileges)",
+      "OperationId": "d09.entry.revoke-grant-option-for",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RevokeGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.DSLContext.revokeGrantOptionFor.8636b07c4a22ac60b88539b8",
+      "DeclaringType": "org.jooq.DSLContext",
+      "File": "jOOQ/src/main/java/org/jooq/DSLContext.java",
+      "Signature": "RevokeOnStep revokeGrantOptionFor(Collection<? extends Privilege> privileges)",
+      "OperationId": "d09.entry.revoke-grant-option-for",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RevokeGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantOnStep.on.729f24d080faab68eb4121c9",
+      "DeclaringType": "org.jooq.GrantOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantOnStep.java",
+      "Signature": "GrantToStep on(Name on)",
+      "OperationId": "d09.grant-on.on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantOnStep.on.b214705f835e9aede18a0053",
+      "DeclaringType": "org.jooq.GrantOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantOnStep.java",
+      "Signature": "GrantToStep on(String on)",
+      "OperationId": "d09.grant-on.on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantOnStep.on.e992801745adc9001d559315",
+      "DeclaringType": "org.jooq.GrantOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantOnStep.java",
+      "Signature": "GrantToStep on(Table<?> on)",
+      "OperationId": "d09.grant-on.on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantToStep.to.48a104569ade0947746fad7b",
+      "DeclaringType": "org.jooq.GrantToStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantToStep.java",
+      "Signature": "GrantWithGrantOptionStep to(User to)",
+      "OperationId": "d09.grant-to.to",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "To",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "principal",
+              "Type": "Korda.Orm.SqlPrincipal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantToStep.to.99bcd8893e09985ce2c5f5c6",
+      "DeclaringType": "org.jooq.GrantToStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantToStep.java",
+      "Signature": "GrantWithGrantOptionStep to(Role to)",
+      "OperationId": "d09.grant-to.to",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "To",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "principal",
+              "Type": "Korda.Orm.SqlPrincipal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantToStep.toPublic.c403146d921c0815f7c999b8",
+      "DeclaringType": "org.jooq.GrantToStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantToStep.java",
+      "Signature": "GrantWithGrantOptionStep toPublic()",
+      "OperationId": "d09.grant-to.to-public",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "ToPublic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.GrantWithGrantOptionStep.withGrantOption.44376cdd31cdb5b1fcf686c3",
+      "DeclaringType": "org.jooq.GrantWithGrantOptionStep",
+      "File": "jOOQ/src/main/java/org/jooq/GrantWithGrantOptionStep.java",
+      "Signature": "GrantFinalStep withGrantOption()",
+      "OperationId": "d09.grant-with-grant-option.with-grant-option",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "WithGrantOption",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RevokeFromStep.from.54f843c59484985cb002dfeb",
+      "DeclaringType": "org.jooq.RevokeFromStep",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeFromStep.java",
+      "Signature": "RevokeFinalStep from(User from)",
+      "OperationId": "d09.revoke-from.from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "principal",
+              "Type": "Korda.Orm.SqlPrincipal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RevokeFromStep.from.dfd351c1859562c94fbe8dc2",
+      "DeclaringType": "org.jooq.RevokeFromStep",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeFromStep.java",
+      "Signature": "RevokeFinalStep from(Role from)",
+      "OperationId": "d09.revoke-from.from",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "From",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "principal",
+              "Type": "Korda.Orm.SqlPrincipal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RevokeFromStep.fromPublic.46792e2ead11277664234331",
+      "DeclaringType": "org.jooq.RevokeFromStep",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeFromStep.java",
+      "Signature": "RevokeFinalStep fromPublic()",
+      "OperationId": "d09.revoke-from.from-public",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "FromPublic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RevokeOnStep.on.7f182291e85b242936ef8457",
+      "DeclaringType": "org.jooq.RevokeOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeOnStep.java",
+      "Signature": "RevokeFromStep on(Name on)",
+      "OperationId": "d09.revoke-on.on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RevokeOnStep.on.8214faf5b034eb132552e4f1",
+      "DeclaringType": "org.jooq.RevokeOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeOnStep.java",
+      "Signature": "RevokeFromStep on(String on)",
+      "OperationId": "d09.revoke-on.on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.RevokeOnStep.on.d9963001abc1c4974f6bdb6e",
+      "DeclaringType": "org.jooq.RevokeOnStep",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeOnStep.java",
+      "Signature": "RevokeFromStep on(Table<?> on)",
+      "OperationId": "d09.revoke-on.on",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlOperations",
+          "MethodName": "On",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "target",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.grant.32bf2fc1f4a40d5fff4edf63",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.GrantOnStep grant(Privilege privileges)",
+      "OperationId": "d09.entry.grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Grant",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.grant.6862c2a92237d6384b91e5b5",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.GrantOnStep grant(Collection<? extends Privilege> privileges)",
+      "OperationId": "d09.entry.grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Grant",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.grant.9895103bd9497d5c76ea8a01",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.GrantOnStep grant(Privilege... privileges)",
+      "OperationId": "d09.entry.grant",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Grant",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.privilege.3fcbaab1c6dec3e0e43af2bc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Privilege privilege(String privilege)",
+      "OperationId": "d09.entry.privilege",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Privilege",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "keyword",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrivilege"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.revoke.37047321fea32434d2ef3b7f",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RevokeOnStep revoke(Collection<? extends Privilege> privileges)",
+      "OperationId": "d09.entry.revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Revoke",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.revoke.4fb3ecaaae751a4585917aef",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RevokeOnStep revoke(Privilege... privileges)",
+      "OperationId": "d09.entry.revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Revoke",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.revoke.f3df845824b571b8cb2c85fc",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RevokeOnStep revoke(Privilege privileges)",
+      "OperationId": "d09.entry.revoke",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Revoke",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.revokeGrantOptionFor.bd9ace581c8ada2b801aa0f9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RevokeOnStep revokeGrantOptionFor(Privilege... privileges)",
+      "OperationId": "d09.entry.revoke-grant-option-for",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RevokeGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.revokeGrantOptionFor.d894fa229fcbe1a0afa05ad9",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RevokeOnStep revokeGrantOptionFor(Collection<? extends Privilege> privileges)",
+      "OperationId": "d09.entry.revoke-grant-option-for",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RevokeGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.revokeGrantOptionFor.e1bbe6de0abce77adf45ee01",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "org.jooq.RevokeOnStep revokeGrantOptionFor(Privilege privileges)",
+      "OperationId": "d09.entry.revoke-grant-option-for",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "RevokeGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "privileges",
+              "Type": "Korda.Orm.SqlPrivilege[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.role.c26a5fbf9fe6f5aa3536658e",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Role role(Name name)",
+      "OperationId": "d09.entry.role",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Role",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.role.dfdb5231e23d791a247efac8",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "Role role(String name)",
+      "OperationId": "d09.entry.role",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Role",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.user.377a1a2431241ecad5e086e2",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "User user(Name name)",
+      "OperationId": "d09.entry.user",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "User",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "Korda.Orm.SqlName",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.DSL.user.b71f3609321e27516c4a0caa",
+      "DeclaringType": "org.jooq.impl.DSL",
+      "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
+      "Signature": "User user(String name)",
+      "OperationId": "d09.entry.user",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "User",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Type": "System.String",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        }
+      ],
+      "Disposition": "required-planned"
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Grant.$on.96db0a1cba9c9f9e56daf22b",
+      "DeclaringType": "org.jooq.impl.QOM.Grant",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Grant $on(Table<?> on)",
+      "OperationId": "model.d09.grant.WithOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithOn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Grant.$on.c0a6f07cefe7335fa42eee54",
+      "DeclaringType": "org.jooq.impl.QOM.Grant",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $on()",
+      "OperationId": "model.d09.grant.GetOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetOn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Grant.$privileges.02a8c69e73b5f29a98c295c1",
+      "DeclaringType": "org.jooq.impl.QOM.Grant",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Grant $privileges(Collection<? extends Privilege> privileges)",
+      "OperationId": "model.d09.grant.WithPrivileges",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithPrivileges",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Grant.$privileges.b2ba31c0067151c22d8a053c",
+      "DeclaringType": "org.jooq.impl.QOM.Grant",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Privilege> $privileges()",
+      "OperationId": "model.d09.grant.GetPrivileges",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetPrivileges",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlPrivilege>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Grant.$to.ba7eee68cd9513c08b942426",
+      "DeclaringType": "org.jooq.impl.QOM.Grant",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Grant $to(Role to)",
+      "OperationId": "model.d09.grant.WithTo",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "role",
+              "Type": "Korda.Orm.SqlPrincipal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Grant.$to.f3531960d33c8f9de606f6b8",
+      "DeclaringType": "org.jooq.impl.QOM.Grant",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Role $to()",
+      "OperationId": "model.d09.grant.GetTo",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetTo",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Grant.$toPublic.448ddc9015323cd673a14cce",
+      "DeclaringType": "org.jooq.impl.QOM.Grant",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Grant $toPublic(boolean toPublic)",
+      "OperationId": "model.d09.grant.WithToPublic",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithToPublic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Grant.$toPublic.9b942be372190fc9c582de1a",
+      "DeclaringType": "org.jooq.impl.QOM.Grant",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $toPublic()",
+      "OperationId": "model.d09.grant.GetToPublic",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetToPublic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Grant.$withGrantOption.00f6bde7d2bae1bb13ca75ab",
+      "DeclaringType": "org.jooq.impl.QOM.Grant",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Grant $withGrantOption(boolean withGrantOption)",
+      "OperationId": "model.d09.grant.WithGrantOption",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithGrantOption",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Grant.$withGrantOption.a38fbdaab09d5cd6ace78b5c",
+      "DeclaringType": "org.jooq.impl.QOM.Grant",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $withGrantOption()",
+      "OperationId": "model.d09.grant.GetWithGrantOption",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetWithGrantOption",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Grant,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Revoke.$from.bda2421dead2c0dd51ab2553",
+      "DeclaringType": "org.jooq.impl.QOM.Revoke",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Revoke $from(Role from)",
+      "OperationId": "model.d09.revoke.WithFrom",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "role",
+              "Type": "Korda.Orm.SqlPrincipal",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Revoke.$from.bf82fe7eeb005b658a8ca355",
+      "DeclaringType": "org.jooq.impl.QOM.Revoke",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Role $from()",
+      "OperationId": "model.d09.revoke.GetFrom",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetFrom",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlPrincipal"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Revoke.$fromPublic.27d85633415ce66a147144c3",
+      "DeclaringType": "org.jooq.impl.QOM.Revoke",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Revoke $fromPublic(boolean fromPublic)",
+      "OperationId": "model.d09.revoke.WithFromPublic",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithFromPublic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Revoke.$fromPublic.b2e92759ddbc0af9a60cf872",
+      "DeclaringType": "org.jooq.impl.QOM.Revoke",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $fromPublic()",
+      "OperationId": "model.d09.revoke.GetFromPublic",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetFromPublic",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Revoke.$grantOptionFor.a9c8289f4c43ec64c43248b7",
+      "DeclaringType": "org.jooq.impl.QOM.Revoke",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Revoke $grantOptionFor(boolean grantOptionFor)",
+      "OperationId": "model.d09.revoke.WithGrantOptionFor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "enabled",
+              "Type": "System.Boolean",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Revoke.$grantOptionFor.f74d55f5102b88a7f090a572",
+      "DeclaringType": "org.jooq.impl.QOM.Revoke",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "boolean $grantOptionFor()",
+      "OperationId": "model.d09.revoke.GetGrantOptionFor",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetGrantOptionFor",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Revoke,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Boolean"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Revoke.$on.6e9317fab613a490195431ed",
+      "DeclaringType": "org.jooq.impl.QOM.Revoke",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Revoke $on(Table<?> on)",
+      "OperationId": "model.d09.revoke.WithOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithOn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "table",
+              "Type": "Korda.Orm.Table",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Revoke.$on.c0a6f07cefe7335fa42eee54",
+      "DeclaringType": "org.jooq.impl.QOM.Revoke",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Table<?> $on()",
+      "OperationId": "model.d09.revoke.GetOn",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetOn",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlName"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Revoke.$privileges.211367f1075b63320093bf5c",
+      "DeclaringType": "org.jooq.impl.QOM.Revoke",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "Revoke $privileges(Collection<? extends Privilege> privileges)",
+      "OperationId": "model.d09.revoke.WithPrivileges",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "WithPrivileges",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "privileges",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    },
+    {
+      "Id": "org.jooq.impl.QOM.Revoke.$privileges.b2ba31c0067151c22d8a053c",
+      "DeclaringType": "org.jooq.impl.QOM.Revoke",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Signature": "UnmodifiableList<? extends Privilege> $privileges()",
+      "OperationId": "model.d09.revoke.GetPrivileges",
+      "CSharpMethods": [
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.DdlModel",
+          "MethodName": "GetPrivileges",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "b",
+              "Type": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlPrivilege>"
+        }
+      ],
+      "Disposition": "required-planned",
+      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+    }
+  ],
+  "SourceEntries": [
+    {
+      "Id": "public-type.GrantFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/GrantFinalStep.java",
+      "Symbol": "org.jooq.GrantFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.GrantOnStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/GrantOnStep.java",
+      "Symbol": "org.jooq.GrantOnStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.GrantToStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/GrantToStep.java",
+      "Symbol": "org.jooq.GrantToStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.GrantWithGrantOptionStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/GrantWithGrantOptionStep.java",
+      "Symbol": "org.jooq.GrantWithGrantOptionStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "GrantFinalStep"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.RevokeFinalStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeFinalStep.java",
+      "Symbol": "org.jooq.RevokeFinalStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [
+        "X02"
+      ],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.RevokeFromStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeFromStep.java",
+      "Symbol": "org.jooq.RevokeFromStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "public-type.RevokeOnStep",
+      "Kind": "public-type",
+      "File": "jOOQ/src/main/java/org/jooq/RevokeOnStep.java",
+      "Symbol": "org.jooq.RevokeOnStep",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "DeclarationKind": "INTERFACE",
+      "TypeParameters": [],
+      "SuperTypes": [],
+      "EnumConstants": [],
+      "AnnotationMembers": []
+    },
+    {
+      "Id": "qom.Grant",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Grant",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
+    },
+    {
+      "Id": "qom.Revoke",
+      "Kind": "qom",
+      "File": "jOOQ/src/main/java/org/jooq/impl/QOM.java",
+      "Symbol": "org.jooq.impl.QOM.Revoke",
+      "Disposition": "required-planned",
+      "RelatedFamilies": [],
+      "TypeParameters": [],
+      "SuperTypes": [
+        "DDLQuery"
+      ]
+    },
+    {
+      "Id": "renderer.GrantImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/GrantImpl.java",
+      "Symbol": "org.jooq.impl.GrantImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.PrivilegeImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/PrivilegeImpl.java",
+      "Symbol": "org.jooq.impl.PrivilegeImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.RevokeImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/RevokeImpl.java",
+      "Symbol": "org.jooq.impl.RevokeImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.RoleImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/RoleImpl.java",
+      "Symbol": "org.jooq.impl.RoleImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    },
+    {
+      "Id": "renderer.UserImpl",
+      "Kind": "renderer-candidate",
+      "File": "jOOQ/src/main/java/org/jooq/impl/UserImpl.java",
+      "Symbol": "org.jooq.impl.UserImpl.accept",
+      "Disposition": "required-planned",
+      "RelatedFamilies": []
+    }
+  ]
+}

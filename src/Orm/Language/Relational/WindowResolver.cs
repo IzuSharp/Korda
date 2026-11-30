@@ -65,7 +65,7 @@ internal static partial class QueryValidator
         void Inspect(SqlNode node)
         {
             // A subquery declares its own window namespace.
-            if (node is QueryNode or CteDefinitionNode) return;
+            if (node is QueryNode or NestedMultisetNode or CteDefinitionNode) return;
             if (node is OverNode over)
             {
                 var window = over.InlineWindow is { } inline ? resolver.Resolve(inline) : resolver.Resolve(over.WindowName!);

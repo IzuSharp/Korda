@@ -11,8 +11,10 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "eng/ci"))
+from modules.orm_language_servers import SERVER_SUITES
 from modules.orm import FAMILIES, NATIVE, SAMPLE_CASES, recipes, sample_profiles
 from fixtures.orm_routes import activate
+from orm_test_plan import workflow_plan
 
 
 def git(root, *args):
@@ -47,10 +49,13 @@ class OrmImpactTests(unittest.TestCase):
         for name in (
             "catalog.py",
             "impact.py",
+            "orm_test_plan.py",
             "facts.py",
             "database_plan.py",
             "worker.py",
             "modules/orm.py",
+            "modules/orm_language.py",
+            "modules/orm_language_servers.py",
             "modules/orm.json",
         ):
             shutil.copyfile(ROOT / "eng/ci" / name, cls.repo / "eng/ci" / name)
@@ -331,6 +336,239 @@ class OrmImpactTests(unittest.TestCase):
         self.assertIn("orm.precompile.coverage", actions(p))
         self.assertTrue({f"orm.precompile.{f}.native" for f in FAMILIES} <= actions(p))
 
+    def test_expansion_fixture_and_family_selection(self):
+        plan = self.plan("tests/Orm/LanguageExpansion/Templates/Program.cs")
+        self.assertEqual(plan["modules"], ["orm-language-expansion-tests"])
+        self.assertEqual(actions(plan), {"orm.language.templates"})
+        self.assertEqual(plan["module_resources"]["orm-language-expansion-tests"], [])
+        self.assertEqual(plan["resources"]["orm.language.templates"], sorted(NATIVE))
+        self.assertFalse(plan["module_packages"] or plan["packages"])
+        path = "src/Orm/Language/Catalog/operations/E01.json"
+        plan = self.plan(path, "src/Orm/Language/Extended/Scalar/Sql.E01.cs")
+        self.assertEqual({a for a in actions(plan) if a.startswith("orm.language.")},
+                         {"orm.language.api", "orm.language.scalar", "orm.language.scalar.postgres",
+                          "orm.language.scalar.mysql", "orm.language.scalar.mariadb"})
+        self.assertIn(path, plan["language_action_reasons"]["orm.language.scalar"])
+        self.no_legacy(plan)
+
+    def test_expansion_shared_row_and_series_consumers(self):
+        for path, required in [
+            ("src/Orm/Rendering/Expansion/RecursiveSeriesWriter.cs", {"tables", "nested", "lowering"}),
+            ("src/Orm/Language/Catalog/operations/N01.json", {"api", "nested", "rows", "lowering", "nested.mysql", "nested.mariadb"}),
+            ("src/Orm/Language/Catalog/operations/M02.json", {"api", "update", "insert"}),
+            ("src/Orm/Language/Catalog/operations/E07.json", {"api", "aggregates", "atoms", "operands",
+                                                                      "aggregates.postgres", "aggregates.mysql", "aggregates.mariadb"}),
+        ]:
+            with self.subTest(path=path):
+                plan = self.plan(path)
+                suites = {step.removeprefix("orm.language.") for step in actions(plan) if step.startswith("orm.language.")}
+                self.assertEqual(suites, required)
+                self.assertTrue(all(path in plan["language_action_reasons"]["orm.language." + name] for name in required))
+
+    def test_expansion_profile_only_change_routes_the_actual_operation(self):
+        path = "src/Orm/Language/Catalog/profiles/postgresql-18.json"
+        file = self.repo / path
+        profile = json.loads(file.read_text())
+        next(row for row in profile["Entries"] if row["OperationId"] == "arithmetic.add")["ReasonId"] = "fixture"
+        file.write_text(json.dumps(profile))
+        plan = self.plan(path, "src/Orm/Language/Extended/ExpansionCatalog.cs", "src/Orm/Language/Catalog/catalog.json")
+        self.assertEqual({a for a in actions(plan) if a.startswith("orm.language.")}, {"orm.language.scalar"})
+        self.assertEqual(plan["language_action_reasons"]["orm.language.scalar"], [path])
+        self.assertEqual(plan["resources"]["orm.language.scalar"], sorted(NATIVE))
+
+    def test_aggregate_profile_change_starts_only_its_database(self):
+        path = "src/Orm/Language/Catalog/profiles/mariadb-11.8.json"
+        target = self.repo / path
+        profile = json.loads(target.read_text())
+        next(row for row in profile["Entries"] if row["OperationId"] == "aggregate.corr")["ReasonId"] = "fixture"
+        target.write_text(json.dumps(profile))
+        plan = self.plan(path)
+        self.assertEqual({a for a in actions(plan) if a.startswith("orm.language.")},
+                         {"orm.language.aggregates", "orm.language.aggregates.mariadb", "orm.language.operands"})
+        self.assertEqual(set(plan["resources"]["orm.language.aggregates.mariadb"]), set(FAMILIES["mariadb"][2]))
+        self.assertEqual(plan["language_action_reasons"]["orm.language.aggregates.mariadb"], [path])
+
+    def test_values_wire_routes_only_the_selected_server(self):
+        for profile, server in (("mysql-8.4", "mysql"), ("mariadb-11.8", "mariadb"),
+                                ("postgresql-18", "postgres"), ("sqlite-3.45", None)):
+            with self.subTest(profile=profile):
+                path = f"src/Orm/Language/Catalog/profiles/{profile}.json"
+                file = self.repo / path
+                data = json.loads(file.read_text())
+                row = next(r for r in data["Entries"] if r["OperationId"] == "relation.values" and r["AvailabilityId"] == "int16")
+                row["RequiredCodecIds"] = ["fixture.checked"]
+                file.write_text(json.dumps(data))
+                plan = self.plan(path)
+                suites = {key for key in actions(plan) if key.startswith("orm.language.tables.")}
+                self.assertEqual(suites, {"orm.language.tables." + server} if server else set())
+                if server:
+                    self.assertEqual(set(plan["resources"][suites.pop()]), set(FAMILIES[server][2]))
+
+    def test_q03_changes_select_only_values_wire_consumers(self):
+        path = "src/Orm/Language/Catalog/operations/Q03.json"
+        file = self.repo / path
+        family = json.loads(file.read_text())
+        for op, expected in (("relation.values", True), ("relation.rowid", False)):
+            with self.subTest(op=op):
+                next(row for row in family["Operations"] if row["OperationId"] == op)["NullRule"] += " changed"
+                file.write_text(json.dumps(family))
+                suites = {a for a in actions(self.plan(path)) if a.startswith("orm.language.tables.")}
+                self.assertEqual(suites, {"orm.language.tables." + family for family in ("mysql", "mariadb", "postgres")} if expected else set())
+
+    def test_only_postgres_atomic_ddl_and_constraint_owners_select_their_service(self):
+        for family, operation, physical in (
+            ("D01", "d01.create-table-element-list.table-elements", True),
+            ("D08", "public.d08.comment.constraint", True),
+            ("D01", "d01.entry.truncate", False),
+        ):
+            with self.subTest(operation=operation):
+                self.setUp()
+                path = f"src/Orm/Language/Catalog/operations/{family}.json"
+                target = self.repo / path
+                document = json.loads(target.read_text())
+                row = next(row for row in document["Operations"] if row["OperationId"] == operation)
+                row["NullRule"] += " changed"
+                target.write_text(json.dumps(document))
+                self.assertEqual("orm.language.ddl.postgres" in actions(self.plan(path)), physical)
+
+    def test_only_physically_replayed_atom_declarations_select_servers(self):
+        path = "src/Orm/Language/Catalog/operations/A01.json"
+        target = self.repo / path
+        for operation, expected in [
+            ("metadata.collation.getname", set()),
+            ("atom.a01.field.position", {"atoms.mysql", "atoms.mariadb", "atoms.postgres"}),
+        ]:
+            with self.subTest(operation=operation):
+                self.setUp()
+                document = json.loads(target.read_text())
+                next(row for row in document["Operations"] if row["OperationId"] == operation)["TypeRule"] += " changed"
+                target.write_text(json.dumps(document))
+                plan = self.plan(path)
+                servers = {a.removeprefix("orm.language.") for a in actions(plan)
+                           if a.startswith("orm.language.") and a.count(".") == 3}
+                self.assertEqual(servers, expected)
+
+    def test_field_position_capability_runs_only_its_server(self):
+        path = "src/Orm/Language/Catalog/profiles/mysql-8.4.json"
+        target = self.repo / path
+        profile = json.loads(target.read_text())
+        next(row for row in profile["Entries"] if row["OperationId"] == "atom.a01.field.position")["ReasonId"] = "fixture"
+        target.write_text(json.dumps(profile))
+        plan = self.plan(path)
+        servers = {a for a in actions(plan) if a.startswith("orm.language.") and a.count(".") == 3}
+        self.assertEqual(servers, {"orm.language.atoms.mysql"})
+        self.assertEqual(set(plan["resources"]["orm.language.atoms.mysql"]), set(FAMILIES["mysql"][2]))
+
+    def test_mysql_json_value_profile_routes_prepared_fixture(self):
+        path = "src/Orm/Language/Catalog/profiles/mysql-8.4.json"
+        target = self.repo / path
+        profile = json.loads(target.read_text())
+        row = next(row for row in profile["Entries"] if row["AvailabilityId"] == "mysql.json-value.parameter-path")
+        row["ReasonId"] = "changed-path-reason"
+        target.write_text(json.dumps(profile))
+        plan = self.plan(path)
+        self.assertEqual({a for a in actions(plan) if a.startswith("orm.language.")},
+                         {"orm.language.documents", "orm.language.documents.mysql"})
+        self.assertEqual(set(plan["resources"]["orm.language.documents.mysql"]), set(FAMILIES["mysql"][2]))
+        self.assertEqual(plan["language_action_reasons"]["orm.language.documents.mysql"], [path])
+
+    def test_document_path_profile_routes_its_own_service(self):
+        for ruleset, engine in (("mysql-8.4", "mysql"), ("mariadb-11.8", "mariadb")):
+            with self.subTest(engine=engine):
+                path = f"src/Orm/Language/Catalog/profiles/{ruleset}.json"
+                target = self.repo / path
+                profile = json.loads(target.read_text())
+                row = next(r for r in profile["Entries"] if r["OperationId"] == "document.json-value" and
+                           r["AvailabilityId"] == "json-value.singular-path.scalar-json")
+                row["ValidatorIds"].append("changed-path-condition")
+                target.write_text(json.dumps(profile))
+                plan = self.plan(path)
+                group = "orm.language.documents." + engine
+                self.assertEqual({a for a in actions(plan) if a.startswith("orm.language.")}, {"orm.language.documents", group})
+                self.assertEqual(sum(group in job["groups"] for job in plan["orm_jobs"].values()), 1)
+                self.assertEqual(set(plan["resources"][group]), set(FAMILIES[engine][2]))
+
+    def test_expansion_rename_runs_both_fixtures_across_commits(self):
+        source = "tests/Orm/LanguageExpansion/Atoms/Program.cs"
+        target = "tests/Orm/LanguageExpansion/Rows/RenamedCase.cs"
+        git(self.repo, "mv", source, target)
+        self.commit(target)
+        self.commit("tests/Orm/LanguageExpansion/Rows/Program.cs")
+        plan = json.loads(self.output(self.base).stdout)
+        self.assertEqual(actions(plan), {"orm.language.atoms", "orm.language.rows", "orm.language.atoms.postgres",
+                                         "orm.language.atoms.mysql", "orm.language.atoms.mariadb"})
+        self.assertIn(source, plan["language_action_reasons"]["orm.language.atoms"])
+        self.assertIn(target, plan["language_action_reasons"]["orm.language.rows"])
+        self.no_legacy(plan)
+
+    def test_dedicated_language_fixtures_start_only_their_servers(self):
+        user = "tests/Orm/LanguageExpansion/"
+        for paths, jobs in [
+            ([user+"Ddl/server_cases.py"], {"ddl.postgres"}),
+            ([user+"Ddl/CapabilityCases.Table.cs"], {"ddl", "ddl.postgres"}),
+            (["src/Orm/Rendering/Expansion/DdlStatementRenderer.TableBlocks.cs"], {"ddl", "ddl.postgres"}),
+            ([user+"Ddl/GetterProfileCases.cs"], {"ddl"}),
+            ([user+"Documents/maria_json.py"], {"documents.mariadb"}),
+            ([user+"Scalar/ServerCases.cs", user+"Scalar/server_checks.py"],
+             {"scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
+            ([user+"Documents/Program.cs", user+"Documents/Documents.csproj"],
+             {"documents", "documents.mariadb", "documents.mysql"}),
+            (["src/Orm/Rendering/Expansion/Documents/MariaJsonAggregateWriter.cs"],
+             {"documents", "documents.mysql", "documents.mariadb", "aggregates.mariadb"}),
+            ([user+"Scalar/Program.cs", user+"Scalar/Scalar.Tests.csproj"],
+             {"scalar", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
+            ([user+"Scalar/SqliteMathCases.cs"], {"scalar"}),
+            ([user+"server_fixture.py"], set(SERVER_SUITES)),
+            ([user+"Nested/server_cases.py", user+"Nested/DistinctMultisetCases.cs"], {"nested.mysql", "nested.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Nested/MultisetDistinctLowering.cs"], {"nested", "nested.mysql", "nested.mariadb"}),
+            ([user+"Nested/LexicalCases.cs"], {"nested"}),
+
+            ([user+"Tables/server_cases.py"], {"tables.postgres", "tables.mysql", "tables.mariadb"}),
+            ([user+"Tables/NarrowValuesCases.cs", user+"Tables/narrow_values.py"],
+             {"tables", "tables.postgres", "tables.mysql", "tables.mariadb"}),
+            ([user+"Tables/verify.py"], {"tables"}),
+            (["src/Orm/Rendering/Expansion/ValuesSqlWriter.cs"],
+             {"tables", "lowering", "tables.postgres", "tables.mysql", "tables.mariadb"}),
+            ([user+"Atoms/DeclarationProfiles.cs"], {"atoms", "atoms.postgres", "atoms.mysql", "atoms.mariadb"}),
+            ([user+"Atoms/ColumnTypeCases.cs"], {"atoms"}),
+            ([user+"Aggregates/WindowStatisticCases.cs"], {"aggregates"}),
+            ([user+"Aggregates/OrderedGroupCases.cs", user+"Aggregates/checked_concat.py"], {"aggregates.mysql", "aggregates.mariadb"}),
+            ([user+"Aggregates/ProductCases.cs"], {"aggregates", "aggregates.postgres", "aggregates.mysql", "aggregates.mariadb"}),
+            (["src/Orm/Rendering/Expansion/MariaProductFrames.cs"], {"aggregates", "aggregates.mariadb"}),
+            ([user+"Documents/OrderedJsonArrayCases.cs", user+"Documents/ordered_json_arrays.py"],
+             {"documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/DocumentAggregateWriter.cs"],
+             {"documents", "documents.mysql", "documents.mariadb"}),
+            ([user+"Documents/MySqlDocumentPathCases.cs"], {"documents.mysql", "documents.mariadb"}),
+            ([user+"Documents/mysql_document_paths.py"], {"documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/MySqlJsonPacket.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/MySqlDocumentPathWriter.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            ([user+"Documents/MySqlJsonValueCases.cs", user+"Documents/mysql_json_value.py"], {"documents.mysql"}),
+            ([user+"Scalar/OffsetTimeCases.cs"], {"scalar", "scalar.postgres", "scalar.mysql", "scalar.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Scalar/ServerTranslateWriter.cs"], {"scalar", "scalar.mysql", "scalar.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Scalar/TemporalExtractWriter.cs"], {"scalar", "scalar.mysql", "scalar.mariadb", "scalar.postgres"}),
+            (["src/Orm/Rendering/Expansion/Scalar/PortableTextWriter.cs"], {"scalar"}),
+            (["src/Orm/Rendering/Expansion/Documents/MySqlJsonValueWriter.cs"], {"documents", "documents.mysql"}),
+            (["src/Orm/Rendering/Expansion/Documents/JsonFunctionWriter.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/JsonArrayQueryWriter.cs"], {"documents", "documents.mariadb"}),
+        ]:
+            with self.subTest(paths=paths):
+                plan = self.plan(*paths)
+                language = {action for action in actions(plan) if action.startswith("orm.language.")}
+                self.assertEqual(language, {"orm.language." + job for job in jobs})
+                for job in jobs:
+                    key = "orm.language." + job
+                    expected = FAMILIES[job.split(".")[1]][2] if "." in job else NATIVE
+                    self.assertEqual(set(plan["resources"][key]), set(expected))
+                    self.assertEqual(sorted(plan["language_action_reasons"][key]), sorted(paths))
+                self.no_legacy(plan)
+
+    def test_expansion_shared_verifier_runs_every_registered_suite(self):
+        plan = self.plan("tests/Orm/LanguageExpansion/verify.py")
+        self.assertEqual(actions(plan), {action for action in self.spec["orm-language-expansion-tests"]["checks"]
+                                         if action.count(".") == 2})
+        self.assertFalse(plan["module_packages"] or plan["packages"])
+
     def test_execution_leaves_and_host_only_fixtures(self):
         p = self.plan("src/Orm/Execution/Korda.Orm.Execution.csproj")
         self.assertIn("orm-execution-core", p["modules"])
@@ -376,6 +614,14 @@ class OrmImpactTests(unittest.TestCase):
             self.assertEqual(actions(p), {"orm.rawsql." + scope.lower()})
             self.assertEqual(list(p["resources"].values()), [["dotnet"]])
 
+    def test_package_test_jobs_follow_the_registered_payloads(self):
+        plan = self.plan("tests/Orm/Query/Projection.cs", "tests/Orm/Generation/Consumer.cs")
+        schedule = workflow_plan(plan | {"publication_stages": [[], [], []]})
+        self.assertEqual(schedule["build_scopes"], ["orm-package-core", "orm-package-generator"])
+        self.assertEqual(schedule["build_packages"], [])
+        self.assertEqual(plan["orm_jobs"]["orm-package-core"]["modules"], ["orm-query"])
+        self.assertEqual(plan["orm_jobs"]["orm-package-generator"]["modules"], ["orm-generator"])
+
     def test_archive_metadata_and_provider_props(self):
         for module, identity in [("core", "Korda.Orm"), ("precompile", "Korda.Orm.Precompile")]:
             key = "orm-package-" + module
@@ -385,6 +631,10 @@ class OrmImpactTests(unittest.TestCase):
             self.assertEqual(p["module_resources"], {key: ["dotnet"]})
             self.assertFalse(actions(p))
             self.assertFalse(p["modules"])
+            schedule = workflow_plan(p | {"publication_stages": [[], [], []]})
+            self.assertEqual(schedule["build_scopes"], [key])
+            self.assertEqual(schedule["build_packages"], [key])
+            self.assertEqual(schedule["resources"], {key: ["dotnet"]})
         manifest = self.repo / "packaging/orm/Korda.Orm.json"
         record = json.loads(manifest.read_text())
         record["description"] = "New description without a managed input change"

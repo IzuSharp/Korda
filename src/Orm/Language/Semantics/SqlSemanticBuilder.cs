@@ -8,6 +8,9 @@ internal static partial class SqlSemanticBuilder
 {
     internal static ParameterNode Parameter(SlotId slot, SqlTypeDescriptor type) => new(slot, type);
 
+    internal static ParameterNode Parameter<T>(Param<T> slot) => new(slot.Id, slot.Type.Descriptor)
+    { DeclaredName = slot.IsNamed ? slot.Name : null };
+
     internal static LiteralNode Literal(TypedLiteral value, SqlTypeDescriptor type) => new(value, type);
 
     internal static AliasNode Alias(SqlNode expression, string alias) => new(expression, SqlName.Segment(alias));
@@ -152,7 +155,7 @@ internal static partial class SqlSemanticBuilder
         TableNode target, ImmutableArray<AssignmentNode> assignments, ImmutableArray<SqlNode> @from,
         SqlNode? @where, bool allowAllRows, ReturningProjectionNode? returning,
         ImmutableArray<CteDefinitionNode> ctes) =>
-        new(target, assignments, @from, @where, allowAllRows, returning, ctes);
+        new(target, ImmutableArray<UpdateAssignment>.CastUp(assignments), @from, @where, allowAllRows, returning, ctes);
 }
 
 // Generated catalogue entries carry this metadata next to their strongly typed factory.
