@@ -53,13 +53,16 @@ internal static class CompilerHost
         var sites = ImmutableArray.CreateBuilder<SiteEvidence>();
         var coverage = ImmutableArray.CreateBuilder<SourceCoverage>();
         List<SiteReplacement> replacements = [];
+        var deferredInputs = new List<Diagnostic>();
         var policy = Enum.Parse<SqlPrecompilePolicy>(request.Mode);
         var matcher = new KnownMethodMatcher(catalog.Bindings, catalog.Matches);
         foreach (var (source, tree) in request.Sources.Zip(original.SyntaxTrees))
         {
             token.ThrowIfCancellationRequested();
+            var missing = FluentFrontend.MissingSymbols(schema.Compilation.GetSemanticModel(tree), token);
+            deferredInputs.AddRange(missing);
             var found = FluentFrontend.Analyze(schema.Compilation, tree, source.File.LogicalPath, source.File.Sha256,
-                policy, profiles, catalog.Bindings, catalog.Matches, token, declared?.DefaultProfiles);
+                policy, profiles, catalog.Bindings, catalog.Matches, token, declared?.DefaultProfiles, missing);
             var evidence = new List<SiteEvidence>();
             foreach (var candidate in found)
             {
@@ -119,7 +122,7 @@ internal static class CompilerHost
             using var stream = new MemoryStream(CompilationInputLoader.Read(input.File), writable: false);
             return SourceText.From(stream, Encoding.GetEncoding(input.Encoding), SourceHashAlgorithm.Sha1);
         }
-        try { bound = RewriteVerifier.Apply(schema.Compilation, replacements, DebugText); }
+        try { bound = RewriteVerifier.Apply(schema.Compilation, replacements, deferredInputs, DebugText); }
         catch (RebindException e)
         {
             var issue = e.Diagnostic;

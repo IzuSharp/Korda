@@ -10,6 +10,8 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as XML
 
+import generated_input
+import reference_inputs
 import source_edits
 
 HERE = Path(__file__).resolve().parent
@@ -138,6 +140,7 @@ def verify(root):
     def check_pdb(algorithm="sha256"):
         run("dotnet", "run", "--file", reader, "--", app / "bin/Release/net11.0/linux-x64/Consumer.pdb", source_folder, algorithm)
     check_pdb()
+    generated_input.verify(root, env)
     build_folder, build_files = generation()
     assert len(build_files) == 2 and all(path.is_file() for path in build_files)
     def modes(enabled, *options):
@@ -206,6 +209,7 @@ def verify(root):
     sdk("clean")
     assert not require_folder.exists() and not auto_folder.exists() and not build_folder.exists() and (intermediate / "KordaOrm.Build.lock").is_file()
     original.unlink()
+    reference_inputs.verify(root, env)
     source_edits.verify(app, sdk, env)
     print("Automatic compiler import, Native AOT Auto/Off/Auto and Require/Off/Require, immutable output reuse and corruption checks passed.")
 

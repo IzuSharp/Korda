@@ -17,7 +17,7 @@ internal static class FluentFrontend
     internal static ImmutableArray<FrontendSite> Analyze(CSharpCompilation compilation, SyntaxTree tree,
         string logicalPath, string sourceChecksum, SqlPrecompilePolicy policy, ImmutableArray<ProfileCandidate> profiles,
         IEnumerable<MethodBinding> bindings, Func<IMethodSymbol, MethodBinding, bool> signatureMatches, CancellationToken token,
-        ImmutableArray<string>? defaultProfiles = null)
+        ImmutableArray<string>? defaultProfiles = null, ImmutableArray<Diagnostic> missingInputs = default)
     {
         var model = compilation.GetSemanticModel(tree);
         var matcher = new KnownMethodMatcher(bindings, signatureMatches);
@@ -30,10 +30,20 @@ internal static class FluentFrontend
                 logicalPath, sourceChecksum, terminal.Syntax.Span, id, terminal.Type!, policy, terminal);
             var scope = SitePolicy.Resolve(model, terminal.Syntax, policy, profiles, token, defaultProfiles);
             site = site with { Policy = scope.Policy };
+            // The normal compiler runs third-party generators. Only defer name-binding errors
+            // already present on an exactly identified terminal, never analyze its missing input.
+            if (missingInputs.IsDefault)
+                missingInputs = MissingSymbols(model, token);
+            ImmutableArray<Diagnostic> unavailable = [.. missingInputs.Where(d => terminal.Syntax.Span.Contains(d.Location.SourceSpan))];
             if (scope.Error is { } error)
                 result.Add(Reject(site, terminal, "ORMPC006", error));
             else if (scope.Policy == SqlPrecompilePolicy.Off)
                 result.Add(new(site, null, null));
+            else if (!unavailable.IsEmpty)
+            {
+                var missing = unavailable[0];
+                result.Add(Reject(site, terminal, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan));
+            }
             else
                 result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token));
         }
@@ -63,6 +73,10 @@ internal static class FluentFrontend
         }
     }
 
+    internal static ImmutableArray<Diagnostic> MissingSymbols(SemanticModel model, CancellationToken token) =>
+        [.. model.GetDiagnostics(cancellationToken: token).Where(d => d.Severity == DiagnosticSeverity.Error &&
+            d.Id is "CS0103" or "CS0246" or "CS0234" or "CS0117" or "CS1061")];
+
     private static FrontendSite AnalyzeSite(SemanticModel model, IInvocationOperation terminal, QuerySite site,
         ImmutableArray<ProfileCandidate> profiles, KnownMethodMatcher matcher, CancellationToken token)
     {
@@ -81,50 +95,42 @@ internal static class FluentFrontend
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
         if (projection!.OperationId != "select.projection" || select.Arguments.Length != 1 ||
-            select.Arguments[0].Value is not IInvocationOperation atom)
+            select.Arguments[0].Value is not IInvocationOperation field)
             return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");
 
-        var (field, fieldError) = matcher.Match(atom.TargetMethod);
-        if (fieldError == "ORMPC002" && IsApplicationOperation(model, atom))
-            return Reject(site, atom, "ORMPC003", "An application call owns the projection expression.");
-        if (fieldError is not null)
-            return Reject(site, atom, fieldError, "The field needs one exact catalogue binding.");
-        bool isCapture = field!.OperationId == "atom.a02.value";
-        if (isCapture && !KnownInt32Descriptor(model, atom))
-            return Reject(site, atom, "ORMPC012", "The value descriptor and its capture policy must be proved.");
-        if ((!isCapture && (field.OperationId != "atom.a02.one" || atom.Arguments.Length != 0)) ||
-            terminal.Type?.SpecialType != SpecialType.System_Int32 ||
+        if (terminal.Type?.SpecialType is not (SpecialType.System_Int32 or SpecialType.System_Int64) ||
             terminal.Arguments.Length != 2 || terminal.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
-            return Reject(site, atom, "ORMPC012", "This expression has no proved scalar capture recipe.");
+            return Reject(site, terminal, "ORMPC012", "This terminal has no proved scalar result recipe.");
+        if (projection.ReplayRecipeId is null)
+            return Reject(site, select, "ORMPC012", "The catalogue is missing a projection replay recipe.");
+
+        var planner = new ScalarExpressionPlanner(model, site, matcher, token);
+        ScalarExpressionPlan? expression = null;
+        foreach (var argument in terminal.Arguments)
+        {
+            if (argument.Parameter!.Ordinal == 1)
+                planner.TerminalArgument(argument);
+            else if ((expression = planner.Build(field)) is null)
+                return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
+        }
         if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
             return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
         if (profiles.IsEmpty)
             return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
-        if (field.ReplayRecipeId is null || projection.ReplayRecipeId is null)
-            return Reject(site, terminal, "ORMPC012", "The catalogue is missing a frozen replay recipe.");
 
-        return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, atom, field, isCapture,
-            [field.ReplayRecipeId, projection.ReplayRecipeId], profiles, token), null);
+        return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, expression!, projection,
+            planner, profiles, token), null);
     }
 
-    private static bool IsApplicationOperation(SemanticModel model, IInvocationOperation operation) =>
+    internal static bool IsApplicationOperation(SemanticModel model, IInvocationOperation operation) =>
         SymbolEqualityComparer.Default.Equals(operation.TargetMethod.ContainingAssembly, model.Compilation.Assembly) ||
         operation.TargetMethod.ContainingAssembly.Name is not ("Korda.Orm.Language" or "Korda.Orm.AdvancedTypes" or
             "Korda.Orm.Types" or "Korda.Orm.Nested" or "Korda.Orm.Rendering" or "Korda.Orm.Contracts");
 
-    private static bool KnownInt32Descriptor(SemanticModel model, IInvocationOperation field)
+    private static FrontendSite Reject(QuerySite site, IOperation origin, string code, string reason,
+        Microsoft.CodeAnalysis.Text.TextSpan? diagnosticSpan = null)
     {
-        var argument = field.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 1);
-        var known = model.Compilation.SourceModule.ReferencedAssemblySymbols
-            .FirstOrDefault(a => a.Name == "Korda.Orm.Types")?.GetTypeByMetadataName("Korda.Orm.SqlTypes");
-        return field.TargetMethod.TypeArguments is [{ SpecialType: SpecialType.System_Int32 }] &&
-            argument?.Value is IPropertyReferenceOperation { Instance: null } property &&
-            property.Property.Name == "Int32" && SymbolEqualityComparer.Default.Equals(property.Property.ContainingType, known);
-    }
-
-    private static FrontendSite Reject(QuerySite site, IOperation origin, string code, string reason)
-    {
-        var span = origin.Syntax.Span;
+        var span = diagnosticSpan ?? origin.Syntax.Span;
         var position = origin.Syntax.SyntaxTree.GetLineSpan(span).Span;
         var range = new SourceRange(site.SourceLogicalPath, span.Start, span.Length,
             position.Start.Line + 1, position.Start.Character + 1, position.End.Line + 1, position.End.Character + 1);
