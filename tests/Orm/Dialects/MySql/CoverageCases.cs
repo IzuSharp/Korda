@@ -33,6 +33,21 @@ internal static class CoverageCases
             restored.Parameters.SequenceEqual(runtimePlan.Parameters) &&
             restored.Result.Columns.SequenceEqual(runtimePlan.Result.Columns), "compiled metadata and layout");
 
+        var one = Sql.Select(Sql.Literal(1).As("n"));
+        var two = Sql.Select(Sql.Literal(2).As("n"));
+        var compound = SqlRenderer.Render(one.UnionAll(one).ExceptAll(one.IntersectAll(two)), profile);
+        Check(compound.Sql == "(SELECT 1 AS `n` UNION ALL SELECT 1 AS `n`) EXCEPT ALL " +
+            "(SELECT 1 AS `n` INTERSECT ALL SELECT 2 AS `n`)" && compound.Result.Columns is [{ Alias: "n" }], compound.Sql);
+        Save("compound", compound.Sql);
+        var other = users.As("other");
+        var full = Sql.Select(id).From(users).Join(other, id.Eq(other.Column("id", SqlTypes.Int64)), JoinKind.Full);
+        try
+        {
+            _ = SqlRenderer.Render(full, profile);
+            throw new InvalidOperationException("MySQL FULL JOIN passed admission.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001") { }
+
         var rank = Sql.RowNumber().Over(Sql.Window().OrderBy(id.Asc()));
         var qualify = SqlRenderer.Render(Sql.Select(id.As("id")).From(users).Qualify(rank.Le(2L)).OrderBy(id.Asc()), profile);
         Check(qualify.Result.Columns is [{ Alias: "id" }] &&
