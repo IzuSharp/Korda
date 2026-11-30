@@ -18,6 +18,19 @@ internal static class MultisetAggregateWriter
     internal static void Write(AggregateCallNode call, ISqlWriter writer, bool mysqlWindow = false) =>
         Render(call, writer, mysqlWindow, false);
 
+    // A scalar SELECT can be evaluated for both the row payload and its guard only
+    // if cardinality is proved and its source, predicates and outputs are repeatable.
+    private static bool CanRepeatCell(SqlNode node) => node switch
+    {
+        ScalarSubqueryNode scalar => RelationalValidator.ProvesAtMostOne(scalar.Query) && CanRepeatCell(scalar.Query),
+        SelectNode { LockClause: null } or AliasNode or NullabilityNode or
+            FunctionNode { Function: FunctionId.Count or FunctionId.Min or FunctionId.Max } or
+            AggregateCallNode { Operation: AggregateId.Count or AggregateId.CountDistinct or AggregateId.Min or AggregateId.Max } =>
+                QueryExpressions.Children(node).All(CanRepeatCell),
+        TableNode or CteReferenceNode => true,
+        _ => SqlSemanticBuilder.Effects(node).CanDuplicate
+    };
+
     private static void Render(AggregateCallNode call, ISqlWriter writer, bool mysqlWindow, bool rowOnly)
     {
         var shape = SqlSemanticBuilder.RequireCollectionShape(call);
@@ -37,7 +50,7 @@ internal static class MultisetAggregateWriter
         {
             foreach (var argument in call.Arguments)
                 if (argument is NestedRowNode or NestedMultisetNode) MultisetQueryWriter.CheckStable(argument);
-                else if (!SqlSemanticBuilder.Effects(argument).CanDuplicate)
+                else if (!CanRepeatCell(argument))
                     throw Error("KORM-NESTED-004", "The MariaDB byte-budget guard requires repeatable nested cells.");
             writer.Write("CASE WHEN COUNT(*) = 0 THEN JSON_ARRAY() WHEN SUM(OCTET_LENGTH(");
             Row(); writer.Write(")) + COUNT(*) + 1 > LEAST(");
@@ -100,7 +113,7 @@ internal static class MultisetAggregateWriter
                 case "int16": case "int32": case "int64": case "text": case "float32": case "float64": Visit(); break;
                 case "boolean":
                     if (pg) { Visit(); break; }
-                    if (!SqlSemanticBuilder.Effects(value).CanDuplicate) throw Error("KORM-NESTED-004", "The Boolean discriminator requires a repeatable cell.");
+                    if (!CanRepeatCell(value)) throw Error("KORM-NESTED-004", "The Boolean discriminator requires a repeatable cell.");
                     StartJson(); writer.Write("CASE WHEN "); Visit(); writer.Write(" IS NULL THEN NULL ELSE CASE "); Visit();
                     writer.Write(" WHEN 1 THEN 'true' WHEN 0 THEN 'false' ELSE '{\"$korda_invalid_boolean\":true}' END END"); EndJson(); break;
                 case "uuid":
@@ -136,14 +149,14 @@ internal static class MultisetAggregateWriter
                     if (pg) { writer.Write("upper(encode("); Visit(); writer.Write(", 'hex'))"); }
                     else if (sqlite)
                     {
-                        if (!SqlSemanticBuilder.Effects(value).CanDuplicate) throw Error("KORM-NESTED-004", "The binary NULL guard requires a repeatable cell.");
+                        if (!CanRepeatCell(value)) throw Error("KORM-NESTED-004", "The binary NULL guard requires a repeatable cell.");
                         writer.Write("CASE WHEN "); Visit(); writer.Write(" IS NULL THEN NULL ELSE hex("); Visit(); writer.Write(") END");
                     }
                     else { writer.Write("HEX("); Visit(); writer.Write(")"); }
                     break;
                 case "json": case "pg.jsonb":
                     if (id == "pg.jsonb" && !pg) throw Error("KORM-DIALECT-001", "The cell's JSONB identity requires PostgreSQL.");
-                    if (!SqlSemanticBuilder.Effects(value).CanDuplicate) throw Error("KORM-NESTED-004", "A JSON presence discriminator requires a repeatable cell.");
+                    if (!CanRepeatCell(value)) throw Error("KORM-NESTED-004", "A JSON presence discriminator requires a repeatable cell.");
                     if (!pg) StartJson();
                     writer.Write(pg ? "jsonb_build_array(CASE WHEN " : "JSON_ARRAY(CASE WHEN "); Visit(); writer.Write(" IS NULL THEN 0 ELSE 1 END, ");
                     if (!pg) StartJson(); Visit(); if (!pg) EndJson(); writer.Write(")"); if (!pg) EndJson(); break;

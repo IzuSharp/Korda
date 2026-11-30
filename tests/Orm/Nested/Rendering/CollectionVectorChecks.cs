@@ -83,6 +83,13 @@ internal static partial class CollectionSourceChecks
         if (!uncorrelated.Sql.Contains("LIMIT 2", StringComparison.OrdinalIgnoreCase))
             throw new Exception("MariaDB lost LIMIT on an uncorrelated derived collection.");
 
+        var mayRaise = Sql.Scalar(Sql.Select(Sql.Literal(7).Cast(SqlTypes.Int64)));
+        try
+        {
+            SqlRenderer.Render(Sql.Select(Nested.Multiset(Source(mayRaise)).As("rows")).From(parents), maria);
+            throw new Exception("The MariaDB payload guard duplicated a potentially failing scalar cell.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-NESTED-004" && error.Operation == "MultisetAgg") { }
         var many = Sql.Scalar(Sql.Select(other.Column("value", SqlTypes.Int64)).From(other));
         try
         {
@@ -92,7 +99,7 @@ internal static partial class CollectionSourceChecks
         catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-006" && error.Operation == "Scalar") { }
         try
         {
-            SqlRenderer.Render(Sql.Select(Nested.Multiset(Sql.Select(Sql.Rand())).As("rows")), profile);
+            SqlRenderer.Render(Sql.Select(Nested.Multiset(Sql.Select(Sql.Rand().Nullable())).As("rows")), profile);
             throw new Exception("A volatile JSON cell reached the collection renderer.");
         }
         catch (KordaOrmException error) when (error.Code == "KORM-NESTED-004" && error.Operation == "collection.stability") { }
