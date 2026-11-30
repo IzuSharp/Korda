@@ -43,11 +43,18 @@ public static class ResultProviderCases
         var mapped = await distinct.QueryMultipleAsync<Row<long, long>, Row<long, long, long>>(session);
         Require(mapped.Item1.Single() == new Row<long, long>(17, 19));
         Require(mapped.Item2.Single() == new Row<long, long, long>(23, 29, 31));
-        await using var incomplete = await BatchPlan.Create(Select(41), Select(42)).QueryMultipleAsync(session,
+        await using var probe = connection.CreateCommand();
+        probe.CommandText = "create temporary table grid_rollback(amount bigint)";
+        await probe.ExecuteNonQueryAsync();
+        var write = SqlTemplates.DeclareMutation("insert into grid_rollback values(40)", profile, [])
+            .Bind(ParameterValues.Empty).AsCommand();
+        await using var incomplete = await BatchPlan.Create(write, Select(41), Select(42)).QueryMultipleAsync(session,
             new(TransactionMode: BatchTransactionMode.Atomic));
         Require(incomplete.ReadFirst<long>() == 41);
         await incomplete.DisposeAsync();
         Require(!incomplete.IsCompleted && connection.State == ConnectionState.Open);
+        probe.CommandText = "select count(*) from grid_rollback";
+        Require(Convert.ToInt64(await probe.ExecuteScalarAsync()) == 0);
         using var final = Select(43).QueryMultiple(session);
         Require(final.ReadSingle<long>() == 43);
         final.Complete();
