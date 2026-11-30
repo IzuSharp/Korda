@@ -113,7 +113,7 @@ internal static class FluentRenderCases
         var tid = SqlRenderer.Render(Sql.Select(Sql.Literal(new SqlTupleId(65537, 258), SqlTypes.TupleId)), pg);
         Require(tid.Sql.Contains("CAST('(65537,258)' AS pg_catalog.tid)", StringComparison.Ordinal), "Typed tuple-id literal");
         var tooMany = RenderShape.Empty.WithList(list, 65536);
-        Fails("KORM-DIALECT-001", () => SqlRenderer.Render(membership, pg, tooMany));
+        Fails("KORM-DIALECT-002", () => SqlRenderer.Render(membership, pg, tooMany));
 
         var duplicate = new RenderProfiles.Rules { AppliedRules = registeredRules, Rewrite = node => node is SelectNode { Where: { } where } select
             ? select with { Where = new JunctionNode(BooleanKind.Or, where, where) } : node };

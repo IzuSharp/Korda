@@ -92,6 +92,10 @@ public static class SqlTemplates
             throw new KordaOrmException("KORM-MODEL-001", "FromCompiled", "Invalid compiled template identity or semantic version.");
     }
 
+    internal static KordaOrmException ParameterLimit(SqlProfile profile, int count, int maximum) =>
+        new("KORM-DIALECT-002", "render.parameter-limit",
+            FormattableString.Invariant($"Parameter count {count} exceeds profile limit {maximum}.")) { Profile = profile };
+
     internal static void ValidateCommand(string sql, SqlProfile profile, ImmutableArray<ParameterOccurrence> parameters)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sql);
@@ -104,8 +108,11 @@ public static class SqlTemplates
             (profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
              profile.Settings.GetValueOrDefault("command_transport") != "mysqlconnector.text"))
             throw new KordaOrmException("KORM-DIALECT-001", "Template", "Invalid profile metadata or command transport.") { Profile = profile };
-        if (profile.Settings.TryGetValue("max_parameters", out var limit) &&
-            (!int.TryParse(limit, NumberStyles.None, CultureInfo.InvariantCulture, out int maximum) || parameters.Length > maximum))
-            throw new KordaOrmException("KORM-DIALECT-001", "Template", "The physical parameter layout exceeds the declared profile limit.") { Profile = profile };
+        if (profile.Settings.TryGetValue("max_parameters", out var limit))
+        {
+            if (!int.TryParse(limit, NumberStyles.None, CultureInfo.InvariantCulture, out int maximum))
+                throw new KordaOrmException("KORM-DIALECT-001", "Template", "Invalid profile parameter limit.") { Profile = profile };
+            if (parameters.Length > maximum) throw ParameterLimit(profile, parameters.Length, maximum);
+        }
     }
 }

@@ -47,6 +47,11 @@ def emit(root=ROOT):
                       f'        VersionOf(profile.MaximumExclusive) <= new Version({d["MaximumExclusive"].replace(".", ", ")}, 0) &&',
                       "        VersionOf(profile.MinimumVersion) < VersionOf(profile.MaximumExclusive) &&"])
         for setting, value in d["RequiredSettings"].items():
+            if name == "Sqlite" and setting == "max_parameters":
+                lines.append('        int.TryParse(profile.Settings.GetValueOrDefault("max_parameters"), '
+                             'System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, '
+                             f'out int maximum) && maximum is > 0 and <= {int(value)} &&')
+                continue
             vs = " or ".join(quote(x) for x in value) if isinstance(value, list) else quote(value)
             lines.append(f'        profile.Settings.GetValueOrDefault({quote(setting)}) is {vs} &&')
         lines[-1] = lines[-1][:-3] + ";"

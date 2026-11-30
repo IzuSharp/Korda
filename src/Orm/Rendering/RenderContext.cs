@@ -44,7 +44,7 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
     {
         if (staticOnly) throw ExpansionSelect.Unsupported(Profile, "stored-sql.parameter");
         int ordinal = parameters.Count;
-        if (ordinal >= maximumParameters) throw ExpansionSelect.Unsupported(profile, "render.parameter-limit");
+        if (ordinal >= maximumParameters) throw SqlTemplates.ParameterLimit(profile, ordinal + 1, maximumParameters);
         var name = profile.Placeholders == PlaceholderStyle.Named ? "p" + ordinal.ToString(CultureInfo.InvariantCulture) : "";
         var occurrence = new ParameterOccurrence(slot, elementIndex, ordinal, name, type) { Constraint = constraint };
         ParameterConstraintValidator.ValidateMetadata(occurrence);
