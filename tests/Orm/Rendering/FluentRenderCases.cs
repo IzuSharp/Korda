@@ -125,6 +125,14 @@ internal static class FluentRenderCases
         catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-002" &&
             e.Message == "Parameter count 4294967295 exceeds profile limit 65535.") { }
 
+        var maria = RenderProfiles.For(DatabaseFamily.MariaDb);
+        Require(SqlTypes.Decimal.Precision(65, 38).GetCastTypeName(maria) == "DECIMAL(65,38)", "MariaDB decimal upper boundary");
+        Fails("KORM-DIALECT-001", () => SqlTypes.Decimal.Precision(65, 39).GetCastTypeName(maria));
+        Fails("KORM-DIALECT-001", () => SqlTypes.Decimal.Precision(66, 1).GetDdlTypeName(maria));
+        Fails("KORM-DIALECT-001", () => SqlTypes.Decimal.Precision(65, 31).GetCastTypeName(RenderProfiles.For(DatabaseFamily.MySql)));
+        Require(SqlTypes.Uuid.GetCastTypeName(maria) == "UUID" && SqlTypes.Time.GetCastTypeName(maria) == "TIME(6)" &&
+            SqlTypes.Timestamp.GetCastTypeName(maria) == "DATETIME(6)", "MariaDB UUID and temporal cast targets");
+
         var duplicate = new RenderProfiles.Rules { AppliedRules = registeredRules, Rewrite = node => node is SelectNode { Where: { } where } select
             ? select with { Where = new JunctionNode(BooleanKind.Or, where, where) } : node };
         var doubled = SqlRenderer.Render(query, RenderProfiles.For(DatabaseFamily.PostgreSql, duplicate));
