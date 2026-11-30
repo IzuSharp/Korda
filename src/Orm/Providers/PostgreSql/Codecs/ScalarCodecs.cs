@@ -1,3 +1,4 @@
+using System.Data.Common;
 using Korda.Orm.Execution;
 using NpgsqlTypes;
 
@@ -24,8 +25,12 @@ internal sealed partial class ScalarCodecs
             "decimal", NpgsqlDbType.Numeric, ["numeric", "int8"], v => v, v => v,
             read: (reader, ordinal) => ((Npgsql.NpgsqlDataReader)reader).GetPostgresType(ordinal).InternalName == "int8"
                 ? reader.GetInt64(ordinal) : reader.GetDecimal(ordinal)));
-        Value<SqlTupleId, NpgsqlTid>("postgresql.tid", NpgsqlDbType.Tid, "tid",
-            v => new(v.BlockNumber, v.OffsetNumber), v => new(v.BlockNumber, v.OffsetNumber), "postgresql.tid.exact.v1");
+        Add<SqlTupleId, NpgsqlTid>("postgresql.tid", NpgsqlDbType.Tid, ["tid"],
+            v => new(v.BlockNumber, v.OffsetNumber), v => new(v.BlockNumber, v.OffsetNumber),
+            ["postgresql.tid.exact.v1"], read: ReadTupleId);
+        Add<SqlTupleId?, NpgsqlTid?>("postgresql.tid", NpgsqlDbType.Tid, ["tid"],
+            v => new(v!.Value.BlockNumber, v.Value.OffsetNumber), v => new(v!.Value.BlockNumber, v.Value.OffsetNumber),
+            ["postgresql.tid.exact.v1"], read: (reader, ordinal) => ReadTupleId(reader, ordinal));
         RegisterJson();
         RegisterTemporal();
         RegisterArrays();
@@ -33,10 +38,19 @@ internal sealed partial class ScalarCodecs
         return builder.Build();
     }
 
-    private void Add<T, TStore>(string id, NpgsqlDbType store, string[] wires, Func<T, TStore> encode, Func<TStore, T> decode,
-        string[]? aliases = null, SqlTypeId? element = null)
+    // NpgsqlDataReader.GetBytes with no destination returns the original field length
+    // without consuming its payload. The pinned NpgsqlTid reader owns network-order decoding.
+    internal static NpgsqlTid ReadTupleId(DbDataReader reader, int ordinal)
     {
-        var codec = new PgCodec<T, TStore>(id, store, wires, encode, decode, element);
+        if (reader.GetBytes(ordinal, 0, null, 0, 0) != 6)
+            throw new FormatException("Expected a six-byte PostgreSQL tid.");
+        return reader.GetFieldValue<NpgsqlTid>(ordinal);
+    }
+
+    private void Add<T, TStore>(string id, NpgsqlDbType store, string[] wires, Func<T, TStore> encode, Func<TStore, T> decode,
+        string[]? aliases = null, SqlTypeId? element = null, Func<DbDataReader, int, TStore>? read = null)
+    {
+        var codec = new PgCodec<T, TStore>(id, store, wires, encode, decode, element, read);
         builder.AddWrite<T>(new(id), codec).AddRead<T>(new(id), null, codec);
         foreach (var alias in aliases ?? []) builder.AddRead<T>(new(id), alias, codec);
     }

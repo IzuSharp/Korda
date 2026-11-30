@@ -78,17 +78,22 @@ public sealed class PostgreSqlServices : ProviderServices
     public override Func<DbDataReader, int, T> BindRawReader<T>(DbDataReader reader, int ordinal, RowMember member)
     {
         if (reader is not NpgsqlDataReader pg || member.ClrType != typeof(T)) throw ProviderCodecCatalog.MissingRead();
-        SqlTypeDescriptor type;
-        try { type = Sql.GetDataType<T>().Descriptor; }
-        catch (KordaOrmException) { throw ProviderCodecCatalog.MissingRead(); }
-        type = type with { Nullability = member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull };
         var wire = pg.GetPostgresType(ordinal);
+        SqlTypeDescriptor type;
+        if (wire.Namespace == "pg_catalog" && wire.InternalName == "tid")
+            type = member.IsNullable ? SqlTypes.NullableTupleId.Descriptor : SqlTypes.TupleId.Descriptor;
+        else
+        {
+            try { type = Sql.GetDataType<T>().Descriptor; }
+            catch (KordaOrmException) { throw ProviderCodecCatalog.MissingRead(); }
+            type = type with { Nullability = member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull };
+        }
         if ((typeof(T) == typeof(DateTime) || typeof(T) == typeof(DateTime?)) &&
             wire.Namespace == "pg_catalog" && wire.InternalName == "timestamptz")
             type = type with { Id = new("timestamptz") };
         var codec = codecs.GetRead<T>(type.Id, member.ConversionId);
         codec.ValidateType(type);
-        if (codec is IPgColumnReader physical) physical.CheckWire(reader, ordinal);
+        codec.ValidateColumn(reader, ordinal, new(ordinal, reader.GetName(ordinal), type, member.ConversionId), member);
         return codec.Bind(type);
     }
     /// <inheritdoc/>
