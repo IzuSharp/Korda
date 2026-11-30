@@ -134,6 +134,9 @@ public sealed class RenderedMutationTemplate
     /// <summary>Gets the execution admission requirement of a typed statement.</summary>
     public StatementSessionRequirement SessionRequirement { get; }
 
+    /// <summary>Requires execution to observe and reject any result set from a declared DML command.</summary>
+    public bool RequiresZeroRowsets { get; }
+
     internal RenderedMutationTemplate(TemplateId id, string sql, SqlProfile profile, ImmutableArray<ParameterOccurrence> parameters)
         : this(id, sql, profile, parameters, []) { }
 
@@ -148,9 +151,11 @@ public sealed class RenderedMutationTemplate
 
     internal RenderedMutationTemplate(TemplateId id, string sql, SqlProfile profile,
         ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
-        StatementSessionRequirement sessionRequirement, ImmutableArray<string> appliedRuleIds)
+        StatementSessionRequirement sessionRequirement, ImmutableArray<string> appliedRuleIds, bool requiresZeroRowsets = false)
     {
         if (!Enum.IsDefined(sessionRequirement)) throw Diagnostics.Conflict();
+        if (requiresZeroRowsets && sessionRequirement != StatementSessionRequirement.None) throw Diagnostics.Conflict();
+        RequiresZeroRowsets = requiresZeroRowsets;
         SessionRequirement = sessionRequirement;
         ArgumentException.ThrowIfNullOrWhiteSpace(sql);
         ArgumentNullException.ThrowIfNull(profile);

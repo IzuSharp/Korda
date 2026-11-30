@@ -32,6 +32,7 @@ internal static partial class Program
     {
         if (args.SequenceEqual(["native"]))
             Require(!RuntimeFeature.IsDynamicCodeSupported, "Execution consumer must be native.");
+        CatalogChecks();
         var mapping = new ExampleMapping();
         Code("KORM-MAP-001", () => Mapping<Example>.Get());
         Parallel.For(0, 32, _ => Mapping<Example>.RegisterGenerated(mapping, new string('a', 64)));
@@ -59,6 +60,8 @@ internal static partial class Program
             Require(command.Parameters.Cast<DbParameter>().Select(p => (long)p.Value!).SequenceEqual([2L, 7L, 2L]),
                 "Repeated slot did not retain its own value.");
         }
+        LifecycleAsync(connection, services).GetAwaiter().GetResult();
+        CommandFaultsAsync(services).GetAwaiter().GetResult();
         var runtime = DapperAotExtensions.Command(connection, sql, CommandType.Text, -1, services.Commands);
         var shape = ResultShape.Flat([new(0, "Amount", SqlTypes.Int64.Descriptor)]);
         var scalar = Mapping<long>.Get().Bind(shape, services);

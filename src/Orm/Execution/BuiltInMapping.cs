@@ -7,7 +7,13 @@ internal static class BuiltInMapping<T>
     {
         if (typeof(T) == typeof(DynamicRecord))
             Instance = (CompiledMapping<T>)(object)new DynamicRecordCompiledMapping();
-        else if (typeof(T) == typeof(bool) || typeof(T) == typeof(bool?) ||
+        else if (typeof(T) == typeof(sbyte) || typeof(T) == typeof(sbyte?) ||
+                 typeof(T) == typeof(byte) || typeof(T) == typeof(byte?) ||
+                 typeof(T) == typeof(ushort) || typeof(T) == typeof(ushort?) ||
+                 typeof(T) == typeof(uint) || typeof(T) == typeof(uint?) ||
+                 typeof(T) == typeof(System.Numerics.BigInteger) || typeof(T) == typeof(System.Numerics.BigInteger?) ||
+                 typeof(T) == typeof(SqlTupleId) || typeof(T) == typeof(SqlTupleId?) ||
+                 typeof(T) == typeof(bool) || typeof(T) == typeof(bool?) ||
                  typeof(T) == typeof(short) || typeof(T) == typeof(short?) ||
                  typeof(T) == typeof(int) || typeof(T) == typeof(int?) ||
                  typeof(T) == typeof(long) || typeof(T) == typeof(long?) ||
