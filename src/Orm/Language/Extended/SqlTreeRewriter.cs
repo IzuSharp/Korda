@@ -4,7 +4,7 @@ namespace Korda.Orm;
 
 // Exhaustive typed traversal of the Contracts graph. DDL defaults, RETURNING,
 // nested queries, window offsets and MERGE conditions use the same scalar passes.
-internal class ExpansionTree
+internal class SqlTreeRewriter
 {
     // Preserve shared source occurrences when the same subtree is reached twice.
     private readonly Dictionary<SqlNode, SqlNode> rewritten = new(ReferenceEqualityComparer.Instance);
@@ -198,9 +198,11 @@ internal class ExpansionTree
         WindowNode n => RewriteWindowNode(n),
         XmlConstructionNode n => RewriteXmlConstructionNode(n),
         XmlTableNode n => RewriteXmlTableNode(n),
-        SqliteStatisticPart or ProductFold or ProductCollection or MariaProductResult or ProductGroupNumber or ProductRowFactor or SqliteProductKey => node,
-        _ => throw new KordaOrmException("KORM-MODEL-001", "Expansion", "Unrecognised SqlNode variant.")
+        _ => Unknown(node)
     };
+
+    protected virtual SqlNode Unknown(SqlNode node) =>
+        throw new KordaOrmException("KORM-MODEL-001", "Expansion", "Unrecognised SqlNode variant.");
 
     private DataChangeDeltaNode RewriteDelta(DataChangeDeltaNode node)
     {
