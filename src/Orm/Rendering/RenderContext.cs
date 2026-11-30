@@ -12,13 +12,18 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
     private readonly StringBuilder sql = new();
     private readonly ImmutableArray<ParameterOccurrence>.Builder parameters = ImmutableArray.CreateBuilder<ParameterOccurrence>();
     private readonly int maximumParameters = int.Parse(profile.Settings["max_parameters"], NumberStyles.None, CultureInfo.InvariantCulture);
+    private long occurrenceCount;
     private bool staticOnly;
     private ScopeFrame? scope;
     public SqlProfile Profile => profile;
-    internal string Sql => sql.ToString();
+    internal string Sql => occurrenceCount <= maximumParameters ? sql.ToString() :
+        throw SqlTemplates.ParameterLimit(profile, occurrenceCount, maximumParameters);
     internal ImmutableArray<ParameterOccurrence> Parameters => parameters.ToImmutable();
     internal ScopeFrame Scope => scope ?? throw ScopeFrame.Unbound();
-    public void Write(string text) => sql.Append(text);
+    public void Write(string text)
+    {
+        if (occurrenceCount <= maximumParameters) sql.Append(text);
+    }
 
     public void Visit(SqlNode node, int parentPrecedence)
     {
@@ -43,13 +48,25 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
     public string NextParameter(SlotId slot, int elementIndex, SqlTypeDescriptor type, ParameterValueConstraint constraint)
     {
         if (staticOnly) throw ExpansionSelect.Unsupported(Profile, "stored-sql.parameter");
+        if (++occurrenceCount > maximumParameters) return string.Empty;
         int ordinal = parameters.Count;
-        if (ordinal >= maximumParameters) throw SqlTemplates.ParameterLimit(profile, ordinal + 1, maximumParameters);
         var name = profile.Placeholders == PlaceholderStyle.Named ? "p" + ordinal.ToString(CultureInfo.InvariantCulture) : "";
         var occurrence = new ParameterOccurrence(slot, elementIndex, ordinal, name, type) { Constraint = constraint };
         ParameterConstraintValidator.ValidateMetadata(occurrence);
         parameters.Add(occurrence);
         return name.Length == 0 ? "$" + (ordinal + 1).ToString(CultureInfo.InvariantCulture) : "@" + name;
+    }
+
+    public void WriteListParameters(ListParameterShape list)
+    {
+        if (staticOnly) throw ExpansionSelect.Unsupported(Profile, "stored-sql.parameter");
+        if (occurrenceCount + list.Count > maximumParameters)
+        {
+            // Continue counting final occurrences without expanding an unbindable list.
+            occurrenceCount += list.Count;
+            return;
+        }
+        ScalarPredicateWriter.WriteListParameters(list, this);
     }
 
     public ListParameterShape RequireList(SlotId slot, SqlTypeDescriptor element)

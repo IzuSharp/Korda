@@ -111,6 +111,7 @@ internal static class SqlTypeSpellings
         var f = type.Facets;
         if (f.Domain is not null || f.ElementType is not null || pg && type.Id.Value is ("time" or "timestamp" or "timestamptz") && f.Precision > 6)
             return null;
+        if (type.Id.Value == "decimal" && !ValidDecimal(type, family)) return null;
         string length = baseOnly ? "" : FormattableString.Invariant($"({f.Length})");
         string precision = !baseOnly && f.Precision.HasValue ? FormattableString.Invariant($"({f.Precision})") : "";
         return type.Id.Value switch
@@ -140,9 +141,12 @@ internal static class SqlTypeSpellings
             "int8" when family == DatabaseFamily.MySql => "SIGNED",
             "uint8" or "uint16" or "uint32" when family == DatabaseFamily.MySql => "UNSIGNED",
             "text" when f.Length is null => family == DatabaseFamily.MySql ? "CHAR CHARACTER SET utf8mb4" : mysql ? "CHAR" : "TEXT",
-            "date" when family == DatabaseFamily.MySql => "DATE",
-            "time" or "timestamp" or "timestamptz" when family == DatabaseFamily.MySql && (f.Precision ?? 6) <= 6 =>
+            "uuid" when family == DatabaseFamily.MariaDb => "UUID",
+            "date" when mysql => "DATE",
+            "time" or "timestamp" when mysql && (f.Precision ?? 6) <= 6 =>
                 FormattableString.Invariant($"{(type.Id.Value == "time" ? "TIME" : "DATETIME")}({f.Precision ?? 6})"),
+            "timestamptz" when family == DatabaseFamily.MySql && (f.Precision ?? 6) <= 6 =>
+                FormattableString.Invariant($"DATETIME({f.Precision ?? 6})"),
             "json" when family == DatabaseFamily.MySql => "JSON",
             "binary" when f.Length is null => pg ? "BYTEA" : sqlite ? "BLOB" : "BINARY",
             "boolean" when pg => "BOOLEAN", "boolean" when sqlite => "INTEGER",
@@ -155,17 +159,22 @@ internal static class SqlTypeSpellings
         bool pg = family == DatabaseFamily.PostgreSql, sqlite = family == DatabaseFamily.Sqlite;
         string precision = (type.Facets.Precision ?? 38).ToString(CultureInfo.InvariantCulture);
         string scale = (type.Facets.Scale ?? (type.Facets.Precision.HasValue ? 0 : 6)).ToString(CultureInfo.InvariantCulture);
-        bool mysqlDecimalOutOfRange = family == DatabaseFamily.MySql &&
-            (type.Facets.Precision is 0 or > 65 || (type.Facets.Scale ?? 0) > 30);
         return type.Id.Value switch
         {
             "int16" => pg ? "SMALLINT" : sqlite ? "INTEGER" : "SIGNED",
             "int32" => pg || sqlite ? "INTEGER" : "SIGNED", "int64" => pg ? "BIGINT" : sqlite ? "INTEGER" : "SIGNED",
             "uint64" when !pg && !sqlite => "UNSIGNED",
             "float32" => pg || sqlite ? "REAL" : "FLOAT", "float64" => pg ? "DOUBLE PRECISION" : sqlite ? "REAL" : "DOUBLE",
-            "decimal" when mysqlDecimalOutOfRange => null,
+            "decimal" when !ValidDecimal(type, family) => null,
             "decimal" when !sqlite => pg && type.Facets.Precision is null ? "NUMERIC" : $"DECIMAL({precision},{scale})",
             _ => null
         };
     }
+
+    private static bool ValidDecimal(SqlTypeDescriptor type, DatabaseFamily family) => family switch
+    {
+        DatabaseFamily.MySql => type.Facets.Precision is not (0 or > 65) && (type.Facets.Scale ?? 0) <= 30,
+        DatabaseFamily.MariaDb => type.Facets.Precision is not (0 or > 65) && (type.Facets.Scale ?? 0) <= 38,
+        _ => true
+    };
 }

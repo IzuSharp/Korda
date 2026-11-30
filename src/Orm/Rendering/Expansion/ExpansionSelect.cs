@@ -18,7 +18,7 @@ internal static class ExpansionSelect
         new(relation, new SqlName([item.Alias]), item.Type, SqlSemanticBuilder.EffectiveConversion(item.Expression));
 
     internal static KordaOrmException Unsupported(SqlProfile profile, string reason) =>
-        new("KORM-DIALECT-001", reason, $"The selected SQL profile cannot preserve this operation: {reason}.") { Profile = profile };
+        new("KORM-DIALECT-001", reason, $"Feature '{reason}' is not supported by profile '{profile.Family}'.") { Profile = profile };
 
     internal static RelationId Relation(SqlNode node) => node switch
     {
