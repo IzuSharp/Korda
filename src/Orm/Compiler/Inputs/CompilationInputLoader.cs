@@ -24,6 +24,9 @@ internal static class CompilationInputLoader
         if (!LanguageVersionFacts.TryParse(input.LanguageVersion, out var languageVersion) ||
             !Enum.TryParse<NullableContextOptions>(input.Nullable, true, out var nullable) || !Enum.IsDefined(nullable))
             throw Invalid();
+        // The SDK task and this host run in separate processes. Honor the same Csc /codepage
+        // for BOM-less inputs; SourceText still detects a source's own BOM when present.
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         var parseOptions = new CSharpParseOptions(languageVersion, preprocessorSymbols: input.Defines);
         var trees = new List<SyntaxTree>();
         foreach (var source in sources)
