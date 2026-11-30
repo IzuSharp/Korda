@@ -149,7 +149,9 @@
   },
   "orm-schema": {
     "sources": ["src/Orm/Schema/"],
-    "tests": ["tests/Orm/Schema/"]
+    "tests": ["tests/Orm/Schema/"],
+    "run": ["bash", "tests/Orm/Schema/check.sh"],
+    "resources": ["dotnet", "native"]
   },
   "orm-execution": {
     "sources": ["src/Orm/Execution/Korda.Orm.Execution.csproj", "src/Orm/Execution/packages.lock.json", "src/Orm/Execution/packages.*.aot.lock.json"],

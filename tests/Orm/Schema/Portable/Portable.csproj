@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Collections.Immutable" Version="[9.0.0]" />
+    <PackageReference Include="System.Text.Json" Version="[11.0.0]" />
+    <Compile Include="../../../../src/Orm/Schema/Model/**/*.cs" />
+    <Compile Include="../../../../src/Orm/Schema/Format/**/*.cs" />
+    <Compile Include="../../../../src/Orm/Schema/Generation/**/*.cs" />
+    <Compile Include="../../../../src/Orm/Schema/Diagnostics/**/*.cs" />
+  </ItemGroup>
+</Project>
