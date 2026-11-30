@@ -217,7 +217,9 @@
   },
   "orm-nested": {
     "sources": ["src/Orm/Nested/"],
-    "tests": ["tests/Orm/Nested/"]
+    "tests": ["tests/Orm/Nested/"],
+    "run": ["python3", "tests/Orm/Nested/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-schema-tool": {
     "sources": ["src/Orm/SchemaTool/Korda.Orm.SchemaTool.csproj", "src/Orm/SchemaTool/packages.lock.json"],

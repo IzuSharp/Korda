@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Positive.cs" />
+    <Compile Include="$(Negative).cs" Condition="'$(Negative)' != ''" />
+    <ProjectReference Include="../../../../src/Orm/Nested/Korda.Orm.Nested.csproj" />
+  </ItemGroup>
+</Project>

@@ -4,24 +4,23 @@ using System.Collections.Immutable;
 using System.Linq;
 using System.Threading;
 using Microsoft.CodeAnalysis;
+using Korda.Orm.Generation.Compatibility;
+using static Korda.Orm.Generation.Diagnostics.OrmGeneratorDiagnostics;
 
 namespace Korda.Orm.Generation.Discovery;
 
-internal sealed record ReferencedMappings(ImmutableArray<string> Registrars, ImmutableArray<Diagnostic> Errors);
+internal sealed record ReferencedMappings(ImmutableArray<string> Registrars, ImmutableHashSet<string> Rows, ImmutableArray<Diagnostic> Errors);
 
 internal static class ReferencedMappingResolver
 {
     private const string ExecutionAssembly = "Korda.Orm.Execution";
     private const string ExecutionNamespace = "Korda.Orm.Execution.";
-    private static readonly DiagnosticDescriptor InvalidMarker = new(
-        "ORMGEN011", "Invalid compiled mapping registration", "{0}", "Korda.Orm", DiagnosticSeverity.Error, true);
-
     internal static ReferencedMappings Resolve(Compilation compilation, CancellationToken cancellation)
     {
         var assemblies = compilation.SourceModule.ReferencedAssemblySymbols.Add(compilation.Assembly);
         var execution = assemblies.FirstOrDefault(a => a.Identity.Name == ExecutionAssembly);
         if (execution is null)
-            return new([], []);
+            return new([], ImmutableHashSet<string>.Empty, []);
 
         var rowAttribute = execution.GetTypeByMetadataName(ExecutionNamespace + "CompiledRowAttribute");
         var rawAttribute = execution.GetTypeByMetadataName(ExecutionNamespace + "CompiledRawBindingsAttribute");
@@ -65,7 +64,7 @@ internal static class ReferencedMappingResolver
             if (emitted.Add(selected.Registrar))
                 roots.Add(selected.Registrar);
         }
-        return new(roots.ToImmutable(), errors.ToImmutable());
+        return new(roots.ToImmutable(), candidates.Keys.Where(k => k.StartsWith("clr1;", StringComparison.Ordinal)).ToImmutableHashSet(StringComparer.Ordinal), errors.ToImmutable());
     }
 
     private static bool TryRead(AttributeData attribute, bool row, IAssemblySymbol producer,
@@ -92,7 +91,7 @@ internal static class ReferencedMappingResolver
         {
             if (arguments[0].Value is not INamedTypeSymbol result || !Closed(result))
                 return false;
-            key = result.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " in " + result.ContainingAssembly.Identity;
+            key = PortableTypeIdentity.FromSymbol(result);
         }
         else
             key = "Raw bindings " + identity;

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true'">packages.linux-x64.aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../../src/Orm/Types/Korda.Orm.Types.csproj" />
+    <ProjectReference Include="../../../../../src/Orm/Schema/Korda.Orm.SchemaModel.csproj" />
+    <Compile Include="$(GeneratedSchemaDirectory)/*.g.cs" />
+  </ItemGroup>
+</Project>
