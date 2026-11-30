@@ -119,6 +119,7 @@ static void Fail(string code, Action action)
 {
     try { action(); }
     catch (KordaOrmException e) when (e.Code == code) { return; }
+    catch (InvalidOperationException e) when (Equals(e.Data["KordaCode"], code)) { return; }
     throw new Exception("Expected " + code);
 }
 static void Require(bool condition)
