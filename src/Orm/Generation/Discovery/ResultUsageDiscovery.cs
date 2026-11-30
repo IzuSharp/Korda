@@ -113,7 +113,7 @@ internal static class ResultUsageDiscovery
             : new(analysis.Plan, null, analysis.Error, requested);
     }
 
-    private static bool IsBuiltInRow(INamedTypeSymbol row) => row.Name == "Row" && row.Arity is >= 1 and <= 22
+    internal static bool IsBuiltInRow(INamedTypeSymbol row) => row.Name == "Row" && row.Arity is >= 1 and <= 22
         && row.ContainingType is null && row.ContainingNamespace.ToDisplayString() == "Korda.Orm"
         && row.ContainingAssembly.Name == "Korda.Orm.Contracts";
 

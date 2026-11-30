@@ -29,6 +29,8 @@ internal sealed class MappingServices : ProviderServices
         Delegate read;
         if (typeof(T) == typeof(long)) read = (Func<DbDataReader, int, long>)((r, i) => r.GetInt64(i));
         else if (typeof(T) == typeof(long?)) read = (Func<DbDataReader, int, long?>)((r, i) => r.IsDBNull(i) ? (long?)null : r.GetInt64(i));
+        else if (typeof(T) == typeof(ReadOnlyMemory<byte>))
+            read = (Func<DbDataReader, int, ReadOnlyMemory<byte>>)((r, i) => System.Text.Encoding.UTF8.GetBytes(r.GetString(i)));
         else if (typeof(T) == typeof(short)) read = (Func<DbDataReader, int, short>)((r, i) => checked((short)r.GetInt64(i)));
         else if (typeof(T) == typeof(int)) read = (Func<DbDataReader, int, int>)((r, i) => checked((int)r.GetInt64(i)));
         else if (typeof(T) == typeof(string)) read = (Func<DbDataReader, int, string>)((r, i) => r.GetString(i));
