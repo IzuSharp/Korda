@@ -123,7 +123,9 @@ class OrmImpactTests(unittest.TestCase):
         module = "orm-nested-mapping-tests"
         for path, expected in (
             ("tests/Orm/Nested/Rendering/GeneratedReadChecks.cs", {module}),
-            ("tests/Orm/Generation/Mappings/MappingServices.cs", {module, "orm-generator"}),
+            ("tests/Orm/Generation/Mappings/MappingServices.cs", {module, "orm-generator", "orm-nested-mariadb-tests"}),
+            ("tests/Orm/Nested/Rendering/Rules.cs", {module, "orm-nested-mariadb-tests"}),
+            ("tests/Orm/Nested/MariaDb/Program.cs", {"orm-nested-mariadb-tests"}),
             ("tests/Orm/Nested/BudgetTests.cs", {"orm-nested"}),
         ):
             with self.subTest(path=path):
@@ -131,6 +133,8 @@ class OrmImpactTests(unittest.TestCase):
                 self.assertEqual(set(plan["modules"]), expected)
                 self.assertFalse(plan["module_packages"] or plan["packages"] or actions(plan))
                 self.assertFalse(plan["resources"])
+                if "orm-nested-mariadb-tests" in expected:
+                    self.assertEqual(set(plan["module_resources"]["orm-nested-mariadb-tests"]), {"dotnet", "native", "orm-mariadb-server"})
                 if module in expected:
                     self.assertEqual(set(plan["module_resources"][module]), {"dotnet", "native"})
 

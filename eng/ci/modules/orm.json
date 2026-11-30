@@ -208,6 +208,13 @@
     "run": ["python3", "tests/Orm/AdvancedTypes/verify.py"],
     "resources": ["dotnet", "native"]
   },
+  "orm-nested-mariadb-tests": {
+    "tests": ["tests/Orm/Nested/MariaDb/"],
+    "shared_inputs": ["src/Orm/Rendering/Expansion/Nested/MultisetAggregateWriter.cs", "src/Orm/Rendering/Expansion/Nested/MultisetQueryWriter.cs", "src/Orm/Nested/NestedJsonDecoder.cs", "src/Orm/Generation/Emission/NestedRowFactoryWriter.cs"],
+    "shared_tests": ["tests/Orm/Nested/Rendering/Rules.cs", "tests/Orm/Generation/Mappings/MappingServices.cs", "tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs"],
+    "run": ["python3", "tests/Orm/Nested/MariaDb/verify.py"],
+    "resources": ["dotnet", "native", "orm-mariadb-server"]
+  },
   "orm-nested-mapping-tests": {
     "tests": ["tests/Orm/Nested/Rendering/"],
     "shared_tests": ["tests/Orm/Generation/Mappings/MappingServices.cs", "tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs"],
