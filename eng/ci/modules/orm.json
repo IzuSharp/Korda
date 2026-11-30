@@ -189,12 +189,14 @@
     "sources": ["src/Orm/Execution/Batch/", "src/Orm/Execution/Batch/BatchPlan.cs", "src/Orm/Execution/Batch/BatchOptions.cs", "src/Orm/Execution/Batch/BatchResult.cs"],
     "tests": ["tests/Orm/Batch/"],
     "depends": ["orm-execution-core", "orm-types", "orm-render"],
+    "shared_tests": ["tests/Orm/Rendering/RenderProfiles.cs", "tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs"],
     "checks": ["orm.batch.contracts.native"]
   },
   "orm-multiresult": {
     "sources": ["src/Orm/Execution/MultipleResults/", "src/Orm/Execution/MultipleResults/BatchPlan.Results.cs", "src/Orm/Execution/MultipleResults/ResultReader.cs", "src/Orm/Execution/MultipleResults/ExecutionResultExtensions.cs"],
     "tests": ["tests/Orm/MultipleResults/"],
     "depends": ["orm-execution-core", "orm-batch"],
+    "shared_tests": ["tests/Orm/Batch/ProtocolServices.cs", "tests/Orm/Batch/RecordingBatchConnection.cs", "tests/Orm/Rendering/RenderProfiles.cs", "tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs"],
     "checks": ["orm.multiresult.contracts.native"]
   },
   "orm-rawsql": {
