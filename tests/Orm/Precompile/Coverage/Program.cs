@@ -39,6 +39,7 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
 PublicInventory.Verify(compilation, directory);
+ScalarBindingCases.Verify(compilation, catalog);
 var model = compilation.GetSemanticModel(tree);
 var expected = test.GetProperty("Operations").EnumerateArray().Select(e => e.GetString()!).ToHashSet();
 foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>())

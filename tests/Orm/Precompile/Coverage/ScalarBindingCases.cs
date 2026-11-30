@@ -1,0 +1,50 @@
+using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
+
+internal static class ScalarBindingCases
+{
+    private sealed record Case(string Call, string? Operation, string? Replay, params ArgumentRole[] Roles);
+
+    internal static void Verify(CSharpCompilation compilation, MethodBindingCatalog catalog)
+    {
+        const string captured = "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured";
+        const string literal = "Korda.Orm.Sql.Literal";
+        const ArgumentRole constant = ArgumentRole.StructuralConstant, value = ArgumentRole.RuntimeValue;
+        Case[] cases = [
+            new("Sql.Zero()", "atom.a02.zero", "Korda.Orm.Sql.Zero"),
+            new("Sql.Two()", "atom.a02.two", "Korda.Orm.Sql.Two"),
+            new("Sql.Literal(-3)", "atom.a02.literal", literal, constant),
+            new("Sql.Literal<int>(-3)", "atom.a02.literal", literal, constant),
+            new("Sql.Literal(type: SqlTypes.Int32, value: -3)", "atom.a02.literal", literal, ArgumentRole.SqlTypeReference, constant),
+            new("Sql.Value(i)", "atom.a02.value", captured, value),
+            new("Sql.Value<int>(i)", "atom.a02.value", captured, value),
+            new("Sql.Literal((long)i)", null, null),
+            new("Sql.Literal(i, f)", null, null),
+            new("Sql.Value(p)", null, null),
+            new("Sql.Value(SqlTypes.Int32)", null, null),
+        ];
+        var methods = cases.Select((c, index) => $"object Case{index}(int i, Field<int> f, Param<int> p) => {c.Call};");
+        var tree = CSharpSyntaxTree.ParseText("using Korda.Orm; class Scalars {\n" + string.Join("\n", methods) + "\n}");
+        var input = compilation.AddSyntaxTrees(tree);
+        var errors = input.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
+        if (errors.Length > 0) throw new Exception(string.Join("\n", errors.AsEnumerable()));
+        var model = input.GetSemanticModel(tree);
+        var declarations = tree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>();
+        foreach (var (sample, method) in cases.Zip(declarations))
+        {
+            var call = (IInvocationOperation)model.GetOperation(method.ExpressionBody!.Expression)!;
+            var row = catalog.Bindings.SingleOrDefault(b => catalog.Matches(call.TargetMethod, b));
+            if (row?.OperationId != sample.Operation || row?.ReplayRecipeId != sample.Replay)
+                throw new Exception($"Wrong binding for {sample.Call}: {row?.OperationId} / {row?.ReplayRecipeId}");
+            if (row is null) continue;
+            var roles = call.Arguments.Select(a => row.ParameterRoles[a.Parameter!.Ordinal]);
+            if (!roles.Select(r => r.Role).SequenceEqual(sample.Roles) ||
+                roles.Any(r => r.Role == constant && r.StaticDomain?.Value != "literal.int32"))
+                throw new Exception($"Wrong operand roles in C# evaluation order for {sample.Call}");
+        }
+    }
+}
