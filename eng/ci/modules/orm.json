@@ -150,7 +150,10 @@
   },
   "orm-sqlite-dialect": {
     "sources": ["src/Orm/Dialects/Sqlite/"],
-    "tests": ["tests/Orm/Dialects/Sqlite/"]
+    "tests": ["tests/Orm/Dialects/Sqlite/"],
+    "shared_tests": ["tests/Orm/LanguageExpansion/native_fixture.py", "tests/Orm/Conformance/cases/types/ORACLE-PARAM-03.json"],
+    "run": ["python3", "tests/Orm/Dialects/Sqlite/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-mysql-dialect": {
     "sources": ["src/Orm/Dialects/MySql/"],

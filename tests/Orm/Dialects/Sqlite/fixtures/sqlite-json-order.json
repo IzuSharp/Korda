@@ -1,0 +1,16 @@
+{
+  "sql": "SELECT NULLIF(json_group_array(json(JSON_ARRAY(\"u\".\"id\", \"u\".\"name\")) ORDER BY \"u\".\"id\" ASC, \"u\".\"seq\" ASC), '[]') AS \"rows\" FROM \"users\" AS \"u\"",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "rows",
+      "sqlType": "json"
+    }
+  ],
+  "rows": [
+    [
+      "[[1,\"Ada\"],[2,\"Bo\"],[3,\"Cy\"]]"
+    ]
+  ]
+}
