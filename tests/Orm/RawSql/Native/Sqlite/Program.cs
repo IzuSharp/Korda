@@ -54,6 +54,37 @@ await foreach (int number in session.StreamAsync<int>("SELECT 1 UNION ALL SELECT
 Require(session.QuerySingle<int>("SELECT 9") == 9);
 var recordArguments = new Arguments(42);
 Require(session.QuerySingle<int>("SELECT @Id", recordArguments) == 42);
+var rawText = session.Command("SELECT @v AS label", new { v = "second" });
+var rawNumber = session.Command("SELECT @v AS n", new { v = 17L });
+var (numbers, labels) = await BatchPlan.Create(rawNumber, rawText).QueryMultipleAsync<long, string>(session);
+Require(numbers.Single() == 17L && labels.Single() == "second");
+var fluent = SqlRenderer.RenderAndBind(Sql.Select(Sql.Value(23L, SqlTypes.Int64).As("n")), rawNumber.Profile).AsCommand();
+Fail("KORM-GRID-BOUNDARY", () => BatchPlan.Create(session.Command("SELECT 17"), fluent).QueryMultiple(session));
+var shape = ResultShape.Flat([new(0, "n", SqlTypes.Int64.Descriptor)]);
+var declared = SqlTemplates.Declare<long>("SELECT 31 AS n", rawNumber.Profile, [], shape).Bind(ParameterValues.Empty).AsCommand();
+var (firstDeclared, secondDeclared) = BatchPlan.Create(fluent, declared).QueryMultiple<long, long>(session);
+Require(firstDeclared.Single() == 23 && secondDeclared.Single() == 31);
+var faulty = new FailingParameter();
+try { session.Execute("CREATE TABLE should_never_exist (id INTEGER)", faulty); throw new Exception("Getter failure was lost."); }
+catch (FormatException) { Require(faulty.LaterReads == 0); }
+Require(session.QuerySingle<int>("SELECT count(*) FROM sqlite_schema WHERE name = 'should_never_exist'") == 0);
+Func<string, object?, CommandOptions?, ExecutionCommand> runtimeCommand = session.Command;
+Fail("KORM-RAW-001", () => runtimeCommand("SELECT 1", new Unregistered(), null));
+Require(session.QuerySingle<int>("SELECT @first", new { first = 7, unused = 4 }) == 7);
+Require(session.QuerySingle<string?>("SELECT @value", RawParameters.Empty.With("value", SqlTypes.NullableText, null)) == null);
+Require(session.QuerySingle<int>("SELECT @Value", new ClosedArguments<int>(9)) == 9);
+Require(session.QuerySingle<int>("SELECT @Value", new StructArguments(11)) == 11);
+var injected = "'; DROP TABLE stable; --";
+Require(session.QuerySingle<string>("SELECT @payload AS value /* @unused */", new { payload = injected }) == injected);
+session.Execute("CREATE TABLE nullable_column (value TEXT)");
+session.Execute("INSERT INTO nullable_column VALUES (NULL)");
+var dynamicRow = session.QuerySingle<DynamicRecord>("SELECT value FROM nullable_column");
+Require(dynamicRow.Cells[0] is DynamicCell<string> { Value: null } && dynamicRow.Shape.Columns[0].Alias == "value");
+Fail("KORM-MAP-002", () => session.QuerySingle<DynamicRecord>("SELECT NULL AS value"));
+Fail("KORM-MAP-002", () => session.QuerySingle<DynamicRecord>("SELECT 1 AS a, 2 AS A"));
+Fail("KORM-MAP-002", () => session.Query<Record>("SELECT 1 AS Id, 'name' AS Name, 3 AS Extra"));
+try { session.Execute("SELECT missing_column"); throw new Exception("Expected a provider exception."); }
+catch (Microsoft.Data.Sqlite.SqliteException) { Require(session.QuerySingle<int>("SELECT 21") == 21); }
 static void Fail(string code, Action action)
 {
     try { action(); }
@@ -70,4 +101,14 @@ public sealed class Counting
 {
     [DbIgnore] public int Reads { get; private set; }
     [DbColumn("age")] public int Age { get { Reads++; return 7; } }
+}
+
+public readonly record struct StructArguments(int Value);
+public sealed record ClosedArguments<T>(T Value);
+public sealed class Unregistered { }
+public sealed class FailingParameter
+{
+    [DbIgnore] public int LaterReads { get; private set; }
+    public int First => throw new FormatException();
+    public int Later { get { LaterReads++; return 7; } }
 }

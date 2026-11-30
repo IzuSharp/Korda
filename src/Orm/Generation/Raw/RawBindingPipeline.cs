@@ -70,7 +70,7 @@ internal static class RawBindingPipeline
                     !compilation.IsSymbolAccessibleWithin(member.GetMethod, compilation.Assembly)) return Invalid();
                 var attribute = member.GetAttributes().FirstOrDefault(a => Attribute(a, "DbColumnAttribute"));
                 var alias = attribute?.ConstructorArguments.FirstOrDefault().Value as string ?? member.Name;
-                var descriptor = Descriptor(member.Type);
+                var descriptor = Descriptor(member.Type, compilation.GetSpecialType(SpecialType.System_DateTime).ContainingAssembly);
                 if (descriptor == null || !Identifier(alias) || !names.Add(alias) || attribute?.NamedArguments.Length > 0) return Invalid();
                 members.Add(new(type.IsAnonymousType ? "" : PortableTypeIdentity.FromSymbol(current), member.Name, alias,
                     PortableTypeIdentity.FromSymbol(member.Type), member.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), descriptor));
@@ -89,11 +89,11 @@ internal static class RawBindingPipeline
         && name.All(c => Letter(c) || c is >= '0' and <= '9' || c == '_');
     private static bool Letter(char c) => c is >= 'A' and <= 'Z' or >= 'a' and <= 'z';
 
-    private static string? Descriptor(ITypeSymbol symbol)
+    private static string? Descriptor(ITypeSymbol symbol, IAssemblySymbol framework)
     {
         if (symbol is IArrayTypeSymbol { IsSZArray: true, ElementType.SpecialType: SpecialType.System_Byte }) return "NullableBinary";
         if (symbol is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } nullable)
-            return Descriptor(nullable.TypeArguments[0]) is { } value ? "Nullable" + value : null;
+            return Descriptor(nullable.TypeArguments[0], framework) is { } value ? "Nullable" + value : null;
         return symbol.SpecialType switch
         {
             SpecialType.System_String => "NullableText", SpecialType.System_Boolean => "Boolean",
@@ -101,7 +101,7 @@ internal static class RawBindingPipeline
             SpecialType.System_UInt64 => "UInt64", SpecialType.System_Decimal => "Decimal",
             SpecialType.System_Single => "Float32", SpecialType.System_Double => "Float64",
             SpecialType.System_DateTime => "Timestamp",
-            _ => symbol.ContainingAssembly?.Identity.PublicKeyToken.Length == 8 ? symbol.ToDisplayString() switch
+            _ => SymbolEqualityComparer.Default.Equals(symbol.ContainingAssembly, framework) ? symbol.ToDisplayString() switch
             {
                 "System.DateOnly" => "Date", "System.TimeOnly" => "Time", "System.DateTimeOffset" => "TimestampTz",
                 "System.Guid" => "Uuid", _ => null

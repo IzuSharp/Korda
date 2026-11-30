@@ -18,6 +18,8 @@ foreach (int?[] values in new int?[][] { [3, null, 5], [] })
     var argsBag = RawParameters.Empty.WithPosition(1, array.Type, SqlArray<int?>.Create(array.Element, values));
     if (session.QuerySingle<bool>("SELECT 3 = ANY($1)", argsBag) != (values.Length != 0))
         throw new InvalidDataException("Array parameter lost its shape.");
+    bool? all = session.QuerySingle<bool?>("SELECT 9 <> ALL($1)", argsBag);
+    if (all != (values.Length == 0 ? true : (bool?)null)) throw new InvalidDataException("ALL lost SQL NULL semantics.");
 }
 var document = RawParameters.Empty.With("data", AdvancedTypeCatalog.Jsonb, JsonbText.Parse("{\"n\":42}"));
 if (session.QuerySingle<int>("SELECT (@data ->> 'n')::int", document) != 42) throw new InvalidDataException();
