@@ -37,7 +37,30 @@ internal static class FluentFrontend
             else
                 result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token));
         }
+        // Candidates are visited in syntax pre-order. A nested terminal inside a value
+        // can itself be a legal query. Independent rewrites must not both own its text.
+        var enclosing = new Stack<int>();
+        for (int index = 0; index < result.Count; index++)
+        {
+            var span = result[index].Site.SourceSpan;
+            while (enclosing.TryPeek(out var previous) && !result[previous].Site.SourceSpan.Contains(span))
+                enclosing.Pop();
+            if (enclosing.TryPeek(out var parent))
+            {
+                RetainOriginal(parent);
+                RetainOriginal(index);
+            }
+            enclosing.Push(index);
+        }
         return result.ToImmutable();
+
+        void RetainOriginal(int index)
+        {
+            var candidate = result[index];
+            if (candidate.Plan is not null)
+                result[index] = Reject(candidate.Site, candidate.Site.Root, "ORMPC020",
+                    "Nested terminal spans need one verified source replacement.");
+        }
     }
 
     private static FrontendSite AnalyzeSite(SemanticModel model, IInvocationOperation terminal, QuerySite site,
@@ -52,6 +75,8 @@ internal static class FluentFrontend
         if (query is not IInvocationOperation select)
             return Reject(site, query ?? terminal, "ORMPC003", "A query origin and single-use region could not be proved.");
         var (projection, projectionError) = matcher.Match(select.TargetMethod);
+        if (projectionError == "ORMPC002" && IsApplicationOperation(model, select))
+            return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
         if (projection!.OperationId != "select.projection" || select.Arguments.Length != 1 ||
@@ -59,6 +84,8 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");
 
         var (field, fieldError) = matcher.Match(atom.TargetMethod);
+        if (fieldError == "ORMPC002" && IsApplicationOperation(model, atom))
+            return Reject(site, atom, "ORMPC003", "An application call owns the projection expression.");
         if (fieldError is not null)
             return Reject(site, atom, fieldError, "The field needs one exact catalogue binding.");
         bool isCapture = field!.OperationId == "atom.a02.value";
@@ -78,6 +105,11 @@ internal static class FluentFrontend
         return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, atom, field, isCapture,
             [field.ReplayRecipeId, projection.ReplayRecipeId], profiles, token), null);
     }
+
+    private static bool IsApplicationOperation(SemanticModel model, IInvocationOperation operation) =>
+        SymbolEqualityComparer.Default.Equals(operation.TargetMethod.ContainingAssembly, model.Compilation.Assembly) ||
+        operation.TargetMethod.ContainingAssembly.Name is not ("Korda.Orm.Language" or "Korda.Orm.AdvancedTypes" or
+            "Korda.Orm.Types" or "Korda.Orm.Nested" or "Korda.Orm.Rendering" or "Korda.Orm.Contracts");
 
     private static bool KnownInt32Descriptor(SemanticModel model, IInvocationOperation field)
     {
