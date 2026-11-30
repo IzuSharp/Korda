@@ -1,4 +1,5 @@
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Text;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
@@ -16,9 +17,14 @@ internal static class RewriteVerifier
 {
     // Rebind the entire cohort together. In particular, two generated names that collide must
     // never appear as individually successful sites in the build result.
-    internal static CSharpCompilation Apply(CSharpCompilation original, IReadOnlyList<SiteReplacement> sites)
+    internal static CSharpCompilation Apply(CSharpCompilation original, IReadOnlyList<SiteReplacement> sites,
+        IEnumerable<Diagnostic>? deferredInputs = null)
     {
         var rewritten = original;
+        var deferred = (deferredInputs ?? []).ToLookup(d => d.Location.SourceTree!);
+        var allowed = new HashSet<(SyntaxTree Tree, TextSpan Span, string Id, string Message)>();
+        foreach (var d in deferred.SelectMany(group => group))
+            allowed.Add((d.Location.SourceTree!, d.Location.SourceSpan, d.Id, d.GetMessage()));
         var checks = new List<(SyntaxTree Tree, SyntaxAnnotation Marker, Binding Before, bool CompareSymbol)>();
         var names = original.SyntaxTrees.Select(t => t.FilePath).ToHashSet(StringComparer.Ordinal);
         foreach (var group in sites.GroupBy(s => s.Original.SyntaxTree))
@@ -46,19 +52,36 @@ internal static class RewriteVerifier
                     site.GeneratedPath, System.Text.Encoding.UTF8);
                 rewritten = rewritten.AddSyntaxTrees(generated);
             }
-            var output = root.ReplaceNodes(markers.Keys, (node, withChildren) =>
+            // Track original unresolved names through edits on the same line. A new diagnostic
+            // in a replacement or helper cannot inherit the normal generator's exemption.
+            var locations = deferred[tree].ToLookup(d => root.FindNode(d.Location.SourceSpan, getInnermostNodeForTie: true));
+            var pending = locations.ToDictionary(g => g.Key, _ => new SyntaxAnnotation());
+            var output = root.ReplaceNodes(markers.Keys.Cast<SyntaxNode>().Union(pending.Keys), (node, withChildren) =>
             {
-                SyntaxNode result = replacements.TryGetValue(node, out var replacement)
-                    ? replacement.WithTriviaFrom(node)
-                    : CallerInfoPreserver.Preserve(model, node, withChildren);
-                return result.WithAdditionalAnnotations(markers[node]);
+                SyntaxNode result = withChildren;
+                if (node is ExpressionSyntax expression && markers.TryGetValue(expression, out var marker))
+                    result = (replacements.TryGetValue(node, out var replacement) ? replacement.WithTriviaFrom(node)
+                        : CallerInfoPreserver.Preserve(model, expression, (ExpressionSyntax)withChildren)).WithAdditionalAnnotations(marker);
+                return pending.TryGetValue(node, out var input) ? result.WithAdditionalAnnotations(input) : result;
             });
             var changed = tree.WithRootAndOptions(SourceMapWriter.MapDocument(output, tree), tree.Options);
             rewritten = rewritten.ReplaceSyntaxTree(tree, changed);
+            foreach (var (node, marker) in pending)
+            {
+                var retained = changed.GetRoot().GetAnnotatedNodes(marker).SingleOrDefault();
+                if (retained is null || !retained.IsEquivalentTo(node)) continue;
+                foreach (var d in locations[node])
+                {
+                    var span = d.Location.SourceSpan;
+                    var mapped = new TextSpan(retained.SpanStart + span.Start - node.SpanStart, span.Length);
+                    allowed.Add((changed, mapped, d.Id, d.GetMessage()));
+                }
+            }
             foreach (var (node, marker) in markers)
                 checks.Add((changed, marker, before[node], !replacements.ContainsKey(node)));
         }
-        var error = rewritten.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error);
+        var error = rewritten.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error &&
+            !allowed.Contains((d.Location.SourceTree!, d.Location.SourceSpan, d.Id, d.GetMessage())));
         if (error is not null) throw new RebindException(error);
 
         foreach (var (tree, marker, before, compareSymbol) in checks)
