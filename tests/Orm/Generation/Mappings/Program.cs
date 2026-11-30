@@ -63,6 +63,7 @@ Require(Read(Mapping<RequiredConstructor>.Get().BindRaw(services), "SELECT 88 AS
 var box = Read(Mapping<Box<long>>.Get().BindRaw(services), "SELECT 51 AS Value");
 Require(box.Value == 51, "Explicit closed generic hint and required initializer");
 Require(Mapping<Row<long, long?>>.Get() is not null, "Closed built-in row registration");
+await MappedExecution.VerifyAsync(connection);
 Console.WriteLine("Generated DTO and closed row mappings passed under Linux Native AOT.");
 
 T Read<T>(Dapper.RowFactory<T> factory, string sql)
