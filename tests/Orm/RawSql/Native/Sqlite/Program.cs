@@ -94,6 +94,27 @@ Fail("KORM-MAP-002", () => session.QuerySingle<DynamicRecord>("SELECT 1 AS a, 2 
 Fail("KORM-MAP-002", () => session.Query<Record>("SELECT 1 AS Id, 'name' AS Name, 3 AS Extra"));
 try { session.Execute("SELECT missing_column"); throw new Exception("Expected a provider exception."); }
 catch (Microsoft.Data.Sqlite.SqliteException) { Require(session.QuerySingle<int>("SELECT 21") == 21); }
+await using (var borrowedConnection = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:;Pooling=false"))
+{
+    await borrowedConnection.OpenAsync();
+    var handle = borrowedConnection.Handle!;
+    foreach (int flag in new[] { SQLitePCL.raw.SQLITE_DBCONFIG_DQS_DML, SQLitePCL.raw.SQLITE_DBCONFIG_DQS_DDL })
+        Require(SQLitePCL.raw.sqlite3_db_config(handle, flag, 0, out _) == SQLitePCL.raw.SQLITE_OK);
+    await using var probe = borrowedConnection.CreateCommand();
+    probe.CommandText = "CREATE TABLE tx_rows (id INTEGER NOT NULL)";
+    await probe.ExecuteNonQueryAsync();
+    using var transaction = borrowedConnection.BeginTransaction();
+    await using (var borrowed = await SqliteSession.BorrowAsync(borrowedConnection, transaction))
+    {
+        Require(await borrowed.ExecuteAsync("INSERT INTO tx_rows VALUES (@id)", new { id = 42 }) == 1);
+        Require(await borrowed.QuerySingleAsync<int>("SELECT id FROM tx_rows") == 42);
+    }
+    transaction.Rollback();
+    Require(borrowedConnection.State == System.Data.ConnectionState.Open);
+    probe.CommandText = "SELECT count(*) FROM tx_rows";
+    Require((long)(await probe.ExecuteScalarAsync())! == 0);
+}
+
 static void Fail(string code, Action action)
 {
     try { action(); }
