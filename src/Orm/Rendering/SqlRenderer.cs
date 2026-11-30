@@ -98,7 +98,6 @@ public static class SqlRenderer
         var snapshot = dialect.DescribeCapabilities(profile);
         var active = profile with { Rules = new Capability(dialect, snapshot) };
         shape ??= RenderShape.Empty;
-        var lists = SemanticValidation.Lists(root, shape);
         var applied = ImmutableArray.CreateBuilder<string>();
         var before = ExpansionLowering.BeforeDialect(root, active, snapshot, applied.Add);
         var dialectOutput = dialect.Lower(before, active, rule =>
@@ -111,6 +110,7 @@ public static class SqlRenderer
         var lowered = ExpansionLowering.AfterDialect(dialectOutput, active, snapshot, applied.Add);
         var appliedRules = applied.ToImmutable();
         SemanticValidation.Validate(lowered, active);
+        var lists = SemanticValidation.Lists(lowered, shape);
         var context = new RenderContext(active, snapshot, shape);
         context.Visit(lowered, 0);
         var sql = context.Sql;
