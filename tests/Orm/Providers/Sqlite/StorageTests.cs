@@ -78,7 +78,7 @@ internal static partial class Program
             Throws("KORM-MAP-003", () => intCast(r,3));
             Throws("KORM-TYPE-005", () => services.BindReader<bool>(SqlTypes.Boolean.Descriptor)(r,5));
             Throws("KORM-MAP-002", () => services.BindReader<long>(SqlTypes.Int64.Descriptor)(r,6));
-            Throws("KORM-TYPE-005", () => services.BindReader<TimeSpan>(SqlTypes.DayToSecond.Descriptor)(r,7));
+            Throws("KORM-MAP-002", () => services.BindReader<TimeSpan>(SqlTypes.DayToSecond.Descriptor)(r,7));
             Throws("KORM-MAP-002", () => services.BindRawDynamicReader(r,3));
         }
         var castColumn = new ResultColumn(0, "amount", SqlTypes.Int16.Descriptor, "cast.int16.checked");
