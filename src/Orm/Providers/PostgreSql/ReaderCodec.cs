@@ -6,12 +6,17 @@ using NpgsqlTypes;
 
 namespace Korda.Orm.PostgreSql;
 
+internal interface IPgColumnReader
+{
+    void CheckWire(DbDataReader reader, int ordinal);
+}
+
 // Npgsql 11.0.0 (4d174200), NpgsqlParameter<T>.TypedValue and NpgsqlDataReader.GetFieldValue<T>.
 // The explicitly closed wire type is shared by ordinary and native batch commands.
 internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[] storageNames,
     Func<T, TStore> encode, Func<TStore, T> decode, SqlTypeId? element = null,
     Func<DbDataReader,int,TStore>? read = null)
-    : IProviderReadCodec<T>, IProviderWriteCodec<T>, IProviderOutputCodec<T>
+    : IPgColumnReader, IProviderReadCodec<T>, IProviderWriteCodec<T>, IProviderOutputCodec<T>
 {
     public void ValidateType(SqlTypeDescriptor type)
     {
@@ -21,6 +26,11 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
             id == "decimal" && type.Facets.Precision is < 1 or > 28 ||
             id is "timestamp" or "timestamptz" or "time" or "interval-day-second" && type.Facets.Precision is not (>= 0 and <= 6))
             throw Diagnostics.Conflict();
+    }
+    void IProviderReadCodec<T>.ValidateType(SqlTypeDescriptor type)
+    {
+        if (type.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(T))) throw ProviderCodecCatalog.MissingRead();
+        ValidateType(type);
     }
     public void ValidateValue(SqlType<T> type, T value, ParameterOccurrence occurrence)
     {
@@ -78,7 +88,7 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
         return ConvertValue(type.Descriptor, stored);
     }
     public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member) => CheckWire(reader, ordinal);
-    private void CheckWire(DbDataReader reader, int ordinal)
+    public void CheckWire(DbDataReader reader, int ordinal)
     {
         if (reader is not NpgsqlDataReader pg) throw ProviderCodecCatalog.MissingRead();
         var wire = pg.GetPostgresType(ordinal);

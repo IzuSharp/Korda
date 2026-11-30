@@ -18,6 +18,10 @@ internal static partial class Program
         await using (var reader = await cmd.ExecuteReaderAsync())
         {
             Check(await reader.ReadAsync());
+            try { services.BindRawReader<long>(reader, 0, new(0, "value", typeof(long), false)); throw new Exception("Wrong native source accepted at Raw bind"); }
+            catch (KordaOrmException error) when (error.Code == "KORM-MAP-002") { }
+            try { services.BindReader<long>(SqlTypes.NullableInt64.Descriptor); throw new Exception("Wrong closed source accepted"); }
+            catch (KordaOrmException error) when (error.Code == "KORM-MAP-002") { }
             var shortCast = services.BindReader<short>(SqlTypes.Int16.Descriptor, "cast.int16.checked");
             Check(shortCast(reader, 0) == short.MaxValue && shortCast(reader, 1) == short.MinValue);
             Check(services.BindReader<int>(SqlTypes.Int32.Descriptor, "cast.int32.checked")(reader, 2) == int.MaxValue);
