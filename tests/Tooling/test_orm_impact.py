@@ -119,6 +119,21 @@ class OrmImpactTests(unittest.TestCase):
         self.assertTrue(all(m.startswith("orm-") for m in plan["modules"] + plan["module_packages"]))
         self.assertTrue(all(a.startswith("orm.") for a in actions(plan)))
 
+    def test_nested_mapping_fixture_selects_its_native_consumer(self):
+        module = "orm-nested-mapping-tests"
+        for path, expected in (
+            ("tests/Orm/Nested/Rendering/GeneratedReadChecks.cs", {module}),
+            ("tests/Orm/Generation/Mappings/MappingServices.cs", {module, "orm-generator"}),
+            ("tests/Orm/Nested/BudgetTests.cs", {"orm-nested"}),
+        ):
+            with self.subTest(path=path):
+                plan = self.plan(path)
+                self.assertEqual(set(plan["modules"]), expected)
+                self.assertFalse(plan["module_packages"] or plan["packages"] or actions(plan))
+                self.assertFalse(plan["resources"])
+                if module in expected:
+                    self.assertEqual(set(plan["module_resources"][module]), {"dotnet", "native"})
+
     def test_docs_and_benchmark(self):
         for path in [
             "docs/orm/guide.md",

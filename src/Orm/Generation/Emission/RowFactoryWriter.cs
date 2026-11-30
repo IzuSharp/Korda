@@ -49,6 +49,12 @@ internal static class RowFactoryWriter
         }
         Line("    ]) { }");
         Line("    private static KordaOrmException ShapeError() => new(\"KORM-MAP-002\", \"Mapping\", \"The result columns do not match the compiled row.\");");
+        if (plan.Members.Any(m => m.Nested != null))
+        {
+            NestedRowFactoryWriter.Append(code, plan);
+            Line("}");
+            return code.ToString();
+        }
         Line("    private int Find(string alias, StringComparison comparison)");
         Line("    {");
         Line("        int match = -1;");

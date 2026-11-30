@@ -16,8 +16,8 @@
     <ProjectReference Include="../Dialects/Sqlite/Korda.Orm.Dialects.Sqlite.csproj" />
     <ProjectReference Include="../Dialects/MySql/Korda.Orm.Dialects.MySql.csproj" />
     <ProjectReference Include="../Dialects/MariaDb/Korda.Orm.Dialects.MariaDb.csproj" />
-    <Compile Include="../Generation/Model/RowPlan.cs;../Generation/Model/MappingIdentity.cs" Link="Generation/Model/%(Filename)%(Extension)" />
-    <Compile Include="../Generation/Emission/RowFactoryWriter.cs" Link="Generation/Emission/%(Filename)%(Extension)" />
+    <Compile Include="../Generation/Model/RowPlan.cs;../Generation/Model/NestedMemberPlan.cs;../Generation/Model/MappingIdentity.cs" Link="Generation/Model/%(Filename)%(Extension)" />
+    <Compile Include="../Generation/Emission/RowFactoryWriter.cs;../Generation/Emission/NestedRowFactoryWriter.cs" Link="Generation/Emission/%(Filename)%(Extension)" />
     <Compile Include="../Generation/Model/Schema*.cs" Link="Generation/Model/%(Filename)%(Extension)" />
     <Compile Include="../Generation/Emission/Schema*.cs" Link="Generation/Emission/%(Filename)%(Extension)" />
     <InternalsVisibleTo Include="Korda.Orm.Compiler.Model.Tests" />

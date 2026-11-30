@@ -209,6 +209,13 @@
     "run": ["python3", "tests/Orm/AdvancedTypes/verify.py"],
     "resources": ["dotnet", "native"]
   },
+  "orm-nested-mapping-tests": {
+    "tests": ["tests/Orm/Nested/Rendering/"],
+    "shared_tests": ["tests/Orm/Generation/Mappings/MappingServices.cs", "tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs"],
+    "depends": ["orm-nested", "orm-render", "orm-generator", "orm-execution-core"],
+    "run": ["python3", "tests/Orm/Nested/Rendering/verify.py"],
+    "resources": ["dotnet", "native"]
+  },
   "orm-nested": {
     "sources": ["src/Orm/Nested/"],
     "tests": ["tests/Orm/Nested/"],
