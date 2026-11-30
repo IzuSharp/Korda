@@ -70,11 +70,19 @@ public static class SqlTemplates
     /// <summary>Restores a compiled statement with its admission policy and ordered lowering diagnostics.</summary>
     public static RenderedMutationTemplate FromCompiledCommand(TemplateId id, string sql, SqlProfile profile,
         ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
-        string semanticVersion, StatementSessionRequirement sessionRequirement, ImmutableArray<string> appliedRuleIds)
+        string semanticVersion, StatementSessionRequirement sessionRequirement, ImmutableArray<string> appliedRuleIds) =>
+        FromCompiledCommand(id, sql, profile, parameters, listParameters, semanticVersion, sessionRequirement,
+            appliedRuleIds, requiresZeroRowsets: false);
+
+    /// <summary>Restores a compiled command with its declared result protocol and session admission requirement.</summary>
+    public static RenderedMutationTemplate FromCompiledCommand(TemplateId id, string sql, SqlProfile profile,
+        ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
+        string semanticVersion, StatementSessionRequirement sessionRequirement, ImmutableArray<string> appliedRuleIds,
+        bool requiresZeroRowsets)
     {
         ValidateCompiled(id, semanticVersion);
         ValidateCommand(sql, profile, parameters);
-        return new(id, sql, profile, parameters, listParameters, sessionRequirement, appliedRuleIds);
+        return new(id, sql, profile, parameters, listParameters, sessionRequirement, appliedRuleIds, requiresZeroRowsets);
     }
 
     private static void ValidateCompiled(TemplateId id, string semanticVersion)
