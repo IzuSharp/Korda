@@ -16,11 +16,12 @@ await using var session = await MySqlSession.BorrowAsync(db, family);
 var profile = family == DatabaseFamily.MySql ? MySqlProfile.Create(0) : MariaDbProfile.Create(0);
 await using (var settings = db.CreateCommand())
 {
-    settings.CommandText = "SELECT @@lower_case_table_names,@@session.group_concat_max_len";
+    settings.CommandText = "SELECT @@lower_case_table_names,@@session.group_concat_max_len,@@have_compress,@@block_encryption_mode /*M! ,@@old_passwords */";
     await using var reader = await settings.ExecuteReaderAsync();
     Check(await reader.ReadAsync(), "server observations");
     profile = family == DatabaseFamily.MySql ? MySqlProfile.Create(reader.GetInt32(0)) : MariaDbProfile.Create(reader.GetInt32(0));
-    if (family == DatabaseFamily.MariaDb) profile = profile with { Settings = profile.Settings.Add("group_concat_max_len",
+    profile = profile with { Settings = profile.Settings.Add("have_compress",reader.GetString(2)).Add("block_encryption_mode",reader.GetString(3)) };
+    if (family == DatabaseFamily.MariaDb) profile = profile with { Settings = profile.Settings.Add("old_passwords",reader.GetInt32(4).ToString(System.Globalization.CultureInfo.InvariantCulture)).Add("group_concat_max_len",
         reader.GetUInt64(1).ToString(System.Globalization.CultureInfo.InvariantCulture)) };
 }
 var services = new MySqlServices(profile,MySqlServices.DefaultCodecs(family));
@@ -34,6 +35,8 @@ await using (var wrong = new MySqlConnection(wrongClient.ConnectionString))
     await Error("KORM-EXEC-001",async () => { await using var rejected = await MySqlSession.BorrowAsync(wrong,family); });
 }
 await ScalarTests.Run(db,services);
+await AdvancedTests.RoundTrip(db,services);
+await ScalarTests.VendorBinary(session,family);
 var caps = services.GetExecutionCapabilities(db);
 Check(caps == new ProviderExecutionCapabilities(true,true,true,true,true,false), "transport capabilities");
 Check(services.GetDefaultCommandTimeout(db) == new MySqlConnectionStringBuilder(endpoint).DefaultCommandTimeout, "command timeout");

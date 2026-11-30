@@ -31,6 +31,26 @@ internal static class ScalarTests
         Reject("KORM-TYPE-005", () => readMicros(reader,2));
     }
 
+    internal static async Task VendorBinary(OrmSession session, DatabaseFamily family)
+    {
+        byte[] message = [0, 255];
+        byte[] key = [1, 2, 3];
+        var compressed = Sql.Select(Sql.VendorUncompressNullable(Sql.VendorCompress(message)).As("bytes"));
+        var empty = Sql.Select(Sql.VendorUncompressNullable(Sql.VendorCompress(Array.Empty<byte>())).As("bytes"));
+        var nil = Sql.Select(Sql.VendorCompressNullable((byte[]?)null).As("bytes"));
+        var encrypted = Sql.Select(Sql.VendorAesDecryptNullable(Sql.VendorAesEncrypt(message,key),key).As("bytes"));
+        if (!(await compressed.SingleAsync(session))!.SequenceEqual(message) ||
+            (await empty.SingleAsync(session)) is not { Length: 0 } || await nil.SingleAsync(session) != null ||
+            !(await encrypted.SingleAsync(session))!.SequenceEqual(message))
+            throw new InvalidOperationException("Vendor binary projection changed its byte sequence or NULL.");
+        if (family == DatabaseFamily.MariaDb)
+        {
+            var decoded = Sql.Select(Sql.VendorDecode(Sql.VendorEncode(message,key),key).As("bytes"));
+            if (!(await decoded.SingleAsync(session)).SequenceEqual(message))
+                throw new InvalidOperationException("MariaDB ENCODE/DECODE changed the input.");
+        }
+    }
+
     internal static void Reject(string code,Action check)
     {
         try { check(); }
