@@ -88,10 +88,7 @@ public static partial class Sql
     }
 
     private static Field<TResult> XmlSerialize<TXml,TResult>(XmlConstruction kind, Field<TXml> value, SqlType<TResult> result)
-    {
-        var node = SqlSemanticBuilder.SerializeXml(kind, value.Node, value.TypeDescriptor, result.Descriptor);
-        return new(result, node, value.Captured);
-    }
+        => XmlExpression(kind, null, null, result, [value]);
 
     private static SqlXmlAttributes XmlMembers(IField[] fields)
     {
@@ -124,8 +121,10 @@ public static partial class Sql
             RequireXml(result.Descriptor);
         if (!Enum.IsDefined(mode) || name is not null && name.Segments.Length != 1)
             throw new KordaOrmException("KORM-QUERY-004", "XML", "Invalid XML passing convention or structural name.");
-        var (nodes, _, captured) = DocumentArguments.Freeze(arguments);
-        var node = new XmlConstructionNode(kind, name, attributes?.Members ?? [], nodes, (XmlPassing)mode, result.Descriptor);
+        var (nodes, types, captured) = DocumentArguments.Freeze(arguments);
+        var node = kind is XmlConstruction.SerializeDocument or XmlConstruction.SerializeContent
+            ? SqlSemanticBuilder.SerializeXml(kind, nodes[0], types[0], result.Descriptor)
+            : new XmlConstructionNode(kind, name, attributes?.Members ?? [], nodes, (XmlPassing)mode, result.Descriptor);
         return new(result, node, attributes is null ? captured : ParameterValues.MergeCaptured(attributes.Captured, captured));
     }
 }
