@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Security.Cryptography;
 using System.Text;
 using Korda.Orm.Generation.Analysis;
 using Korda.Orm.Generation.Diagnostics;
@@ -42,9 +41,7 @@ internal static class SchemaStage
             void Reject(DiagnosticDescriptor rule, string message) =>
                 diagnostics.Add(Diagnostic.Create(rule, location, message));
 
-            byte[] bytes = File.ReadAllBytes(file.FullPath);
-            if (Convert.ToHexStringLower(SHA256.HashData(bytes)) != file.Sha256)
-                throw new InvalidDataException("ORMPC018: schema input changed after capture.");
+            byte[] bytes = CompilationInputLoader.Read(file);
             var read = SchemaSnapshotCodec.Read(bytes);
             if (read.Snapshot is not { } snapshot || !read.Diagnostics.IsEmpty)
             {
