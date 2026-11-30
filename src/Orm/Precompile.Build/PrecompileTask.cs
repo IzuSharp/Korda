@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Security.Cryptography;
 using System.Text;
 using Korda.Orm.Precompile.Protocol;
 using Microsoft.Build.Framework;
@@ -32,6 +33,8 @@ public sealed class PrecompileTask : Microsoft.Build.Utilities.Task, ICancelable
                 throw CompilerProtocol.Failure("Expected absolute paths for the private compiler and SDK host.");
             var request = CompilerProtocol.ReadRequest(RequestPath);
             ProtocolPaths.Validate(request, RequestPath, ResultPath);
+            VerifyTool(CompilerPath, request.Tool.Host);
+            VerifyTool(typeof(PrecompileTask).Assembly.Location, request.Tool.BuildTask);
             ProtocolInputs.Verify(request);
             if (File.Exists(ResultPath))
                 throw new ProtocolException("ORMPC018", "The invocation result path already exists.");
@@ -55,6 +58,20 @@ public sealed class PrecompileTask : Microsoft.Build.Utilities.Task, ICancelable
         {
             return Error("ORMPC019", $"Cannot complete the private compiler invocation ({e.GetType().Name}).");
         }
+    }
+
+    private static void VerifyTool(string path, VersionedTool tool)
+    {
+        try
+        {
+            using var stream = File.OpenRead(path);
+            if (Convert.ToHexStringLower(SHA256.HashData(stream)) == tool.Sha256) return;
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            throw new ProtocolException("ORMPC001", $"Cannot read the private {tool.Name} tool.");
+        }
+        throw new ProtocolException("ORMPC001", $"The private {tool.Name} tool differs from the captured SDK request.");
     }
 
     private async Task<int> RunHostAsync(CancellationToken token)
