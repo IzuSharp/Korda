@@ -103,11 +103,9 @@ public static partial class RawExecutionExtensions
     public static IEnumerable<T> Stream<T>(this OrmSession session, string sql, object? parameters = null, CommandOptions? options = null)
     {
         var bag = Capture(session, sql, parameters, default);
-        int claimed = 0;
-        return Enumerate();
+        return new SingleUseRawStream<T>(Enumerate);
         IEnumerable<T> Enumerate()
         {
-            if (Interlocked.Exchange(ref claimed, 1) != 0) throw new KordaOrmException("KORM-EXEC-004", "Stream", "The stream was already consumed.");
             session.Before(default);
             var state = Prepare<T>(session, sql, bag, options, false);
             session.Enter();

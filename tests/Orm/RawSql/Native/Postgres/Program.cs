@@ -1,0 +1,23 @@
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.PostgreSql;
+using Npgsql;
+
+if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
+var endpoint = Environment.GetEnvironmentVariable("KORDA_TEST_POSTGRES") ?? throw new ArgumentException("Missing fixture endpoint.");
+var builder = new NpgsqlSlimDataSourceBuilder(endpoint);
+builder.EnableArrays();
+await using var source = builder.Build();
+await using var session = await PostgreSqlSession.OpenAsync(source);
+var text = await session.QuerySingleAsync<string>("SELECT @word::text || '@age' /* @missing */", new { word = "raw" });
+if (text != "raw@age") throw new InvalidDataException();
+var array = AdvancedTypeCatalog.Array(SqlTypes.NullableInt32);
+foreach (int?[] values in new int?[][] { [3, null, 5], [] })
+{
+    var argsBag = RawParameters.Empty.WithPosition(1, array.Type, SqlArray<int?>.Create(array.Element, values));
+    if (session.QuerySingle<bool>("SELECT 3 = ANY($1)", argsBag) != (values.Length != 0))
+        throw new InvalidDataException("Array parameter lost its shape.");
+}
+var document = RawParameters.Empty.With("data", AdvancedTypeCatalog.Jsonb, JsonbText.Parse("{\"n\":42}"));
+if (session.QuerySingle<int>("SELECT (@data ->> 'n')::int", document) != 42) throw new InvalidDataException();

@@ -27,9 +27,11 @@ internal static class RawBindingPipeline
             .Where(static c => c != null).Select(static (c, _) => c!);
         context.RegisterSourceOutput(calls.Where(static c => c.Error != null), static (output, c) => output.ReportDiagnostic(c.Error!));
         var plans = calls.Where(static c => c.Plan != null).Select(static (c, _) => c.Plan!).Collect();
-        context.RegisterSourceOutput(plans, static (output, items) =>
+        var producer = context.CompilationProvider.Select(static (compilation, _) => compilation.Assembly.Identity.GetDisplayName());
+        context.RegisterSourceOutput(plans.Combine(producer), static (output, input) =>
         {
-            if (items.Length != 0) output.AddSource("KordaOrm.RawBindings.g.cs", SourceText.From(RawBinderWriter.Emit(items), Encoding.UTF8));
+            if (input.Left.Length != 0)
+                output.AddSource("KordaOrm.RawBindings.g.cs", SourceText.From(RawBinderWriter.Emit(input.Left, input.Right), Encoding.UTF8));
         });
     }
 
