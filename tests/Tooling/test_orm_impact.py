@@ -656,9 +656,17 @@ class OrmImpactTests(unittest.TestCase):
                 p = self.plan(f"tests/Orm/{root}/Native/{folder}/One.cs")
                 self.assertEqual(actions(p), {f"orm.{leaf}.{family}.native"})
                 self.profile(p, family)
+            p = self.plan(f"tests/Orm/Batch/Native/{folder}/ProviderSession.cs")
+            self.assertEqual(actions(p), {f"orm.batch.{family}.native", f"orm.multiresult.{family}.native"})
+            self.profile(p, family)
+            self.assertFalse(p["module_packages"] or p["packages"])
             parent = "MySql/" if family in {"mysql", "mariadb"} else ""
             p = self.plan(f"tests/Orm/Precompile/Native/{parent}{folder}/One.cs")
             self.assertEqual(actions(p), {f"orm.precompile.{family}.native"})
+        p = self.plan("tests/Orm/MultipleResults/ProcedureOutputCases.cs")
+        self.assertEqual(actions(p), {"orm.multiresult.contracts.native", "orm.multiresult.postgres.native",
+                                     "orm.multiresult.mysql.native", "orm.multiresult.mariadb.native"})
+        self.assertFalse(p["module_packages"] or p["packages"])
         p = self.plan("tests/Orm/Precompile/Native/MySql/Common.cs")
         self.assertEqual(actions(p), {"orm.precompile.mysql.native", "orm.precompile.mariadb.native"})
         for scope in ["Contracts", "Generator"]:

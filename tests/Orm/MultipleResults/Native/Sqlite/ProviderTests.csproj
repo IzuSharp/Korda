@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../Batch/Native/Sqlite/ProviderSession.cs" Link="ProviderSession.cs" />
+    <ProjectReference Include="../../Korda.Orm.MultipleResults.Tests.csproj" />
+    <ProjectReference Include="../../../../../src/Orm/Providers/Sqlite/Korda.Orm.Sqlite.csproj" />
+  </ItemGroup>
+</Project>
