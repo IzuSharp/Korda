@@ -20,6 +20,9 @@
     <Compile Include="../Generation/Emission/RowFactoryWriter.cs;../Generation/Emission/NestedRowFactoryWriter.cs" Link="Generation/Emission/%(Filename)%(Extension)" />
     <Compile Include="../Generation/Model/Schema*.cs" Link="Generation/Model/%(Filename)%(Extension)" />
     <Compile Include="../Generation/Emission/Schema*.cs" Link="Generation/Emission/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Catalog/method-bindings.json" LogicalName="Korda.Orm.Compiler.MethodBindings" />
+    <EmbeddedResource Include="../Language/Catalog/catalog.json" LogicalName="Korda.Orm.Compiler.SourceCatalog" />
+    <InternalsVisibleTo Include="Korda.Orm.Precompile.Coverage.Tests" />
     <Compile Include="../Generation/Analysis/SchemaMappingContextBuilder.cs;../Generation/Compatibility/PortableTypeIdentity.cs;../Generation/Diagnostics/OrmGeneratorDiagnostics.cs" Link="Generation/%(Filename)%(Extension)" />
     <InternalsVisibleTo Include="Korda.Orm.Precompile.Build.Schema.Tests" />
     <InternalsVisibleTo Include="Korda.Orm.Compiler.Model.Tests" />

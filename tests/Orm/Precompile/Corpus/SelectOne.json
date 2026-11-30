@@ -1,0 +1,16 @@
+{
+  "CaseId": "PCOV-A02-Q01-FIRST",
+  "Source": "Sql.Select(Sql.One()).First(session)",
+  "Operations": ["atom.a02.one", "select.projection", "execution.first"],
+  "Profiles": {
+    "postgres18": "SELECT 1 AS \"Value1\"",
+    "sqlite": "SELECT 1 AS \"Value1\"",
+    "mysql84": "SELECT 1 AS `Value1`",
+    "mariadb118": "SELECT 1 AS `Value1`"
+  },
+  "Result": {
+    "Alias": "Value1",
+    "SqlType": "int32",
+    "Nullability": "NonNull"
+  }
+}
