@@ -11,10 +11,16 @@ internal static class RuntimeValuePlanner
 {
     // GetOperation can point inside checked(...) or a parenthesis. Retain the full
     // source argument, including the target-typed conversion chosen for that argument.
-    internal static ExpressionSyntax SourceExpression(IArgumentOperation argument) =>
-        argument.Syntax is ArgumentSyntax source ? source.Expression :
-        argument.Value.Syntax is ExpressionSyntax expression ? expression :
-        throw new InvalidOperationException("An invocation input has no C# source expression.");
+    internal static ExpressionSyntax SourceExpression(IArgumentOperation argument)
+    {
+        if (argument.Syntax is ArgumentSyntax source) return source.Expression;
+        if (argument.Parent?.Syntax is InvocationExpressionSyntax call)
+            foreach (var item in call.ArgumentList.Arguments)
+                if (item.Expression.Span.Contains(argument.Value.Syntax.Span)) return item.Expression;
+        // An implicitly supplied receiver in a reduced extension call is outside its argument list.
+        return argument.Value.Syntax as ExpressionSyntax ??
+            throw new InvalidOperationException("An invocation input has no C# source expression.");
+    }
 
     internal static BoundOperation Describe(IInvocationOperation operation, MethodBinding binding,
         SemanticModel model, CancellationToken token)

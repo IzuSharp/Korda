@@ -28,6 +28,10 @@ const string source = """
         int Off(OrmSession session) => Sql.Select(Sql.One()).First(session);
         [SqlPrecompile(SqlPrecompilePolicy.Auto, ProfileNames = ["lite", "lite"])]
         int BadProfile(OrmSession session) => Sql.Select(Sql.One()).First(session);
+        int Captured(Func<long> read, OrmSession session) => Sql.Select(Sql.Value(checked((int)read()), SqlTypes.Int32)).First(session);
+        int Reordered(Func<int> read, Func<OrmSession> open) => QueryExecutionExtensions.First(session: open(),
+            query: Sql.Select(Sql.Value(type: SqlTypes.Int32, value: read())));
+        int Opaque(int value, SqlType<int> type, OrmSession session) => Sql.Select(Sql.Value(value, type)).First(session);
         class Foreign { public int First(OrmSession session) => 9; }
     }
     """;
@@ -49,13 +53,15 @@ MethodBinding Row(IInvocationOperation op, string id)
     return new(id, method.GetDocumentationCommentId()!, method.ContainingAssembly.Identity, method.Arity,
         ReceiverRole.None, [], id, id, id, id, id);
 }
-var rows = new[] { Row(first, "execution.first"), Row(select, "select.projection"), Row(one, "atom.a02.one") };
+var valueCall = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
+    .Select(call => model.GetOperation(call)).OfType<IInvocationOperation>().First(op => op.TargetMethod.Name == "Value");
+var rows = new[] { Row(first, "execution.first"), Row(select, "select.projection"), Row(one, "atom.a02.one"), Row(valueCall, "atom.a02.value") };
 ImmutableArray<ProfileCandidate> profiles = [new("lite", SqliteProfile.Create(), "fixture"),
     new("pg", PostgreSqlProfile.Create(), "fixture"), new("my", MySqlProfile.Create(0), "fixture"),
     new("ma", MariaDbProfile.Create(0), "fixture")];
 ImmutableArray<FrontendSite> Analyze(IEnumerable<MethodBinding> bindings, SqlPrecompilePolicy policy) =>
     FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(tree.GetText().GetChecksum().AsSpan()),
-        policy, profiles, bindings, (method, binding) => new[] { first, select, one }.Any(call =>
+        policy, profiles, bindings, (method, binding) => new[] { first, select, one, valueCall }.Any(call =>
             SymbolEqualityComparer.Default.Equals(KnownMethodMatcher.Definition(call.TargetMethod), method) &&
             method.GetDocumentationCommentId() == binding.DocumentationId), default);
 void Check(bool value, string reason)
@@ -66,7 +72,7 @@ var suite = args.SingleOrDefault() ?? "all";
 var sites = Analyze(rows, SqlPrecompilePolicy.Auto);
 if (suite is "all" or "binding")
 {
-    Check(sites.Length == 6, "Unrelated lookalike should be ignored.");
+    Check(sites.Length == 9, "Unrelated lookalike should be ignored.");
     Check(sites[0].Plan?.ProfileCandidates is [{ Name: "lite" }], "Nearest named profile subset was lost.");
     Check(sites[2].Diagnostic?.Code == "ORMPC003", "Unproved local must not produce a plan.");
     Check(sites[3].Diagnostic?.Code == "ORMPC013", "Quoted source would change observably.");
@@ -87,6 +93,16 @@ if (suite is "all" or "evaluation")
     Check(plan.EvaluationSteps is [{ Kind: EvaluationStepKind.TerminalArgument } arg,
         { Kind: EvaluationStepKind.Binding, Dependencies: [0] }] && source.Substring(arg.SourceSpan.Start, arg.SourceSpan.Length) == "session",
         "Named session argument or method-body boundary moved.");
+    var captured = sites[6].Plan!;
+    var captureInputs = captured.EvaluationGroups.Single().Inputs;
+    Check(captured.EvaluationSteps.Select(s => s.Kind).SequenceEqual([EvaluationStepKind.Value, EvaluationStepKind.Value,
+        EvaluationStepKind.Capture, EvaluationStepKind.TerminalArgument, EvaluationStepKind.Binding]), "The snapshot moved.");
+    Check(source.Substring(captureInputs[0].SourceSpan.Start, captureInputs[0].SourceSpan.Length) == "checked((int)read())",
+        "Checked conversion source was lost.");
+    Check(sites[7].Plan!.EvaluationSteps[0].Kind == EvaluationStepKind.TerminalArgument &&
+        sites[7].Plan!.EvaluationGroups.Single().Inputs.Select(i => i.ParameterOrdinal).SequenceEqual([1, 0]),
+        "Static named arguments moved across their original operation.");
+    Check(sites[8].Diagnostic?.Code == "ORMPC012", "Opaque descriptor getter must remain at runtime.");
     Check(plan.BindingBoundaries.Single().Operation.ParameterOrdinals.SequenceEqual([1, 0]), "Named argument order changed.");
 }
 if (suite is "all" or "semantics")
@@ -97,6 +113,18 @@ if (suite is "all" or "semantics")
         var actual = sites[1].Plan!.Variants.Single().Templates[profile.Name];
         Check(actual.TemplateId == expected.Id && actual.Sql == expected.Sql && actual.Parameters.SequenceEqual(expected.Parameters) &&
             actual.Result!.Columns.SequenceEqual(expected.Result.Columns) && actual.Result.Members.SequenceEqual(expected.Result.Members), "Shared renderer divergence on " + profile.Name);
+    }
+    foreach (var profile in profiles)
+    {
+        var plan = sites[6].Plan!;
+        var actual = plan.Variants.Single().Templates[profile.Name];
+        var expected = SqlRenderer.Render(Sql.Select(Sql.Value(437, SqlTypes.Int32)), profile.Profile);
+        var occurrence = actual.Parameters.Single();
+        Check(actual.Sql == expected.Sql && actual.TemplateId == expected.Id &&
+            occurrence with { Slot = expected.Parameters[0].Slot } == expected.Parameters[0] &&
+            plan.BindingBoundaries.Single().Layouts[new(0, profile.Name)].OccurrenceTokenMap is
+            [{ OccurrenceOrdinal: 0, SourceKind: TokenSourceKind.CaptureSlot, SourceId: 0, ElementIndex: -1 }],
+            "Captured SQL/parameter provenance changed on " + profile.Name);
     }
     Check(ClrIdentityBuilder.FromSymbol(first.Type!, compilation) == ClrTypeIdentity.FromRuntime(typeof(int)), "Portable Int32 identity differs.");
 }

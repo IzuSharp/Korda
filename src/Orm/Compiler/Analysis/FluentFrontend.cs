@@ -60,7 +60,10 @@ internal static class FluentFrontend
         var (field, fieldError) = matcher.Match(atom.TargetMethod);
         if (fieldError is not null)
             return Reject(site, atom, fieldError, "The field needs one exact catalogue binding.");
-        if (field!.OperationId != "atom.a02.one" || atom.Arguments.Length != 0 ||
+        bool isCapture = field!.OperationId == "atom.a02.value";
+        if (isCapture && !KnownInt32Descriptor(model, atom))
+            return Reject(site, atom, "ORMPC012", "The value descriptor and its capture policy must be proved.");
+        if ((!isCapture && (field.OperationId != "atom.a02.one" || atom.Arguments.Length != 0)) ||
             terminal.Type?.SpecialType != SpecialType.System_Int32 ||
             terminal.Arguments.Length != 2 || terminal.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
             return Reject(site, atom, "ORMPC012", "This expression has no proved scalar capture recipe.");
@@ -71,8 +74,18 @@ internal static class FluentFrontend
         if (field.ReplayRecipeId is null || projection.ReplayRecipeId is null)
             return Reject(site, terminal, "ORMPC012", "The catalogue is missing a frozen replay recipe.");
 
-        return new(site, TemplateCompiler.CompileScalarOne(model, site, terminal, endpoint,
+        return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, atom, field, isCapture,
             [field.ReplayRecipeId, projection.ReplayRecipeId], profiles, token), null);
+    }
+
+    private static bool KnownInt32Descriptor(SemanticModel model, IInvocationOperation field)
+    {
+        var argument = field.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 1);
+        var known = model.Compilation.SourceModule.ReferencedAssemblySymbols
+            .FirstOrDefault(a => a.Name == "Korda.Orm.Types")?.GetTypeByMetadataName("Korda.Orm.SqlTypes");
+        return field.TargetMethod.TypeArguments is [{ SpecialType: SpecialType.System_Int32 }] &&
+            argument?.Value is IPropertyReferenceOperation { Instance: null } property &&
+            property.Property.Name == "Int32" && SymbolEqualityComparer.Default.Equals(property.Property.ContainingType, known);
     }
 
     private static FrontendSite Reject(QuerySite site, IOperation origin, string code, string reason)

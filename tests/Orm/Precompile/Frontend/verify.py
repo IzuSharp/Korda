@@ -10,7 +10,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.suite == "coverage":
         # Full acceptance also needs the production catalogue and the cross-family corpus.
-        coverage = HERE.parent / "Coverage" / "verify.py"
-        subprocess.run(["python3", str(coverage)], check=True)
+        coverage = HERE.parents[3] / "eng/orm/catalog/verify.py"
+        subprocess.run(["python3", str(coverage), "--strict"], check=True)
     subprocess.run(["dotnet", "run", "--configuration", "Release", "--project", str(HERE),
                     "--", "all" if args.suite == "coverage" else args.suite], check=True)
