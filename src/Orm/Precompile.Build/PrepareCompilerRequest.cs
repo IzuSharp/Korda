@@ -91,7 +91,8 @@ public sealed class PrepareCompilerRequest : Microsoft.Build.Utilities.Task
             string id = item.GetMetadata("KordaOrmSchemaId"), hash = item.GetMetadata("KordaOrmSchemaFingerprint");
             if (id.Length == 0 || hash.Length != 64) throw new InvalidDataException("Missing staged schema identity.");
             metadata = metadata.Remove("KordaOrmSchemaId").Remove("KordaOrmSchemaFingerprint");
-            return new SchemaInput(id, hash, new(files.Item(item), metadata), metadata.SetItem("KordaOrmGeneration", "None"));
+            var staged = Flag("DesignTimeBuild") ? metadata : metadata.SetItem("KordaOrmGeneration", "None");
+            return new SchemaInput(id, hash, new(files.Item(item), metadata), staged);
         }).ToImmutableArray();
 
         var profilePath = files.PathOf(Optional("ProfilesFile") ?? "korda-orm.profiles.json");

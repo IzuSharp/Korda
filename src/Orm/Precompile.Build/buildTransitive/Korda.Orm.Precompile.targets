@@ -53,7 +53,6 @@
     <ItemGroup>
       <AdditionalFiles Remove="@(AdditionalFiles)" />
       <AdditionalFiles Include="@(_KordaOrmStagedAdditionalFile)" />
-
     </ItemGroup>
   </Target>
   <Target Name="KordaOrmSelectOriginalSources" DependsOnTargets="KordaOrmAcquireBuildLease">
@@ -66,9 +65,21 @@
       <Compile Remove="@(_KordaOrmOwnedSource)" MatchOnMetadata="FullPath" MatchOnMetadataOptions="PathLike" />
     </ItemGroup>
   </Target>
-  <Target Name="KordaOrmPrepareCompilation" BeforeTargets="_GenerateCompileDependencyCache;CoreCompile"
-          DependsOnTargets="KordaOrmAcquireBuildLease;KordaOrmPrepareSchemaInputs;KordaOrmSelectOriginalSources;KordaOrmCaptureCompilerRequest"
-          Condition="'$(KordaOrmPrecompileMode)' != 'Off' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+  <Target Name="KordaOrmCaptureDesignTimeSchemas">
+    <PropertyGroup>
+      <_KordaOrmIntermediateRoot>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)','$(IntermediateOutputPath)'))</_KordaOrmIntermediateRoot>
+      <_KordaOrmInvocationId>$([System.Guid]::NewGuid().ToString('N'))</_KordaOrmInvocationId>
+    </PropertyGroup>
+    <PrepareSchemaInputs IntermediateRoot="$(_KordaOrmIntermediateRoot)" AdditionalFiles="@(AdditionalFiles)">
+      <Output TaskParameter="Originals" ItemName="_KordaOrmOriginalSchema" />
+    </PrepareSchemaInputs>
+  </Target>
+  <Target Name="KordaOrmAnalyzeDesignTime" BeforeTargets="CoreCompile"
+          DependsOnTargets="KordaOrmCaptureDesignTimeSchemas;KordaOrmRunHost"
+          Condition="'$(KordaOrmPrecompileMode)' != 'Off' and '$(DesignTimeBuild)' == 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <DiscardRequest RequestPath="$(_KordaOrmRequestPath)" IntermediateRoot="$(_KordaOrmIntermediateRoot)" InvocationId="$(_KordaOrmInvocationId)" />
+  </Target>
+  <Target Name="KordaOrmRunHost" DependsOnTargets="KordaOrmCaptureCompilerRequest">
     <PropertyGroup>
       <_KordaOrmDotNetHost>$(DOTNET_HOST_PATH)</_KordaOrmDotNetHost>
       <_KordaOrmDotNetHost Condition="'$(_KordaOrmDotNetHost)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildToolsPath)/../../dotnet'))</_KordaOrmDotNetHost>
@@ -76,6 +87,11 @@
     </PropertyGroup>
     <PrecompileTask CompilerPath="$(_KordaOrmHostPath)" DotNetHostPath="$(_KordaOrmDotNetHost)"
                     RequestPath="$(_KordaOrmRequestPath)" ResultPath="$(_KordaOrmResultPath)" />
+    <OnError ExecuteTargets="KordaOrmDiscardFailedRequest" />
+  </Target>
+  <Target Name="KordaOrmPrepareCompilation" BeforeTargets="_GenerateCompileDependencyCache;CoreCompile"
+          DependsOnTargets="KordaOrmAcquireBuildLease;KordaOrmPrepareSchemaInputs;KordaOrmSelectOriginalSources;KordaOrmRunHost"
+          Condition="'$(KordaOrmPrecompileMode)' != 'Off' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
     <ApplyCompileOutputs ProjectFile="$(MSBuildProjectFullPath)" IntermediateRoot="$(IntermediateOutputPath)"
         InvocationId="$(_KordaOrmInvocationId)" RequestPath="$(_KordaOrmRequestPath)"
         ExpectedInputHash="$(_KordaOrmInputHash)" Sources="@(Compile)">

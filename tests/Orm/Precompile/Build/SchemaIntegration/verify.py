@@ -46,6 +46,11 @@ def verify():
 <ItemGroup><AdditionalFiles Include="Archive.korda-schema.json" KordaOrmGeneration="Generate" />
 <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="KordaOrmGeneration" /></ItemGroup>
 <Import Project="../cohort/buildTransitive/Korda.Orm.Precompile.targets"/>
+<Target Name="ObserveDesignTimeAnalysis" AfterTargets="KordaOrmRunHost" Condition="'$(DesignTimeBuild)' == 'true'">
+  <Copy SourceFiles="$(_KordaOrmResultPath)" DestinationFiles="$(IntermediateOutputPath)ide-result.json" />
+  <WriteLinesToFile File="$(IntermediateOutputPath)ide-inputs.txt" Overwrite="true"
+                    Lines="@(Compile);@(AdditionalFiles->'%(Identity)=%(KordaOrmGeneration)')" />
+</Target>
 </Project>""")
         items = project.find("ItemGroup")
         XML.SubElement(items, "ProjectReference", Include=str(ORM / "Language/Korda.Orm.Language.csproj"))
@@ -73,6 +78,20 @@ def verify():
         run("dotnet", "msbuild", path, "-t:GenerateMSBuildEditorConfigFile", "-p:DesignTimeBuild=true", "-p:Configuration=Release")
         generator_config = obj / "App.GeneratedMSBuildEditorConfig.editorconfig"
         assert key + b"Generate" in generator_config.read_bytes() and private_config.read_bytes() == physical
+        stamp = obj / "KordaOrmCompileState.cache"
+        inventory = store / "retained-generations.json"
+        normal_files = [store / "current.json", inventory, stamp, private_config]
+        normal_state = [(f.read_bytes(), f.stat().st_mtime_ns) for f in normal_files]
+        run("dotnet", "msbuild", path, "-t:Compile", "-p:DesignTimeBuild=true", "-p:Configuration=Release",
+            "-p:SkipCompilerExecution=true", "-p:ProvideCommandLineArgs=true")
+        ide_result = json.loads((obj / "ide-result.json").read_bytes())
+        assert ide_result["outcome"] == "Completed" and ide_result["analyzedSchemas"] == [evidence]
+        assert not ide_result["replacements"] and not ide_result["generatedFiles"]
+        ide_inputs = (obj / "ide-inputs.txt").read_text().splitlines()
+        assert "Public.cs" in ide_inputs and "Archive.korda-schema.json=Generate" in ide_inputs
+        assert not any("KordaOrm/generations/" in f for f in ide_inputs)
+        assert normal_state == [(f.read_bytes(), f.stat().st_mtime_ns) for f in normal_files]
+        assert not list((store / "requests").iterdir())
         build("--no-restore", "-p:KordaOrmPrecompileMode=Off")
         assert key + b"Generate" in generator_config.read_bytes() and (store / "current.json").read_bytes() == pointer
         schema.write_bytes(b"  " + canonical)
