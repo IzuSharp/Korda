@@ -31,8 +31,11 @@ public sealed class BuildRootLease : Microsoft.Build.Utilities.Task
             var key = ("KordaOrm.BuildLease.v1", project, root, InvocationId);
             const RegisteredTaskObjectLifetime lifetime = RegisteredTaskObjectLifetime.Build;
             if (engine.GetRegisteredTaskObject(key, lifetime) is FileStream) return true;
+            string lockPath = Path.Combine(root, "KordaOrm.Build.lock");
+            if (new DirectoryInfo(root).LinkTarget != null || new FileInfo(lockPath).LinkTarget != null)
+                return Error("ORMPC018", "The intermediate root and lock must be owned paths.");
             Directory.CreateDirectory(root);
-            var handle = new FileStream(Path.Combine(root, "KordaOrm.Build.lock"), FileMode.OpenOrCreate,
+            var handle = new FileStream(lockPath, FileMode.OpenOrCreate,
                 FileAccess.ReadWrite, FileShare.None);
             bool retained = false;
             try

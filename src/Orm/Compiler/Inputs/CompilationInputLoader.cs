@@ -49,7 +49,9 @@ internal static class CompilationInputLoader
             },
             sourceReferenceResolver: new SourceFileResolver([], project.Directory,
                 [.. input.PathMap.Select(m => KeyValuePair.Create(m.From, m.To))]),
-            specificDiagnosticOptions: input.DiagnosticOptions.ToDictionary(pair => pair.Key,
+            warningLevel: int.Parse(input.DiagnosticOptions.GetValueOrDefault("WarningLevel", "4"), System.Globalization.CultureInfo.InvariantCulture),
+            generalDiagnosticOption: Enum.Parse<ReportDiagnostic>(input.DiagnosticOptions.GetValueOrDefault("GeneralDiagnosticOption", "Default")),
+            specificDiagnosticOptions: input.DiagnosticOptions.Where(p => p.Key is not ("WarningLevel" or "GeneralDiagnosticOption")).ToDictionary(pair => pair.Key,
                 pair => Enum.TryParse<ReportDiagnostic>(pair.Value, true, out var report) && Enum.IsDefined(report)
                     ? report : throw Invalid()), deterministic: true);
 

@@ -20,6 +20,8 @@ def verify():
         assets = root / "tasks/net11.0"
         assets.mkdir(parents=True)
         shutil.copyfile(BUILD / "bin/Release/net11.0" / TASK, assets / TASK)
+        (root / "Inputs").mkdir()
+        shutil.copyfile(BUILD / "Inputs/Korda.Orm.Request.targets", root / "Inputs/Korda.Orm.Request.targets")
         shutil.copytree(BUILD / "buildTransitive", root / "buildTransitive")
         (root / "hold.py").write_text(
             "from pathlib import Path\nimport time\nPath('entered').touch()\n"
@@ -49,7 +51,7 @@ def verify():
                 assert result.returncode == 0, result.stdout
 
         run("Restore")
-        with subprocess.Popen(command("Build", "-p:Hold=true"), cwd=root) as owner:
+        with subprocess.Popen(command("Build", "-p:Hold=true", "-p:KordaOrmPrecompileMode=Off"), cwd=root) as owner:
             try:
                 for _ in range(600):
                     if (root / "entered").exists():

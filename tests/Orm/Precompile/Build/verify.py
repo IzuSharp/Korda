@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 import subprocess
+import sys
 
 import lease
 
@@ -18,9 +19,17 @@ def schema():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--suite", choices=["schema-host", "lease"], required=True)
-    suite = parser.parse_args().suite
-    if suite == "schema-host":
+    parser.add_argument("--suite", choices=["schema-host", "schema-staging", "protocol", "incremental", "failures", "native"], required=True)
+    parser.add_argument("--runtime", choices=["linux-x64"])
+    args = parser.parse_args()
+    if args.suite == "schema-host":
         schema()
-    else:
+    elif args.suite == "incremental":
         lease.verify()
+    elif args.suite == "protocol":
+        subprocess.run(["dotnet", "run", "--project", str(HERE / "Protocol/Protocol.csproj"), "-c", "Release",
+                        "-p:RestoreLockedMode=true"], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(HERE / "Request/verify.py")], cwd=ROOT, check=True)
+    else:
+        folder = {"schema-staging": "SchemaIntegration", "failures": "Outputs", "native": "Integrated"}[args.suite]
+        subprocess.run([sys.executable, str(HERE / folder / "verify.py")], cwd=ROOT, check=True)

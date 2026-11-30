@@ -1,10 +1,16 @@
 <Project>
+  <Import Project="../Inputs/Korda.Orm.Request.targets" />
+  <Import Project="Korda.Orm.Precompile.Outputs.targets" />
+  <UsingTask TaskName="Korda.Orm.Precompile.Build.PrepareSchemaInputs" AssemblyFile="$(_KordaOrmBuildTask)" />
+  <UsingTask TaskName="Korda.Orm.Precompile.Build.DiscardRequest" AssemblyFile="$(_KordaOrmBuildTask)" />
+  <UsingTask TaskName="Korda.Orm.Precompile.Build.PrecompileTask" AssemblyFile="$(_KordaOrmBuildTask)" />
   <UsingTask TaskName="Korda.Orm.Precompile.Build.BuildRootLease" AssemblyFile="$(_KordaOrmBuildTask)" />
   <UsingTask TaskName="Korda.Orm.Precompile.Build.CompileStateStamp" AssemblyFile="$(_KordaOrmBuildTask)" />
   <Target Name="KordaOrmAcquireBuildLease"
           BeforeTargets="PrepareForBuild;BeforeClean;CoreClean;CoreCompile"
           Condition="'$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
     <PropertyGroup>
+      <_KordaOrmIntermediateRoot>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)','$(IntermediateOutputPath)'))</_KordaOrmIntermediateRoot>
       <_KordaOrmInvocationId Condition="'$(_KordaOrmInvocationId)' == ''">$([System.Guid]::NewGuid().ToString('N'))</_KordaOrmInvocationId>
     </PropertyGroup>
     <BuildRootLease ProjectFile="$(MSBuildProjectFullPath)" IntermediateRoot="$(IntermediateOutputPath)"
@@ -22,5 +28,74 @@
       <CustomAdditionalCompileInputs Include="$(_KordaOrmStateStamp)" />
       <FileWrites Include="$(_KordaOrmStateStamp)" />
     </ItemGroup>
+  </Target>
+  <Target Name="KordaOrmRegisterSchemaMetadata" BeforeTargets="GenerateMSBuildEditorConfigFileShouldRun"
+          Condition="'$(IsCrossTargetingBuild)' != 'true'">
+    <ItemGroup>
+      <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="KordaOrmGeneration"
+          Condition="'@(CompilerVisibleItemMetadata->WithMetadataValue('Identity','AdditionalFiles')->WithMetadataValue('MetadataName','KordaOrmGeneration'))' == ''" />
+    </ItemGroup>
+  </Target>
+  <Target Name="KordaOrmPrepareSchemaInputs" BeforeTargets="GenerateMSBuildEditorConfigFileShouldRun"
+          DependsOnTargets="KordaOrmAcquireBuildLease"
+          Condition="'$(KordaOrmPrecompileMode)' != 'Off' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <PrepareSchemaInputs IntermediateRoot="$(_KordaOrmIntermediateRoot)" AdditionalFiles="@(AdditionalFiles)">
+      <Output TaskParameter="Originals" ItemName="_KordaOrmOriginalSchema" />
+      <Output TaskParameter="Staged" ItemName="_KordaOrmStagedAdditionalFile" />
+    </PrepareSchemaInputs>
+    <Error Condition="'@(_KordaOrmOriginalSchema)' != '' and '$(GenerateMSBuildEditorConfigFile)' == 'false'"
+           Code="ORMPC006" Text="Physical schema generation requires compiler-visible metadata." />
+    <PropertyGroup>
+      <_KordaOrmPriorEditorConfig>$(GeneratedMSBuildEditorConfigFile)</_KordaOrmPriorEditorConfig>
+      <GeneratedMSBuildEditorConfigFile>$(IntermediateOutputPath)KordaOrm/Korda.Orm.Precompile.GeneratedMSBuildEditorConfig.editorconfig</GeneratedMSBuildEditorConfigFile>
+    </PropertyGroup>
+    <MakeDir Directories="$(IntermediateOutputPath)KordaOrm" />
+    <ItemGroup>
+      <AdditionalFiles Remove="@(AdditionalFiles)" />
+      <AdditionalFiles Include="@(_KordaOrmStagedAdditionalFile)" />
+
+    </ItemGroup>
+  </Target>
+  <Target Name="KordaOrmSelectOriginalSources" DependsOnTargets="KordaOrmAcquireBuildLease">
+    <RetainedOutputInventory ProjectFile="$(MSBuildProjectFullPath)" IntermediateRoot="$(IntermediateOutputPath)"
+                             InvocationId="$(_KordaOrmInvocationId)">
+      <Output TaskParameter="PreviousOwnedFiles" ItemName="_KordaOrmPreviousOwnedFile" />
+      <Output TaskParameter="OwnedGeneratedSources" ItemName="_KordaOrmOwnedSource" />
+    </RetainedOutputInventory>
+    <ItemGroup>
+      <Compile Remove="@(_KordaOrmOwnedSource)" MatchOnMetadata="FullPath" MatchOnMetadataOptions="PathLike" />
+    </ItemGroup>
+  </Target>
+  <Target Name="KordaOrmPrepareCompilation" BeforeTargets="_GenerateCompileDependencyCache;CoreCompile"
+          DependsOnTargets="KordaOrmAcquireBuildLease;KordaOrmPrepareSchemaInputs;KordaOrmSelectOriginalSources;KordaOrmCaptureCompilerRequest"
+          Condition="'$(KordaOrmPrecompileMode)' != 'Off' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <PropertyGroup>
+      <_KordaOrmDotNetHost>$(DOTNET_HOST_PATH)</_KordaOrmDotNetHost>
+      <_KordaOrmDotNetHost Condition="'$(_KordaOrmDotNetHost)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildToolsPath)/../../dotnet'))</_KordaOrmDotNetHost>
+      <_KordaOrmHostPath>$([System.IO.Path]::GetFullPath('$(_KordaOrmCompiler)'))</_KordaOrmHostPath>
+    </PropertyGroup>
+    <PrecompileTask CompilerPath="$(_KordaOrmHostPath)" DotNetHostPath="$(_KordaOrmDotNetHost)"
+                    RequestPath="$(_KordaOrmRequestPath)" ResultPath="$(_KordaOrmResultPath)" />
+    <ApplyCompileOutputs ProjectFile="$(MSBuildProjectFullPath)" IntermediateRoot="$(IntermediateOutputPath)"
+        InvocationId="$(_KordaOrmInvocationId)" RequestPath="$(_KordaOrmRequestPath)"
+        ExpectedInputHash="$(_KordaOrmInputHash)" Sources="@(Compile)">
+      <Output TaskParameter="FinalCompile" ItemName="_KordaOrmFinalSource" />
+      <Output TaskParameter="RetainedFileWrites" ItemName="FileWrites" />
+    </ApplyCompileOutputs>
+    <ItemGroup>
+      <Compile Remove="@(Compile)" />
+      <Compile Include="@(_KordaOrmFinalSource)" />
+    </ItemGroup>
+    <CompileStateStamp StampPath="$(IntermediateOutputPath)KordaOrmCompileState.cache" Mode="$(KordaOrmPrecompileMode)"
+                       InputHash="$(_KordaOrmInputHash)" Sources="@(Compile)" />
+    <ItemGroup>
+      <CustomAdditionalCompileInputs Include="$(IntermediateOutputPath)KordaOrmCompileState.cache" />
+      <FileWrites Include="$(IntermediateOutputPath)KordaOrmCompileState.cache" />
+    </ItemGroup>
+    <DiscardRequest RequestPath="$(_KordaOrmRequestPath)" IntermediateRoot="$(_KordaOrmIntermediateRoot)" InvocationId="$(_KordaOrmInvocationId)" />
+    <OnError ExecuteTargets="KordaOrmDiscardFailedRequest" />
+  </Target>
+  <Target Name="KordaOrmDiscardFailedRequest" Condition="'$(_KordaOrmRequestPath)' != ''">
+    <DiscardRequest RequestPath="$(_KordaOrmRequestPath)" IntermediateRoot="$(_KordaOrmIntermediateRoot)" InvocationId="$(_KordaOrmInvocationId)" />
   </Target>
 </Project>

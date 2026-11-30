@@ -364,6 +364,16 @@ class OrmImpactTests(unittest.TestCase):
         self.assertIn("orm.precompile.coverage", actions(p))
         self.assertTrue({f"orm.precompile.{f}.native" for f in FAMILIES} <= actions(p))
 
+    def test_precompile_build_fixture_ownership(self):
+        for directory, selector in [("Integrated", "native"), ("SchemaIntegration", "schema-staging"),
+                                    ("Outputs", "failures"), ("Request", "protocol")]:
+            with self.subTest(directory=directory):
+                p = self.plan(f"tests/Orm/Precompile/Build/{directory}/case.cs")
+                action = "orm.precompile.build." + selector
+                self.assertEqual(actions(p), {action})
+                self.assertFalse(p["module_packages"])
+                self.assertEqual(p["resources"][action], ["dotnet", "native"] if selector == "native" else ["dotnet"])
+
     def test_expansion_fixture_and_family_selection(self):
         plan = self.plan("tests/Orm/LanguageExpansion/Templates/Program.cs")
         self.assertEqual(plan["modules"], ["orm-language-expansion-tests"])

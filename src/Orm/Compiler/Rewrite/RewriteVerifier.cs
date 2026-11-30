@@ -7,6 +7,11 @@ namespace Korda.Orm.Compiler.Rewrite;
 internal sealed record SiteReplacement(InvocationExpressionSyntax Original, InvocationExpressionSyntax Replacement,
     string GeneratedPath, string GeneratedSource);
 
+internal sealed class RebindException(Diagnostic diagnostic) : InvalidOperationException("ORMPC017: " + diagnostic.Id)
+{
+    internal Diagnostic Diagnostic { get; } = diagnostic;
+}
+
 internal static class RewriteVerifier
 {
     // Rebind the entire cohort together. In particular, two generated names that collide must
@@ -54,7 +59,7 @@ internal static class RewriteVerifier
                 checks.Add((changed, marker, before[node], !replacements.ContainsKey(node)));
         }
         var error = rewritten.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error);
-        if (error is not null) throw Invalid(error.ToString());
+        if (error is not null) throw new RebindException(error);
 
         foreach (var (tree, marker, before, compareSymbol) in checks)
         {
