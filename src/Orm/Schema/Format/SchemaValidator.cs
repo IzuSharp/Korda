@@ -140,7 +140,9 @@ public static class SchemaSnapshotValidator
             if (Dependency(t) is { } item && !types.ContainsKey(item)) Error(4, path, t.Id);
             Facets(t.Facets, t.Dimensions, path, t.Id);
             if (t.Binding is not null && !BindingSyntax.Valid(t.Binding)) Error(6, path + "/binding", t.Id);
-            if (t.Kind == SchemaTypeKind.Unresolved)
+            bool requiresCodec = t.Kind == SchemaTypeKind.Unresolved ||
+                t.Kind == SchemaTypeKind.Enum && snapshot.Profile.Family is ("MySql" or "MariaDb");
+            if (requiresCodec)
             {
                 overrides.TryGetValue(t.Id, out var typeOverride);
                 var effective = typeOverride?.TypeBinding ?? t.Binding;
