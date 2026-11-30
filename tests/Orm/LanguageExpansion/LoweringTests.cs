@@ -29,6 +29,7 @@ static class LoweringTests
         TableFunctions();
         StarAndPaging();
         CorrelatedAndSeekValues();
+        AfterDialectClosure();
         Quantifiers();
         ProfileAndStages();
         Console.WriteLine("Native SQL expansion checks passed.");
@@ -48,6 +49,23 @@ static class LoweringTests
     }
 
     static SqlNode Before(SqlNode node, SqlProfile profile) => ExpansionLowering.BeforeDialect(node, profile, ExpansionCatalog.Describe(profile));
+
+    private static void AfterDialectClosure()
+    {
+        var profile = ExpansionFixtureProfiles.For(DatabaseFamily.MySql);
+        var aggregate = (AggregateCallNode)Sql.Count().FilterWhere(Sql.True()).Node;
+        var legal = AggregateFilterLowering.LowerFilter(aggregate, profile);
+        ExpansionLowering.ValidateAfterFilter(aggregate, legal, profile);
+        var shape = Sql.Project<int>(Sql.Literal(1).As("leaf")).Shape;
+        var child = new NestedShapeDescriptor("row", shape.Columns, shape.Members,
+            [new(0, "leaf", ResultMemberKind.Scalar, SqlTypes.Int32.Descriptor)],
+            NestedPresencePolicy.Required, new(1024, 4, 2), "row.mapping");
+        var logicalRow = new NestedRowNode([], child);
+        var wrapped = (CaseNode)legal.Arguments[0];
+        var reintroduced = wrapped with { Branches = [wrapped.Branches[0] with { Result = logicalRow }] };
+        Reject(() => ExpansionLowering.ValidateAfterFilter(aggregate,
+            legal with { Arguments = [reintroduced] }, profile), "KORM-DIALECT-001");
+    }
 
     static void LockModel()
     {

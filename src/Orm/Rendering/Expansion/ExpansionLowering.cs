@@ -25,6 +25,29 @@ internal static class ExpansionLowering
         return new AggregatePass(profile, capabilities, ExpansionPhase.AfterDialect, report).Visit(root);
     }
 
+    // After the dialect has fixed the physical result, the FILTER recipe may add
+    // single-arm CASE expressions and COUNT's structural one. Retained source
+    // subtrees have already passed the earlier Nested and dialect stages.
+    internal static void ValidateAfterFilter(AggregateCallNode source, AggregateCallNode result, SqlProfile profile)
+    {
+        if (ReferenceEquals(source, result)) return;
+        if (result.Operation != source.Operation || result.Filter is not null || source.Filter is null ||
+            result.Arguments.Length != Math.Max(1, source.Arguments.Length) || result.WithinGroup != source.WithinGroup)
+            throw ExpansionSelect.Unsupported(profile, "aggregate.filter.after-closure");
+
+        for (int i = 0; i < result.Arguments.Length; i++)
+        {
+            var argument = result.Arguments[i];
+            var original = source.Arguments.IsEmpty ? null : source.Arguments[i];
+            if (ReferenceEquals(argument, original)) continue;
+            if (argument is not CaseNode { CaseKind: CaseKind.Searched, Operand: null, Else: null, Branches: [var branch] } ||
+                !ReferenceEquals(branch.Test, source.Filter) ||
+                (original is null ? branch.Result is not LiteralNode { Value: TypedLiteral.IntegerValue { Value: 1 } } :
+                 !ReferenceEquals(branch.Result, original)))
+                throw ExpansionSelect.Unsupported(profile, "aggregate.filter.after-closure");
+        }
+    }
+
     private static void Validate(SqlProfile profile, DialectCapabilitySet capabilities)
     {
         ArgumentNullException.ThrowIfNull(profile);
@@ -170,7 +193,11 @@ internal static class ExpansionLowering
             var current = Children(node);
             if (current is AggregateCallNode { Filter: not null } aggregate &&
                 Emulated(capabilities, "aggregate.filter", phase == ExpansionPhase.BeforeDialect ? "null-ignoring" : "dialect-emitted", "aggregate.filter.case", phase))
-                return Applied(aggregate, AggregateFilterLowering.LowerFilter(aggregate, profile), "aggregate.filter.case");
+            {
+                var lowered = AggregateFilterLowering.LowerFilter(aggregate, profile);
+                if (phase == ExpansionPhase.AfterDialect) ValidateAfterFilter(aggregate, lowered, profile);
+                return Applied(aggregate, lowered, "aggregate.filter.case");
+            }
             return current;
         }
     }
