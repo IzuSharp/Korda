@@ -74,8 +74,20 @@ def verify(root):
     app = root / "consumer"
     app.mkdir()
     shutil.copy(HERE / "Program.cs", app)
+    source = (app / "Program.cs").read_text()
+    view = source.split('#line 81 "Views/Orders.korda"\n')[1].split("#line default")[0]
+    (app / "Views").mkdir()
+    (app / "Views/Orders.korda").write_text("\n" * 80 + view)
+    expression = view.strip().removeprefix("Record(").removesuffix(");")
+    expected_caller = "/_/consumer/Program.cs\n/_/consumer/Views/Orders.korda\n81\n" + expression
+    source_link = app / "sourcelink.json"
+    source_link.write_text(json.dumps({"documents": {"/_/consumer/*": "https://example.invalid/korda-fixture/*"}}))
+    reader = root / "PdbReader.cs"
+    shutil.copy(HERE / "PdbReader.cs", reader)
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework>
+<PathMap>$(MSBuildProjectDirectory)/=/_/consumer/</PathMap><EnableSourceLink>false</EnableSourceLink>
+<SourceLink>$(MSBuildProjectDirectory)/sourcelink.json</SourceLink><DebugType>portable</DebugType>
 <PublishAot>true</PublishAot><RuntimeIdentifier>linux-x64</RuntimeIdentifier><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
 </PropertyGroup><ItemGroup><PackageReference Include="Korda.Orm" Version="[{VERSION}]" /></ItemGroup>
 <Target Name="ObserveCompilerInputs" AfterTargets="CoreCompile">
@@ -117,6 +129,9 @@ def verify(root):
     restored_package, = restored.glob("*.nupkg")
     with local_package.open("rb") as candidate, restored_package.open("rb") as consumed:
         assert hashlib.file_digest(candidate, "sha256").digest() == hashlib.file_digest(consumed, "sha256").digest()
+    def check_pdb():
+        run("dotnet", "run", "--file", reader, "--", app / "bin/Release/net11.0/linux-x64/Consumer.pdb", app)
+    check_pdb()
     build_folder, build_files = generation()
     assert len(build_files) == 2 and all(path.is_file() for path in build_files)
     def modes(enabled, *options):
@@ -127,7 +142,11 @@ def verify(root):
             native = app / "bin/Release/net11.0/linux-x64/publish/Consumer"
             with native.open("rb") as binary:
                 assert binary.read(4) == b"\x7fELF"
-            run(native, mode, env=env)
+            trace = root / "caller.txt"
+            run(native, mode, trace, env=env)
+            assert trace.read_text() == expected_caller, trace.read_text()
+            if mode == "Off" and enabled == "Auto":
+                check_pdb()
             stamp = json.loads((intermediate / "KordaOrmCompileState.cache").read_bytes())
             assert stamp["mode"] == mode
             deps = json.loads((app / "bin/Release/net11.0/linux-x64/Consumer.deps.json").read_bytes())
