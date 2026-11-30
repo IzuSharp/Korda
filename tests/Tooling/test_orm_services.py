@@ -20,6 +20,9 @@ sys.path.insert(0, str(CI))
 import orm_services as service
 from runner import Context
 
+with patch.object(sys, "path", [str(CI.parents[1] / "tests/Orm/LanguageExpansion"), *sys.path]):
+    import server_fixture
+
 # Three real processes exercise the runner's actual initializer, server and SQL-client paths.
 FAKE_TOOL = r"""#!/usr/bin/env python3
 import json, os, signal, socket, sys, time
@@ -132,6 +135,22 @@ class OwnedServices(unittest.TestCase):
         with service.orm_services(self.ctx, ("dotnet", "native", "pg-tools")):
             self.assertFalse(self.trace.exists())
         self.assertFalse(self.trace.exists())
+
+    def test_language_clients_accept_the_owned_endpoint_and_reject_unmapped_options(self):
+        for family in service.FAMILIES:
+            with self.subTest(family=family), patch.object(server_fixture, "executable", return_value="client"):
+                key = "KORDA_TEST_" + family.upper()
+                os.environ[key] = service.endpoint(family, 12345)
+                argv, env = server_fixture.connection(family)
+                self.assertIn("--host=127.0.0.1", argv)
+                self.assertIn("--port=12345", argv)
+                if family != "postgres":
+                    self.assertEqual(env["MYSQL_PWD"], service.FIXTURE_PASSWORD)
+                    self.assertNotIn(service.FIXTURE_PASSWORD, " ".join(argv))
+                unexpected = "NoBackslashEscapes" if family == "postgres" else "UnknownClientOption"
+                os.environ[key] += ";" + unexpected + "=true"
+                with self.assertRaisesRegex(ValueError, "Unmapped " + family + " endpoint option: " + unexpected.lower()):
+                    server_fixture.connection(family)
 
     def test_each_family_owns_only_its_server_and_sql_identity(self):
         for family in service.FAMILIES:

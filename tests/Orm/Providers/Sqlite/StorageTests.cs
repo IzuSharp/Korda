@@ -29,6 +29,27 @@ internal static partial class Program
         RoundTrip(SqlTypes.Boolean,false);
         var fixedPoint = SqlTypes.Define<decimal>(SqlTypes.Decimal.Descriptor with { Facets = new(Precision:5, Scale:2) });
         RoundTrip(fixedPoint,999.99m);
+        using (var canonical = connection.CreateCommand())
+        {
+            canonical.CommandText = "SELECT typeof(@p0), @p0, @p1, @p2, @p3, @p4";
+            void Bind<T>(SqlType<T> type, T value)
+            {
+                int ordinal = canonical.Parameters.Count;
+                canonical.Parameters.Add(services.Parameters.Create(canonical, type, value,
+                    new(default, -1, ordinal, "p" + ordinal, type.Descriptor)));
+            }
+            Bind(fixedPoint, 12.30m);
+            Bind(SqlTypes.Uuid, Guid.Parse("242FD9EE-F02C-46D6-8AC9-528E700F82B0"));
+            Bind(SqlTypes.Date, new DateOnly(2024, 2, 29));
+            var instant = new DateTime(2024, 2, 29, 23, 59, 58).AddTicks(1234560);
+            Bind(SqlTypes.Timestamp, instant);
+            Bind(SqlTypes.TimestampTz, new DateTimeOffset(instant, TimeSpan.Zero));
+            using var stores = canonical.ExecuteReader();
+            Check(stores.Read());
+            Check(Enumerable.Range(0, 6).Select(stores.GetString).SequenceEqual([
+                "text", "12.3", "242fd9ee-f02c-46d6-8ac9-528e700f82b0", "2024-02-29",
+                "2024-02-29T23:59:58.123456", "2024-02-29T23:59:58.123456Z"]));
+        }
         void Reject<T>(SqlType<T> type, T value) => Throws("KORM-BIND-005", () =>
             services.ValidateValue(type,value,new(default,-1,0,"p0",type.Descriptor)));
         Reject(fixedPoint,1000m);
@@ -45,7 +66,7 @@ internal static partial class Program
         RoundTrip(AdvancedTypeCatalog.Json,JsonText.Parse("null"),(a,b) => a.ToString() == b.ToString());
         RoundTrip(AdvancedTypeCatalog.Json,JsonText.Parse("\"null\""),(a,b) => a.ToString() == b.ToString());
         using var cmd = connection.CreateCommand();
-        cmd.CommandText = "SELECT 32767, -32768, 2147483647, NULL, 2147483648, 2, '123', 9223372036854775807";
+        cmd.CommandText = "SELECT CAST(32767 AS INTEGER), CAST(-32768 AS INTEGER), CAST(2147483647 AS INTEGER), CAST(NULL AS INTEGER), 2147483648, 2, '123', 9223372036854775807";
         using(var r = cmd.ExecuteReader())
         {
             Check(r.Read());
@@ -57,10 +78,14 @@ internal static partial class Program
             Throws("KORM-MAP-003", () => intCast(r,3));
             Throws("KORM-TYPE-005", () => services.BindReader<bool>(SqlTypes.Boolean.Descriptor)(r,5));
             Throws("KORM-MAP-002", () => services.BindReader<long>(SqlTypes.Int64.Descriptor)(r,6));
-            Throws("KORM-TYPE-005", () => services.BindReader<TimeSpan>(SqlTypes.DayToSecond.Descriptor)(r,7));
+            Throws("KORM-MAP-002", () => services.BindReader<TimeSpan>(SqlTypes.DayToSecond.Descriptor)(r,7));
             Throws("KORM-MAP-002", () => services.BindRawDynamicReader(r,3));
         }
-        cmd.CommandText = "SELECT 32768, -32769, 'bad', '1.00'";
+        var castColumn = new ResultColumn(0, "amount", SqlTypes.Int16.Descriptor, "cast.int16.checked");
+        var castMember = new RowMember(0, "amount", typeof(short), false);
+        services.ValidateResult(castColumn, castMember);
+        Throws("KORM-MAP-002", () => services.ValidateResult(castColumn, castMember with { ConversionId = "cast.int32.checked" }));
+        cmd.CommandText = "SELECT CAST(32768 AS INTEGER), CAST(-32769 AS INTEGER), 'bad', '1.00'";
         using (var invalid = cmd.ExecuteReader())
         {
             Check(invalid.Read());
@@ -75,6 +100,15 @@ internal static partial class Program
         {
             Check(first.Read());
             Throws("KORM-MAP-002", () => services.BindRawReader<long>(first, 0, new(0, "id", typeof(long), false)));
+        }
+        var ordinaryInteger = new ResultColumn(0, "amount", SqlTypes.Int64.Descriptor);
+        Throws("KORM-MAP-002", () => services.ValidateResult(ordinaryInteger, castMember));
+        cmd.CommandText = "SELECT 9223372036854775807 + 1, sum(1.5)";
+        using (var promoted = cmd.ExecuteReader())
+        {
+            Check(promoted.Read());
+            Throws("KORM-MAP-002", () => services.BindReader<long>(SqlTypes.Int64.Descriptor)(promoted, 0));
+            Check(services.BindReader<double?>(SqlTypes.NullableFloat64.Descriptor, "aggregate.floating.double")(promoted, 1) == 1.5);
         }
         Throws("KORM-MAP-002", () => services.BindReader<long>(SqlTypes.NullableInt64.Descriptor));
         var json = AdvancedTypeCatalog.Json;

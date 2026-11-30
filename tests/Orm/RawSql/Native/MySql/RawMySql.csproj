@@ -5,7 +5,7 @@
     <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../MySqlFamily/NetworkChecks.cs" />
+    <Compile Include="../MySqlFamily/*.cs" />
     <ProjectReference Include="../../../../../src/Orm/Providers/MySql/Korda.Orm.MySql.csproj" />
     <ProjectReference Include="../../../../../src/Orm/Generation/Korda.Orm.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>

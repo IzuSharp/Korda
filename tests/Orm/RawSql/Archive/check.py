@@ -55,14 +55,17 @@ def prepare(directory, provider, version):
     app = directory / "app"
     app.mkdir()
     shutil.copyfile(ROOT / "global.json", directory / "global.json")
-    shutil.copyfile(RAW / "Native" / PROVIDERS[provider] / "Program.cs", app / "Program.cs")
+    source_dirs = [RAW / "Native" / PROVIDERS[provider]]
+    if provider in ("mysql", "mariadb"):
+        source_dirs.append(RAW / "Native/MySqlFamily")
+    for source_dir in source_dirs:
+        for source in source_dir.glob("*.cs"):
+            shutil.copyfile(source, app / source.name)
     if provider == "sqlite":
         lib = directory / "library"
         lib.mkdir()
         shutil.copyfile(RAW / "Generator/Library/Queries.cs", lib / "Queries.cs")
         write_project(lib, "RawLibrary", version, executable=False)
-    elif provider in ("mysql", "mariadb"):
-        shutil.copyfile(RAW / "Native/MySqlFamily/NetworkChecks.cs", app / "NetworkChecks.cs")
     write_project(app, "RawArchive", version, executable=True, library=provider == "sqlite")
     return app
 
@@ -132,7 +135,7 @@ def main():
     parser.add_argument("--list", action="store_true")
     args = parser.parse_args()
     if args.list:
-        print(f"Source: Native/{PROVIDERS[args.provider]}/Program.cs; staged package: {PACKAGE}")
+        print(f"Source: Native/{PROVIDERS[args.provider]}/*.cs; staged package: {PACKAGE}")
         for mode in ("default", "off"):
             for argv in commands(mode):
                 print(shlex.join(argv))

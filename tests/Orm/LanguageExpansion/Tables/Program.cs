@@ -169,25 +169,25 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
         Save("ctid-server-null.sql", tuple.IsNull().Node);
         Reject("KORM-DIALECT-001", () => Save("unreachable.sql", mappedTuple.IsNull().Node));
         Reject("KORM-DIALECT-001", () => Save("unreachable.sql", qualified.Node));
-        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", tuple.Node));
         DialectCapability Row(string id, string codec) => new("relation.rowid", id, SqlCapabilityState.Native, [],
             null, ExpansionPhase.None, null, [codec], CommandTransportRequirement.Any);
         var registered = new DialectCapabilitySet("fixture", "fixture", profile,
             [Row("postgresql.tid", "postgresql.tid.exact.v1"), Row("postgresql.tid:sample.tid.bytes", "sample.tid.bytes")]);
-        Save("ctid.sql", tuple.Node, registered);
+        Save("ctid.sql", tuple.Node);
         Save("mapped-ctid.sql", mappedTuple.Node, registered);
         Save("ctid-registered-equal.sql", tuple.Eq(tuple).Node, registered);
         Save("mapped-ctid-null.sql", mappedTuple.IsNull().Node, registered);
         Save("mapped-ctid-equal.sql", mappedTuple.Eq(mappedTuple).Node, registered);
         var parameter = Sql.Value(new SqlTupleId(0, 1), SqlTypes.TupleId);
         var bound = tuple.Eq(parameter);
-        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", bound.Node));
-        var boundWriter = new Writer(profile, registered);
+        var boundWriter = new Writer(profile);
         boundWriter.Visit(bound.Node, 0);
         if (boundWriter.Occurrences is not [{ Type: var boundType }] || boundType != SqlTypes.TupleId.Descriptor)
             throw new Exception("A tuple-id argument must keep its typed physical occurrence.");
         File.WriteAllText(Path.Combine(args[0], "ctid-bound.sql"), boundWriter.ToString());
         var noCodecs = new DialectCapabilitySet("empty", "fixture", profile, []);
+        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", tuple.Node, noCodecs));
+        Reject("KORM-DIALECT-001", () => Save("unreachable.sql", bound.Node, noCodecs));
         Reject("KORM-DIALECT-001", () => Save("unreachable.sql", tuple.IsNull().Node, noCodecs));
         Reject("KORM-DIALECT-001", () => Save("unreachable.sql", mappedTuple.Eq(mappedTuple).Node, noCodecs));
         Reject("KORM-DIALECT-001", () => Save("unreachable.sql", heap.PostgresTupleId(SqlTypes.Binary, "absent").Node, registered));

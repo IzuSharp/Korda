@@ -29,12 +29,12 @@ internal static partial class Program
         Expect("KORM-TYPE-001", () => Sql.OffsetTime(Table.Define(new SqlName(["x"])).Column("clock", other)));
         Check(SqlSemanticBuilder.Effects(Sql.CurrentOffsetTime().Node).Volatility == SqlVolatility.StablePerStatement,
             "CurrentOffsetTime executes against the transaction clock.");
-        foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.MySql, DatabaseFamily.MariaDb, DatabaseFamily.Sqlite })
+        foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb, DatabaseFamily.Sqlite })
         {
-            // No provider fitted to the scalar fixture advertises the required closed codec.
             Expect("KORM-DIALECT-001", () => Render(Sql.CurrentOffsetTime(), family));
             Expect("KORM-DIALECT-001", () => Render(preserved, family));
         }
+        Expect("KORM-DIALECT-001", () => Render(preserved, DatabaseFamily.PostgreSql));
     }
 
     private static void CheckCapture<T>(Field<T> field, SqlOffsetTime? expected)

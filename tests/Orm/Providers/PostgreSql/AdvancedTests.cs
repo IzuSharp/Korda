@@ -43,7 +43,7 @@ internal static partial class Program
             foreach (int ordinal in new[]{3,4})
             {
                 try { duration(rows,ordinal); throw new Exception("Unrepresentable PostgreSQL interval accepted"); }
-                catch (KordaOrmException error) when(error.Code == "KORM-TYPE-005") { }
+                catch (KordaOrmException error) when(error.Code == "KORM-MAP-002") { }
             }
         }
         await RoundTrip(conn, services, SqlTypes.DayToSecond, TimeSpan.FromTicks(-TimeSpan.TicksPerDay - 123450));

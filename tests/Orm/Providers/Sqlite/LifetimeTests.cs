@@ -1,11 +1,26 @@
 using System.Data;
+using System.Diagnostics;
+using Korda.Orm;
+using Korda.Orm.Execution;
 using Korda.Orm.Sqlite;
 using Microsoft.Data.Sqlite;
 
 internal static partial class Program
 {
-    private static async Task Lifetime(SqliteConnection connection, string settings, SqliteServices services)
+    private static async Task Lifetime(OrmSession session, SqliteConnection connection, string settings, SqliteServices services)
     {
+        var table = Table.Define(new(["departments"]));
+        var id = table.Column("id", SqlTypes.Int64);
+        var key = Sql.Param("key", SqlTypes.Int64);
+        var query = Sql.Select(id.As("Id")).From(table).Where(id.Eq(key).Or(id.Eq(key)));
+        var rendered = SqlRenderer.Render(query, services.Profile);
+        Check(rendered.Parameters.Length == 2 && rendered.Parameters[0].Slot == key.Id && rendered.Parameters[1].Slot == key.Id);
+        Check(rendered.Parameters[0].Name == "p0" && rendered.Parameters[1].Name == "p1");
+        Check(await rendered.Bind(ParameterValues.Empty.With(key, 2L)).SingleAsync(session) == 2L);
+        var total = Sql.Select(Sql.Sum(id).As("Total")).From(table);
+        Check(await total.SingleAsync(session) == 3m);
+        Check(await total.Where(id.Eq(0L)).SingleAsync(session) == null);
+
         var caps=services.GetExecutionCapabilities(connection);
         Check(!caps.NativeBatch && caps.MultipleResults && !services.Capabilities.InFlightCancellation);
         await using var tx = connection.BeginTransaction();
@@ -25,8 +40,10 @@ internal static partial class Program
         using var conflict = other.CreateCommand();
         conflict.CommandTimeout=1;
         conflict.CommandText="INSERT INTO row_alias(value) VALUES ('fresh')";
+        var waited = Stopwatch.StartNew();
         try { conflict.ExecuteNonQuery(); throw new Exception("Lock missing"); }
         catch(SqliteException e) when(e.SqliteErrorCode is 5 or 6) { }
+        Check(waited.Elapsed < TimeSpan.FromSeconds(10));
         tx.Rollback();
         Check(connection.State==ConnectionState.Open && conflict.ExecuteNonQuery()==1);
         try { await SqliteSession.BorrowAsync(connection, cancellationToken: new CancellationToken(true)); throw new Exception("Cancellation missing"); }

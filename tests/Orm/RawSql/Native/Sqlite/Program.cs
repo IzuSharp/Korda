@@ -7,6 +7,7 @@ using RawFixture;
 Require(!RuntimeFeature.IsDynamicCodeSupported);
 await using var session = await SqliteSession.OpenAsync("Data Source=:memory:");
 Require(Queries.Repeat(session, 3) == 6);
+await DynamicStorageChecks.Run(session);
 string sql = "SELECT '@age' AS Name, @age + @age AS Id /* @absent */";
 var values = new Counting();
 var result = await session.QueryAsync<Record>(sql, values);
@@ -72,6 +73,17 @@ Func<string, object?, CommandOptions?, ExecutionCommand> runtimeCommand = sessio
 Fail("KORM-RAW-001", () => runtimeCommand("SELECT 1", new Unregistered(), null));
 Require(session.QuerySingle<int>("SELECT @first", new { first = 7, unused = 4 }) == 7);
 Require(session.QuerySingle<string?>("SELECT @value", RawParameters.Empty.With("value", SqlTypes.NullableText, null)) == null);
+var elapsed = TimeSpan.FromTicks(-12_340);
+var duration = RawParameters.Empty.With("duration", SqlTypes.DayToSecond, elapsed);
+Require(session.QuerySingle<TimeSpan>("SELECT @duration", duration) == elapsed);
+Require(session.QuerySingle<string>("SELECT typeof(@duration)", duration) == "integer");
+Require(session.QuerySingle<long>("SELECT @duration", duration) == -1234);
+var noDuration = RawParameters.Empty.With("duration", SqlTypes.NullableDayToSecond, null);
+Require(session.QuerySingle<TimeSpan?>("SELECT @duration", noDuration) == null);
+Fail("KORM-BIND-005", () => session.Execute("SELECT @duration",
+    RawParameters.Empty.With("duration", SqlTypes.DayToSecond, TimeSpan.FromTicks(1))));
+var ticks = SqlTypes.Define<TimeSpan>(SqlTypes.DayToSecond.Descriptor with { Facets = new(Precision: 7) }, static value => value);
+Fail("KORM-DIALECT-001", () => session.Execute("SELECT @duration", RawParameters.Empty.With("duration", ticks, TimeSpan.Zero)));
 Require(session.QuerySingle<int>("SELECT @Value", new ClosedArguments<int>(9)) == 9);
 Require(session.QuerySingle<int>("SELECT @Value", new StructArguments(11)) == 11);
 OrmSession? optionalSession = session;
