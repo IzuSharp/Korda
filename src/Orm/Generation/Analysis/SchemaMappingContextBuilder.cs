@@ -22,7 +22,7 @@ internal static class SchemaMappingContextBuilder
     // Binding declarations runs no user code. Match source or metadata definitions in the
     // actual target so two projects declaring the same generated name retain distinct identities.
     internal static (SchemaMappingContext? Context, Diagnostic? Error) Bind(SchemaSnapshot snapshot,
-        ImmutableArray<GeneratedSource> declarations, Compilation compilation, Location location, CancellationToken cancellation)
+        ImmutableArray<GeneratedSource> declarations, Microsoft.CodeAnalysis.Compilation compilation, Location location, CancellationToken cancellation)
     {
         var parseOptions = compilation.SyntaxTrees.FirstOrDefault()?.Options as CSharpParseOptions;
         var trees = declarations.Select(src => CSharpSyntaxTree.ParseText(src.Text, parseOptions,

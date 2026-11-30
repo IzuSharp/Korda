@@ -20,4 +20,4 @@ else:
     with tempfile.TemporaryDirectory() as output:
         subprocess.run(["dotnet", "publish", project, "-c", "Release", "-r", "linux-x64",
                         "-p:PublishAot=true", "-p:IlcTreatWarningsAsErrors=true", "-o", output], check=True)
-        subprocess.run([Path(output) / project.stem, mode,args.connection_env], check=True)
+        subprocess.run([Path(output) / "Korda.Orm.PostgreSql.Tests", mode,args.connection_env], check=True)

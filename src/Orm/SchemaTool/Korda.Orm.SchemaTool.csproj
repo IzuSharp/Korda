@@ -8,6 +8,10 @@
     <PackageId>Korda.Orm.Schema</PackageId>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Korda.Orm.SchemaTool.LifecycleTests" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="[4.14.0]" />
+    <AdditionalFiles Include="../Generation/Diagnostics/AnalyzerReleases.Shipped.md;../Generation/Diagnostics/AnalyzerReleases.Unshipped.md" />
+    <Compile Include="../Generation/Analysis/SchemaMappingContextBuilder.cs;../Generation/Compatibility/*.cs;../Generation/Diagnostics/OrmGeneratorDiagnostics.cs;../Contracts/Compilation/PlatformAssemblyIdentityCatalog.cs" Link="Mapping/%(Filename)%(Extension)" />
     <ProjectReference Include="../Schema/Korda.Orm.SchemaModel.csproj" />
     <ProjectReference Include="../Execution/Korda.Orm.Execution.csproj" />
     <ProjectReference Include="../Providers/PostgreSql/Korda.Orm.PostgreSql.csproj" />
