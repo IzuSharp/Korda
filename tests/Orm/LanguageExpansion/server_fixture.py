@@ -120,6 +120,8 @@ def connection(family):
                 argv.append(flag + "=" + options.pop(name))
         if family == "mysql" and take("allowpublickeyretrieval", default="false").lower() == "true":
             argv.append("--get-server-public-key")
+        # This controls MySqlConnector parameter escaping. The CLI executes SQL in the server's SQL mode.
+        take("nobackslashescapes")
     # These driver modes do not govern a command-line client's text result or session.
     unused = set(options) - {"pooling", "allowpublickeyretrieval", "treattinyasboolean", "guidformat",
                               "datetimekind", "allowzerodatetime", "convertzerodatetime", "ignorecommandtransaction"}
