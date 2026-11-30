@@ -144,12 +144,18 @@ internal static class ParameterAndShapeCases
         var first = Sql.Param("first", SqlTypes.Timestamp);
         var second = Sql.Param("second", SqlTypes.Timestamp);
         var elapsed = Sql.Select(Sql.TimestampDiff(Sql.Value(first), Sql.Value(second)).As("delta"));
+        var localElapsed = Sql.Select(Sql.LocalDateTimeDiff(Sql.Value(first), Sql.Value(second)).As("delta"));
+        var ticks = SqlTypes.Define<DateTime>(SqlTypes.Timestamp.Descriptor with { Facets = new(Precision: 7) }, v => v);
+        var fine = Sql.Select(Sql.TimestampDiff(Sql.Value(Sql.Param("ticks", ticks)), Sql.Value(second)));
         foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.Sqlite, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
             var profile = RenderProfiles.For(family);
-            // The pinned physical profiles expose the literal grammar but still lack
-            // the driver codec for a timestamp-difference result.
-            Reject("KORM-DIALECT-001", () => SqlRenderer.Render(elapsed, profile));
+            var physicalOrder = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb
+                ? new[] { second.Id, first.Id } : [first.Id, second.Id];
+            foreach (var query in new[] { elapsed, localElapsed })
+                Expect(SqlRenderer.Render(query, profile).Parameters.Select(p => p.Slot).SequenceEqual(physicalOrder),
+                    "Timestamp subtraction preserves the emitted placeholder order on " + family);
+            Reject("KORM-DIALECT-001", () => SqlRenderer.Render(fine, profile));
             var plus = SqlRenderer.Render(Sql.Select(Sql.Literal(TimeSpan.FromTicks(10), SqlTypes.DayToSecond)), profile);
             var minus = SqlRenderer.Render(Sql.Select(Sql.Literal(TimeSpan.FromTicks(-10), SqlTypes.DayToSecond)), profile);
             Expect(plus.Id != minus.Id, "One-microsecond duration sign");

@@ -12465,7 +12465,7 @@
     {
       "OperationId": "duration.localDateTimeDiff",
       "AvailabilityId": "duration.localDateTimeDiff",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "duration.type",
         "duration.precision",
@@ -12473,7 +12473,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.interval-day-second.exact-provider-pending",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "postgresql.interval-day-second.exact.v1"
       ],
@@ -12482,7 +12482,7 @@
     {
       "OperationId": "duration.timestampDiff",
       "AvailabilityId": "duration.timestampDiff",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "duration.type",
         "duration.precision",
@@ -12490,7 +12490,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.interval-day-second.exact-provider-pending",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "postgresql.interval-day-second.exact.v1"
       ],
