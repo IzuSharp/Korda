@@ -32,9 +32,12 @@ public static class SchemaSnapshotValidator
         private readonly Dictionary<SchemaId, SchemaKey> keys = new();
         private readonly Dictionary<SchemaId, SchemaOverride> overrides = new();
         private readonly HashSet<SchemaId> all = new();
-        private readonly HashSet<SchemaId> columnBoundTypes = new();
+        private readonly HashSet<SchemaId> columnOverrideTypes = new();
         private readonly HashSet<SchemaId> needsTypeBinding = new();
         private bool Sqlite => snapshot.Profile.Family == "Sqlite";
+
+        private bool RequiresCodec(SchemaType type) => type.Kind == SchemaTypeKind.Unresolved ||
+            type.Kind == SchemaTypeKind.Enum && snapshot.Profile.Family is ("MySql" or "MariaDb");
 
         internal ImmutableArray<SchemaDiagnostic> Run(UnresolvedTypePolicy policy)
         {
@@ -80,8 +83,12 @@ public static class SchemaSnapshotValidator
             // Determine outstanding uses once, including external FK columns and transitive type dependencies.
             foreach (var column in columns.Values)
             {
-                if (overrides.TryGetValue(column.Id, out var entry) && entry.TypeBinding?.CodecId != null)
-                    columnBoundTypes.Add(column.TypeId);
+                if (overrides.TryGetValue(column.Id, out var entry) && entry.TypeBinding is { } binding)
+                {
+                    columnOverrideTypes.Add(column.TypeId);
+                    if (binding.CodecId == null && types.TryGetValue(column.TypeId, out var type) && RequiresCodec(type))
+                        Error(7, "/overrides", column.Id, policy == UnresolvedTypePolicy.Record ? SchemaDiagnosticSeverity.Warning : SchemaDiagnosticSeverity.Error);
+                }
                 else needsTypeBinding.Add(column.TypeId);
             }
             foreach (var type in types.Values)
@@ -140,15 +147,13 @@ public static class SchemaSnapshotValidator
             if (Dependency(t) is { } item && !types.ContainsKey(item)) Error(4, path, t.Id);
             Facets(t.Facets, t.Dimensions, path, t.Id);
             if (t.Binding is not null && !BindingSyntax.Valid(t.Binding)) Error(6, path + "/binding", t.Id);
-            bool requiresCodec = t.Kind == SchemaTypeKind.Unresolved ||
-                t.Kind == SchemaTypeKind.Enum && snapshot.Profile.Family is ("MySql" or "MariaDb");
-            if (requiresCodec)
+            if (RequiresCodec(t))
             {
                 overrides.TryGetValue(t.Id, out var typeOverride);
                 var effective = typeOverride?.TypeBinding ?? t.Binding;
                 if (effective?.CodecId != null) return;
                 // A column-specific codec resolves that use alone; transitive or external uses require a type binding.
-                if (!columnBoundTypes.Contains(t.Id) || needsTypeBinding.Contains(t.Id))
+                if (!columnOverrideTypes.Contains(t.Id) || needsTypeBinding.Contains(t.Id))
                     Error(7, path, t.Id, policy == UnresolvedTypePolicy.Record ? SchemaDiagnosticSeverity.Warning : SchemaDiagnosticSeverity.Error);
             }
         }

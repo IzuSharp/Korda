@@ -71,6 +71,12 @@ internal static class Program
                 "A native enum needs an explicit codec");
             Require(SchemaSnapshotTransform.Apply(catalog, [], [], [mapped with { Target = id.Id }], UnresolvedTypePolicy.Error).Snapshot != null,
                 "A column-specific codec resolves a native enum");
+            var typeBinding = mapped with { Target = tag.Id };
+            var missingColumnCodec = new SchemaOverride(id.Id, TypeBinding: new("Example.Carrier", "Example.Types.Other"));
+            Require(SchemaSnapshotTransform.Apply(catalog, [], [], [typeBinding, missingColumnCodec], UnresolvedTypePolicy.Error).Snapshot == null,
+                "A replacement column binding without a codec supersedes the type-level codec");
+            Require(SchemaSnapshotTransform.Apply(catalog, [], [], [typeBinding, new(id.Id, "DisplayName")], UnresolvedTypePolicy.Error).Snapshot != null,
+                "Renaming a column preserves its inherited type-level codec");
         }
 
         var shadowed = unresolved with { Types = [unresolved.Types[0] with { Binding = mapped.TypeBinding }] };
