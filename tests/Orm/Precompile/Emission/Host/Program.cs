@@ -21,7 +21,7 @@ var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
 var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, SqlPrecompilePolicy.Auto,
     [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
-if (sites.Length != 10) throw new Exception("Expected inline, local and unknown scalar session sites.");
+if (sites.Length != 23) throw new Exception("Expected all original scalar terminal and expression sites.");
 var replacements = new List<SiteReplacement>();
 foreach (var site in sites)
 {
@@ -47,8 +47,14 @@ foreach (var replacement in replacements)
     var expected = ((IInvocationOperation)site.Site.Root).TargetMethod.OriginalDefinition;
     var document = output.SyntaxTrees.Single(t => t.FilePath == replacement.GeneratedPath);
     var model = output.GetSemanticModel(document);
-    var methods = document.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
-        .Select(node => model.GetSymbolInfo(node).Symbol).OfType<IMethodSymbol>().ToArray();
+    var calls = document.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>().ToArray();
+    var methods = calls.Select(node => model.GetSymbolInfo(node).Symbol).OfType<IMethodSymbol>().ToArray();
+    var template = calls.Single(node => model.GetSymbolInfo(node).Symbol is IMethodSymbol
+        { Name: "FromCompiled", ContainingType.Name: "SqlTemplates" });
+    var rules = ((CollectionExpressionSyntax)template.ArgumentList.Arguments.Last().Expression).Elements
+        .Cast<ExpressionElementSyntax>().Select(element => (string)model.GetConstantValue(element.Expression).Value!);
+    if (!rules.SequenceEqual(site.Plan!.Variants.Single().Templates["sqlite"].AppliedRuleIds))
+        throw new Exception("Restoring the compiled template lost the shared renderer's lowering rule identities.");
     var compiled = methods.Single(method => method.ContainingType.OriginalDefinition.GetDocumentationCommentId() ==
         "T:Korda.Orm.Execution.CompiledQuery`2");
     var replay = methods.Single(method => method.ContainingType.GetDocumentationCommentId() ==

@@ -61,6 +61,61 @@ internal static class Program
     private static int Unknown(OrmSession session, int input) =>
         Sql.Select(Sql.Value(Read(input, "value"), SqlTypes.Int32)).First(session);
 
+    private static long Expression(int kind, SqliteConnection db, SqliteServices services, int limit, long left, long right) =>
+        kind switch
+        {
+            0 => Sql.Select(Sql.Zero()).First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            1 => Sql.Select(Sql.Two()).First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            2 => Sql.Select(Sql.Literal(int.MinValue)).First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            3 => Sql.Select(Sql.Literal<int>(int.MaxValue)).First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            4 => Sql.Select(Sql.Literal(type: SqlTypes.Int32, value: -23)).First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            5 => Sql.Select(Sql.Value(checked((int)Read(left, "left"))).Add(Sql.Value<int>(checked((int)Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            6 => QueryExecutionExtensions.First(query: Sql.Select(field: checked(NumericFields.Subtract(
+                right: (int)Read(right, "right"), left: Sql.Value((int)Read(left, "left"))))),
+                session: OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            7 => Sql.Select(Sql.Value((int)Read(left, "left")).Multiply(Sql.Value((int)Read(right, "right"))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            8 => Sql.Select(Sql.Value((int)Read(left, "left")).Add((int)Read(right, "right")))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            9 => Sql.Select(NumericFields.Subtract(right: Sql.Value((int)Read(right, "right")), left: Sql.Value((int)Read(left, "left"))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            10 => Sql.Select(Sql.Value((int)Read(left, "left")).Multiply((int)Read(right, "right")))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            11 => Sql.Select(Sql.BitAnd(Sql.BitOr(Sql.Value((int)Read(left, "left")), Sql.Literal(9)),
+                Sql.BitNot(Sql.Value<int>((int)Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            12 => Sql.Select(Sql.BitXor(right: Sql.Value((int)Read(right, "right")), left: Sql.Value((int)Read(left, "left"))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            _ => throw new ArgumentOutOfRangeException(nameof(kind))
+        };
+
+    private static void CheckExpressions(SqliteConnection db, SqliteServices services, int limit)
+    {
+        const int left = 2_000_000_000, right = 1_500_000_001;
+        (long Row, string Trace, int Slots)[] expected = [
+            (0, "profile", 0), (2, "profile", 0), (int.MinValue, "profile", 0), (int.MaxValue, "profile", 0), (-23, "profile", 0),
+            ((long)left + right, "left,right,profile", 2), ((long)left - right, "right,left,profile", 2),
+            ((long)left * right, "left,right,profile", 2), ((long)left + right, "left,right,profile", 2),
+            ((long)left - right, "right,left,profile", 2), ((long)left * right, "left,right,profile", 2),
+            ((left | 9) & ~right, "left,right,profile", 2), (left ^ right, "right,left,profile", 2)
+        ];
+        for (int kind = 0; kind < expected.Length; kind++)
+        {
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            long result = Expression(kind, db, services, limit, left, right);
+            long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (result != expected[kind].Row || string.Join(",", Events) != expected[kind].Trace ||
+                slots != (limit == 32766 ? 0 : expected[kind].Slots))
+                throw new Exception($"Scalar expression {kind}, limit {limit} gave {result}, {string.Join(",", Events)}, slots={slots}.");
+        }
+        Events.Clear();
+        try { Expression(6, db, services, limit, left, long.MaxValue); throw new Exception("Lost checked scope."); }
+        catch (OverflowException) { }
+        if (string.Join(",", Events) != "right") throw new Exception("A named failing right operand evaluated the left or session.");
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -69,6 +124,7 @@ internal static class Program
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            CheckExpressions(connection, services, limit);
             Events.Clear();
 #line 111 "Program.cs"
             Equal(Sql.Select(Sql.One())

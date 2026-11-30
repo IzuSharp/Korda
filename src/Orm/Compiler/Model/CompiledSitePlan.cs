@@ -8,6 +8,7 @@ internal sealed record RenderedPlan(TemplateId TemplateId, string Sql, SqlProfil
     ImmutableArray<ParameterOccurrence> Parameters, ImmutableArray<ListParameterShape> ListParameters,
     ResultShape? Result)
 {
+    internal ImmutableArray<string> AppliedRuleIds { get; init; } = [];
     public ImmutableArray<ParameterOccurrence> Parameters { get; } = [.. Parameters];
     public ImmutableArray<ListParameterShape> ListParameters { get; } = [.. ListParameters];
 }
@@ -41,6 +42,7 @@ internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSl
     string ResultMappingId, ImmutableArray<string> RuntimeValidations, ImmutableArray<ProfileCandidate> ProfileCandidates,
     CaptureReplayPlan? CaptureReplayPlan, string GeneratedEntrypoint)
 {
+    internal ScalarExpressionPlan? ScalarExpression { get; init; }
     public ImmutableArray<CaptureSlot> Captures { get; } = [.. Captures];
     public ImmutableArray<EvaluationStep> EvaluationSteps { get; } = [.. EvaluationSteps];
     public ImmutableArray<EvaluationGroup> EvaluationGroups { get; } = [.. EvaluationGroups];
