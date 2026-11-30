@@ -588,6 +588,23 @@ class OrmImpactTests(unittest.TestCase):
                                          if action.count(".") == 2})
         self.assertFalse(plan["module_packages"] or plan["packages"])
 
+    def test_shared_command_entries_belong_to_execution_core(self):
+        paths = ["src/Orm/Execution/" + name + ".cs" for name in
+                 ("ExecutionCommand", "ExecutionCommandExtensions", "ParameterTarget", "IExecutionArguments",
+                  "IExecutionReaderLease", "DeclaredExecutionResult", "DeclaredNonQueryFactory", "PendingOutputValues",
+                  "OutputValue", "SingleExecutionContext", "ParameterNameRules", "ProviderExecutionCapabilities")]
+        plan = self.plan(*paths)
+        self.assertEqual(set(plan["reasons"]["orm-execution-core"]), set(paths))
+        self.assertNotIn("orm-language-expansion-tests", plan["modules"])
+        self.no_legacy(plan)
+        shared = self.plan("tests/Orm/Rendering/RenderProfiles.cs")
+        self.assertEqual(set(shared["modules"]), {"orm-render", "orm-execution-core"})
+        self.assertFalse(shared["module_packages"])
+        fixture = self.plan("tests/Orm/Execution/LifecycleChecks.cs")
+        self.assertEqual(fixture["modules"], ["orm-execution-core"])
+        self.assertFalse(fixture["module_packages"] or actions(fixture))
+        self.assertEqual(set(fixture["module_resources"]["orm-execution-core"]), set(NATIVE))
+
     def test_execution_leaves_and_host_only_fixtures(self):
         p = self.plan("src/Orm/Execution/Korda.Orm.Execution.csproj")
         self.assertIn("orm-execution-core", p["modules"])

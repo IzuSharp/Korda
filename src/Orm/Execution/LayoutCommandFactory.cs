@@ -36,7 +36,9 @@ public sealed class LayoutCommandFactory : Dapper.CommandFactory<BoundArguments>
     /// <inheritdoc/>
     public override bool TryRecycle(DbCommand command) => false;
 
-    internal void Bind(in ParameterTarget target, BoundArguments args)
+    internal void Bind(in ParameterTarget target, BoundArguments args) => Bind(target, args, encoder);
+
+    internal static void Bind(in ParameterTarget target, BoundArguments args, ParameterEncoder encoder)
     {
         var visitor = new BinderVisitor(target, encoder);
         foreach (var occurrence in args.Occurrences) args.Values.Accept(occurrence, visitor);

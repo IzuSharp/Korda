@@ -31,10 +31,11 @@ internal static class GenericRowDemandGraph
                     continue;
                 var target = invocation.TargetMethod;
                 var caller = model.GetEnclosingSymbol(node.SpanStart, cancellation) as IMethodSymbol;
-                if (caller is not null && ResultUsageDiscovery.ResultType(target) is { } result &&
-                    !PortableTypeIdentity.Closed(result))
-                    pending.Enqueue(new(caller.OriginalDefinition, result,
-                        ImmutableDictionary.Create<IMethodSymbol, int>(SymbolEqualityComparer.Default)));
+                if (caller is not null)
+                    foreach (var result in ResultUsageDiscovery.ResultTypes(invocation))
+                        if (!PortableTypeIdentity.Closed(result))
+                            pending.Enqueue(new(caller.OriginalDefinition, result,
+                                ImmutableDictionary.Create<IMethodSymbol, int>(SymbolEqualityComparer.Default)));
                 if (target.DeclaringSyntaxReferences.IsEmpty || !(target.IsGenericMethod || target.ContainingType.IsGenericType))
                     continue;
                 var definition = target.OriginalDefinition;

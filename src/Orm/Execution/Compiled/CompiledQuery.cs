@@ -1,0 +1,120 @@
+using System.Data;
+using Dapper;
+
+namespace Korda.Orm.Execution;
+
+/// <summary>An immutable compiled SQL query, its argument validator and its closed row-mapping policy.</summary>
+public sealed class CompiledQuery<TArgs, TResult> where TArgs : struct
+{
+    private readonly RenderedTemplate<TResult> template;
+    private readonly CompiledArgumentValidator<TArgs> validateArguments;
+    private readonly Func<ProviderServices, CompiledArgumentFactory<TArgs>> createFactory;
+    private readonly CompiledMapping<TResult>? mapping;
+
+    /// <summary>Stores reusable query metadata. The plan retains no captured invocation values.</summary>
+    public CompiledQuery(RenderedTemplate<TResult> template, CompiledArgumentValidator<TArgs> validateArguments,
+        Func<ProviderServices, CompiledArgumentFactory<TArgs>> createFactory, CompiledMapping<TResult>? mapping = null)
+    {
+        this.template = template ?? throw new ArgumentNullException(nameof(template));
+        this.validateArguments = validateArguments ?? throw new ArgumentNullException(nameof(validateArguments));
+        this.createFactory = createFactory ?? throw new ArgumentNullException(nameof(createFactory));
+        this.mapping = mapping;
+    }
+
+    private CompiledPreparedEntry<TArgs, TResult> PrepareMetadata(ProviderServices services)
+        => new(createFactory(services), (mapping ?? Mapping<TResult>.Get()).Bind(template.Result, services));
+
+    private CompiledInvocation<TArgs, TResult> Prepare(OrmSession session, in TArgs args, CancellationToken token)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        session.Before(token);
+        session.ValidateProfile(template.Profile);
+        validateArguments(args);
+        var prepared = session.Prepare(this, PrepareMetadata);
+        prepared.Factory.Validate(args);
+        session.Services.ValidateConnection(session.Connection, session.Transaction);
+        var command = DapperAotExtensions.Command(session.Connection, session.Transaction, template.Sql, CommandType.Text,
+            session.Options.TimeoutSeconds ?? -1, prepared.Factory);
+        session.Enter();
+        return new(command, args, prepared.Rows);
+    }
+
+    private T Run<T>(OrmSession session, in TArgs args, Func<CompiledInvocation<TArgs, TResult>, T> execute)
+    {
+        var state = Prepare(session, args, default);
+        try { return execute(state); }
+        finally { session.Release(); }
+    }
+
+    private Task<T> RunAsync<T>(OrmSession session, in TArgs args, CancellationToken token,
+        Func<CompiledInvocation<TArgs, TResult>, CancellationToken, Task<T>> execute)
+    {
+        var state = Prepare(session, args, token);
+        return Completion.Await(session, state, token, execute);
+    }
+
+    /// <summary>Runs the original Dapper.AOT QueryBuffered operation with the captured arguments.</summary>
+    public List<TResult> ToList(OrmSession session, in TArgs args)
+        => Run(session, args, static s => s.Command.QueryBuffered(s.Arguments, s.Rows));
+
+    /// <summary>Admits synchronously and returns the original QueryBufferedAsync completion.</summary>
+    public Task<List<TResult>> ToListAsync(OrmSession session, TArgs args, CancellationToken cancellationToken = default)
+        => RunAsync(session, args, cancellationToken,
+            static (s, token) => s.Command.QueryBufferedAsync(s.Arguments, s.Rows, cancellationToken: token));
+
+    /// <summary>Runs the original Dapper.AOT QueryFirst operation with the captured arguments.</summary>
+    public TResult First(OrmSession session, in TArgs args)
+        => Run(session, args, static s => s.Command.QueryFirst(s.Arguments, s.Rows));
+
+    /// <summary>Admits synchronously and returns the original QueryFirstAsync completion.</summary>
+    public Task<TResult> FirstAsync(OrmSession session, TArgs args, CancellationToken cancellationToken = default)
+        => RunAsync(session, args, cancellationToken,
+            static (s, token) => s.Command.QueryFirstAsync(s.Arguments, s.Rows, cancellationToken: token));
+
+    /// <summary>Runs the original Dapper.AOT QueryFirstOrDefault operation with the captured arguments.</summary>
+    public TResult? FirstOrDefault(OrmSession session, in TArgs args)
+        => Run(session, args, static s => s.Command.QueryFirstOrDefault(s.Arguments, s.Rows));
+
+    /// <summary>Admits synchronously and returns the original QueryFirstOrDefaultAsync completion.</summary>
+    public Task<TResult?> FirstOrDefaultAsync(OrmSession session, TArgs args, CancellationToken cancellationToken = default)
+        => RunAsync(session, args, cancellationToken,
+            static (s, token) => s.Command.QueryFirstOrDefaultAsync(s.Arguments, s.Rows, cancellationToken: token));
+
+    /// <summary>Runs the original Dapper.AOT QuerySingle operation with the captured arguments.</summary>
+    public TResult Single(OrmSession session, in TArgs args)
+        => Run(session, args, static s => s.Command.QuerySingle(s.Arguments, s.Rows));
+
+    /// <summary>Admits synchronously and returns the original QuerySingleAsync completion.</summary>
+    public Task<TResult> SingleAsync(OrmSession session, TArgs args, CancellationToken cancellationToken = default)
+        => RunAsync(session, args, cancellationToken,
+            static (s, token) => s.Command.QuerySingleAsync(s.Arguments, s.Rows, cancellationToken: token));
+
+    /// <summary>Runs the original Dapper.AOT QuerySingleOrDefault operation with the captured arguments.</summary>
+    public TResult? SingleOrDefault(OrmSession session, in TArgs args)
+        => Run(session, args, static s => s.Command.QuerySingleOrDefault(s.Arguments, s.Rows));
+
+    /// <summary>Admits synchronously and returns the original QuerySingleOrDefaultAsync completion.</summary>
+    public Task<TResult?> SingleOrDefaultAsync(OrmSession session, TArgs args, CancellationToken cancellationToken = default)
+        => RunAsync(session, args, cancellationToken,
+            static (s, token) => s.Command.QuerySingleOrDefaultAsync(s.Arguments, s.Rows, cancellationToken: token));
+
+    /// <summary>Returns a single-use stream over frozen arguments with lazy admission.</summary>
+    public IAsyncEnumerable<TResult> StreamAsync(OrmSession session, TArgs args, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        return new SingleUseStream<TResult>(token =>
+        {
+            var state = Prepare(session, args, token);
+            try { return state.Command.QueryUnbufferedAsync(state.Arguments, state.Rows, token).GetAsyncEnumerator(token); }
+            catch { session.Release(); throw; }
+        }, session, cancellationToken);
+    }
+
+    /// <summary>Creates a fresh, single-use entry after validating the frozen arguments.</summary>
+    public ExecutionCommand AsCommand(in TArgs args, CommandOptions? options = null)
+    {
+        validateArguments(args);
+        return new ExecutionCommand(template.Sql, template.Profile, CommandType.Text, options ?? new(),
+            new CompiledExecutionArguments<TArgs>(args, createFactory), ExecutionResultContract.Single(template.Result, mapping));
+    }
+}
