@@ -2,7 +2,6 @@ using System;
 using System.Linq;
 using System.Text;
 using Korda.Orm.Generation.Model;
-using Microsoft.CodeAnalysis.CSharp;
 
 namespace Korda.Orm.Generation.Emission;
 
@@ -76,7 +75,7 @@ internal static class NestedRowFactoryWriter
     {
         private int serial;
         private void Line(string value) => output.AppendLine(value);
-        private static string Q(string value) => SymbolDisplay.FormatLiteral(value, true);
+        private static string Q(string value) => SchemaDeclarationWriter.Literal(value);
         private static string Bool(bool value) => value ? "true" : "false";
 
         internal string EmitRow(RowPlan row)
