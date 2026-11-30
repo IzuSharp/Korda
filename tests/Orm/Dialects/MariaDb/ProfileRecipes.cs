@@ -25,6 +25,16 @@ internal static class ProfileRecipes
         save("window", SqlRenderer.Render(Sql.Select(Sql.RowNumber().Over("by_id").As("pos")).From(users)
             .Window(window).OrderBy(id.Asc()), profile).Sql);
         save("lock", SqlRenderer.Render(query.ForShare(), profile).Sql);
+        var lockQuery = query.Where(id.Eq(Sql.Literal(11L))).ForUpdate();
+        save("take-lock", SqlRenderer.Render(lockQuery, profile).Sql);
+        save("nowait", SqlRenderer.Render(lockQuery.NoWait(), profile).Sql);
+        save("wait-zero", SqlRenderer.Render(lockQuery.WaitFor(0), profile).Sql);
+        save("skip", SqlRenderer.Render(query.OrderBy(id.Asc()).ForUpdate().SkipLocked(), profile).Sql);
+        var documents = Table.Define(Sql.Name("matrix_json"));
+        var key = documents.Column("k", SqlTypes.Text);
+        var value = documents.Column("v", SqlTypes.NullableText);
+        save("json-array", SqlRenderer.Render(Sql.Select(Sql.JsonArrayAgg(value).OrderBy(key.Asc()).As("j")).From(documents), profile).Sql);
+        save("json-object", SqlRenderer.Render(Sql.Select(Sql.JsonObjectAgg(key, value).As("j")).From(documents), profile).Sql);
         var tableName = Sql.Name("dialect_probe");
         save("create", SqlRenderer.Render(Sql.CreateTable(tableName).Column(Sql.Name("k"), SqlTypes.Int64).ToCommand(), profile).Sql);
         save("drop", SqlRenderer.Render(Sql.DropTable(tableName).ToCommand(), profile).Sql);
