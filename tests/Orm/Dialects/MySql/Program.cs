@@ -79,7 +79,7 @@ var captured = SqlRenderer.RenderAndBind(Sql.Select(Sql.Value("a'\\\0b", SqlType
 Check(captured.Template.Sql == "SELECT @p0 AS `s`", "captured text");
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal("a\0b")), profile));
 Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(u.Column("pg", AdvancedTypeCatalog.Jsonb)).From(u), profile));
-Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(1).Cast(SqlTypes.Boolean)), profile));
+Fail("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal(true).Cast(SqlTypes.Boolean)), profile));
 
 var list = Sql.ListParam("ids", SqlTypes.Int64);
 Fail("KORM-DIALECT-002", () => SqlRenderer.Render(query.Where(id.In(list)), profile, RenderShape.Empty.WithList(list, 65536)));
