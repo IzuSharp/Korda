@@ -1,0 +1,63 @@
+using System.Collections.Frozen;
+using System.Collections.Immutable;
+using System.Text.Json;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+
+namespace Korda.Orm.Compiler.Catalog;
+
+internal sealed class MethodBindingCatalog
+{
+    private readonly FrozenDictionary<(AssemblyIdentity, string), SignatureIdentity> identities;
+    internal ImmutableArray<MethodBinding> Bindings { get; }
+    internal static MethodBindingCatalog Core { get; } = Read(CatalogLoader.Resource("MethodBindings"));
+    internal bool Matches(IMethodSymbol declaration, MethodBinding binding) =>
+        identities.TryGetValue((binding.DeclaringAssembly, binding.DocumentationId), out var identity) &&
+        identity.Matches(declaration);
+
+    private MethodBindingCatalog(IEnumerable<(MethodBinding Binding, SignatureIdentity Identity)> entries)
+    {
+        Bindings = [.. entries.Select(x => x.Binding)];
+        identities = entries.ToFrozenDictionary(x => (x.Binding.DeclaringAssembly, x.Binding.DocumentationId), x => x.Identity);
+    }
+
+    internal static MethodBindingCatalog Read(byte[] bytes)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(bytes, new JsonDocumentOptions { AllowDuplicateProperties = false });
+            var root = document.RootElement;
+            CatalogValidator.Keys(root, "FormatVersion", "Bindings");
+            if (root.GetProperty("FormatVersion").GetInt32() != 1)
+                throw CatalogValidator.Invalid("Unknown binding format.");
+            var entries = new List<(MethodBinding, SignatureIdentity)>();
+            var keys = new HashSet<(AssemblyIdentity, string)>();
+            foreach (var row in root.GetProperty("Bindings").EnumerateArray())
+            {
+                CatalogValidator.Keys(row, "Assembly", "DocumentationId", "DeclaringType", "MethodName", "GenericArity",
+                    "ParameterTypes", "RefKinds", "ReturnType", "OperationId", "ReceiverRole", "ParameterRoles",
+                    "SemanticRecipeId", "ResultRuleId", "EvaluationRecipeId", "ReplayRecipeId", "AvailabilityId");
+                string Get(string key) => CatalogValidator.Text(row.GetProperty(key));
+                string[] List(string key) => row.GetProperty(key).EnumerateArray().Select(CatalogValidator.Text).ToArray();
+                var signature = new SignatureIdentity(Get("Assembly"), Get("DocumentationId"), Get("DeclaringType"),
+                    Get("MethodName"), row.GetProperty("GenericArity").GetInt32(), List("ParameterTypes"), List("RefKinds"), Get("ReturnType"));
+                var roles = row.GetProperty("ParameterRoles").EnumerateArray().Select(CatalogValidator.Role).ToImmutableArray();
+                if (!AssemblyIdentity.TryParseDisplayName(signature.Assembly, out var assembly) ||
+                    assembly.GetDisplayName() != signature.Assembly || signature.GenericArity < 0 ||
+                    !signature.DocumentationId.StartsWith("M:", StringComparison.Ordinal) ||
+                    !keys.Add((assembly, signature.DocumentationId)) || roles.Length != signature.ParameterTypes.Length ||
+                    roles.Length != signature.RefKinds.Length || signature.RefKinds.Any(k => k is not ("none" or "out" or "in" or "ref" or "ref-readonly")))
+                    throw CatalogValidator.Invalid($"Duplicate or invalid binding '{signature.DocumentationId}'.");
+                var replay = row.GetProperty("ReplayRecipeId").ValueKind == JsonValueKind.Null ? null : Get("ReplayRecipeId");
+                entries.Add((new(Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,
+                    CatalogValidator.EnumValue<ReceiverRole>(row.GetProperty("ReceiverRole")), roles, Get("SemanticRecipeId"),
+                    Get("ResultRuleId"), Get("EvaluationRecipeId"), replay, Get("AvailabilityId")), signature));
+            }
+            return new(entries);
+        }
+        catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or OverflowException)
+        {
+            throw CatalogValidator.Invalid("Malformed method binding metadata: " + e.Message);
+        }
+    }
+}
