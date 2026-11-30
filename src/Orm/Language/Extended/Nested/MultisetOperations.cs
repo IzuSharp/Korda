@@ -10,10 +10,10 @@ public static partial class Sql
     /// <summary>Projects the nested row described by a statically mapped projection.</summary>
     public static Field<T> RowAsField<T>(Projection<T> row, string? mappingId = null, NestedBudget? budget = null)
     {
-        var shape = SqlSemanticBuilder.CollectionShape(row, Mapping<T>(mappingId), budget);
+        var node = SqlSemanticBuilder.NestedRow(QueryProjection.Items(row), Mapping<T>(mappingId), budget);
         var type = SqlTypes.Define<T>(new(new("nested.row"), typeof(T),
             Nullable.GetUnderlyingType(typeof(T)) is null ? SqlNullability.NonNull : SqlNullability.Nullable, new()));
-        return new(type, new NestedRowNode(QueryProjection.Items(row), shape), row.Captured);
+        return new(type, node, row.Captured);
     }
 
     /// <summary>Collects one nested result per input row, preserving duplicates and any explicit order.</summary>
@@ -39,19 +39,17 @@ public static partial class Sql
 
     private static Field<ImmutableArray<T>> Collection<T>(Query<T> query, string? mappingId, NestedBudget? budget, bool ordered)
     {
-        var shape = SqlSemanticBuilder.CollectionShape(query.Projection, Mapping<T>(mappingId), budget);
-        var sort = query.Node switch { SelectNode n => n.OrderBy, SetNode n => n.OrderBy,
-            _ => throw new KordaOrmException("KORM-NESTED-004", "Multiset", "Unsupported nested query shape.") };
-        if (ordered && sort.IsEmpty)
-            throw new KordaOrmException("KORM-NESTED-004", "Collect", "An ordered collection requires a nonempty explicit ORDER BY.");
-        return new(CollectionType<T>(), new NestedMultisetNode(query.Node, sort, ordered, shape), query.Captured);
+        var node = SqlSemanticBuilder.NestedCollection(query.Node, QueryProjection.Items(query.Projection),
+            Mapping<T>(mappingId), budget, ordered);
+        return new(CollectionType<T>(), node, query.Captured);
     }
 
     private static Field<ImmutableArray<T>> CollectionAggregate<T>(Projection<T> projection, string? mappingId, NestedBudget? budget, bool distinct)
     {
-        var shape = SqlSemanticBuilder.CollectionShape(projection, Mapping<T>(mappingId), budget);
+        var items = QueryProjection.Items(projection);
+        var shape = SqlSemanticBuilder.CollectionShape(items, Mapping<T>(mappingId), budget);
         var type = CollectionType<T>();
-        var fields = QueryProjection.Items(projection).Select(x => x.Expression).ToImmutableArray();
+        var fields = items.Select(x => x.Expression).ToImmutableArray();
         var n = SqlSemanticBuilder.AggregateCall(distinct ? AggregateId.MultisetAggDistinct : AggregateId.MultisetAgg,
             fields, distinct, null, [], type.Descriptor, null) with { CollectionShape = shape };
         return new(type, n, projection.Captured);
@@ -63,15 +61,30 @@ internal static partial class SqlSemanticBuilder
     private static readonly NestedBudget DefaultNestedBudget = new(1_048_576, 10_000, 32);
 
     // jOOQ 3.21.10 Multiset, MultisetAgg and RowAsField, commit 3c58109e7ab69772de75e640852935ee7e284177.
-    internal static NestedShapeDescriptor CollectionShape<T>(Projection<T> projection, string mappingId, NestedBudget? requested)
+    internal static NestedRowNode NestedRow(ImmutableArray<ProjectionItem> items, string mappingId, NestedBudget? budget) =>
+        new(items, CollectionShape(items, mappingId, budget));
+
+    internal static NestedMultisetNode NestedCollection(QueryNode source, ImmutableArray<ProjectionItem> items,
+        string mappingId, NestedBudget? budget, bool ordered)
     {
-        var children = projection.Fields.Select(f => Unalias(QueryProjection.Payload(f).Node)).ToArray();
+        var sort = source switch
+        {
+            SelectNode select => select.OrderBy,
+            SetNode set => set.OrderBy,
+            _ => throw new KordaOrmException("KORM-NESTED-004", "Multiset", "Unsupported nested query shape.")
+        };
+        if (ordered && sort.IsEmpty)
+            throw new KordaOrmException("KORM-NESTED-004", "Collect", "An ordered collection requires a nonempty explicit ORDER BY.");
+        return new(source, sort, ordered, CollectionShape(items, mappingId, budget));
+    }
+
+    internal static NestedShapeDescriptor CollectionShape(ImmutableArray<ProjectionItem> items, string mappingId, NestedBudget? requested)
+    {
         var columns = ImmutableArray.CreateBuilder<ResultColumn>();
         var members = ImmutableArray.CreateBuilder<ResultMember>();
-        for (int i = 0; i < children.Length; i++)
+        foreach (var item in items)
         {
-            var leaf = projection.Shape.Columns[i];
-            (ResultMemberKind kind, NestedShapeDescriptor? nested) = children[i] switch
+            (ResultMemberKind kind, NestedShapeDescriptor? nested) = Unalias(item.Expression) switch
             {
                 NestedRowNode n => (ResultMemberKind.RequiredRow, n.Shape),
                 NestedOptionalRowNode n => (ResultMemberKind.OptionalRow, n.Shape),
@@ -83,8 +96,8 @@ internal static partial class SqlSemanticBuilder
             var first = columns.Count;
             if (kind is ResultMemberKind.RequiredRow or ResultMemberKind.OptionalRow)
                 foreach (var c in nested!.RowColumns) columns.Add(c with { Ordinal = columns.Count, Alias = $"n{first}_{c.Ordinal}" });
-            else columns.Add(leaf with { Ordinal = first });
-            members.Add(new(leaf.Alias, first, columns.Count - first, kind, projection.Fields[i].TypeDescriptor, nested));
+            else columns.Add(new(first, item.Alias, item.Type, EffectiveConversion(item.Expression)));
+            members.Add(new(item.Alias, first, columns.Count - first, kind, item.Type, nested));
         }
         var row = new ResultShape(columns.ToImmutable(), members.ToImmutable());
         if (string.IsNullOrWhiteSpace(mappingId) || row.Members.IsEmpty)
