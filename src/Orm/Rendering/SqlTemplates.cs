@@ -18,7 +18,7 @@ public static class SqlTemplates
     {
         ArgumentNullException.ThrowIfNull(result);
         ValidateCommand(sql, profile, parameters);
-        var layout = new TemplateLayout(parameters, listParameters, profile);
+        var layout = new TemplateLayout(parameters, listParameters, profile, []);
         var id = TemplateFingerprint.Declared(sql, profile, layout, result);
         return new(id, sql, profile, layout.Parameters, layout.ListParameters, result);
     }
@@ -32,7 +32,7 @@ public static class SqlTemplates
         ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters)
     {
         ValidateCommand(sql, profile, parameters);
-        var layout = new TemplateLayout(parameters, listParameters, profile);
+        var layout = new TemplateLayout(parameters, listParameters, profile, []);
         var id = TemplateFingerprint.Declared(sql, profile, layout, result: null);
         return new(id, sql, profile, layout.Parameters, layout.ListParameters);
     }
@@ -40,13 +40,19 @@ public static class SqlTemplates
     /// <summary>Restores a statically compiled result plan with its original semantic fingerprint.</summary>
     public static RenderedTemplate<T> FromCompiled<T>(TemplateId id, string sql, SqlProfile profile,
         ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
-        ResultShape result, string semanticVersion)
+        ResultShape result, string semanticVersion) =>
+        FromCompiled<T>(id, sql, profile, parameters, listParameters, result, semanticVersion, []);
+
+    /// <summary>Restores a compiled result plan and its ordered lowering diagnostics.</summary>
+    public static RenderedTemplate<T> FromCompiled<T>(TemplateId id, string sql, SqlProfile profile,
+        ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
+        ResultShape result, string semanticVersion, ImmutableArray<string> appliedRuleIds)
     {
         ValidateCompiled(id, semanticVersion);
         ArgumentNullException.ThrowIfNull(result);
         ValidateCommand(sql, profile, parameters);
         TemplateFingerprint.ValidateResult(result);
-        return new(id, sql, profile, parameters, listParameters, result);
+        return new(id, sql, profile, parameters, listParameters, result, appliedRuleIds);
     }
 
     /// <summary>Restores a statically compiled nonquery plan.</summary>
@@ -58,11 +64,17 @@ public static class SqlTemplates
     /// <summary>Restores a typed statement with its explicit session admission requirement.</summary>
     public static RenderedMutationTemplate FromCompiledCommand(TemplateId id, string sql, SqlProfile profile,
         ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
-        string semanticVersion, StatementSessionRequirement sessionRequirement)
+        string semanticVersion, StatementSessionRequirement sessionRequirement) =>
+        FromCompiledCommand(id, sql, profile, parameters, listParameters, semanticVersion, sessionRequirement, []);
+
+    /// <summary>Restores a compiled statement with its admission policy and ordered lowering diagnostics.</summary>
+    public static RenderedMutationTemplate FromCompiledCommand(TemplateId id, string sql, SqlProfile profile,
+        ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
+        string semanticVersion, StatementSessionRequirement sessionRequirement, ImmutableArray<string> appliedRuleIds)
     {
         ValidateCompiled(id, semanticVersion);
         ValidateCommand(sql, profile, parameters);
-        return new(id, sql, profile, parameters, listParameters, sessionRequirement);
+        return new(id, sql, profile, parameters, listParameters, sessionRequirement, appliedRuleIds);
     }
 
     private static void ValidateCompiled(TemplateId id, string semanticVersion)

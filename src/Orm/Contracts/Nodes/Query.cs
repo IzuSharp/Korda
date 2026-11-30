@@ -83,6 +83,8 @@ internal sealed record SelectNode(
     LockClauseNode? LockClause) : QueryNode(NodeKind.Select)
 {
     internal FixedSelectText? Hint { get; init; }
+    // Logical members and physical ordinals after nested projection lowering.
+    internal ResultShape? NestedResult { get; init; }
     internal ViewAccess ViewAccess { get; init; }
     internal bool LimitPercent { get; init; }
     internal bool LimitWithTies { get; init; }
