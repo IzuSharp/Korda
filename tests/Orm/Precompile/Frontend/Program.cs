@@ -32,6 +32,11 @@ const string source = """
         int Reordered(Func<int> read, Func<OrmSession> open) => QueryExecutionExtensions.First(session: open(),
             query: Sql.Select(Sql.Value(type: SqlTypes.Int32, value: read())));
         int Opaque(int value, SqlType<int> type, OrmSession session) => Sql.Select(Sql.Value(value, type)).First(session);
+        object Render(Query<int> query, SqlProfile profile) => SqlRenderer.Render(query, profile);
+        object Bind(RenderedTemplate<int> template, ParameterValues values) => template.Bind(values);
+        object RenderBind(Query<int> query, SqlProfile profile) => SqlRenderer.RenderAndBind(query, profile);
+        object Command(BoundCommand<int> cmd) => cmd.AsCommand();
+        object Cardinality(Query<int> query, OrmSession session) => query.SingleAsync(session);
         class Foreign { public int First(OrmSession session) => 9; }
     }
     """;
@@ -59,11 +64,11 @@ var rows = new[] { Row(first, "execution.first"), Row(select, "select.projection
 ImmutableArray<ProfileCandidate> profiles = [new("lite", SqliteProfile.Create(), "fixture"),
     new("pg", PostgreSqlProfile.Create(), "fixture"), new("my", MySqlProfile.Create(0), "fixture"),
     new("ma", MariaDbProfile.Create(0), "fixture")];
-ImmutableArray<FrontendSite> Analyze(IEnumerable<MethodBinding> bindings, SqlPrecompilePolicy policy) =>
+ImmutableArray<FrontendSite> Analyze(IEnumerable<MethodBinding> bindings, SqlPrecompilePolicy policy, ImmutableArray<string>? defaults = null) =>
     FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(tree.GetText().GetChecksum().AsSpan()),
         policy, profiles, bindings, (method, binding) => new[] { first, select, one, valueCall }.Any(call =>
             SymbolEqualityComparer.Default.Equals(KnownMethodMatcher.Definition(call.TargetMethod), method) &&
-            method.GetDocumentationCommentId() == binding.DocumentationId), default);
+            method.GetDocumentationCommentId() == binding.DocumentationId), default, defaults);
 void Check(bool value, string reason)
 {
     if (!value) throw new InvalidOperationException(reason);
@@ -72,7 +77,15 @@ var suite = args.SingleOrDefault() ?? "all";
 var sites = Analyze(rows, SqlPrecompilePolicy.Auto);
 if (suite is "all" or "binding")
 {
-    Check(sites.Length == 9, "Unrelated lookalike should be ignored.");
+    Check(sites.Length == 14, "Unrelated lookalike should be ignored.");
+    var emptyDefaults = Analyze(rows, SqlPrecompilePolicy.Auto, []);
+    Check(emptyDefaults[0].Plan?.ProfileCandidates is [{ Name: "lite" }] &&
+        emptyDefaults[1].Diagnostic is { Code: "ORMPC027", Severity: ProtocolSeverity.Info },
+        "An explicit selection must work with empty defaults; an unselected site must report its miss.");
+    Check(Analyze(rows, SqlPrecompilePolicy.Require, [])[1].Diagnostic is { Code: "ORMPC027", Severity: ProtocolSeverity.Error },
+        "An unselected required site needs at least one default.");
+    Check(sites.Skip(9).All(s => s.Diagnostic is { Code: "ORMPC002", OperationId: not null }),
+        "Unbound render, bind, command construction and cardinality sites must retain their identity.");
     Check(sites[0].Plan?.ProfileCandidates is [{ Name: "lite" }], "Nearest named profile subset was lost.");
     Check(sites[2].Diagnostic?.Code == "ORMPC003", "Unproved local must not produce a plan.");
     Check(sites[3].Diagnostic?.Code == "ORMPC013", "Quoted source would change observably.");
