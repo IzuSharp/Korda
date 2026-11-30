@@ -16,6 +16,7 @@
     <InternalsVisibleTo Include="Korda.Orm.Query.Tests" />
     <InternalsVisibleTo Include="Korda.Orm.Expressions.Tests" />
     <InternalsVisibleTo Include="Korda.Orm.Dml.Tests" />
+    <InternalsVisibleTo Include="Korda.Orm.Nested.Tests" />
     <InternalsVisibleTo Include="Korda.Orm.Relational.Tests" />
     <InternalsVisibleTo Include="Korda.Orm.LanguageExpansion.Tests" />
   </ItemGroup>
