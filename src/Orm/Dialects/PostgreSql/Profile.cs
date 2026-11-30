@@ -16,6 +16,9 @@ public static class PostgreSqlProfile
         PlaceholderStyle.Numbered, RequiredSettings) { Rules = PostgreSqlRules.Instance };
 }
 
+// Core writing and the generated capability catalogue own the jOOQ 3.21.10
+// SelectQueryImpl, InsertQueryImpl, AbstractDMLQuery and SortFieldImpl adaptations.
+// Keep dialect callbacks on the same path for compile-time and runtime models.
 internal sealed class PostgreSqlRules : IDialectRules
 {
     internal static PostgreSqlRules Instance { get; } = new();

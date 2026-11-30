@@ -10,6 +10,9 @@ internal static partial class Program
         Exact(SqlRenderer.Render(query, Pg).Sql, """SELECT decode('0027ff', 'hex') AS "data" FROM "one.two"."a""b" """.TrimEnd());
         Exact(SqlRenderer.Render(Sql.Select(Sql.Literal(@"it's\one", SqlTypes.Text).As("s")), Pg).Sql,
             """SELECT 'it''s\one' AS "s" """.TrimEnd());
+        var instant = Sql.Literal(new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero).AddTicks(10), SqlTypes.TimestampTz);
+        var instantSql = SqlRenderer.Render(Sql.Select(instant.As("t")), Pg);
+        Check(instantSql.Sql.Contains("CAST('2025-01-01 00:00:00.000001+00:00' AS timestamp(6) with time zone)"));
         var domain = DomainType<long>.Create(Sql.Name("sp.äce", """q"|:x"""), SqlTypes.Int64, _ => true);
         var f = U.Column("amount", domain.Type);
         Exact(SqlRenderer.Render(Sql.Select(f.Cast(domain.Type).As("n")).From(U), Pg).Sql,
@@ -31,7 +34,7 @@ internal static partial class Program
         var update = Sql.Set(name, Sql.Excluded(name));
         var command = insert.OnConflict(id).DoUpdate(update).Returning(Sql.Project<Row<long,string>>(id.As("Id"), name.As("Name")));
         var result = SqlRenderer.RenderAndBind(command, Pg);
-        Exact(result.Template.Sql, """INSERT INTO "users" ("id", "name", "score", "email") VALUES ($1, $2, $3, $4) ON CONFLICT ("id") DO UPDATE SET "name" = "excluded"."name" RETURNING "id" AS "Id", "name" AS "Name" """.TrimEnd());
+        Exact(result.Template.Sql, Fixture("pg-upsert"));
         Check(result.Template.Result.Columns is [{ Alias: "Id" }, { Alias: "Name" }]);
         Reject("KORM-DIALECT-004", () => SqlRenderer.Render(insert.OnAnyUniqueKey().DoUpdate(update), Pg));
         var targeted = insert.OnConflict(id).TargetWhere(id.Gt(0L)).DoUpdate(update).ConflictUpdateWhere(name.IsNotNull());
@@ -52,7 +55,11 @@ internal static partial class Program
         var insert = Sql.InsertInto(Users, id).Values(Sql.Value(4L, SqlTypes.Int64)).Returning(Sql.Project<long>(id));
         var cte = Sql.Cte("changed", insert);
         var r = cte.As("c");
-        var with = SqlRenderer.Render(Sql.Select(r.Column("id", SqlTypes.Int64)).From(r).With(cte), Pg);
+        var query = Sql.Select(r.Column("id", SqlTypes.Int64)).From(r).With(cte);
+        var with = SqlRenderer.Render(query, Pg);
+        var select = (SelectNode)query.Node;
+        var recursive = select with { Ctes = [select.Ctes[0] with { Recursive = true }] };
+        Reject("KORM-QUERY-002", () => SqlRenderer.Render(new Query<long>(query.Projection, recursive, query.Captured), Pg));
         Check(with.Sql.StartsWith("""WITH "changed"("id") AS (INSERT INTO "users" """, StringComparison.Ordinal) &&
             with.Sql.Contains("""FROM "changed" AS "c" """.TrimEnd(), StringComparison.Ordinal) && with.Parameters.Length == 1);
     }
@@ -63,6 +70,7 @@ internal static partial class Program
         var distinct = Sql.Select(Id.As("Id")).From(U).DistinctOn(Id, Score);
         Check(SqlRenderer.Render(distinct.OrderBy(Score.Asc(), Id.Asc(), other.Asc()), Pg).Sql.Contains("DISTINCT ON"));
         Check(SqlRenderer.Render(distinct.OrderBy(Score.Asc()), Pg).Result.Columns.Length == 1);
+        Check(SqlRenderer.Render(distinct.DistinctOn(Id, Id).OrderBy(Id.Asc(), other.Asc()), Pg).Sql.Contains("DISTINCT ON"));
         Reject("KORM-DIALECT-006", () => SqlRenderer.Render(distinct.OrderBy(Id.Asc(), other.Asc()), Pg));
         Reject("KORM-DIALECT-006", () => SqlRenderer.Render(distinct.OrderBy(Id.Asc(), other.Asc(), Score.Desc()), Pg));
         var rank = Sql.RowNumber().Over(Sql.Window().OrderBy(Id.Asc()));
@@ -101,6 +109,7 @@ internal static partial class Program
     private static void Ddl()
     {
         var name = Sql.Name("pg_sample");
+        Reject("KORM-DIALECT-004", () => SqlRenderer.Render(Sql.AlterTable(name).DropPrimaryKey().ToCommand(), Pg));
         var ddl = SqlRenderer.Render(Sql.CreateTable(name).Column(Sql.Name("id"), SqlTypes.Int64).ToCommand(), Pg);
         Check(ddl.Sql.Contains("""CREATE TABLE "pg_sample" """) && ddl.Sql.Contains("\"id\" BIGINT"));
         Check(SqlRenderer.Render(Sql.DropTable(name).ToCommand(), Pg).Sql.StartsWith("""DROP TABLE "pg_sample" """.TrimEnd()));

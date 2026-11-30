@@ -27,6 +27,12 @@ internal static partial class Program
         if (!expected) throw new InvalidOperationException(expression);
     }
 
+    private static string Fixture(string name)
+    {
+        using var document = System.Text.Json.JsonDocument.Parse(File.ReadAllText(name + ".json"));
+        return document.RootElement.GetProperty("sql").GetString()!;
+    }
+
     private static void Exact(string actual, string expected)
     {
         if (actual != expected) throw new InvalidOperationException($"Expected {expected}, got {actual}");
@@ -61,7 +67,7 @@ internal static partial class Program
         var query = Sql.Select(Id.As("Id")).From(U).Where(score.Ge(slot).Or(Id.Eq(slot))).OrderBy(Id.Asc());
         var cmd = SqlRenderer.RenderAndBind(query, Pg, ParameterValues.Empty.With(slot, 2L));
         var plan = cmd.Template;
-        Exact(plan.Sql, """SELECT "u"."id" AS "Id" FROM "users" AS "u" WHERE ("u"."score" >= $1 OR "u"."id" = $2) ORDER BY "u"."id" ASC""");
+        Exact(plan.Sql, Fixture("pg-repeat"));
         Check(plan.Parameters is [{ Ordinal: 0, Name: "" }, { Ordinal: 1, Name: "" }] &&
             plan.Parameters.All(p => p.Slot == slot.Id && p.Type == SqlTypes.Int64.Descriptor));
         Check(plan.Result.Columns is [{ Alias: "Id" }]);
@@ -80,7 +86,7 @@ internal static partial class Program
         var test = SqlRenderer.Render(query.Where(Score.IsNull()), Pg);
         Check(test.Sql.Contains("\"u\".\"score\" IS NULL", StringComparison.Ordinal) && test.Parameters.IsEmpty);
         Check(SqlRenderer.Render(query.OrderBy(Score.Asc().NullsLast(), Id.Asc()), Pg).Sql
-            .EndsWith("""ORDER BY "u"."score" ASC NULLS LAST, "u"."id" ASC""", StringComparison.Ordinal));
+            .EndsWith(Fixture("pg-null-order"), StringComparison.Ordinal));
     }
 
     private static void Budget()
