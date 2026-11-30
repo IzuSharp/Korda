@@ -18,6 +18,10 @@ internal static class ScalarTests
         Reject("KORM-BIND-005",() => services.ValidateValue(amount,1.001m,decimalUse));
         Reject("KORM-BIND-005",() => services.ValidateValue(SqlTypes.Timestamp,new DateTime(2030,1,1,0,0,0,DateTimeKind.Utc),Use(SqlTypes.Timestamp,"local")));
         Reject("KORM-BIND-005",() => services.ValidateValue(SqlTypes.DayToSecond,TimeSpan.FromTicks(1),Use(SqlTypes.DayToSecond,"micros")));
+        var nonUtc = new DateTimeOffset(2030, 1, 1, 0, 0, 0, TimeSpan.FromHours(1));
+        Reject("KORM-BIND-005", () => services.ValidateValue(SqlTypes.TimestampTz, nonUtc, Use(SqlTypes.TimestampTz, "offset")));
+        var fractional = new DateTime(2030, 1, 1).AddTicks(1);
+        Reject("KORM-BIND-005", () => services.ValidateValue(SqlTypes.Timestamp, fractional, Use(SqlTypes.Timestamp, "ticks")));
         var binary = new byte[]{0,255};
         var frozen = ParameterCapture.Capture(SqlTypes.Binary,binary);
         binary[0] = 17;

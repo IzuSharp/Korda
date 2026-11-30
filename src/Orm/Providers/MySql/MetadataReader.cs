@@ -25,31 +25,7 @@ public sealed class MySqlCatalogReader : ISchemaCatalogReader
                 "The catalog changed during acquisition.","/relations")]);
         var result = SchemaSnapshotTransform.Apply(second.Snapshot, options.Includes, options.Excludes,
             options.Overrides, options.UnresolvedTypes);
-        var snapshot = result.Snapshot ?? throw new SchemaValidationException(result.Diagnostics);
-        if (options.UnresolvedTypes == UnresolvedTypePolicy.Error) ValidateEnumBindings(snapshot);
-        return snapshot;
-    }
-
-    private static void ValidateEnumBindings(SchemaSnapshot snapshot)
-    {
-        // Enum retains ordered labels in schema v1. MySQL ENUM and SET still need
-        // explicit CLR codecs, including for external foreign-key target types.
-        var enums = snapshot.Types.Where(t => t.Kind == SchemaTypeKind.Enum).Select(t => t.Id).ToHashSet();
-        foreach (var relation in snapshot.Relations)
-        {
-            foreach (var column in relation.Columns.Where(c => enums.Contains(c.TypeId)))
-                Require(column.Id);
-            foreach (var fk in relation.ForeignKeys.Where(fk => fk.ExternalTarget))
-                foreach (var target in fk.TargetColumns.Where(c => enums.Contains(c.TypeId)))
-                    Require(target.TypeId);
-        }
-
-        void Require(SchemaId id)
-        {
-            if (SchemaBindingResolver.Resolve(snapshot,id)?.CodecId is null)
-                throw new SchemaValidationException([new("ORMSCHEMA007",SchemaDiagnosticSeverity.Error,
-                    "The MySQL enum or set requires an explicit codec binding.","/types",id)]);
-        }
+        return result.Snapshot ?? throw new SchemaValidationException(result.Diagnostics);
     }
 
     private sealed class Relation(SchemaQualifiedName name, SchemaRelationKind kind)

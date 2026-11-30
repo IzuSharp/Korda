@@ -32,7 +32,7 @@ internal static class AdvancedTests
             Add(SqlTypes.TimestampTz,instant,"instant");
             await command.ExecuteNonQueryAsync();
             command.Parameters.Clear();
-            command.CommandText = "SELECT small_value,large_value,logical,uuid_value,doc,bin,stamp,instant FROM korda_driver_codecs";
+            command.CommandText = "SELECT small_value,large_value,logical,uuid_value,doc,bin,stamp,instant, JSON_UNQUOTE(JSON_EXTRACT(doc,'$.n')),JSON_UNQUOTE(JSON_EXTRACT(doc,'$.v')) FROM korda_driver_codecs";
             await using (var row = await command.ExecuteReaderAsync())
             {
                 if (!await row.ReadAsync()) throw new Exception("Missing codec fixture row.");
@@ -46,6 +46,7 @@ internal static class AdvancedTests
                     throw new Exception("Dynamic mapping lost family-specific JSON metadata.");
                 if (!Read<bool>(2) || Read<Guid>(3) != uuid ||
                     !Read<JsonText>(4).ToString().Contains("O'Reilly",StringComparison.Ordinal) ||
+                    row.GetString(8) != "17" || row.GetString(9) != "O'Reilly" ||
                     Read<DateTime>(6) != local || Read<DateTime>(6).Kind != DateTimeKind.Unspecified ||
                     Read<DateTimeOffset>(7) != instant)
                     throw new Exception("Typed JSON, bool, UUID or timestamp roundtrip failed.");
@@ -58,12 +59,26 @@ internal static class AdvancedTests
             command.CommandText = "UPDATE korda_driver_codecs SET logical=2,doc=NULL";
             await command.ExecuteNonQueryAsync();
             command.CommandText = "SELECT logical,doc FROM korda_driver_codecs";
-            await using var invalid = await command.ExecuteReaderAsync();
-            if (!await invalid.ReadAsync()) throw new Exception("Missing invalid boolean row.");
-            var booleanReader = services.BindRawReader<bool>(invalid,0,new(0,"logical",typeof(bool),false));
-            ScalarTests.Reject("KORM-TYPE-005",() => booleanReader(invalid,0));
-            var doc = services.BindRawReader<JsonText?>(invalid,1,new(1,"doc",typeof(JsonText?),true));
-            if (doc(invalid,1) != null) throw new Exception("SQL NULL became JSON data.");
+            await using (var invalid = await command.ExecuteReaderAsync())
+            {
+                if (!await invalid.ReadAsync()) throw new Exception("Missing invalid boolean row.");
+                var booleanReader = services.BindRawReader<bool>(invalid,0,new(0,"logical",typeof(bool),false));
+                ScalarTests.Reject("KORM-TYPE-005",() => booleanReader(invalid,0));
+                var doc = services.BindRawReader<JsonText?>(invalid,1,new(1,"doc",typeof(JsonText?),true));
+                if (doc(invalid,1) != null) throw new Exception("SQL NULL became JSON data.");
+            }
+            foreach (string text in new[] { "null", "\"null\"" })
+            {
+                command.CommandText = "UPDATE korda_driver_codecs SET doc=@value";
+                Add(AdvancedTypeCatalog.Json, JsonText.Parse(text), "value");
+                await command.ExecuteNonQueryAsync();
+                command.Parameters.Clear();
+                command.CommandText = "SELECT doc FROM korda_driver_codecs";
+                await using var result = await command.ExecuteReaderAsync();
+                if (!await result.ReadAsync()) throw new Exception("Missing JSON fixture row.");
+                var read = services.BindRawReader<JsonText?>(result, 0, new(0, "doc", typeof(JsonText?), true));
+                if (read(result, 0)?.ToString() != text) throw new Exception("JSON literal and JSON string null were conflated.");
+            }
         }
         finally
         {
