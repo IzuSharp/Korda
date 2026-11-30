@@ -7,7 +7,7 @@ namespace Korda.Orm.Compiler.Analysis;
 internal sealed record SitePolicy(SqlPrecompilePolicy Policy, ImmutableArray<ProfileCandidate> Profiles, string? Error)
 {
     internal static SitePolicy Resolve(SemanticModel model, SyntaxNode syntax, SqlPrecompilePolicy buildPolicy,
-        ImmutableArray<ProfileCandidate> profiles, CancellationToken token)
+        ImmutableArray<ProfileCandidate> profiles, CancellationToken token, ImmutableArray<string>? defaultProfiles)
     {
         if (buildPolicy == SqlPrecompilePolicy.Off) return new(buildPolicy, [], null);
         var attribute = model.Compilation.SourceModule.ReferencedAssemblySymbols
@@ -42,6 +42,7 @@ internal sealed record SitePolicy(SqlPrecompilePolicy Policy, ImmutableArray<Pro
             ? buildPolicy : selected ?? buildPolicy;
         if (profiles.Select(p => p.Name).Distinct(StringComparer.Ordinal).Count() != profiles.Length)
             return new(effective, [], "Duplicate profile names.");
+        if (names.IsDefault && defaultProfiles is { } defaults) names = defaults;
         if (names.IsDefault) return new(effective, profiles, null);
         if (names.Distinct(StringComparer.Ordinal).Count() != names.Length ||
             names.Any(name => string.IsNullOrWhiteSpace(name) || !profiles.Any(p => p.Name == name)))
