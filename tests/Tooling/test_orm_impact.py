@@ -593,14 +593,14 @@ class OrmImpactTests(unittest.TestCase):
     def test_shared_command_entries_belong_to_execution_core(self):
         paths = ["src/Orm/Execution/" + name + ".cs" for name in
                  ("ExecutionCommand", "ExecutionCommandExtensions", "ParameterTarget", "IExecutionArguments",
-                  "IExecutionReaderLease", "DeclaredExecutionResult", "DeclaredNonQueryFactory", "PendingOutputValues",
+                  "DdlExecutionExtensions", "SqlStatementExecutionExtensions", "IExecutionReaderLease", "DeclaredExecutionResult", "DeclaredNonQueryFactory", "PendingOutputValues",
                   "OutputValue", "SingleExecutionContext", "ParameterNameRules", "ProviderExecutionCapabilities")]
         plan = self.plan(*paths)
         self.assertEqual(set(plan["reasons"]["orm-execution-core"]), set(paths))
         self.assertNotIn("orm-language-expansion-tests", plan["modules"])
         self.no_legacy(plan)
         shared = self.plan("tests/Orm/Rendering/RenderProfiles.cs")
-        self.assertEqual(set(shared["modules"]), {"orm-render", "orm-execution-core"})
+        self.assertEqual(set(shared["modules"]), {"orm-render", "orm-execution-core", "orm-language-expansion-tests"})
         self.assertFalse(shared["module_packages"])
         fixture = self.plan("tests/Orm/Execution/LifecycleChecks.cs")
         self.assertEqual(fixture["modules"], ["orm-execution-core"])
