@@ -98,6 +98,8 @@ internal sealed record ReturningProjectionNode(RelationId Target,
     internal DataChangeImage? Image { get; init; }
     internal string? ImageAlias { get; init; }
     internal string? MergeActionAlias { get; init; }
+    // Logical members and physical ordinals after nested projection lowering.
+    internal ResultShape? NestedResult { get; init; }
     public ImmutableArray<ProjectionItem> Items { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Items);
 }
 

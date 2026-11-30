@@ -20,5 +20,7 @@
     <InternalsVisibleTo Include="Korda.Orm.Dml.Tests" />
     <InternalsVisibleTo Include="Korda.Orm.Relational.Tests" />
     <InternalsVisibleTo Include="Korda.Orm.LanguageExpansion.Tests" />
+    <InternalsVisibleTo Include="Korda.Orm.AdvancedTypes.Tests" />
+    <InternalsVisibleTo Include="Korda.Orm.Rendering.Tests" />
   </ItemGroup>
 </Project>

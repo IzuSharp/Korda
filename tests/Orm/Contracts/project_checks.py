@@ -112,6 +112,7 @@ def check_projects(projects):
                              (SOURCE / "Contracts/AssemblyInfo.cs").read_text()))
     expected_friends = (PURE - {"Contracts"}) | {"Execution", "Parser", "Compiler", "Contracts.Tests", *DRIVERS}
     expected_friends.update({"Types.Tests", "Query.Tests", "Expressions.Tests", "Dml.Tests", "Relational.Tests", "LanguageExpansion.Tests"})
+    expected_friends.update({"AdvancedTypes.Tests", "Nested.Tests", "Rendering.Tests"})
     equal("Foundation friends", friends, {"Korda.Orm." + friend for friend in expected_friends})
 
 
