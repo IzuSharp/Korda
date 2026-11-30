@@ -12,6 +12,10 @@ var renamed = source with { Overrides = [new SchemaOverride(relation.Id, "Rename
 var trusted = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator);
 var references = trusted.Select(p => MetadataReference.CreateFromFile(p)).ToImmutableArray();
 var refs = new[] { Compile("ArchiveOne", source), Compile("ArchiveTwo", renamed) };
+var names = new[] { "class", "a-b", "a_u002D_b", "Table", "😀", "𐐀", "日本" };
+var namedColumns = names.Select((n, i) => relation.Columns[0] with {
+    Id = SchemaIdentity.Column(relation.Id, n), Name = n, Ordinal = i }).ToImmutableArray();
+Compile("EscapedMembers", source with { Relations = [relation with { Columns = namedColumns }] });
 var compilation = CSharpCompilation.Create("MetadataConsumer", references: references.Concat(refs));
 var attribute = compilation.GetTypeByMetadataName(typeof(CompiledSchemaAttribute).FullName!)!;
 var schemas = refs.Select(reference =>
@@ -36,9 +40,11 @@ MetadataReference Compile(string name, SchemaSnapshot snapshot)
     var attributes = string.Join("\n", SchemaMetadata.Create(snapshot).Select(c =>
         $"[assembly: global::Korda.Orm.CompiledSchema({Literal(c.SchemaId)}, {Literal(c.CanonicalHash)}, " +
         $"{c.ChunkIndex}, {c.ChunkCount}, {Literal(c.CanonicalJsonChunk)})]"));
-    string declaration = SchemaIdentifierMap.Create(snapshot)[relation.Id];
+    var map = SchemaIdentifierMap.Create(snapshot);
+    string declaration = map[relation.Id];
+    string fields = string.Join("\n", snapshot.Relations.Single().Columns.Select(c => "public int " + map[c.Id] + " => 0;"));
     var syntax = CSharpSyntaxTree.ParseText(attributes + "\nnamespace Example.Archive { public static class Tables { public static int " +
-        declaration + " => throw new System.Exception(); } }");
+        declaration + " => throw new System.Exception(); } public sealed class " + declaration + " { " + fields + " } }");
     var producer = CSharpCompilation.Create(name, [syntax], references, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
     using var metadata = new MemoryStream();
     var emission = producer.Emit(metadata, options: new EmitOptions(metadataOnly: true, includePrivateMembers: false));

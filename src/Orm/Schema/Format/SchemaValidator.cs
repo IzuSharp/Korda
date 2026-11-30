@@ -32,6 +32,8 @@ public static class SchemaSnapshotValidator
         private readonly Dictionary<SchemaId, SchemaKey> keys = new();
         private readonly Dictionary<SchemaId, SchemaOverride> overrides = new();
         private readonly HashSet<SchemaId> all = new();
+        private readonly HashSet<SchemaId> columnBoundTypes = new();
+        private readonly HashSet<SchemaId> needsTypeBinding = new();
         private bool Sqlite => snapshot.Profile.Family == "Sqlite";
 
         internal ImmutableArray<SchemaDiagnostic> Run(UnresolvedTypePolicy policy)
@@ -75,6 +77,19 @@ public static class SchemaSnapshotValidator
                     entry.TypeBinding is not null && (relations.ContainsKey(entry.Target) || !BindingSyntax.Valid(entry.TypeBinding)))
                     Error(6, "/overrides", entry.Target);
             }
+            // Determine outstanding uses once, including external FK columns and transitive type dependencies.
+            foreach (var column in columns.Values)
+            {
+                if (overrides.TryGetValue(column.Id, out var entry) && entry.TypeBinding?.CodecId != null)
+                    columnBoundTypes.Add(column.TypeId);
+                else needsTypeBinding.Add(column.TypeId);
+            }
+            foreach (var type in types.Values)
+                if (Dependency(type) is { } dependency) needsTypeBinding.Add(dependency);
+            foreach (var relation in relations.Values)
+                foreach (var fk in relation.ForeignKeys)
+                    if (fk.ExternalTarget)
+                        foreach (var column in fk.TargetColumns) needsTypeBinding.Add(column.TypeId);
             for (int i = 0; i < snapshot.Types.Length; i++) Type(snapshot.Types[i], At("/types", i), policy);
             Cycles();
             for (int i = 0; i < snapshot.Relations.Length; i++) Relation(snapshot.Relations[i], At("/relations", i));
@@ -125,12 +140,13 @@ public static class SchemaSnapshotValidator
             if (Dependency(t) is { } item && !types.ContainsKey(item)) Error(4, path, t.Id);
             Facets(t.Facets, t.Dimensions, path, t.Id);
             if (t.Binding is not null && !BindingSyntax.Valid(t.Binding)) Error(6, path + "/binding", t.Id);
-            if (t.Kind == SchemaTypeKind.Unresolved &&
-                (overrides.TryGetValue(t.Id, out var ov) ? ov.TypeBinding : null)?.CodecId == null && t.Binding?.CodecId == null)
+            if (t.Kind == SchemaTypeKind.Unresolved)
             {
-                // A column-specific codec resolves that use alone. An unused declaration remains a requirement.
-                var uses = columns.Values.Where(c => c.TypeId == t.Id);
-                if (!uses.Any() || uses.Any(c => !overrides.TryGetValue(c.Id, out var o) || o.TypeBinding?.CodecId == null))
+                overrides.TryGetValue(t.Id, out var typeOverride);
+                var effective = typeOverride?.TypeBinding ?? t.Binding;
+                if (effective?.CodecId != null) return;
+                // A column-specific codec resolves that use alone; transitive or external uses require a type binding.
+                if (!columnBoundTypes.Contains(t.Id) || needsTypeBinding.Contains(t.Id))
                     Error(7, path, t.Id, policy == UnresolvedTypePolicy.Record ? SchemaDiagnosticSeverity.Warning : SchemaDiagnosticSeverity.Error);
             }
         }
@@ -171,7 +187,7 @@ public static class SchemaSnapshotValidator
                 var c = relation.Columns[i];
                 string field = At(path + "/columns", i);
                 own.Add(c.Id);
-                if (c.Ordinal < 0 || !ordinals.Add(c.Ordinal)) Error(3, field + "/ordinal", c.Id);
+                if (c.Ordinal < 0 || c.Ordinal >= relation.Columns.Length || !ordinals.Add(c.Ordinal)) Error(3, field + "/ordinal", c.Id);
                 if (c.Name.Length == 0 || c.Id != SchemaIdentity.Column(relation.Id, c.Name) || !types.ContainsKey(c.TypeId))
                     Error(4, field, c.Id);
                 if (c.ClrName is not null && !SchemaIdentifierMap.Valid(c.ClrName)) Error(6, field + "/clrName", c.Id);

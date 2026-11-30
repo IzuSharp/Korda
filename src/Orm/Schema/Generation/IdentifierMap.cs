@@ -39,7 +39,7 @@ public static class SchemaIdentifierMap
             return new(id, clrName ?? Escape(name), clrName != null);
         }
 
-        Group(snapshot.Relations.Select(r => Make(r.Id, r.Name.Name)), new[] { "Tables" }, map);
+        Group(snapshot.Relations.Select(r => Make(r.Id, r.Name.Name)), ReservedColumns.Concat(new[] { "Tables" }), map);
         Group(snapshot.Types.Select(t => Make(t.Id, t.StoreName.Name)), Array.Empty<string>(), map);
         foreach (var relation in snapshot.Relations)
             Group(relation.Columns.Select(c => Make(c.Id, c.Name, c.ClrName)),
@@ -97,7 +97,8 @@ public static class SchemaIdentifierMap
         {
             int width = char.IsSurrogatePair(name, i) ? 2 : 1;
             var category = CharUnicodeInfo.GetUnicodeCategory(name, i);
-            if (Part(name[i], category))
+            // The supported C# compiler rejects supplementary letters in identifiers.
+            if (width == 1 && Part(name[i], category))
             {
                 if (i == 0 && !Start(name[i], category)) builder.Append('_');
                 builder.Append(name, i, width);
@@ -115,7 +116,7 @@ public static class SchemaIdentifierMap
         if (i == value.Length || (i == 0 && Keywords.Contains(value))) return false;
         if (!Start(value[i], CharUnicodeInfo.GetUnicodeCategory(value, i))) return false;
         for (; i < value.Length; i += char.IsSurrogatePair(value, i) ? 2 : 1)
-            if (!Part(value[i], CharUnicodeInfo.GetUnicodeCategory(value, i))) return false;
+            if (char.IsSurrogate(value[i]) || !Part(value[i], CharUnicodeInfo.GetUnicodeCategory(value, i))) return false;
         return true;
     }
 

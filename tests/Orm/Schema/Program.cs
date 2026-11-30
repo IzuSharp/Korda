@@ -59,6 +59,12 @@ internal static class Program
         var mapped = new SchemaOverride(integer.Id, TypeBinding: new("Example.Carrier", "Example.Types.Custom", "private-codec"));
         Require(SchemaSnapshotTransform.Apply(unresolved, [], [], [mapped], UnresolvedTypePolicy.Error).Snapshot != null, "Explicit unresolved codec");
 
+        var shadowed = unresolved with { Types = [unresolved.Types[0] with { Binding = mapped.TypeBinding }] };
+        var missingCodec = new SchemaOverride(integer.Id, TypeBinding: new("Example.Carrier", "Example.Types.Other"));
+        Require(SchemaSnapshotTransform.Apply(shadowed, [], [], [missingCodec], UnresolvedTypePolicy.Error).Snapshot == null,
+            "A replacement binding supersedes the stored codec");
+        CheckErrors(archive with { Relations = [relation with { Columns = [id with { Ordinal = 5 }] }] }, "ORMSCHEMA003");
+
         var wide = Fixture.Column(relation, "Text", 1, integer.Id) with { Nullable = true, Facets = new(Length: 80),
             Generation = new(SchemaColumnGenerationKind.Default, "NULL", null) };
         var narrow = id with { Facets = new(Length: 40) };
@@ -129,15 +135,17 @@ internal static class Program
     private static void Names(SchemaSnapshot archive)
     {
         var relation = archive.Relations[0];
-        var sql = new[] { "class", "a-b", "a_u002D_b", "Table", "a", "A", "9Grüße", "😀", "日本" };
+        var sql = new[] { "class", "a-b", "a_u002D_b", "Table", "a", "A", "9Grüße", "😀", "日本", "𐐀" };
         var columns = sql.Select((name, ordinal) => Fixture.Column(relation, name, ordinal, archive.Types[0].Id)).ToImmutableArray();
         var model = archive with { Relations = [relation with { Columns = columns }] };
         var names = SchemaIdentifierMap.Create(model);
-        Require(names[columns[0].Id] == "@class" && names[columns[3].Id].StartsWith("Table__", StringComparison.Ordinal), "KeywordCollision");
-        Require(names[columns[1].Id] != names[columns[2].Id] && names[columns[1].Id].Length == "a_u002D_b__".Length + 12, "EscapedNameCollision");
+        Require(names[columns[0].Id] == "@class" && names[columns[3].Id] == "Table__59ff5ed20913", "KeywordCollision");
+        Require(names[columns[1].Id] == "a_u002D_b__1d7263780f2a" && names[columns[2].Id] == "a_u002D_b__556b8d6057f3", "EscapedNameCollision");
         Require(names[columns[4].Id] != names[columns[5].Id] && names[columns[6].Id] == "_9Grüße" &&
-            names[columns[7].Id] == "_u01F600_" && names[columns[8].Id] == "日本", "QuotedUnicode");
+            names[columns[7].Id] == "_u01F600_" && names[columns[8].Id] == "日本" && names[columns[9].Id] == "_u010400_", "QuotedUnicode");
         CheckErrors(model with { Overrides = [new(columns[0].Id, "As")] }, "ORMSCHEMA006");
+        CheckErrors(model with { Overrides = [new(relation.Id, "Table")] }, "ORMSCHEMA006");
+        CheckErrors(model with { Overrides = [new(columns[9].Id, "𐐀")] }, "ORMSCHEMA006");
         CheckErrors(model with { Overrides = [new(columns[0].Id, "bad-name")] }, "ORMSCHEMA006");
         var renamed = model with { Overrides = [new(columns[0].Id, "Renamed")] };
         Require(SchemaIdentifierMap.Create(renamed)[columns[0].Id] == "Renamed" && model.Relations[0].Columns[0].Name == "class", "Override preserves SQL name");
