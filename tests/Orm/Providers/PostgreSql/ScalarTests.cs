@@ -22,6 +22,7 @@ internal static partial class Program
         Reject(fixedPoint, 1.001m);
         Reject(SqlTypes.Timestamp, DateTime.UnixEpoch);
         Reject(SqlTypes.Timestamp, new DateTime(2024,1,1).AddTicks(1));
+        Reject(SqlTypes.DayToSecond, TimeSpan.FromTicks(1));
         Reject(SqlTypes.Text, "a\0b");
         await RoundTrip(conn, services, SqlTypes.Timestamp, new DateTime(2024, 1, 2).AddTicks(1234560));
         await RoundTrip(conn, services, SqlTypes.TimestampTz, new DateTimeOffset(2024, 1, 2, 12, 32, 1, TimeSpan.Zero).AddTicks(1234560));

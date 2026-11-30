@@ -39,14 +39,16 @@ internal static partial class Program
             var tid = services.BindReader<SqlTupleId>(SqlTypes.TupleId.Descriptor, "postgresql.tid.exact.v1")(rows,0);
             Check(rows.GetString(1) == $"({tid.BlockNumber},{tid.OffsetNumber})");
             Check(services.BindReader<SqlTupleId?>(SqlTypes.NullableTupleId.Descriptor)(rows,2) == null);
-            var duration = services.BindReader<TimeSpan>(SqlTypes.DayToSecond.Descriptor);
+            var duration = services.BindReader<TimeSpan>(SqlTypes.DayToSecond.Descriptor, "postgresql.interval-day-second.exact.v1");
             foreach (int ordinal in new[]{3,4})
             {
                 try { duration(rows,ordinal); throw new Exception("Unrepresentable PostgreSQL interval accepted"); }
-                catch (KordaOrmException error) when(error.Code == "KORM-TYPE-005") { }
+                catch (KordaOrmException error) when(error.Code == "KORM-MAP-002") { }
             }
         }
         await RoundTrip(conn, services, SqlTypes.DayToSecond, TimeSpan.FromTicks(-TimeSpan.TicksPerDay - 123450));
+        await RoundTrip(conn, services, SqlTypes.DayToSecond, TimeSpan.Zero);
+        await RoundTrip(conn, services, SqlTypes.NullableDayToSecond, null);
         await RoundTrip(conn, services, AdvancedTypeCatalog.Json, JsonText.Parse("null"), (a, b) => a.ToString() == b.ToString());
         await RoundTrip(conn, services, AdvancedTypeCatalog.Jsonb, JsonbText.Parse("[42]"), (a, b) => a.ToString() == b.ToString());
         await RoundTrip(conn, services, Sql.GetDataType<JsonText?>(), null);

@@ -27,3 +27,6 @@ var literal = session.QuerySingle<string>("SELECT $literal$@ignored $1$literal$ 
 if (literal != "@ignored $1.") throw new InvalidDataException("A dollar-quoted token was interpreted as a parameter.");
 var document = RawParameters.Empty.With("data", AdvancedTypeCatalog.Jsonb, JsonbText.Parse("{\"n\":42}"));
 if (session.QuerySingle<int>("SELECT (@data ->> 'n')::int", document) != 42) throw new InvalidDataException();
+
+await DynamicResults.Check(session);
+await ProcedureResults.Check(session);
