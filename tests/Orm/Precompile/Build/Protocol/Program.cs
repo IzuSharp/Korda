@@ -19,24 +19,34 @@ static async Task Run(string root)
     var doc = new ContentFile(input, "consumer/Source.cs", hash);
     var map = ImmutableDictionary<string, string>.Empty;
     var tool = new VersionedTool("tool", "1", hash);
+    var invocation = Guid.NewGuid().ToString("N");
+    var owned = Directory.CreateDirectory(Path.Combine(root, "KordaOrm", "requests", invocation)).FullName;
     var sample = new CompilerRequest(1, "0.4.0", "0.3.0", hash,
         new("Project", root, "Release", "net11.0", null, "Exe", "completed", false),
         new(tool, tool, tool, tool, tool, tool, tool, []), "Auto", 32, 4_194_304,
         new("15.0", ["A", "B"], "enable", false, true, "Release", null, [], [], null, [], map),
         [new(doc, "utf-8", map)], [], [], new([], [], []), [],
         new(Path.Combine(root, "profiles.json"), "profiles.json", false, false, null),
-        new(root, Guid.NewGuid().ToString("N"), Path.Combine(root, "result.json"), "", []));
+        new(root, invocation, Path.Combine(owned, "result.json"), "", []));
     var first = CompilerProtocol.Fingerprint(sample);
     Check(first == CompilerProtocol.Fingerprint(sample with { Output = sample.Output with { InvocationId = "other" } }), "Invocation leaked into semantic hash");
     Check(first != CompilerProtocol.Fingerprint(sample with { Mode = "Require" }), "Mode omitted from semantic hash");
     var reordered = new CSharpInput("15.0", ["B", "A"], "enable", false, true, "Release", null, [], [], null, [], map);
     Check(first != CompilerProtocol.Fingerprint(sample with { CSharp = reordered }), "Ordered defines omitted");
-    var path = Path.Combine(root, "request.json");
+    var path = Path.Combine(owned, "request.json");
+    RejectPath(() => ProtocolPaths.Validate(sample, path, Path.Combine(root, "result.json")));
+    var sameSource = sample with { Output = sample.Output with { ResultManifestPath = input } };
+    RejectPath(() => ProtocolPaths.Validate(sameSource, path, input));
+    Directory.Move(owned, owned + "-real");
+    Directory.CreateSymbolicLink(owned, owned + "-real");
+    RejectPath(() => ProtocolPaths.Validate(sample, path, sample.Output.ResultManifestPath));
+    Directory.Delete(owned);
+    Directory.Move(owned + "-real", owned);
     foreach (var (mode, code) in new (string, string?)[]
         { ("completed", null), ("rejected", "ORMPC002"), ("failed", "ORMPC025"), ("invalid-cli", "ORMPC019"),
           ("wrong-exit", "ORMPC019"), ("completed-error", "ORMPC019"), ("missing", "ORMPC019"), ("corrupt", "ORMPC019"),
           ("wrong-hash", "ORMPC018"), ("wrong-id", "ORMPC018"), ("cancelled", "ORMPC019"), ("unknown-field", "ORMPC019"),
-          ("duplicate-field", "ORMPC019"), ("unknown-enum", "ORMPC019"), ("edited-input", "ORMPC018") })
+          ("duplicate-field", "ORMPC019"), ("null-metadata", "ORMPC019"), ("missing-field", "ORMPC019"), ("unknown-enum", "ORMPC019"), ("edited-input", "ORMPC018") })
     {
         var (request, task, engine) = SetUp(mode);
         Check(task.Execute() == (code is null), $"Wrong success status for {mode}");
@@ -66,6 +76,7 @@ static async Task Run(string root)
     {
         var request = sample with { Project = sample.Project with { AssemblyName = mode } };
         request = request with { Output = request.Output with { InputHash = CompilerProtocol.Fingerprint(request) } };
+        File.Delete(path);
         CompilerProtocol.WriteRequest(path, request);
         Check(CompilerProtocol.ReadRequest(path).Output.InputHash == request.Output.InputHash, "Request did not roundtrip");
         var engine = new Engine();
@@ -118,6 +129,14 @@ static async Task<int> Child(string[] args)
         json[mode == "unknown-field" ? "unrecognised" : "outcome"] = "unknown";
         File.WriteAllText(resultFile, json.ToJsonString());
     }
+    if (mode is "null-metadata" or "missing-field")
+    {
+        var json = JsonNode.Parse(File.ReadAllBytes(resultFile))!.AsObject();
+        if (mode == "null-metadata")
+            json["replacements"] = JsonNode.Parse("""[{"originalLogicalPath":"a","replacementRelativePath":"b","itemMetadata":{"Tag":null}}]""");
+        else json.Remove("inputHash");
+        File.WriteAllText(resultFile, json.ToJsonString());
+    }
     if (mode == "duplicate-field")
         File.WriteAllText(resultFile, File.ReadAllText(resultFile).Replace("{", "{\"schemaVersion\":1,", StringComparison.Ordinal));
     return code;
@@ -129,4 +148,11 @@ static async Task<int> Child(string[] args)
 static void Check(bool ok, string detail)
 {
     if (!ok) throw new Exception(detail);
+}
+
+static void RejectPath(Action validate)
+{
+    try { validate(); }
+    catch (ProtocolException e) when (e.Code == "ORMPC018") { return; }
+    throw new Exception("Accepted a path outside the private request owner");
 }
