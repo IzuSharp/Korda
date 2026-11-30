@@ -47,7 +47,7 @@ internal static class RelationalValidator
 {
     // SQLite takes the first row of a scalar subquery. Admit it only when this
     // actual query has a structural bound independent of invocation values.
-    internal static bool ProvesAtMostOne(QueryNode query)
+    internal static bool ProvesAtMostOne(QueryNode query, bool requireNonNullKeyValues = false)
     {
         SqlNode? limit = query switch { SelectNode s => s.Limit, SetNode s => s.Limit, _ => null };
         if (limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } }) return true;
@@ -63,12 +63,13 @@ internal static class RelationalValidator
             return true;
         if (select.From is not TableNode table || select.Where is null || !select.Joins.IsEmpty) return false;
 
-        var constrained = new HashSet<string>(StringComparer.Ordinal);
+        var constrained = new Dictionary<string, bool>(StringComparer.Ordinal);
         FindEqualities(select.Where, table.Relation, constrained);
-        return table.Keys.Any(key => !key.IsPartial && key.Columns.All(constrained.Contains));
+        return table.Keys.Any(key => !key.IsPartial && key.Columns.All(name =>
+            constrained.TryGetValue(name, out var nonNullValue) && (key.AllNotNull || !requireNonNullKeyValues || nonNullValue)));
     }
 
-    private static void FindEqualities(SqlNode condition, RelationId relation, HashSet<string> columns)
+    private static void FindEqualities(SqlNode condition, RelationId relation, Dictionary<string, bool> columns)
     {
         if (condition is JunctionNode { Operation: BooleanKind.And } conjunction)
         {
@@ -85,7 +86,12 @@ internal static class RelationalValidator
         {
             if (key is ColumnNode column && column.Relation == relation && column.Name.Segments.Length == 1 &&
                 (value is LiteralNode or ParameterNode || value is ColumnNode outer && outer.Relation != relation))
-                columns.Add(column.Name.Segments[0]);
+            {
+                string name = column.Name.Segments[0];
+                bool nonNull = value is LiteralNode { Value: not TypedLiteral.NullValue } ||
+                    SqlSemanticBuilder.RelationalFieldType(value)?.Nullability == SqlNullability.NonNull;
+                columns[name] = columns.GetValueOrDefault(name) || nonNull;
+            }
         }
     }
 
@@ -95,10 +101,10 @@ internal static class RelationalValidator
     {
         switch (node)
         {
-            case SelectNullTestNode { Columns.Length: 1 } test when profile.Family == DatabaseFamily.Sqlite && !ProvesAtMostOne(test.Query):
+            case SelectNullTestNode { Columns.Length: 1 } test when profile.Family == DatabaseFamily.Sqlite && !ProvesAtMostOne(test.Query, requireNonNullKeyValues: true):
                 throw new KordaOrmException("KORM-DIALECT-006", "Select.IsNull", "SQLite requires a scalar cardinality proof.") { Profile = profile };
-            case ScalarSubqueryNode scalar when profile.Family == DatabaseFamily.Sqlite && !ProvesAtMostOne(scalar.Query):
-                throw new KordaOrmException("KORM-DIALECT-006", "Scalar", "SQLite requires an at-most-one-row proof.") { Profile = profile };
+            case ScalarSubqueryNode scalar when profile.Family == DatabaseFamily.Sqlite && !ProvesAtMostOne(scalar.Query, requireNonNullKeyValues: true):
+                throw new KordaOrmException("KORM-DIALECT-006", "Scalar", "The SQLite ScalarCardinality rule requires an at-most-one-row proof.") { Profile = profile, ExpressionPath = "Scalar.Query" };
             case CteDefinitionNode { Materialization: not CteMaterialization.Default } cte
                 when cte.Body is DmlNode || profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb:
                 Unsupported("Cte.Materialize");
