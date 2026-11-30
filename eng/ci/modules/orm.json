@@ -193,7 +193,8 @@
   "orm-multiresult": {
     "sources": ["src/Orm/Execution/MultipleResults/", "src/Orm/Execution/MultipleResults/BatchPlan.Results.cs", "src/Orm/Execution/MultipleResults/ResultReader.cs", "src/Orm/Execution/MultipleResults/ExecutionResultExtensions.cs"],
     "tests": ["tests/Orm/MultipleResults/"],
-    "depends": ["orm-execution-core", "orm-batch"]
+    "depends": ["orm-execution-core", "orm-batch"],
+    "checks": ["orm.multiresult.contracts.native"]
   },
   "orm-rawsql": {
     "sources": ["src/Orm/Execution/Raw/", "src/Orm/Execution/Raw/RawExecutionExtensions.cs", "src/Orm/Execution/Raw/RawParameters.cs", "src/Orm/Execution/Raw/RawParameterBuilder.cs", "src/Orm/Execution/Raw/RawParameterBindings.cs", "src/Orm/Execution/Raw/RawBindingAttributes.cs"],
