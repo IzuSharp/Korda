@@ -4,7 +4,7 @@ using TestProducer;
 
 [assembly: CompiledRow(typeof(Dto), typeof(RowRegistrar), Evidence.RowIdentity)]
 [assembly: CompiledRow(typeof(Dto), typeof(RowRegistrar), Evidence.RowIdentity)]
-[assembly: CompiledRawBindings(typeof(RawRegistrar), Evidence.RawIdentity)]
+[assembly: CompiledRawBindings(typeof(RawRegistrar), "raw-bindings-v1:" + Evidence.RawIdentity)]
 #if CONFLICT
 [assembly: CompiledRow(typeof(Dto), typeof(RowRegistrar), Evidence.RawIdentity)]
 #elif INVALID_SIGNATURE

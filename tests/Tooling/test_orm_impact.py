@@ -262,6 +262,9 @@ class OrmImpactTests(unittest.TestCase):
         self.assertEqual(p["reasons"]["orm-sqlite-driver"], [new])
         self.assertIn("orm-mysql-dialect", p["reasons"])
         self.assertEqual(len(p["modules"]), len(set(p["modules"])))
+        p = self.plan("tests/Orm/RawSql/Native/MySqlFamily/NetworkChecks.cs")
+        self.assertEqual(actions(p), {"orm.rawsql.mysql.native", "orm.rawsql.mariadb.native"})
+        self.assertFalse(p["module_packages"])
         p = self.plan("src/Orm/Execution/MultipleResults/BatchPlan.Results.cs")
         self.assertIn("orm-multiresult", p["reasons"])
         git(self.repo, "rm", "--quiet", "src/Orm/Execution/MultipleResults/BatchPlan.Results.cs")
@@ -640,6 +643,9 @@ class OrmImpactTests(unittest.TestCase):
         p = self.plan("tests/Orm/Batch/RecordingBatchConnection.cs")
         self.assertEqual(actions(p), {"orm.batch.contracts.native", "orm.multiresult.contracts.native"})
         self.assertFalse(p["module_packages"] or p["packages"])
+        p = self.plan("tests/Orm/RawSql/Native/MySqlFamily/NetworkChecks.cs")
+        self.assertEqual(actions(p), {"orm.rawsql.mysql.native", "orm.rawsql.mariadb.native"})
+        self.assertFalse(p["module_packages"])
         p = self.plan("src/Orm/Execution/MultipleResults/BatchPlan.Results.cs")
         self.assertNotIn("orm.batch.contracts.native", actions(p))
         self.assertIn("orm.rawsql.contracts", actions(p))
@@ -673,6 +679,18 @@ class OrmImpactTests(unittest.TestCase):
             p = self.plan(f"tests/Orm/RawSql/{scope}/One.cs")
             self.assertEqual(actions(p), {"orm.rawsql." + scope.lower()})
             self.assertEqual(list(p["resources"].values()), [["dotnet"]])
+
+    def test_raw_archive_and_performance_cli_only_run_host_checks(self):
+        archive = "orm-rawsql-archive-cli"
+        performance = "orm-rawsql-performance-cli"
+        for path, expected in (("Archive/check.py", [archive]), ("Performance/check.py", [performance]),
+                               ("Archive/check_cli.py", [archive, performance])):
+            plan = self.plan("tests/Orm/RawSql/" + path)
+            self.assertEqual(plan["modules"], expected)
+            self.assertFalse(actions(plan) or plan["module_packages"] or plan["packages"])
+            self.assertFalse(any(plan["module_resources"].values()))
+        plan = self.plan("tests/Orm/RawSql/check.sh")
+        self.assertTrue({archive, performance} <= set(plan["modules"]))
 
     def test_package_test_jobs_follow_the_registered_payloads(self):
         plan = self.plan("tests/Orm/Query/Projection.cs", "tests/Orm/Generation/Consumer.cs")

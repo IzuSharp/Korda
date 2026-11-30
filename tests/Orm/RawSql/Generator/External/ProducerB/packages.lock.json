@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net11.0": {
+      "Dapper.AOT": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "xcvzWs28jBBmQk4VB9fmTbIN3AztSb3KwuUXoWZJfcl5YtKnrN3N+GvXOOLkzZbNKGIcq0tQLch7pWPKUsjSyQ=="
+      },
+      "arguments": {
+        "type": "Project"
+      },
+      "korda.orm.contracts": {
+        "type": "Project"
+      },
+      "korda.orm.execution": {
+        "type": "Project",
+        "dependencies": {
+          "Dapper.AOT": "[1.1.0, 1.1.0]",
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
+          "Korda.Orm.Rendering": "[0.1.0-preview.1, )",
+          "Korda.Orm.SchemaModel": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.language": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.rendering": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Language": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.schemamodel": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.types": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )"
+        }
+      }
+    }
+  }
+}
