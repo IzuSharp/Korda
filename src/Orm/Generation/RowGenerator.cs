@@ -32,7 +32,9 @@ public sealed partial class RowGenerator : IIncrementalGenerator
             static (node, _) => node is InvocationExpressionSyntax or GenericNameSyntax { Identifier.ValueText: "Row" },
             ResultUsageDiscovery.Usage)
             .Where(static item => item is not null).Select(static (item, _) => item!);
-        var hints = context.CompilationProvider.Select(ResultUsageDiscovery.Hints);
+        var hints = context.CompilationProvider.Select(ResultUsageDiscovery.Hints)
+            .Combine(context.CompilationProvider.Select(GenericRowDemandGraph.Resolve))
+            .Select(static (input, _) => input.Left.AddRange(input.Right));
         var demands = explicitRows.Collect().Combine(usage.Collect()).Combine(hints)
             .Select(static (all, _) => all.Left.Left.AddRange(all.Left.Right).AddRange(all.Right));
 
