@@ -320,6 +320,8 @@
   "orm-precompile-coverage": {
     "sources": ["src/Orm/Compiler/Catalog/", "eng/orm/catalog/"],
     "tests": ["tests/Orm/Precompile/Coverage/"],
+    "shared_tests": ["tests/Orm/Precompile/Corpus/SelectOne.json", "tests/Orm/LanguageExpansion/source_catalog.py", "tests/Orm/LanguageExpansion/parameter_modes.py", "tests/Orm/LanguageExpansion/upstream_audit.py"],
+    "checks": ["orm.precompile.coverage"],
     "depends": ["orm-compiler-model", "orm-language-expansion", "orm-postgres-dialect", "orm-sqlite-dialect", "orm-mysql-dialect", "orm-mariadb-dialect", "orm-advanced-types", "orm-nested"]
   },
   "orm-precompile-frontend": {
