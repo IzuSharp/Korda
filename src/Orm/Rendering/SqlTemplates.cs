@@ -92,7 +92,7 @@ public static class SqlTemplates
             throw new KordaOrmException("KORM-MODEL-001", "FromCompiled", "Invalid compiled template identity or semantic version.");
     }
 
-    internal static KordaOrmException ParameterLimit(SqlProfile profile, int count, int maximum) =>
+    internal static KordaOrmException ParameterLimit(SqlProfile profile, long count, int maximum) =>
         new("KORM-DIALECT-002", "render.parameter-limit",
             FormattableString.Invariant($"Parameter count {count} exceeds profile limit {maximum}.")) { Profile = profile };
 

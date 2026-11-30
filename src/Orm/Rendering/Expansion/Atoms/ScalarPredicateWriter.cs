@@ -1,8 +1,9 @@
 namespace Korda.Orm;
 
 /// <summary>The rendering context records logical list shapes independently of physical occurrences.</summary>
-internal interface IListPredicateWriter
+internal interface IListPredicateWriter : ISqlWriter
 {
+    void WriteListParameters(ListParameterShape list) => ScalarPredicateWriter.WriteListParameters(list, this);
     ListParameterShape RequireList(SlotId slot, SqlTypeDescriptor element);
 }
 
@@ -31,7 +32,7 @@ internal static class ScalarPredicateWriter
                 writer.Write(")");
                 return true;
             case InNode list when writer is IListPredicateWriter shapes:
-                WriteList(list, shapes.RequireList(list.ListSlot, list.ElementType), writer);
+                WriteList(list, shapes.RequireList(list.ListSlot, list.ElementType), shapes);
                 return true;
             case QuantifiedComparisonNode { Source: ComparisonSource.Query, Right: QueryNode query } quantified:
                 if (writer.Profile.Family != DatabaseFamily.PostgreSql)
@@ -72,7 +73,7 @@ internal static class ScalarPredicateWriter
         _ => throw new KordaOrmException("KORM-QUERY-002", "Comparison", "An ordinary comparator is required.")
     };
 
-    private static void WriteList(InNode list, ListParameterShape shape, ISqlWriter writer)
+    private static void WriteList(InNode list, ListParameterShape shape, IListPredicateWriter writer)
     {
         if (shape.Slot != list.ListSlot || shape.ElementType != list.ElementType || shape.Count < 0)
             throw new KordaOrmException("KORM-BIND-002", "In", "The list shape differs from the declared slot or element type.");
@@ -84,11 +85,16 @@ internal static class ScalarPredicateWriter
         writer.Write("(");
         writer.Visit(list.Value, 0);
         writer.Write(list.Negated ? " NOT IN (" : " IN (");
+        writer.WriteListParameters(shape);
+        writer.Write("))");
+    }
+
+    internal static void WriteListParameters(ListParameterShape shape, ISqlWriter writer)
+    {
         for (int i = 0; i < shape.Count; i++)
         {
             if (i != 0) writer.Write(", ");
-            writer.Write(writer.NextParameter(list.ListSlot, i, list.ElementType));
+            writer.Write(writer.NextParameter(shape.Slot, i, shape.ElementType));
         }
-        writer.Write("))");
     }
 }

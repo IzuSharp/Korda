@@ -115,6 +115,16 @@ internal static class FluentRenderCases
         var tooMany = RenderShape.Empty.WithList(list, 65536);
         Fails("KORM-DIALECT-002", () => SqlRenderer.Render(membership, pg, tooMany));
 
+        // One scalar occurrence and two lists of Int32.MaxValue exceed even Int32.
+        var huge = query.Where(id.In(list).Or(id.Eq(slot)).Or(id.In(list)));
+        try
+        {
+            _ = SqlRenderer.Render(huge, pg, RenderShape.Empty.WithList(list, int.MaxValue));
+            throw new InvalidOperationException("Oversized final layout produced a template.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-002" &&
+            e.Message == "Parameter count 4294967295 exceeds profile limit 65535.") { }
+
         var duplicate = new RenderProfiles.Rules { AppliedRules = registeredRules, Rewrite = node => node is SelectNode { Where: { } where } select
             ? select with { Where = new JunctionNode(BooleanKind.Or, where, where) } : node };
         var doubled = SqlRenderer.Render(query, RenderProfiles.For(DatabaseFamily.PostgreSql, duplicate));
