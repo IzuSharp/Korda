@@ -1,0 +1,60 @@
+using Korda.Orm;
+
+internal static class CoverageCases
+{
+    internal static void Run(SqlProfile profile, string? output)
+    {
+        var users = Table.Define(Sql.Name("users"));
+        var id = users.Column("id", SqlTypes.Int64);
+        var score = users.Column("score", SqlTypes.NullableInt64);
+        var slot = Sql.Param("wanted", SqlTypes.Int64);
+        var original = Sql.Select(Sql.Value(slot).As("wanted"));
+        var node = (SelectNode)original.Node;
+        var runtime = slot.Type.Descriptor;
+        var portable = SqlTypeDescriptor.FromMetadata(runtime.Id, runtime.ClrIdentity, runtime.Nullability, runtime.Facets);
+        var item = node.Projection[0] with { Type = portable, Expression = new ParameterNode(slot.Id, portable) };
+        var model = new Query<long>(original.Projection, node with { Projection = [item] }, original.Captured);
+        var runtimePlan = SqlRenderer.Render(original, profile);
+        var portablePlan = SqlRenderer.Render(model, profile);
+        var restored = SqlTemplates.FromCompiled<long>(portablePlan.Id, portablePlan.Sql, profile, portablePlan.Parameters,
+            portablePlan.ListParameters, portablePlan.Result, "0.4.0", portablePlan.AppliedRuleIds);
+        Check(restored.Id == runtimePlan.Id && restored.Sql == runtimePlan.Sql &&
+            restored.Parameters is [{ Type.RuntimeClrType: null }] &&
+            restored.Parameters.SequenceEqual(runtimePlan.Parameters) &&
+            restored.Result.Columns.SequenceEqual(runtimePlan.Result.Columns), "compiled metadata and layout");
+
+        var rank = Sql.RowNumber().Over(Sql.Window().OrderBy(id.Asc()));
+        var qualify = SqlRenderer.Render(Sql.Select(id.As("id")).From(users).Qualify(rank.Le(2L)).OrderBy(id.Asc()), profile);
+        Check(qualify.Result.Columns is [{ Alias: "id" }] &&
+            qualify.AppliedRuleIds.Contains("qualify.derived-filter"), "QUALIFY result layout");
+        Save("qualify", qualify.Sql);
+
+        var filter = SqlRenderer.Render(Sql.Select(Sql.Count().FilterWhere(score.IsNotNull()).As("n")).From(users), profile);
+        Save("filter", filter.Sql);
+        var rhs = Sql.Select(score.As("score")).From(users);
+        var quantified = SqlRenderer.Render(Sql.Select(Sql.Field(score.Gt(Sql.Any(rhs))).As("gt")).From(users)
+            .OrderBy(id.Asc()), profile);
+        Save("quantified", quantified.Sql);
+        var named = Sql.Window().OrderBy(id.Asc()).RowsBetween(WindowBound.Preceding(1), WindowBound.CurrentRow).As("w");
+        var window = SqlRenderer.Render(Sql.Select(Sql.Count().Over("w").As("n")).From(users).Window(named).OrderBy(id.Asc()), profile);
+        Save("window", window.Sql);
+        Save("lock", SqlRenderer.Render(Sql.Select(id).From(users).OrderBy(id.Asc()).ForUpdate().NoWait(), profile).Sql);
+
+        var name = Sql.Name("mysql_pc05");
+        Save("create", SqlRenderer.Render(Sql.CreateTable(name).Column("id", SqlTypes.Int64).PrimaryKey(Sql.Name("id")).ToCommand(), profile).Sql);
+        Save("drop", SqlRenderer.Render(Sql.DropTable(name).ToCommand(), profile).Sql);
+        try { _ = SqlRenderer.Render(Sql.AlterTable(name).RenameConstraint(Sql.Name("old")).To(Sql.Name("new")).ToCommand(), profile); }
+        catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001") { return; }
+        throw new InvalidOperationException("Expected unsupported MySQL RENAME CONSTRAINT.");
+
+        void Save(string key, string sql)
+        {
+            if (output is not null) File.WriteAllText(Path.Combine(output, "mysql-" + key + ".sql"), sql);
+        }
+    }
+
+    private static void Check(bool value, string description)
+    {
+        if (!value) throw new InvalidOperationException(description);
+    }
+}

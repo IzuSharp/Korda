@@ -96,6 +96,7 @@ Check(nested.Result.Columns is [{ Type.Id.Value: "json", ConversionId: "nested.p
     nested.Result.Members is [{ Kind: ResultMemberKind.Collection, Nested.JsonMembers.Length: 3 }] &&
     nested.Sql.Contains("ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING", StringComparison.OrdinalIgnoreCase), "ordered collection shape");
 if (args is [var directory]) File.WriteAllText(Path.Combine(directory, "mysql-window-multiset.sql"), nested.Sql);
+CoverageCases.Run(profile, args.Length == 1 ? args[0] : null);
 Console.WriteLine("MySQL profile, SQL, parameter layouts, conflicts, refusals and nested JSON passed.");
 
 void Snapshot(string name, string sql, string expected)
