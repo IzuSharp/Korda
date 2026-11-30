@@ -7,6 +7,7 @@ using RawFixture;
 Require(!RuntimeFeature.IsDynamicCodeSupported);
 await using var session = await SqliteSession.OpenAsync("Data Source=:memory:");
 Require(Queries.Repeat(session, 3) == 6);
+await DynamicStorageChecks.Run(session);
 string sql = "SELECT '@age' AS Name, @age + @age AS Id /* @absent */";
 var values = new Counting();
 var result = await session.QueryAsync<Record>(sql, values);

@@ -21,11 +21,13 @@ internal sealed class SqliteCodec<T>(string id, SqliteType storage, Func<DbDataR
         if (type.Id.Value != id || type.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(T)))
             throw Diagnostics.Conflict();
         var facets = type.Facets;
+        if (id == "interval-day-second" && facets.Precision is < 0 or > 6)
+            throw new KordaOrmException("KORM-DIALECT-001", "Bind", "SQLite day-to-second intervals support fractional precision up to six.");
         if (facets.Domain is not null || facets.ElementType is not null ||
             facets.Length.HasValue && id is not ("text" or "binary") ||
             facets.Scale.HasValue && id != "decimal" ||
             facets.Precision.HasValue && id is not ("decimal" or "time" or "timestamp" or "timestamptz" or "interval-day-second") ||
-            id is "time" or "timestamp" or "timestamptz" or "interval-day-second" && facets.Precision is not (>= 0 and <= 6))
+            id is "time" or "timestamp" or "timestamptz" && facets.Precision is not (>= 0 and <= 6))
             throw Diagnostics.Conflict();
     }
 
@@ -88,7 +90,8 @@ internal sealed class SqliteCodec<T>(string id, SqliteType storage, Func<DbDataR
         }
         catch (Exception error) when (error is OverflowException or FormatException or ArgumentException or KordaOrmException)
         {
-            throw new KordaOrmException("KORM-TYPE-005", "Read", $"Cannot convert SQLite {storage} to {id}.", error)
+            string code = id == "interval-day-second" ? "KORM-MAP-002" : "KORM-TYPE-005";
+            throw new KordaOrmException(code, "Read", $"Cannot convert SQLite {storage} to {id}.", error)
                 { ColumnOrdinal = ordinal };
         }
     };

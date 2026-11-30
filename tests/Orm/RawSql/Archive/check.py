@@ -55,7 +55,8 @@ def prepare(directory, provider, version):
     app = directory / "app"
     app.mkdir()
     shutil.copyfile(ROOT / "global.json", directory / "global.json")
-    shutil.copyfile(RAW / "Native" / PROVIDERS[provider] / "Program.cs", app / "Program.cs")
+    for source in (RAW / "Native" / PROVIDERS[provider]).glob("*.cs"):
+        shutil.copyfile(source, app / source.name)
     if provider == "sqlite":
         lib = directory / "library"
         lib.mkdir()
@@ -132,7 +133,7 @@ def main():
     parser.add_argument("--list", action="store_true")
     args = parser.parse_args()
     if args.list:
-        print(f"Source: Native/{PROVIDERS[args.provider]}/Program.cs; staged package: {PACKAGE}")
+        print(f"Source: Native/{PROVIDERS[args.provider]}/*.cs; staged package: {PACKAGE}")
         for mode in ("default", "off"):
             for argv in commands(mode):
                 print(shlex.join(argv))
