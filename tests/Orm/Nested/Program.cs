@@ -10,6 +10,7 @@ internal static class Program
         OrdinalLayoutTests.Run();
         EncodingTests.Run();
         BudgetTests.Run();
+        NestedCompilerMetadataTests.Run();
     }
 
     internal static void Check(bool condition, string detail)
