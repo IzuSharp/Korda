@@ -54,7 +54,7 @@ internal static class CoverageCases
         Save("create", SqlRenderer.Render(Sql.CreateTable(name).Column("id", SqlTypes.Int64).PrimaryKey(Sql.Name("id")).ToCommand(), profile).Sql);
         Save("drop", SqlRenderer.Render(Sql.DropTable(name).ToCommand(), profile).Sql);
         try { _ = SqlRenderer.Render(Sql.AlterTable(name).RenameConstraint(Sql.Name("old")).To(Sql.Name("new")).ToCommand(), profile); }
-        catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001") { return; }
+        catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-004" && error.Operation == "alter.rename-constraint") { return; }
         throw new InvalidOperationException("Expected unsupported MySQL RENAME CONSTRAINT.");
 
         void Save(string key, string sql)

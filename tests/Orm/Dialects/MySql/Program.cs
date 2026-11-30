@@ -16,6 +16,10 @@ Snapshot("mysql-repeat", repeat.Sql,
 Check(repeat.Parameters is [{ Ordinal: 0, Name: "p0" }, { Ordinal: 1, Name: "p1" }] &&
     repeat.Parameters.All(p => p.Slot == n.Id && p.Type == SqlTypes.Int64.Descriptor), "repeat layout");
 Check(repeat.Result.Columns is [{ Ordinal: 0, Alias: "Id" }], "result shape");
+var oracleQuery = SqlRenderer.Render(query.Where(id.Eq(n).Or(id.Eq(n))).OrderBy(id.Asc()), profile);
+Snapshot("oracle-param-01", oracleQuery.Sql,
+    "SELECT `u`.`id` AS `Id` FROM `users` AS `u` WHERE (`u`.`id` = @p0 OR `u`.`id` = @p1) ORDER BY `u`.`id` ASC");
+Check(oracleQuery.Parameters.SequenceEqual(repeat.Parameters), "oracle repeated bind layout");
 var sorted = SqlRenderer.Render(query.OrderBy(nullableScore.Asc().NullsLast(), id.Asc()), profile);
 Snapshot("mysql-null-order", sorted.Sql,
     "SELECT `u`.`id` AS `Id` FROM `users` AS `u` ORDER BY (`u`.`score` IS NULL) ASC, `u`.`score` ASC, `u`.`id` ASC");
