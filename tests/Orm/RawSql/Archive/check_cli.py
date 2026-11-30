@@ -31,7 +31,14 @@ def verify_archive(provider, lines, scratch):
             raise ValueError("Archive consumer mode or native runtime selection changed")
     directory = scratch / provider
     directory.mkdir()
-    prepare(directory, provider, "1.0.0-example")
+    app = prepare(directory, provider, "1.0.0-example")
+    for source in (RAW / "Native/MySqlFamily").glob("*.cs"):
+        staged = app / source.name
+        if provider in ("mysql", "mariadb"):
+            if not staged.is_file() or staged.read_bytes() != source.read_bytes():
+                raise ValueError(f"Missing or incorrect shared {provider} source {source.name}")
+        elif staged.exists():
+            raise ValueError(f"Unexpected MySQL family source in the {provider} consumer: {source.name}")
     projects = list(directory.rglob("*.csproj"))
     if len(projects) != (2 if provider == "sqlite" else 1):
         raise ValueError("Missing package consumer or its SQLite cross-assembly fixture")

@@ -55,15 +55,17 @@ def prepare(directory, provider, version):
     app = directory / "app"
     app.mkdir()
     shutil.copyfile(ROOT / "global.json", directory / "global.json")
-    for source in (RAW / "Native" / PROVIDERS[provider]).glob("*.cs"):
-        shutil.copyfile(source, app / source.name)
+    source_dirs = [RAW / "Native" / PROVIDERS[provider]]
+    if provider in ("mysql", "mariadb"):
+        source_dirs.append(RAW / "Native/MySqlFamily")
+    for source_dir in source_dirs:
+        for source in source_dir.glob("*.cs"):
+            shutil.copyfile(source, app / source.name)
     if provider == "sqlite":
         lib = directory / "library"
         lib.mkdir()
         shutil.copyfile(RAW / "Generator/Library/Queries.cs", lib / "Queries.cs")
         write_project(lib, "RawLibrary", version, executable=False)
-    elif provider in ("mysql", "mariadb"):
-        shutil.copyfile(RAW / "Native/MySqlFamily/NetworkChecks.cs", app / "NetworkChecks.cs")
     write_project(app, "RawArchive", version, executable=True, library=provider == "sqlite")
     return app
 
