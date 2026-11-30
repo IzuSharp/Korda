@@ -1,0 +1,12 @@
+<Project>
+  <UsingTask TaskName="Korda.Orm.Precompile.Build.BuildRootLease" AssemblyFile="$(_KordaOrmBuildTask)" />
+  <Target Name="KordaOrmAcquireBuildLease"
+          BeforeTargets="PrepareForBuild;BeforeClean;CoreClean;CoreCompile"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <PropertyGroup>
+      <_KordaOrmInvocationId Condition="'$(_KordaOrmInvocationId)' == ''">$([System.Guid]::NewGuid().ToString('N'))</_KordaOrmInvocationId>
+    </PropertyGroup>
+    <BuildRootLease ProjectFile="$(MSBuildProjectFullPath)" IntermediateRoot="$(IntermediateOutputPath)"
+                    InvocationId="$(_KordaOrmInvocationId)" />
+  </Target>
+</Project>

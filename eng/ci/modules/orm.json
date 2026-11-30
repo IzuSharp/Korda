@@ -337,6 +337,8 @@
     "depends": ["orm-precompile-protocol", "orm-precompile-frontend", "orm-precompile-emit", "orm-schema", "orm-generator", "orm-postgres-dialect", "orm-sqlite-dialect", "orm-mysql-dialect", "orm-mariadb-dialect"]
   },
   "orm-precompile-build": {
+    "run": ["python3", "tests/Orm/Precompile/Build/lease.py"],
+    "resources": ["dotnet"],
     "sources": ["src/Orm/Precompile.Build/"],
     "tests": ["tests/Orm/Precompile/Build/"],
     "depends": ["orm-precompile-protocol", "orm-compiler", "orm-schema", "orm-generator"],
