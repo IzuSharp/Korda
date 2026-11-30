@@ -9,8 +9,8 @@ public static class MutationExecutionExtensions
     /// <summary>Renders and executes the statement and returns the provider's affected count.</summary>
     public static int Execute(this Mutation mutation, OrmSession session)
     {
-        ArgumentNullException.ThrowIfNull(mutation);
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(mutation);
+        ExecutionArgument.NotNull(session);
         session.Before(default);
         return SqlRenderer.RenderAndBind(mutation, session.Profile).Execute(session);
     }
@@ -18,8 +18,8 @@ public static class MutationExecutionExtensions
     /// <summary>Checks cancellation before rendering, then executes the statement asynchronously.</summary>
     public static Task<int> ExecuteAsync(this Mutation mutation, OrmSession session, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(mutation);
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(mutation);
+        ExecutionArgument.NotNull(session);
         session.Before(cancellationToken);
         return SqlRenderer.RenderAndBind(mutation, session.Profile).ExecuteAsync(session, cancellationToken);
     }
@@ -27,8 +27,8 @@ public static class MutationExecutionExtensions
     /// <summary>Renders and executes the statement and returns the provider's affected count.</summary>
     public static int Execute(this DeclaredSqlCommand command, OrmSession session)
     {
-        ArgumentNullException.ThrowIfNull(command);
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(command);
+        ExecutionArgument.NotNull(session);
         session.Before(default);
         return SqlRenderer.RenderAndBind(command, session.Profile).Execute(session);
     }
@@ -36,8 +36,8 @@ public static class MutationExecutionExtensions
     /// <summary>Checks cancellation before rendering, then executes the statement asynchronously.</summary>
     public static Task<int> ExecuteAsync(this DeclaredSqlCommand command, OrmSession session, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(command);
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(command);
+        ExecutionArgument.NotNull(session);
         session.Before(cancellationToken);
         return SqlRenderer.RenderAndBind(command, session.Profile).ExecuteAsync(session, cancellationToken);
     }
@@ -61,8 +61,8 @@ public static class MutationExecutionExtensions
     private static (Command<BoundArguments> Command, BoundArguments Arguments) Prepare(BoundMutation command,
         OrmSession session, CancellationToken token)
     {
-        ArgumentNullException.ThrowIfNull(command);
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(command);
+        ExecutionArgument.NotNull(session);
         session.Before(token);
         var template = command.Template;
         session.ValidateProfile(template.Profile);

@@ -9,8 +9,8 @@ public static class QueryExecutionExtensions
 
     private static BoundCommand<T> Bind<T>(Query<T> query, OrmSession session, CancellationToken token)
     {
-        ArgumentNullException.ThrowIfNull(query);
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(query);
+        ExecutionArgument.NotNull(session);
         session.Before(token);
         return SqlRenderer.RenderAndBind(query, session.Profile);
     }
@@ -58,15 +58,15 @@ public static class QueryExecutionExtensions
     /// <summary>Renders and binds the statement when the stream first moves.</summary>
     public static IAsyncEnumerable<T> StreamAsync<T>(this Query<T> query, OrmSession session, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(query);
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(query);
+        ExecutionArgument.NotNull(session);
         return new SingleUseStream<T>(token => OpenStream(Bind(query, session, token), session, null, token), session, cancellationToken);
     }
 
     private static BoundCommand<T> Bind<T>(ReturningMutation<T> mutation, OrmSession session, CancellationToken token)
     {
-        ArgumentNullException.ThrowIfNull(mutation);
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(mutation);
+        ExecutionArgument.NotNull(session);
         session.Before(token);
         return SqlRenderer.RenderAndBind(mutation, session.Profile);
     }
@@ -114,8 +114,8 @@ public static class QueryExecutionExtensions
     /// <summary>Renders and binds the statement when the stream first moves.</summary>
     public static IAsyncEnumerable<T> StreamAsync<T>(this ReturningMutation<T> mutation, OrmSession session, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(mutation);
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(mutation);
+        ExecutionArgument.NotNull(session);
         return new SingleUseStream<T>(token => OpenStream(Bind(mutation, session, token), session, null, token), session, cancellationToken);
     }
 
@@ -125,7 +125,7 @@ public static class QueryExecutionExtensions
 
     /// <summary>Executes the bound command using a caller-supplied static mapping.</summary>
     public static List<T> ToList<T>(this BoundCommand<T> command, OrmSession session, CompiledMapping<T> mapping)
-        => Run(command, session, mapping ?? throw new ArgumentNullException(nameof(mapping)),
+        => Run(command, session, ExecutionArgument.NotNull(mapping, "KORM-MAP-001"),
             static s => s.Command.QueryBuffered(s.Arguments, s.Rows));
 
     /// <summary>Admits the command synchronously and returns its QueryBufferedAsync completion.</summary>
@@ -136,7 +136,7 @@ public static class QueryExecutionExtensions
     /// <summary>Admits the command with a caller-supplied mapping and returns its completion.</summary>
     public static Task<List<T>> ToListAsync<T>(this BoundCommand<T> command, OrmSession session, CompiledMapping<T> mapping,
         CancellationToken cancellationToken = default)
-        => RunAsync(command, session, mapping ?? throw new ArgumentNullException(nameof(mapping)), cancellationToken,
+        => RunAsync(command, session, ExecutionArgument.NotNull(mapping, "KORM-MAP-001"), cancellationToken,
             static (s, token) => s.Command.QueryBufferedAsync(s.Arguments, s.Rows, cancellationToken: token));
 
     /// <summary>Executes the bound command using its registered mapping and QueryFirst.</summary>
@@ -145,7 +145,7 @@ public static class QueryExecutionExtensions
 
     /// <summary>Executes the bound command using a caller-supplied static mapping.</summary>
     public static T First<T>(this BoundCommand<T> command, OrmSession session, CompiledMapping<T> mapping)
-        => Run(command, session, mapping ?? throw new ArgumentNullException(nameof(mapping)),
+        => Run(command, session, ExecutionArgument.NotNull(mapping, "KORM-MAP-001"),
             static s => s.Command.QueryFirst(s.Arguments, s.Rows));
 
     /// <summary>Admits the command synchronously and returns its QueryFirstAsync completion.</summary>
@@ -156,7 +156,7 @@ public static class QueryExecutionExtensions
     /// <summary>Admits the command with a caller-supplied mapping and returns its completion.</summary>
     public static Task<T> FirstAsync<T>(this BoundCommand<T> command, OrmSession session, CompiledMapping<T> mapping,
         CancellationToken cancellationToken = default)
-        => RunAsync(command, session, mapping ?? throw new ArgumentNullException(nameof(mapping)), cancellationToken,
+        => RunAsync(command, session, ExecutionArgument.NotNull(mapping, "KORM-MAP-001"), cancellationToken,
             static (s, token) => s.Command.QueryFirstAsync(s.Arguments, s.Rows, cancellationToken: token));
 
     /// <summary>Executes the bound command using its registered mapping and QueryFirstOrDefault.</summary>
@@ -165,7 +165,7 @@ public static class QueryExecutionExtensions
 
     /// <summary>Executes the bound command using a caller-supplied static mapping.</summary>
     public static T? FirstOrDefault<T>(this BoundCommand<T> command, OrmSession session, CompiledMapping<T> mapping)
-        => Run(command, session, mapping ?? throw new ArgumentNullException(nameof(mapping)),
+        => Run(command, session, ExecutionArgument.NotNull(mapping, "KORM-MAP-001"),
             static s => s.Command.QueryFirstOrDefault(s.Arguments, s.Rows));
 
     /// <summary>Admits the command synchronously and returns its QueryFirstOrDefaultAsync completion.</summary>
@@ -176,7 +176,7 @@ public static class QueryExecutionExtensions
     /// <summary>Admits the command with a caller-supplied mapping and returns its completion.</summary>
     public static Task<T?> FirstOrDefaultAsync<T>(this BoundCommand<T> command, OrmSession session, CompiledMapping<T> mapping,
         CancellationToken cancellationToken = default)
-        => RunAsync(command, session, mapping ?? throw new ArgumentNullException(nameof(mapping)), cancellationToken,
+        => RunAsync(command, session, ExecutionArgument.NotNull(mapping, "KORM-MAP-001"), cancellationToken,
             static (s, token) => s.Command.QueryFirstOrDefaultAsync(s.Arguments, s.Rows, cancellationToken: token));
 
     /// <summary>Executes the bound command using its registered mapping and QuerySingle.</summary>
@@ -185,7 +185,7 @@ public static class QueryExecutionExtensions
 
     /// <summary>Executes the bound command using a caller-supplied static mapping.</summary>
     public static T Single<T>(this BoundCommand<T> command, OrmSession session, CompiledMapping<T> mapping)
-        => Run(command, session, mapping ?? throw new ArgumentNullException(nameof(mapping)),
+        => Run(command, session, ExecutionArgument.NotNull(mapping, "KORM-MAP-001"),
             static s => s.Command.QuerySingle(s.Arguments, s.Rows));
 
     /// <summary>Admits the command synchronously and returns its QuerySingleAsync completion.</summary>
@@ -196,7 +196,7 @@ public static class QueryExecutionExtensions
     /// <summary>Admits the command with a caller-supplied mapping and returns its completion.</summary>
     public static Task<T> SingleAsync<T>(this BoundCommand<T> command, OrmSession session, CompiledMapping<T> mapping,
         CancellationToken cancellationToken = default)
-        => RunAsync(command, session, mapping ?? throw new ArgumentNullException(nameof(mapping)), cancellationToken,
+        => RunAsync(command, session, ExecutionArgument.NotNull(mapping, "KORM-MAP-001"), cancellationToken,
             static (s, token) => s.Command.QuerySingleAsync(s.Arguments, s.Rows, cancellationToken: token));
 
     /// <summary>Executes the bound command using its registered mapping and QuerySingleOrDefault.</summary>
@@ -205,7 +205,7 @@ public static class QueryExecutionExtensions
 
     /// <summary>Executes the bound command using a caller-supplied static mapping.</summary>
     public static T? SingleOrDefault<T>(this BoundCommand<T> command, OrmSession session, CompiledMapping<T> mapping)
-        => Run(command, session, mapping ?? throw new ArgumentNullException(nameof(mapping)),
+        => Run(command, session, ExecutionArgument.NotNull(mapping, "KORM-MAP-001"),
             static s => s.Command.QuerySingleOrDefault(s.Arguments, s.Rows));
 
     /// <summary>Admits the command synchronously and returns its QuerySingleOrDefaultAsync completion.</summary>
@@ -216,7 +216,7 @@ public static class QueryExecutionExtensions
     /// <summary>Admits the command with a caller-supplied mapping and returns its completion.</summary>
     public static Task<T?> SingleOrDefaultAsync<T>(this BoundCommand<T> command, OrmSession session, CompiledMapping<T> mapping,
         CancellationToken cancellationToken = default)
-        => RunAsync(command, session, mapping ?? throw new ArgumentNullException(nameof(mapping)), cancellationToken,
+        => RunAsync(command, session, ExecutionArgument.NotNull(mapping, "KORM-MAP-001"), cancellationToken,
             static (s, token) => s.Command.QuerySingleOrDefaultAsync(s.Arguments, s.Rows, cancellationToken: token));
 
     /// <summary>Streams rows lazily through the registered mapping.</summary>
@@ -226,15 +226,15 @@ public static class QueryExecutionExtensions
     /// <summary>Streams rows lazily through the supplied mapping.</summary>
     public static IAsyncEnumerable<T> StreamAsync<T>(this BoundCommand<T> command, OrmSession session, CompiledMapping<T> mapping,
         CancellationToken cancellationToken = default)
-        => Stream(command, session, mapping ?? throw new ArgumentNullException(nameof(mapping)), cancellationToken);
+        => Stream(command, session, ExecutionArgument.NotNull(mapping, "KORM-MAP-001"), cancellationToken);
 
     private readonly record struct Invocation<T>(Command<BoundArguments> Command, BoundArguments Arguments, RowFactory<T> Rows);
 
     private static Invocation<T> Prepare<T>(BoundCommand<T> command, OrmSession session,
         CompiledMapping<T>? mapping, CancellationToken token)
     {
-        ArgumentNullException.ThrowIfNull(command);
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(command);
+        ExecutionArgument.NotNull(session);
         session.Before(token);
         var template = command.Template;
         session.ValidateProfile(template.Profile);
@@ -267,8 +267,8 @@ public static class QueryExecutionExtensions
     private static IAsyncEnumerable<T> Stream<T>(BoundCommand<T> command, OrmSession session,
         CompiledMapping<T>? mapping, CancellationToken token)
     {
-        ArgumentNullException.ThrowIfNull(command);
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(command);
+        ExecutionArgument.NotNull(session);
         return new SingleUseStream<T>(ct => OpenStream(command, session, mapping, ct), session, token);
     }
 

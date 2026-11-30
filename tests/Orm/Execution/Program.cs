@@ -28,6 +28,13 @@ internal static partial class Program
         throw new InvalidDataException($"Expected {expected}.");
     }
 
+    private static void Argument(string code, string parameter, Action action)
+    {
+        try { action(); }
+        catch (ArgumentNullException error) when (error.ParamName == parameter && Equals(error.Data["KordaCode"], code)) { return; }
+        throw new InvalidDataException($"Expected {code} for null '{parameter}'.");
+    }
+
     private static void Main(string[] args)
     {
         if (args[0] == "native")
@@ -43,6 +50,11 @@ internal static partial class Program
         Code("KORM-EXEC-001", () => _ = new CommandOptions(-1));
         Code("KORM-EXEC-001", () => _ = default(ParameterTarget).Parameters);
         var services = new TestServices();
+        Argument("KORM-EXEC-001", "connection", () => OrmSession.Borrow(null!, services.Profile, services));
+        Argument("KORM-EXEC-001", "command", () => ParameterTarget.For((DbCommand)null!));
+        Argument("KORM-MAP-001", "mapping", () => Mapping<Example>.Register(null!));
+        Argument("KORM-MAP-002", "shape", () => Mapping<long>.Get().Bind(null!, services));
+        Argument("KORM-EXEC-001", "services", () => Mapping<long>.Get().BindRaw(null!));
         BatchTargetChecks(services);
         var slot = Sql.Param("shared", SqlTypes.Int64);
         var other = Sql.Param("shared", SqlTypes.Int64);
