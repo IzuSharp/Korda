@@ -75,7 +75,14 @@ public sealed partial class ResultReader : IDisposable, IAsyncDisposable
     private async ValueTask Abort(Exception? primary, bool async)
     {
         if (Interlocked.Exchange(ref lease, null) is not { } owner) return;
-        if (async) await owner.AbortAsync(primary).ConfigureAwait(false); else owner.Abort(primary);
+        try
+        {
+            if (async) await owner.AbortAsync(primary).ConfigureAwait(false); else owner.Abort(primary);
+        }
+        catch (Exception cleanup) when (primary is not null)
+        {
+            CommandInitialization.RecordCleanup(primary, cleanup);
+        }
     }
 
     /// <summary>Skips unread rows in the current rowset.</summary>

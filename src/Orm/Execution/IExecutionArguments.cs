@@ -50,13 +50,27 @@ internal abstract class ExecutionArguments<TArgs>(TArgs values) : IExecutionArgu
         var factory = Factory(context.Services);
         if (!OutputSlots.IsEmpty)
             factory = new OutputFactory(factory, this, context.Services, context.Outputs);
+        factory = DeclaredNonQueryFactory<TArgs>.For(factory, context.RequiresZeroRowsets);
+        if (context.OwnCommand is { } own) factory = new OwnedFactory(factory, own);
         return DapperAotExtensions.Command(context.Connection, context.Transaction, context.Sql, context.CommandType,
-            context.TimeoutSeconds, DeclaredNonQueryFactory<TArgs>.For(factory, context.RequiresZeroRowsets));
+            context.TimeoutSeconds, factory);
     }
 
     public int ExecuteOriginal(in SingleExecutionContext context) => Original(context).Execute(Values);
     public Task<int> ExecuteOriginalAsync(SingleExecutionContext context, CancellationToken cancellationToken)
         => Original(context).ExecuteAsync(Values, cancellationToken);
+
+    // An enclosing operation can retain command disposal while Dapper.AOT owns its execution loop.
+    private sealed class OwnedFactory(CommandFactory<TArgs> inner, Func<DbCommand, DbCommand> own) : CommandFactory<TArgs>
+    {
+        public override DbCommand GetCommand(DbConnection connection, string sql, CommandType commandType, TArgs args)
+            => own(inner.GetCommand(connection, sql, commandType, args));
+        public override bool CanPrepare => false;
+        public override bool TryRecycle(DbCommand command) => false;
+        public override CancellationToken GetCancellationToken(TArgs args) => inner.GetCancellationToken(args);
+        public override bool RequirePostProcess => inner.RequirePostProcess;
+        public override void PostProcess(in UnifiedCommand command, TArgs args, int rowCount) => inner.PostProcess(command, args, rowCount);
+    }
 
     private sealed class OutputFactory(CommandFactory<TArgs> inner, IExecutionArguments capture, ProviderServices services,
         PendingOutputValues pending) : CommandFactory<TArgs>

@@ -8,10 +8,14 @@ public sealed partial class BatchPlan
 {
     private readonly ImmutableArray<ExecutionCommand> entries;
     private readonly BoundArguments[]? repeated;
+    private readonly bool standalone;
     private int claimed;
 
-    private BatchPlan(ImmutableArray<ExecutionCommand> entries, BoundArguments[]? repeated = null)
-        => (this.entries, this.repeated) = (entries, repeated);
+    private BatchPlan(ImmutableArray<ExecutionCommand> entries, BoundArguments[]? repeated = null, bool standalone = false)
+        => (this.entries, this.repeated, this.standalone) = (entries, repeated, standalone);
+
+    internal static BatchPlan ForSingleReader(ExecutionCommand command)
+        => new([ExecutionArgument.NotNull(command)], standalone: true);
 
     /// <summary>Copies the command references in their execution order.</summary>
     public static BatchPlan Create(params ExecutionCommand[] commands)
@@ -96,7 +100,7 @@ public sealed partial class BatchPlan
             entry.Arguments.Preflight(services, entry.CommandType);
             entry.Result.Declared?.Preflight(services);
             foreach (var slot in entry.Arguments.OutputSlots)
-                if (!slots.Add(slot)) throw OutputError();
+                if (!slot.IsFresh || !slots.Add(slot)) throw OutputError();
             raw |= entry.Result.Kind == ExecutionResultKind.UnknownRaw;
             declared |= entry.Result.Kind == ExecutionResultKind.DeclaredSingle;
         }
@@ -114,7 +118,11 @@ public sealed partial class BatchPlan
             foreach (var entry in entries)
             {
                 lease.FailedIndex = lease.ClaimedCount;
-                if (!entry.TryClaim()) throw Error("KORM-BATCH-ENTRY", "The entry has already been claimed.");
+                if (!entry.TryClaim())
+                {
+                    if (standalone) throw OrmSession.Consumed();
+                    throw Error("KORM-BATCH-ENTRY", "The entry has already been claimed.");
+                }
                 lease.ClaimedCount++;
                 foreach (var slot in entry.Arguments.OutputSlots)
                 {

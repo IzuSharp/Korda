@@ -24,6 +24,7 @@ internal static class Program
     private static async Task Main(string[] args)
     {
         if (args.Contains("native")) Require(!RuntimeFeature.IsDynamicCodeSupported);
+        await GridFaults.Run();
         var services = new ProtocolServices();
         using var db = new SqliteConnection("Data Source=:memory:");
         await using var session = OrmSession.Borrow(db, services.Profile, services);
@@ -71,6 +72,7 @@ internal static class Program
         Code("KORM-MAP-001", () => _ = unknown.QueryMultipleAsync<long, Unregistered>(session));
         var usable = unknown.QueryMultiple<long, long>(session);
         Require(usable.Item2.SequenceEqual([2]));
+        Code("KORM-EXEC-006", () => unknown.QueryMultiple(session));
         using (var grid = Raw("select 42").QueryMultiple(session))
         {
             Code("KORM-MAP-001", () => grid.Read<Unregistered>());

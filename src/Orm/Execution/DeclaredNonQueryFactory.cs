@@ -15,6 +15,8 @@ internal sealed class DeclaredNonQueryFactory<TArgs>(CommandFactory<TArgs> inner
 
     public override DbCommand GetCommand(DbConnection connection, string sql, CommandType commandType, TArgs args)
         => new StatusCommand(inner.GetCommand(connection, sql, commandType, args));
+    public override void AddParameters(in UnifiedCommand command, TArgs args) => inner.AddParameters(command, args);
+    public override void UpdateParameters(in UnifiedCommand command, TArgs args) => inner.UpdateParameters(command, args);
     public override CancellationToken GetCancellationToken(TArgs args) => inner.GetCancellationToken(args);
     public override bool RequirePostProcess => inner.RequirePostProcess;
     public override void PostProcess(in UnifiedCommand command, TArgs args, int rowCount)
