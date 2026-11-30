@@ -54,9 +54,14 @@ public class App {
         project = XML.fromstring("""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup>
 <Import Project="../cohort/buildTransitive/Korda.Orm.Precompile.props"/>
-<ItemGroup><AdditionalFiles Include="Archive.korda-schema.json" KordaOrmGeneration="Generate" />
-<CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="KordaOrmGeneration" /></ItemGroup>
+<ItemGroup><AdditionalFiles Include="Archive.korda-schema.json" KordaOrmGeneration="Generate" /></ItemGroup>
 <Import Project="../cohort/buildTransitive/Korda.Orm.Precompile.targets"/>
+<Target Name="ObserveSchemaPolicyCollection" AfterTargets="GenerateMSBuildEditorConfigFileShouldRun"
+        BeforeTargets="GenerateMSBuildEditorConfigFileCore" Condition="'$(DesignTimeBuild)' != 'true'">
+  <ItemGroup><_PolicyMetadata Include="@(CompilerVisibleItemMetadata->WithMetadataValue('MetadataName', 'KordaOrmGeneration'))" /></ItemGroup>
+  <WriteLinesToFile File="$(IntermediateOutputPath)schema-collection.txt" Overwrite="true"
+     Lines="@(AdditionalFiles->'%(Identity)=%(KordaOrmGeneration)');@(_PolicyMetadata->'%(Identity).%(MetadataName)')" />
+</Target>
 <Target Name="ObserveDesignTimeAnalysis" AfterTargets="KordaOrmRunHost" Condition="'$(DesignTimeBuild)' == 'true'">
   <Copy SourceFiles="$(_KordaOrmResultPath)" DestinationFiles="$(IntermediateOutputPath)ide-result.json" />
   <WriteLinesToFile File="$(IntermediateOutputPath)ide-inputs.txt" Overwrite="true"
@@ -91,6 +96,8 @@ public class App {
         private_config = store / "Korda.Orm.Precompile.GeneratedMSBuildEditorConfig.editorconfig"
         physical = private_config.read_bytes()
         key = b"build_metadata.AdditionalFiles.KordaOrmGeneration = "
+        assert (obj / "schema-collection.txt").read_text().splitlines() == [
+            "Archive.korda-schema.json=None", "AdditionalFiles.KordaOrmGeneration"]
         assert key + b"None" in physical
         # Design-time data collection must never overwrite the enabled build's None metadata.
         run("dotnet", "msbuild", path, "-t:GenerateMSBuildEditorConfigFile", "-p:DesignTimeBuild=true", "-p:Configuration=Release")
@@ -157,6 +164,22 @@ public class App {
         assert combined["sites"][0]["candidates"] == [candidate]
         assert combined["sites"][0]["templates"] == site["templates"]
 
+        # Change only the referenced model. The consumer source and project stay byte-identical.
+        setting = next(v for v in snapshot["profile"]["settings"] if v["name"] == "max_parameters")
+        setting["value"] = "41"
+        schema.write_text(json.dumps(snapshot))
+        run("dotnet", "build", consumer_path, "--no-restore", "-c", "Release", "-m:1")
+        changed_ref_hash = json.loads((ref_store / "current.json").read_bytes())["inputHash"]
+        assert changed_ref_hash != ref_hash
+        changed_ref = json.loads((ref_store / "generations" / changed_ref_hash / "manifest.json").read_bytes())
+        changed_schema, = changed_ref["analyzedSchemas"]
+        changed_site, = changed_ref["sites"]
+        assert changed_schema["referenceHash"] != ref_schema["referenceHash"]
+        assert changed_schema["schemaId"] == ref_schema["schemaId"] and changed_schema["canonicalHash"] != ref_schema["canonicalHash"]
+        assert changed_site["classification"] == "Compiled"
+        assert changed_site["candidates"][0]["provenance"] == "schema:" + changed_schema["canonicalHash"]
+        assert changed_site["templates"] != ref_site["templates"]
+
         # A supplied explicit file without a default does not implicitly select a schema or catalogue.
         explicit = app / "korda-orm.profiles.json"
         explicit.write_text('{"formatVersion":1,"profiles":[],"defaultProfiles":[]}')
@@ -165,6 +188,39 @@ public class App {
         current = json.loads((store / "generations" / json.loads(pointer)["inputHash"] / "manifest.json").read_bytes())
         assert current["sites"][0]["classification"] == "RuntimeProfileUnknown"
         assert current["sites"][0]["missReasons"] == ["ORMPC027"]
+        profile = {"name": "explicit", "family": "Sqlite", "minimumVersion": "3.45.0", "maximumExclusive": "4.0.0",
+                   "placeholders": "Named", "settings": settings}
+        config = {"formatVersion": 1, "defaultProfiles": ["explicit"], "profiles": [profile]}
+        accepted = json.dumps(config).encode()
+        explicit.write_bytes(accepted)
+        build("--no-restore")
+        pointer = (store / "current.json").read_bytes()
+        baseline = store / "generations" / json.loads(pointer)["inputHash"]
+        approved = json.loads((baseline / "manifest.json").read_bytes())
+        assert approved["sites"][0]["classification"] == "Compiled"
+        protected = [store / "current.json", inventory, stamp, baseline / "manifest.json", obj / "App.dll"]
+        recorded = [(f.read_bytes(), f.stat().st_mtime_ns) for f in protected]
+        generations = set((store / "generations").iterdir())
+        # Disabling metadata collection must stop before changing any accepted Csc inputs.
+        build("--no-restore", "-p:GenerateMSBuildEditorConfigFile=false", failure="ORMPC006")
+        assert recorded == [(f.read_bytes(), f.stat().st_mtime_ns) for f in protected]
+        bad = [
+            accepted.replace(b'"explicit"', b'"a\xffb"'),
+            b'{',
+            accepted.replace(b'"formatVersion": 1', b'"formatVersion": 1, "formatVersion": 1'),
+            json.dumps({**config, "unexpected": True}).encode(),
+            json.dumps({**config, "profiles": [profile, profile]}).encode(),
+            json.dumps({**config, "defaultProfiles": ["undeclared"]}).encode(),
+            json.dumps({**config, "profiles": [{**profile, "settings": {**settings, "max_parameters": "0"}}]}).encode(),
+        ]
+        for contents in bad:
+            explicit.write_bytes(contents)
+            build("--no-restore", failure="ORMPC006")
+            assert recorded == [(f.read_bytes(), f.stat().st_mtime_ns) for f in protected]
+            assert set((store / "generations").iterdir()) == generations
+        explicit.write_bytes(accepted)
+        build("--no-restore")
+        assert (store / "current.json").read_bytes() == pointer
         schema.write_bytes(b"{}")
         build("--no-restore", failure="ORMPC007")
         assert (store / "current.json").read_bytes() == pointer
