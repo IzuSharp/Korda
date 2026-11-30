@@ -68,14 +68,12 @@ internal static class CompiledSiteEmitter
             !Convert.ToHexStringLower(text.GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.OrdinalIgnoreCase))
             throw RewriteVerifier.Invalid("Stale source checksum.");
 
+        string className = "Site_" + plan.Site.SiteId;
+        string qualified = Orm + "Generated." + className;
         var session = call.Arguments.Single(a => a.Parameter?.Ordinal == 1);
-        if (session.Value is not IInvocationOperation creation || creation.Syntax is not InvocationExpressionSyntax construction ||
-            session.Syntax is not ArgumentSyntax sessionArgument || sessionArgument.Expression != construction ||
-            !SessionConstruction.TryDescribe(creation, call.TargetMethod.ContainingAssembly, out var helper, out missReason))
-        {
-            missReason ??= "The actual session profile is inaccessible.";
+        var model = compilation.GetSemanticModel(original.SyntaxTree);
+        if (!SessionConstruction.TryDescribe(session, model, call.TargetMethod.ContainingAssembly, qualified, out var operand, out missReason))
             return false;
-        }
         bool staticCall = original.ArgumentList.Arguments.Count == 2;
         bool directOperand = staticCall ? original.ArgumentList.Arguments.Any(argument => argument.Expression == query)
             : original.Expression is MemberAccessExpressionSyntax member && member.Expression == query;
@@ -84,10 +82,8 @@ internal static class CompiledSiteEmitter
             missReason = "The query is not a direct terminal operand.";
             return false;
         }
-        string className = "Site_" + plan.Site.SiteId;
-        string qualified = Orm + "Generated." + className;
-        var replacement = QueryExpressionRewriter.Replace(original, qualified, query, captured ? field : null, construction, staticCall);
-        var source = EmitClass(className, plan, variant, boundary, helper, captured, atom.TargetMethod.Name, call.TargetMethod.Name);
+        var replacement = QueryExpressionRewriter.Replace(original, qualified, query, captured ? field : null, operand.Rewrite, staticCall);
+        var source = EmitClass(className, plan, variant, boundary, operand.Helper, captured, atom.TargetMethod.Name, call.TargetMethod.Name);
         output = new(original, replacement, className + ".g.cs", source);
         missReason = null;
         return true;
