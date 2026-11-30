@@ -8,7 +8,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "eng/orm/catalog"))
 from changes import report
-from verify import source_catalog
+from verify import BINDINGS, inspect, source_catalog
 
 
 def verify():
@@ -37,4 +37,21 @@ def verify():
             raise ValueError("Upgrade report lost a changed full signature mapping")
         if delta["Changes"]["Capabilities"] or delta["UpstreamFiles"] is not None:
             raise ValueError("Unexpected profile or unaudited upstream change")
+        bindings, _ = source_catalog.read(BINDINGS)
+        original = inspect(root)[3]
+        value = next(row for row in bindings["Bindings"] if row["OperationId"] == "atom.a02.value")
+        bindings["Bindings"].remove(value)
+        selected = Path(folder) / "bindings.json"
+        selected.write_bytes(source_catalog.canonical(bindings))
+        if inspect(root, selected)[3]["MissingBindings"] != original["MissingBindings"] + 1:
+            raise ValueError("Removing an available method did not reduce binding coverage")
+        bindings["Bindings"].append({**value, "ReturnType": "System.Void"})
+        selected.write_bytes(source_catalog.canonical(bindings))
+        try:
+            inspect(root, selected)
+        except ValueError as error:
+            if "ORMPC026 wrong method" not in str(error):
+                raise
+        else:
+            raise ValueError("Wrong signature was counted as a compiler binding")
         print("Semantic upgrade report preserves exact overload, result and disposition differences.")
