@@ -25,7 +25,7 @@ internal static class CompiledSiteEmitter
         missReason = "The emitter has no verified rewrite for this evaluation or replay recipe.";
         if (plan.Site.Root is not IInvocationOperation call || call.Syntax is not InvocationExpressionSyntax original ||
             !compilation.ContainsSyntaxTree(original.SyntaxTree) || original.ContainsDirectives ||
-            original.Expression is not MemberAccessExpressionSyntax member || original.ArgumentList.Arguments is not [var session] ||
+            original.ArgumentList.Arguments.Count is not (1 or 2) ||
             plan.Site.Policy == SqlPrecompilePolicy.Off || plan.Variants is not [var variant] ||
             variant.VariantIndex != 0 || !variant.SelectorPath.IsEmpty || !plan.ExplicitInputs.IsEmpty ||
             !plan.RuntimeValidations.IsEmpty || plan.CaptureReplayPlan is not { ExplicitInputs.IsEmpty: true, ListShapes.IsEmpty: true } replay ||
@@ -35,8 +35,8 @@ internal static class CompiledSiteEmitter
             call.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Execution")
             return false;
 
-        var model = compilation.GetSemanticModel(original.SyntaxTree);
-        if (model.GetOperation(member.Expression) is not IInvocationOperation select ||
+        if (call.Arguments is not [_, _] ||
+            call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation select ||
             select.Syntax is not InvocationExpressionSyntax query || select.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != SelectField ||
             select.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" || select.Arguments is not [{ Value: IInvocationOperation atom }] ||
             atom.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" || atom.Syntax is not InvocationExpressionSyntax field)
@@ -67,16 +67,25 @@ internal static class CompiledSiteEmitter
             !Convert.ToHexStringLower(text.GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.OrdinalIgnoreCase))
             throw RewriteVerifier.Invalid("Stale source checksum.");
 
-        if (session.Expression is not InvocationExpressionSyntax construction ||
-            model.GetOperation(construction) is not IInvocationOperation creation ||
+        var session = call.Arguments.Single(a => a.Parameter?.Ordinal == 1);
+        if (session.Value is not IInvocationOperation creation || creation.Syntax is not InvocationExpressionSyntax construction ||
+            session.Syntax is not ArgumentSyntax sessionArgument || sessionArgument.Expression != construction ||
             !SessionConstruction.TryDescribe(creation, call.TargetMethod.ContainingAssembly, out var helper, out missReason))
         {
             missReason ??= "The actual session profile is inaccessible.";
             return false;
         }
+        bool staticCall = original.ArgumentList.Arguments.Count == 2;
+        bool directOperand = staticCall ? original.ArgumentList.Arguments.Any(argument => argument.Expression == query)
+            : original.Expression is MemberAccessExpressionSyntax member && member.Expression == query;
+        if (!directOperand)
+        {
+            missReason = "The query is not a direct terminal operand.";
+            return false;
+        }
         string className = "Site_" + plan.Site.SiteId;
         string qualified = Orm + "Generated." + className;
-        var replacement = QueryExpressionRewriter.Replace(original, qualified, query, captured ? field : null, construction);
+        var replacement = QueryExpressionRewriter.Replace(original, qualified, query, captured ? field : null, construction, staticCall);
         var source = EmitClass(className, plan, variant, boundary, helper, captured, atom.TargetMethod.Name);
         output = new(original, replacement, className + ".g.cs", source);
         missReason = null;
