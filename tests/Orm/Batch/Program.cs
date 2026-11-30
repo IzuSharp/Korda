@@ -21,15 +21,56 @@ internal static class Program
         throw new InvalidDataException($"Expected {code}.");
     }
 
-    private sealed class OutputArguments(OutputValue<long> output) : ExecutionArguments<BoundArguments>(
+    private sealed class OutputArguments(OutputValue<long> output, IOutputSlot? claim = null) : ExecutionArguments<BoundArguments>(
         new(new("output"), [], ParameterValues.Empty))
     {
-        public override ImmutableArray<IOutputSlot> OutputSlots => [output];
+        public override ImmutableArray<IOutputSlot> OutputSlots => [claim ?? output];
         public override void Preflight(ProviderServices services, CommandType commandType) { }
         public override void Bind(in ParameterTarget target, ProviderServices services) { }
         public override void CaptureOutputs(in ParameterTarget target, ProviderServices services, PendingOutputValues pending)
             => pending.Stage(output, 31L);
         protected override Dapper.CommandFactory<BoundArguments> Factory(ProviderServices services) => services.Commands;
+    }
+
+    private sealed class CancelOnClaim(CancellationTokenSource source) : IOutputSlot
+    {
+        public bool IsFresh { get; private set; } = true;
+        public bool TryClaim()
+        {
+            if (!IsFresh) return false;
+            IsFresh = false;
+            source.Cancel();
+            return true;
+        }
+        public void FailClaimed() { }
+    }
+
+    private static async Task AdmissionRaces(ProtocolServices services)
+    {
+        using var first = new RecordingBatchConnection();
+        using var second = new RecordingBatchConnection();
+        await using var left = OrmSession.Borrow(first, services.Profile, services);
+        await using var right = OrmSession.Borrow(second, services.Profile, services);
+        var shared = SqlTemplates.DeclareMutation("select 1", services.Profile, []).Bind(ParameterValues.Empty).AsCommand();
+        using var ready = new Barrier(2);
+        Task<bool> Submit(OrmSession session) => Task.Run(() =>
+        {
+            var plan = BatchPlan.Create(shared);
+            ready.SignalAndWait();
+            try { plan.Execute(session); return true; }
+            catch (InvalidOperationException ex) when (Equals(ex.Data["KordaCode"], "KORM-BATCH-ENTRY")) { return false; }
+        });
+        var wins = await Task.WhenAll(Submit(left), Submit(right));
+        Require(wins.Count(won => won) == 1 && first.Batches + second.Batches == 1);
+        using var cancel = new CancellationTokenSource();
+        var entry = new ExecutionCommand("select 1", services.Profile, CommandType.Text, new(),
+            new OutputArguments(new(), new CancelOnClaim(cancel)), ExecutionResultContract.NonQuery);
+        try { _ = BatchPlan.Create(entry).ExecuteAsync(left, cancellationToken: cancel.Token); throw new InvalidDataException(); }
+        catch (OperationCanceledException e)
+        {
+            Require(e.Data["KordaBatchFailure"] is BatchFailureContext { DispatchStarted: false, ClaimedCount: 1 });
+        }
+        Require(first.Batches + second.Batches == 1 && !entry.TryClaim());
     }
 
     private sealed class FailingConnection(Exception execute, Exception dispose) : SqliteConnection("Data Source=:memory:")
@@ -72,6 +113,7 @@ internal static class Program
         var services = new ProtocolServices();
         SequentialFailure(services);
         await NativeBatch(services);
+        await AdmissionRaces(services);
         using var connection = new SqliteConnection("Data Source=:memory:");
         var session = OrmSession.Borrow(connection, services.Profile, services);
         ExecutionCommand Entry(string sql, int? timeout = null) =>
