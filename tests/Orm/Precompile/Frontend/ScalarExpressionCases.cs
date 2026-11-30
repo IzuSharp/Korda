@@ -119,6 +119,10 @@ internal static class ScalarExpressionCases
                 throw new InvalidOperationException("A constant shift outside the 32-bit domain lost its argument validation.");
             if (sites.Length != operations.Length + 3) throw new InvalidOperationException("Missing scalar function site.");
         }
+        var automatic = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Auto, profiles, catalog.Bindings, catalog.Matches, default);
+        if (automatic.Skip(operations.Length).Any(s => s.Diagnostic is not { Code: "ORMPC008", Severity: ProtocolSeverity.Error }))
+            throw new InvalidOperationException("Auto must reject proven SQL argument errors.");
     }
 
     private static void Compare<T>(CompiledSitePlan plan, ProfileCandidate profile, Query<T> query)

@@ -126,7 +126,7 @@ internal static class FluentFrontend
         var position = origin.Syntax.SyntaxTree.GetLineSpan(span).Span;
         var range = new SourceRange(site.SourceLogicalPath, span.Start, span.Length,
             position.Start.Line + 1, position.Start.Character + 1, position.End.Line + 1, position.End.Character + 1);
-        var severity = site.Policy == SqlPrecompilePolicy.Require || code is "ORMPC026" or "ORMPC006"
+        var severity = site.Policy == SqlPrecompilePolicy.Require || code is "ORMPC006" or "ORMPC008" or "ORMPC026"
             ? ProtocolSeverity.Error : ProtocolSeverity.Info;
         string? id = origin is IInvocationOperation call ?
             KnownMethodMatcher.Definition(call.TargetMethod).GetDocumentationCommentId() : null;
