@@ -219,7 +219,9 @@
   },
   "orm-sqlite-driver": {
     "sources": ["src/Orm/Providers/Sqlite/"],
-    "tests": ["tests/Orm/Providers/Sqlite/"]
+    "tests": ["tests/Orm/Providers/Sqlite/"],
+    "run": ["python3", "tests/Orm/Providers/Sqlite/check.py", "--mode", "native"],
+    "resources": ["dotnet", "native"]
   },
   "orm-mysql-driver": {
     "sources": ["src/Orm/Providers/MySql/"],
