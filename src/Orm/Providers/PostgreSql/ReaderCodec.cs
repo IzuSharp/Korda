@@ -15,11 +15,13 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
 {
     public void ValidateType(SqlTypeDescriptor type)
     {
+        if (id == "interval-day-second" && type.Facets.Precision is < 0 or > 6)
+            throw new KordaOrmException("KORM-DIALECT-001", "Bind", "PostgreSQL day-to-second intervals support precision 0 through 6.");
         if (type.Id.Value != id || type.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(T)) ||
             type.Facets.ElementType != element || type.Facets.Length.HasValue && id is not ("text" or "binary") ||
             id == "timetz" && (type.Facets.Precision ?? 6) > 6 ||
             id == "decimal" && type.Facets.Precision is < 1 or > 28 ||
-            id is "timestamp" or "timestamptz" or "time" or "interval-day-second" && type.Facets.Precision is not (>= 0 and <= 6))
+            id is "timestamp" or "timestamptz" or "time" && type.Facets.Precision is not (>= 0 and <= 6))
             throw Diagnostics.Conflict();
     }
     void IProviderReadCodec<T>.ValidateType(SqlTypeDescriptor type)
@@ -117,5 +119,6 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     }
     private static T Null(SqlTypeDescriptor type) => type.Nullability == SqlNullability.NonNull || default(T) is not null
         ? throw new KordaOrmException("KORM-MAP-003", "Read", "SQL NULL cannot populate the required column.") : default!;
-    private KordaOrmException Conversion(Exception error) => new("KORM-TYPE-005", "Read", $"Invalid PostgreSQL {id} value.", error);
+    private KordaOrmException Conversion(Exception error) => new(
+        id == "interval-day-second" ? "KORM-MAP-002" : "KORM-TYPE-005", "Read", $"Invalid PostgreSQL {id} value.", error);
 }

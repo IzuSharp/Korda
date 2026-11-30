@@ -21,9 +21,9 @@ internal static partial class Program
         Check(await Sql.Select(locator.As("position")).From(heap).Where(sameRow).SingleAsync(session) == tupleId);
         Check(await Sql.Select(clock.As("clock")).From(heap).Where(sameRow).SingleAsync(session) == microseconds);
 
-        var utcNow = await Sql.Select(Sql.CurrentOffsetTime().As("utc_now")).SingleAsync(session);
-        Check(utcNow.OffsetSeconds == 0 && utcNow.NanosecondsOfDay is >= 0 and <= 86_400_000_000_000L &&
-              utcNow.NanosecondsOfDay % 1000 == 0);
+        var tokyoNow = await Sql.Select(Sql.CurrentOffsetTime().As("tokyo_now")).SingleAsync(session);
+        Check(tokyoNow.OffsetSeconds == 9 * 3600 && tokyoNow.NanosecondsOfDay is >= 0 and <= 86_400_000_000_000L &&
+              tokyoNow.NanosecondsOfDay % 1000 == 0);
         Check(await Sql.Select(Sql.OffsetTimeNullable((SqlOffsetTime?)null).As("missing")).SingleAsync(session) is null);
         Check(await Sql.Select(Sql.Timezone(microseconds).As("offset_seconds")).SingleAsync(session) == -3_723);
         Check(await Sql.Select(Sql.TimezoneHour(microseconds).As("offset_hour")).SingleAsync(session) == -1);

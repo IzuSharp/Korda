@@ -37,6 +37,7 @@ internal static partial class Program
             await Outputs(connection, services);
             await Advanced(connection, services);
             await Elapsed(session);
+            await ExecuteSql("SET TIME ZONE 'Asia/Tokyo'");
             await OffsetTimeAndLocator(session);
             await TupleIdentifiers(connection, services);
             await Lifetime(connection);

@@ -19,9 +19,28 @@ internal static partial class Program
         }
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-005") { }
 
-        var shape = ResultShape.Flat([new(0, "elapsed", SqlTypes.DayToSecond.Descriptor, "postgresql.interval-day-second.exact.v1")]);
-        Task<TimeSpan> Read(string sql) => SqlTemplates.Declare<TimeSpan>(sql, PostgreSqlProfile.Create(), [], shape)
-            .Bind(ParameterValues.Empty).SingleAsync(session);
+        Task<TimeSpan> Read(string sql, int? precision = 6)
+        {
+            var descriptor = SqlTypes.DayToSecond.Descriptor with { Facets = new(Precision: precision) };
+            var shape = ResultShape.Flat([new(0, "elapsed", descriptor, "postgresql.interval-day-second.exact.v1")]);
+            return SqlTemplates.Declare<TimeSpan>(sql, PostgreSqlProfile.Create(), [], shape)
+                .Bind(ParameterValues.Empty).SingleAsync(session);
+        }
+        Check(await Read("SELECT interval '1 microsecond' AS elapsed", null) == TimeSpan.FromTicks(10));
+        Check(await Read("SELECT interval '1 millisecond' AS elapsed", 3) == TimeSpan.FromMilliseconds(1));
+        try
+        {
+            await Read("SELECT interval '1 microsecond' AS elapsed", 3);
+            throw new InvalidDataException("An interval finer than the declared milliseconds was accepted.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-MAP-002") { }
+        try
+        {
+            await Read("SELECT nonexistent_korda_interval() AS elapsed", 7);
+            throw new InvalidDataException("A precision-7 PostgreSQL duration passed preflight.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001") { }
+
         try
         {
             await Read("SELECT 1::bigint AS elapsed");
@@ -41,7 +60,7 @@ internal static partial class Program
                 await Read($"SELECT {sign}({limit} + interval '1 microsecond') AS elapsed");
                 throw new InvalidDataException("An out-of-range PostgreSQL interval was accepted.");
             }
-            catch (KordaOrmException error) when (error.Code == "KORM-TYPE-005" && error.InnerException is OverflowException) { }
+            catch (KordaOrmException error) when (error.Code == "KORM-MAP-002" && error.InnerException is OverflowException) { }
         }
     }
 }
