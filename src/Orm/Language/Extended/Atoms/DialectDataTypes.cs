@@ -137,7 +137,13 @@ internal static class SqlTypeSpellings
         return type.Id.Value switch
         {
             "int16" or "int32" or "int64" or "uint64" or "float32" or "float64" or "decimal" => NumericCast(type, family),
-            "text" when f.Length is null => mysql ? "CHAR" : "TEXT",
+            "int8" when family == DatabaseFamily.MySql => "SIGNED",
+            "uint8" or "uint16" or "uint32" when family == DatabaseFamily.MySql => "UNSIGNED",
+            "text" when f.Length is null => family == DatabaseFamily.MySql ? "CHAR CHARACTER SET utf8mb4" : mysql ? "CHAR" : "TEXT",
+            "date" when family == DatabaseFamily.MySql => "DATE",
+            "time" or "timestamp" or "timestamptz" when family == DatabaseFamily.MySql && (f.Precision ?? 6) <= 6 =>
+                FormattableString.Invariant($"{(type.Id.Value == "time" ? "TIME" : "DATETIME")}({f.Precision ?? 6})"),
+            "json" when family == DatabaseFamily.MySql => "JSON",
             "binary" when f.Length is null => pg ? "BYTEA" : sqlite ? "BLOB" : "BINARY",
             "boolean" when pg => "BOOLEAN", "boolean" when sqlite => "INTEGER",
             _ => null
@@ -149,12 +155,15 @@ internal static class SqlTypeSpellings
         bool pg = family == DatabaseFamily.PostgreSql, sqlite = family == DatabaseFamily.Sqlite;
         string precision = (type.Facets.Precision ?? 38).ToString(CultureInfo.InvariantCulture);
         string scale = (type.Facets.Scale ?? (type.Facets.Precision.HasValue ? 0 : 6)).ToString(CultureInfo.InvariantCulture);
+        bool mysqlDecimalOutOfRange = family == DatabaseFamily.MySql &&
+            (type.Facets.Precision is 0 or > 65 || (type.Facets.Scale ?? 0) > 30);
         return type.Id.Value switch
         {
             "int16" => pg ? "SMALLINT" : sqlite ? "INTEGER" : "SIGNED",
             "int32" => pg || sqlite ? "INTEGER" : "SIGNED", "int64" => pg ? "BIGINT" : sqlite ? "INTEGER" : "SIGNED",
             "uint64" when !pg && !sqlite => "UNSIGNED",
             "float32" => pg || sqlite ? "REAL" : "FLOAT", "float64" => pg ? "DOUBLE PRECISION" : sqlite ? "REAL" : "DOUBLE",
+            "decimal" when mysqlDecimalOutOfRange => null,
             "decimal" when !sqlite => pg && type.Facets.Precision is null ? "NUMERIC" : $"DECIMAL({precision},{scale})",
             _ => null
         };
