@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Korda.Orm.SchemaTool.LifecycleTests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Sqlite/ConcurrentDdl.cs" Link="ConcurrentDdl.cs" />
+    <ProjectReference Include="../../../../src/Orm/SchemaTool/Korda.Orm.SchemaTool.csproj" />
+  </ItemGroup>
+</Project>
