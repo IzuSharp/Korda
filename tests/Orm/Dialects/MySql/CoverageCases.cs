@@ -4,6 +4,16 @@ internal static class CoverageCases
 {
     internal static void Run(SqlProfile profile, string? output)
     {
+        var maximum = DateTime.UnixEpoch.AddSeconds(int.MaxValue).AddMicroseconds(499999);
+        var instant = SqlRenderer.Render(Sql.Select(Sql.Literal(new DateTimeOffset(maximum), SqlTypes.TimestampTz).As("instant")), profile);
+        Check(instant.Sql == "SELECT CAST('2038-01-19 03:14:07.499999' AS DATETIME(6)) AS `instant`", instant.Sql);
+        try
+        {
+            _ = SqlRenderer.Render(Sql.Select(Sql.Literal(new DateTimeOffset(maximum.AddMicroseconds(1)), SqlTypes.TimestampTz)), profile);
+            throw new InvalidOperationException("Out-of-range MySQL instant literal.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001") { }
+
         var users = Table.Define(Sql.Name("users"));
         var id = users.Column("id", SqlTypes.Int64);
         var score = users.Column("score", SqlTypes.NullableInt64);
@@ -26,7 +36,7 @@ internal static class CoverageCases
         var rank = Sql.RowNumber().Over(Sql.Window().OrderBy(id.Asc()));
         var qualify = SqlRenderer.Render(Sql.Select(id.As("id")).From(users).Qualify(rank.Le(2L)).OrderBy(id.Asc()), profile);
         Check(qualify.Result.Columns is [{ Alias: "id" }] &&
-            qualify.AppliedRuleIds.Contains("qualify.derived-filter"), "QUALIFY result layout");
+            qualify.AppliedRuleIds.Contains("qualify.window-filter"), "QUALIFY result layout");
         Save("qualify", qualify.Sql);
 
         var filter = SqlRenderer.Render(Sql.Select(Sql.Count().FilterWhere(score.IsNotNull()).As("n")).From(users), profile);
