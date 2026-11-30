@@ -10,6 +10,7 @@ import tempfile
 import xml.etree.ElementTree as XML
 
 import source_edits
+import transitive
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -119,6 +120,7 @@ def verify(root):
     restored_package, = restored.glob("*.nupkg")
     with local_package.open("rb") as candidate, restored_package.open("rb") as consumed:
         assert hashlib.file_digest(candidate, "sha256").digest() == hashlib.file_digest(consumed, "sha256").digest()
+    transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)
     build_folder, build_files = generation()
     assert len(build_files) == 2 and all(path.is_file() for path in build_files)
     def modes(enabled, *options):

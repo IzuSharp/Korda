@@ -1,0 +1,33 @@
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+public sealed record Reading(int Value);
+
+internal static class Program
+{
+    private static int Scalar(SqliteConnection connection, SqliteServices services, int seed) =>
+        Sql.Select(Sql.Value(seed, SqlTypes.Int32)).First(OrmSession.Borrow(connection, SqliteProfile.Create(), services));
+
+    public static void Main(string[] args)
+    {
+        if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Native AOT required");
+        using var connection = new SqliteConnection("Data Source=:memory:");
+        connection.Open();
+        var profile = SqliteProfile.Create();
+        var services = new SqliteServices(profile, SqliteServices.DefaultCodecs);
+        var session = OrmSession.Borrow(connection, profile, services);
+        int seed = ReadingSource.Seed;
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        int value = Scalar(connection, services, seed);
+        long after = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        if (value != seed || (after - before == 1) != (args.Single() == "Auto"))
+            throw new Exception("Wrong scalar value or compilation mode");
+        // Repeated parameters must bind by name, including when the precompiler is Off.
+        var row = session.QuerySingle<Reading>("SELECT @age + @age - @bias AS Value", new { bias = 5, age = seed });
+        if (row != new Reading(41)) throw new Exception($"Wrong Raw/DTO result: {row.Value}");
+        Console.WriteLine($"{args[0]} transitive AOT scalar {value} and Raw reading {row.Value} passed.");
+    }
+}
