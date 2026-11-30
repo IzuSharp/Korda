@@ -1,13 +1,12 @@
-using System.Collections.Immutable;
 using System.Text;
 using Korda.Orm;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Catalog;
 using Korda.Orm.Compiler.Emission;
-using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.Text;
 
 using var input = File.OpenRead(args[0]);
@@ -17,40 +16,36 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
     .Distinct().Select(path => MetadataReference.CreateFromFile(path));
 var compilation = CSharpCompilation.Create("IndependentConsumer", [tree], references,
     new CSharpCompilationOptions(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable));
-var model = compilation.GetSemanticModel(tree);
-var call = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>().Single(node =>
-    node.Expression is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "First" });
-var terminal = (IInvocationOperation)model.GetOperation(call)!;
-var sha = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
-var docId = terminal.TargetMethod.OriginalDefinition.GetDocumentationCommentId()!;
-var site = new QuerySite(sha, args[0], sha, call.Span, docId, terminal.Type!, SqlPrecompilePolicy.Auto, terminal);
-var profile = SqliteProfile.Create();
-var query = Sql.Select(Sql.One());
-var template = SqlRenderer.Render(query, profile);
-var rendered = new RenderedPlan(template.Id, template.Sql, template.Profile, template.Parameters,
-    template.ListParameters, template.Result);
-var templates = ImmutableDictionary<string, RenderedPlan>.Empty.Add("sqlite", rendered);
-var replay = new CaptureReplayPlan(docId, ["Korda.Orm.Sql.One", "Korda.Orm.Sql.Select"], [], [], [], [], [], [], "int32");
-// Start-stage model fixture: the emitter consumes the renderer result. The SQL root is
-// frontend-owned and inaccessible to this non-friend of Contracts.
-var variant = new VariantPlan([], 0, null!, [], templates);
-var plan = new CompiledSitePlan(site, [], [], [], [], [], [variant], "Args_" + sha, template.Result, "int32",
-    [], [new("sqlite", profile, "fixture")], replay, "Entry_" + sha);
-if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var siteOutput, out var miss))
-    throw new Exception("Expected complete site emission: " + miss);
-var output = RewriteVerifier.Apply(compilation, [siteOutput]);
+var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
+var catalog = MethodBindingCatalog.Core;
+var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, SqlPrecompilePolicy.Auto,
+    [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
+if (sites.Length != 2) throw new Exception("Expected both original terminals.");
+var replacements = new List<SiteReplacement>();
+foreach (var site in sites)
+{
+    if (site.Plan is not { } plan) throw new Exception(site.Diagnostic?.Message);
+    if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var miss))
+        throw new Exception("Expected complete site emission: " + miss);
+    if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var repeat, out _) ||
+        repeat.GeneratedSource != replacement.GeneratedSource || repeat.Replacement.ToFullString() != replacement.Replacement.ToFullString())
+        throw new Exception("Emission changed across identical inputs.");
+    replacements.Add(replacement);
+    Reject(() => CompiledSiteEmitter.TryEmit(compilation, plan with { Site = site.Site with { SourceChecksum = "" } }, out _, out _));
+}
+var output = RewriteVerifier.Apply(compilation, replacements);
 foreach (var document in output.SyntaxTrees)
     File.WriteAllText(Path.Combine(args[1], Path.GetFileName(document.FilePath)), document.GetRoot().ToFullString());
 
-Reject(() => RewriteVerifier.Apply(compilation, [siteOutput, siteOutput]));
-Reject(() => RewriteVerifier.Apply(compilation, [siteOutput with { GeneratedSource = siteOutput.GeneratedSource + "#error invalid" }]));
-Reject(() => CompiledSiteEmitter.TryEmit(compilation, plan with { Site = site with { SourceChecksum = "" } }, out _, out _));
+var first = replacements[0];
+Reject(() => RewriteVerifier.Apply(compilation, [first, first]));
+Reject(() => RewriteVerifier.Apply(compilation, [first with { GeneratedSource = first.GeneratedSource + "#error invalid" }]));
 CheckOverloadChange();
 
 void CheckOverloadChange()
 {
     const string overloads = "class C { static int A() => 1; static int B() => 1; static int M(int x) => 1; static int M(long x) => 2; static int F() => M(A()); }";
-    var original = CSharpSyntaxTree.ParseText(overloads, path: "overloads.cs");
+    var original = CSharpSyntaxTree.ParseText(overloads, path: Path.GetFullPath("overloads.cs"));
     var test = compilation.RemoveAllSyntaxTrees().AddSyntaxTrees(original)
         .WithOptions(compilation.Options.WithOutputKind(OutputKind.DynamicallyLinkedLibrary));
     var target = original.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>().Single(i => i.ToString() == "A()");

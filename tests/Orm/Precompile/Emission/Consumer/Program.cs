@@ -41,6 +41,13 @@ internal static class Program
 #line default
             if (string.Join(",", Events) != "services,connection,profile")
                 throw new InvalidOperationException("Changed session construction order.");
+            Events.Clear();
+            int expected = limit + 7;
+            int captured = Sql.Select(Sql.Value(type: SqlTypes.Int32, value: checked((int)Read((long)expected, "value"))))
+                .First(OrmSession.Borrow(connection: Read(connection, "connection"),
+                    profile: SqliteProfile.Create(Read(limit, "profile")), services: Read(services, "services")));
+            if (captured != expected || string.Join(",", Events) != "value,connection,profile,services")
+                throw new InvalidOperationException("Changed parameter value or capture/session evaluation order.");
         }
         Console.WriteLine("Native compiled hit and runtime profile miss returned 1 with original caller information.");
     }
