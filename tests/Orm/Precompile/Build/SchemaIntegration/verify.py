@@ -1,0 +1,113 @@
+"""Verify physical schema ownership in the normal SDK and IDE editor configurations."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+from xml.etree import ElementTree as XML
+
+ROOT = Path(__file__).resolve().parents[5]
+ORM = ROOT / "src/Orm"
+
+
+def verify():
+    def run(*args, failure=None):
+        result = subprocess.run(args, cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if failure:
+            assert result.returncode and failure in result.stdout, result.stdout
+        elif result.returncode:
+            raise RuntimeError(result.stdout)
+
+    for project in ["Compiler", "Precompile.Build", "Generation"]:
+        run("dotnet", "build", ORM / project, "-c", "Release", "-m:1", "-p:RestoreLockedMode=true")
+    with tempfile.TemporaryDirectory(prefix="korda schema staging ") as tmp:
+        root = Path(tmp)
+        pkg = root / "cohort"
+        host = pkg / "tools/net11.0/any"
+        tasks = pkg / "tasks/net11.0"
+        tasks.mkdir(parents=True)
+        shutil.copytree(ORM / "Compiler/bin/Release/net11.0", host)
+        shutil.copy(ORM / "Precompile.Build/bin/Release/net11.0/Korda.Orm.Precompile.Build.dll", tasks)
+        shutil.copytree(ORM / "Precompile.Build/buildTransitive", pkg / "buildTransitive")
+        (pkg / "Inputs").mkdir()
+        shutil.copy(ORM / "Precompile.Build/Inputs/Korda.Orm.Request.targets", pkg / "Inputs")
+        run("python3", ROOT / "eng/orm/catalog/verify.py", "--package-output", host / "catalog")
+        app = root / "app"
+        app.mkdir()
+        schema = app / "Archive.korda-schema.json"
+        canonical = (ROOT / "tests/Orm/Schema/Archive.korda-schema.json").read_bytes()
+        # The same semantic snapshot can have a different byte fingerprint.
+        schema.write_bytes(b"\n" + canonical)
+        (app / "Public.cs").write_text("public class App { public object Archive => Example.Archive.Tables.Archive; }")
+        project = XML.fromstring("""<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup>
+<Import Project="../cohort/buildTransitive/Korda.Orm.Precompile.props"/>
+<ItemGroup><AdditionalFiles Include="Archive.korda-schema.json" KordaOrmGeneration="Generate" />
+<CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="KordaOrmGeneration" /></ItemGroup>
+<Import Project="../cohort/buildTransitive/Korda.Orm.Precompile.targets"/>
+<Target Name="ObserveDesignTimeAnalysis" AfterTargets="KordaOrmRunHost" Condition="'$(DesignTimeBuild)' == 'true'">
+  <Copy SourceFiles="$(_KordaOrmResultPath)" DestinationFiles="$(IntermediateOutputPath)ide-result.json" />
+  <WriteLinesToFile File="$(IntermediateOutputPath)ide-inputs.txt" Overwrite="true"
+                    Lines="@(Compile);@(AdditionalFiles->'%(Identity)=%(KordaOrmGeneration)')" />
+</Target>
+</Project>""")
+        items = project.find("ItemGroup")
+        XML.SubElement(items, "ProjectReference", Include=str(ORM / "Language/Korda.Orm.Language.csproj"))
+        XML.SubElement(items, "ProjectReference", Include=str(ORM / "Schema/Korda.Orm.SchemaModel.csproj"))
+        XML.SubElement(items, "Analyzer", Include=str(ORM / "Generation/bin/Release/netstandard2.0/Korda.Orm.Generators.dll"))
+        path = app / "App.csproj"
+        XML.ElementTree(project).write(path, encoding="utf-8")
+        def build(*args, **kw):
+            run("dotnet", "build", path, "-c", "Release", "-m:1", *args, **kw)
+        build()
+        obj = app / "obj/Release/net11.0"
+        store = obj / "KordaOrm"
+        pointer = (store / "current.json").read_bytes()
+        manifest = json.loads((store / "generations" / json.loads(pointer)["inputHash"] / "manifest.json").read_bytes())
+        evidence, = manifest["analyzedSchemas"]
+        assert evidence["referenceHash"] == "source" and evidence["schemaId"] == "korda-schema-v1:Example.Archive"
+        assert len(evidence["memberMapHash"]) == 64 and evidence["additionalFileIdentity"] == schema.name
+        assert evidence["canonicalHash"] != hashlib.sha256(schema.read_bytes()).hexdigest()
+        assert any(f["kind"] == "Schema" for f in manifest["generatedFiles"])
+        private_config = store / "Korda.Orm.Precompile.GeneratedMSBuildEditorConfig.editorconfig"
+        physical = private_config.read_bytes()
+        key = b"build_metadata.AdditionalFiles.KordaOrmGeneration = "
+        assert key + b"None" in physical
+        # Design-time data collection must never overwrite the enabled build's None metadata.
+        run("dotnet", "msbuild", path, "-t:GenerateMSBuildEditorConfigFile", "-p:DesignTimeBuild=true", "-p:Configuration=Release")
+        generator_config = obj / "App.GeneratedMSBuildEditorConfig.editorconfig"
+        assert key + b"Generate" in generator_config.read_bytes() and private_config.read_bytes() == physical
+        stamp = obj / "KordaOrmCompileState.cache"
+        inventory = store / "retained-generations.json"
+        normal_files = [store / "current.json", inventory, stamp, private_config]
+        normal_state = [(f.read_bytes(), f.stat().st_mtime_ns) for f in normal_files]
+        run("dotnet", "msbuild", path, "-t:Compile", "-p:DesignTimeBuild=true", "-p:Configuration=Release",
+            "-p:SkipCompilerExecution=true", "-p:ProvideCommandLineArgs=true")
+        ide_result = json.loads((obj / "ide-result.json").read_bytes())
+        assert ide_result["outcome"] == "Completed" and ide_result["analyzedSchemas"] == [evidence]
+        assert not ide_result["replacements"] and not ide_result["generatedFiles"]
+        ide_inputs = (obj / "ide-inputs.txt").read_text().splitlines()
+        assert "Public.cs" in ide_inputs and "Archive.korda-schema.json=Generate" in ide_inputs
+        assert not any("KordaOrm/generations/" in f for f in ide_inputs)
+        assert normal_state == [(f.read_bytes(), f.stat().st_mtime_ns) for f in normal_files]
+        assert not list((store / "requests").iterdir())
+        build("--no-restore", "-p:KordaOrmPrecompileMode=Off")
+        assert key + b"Generate" in generator_config.read_bytes() and (store / "current.json").read_bytes() == pointer
+        schema.write_bytes(b"  " + canonical)
+        build("--no-restore")
+        next_pointer = (store / "current.json").read_bytes()
+        assert next_pointer != pointer
+        next_folder = store / "generations" / json.loads(next_pointer)["inputHash"]
+        analyzed, = json.loads((next_folder / "manifest.json").read_bytes())["analyzedSchemas"]
+        assert analyzed == evidence
+        before = (next_folder / "manifest.json").stat().st_mtime_ns
+        build("--no-restore")
+        assert before == (next_folder / "manifest.json").stat().st_mtime_ns
+        schema.write_bytes(b"{}")
+        build("--no-restore", failure="ORMPC007")
+        assert (store / "current.json").read_bytes() == next_pointer
+
+
+if __name__ == "__main__":
+    verify()

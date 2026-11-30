@@ -340,7 +340,7 @@
     "resources": ["dotnet", "native"]
   },
   "orm-precompile-host": {
-    "tests": ["tests/Orm/Precompile/Build/SchemaHost/", "tests/Orm/Precompile/Build/verify.py"],
+    "tests": ["tests/Orm/Precompile/Build/SchemaHost/"],
     "shared_tests": ["tests/Orm/Schema/Archive.korda-schema.json"],
     "run": ["python3", "tests/Orm/Precompile/Build/verify.py", "--suite", "schema-host"],
     "resources": ["dotnet"],
@@ -348,12 +348,32 @@
     "depends": ["orm-precompile-protocol", "orm-precompile-frontend", "orm-precompile-emit", "orm-schema", "orm-generator", "orm-postgres-dialect", "orm-sqlite-dialect", "orm-mysql-dialect", "orm-mariadb-dialect"]
   },
   "orm-precompile-build": {
-    "run": ["python3", "tests/Orm/Precompile/Build/lease.py"],
-    "resources": ["dotnet"],
+    "checks": ["orm.precompile.build.protocol", "orm.precompile.build.schema-staging", "orm.precompile.build.incremental", "orm.precompile.build.failures", "orm.precompile.build.native"],
     "sources": ["src/Orm/Precompile.Build/"],
     "tests": ["tests/Orm/Precompile/Build/"],
     "depends": ["orm-precompile-protocol", "orm-compiler", "orm-schema", "orm-generator"],
     "shared_inputs": ["Directory.Build.props", "global.json", "NuGet.Config"]
+  },
+  "orm-precompile-build-protocol-tests": {
+    "tests": ["tests/Orm/Precompile/Build/Protocol/", "tests/Orm/Precompile/Build/Request/"],
+    "checks": ["orm.precompile.build.protocol"]
+  },
+  "orm-precompile-build-schema-tests": {
+    "tests": ["tests/Orm/Precompile/Build/SchemaIntegration/"],
+    "shared_tests": ["tests/Orm/Schema/Archive.korda-schema.json"],
+    "checks": ["orm.precompile.build.schema-staging"]
+  },
+  "orm-precompile-build-incremental-tests": {
+    "tests": ["tests/Orm/Precompile/Build/lease.py"],
+    "checks": ["orm.precompile.build.incremental"]
+  },
+  "orm-precompile-build-output-tests": {
+    "tests": ["tests/Orm/Precompile/Build/Outputs/"],
+    "checks": ["orm.precompile.build.failures"]
+  },
+  "orm-precompile-build-native-tests": {
+    "tests": ["tests/Orm/Precompile/Build/Integrated/"],
+    "checks": ["orm.precompile.build.native"]
   },
   "orm-package-core": {
     "sources": ["packaging/orm/Korda.Orm.json"],

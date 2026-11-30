@@ -17,8 +17,11 @@ public sealed class BuildRootLease : Microsoft.Build.Utilities.Task
     /// <inheritdoc/>
     public override bool Execute()
     {
-        // The SDK out-of-process TaskHost implements IBuildEngine4 with its own shorter-lived cache.
-        if (BuildEngine is not IBuildEngine4 engine || engine.GetType().FullName != "Microsoft.Build.BackEnd.TaskHost")
+        // Only the MSBuild engine assembly supplies the node-owned registry in this SDK;
+        // the standalone task-host executable has a separate Build-lifetime cache.
+        var assembly = BuildEngine.GetType().Assembly.GetName();
+        if (BuildEngine is not IBuildEngine4 engine || assembly.Name != "Microsoft.Build" ||
+            !assembly.GetPublicKeyToken().AsSpan().SequenceEqual(typeof(IBuildEngine4).Assembly.GetName().GetPublicKeyToken()))
             return Error("ORMPC001", "The build lease requires in-process MSBuild registration.");
 
         try
@@ -31,8 +34,11 @@ public sealed class BuildRootLease : Microsoft.Build.Utilities.Task
             var key = ("KordaOrm.BuildLease.v1", project, root, InvocationId);
             const RegisteredTaskObjectLifetime lifetime = RegisteredTaskObjectLifetime.Build;
             if (engine.GetRegisteredTaskObject(key, lifetime) is FileStream) return true;
+            string lockPath = Path.Combine(root, "KordaOrm.Build.lock");
+            if (new DirectoryInfo(root).LinkTarget != null || new FileInfo(lockPath).LinkTarget != null)
+                return Error("ORMPC018", "The intermediate root and lock must be owned paths.");
             Directory.CreateDirectory(root);
-            var handle = new FileStream(Path.Combine(root, "KordaOrm.Build.lock"), FileMode.OpenOrCreate,
+            var handle = new FileStream(lockPath, FileMode.OpenOrCreate,
                 FileAccess.ReadWrite, FileShare.None);
             bool retained = false;
             try

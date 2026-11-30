@@ -51,7 +51,7 @@ internal static class SchemaStage
             }
             string ns = snapshot.Generation.Namespace;
             if (input.SchemaId != "korda-schema-v1:" + ns ||
-                SchemaSnapshotCodec.Fingerprint(snapshot) != input.Fingerprint)
+                file.Sha256 != input.Fingerprint)
                 throw new InvalidDataException("ORMPC018: schema identity differs from the requested snapshot.");
             if (!owned.Add(input.SchemaId) ||
                 original.Assembly.GetTypeByMetadataName(ns.Replace("@", "") + ".Tables") is not null)

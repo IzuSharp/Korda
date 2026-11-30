@@ -11,7 +11,7 @@ byte[] bytes = File.ReadAllBytes(snapshotPath);
 var snapshot = SchemaSnapshotCodec.Read(bytes).Snapshot!;
 var file = new ContentFile(snapshotPath, "schema/Archive.korda-schema.json",
     Convert.ToHexStringLower(SHA256.HashData(bytes)));
-var input = new SchemaInput("korda-schema-v1:" + snapshot.Generation.Namespace, SchemaSnapshotCodec.Fingerprint(snapshot),
+var input = new SchemaInput("korda-schema-v1:" + snapshot.Generation.Namespace, file.Sha256,
     new AdditionalFileInput(file, ImmutableDictionary<string, string>.Empty),
     ImmutableDictionary<string, string>.Empty.Add("KordaOrmGeneration", "None"));
 static ContentFile Capture(string path) => new(path, Path.GetFileName(path),
@@ -66,7 +66,7 @@ try
     {
         Original = input.Original with { File = file with { FullPath = temporary,
             Sha256 = Convert.ToHexStringLower(SHA256.HashData(bytes)) } },
-        Fingerprint = SchemaSnapshotCodec.Fingerprint(mapped)
+        Fingerprint = Convert.ToHexStringLower(SHA256.HashData(bytes))
     };
     var mappedResult = SchemaStage.Prepare(compilation, [mappingInput], default);
     errors = mappedResult.Compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
