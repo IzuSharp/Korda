@@ -1,0 +1,183 @@
+"""Build and publish one ordinary SDK consumer of a private staged compiler cohort."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import xml.etree.ElementTree as XML
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[4]
+ORM = ROOT / "src/Orm"
+VERSION = "0.0.0-compiler-fixture"
+
+
+def run(*command, cwd=ROOT, env=None, failure=None):
+    print("+", *command, flush=True)
+    if failure:
+        result = subprocess.run(command, cwd=cwd, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        assert result.returncode and failure in result.stdout, result.stdout
+    else:
+        subprocess.run(command, cwd=cwd, env=env, check=True)
+
+
+def package(root):
+    private = root / "payload"
+    host = private / "tools/net11.0/any"
+    runtime = private / "lib/net11.0"
+    tasks = private / "tasks/net11.0"
+    generator = private / "analyzers/dotnet/cs"
+    for folder in (host, runtime, tasks, generator):
+        folder.mkdir(parents=True)
+    for project in ("Compiler", "Precompile.Build", "Generation", "Providers/Sqlite"):
+        run("dotnet", "build", ORM / project, "-c", "Release", "-m:1", "-p:RestoreLockedMode=true")
+    for item in (ORM / "Compiler/bin/Release/net11.0").iterdir():
+        if item.is_file() and item.suffix in (".dll", ".json"):
+            shutil.copyfile(item, host / item.name)
+    for item in (ORM / "Providers/Sqlite/bin/Release/net11.0").glob("Korda.Orm.*.dll"):
+        shutil.copyfile(item, runtime / item.name)
+    shutil.copy(ORM / "Generation/bin/Release/netstandard2.0/Korda.Orm.Generators.dll", generator)
+    shutil.copy(ORM / "Precompile.Build/bin/Release/net11.0/Korda.Orm.Precompile.Build.dll", tasks)
+    transitive = private / "buildTransitive"
+    shutil.copytree(ORM / "Precompile.Build/buildTransitive", transitive)
+    (private / "Inputs").mkdir()
+    shutil.copy(ORM / "Precompile.Build/Inputs/Korda.Orm.Request.targets", private / "Inputs")
+    run("python3", ROOT / "eng/orm/catalog/verify.py", "--package-output", host / "catalog")
+    asset = "tools/net11.0/any/catalog/profiles/sqlite-3.45.json"
+    digest = hashlib.sha256((private / asset).read_bytes()).hexdigest()
+    (transitive / "Korda.Orm.props").write_text(f"""<Project>
+<Import Project="Korda.Orm.Precompile.props" />
+<ItemGroup><KordaOrmProviderCatalog Include="$(MSBuildThisFileDirectory)../{asset}"
+ KordaOrmProviderFamily="Sqlite" KordaOrmCohort="0.4.0" KordaOrmCatalogSha256="{digest}" /></ItemGroup>
+</Project>""")
+    (transitive / "Korda.Orm.targets").write_text('<Project><Import Project="Korda.Orm.Precompile.targets" /></Project>')
+    pack = root / "pack"
+    pack.mkdir()
+    (pack / "Pack.csproj").write_text("""<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net11.0</TargetFramework><NuspecFile>Korda.Orm.nuspec</NuspecFile><NoPackageAnalysis>true</NoPackageAnalysis></PropertyGroup>
+</Project>""")
+    (pack / "Korda.Orm.nuspec").write_text(f"""<package><metadata><id>Korda.Orm</id><version>{VERSION}</version>
+<authors>IzuSharp</authors><description>Private compiler integration fixture.</description>
+<dependencies><group targetFramework="net11.0"><dependency id="Dapper.AOT" version="[1.1.0]" exclude="Build,Analyzers" />
+<dependency id="Microsoft.Data.Sqlite" version="[11.0.0]" /></group></dependencies></metadata>
+<files><file src="../payload/**/*" target="" /></files></package>""")
+    feed = root / "feed"
+    run("dotnet", "pack", pack / "Pack.csproj", "-c", "Release", "-o", feed)
+    return feed
+
+
+def verify(root):
+    feed = package(root)
+    app = root / "consumer"
+    app.mkdir()
+    shutil.copy(HERE / "Program.cs", app)
+    (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework>
+<PublishAot>true</PublishAot><RuntimeIdentifier>linux-x64</RuntimeIdentifier><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+</PropertyGroup><ItemGroup><PackageReference Include="Korda.Orm" Version="[{VERSION}]" /></ItemGroup>
+<Target Name="ObserveCompilerInputs" AfterTargets="CoreCompile">
+<WriteLinesToFile File="$(IntermediateOutputPath)observed-compile.txt" Lines="@(Compile->'%(FullPath)')" Overwrite="true" />
+</Target></Project>""")
+    config = XML.Element("configuration")
+    sources = XML.SubElement(config, "packageSources")
+    XML.SubElement(sources, "clear")
+    mapping = XML.SubElement(config, "packageSourceMapping")
+    def source(key, value, pattern):
+        XML.SubElement(sources, "add", key=key, value=str(value))
+        XML.SubElement(XML.SubElement(mapping, "packageSource", key=key), "package", pattern=pattern)
+    source("compiler-fixture", feed, "Korda.Orm")
+    cache = os.environ.get("NUGET_PACKAGES")
+    if cache:
+        source("dependencies", cache, "*")
+    source("nuget.org", "https://api.nuget.org/v3/index.json", "*")
+    XML.ElementTree(config).write(app / "NuGet.Config", encoding="utf-8", xml_declaration=True)
+    env = dict(os.environ, NUGET_PACKAGES=str(root / "isolated-packages"))
+    project = app / "Consumer.csproj"
+    intermediate = app / "obj/Release/net11.0/linux-x64"
+    store = intermediate / "KordaOrm"
+    def sdk(command, *args, **kwargs):
+        run("dotnet", command, project, "-c", "Release", "-m:1", *args, env=env, **kwargs)
+    def generation():
+        pointer = json.loads((store / "current.json").read_bytes())
+        folder = store / "generations" / pointer["inputHash"]
+        manifest = json.loads((folder / "manifest.json").read_bytes())
+        assert manifest["outcome"] == "Completed" and manifest["inputHash"] == pointer["inputHash"]
+        compiled = [site for site in manifest["sites"] if site["classification"] == "Compiled"]
+        assert len(compiled) == 1 and compiled[0]["templates"] and compiled[0]["replay"]
+        assert any("atom.a02.value" in site["bindingIds"] for site in compiled)
+        assert any(site["classification"].startswith("Runtime") for site in manifest["sites"])
+        return folder, {intermediate / item["ownedRelativePath"] for item in manifest["generatedFiles"]}
+    sdk("build")
+    restored = root / "isolated-packages/korda.orm" / VERSION
+    assert Path(json.loads((restored / ".nupkg.metadata").read_bytes())["source"]) == feed
+    local_package, = feed.glob("*.nupkg")
+    restored_package, = restored.glob("*.nupkg")
+    with local_package.open("rb") as candidate, restored_package.open("rb") as consumed:
+        assert hashlib.file_digest(candidate, "sha256").digest() == hashlib.file_digest(consumed, "sha256").digest()
+    build_folder, build_files = generation()
+    assert len(build_files) == 2 and all(path.is_file() for path in build_files)
+    def modes(enabled, *options):
+        folder = None
+        requests = set()
+        for mode in (enabled, "Off", enabled):
+            sdk("publish", "--no-restore", f"-p:KordaOrmPrecompileMode={mode}", *options)
+            native = app / "bin/Release/net11.0/linux-x64/publish/Consumer"
+            with native.open("rb") as binary:
+                assert binary.read(4) == b"\x7fELF"
+            run(native, mode, env=env)
+            stamp = json.loads((intermediate / "KordaOrmCompileState.cache").read_bytes())
+            assert stamp["mode"] == mode
+            deps = json.loads((app / "bin/Release/net11.0/linux-x64/Consumer.deps.json").read_bytes())
+            forbidden = ("Korda.Orm.Compiler", "Microsoft.CodeAnalysis", "Korda.Orm.Precompile.Build", "Korda.Orm.Generators")
+            for target in deps["targets"].values():
+                for library in target.values():
+                    assert all(not Path(path).name.startswith(forbidden) for path in library.get("runtime", {}))
+            if folder is None:
+                # The SDK's publish resolves additional runtime implementations. Compare like
+                # publish inputs across mode switches, and also retain the plain build's outputs.
+                folder, generated = generation()
+                generation_times = {p: p.stat().st_mtime_ns for p in (*generated, folder / "manifest.json")}
+            items = {Path(line) for line in (intermediate / "observed-compile.txt").read_text(encoding="utf-8-sig").splitlines()}
+            assert (app / "Program.cs" in items) == (mode == "Off")
+            assert (generated.isdisjoint(items) if mode == "Off" else generated <= items), items
+            current = set((store / "requests").iterdir())
+            if mode == "Off":
+                assert requests == current and stamp["inputHash"] == "none"
+            else:
+                assert generation()[0] == folder
+            assert all(p.stat().st_mtime_ns == timestamp for p, timestamp in generation_times.items())
+            requests = current
+        return folder, generated
+
+    auto_folder, generated = modes("Auto")
+    assert (app / "Program.cs").read_bytes() == (HERE / "Program.cs").read_bytes()
+    prior = (store / "current.json").read_bytes()
+    sdk("build", "--no-restore", "-p:KordaOrmPrecompileMode=Require", failure="ORMPC002")
+    assert (store / "current.json").read_bytes() == prior
+    file = next(p for p in generated if p.name.endswith(".g.cs"))
+    content = file.read_bytes()
+    file.write_bytes(content + b"\n#error corrupt\n")
+    sdk("build", "--no-restore", failure="ORMPC018")
+    file.write_bytes(content)
+    # Allow only the DTO site to use the runtime pipeline. The scalar query must now
+    # compile in Require and use its retained generation on the last publish.
+    require_folder, _ = modes("Require", "-p:DefineConstants=EXPLICIT_RUNTIME_DTO")
+    assert require_folder != auto_folder
+    sdk("clean")
+    assert not require_folder.exists() and not auto_folder.exists() and not build_folder.exists() and (intermediate / "KordaOrm.Build.lock").is_file()
+    print("Automatic compiler import, Native AOT Auto/Off/Auto and Require/Off/Require, immutable output reuse and corruption checks passed.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--work", type=Path, help="Keep the fixture in this new, empty directory")
+    options = parser.parse_args()
+    if options.work:
+        options.work.mkdir(parents=True, exist_ok=False)
+        verify(options.work.resolve())
+    else:
+        with tempfile.TemporaryDirectory(prefix="korda-sdk-consumer-") as directory:
+            verify(Path(directory))

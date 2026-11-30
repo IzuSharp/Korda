@@ -1,0 +1,148 @@
+using System.Collections.Immutable;
+using System.Text;
+using System.Text.Json;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Emission;
+using Korda.Orm.Compiler.Inputs;
+using Korda.Orm.Compiler.IO;
+using Korda.Orm.Compiler.Metadata;
+using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Rewrite;
+using Korda.Orm.Precompile.Protocol;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Hosting;
+
+internal static class CompilerHost
+{
+    internal static CompilerResult Empty(CompilerRequest request, CompilerOutcome outcome,
+        ImmutableArray<CompilerDiagnostic> diagnostics = default, ImmutableArray<SiteEvidence> sites = default,
+        ImmutableArray<SourceCoverage> coverage = default, ImmutableArray<AnalyzedSchema> schemas = default) =>
+        new(1, request.ContractVersion, outcome, request.Output.InvocationId, request.Output.InputHash, [], [], coverage, sites,
+            diagnostics, schemas, [request.Tool.Sdk, request.Tool.Compiler, request.Tool.Host, request.Tool.BuildTask,
+                request.Tool.SourceEmitter, request.Tool.Semantics, request.Tool.Renderer, .. request.Tool.Adapters], []);
+
+    internal static CompilerResult Run(CompilerRequest request, CancellationToken token)
+    {
+        ProtocolInputs.Verify(request);
+        token.ThrowIfCancellationRequested();
+        SemanticAssemblyVerifier.Verify(request.References, request.Implementations);
+        string directory = Path.Combine(AppContext.BaseDirectory, "catalog");
+        var catalog = CatalogLoader.Load(directory);
+        if (request.CatalogHash != ExpansionCatalog.Hash)
+            throw new ProtocolException("ORMPC001", "The request names a different compiler catalogue.");
+        var declared = ProfilesConfigurationReader.Read(request.ProfilesFile);
+        var installed = ProviderProfileCatalogReader.Read(directory, request);
+        var requested = request.Profiles.Select(ProfilesConfigurationReader.Bind).ToImmutableArray();
+        if (requested.Select(p => p.Name).Distinct(StringComparer.Ordinal).Count() != requested.Length ||
+            declared != null && requested.Any(p => !declared.Profiles.Any(f => f.Name == p.Name && f.Profile == p.Profile)))
+            throw new ProtocolException("ORMPC006", "Conflicting explicit profile declarations.");
+        if (GenerationDirectory.Reuse(request, token) is { } cached) return cached;
+        var original = CompilationInputLoader.Load(request.Project, request.CSharp, request.Sources, request.References, token);
+        var schema = SchemaStage.Prepare(original, request.Generators.Schemas, token);
+        if (!schema.Diagnostics.IsEmpty)
+            return Empty(request, CompilerOutcome.Rejected, diagnostics: [.. schema.Diagnostics.Select(d => new CompilerDiagnostic(d.Id, ProtocolSeverity.Error,
+                    d.GetMessage(), Range(d.Location.SourceSpan, d.Location.GetLineSpan().Span, d.Location.GetLineSpan().Path), null, null))]);
+
+        var schemas = CompiledSchemaReader.Read(schema.Compilation, request.References, request.Generators.Schemas, token);
+        var profiles = declared?.Profiles ?? (!requested.IsEmpty ? requested :
+            schemas.IsEmpty ? installed : ProfileResolver.FromSchemas(schemas));
+        var sites = ImmutableArray.CreateBuilder<SiteEvidence>();
+        var coverage = ImmutableArray.CreateBuilder<SourceCoverage>();
+        List<SiteReplacement> replacements = [];
+        var policy = Enum.Parse<SqlPrecompilePolicy>(request.Mode);
+        var matcher = new KnownMethodMatcher(catalog.Bindings, catalog.Matches);
+        foreach (var (source, tree) in request.Sources.Zip(original.SyntaxTrees))
+        {
+            token.ThrowIfCancellationRequested();
+            var found = FluentFrontend.Analyze(schema.Compilation, tree, source.File.LogicalPath, source.File.Sha256,
+                policy, profiles, catalog.Bindings, catalog.Matches, token, declared?.DefaultProfiles);
+            var evidence = new List<SiteEvidence>();
+            foreach (var candidate in found)
+            {
+                var site = candidate.Site;
+                var location = tree.GetLineSpan(site.SourceSpan).Span;
+                var span = Range(site.SourceSpan, location, source.File.LogicalPath);
+                var diagnostic = candidate.Diagnostic;
+                var plan = candidate.Plan;
+                if (plan != null)
+                {
+                    var templates = plan.Variants.SelectMany(v => v.Templates.Values).ToArray();
+                    string? reason = null;
+                    string missCode = "ORMPC012";
+                    if (templates.Length > request.MaxVariants || templates.Sum(t => (long)Encoding.UTF8.GetByteCount(t.Sql)) > request.MaxSqlBytes)
+                    {
+                        missCode = "ORMPC010";
+                        reason = "Static profile/variant plans exceed the configured budget.";
+                    }
+                    else if (CompiledSiteEmitter.TryEmit(schema.Compilation, plan, out var replacement, out reason))
+                        replacements.Add(replacement);
+                    if (reason is not null)
+                    {
+                        diagnostic = new(missCode, site.Policy == SqlPrecompilePolicy.Require ? ProtocolSeverity.Error : ProtocolSeverity.Info,
+                            reason, span, site.TerminalSymbolId, site.SiteId);
+                        plan = null;
+                    }
+                }
+                string classification = plan is not null ? "Compiled" : site.Policy == SqlPrecompilePolicy.Off ? "RuntimeExplicit" :
+                    diagnostic?.Code switch { "ORMPC027" => "RuntimeProfileUnknown", "ORMPC003" => "RuntimeDynamic", _ => "RuntimeOptimizationMiss" };
+                var profileEvidence = plan?.ProfileCandidates.Select(p => new CandidateEvidence(Identity(p.Profile), p.Provenance, null));
+                var templateEvidence = plan?.Variants.SelectMany(v => v.Templates.OrderBy(p => p.Key, StringComparer.Ordinal)
+                    .Select(pair => new TemplateEvidence(v.VariantIndex, Identity(pair.Value.Profile), pair.Value.TemplateId.Value)));
+                var replay = plan?.CaptureReplayPlan;
+                evidence.Add(new(site.SiteId, span, classification,
+                    [.. site.Root.DescendantsAndSelf().OfType<IInvocationOperation>().Select(call => matcher.Match(call.TargetMethod).Binding?.OperationId)
+                        .OfType<string>().Distinct(StringComparer.Ordinal)], [.. profileEvidence ?? []], [.. templateEvidence ?? []],
+                    replay is null ? null : new(replay.MethodIdentity, replay.ReplayRecipeIds,
+                        JsonSerializer.Serialize(replay.RetainedEvaluationSteps), replay.ResultMappingId),
+                    diagnostic is null ? [] : [diagnostic.Code], diagnostic is null ? [] : [diagnostic]));
+            }
+            coverage.Add(new(source.File.LogicalPath, source.File.Sha256, GenerationDirectory.Digest(JsonSerializer.SerializeToUtf8Bytes(evidence))));
+            sites.AddRange(evidence);
+        }
+
+        var result = Empty(request, CompilerOutcome.Completed, sites: sites.ToImmutable(), coverage: coverage.ToImmutable(),
+            schemas: [.. schemas.Select(s => s.Evidence)]);
+        if (sites.Any(site => site.Diagnostics.Any(d => d.Severity == ProtocolSeverity.Error)))
+            return result with { Outcome = CompilerOutcome.Rejected };
+        token.ThrowIfCancellationRequested();
+        Microsoft.CodeAnalysis.CSharp.CSharpCompilation bound;
+        try { bound = RewriteVerifier.Apply(schema.Compilation, replacements); }
+        catch (RebindException e)
+        {
+            var issue = e.Diagnostic;
+            var location = issue.Location.GetMappedLineSpan();
+            return Empty(request, CompilerOutcome.Rejected, diagnostics:
+                [new("ORMPC017", ProtocolSeverity.Error, issue.Id + ": " + issue.GetMessage(),
+                    Range(issue.Location.SourceSpan, location.Span, location.Path), null, null)]);
+        }
+        if (request.Project.DesignTimeBuild) return result;
+        var outputs = schema.Sources.Select(s => new DocumentOutput(s.HintName, "Schema", null, Encoding.UTF8.GetBytes(s.Text))).ToList();
+        outputs.AddRange(replacements.Select(r => new DocumentOutput(r.GeneratedPath, "Plan", null, Encoding.UTF8.GetBytes(r.GeneratedSource))));
+        var changed = replacements.Select(r => r.Original.SyntaxTree.FilePath).ToHashSet(StringComparer.Ordinal);
+        foreach (var source in request.Sources.Where(s => changed.Contains(s.File.FullPath)))
+        {
+            var tree = bound.SyntaxTrees.Single(t => t.FilePath == source.File.FullPath);
+            var text = tree.GetText(token);
+            var encoding = text.Encoding ?? Encoding.GetEncoding(source.Encoding);
+            var preamble = encoding.GetPreamble();
+            var originalBytes = CompilationInputLoader.Read(source.File);
+            byte[] body = encoding.GetBytes(text.ToString());
+            byte[] bytes = preamble.Length > 0 && originalBytes.AsSpan().StartsWith(preamble) ? [.. preamble, .. body] : body;
+            var name = GenerationDirectory.Digest(Encoding.UTF8.GetBytes(source.File.LogicalPath)) + ".rewrite.cs";
+            outputs.Add(new(name, "Replacement", source, bytes));
+        }
+        return GenerationDirectory.Publish(request, result, outputs, token);
+    }
+
+    private static SourceRange Range(Microsoft.CodeAnalysis.Text.TextSpan span, Microsoft.CodeAnalysis.Text.LinePositionSpan line, string path) =>
+        new(path, span.Start, span.Length, line.Start.Line + 1, line.Start.Character + 1, line.End.Line + 1, line.End.Character + 1);
+
+    private static string Identity(SqlProfile profile) => GenerationDirectory.Digest(JsonSerializer.SerializeToUtf8Bytes(new
+    {
+        family = profile.Family.ToString(), minimum = profile.MinimumVersion.ToString(), maximum = profile.MaximumExclusive.ToString(),
+        placeholders = profile.Placeholders.ToString(), settings = profile.Settings.OrderBy(p => p.Key, StringComparer.Ordinal)
+    }));
+}

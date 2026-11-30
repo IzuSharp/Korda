@@ -19,11 +19,13 @@ static async Task Run(string root)
     var doc = new ContentFile(input, "consumer/Source.cs", hash);
     var map = ImmutableDictionary<string, string>.Empty;
     var tool = new VersionedTool("tool", "1", hash);
+    var host = Describe(Assembly.GetExecutingAssembly());
+    var buildTask = Describe(typeof(PrecompileTask).Assembly);
     var invocation = Guid.NewGuid().ToString("N");
     var owned = Directory.CreateDirectory(Path.Combine(root, "KordaOrm", "requests", invocation)).FullName;
     var sample = new CompilerRequest(1, "0.4.0", "0.3.0", hash,
         new("Project", root, "Release", "net11.0", null, "Exe", "completed", false),
-        new(tool, tool, tool, tool, tool, tool, tool, []), "Auto", 32, 4_194_304,
+        new(tool, tool, host, buildTask, host, tool, tool, []), "Auto", 32, 4_194_304,
         new("15.0", ["A", "B"], "enable", false, true, "Release", null, [], [], null, [], map),
         [new(doc, "utf-8", map)], [], [], new([], [], []), [],
         new(Path.Combine(root, "profiles.json"), "profiles.json", false, false, null),
@@ -44,6 +46,7 @@ static async Task Run(string root)
     Directory.Move(owned + "-real", owned);
     foreach (var (mode, code) in new (string, string?)[]
         { ("completed", null), ("rejected", "ORMPC002"), ("failed", "ORMPC025"), ("invalid-cli", "ORMPC019"),
+          ("wrong-host", "ORMPC001"), ("wrong-build-task", "ORMPC001"),
           ("wrong-exit", "ORMPC019"), ("completed-error", "ORMPC019"), ("missing", "ORMPC019"), ("corrupt", "ORMPC019"),
           ("wrong-hash", "ORMPC018"), ("wrong-id", "ORMPC018"), ("cancelled", "ORMPC019"), ("unknown-field", "ORMPC019"),
           ("duplicate-field", "ORMPC019"), ("null-metadata", "ORMPC019"), ("missing-field", "ORMPC019"), ("unknown-enum", "ORMPC019"), ("edited-input", "ORMPC018") })
@@ -52,6 +55,8 @@ static async Task Run(string root)
         Check(task.Execute() == (code is null), $"Wrong success status for {mode}");
         if (code is not null)
             Check(engine.Errors.Any(e => e.Code == code), $"Wrong diagnostic for {mode}: {string.Join(", ", engine.Errors.Select(e => e.Code + " " + e.Message))}");
+        if (mode is "wrong-host" or "wrong-build-task")
+            Check(!File.Exists(request.Output.ResultManifestPath), "Launched an incompatible compiler tool: " + mode);
         if (mode == "rejected")
             Check(engine.Errors.Single() is { LineNumber: 3, ColumnNumber: 5, EndColumnNumber: 9, File: "consumer/Source.cs" },
                 "Original rejection span was lost");
@@ -75,6 +80,8 @@ static async Task Run(string root)
     (CompilerRequest, PrecompileTask, Engine) SetUp(string mode)
     {
         var request = sample with { Project = sample.Project with { AssemblyName = mode } };
+        if (mode == "wrong-host") request = request with { Tool = request.Tool with { Host = host with { Sha256 = hash } } };
+        if (mode == "wrong-build-task") request = request with { Tool = request.Tool with { BuildTask = buildTask with { Sha256 = hash } } };
         request = request with { Output = request.Output with { InputHash = CompilerProtocol.Fingerprint(request) } };
         File.Delete(path);
         CompilerProtocol.WriteRequest(path, request);
@@ -83,6 +90,13 @@ static async Task Run(string root)
         return (request, new PrecompileTask { DotNetHostPath = Path.Combine(Environment.GetEnvironmentVariable("DOTNET_ROOT")!, "dotnet"),
             CompilerPath = Assembly.GetExecutingAssembly().Location, RequestPath = path, ResultPath = sample.Output.ResultManifestPath, BuildEngine = engine }, engine);
     }
+}
+
+static VersionedTool Describe(Assembly assembly)
+{
+    using var stream = File.OpenRead(assembly.Location);
+    var name = assembly.GetName();
+    return new(name.Name!, name.Version!.ToString(), Convert.ToHexStringLower(SHA256.HashData(stream)));
 }
 
 static async Task<int> Child(string[] args)

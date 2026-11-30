@@ -1,0 +1,60 @@
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+public sealed record Reading(int Value);
+
+internal static class Program
+{
+    private static readonly List<string> Events = [];
+
+    private static T Read<T>(T value, string label)
+    {
+        Events.Add(label);
+        return value;
+    }
+
+    private static int Query(SqliteConnection connection, SqliteServices services, int limit, long value) =>
+        Sql.Select(Sql.Value(value: checked((int)Read(value, "value")), type: SqlTypes.Int32))
+            .First(OrmSession.Borrow(services: Read(services, "services"), connection: Read(connection, "connection"),
+                profile: SqliteProfile.Create(Read(limit, "profile"))));
+
+#if EXPLICIT_RUNTIME_DTO
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Exercise the generated DTO mapper at runtime.")]
+#endif
+    private static Reading ReadDto(OrmSession session) =>
+        Sql.Select(Sql.Project<Reading>(Sql.One().As("Value"))).First(session);
+
+    public static void Main(string[] args)
+    {
+        if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected a native executable.");
+        bool enabled = args.Single() is "Auto" or "Require";
+        using var connection = new SqliteConnection("Data Source=:memory:");
+        connection.Open();
+        foreach (int limit in new[] { 32766, 41 })
+        {
+            var profile = SqliteProfile.Create(limit);
+            var services = new SqliteServices(profile, SqliteServices.DefaultCodecs);
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            int actual = Query(connection, services, limit, limit + 7);
+            long after = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            bool compiled = enabled && limit == 32766;
+            // Runtime Value and frozen replay each create a fresh logical slot. The compiled
+            // hit writes its frozen token directly. Exclude the second measuring slot itself.
+            if ((after - before == 1) != compiled || actual != limit + 7 ||
+                string.Join(',', Events) != "value,services,connection,profile")
+                throw new InvalidOperationException($"Unexpected route, value or effects in {args[0]}, limit={limit}, slots={after - before - 1}.");
+            Events.Clear();
+            try { Query(connection, services, limit, long.MaxValue); throw new Exception("Overflow guard lost."); }
+            catch (OverflowException) { }
+            if (string.Join(',', Events) != "value") throw new Exception("Session ran after failed conversion.");
+            var session = OrmSession.Borrow(connection, profile, services);
+            var reading = ReadDto(session);
+            if (reading.Value != 1) throw new Exception("Ordinary generated DTO mapping failed.");
+        }
+        Console.WriteLine($"{args[0]} native routes, capture effects, checked overflow and ordinary DTO mapping passed.");
+    }
+}

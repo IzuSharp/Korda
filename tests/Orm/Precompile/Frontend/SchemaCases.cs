@@ -38,6 +38,8 @@ internal static class SchemaCases
             fromReference.Evidence.ReferenceHash != first.Input.File.Sha256)
             throw new InvalidOperationException("Member map differs between source and metadata.");
 
+        ProfileCases.Verify(source, fromReference);
+
         Reject(Replaced("public global::Korda.Orm.Field<global::System.Int64> Id { get; }",
             "public global::Korda.Orm.Field<global::System.Int64> Id { get; set; }"));
         Reject(Replaced(hash, new string('0', 64)));
