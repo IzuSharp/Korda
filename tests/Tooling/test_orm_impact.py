@@ -647,7 +647,7 @@ class OrmImpactTests(unittest.TestCase):
             p = self.plan(f"tests/Orm/RawSql/Native/MySqlFamily/{filename}")
             self.assertEqual(actions(p), {"orm.rawsql.mysql.native", "orm.rawsql.mariadb.native"})
             for server in ("mysql", "mariadb"):
-                self.assertEqual(p["resources"][f"orm.rawsql.{server}.native"], sorted(NATIVE | {f"orm-{server}-server"}))
+                self.assertEqual(p["resources"][f"orm.rawsql.{server}.native"], sorted((*NATIVE, f"orm-{server}-server")))
             self.assertFalse(p["module_packages"] or p["packages"])
         p = self.plan("src/Orm/Execution/MultipleResults/BatchPlan.Results.cs")
         self.assertNotIn("orm.batch.contracts.native", actions(p))
