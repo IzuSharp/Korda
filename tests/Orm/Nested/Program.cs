@@ -7,6 +7,10 @@ internal static class Program
     {
         Check(!RuntimeFeature.IsDynamicCodeSupported, "Nested consumer must execute natively.");
         CollectionDecoderTests.Run();
+        OrdinalLayoutTests.Run();
+        EncodingTests.Run();
+        BudgetTests.Run();
+        NestedCompilerMetadataTests.Run();
     }
 
     internal static void Check(bool condition, string detail)

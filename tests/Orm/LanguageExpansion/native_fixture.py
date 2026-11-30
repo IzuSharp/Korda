@@ -7,14 +7,14 @@ import tempfile
 
 
 @contextmanager
-def published(project):
+def published(project, binary_name="Korda.Orm.LanguageExpansion.Tests"):
     project = Path(project).resolve()
     shared = os.environ.get("KORDA_ORM_TEST_RUN_DIRECTORY")
     with (nullcontext(shared) if shared else tempfile.TemporaryDirectory(prefix="orm-native-")) as root:
         work = Path(root) / project.parent.name
         work.mkdir(exist_ok=True)
         out = work / "publish"
-        binary = out / "Korda.Orm.LanguageExpansion.Tests"
+        binary = out / binary_name
         ready = work / "published"
         if not ready.exists():
             subprocess.run(["dotnet", "publish", project, "-c", "Release", "-r", "linux-x64",

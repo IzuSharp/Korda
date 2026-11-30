@@ -32,11 +32,12 @@ internal static partial class Program
     {
         if (args.SequenceEqual(["native"]))
             Require(!RuntimeFeature.IsDynamicCodeSupported, "Execution consumer must be native.");
+        CatalogChecks();
         var mapping = new ExampleMapping();
         Code("KORM-MAP-001", () => Mapping<Example>.Get());
-        Parallel.For(0, 32, _ => Mapping<Example>.RegisterGenerated(mapping, "same"));
+        Parallel.For(0, 32, _ => Mapping<Example>.RegisterGenerated(mapping, new string('a', 64)));
         Require(ReferenceEquals(mapping, Mapping<Example>.Get()), "Registration changed.");
-        Code("KORM-MAP-001", () => Mapping<Example>.RegisterGenerated(mapping, "different"));
+        Code("KORM-MAP-001", () => Mapping<Example>.RegisterGenerated(mapping, new string('b', 64)));
         Code("KORM-MAP-001", () => Mapping<Example>.Register(mapping));
         Code("KORM-EXEC-001", () => _ = new CommandOptions(-1));
         Code("KORM-EXEC-001", () => _ = default(ParameterTarget).Parameters);
@@ -59,6 +60,8 @@ internal static partial class Program
             Require(command.Parameters.Cast<DbParameter>().Select(p => (long)p.Value!).SequenceEqual([2L, 7L, 2L]),
                 "Repeated slot did not retain its own value.");
         }
+        LifecycleAsync(connection, services).GetAwaiter().GetResult();
+        CommandFaultsAsync(services).GetAwaiter().GetResult();
         var runtime = DapperAotExtensions.Command(connection, sql, CommandType.Text, -1, services.Commands);
         var shape = ResultShape.Flat([new(0, "Amount", SqlTypes.Int64.Descriptor)]);
         var scalar = Mapping<long>.Get().Bind(shape, services);
@@ -66,6 +69,17 @@ internal static partial class Program
             "Reused template retained invocation values.");
         var dynamicRow = runtime.QuerySingle(Bind(1, 2), Mapping<DynamicRecord>.Get().Bind(shape, services));
         Require(dynamicRow.Get("Amount", SqlTypes.Int64) == 121L, "Dynamic scalar cell did not retain its type.");
+        RowMappings<long, long>.EnsureRegistered();
+        RowMappings<long, long>.EnsureRegistered();
+        var pair = DapperAotExtensions.Command(connection, "select 23 as Value2, 19 as Value1",
+            CommandType.Text, -1, services.Commands);
+        var pairShape = ResultShape.Flat([new(0, "Value2", SqlTypes.Int64.Descriptor), new(1, "Value1", SqlTypes.Int64.Descriptor)]);
+        var noArgs = new BoundArguments(new("no-args"), [], ParameterValues.Empty);
+        var pairMapping = Mapping<Row<long, long>>.Get();
+        Require(pair.QuerySingle(noArgs, pairMapping.Bind(pairShape, services)) == new Row<long, long>(19, 23),
+            "Declared physical order was mistaken for constructor order.");
+        Require(pair.QuerySingle(noArgs, pairMapping.BindRaw(services)) == new Row<long, long>(19, 23),
+            "Raw actual reader aliases did not bind the closed row.");
         var wrong = ResultShape.Flat([new(0, "Other", SqlTypes.Int64.Descriptor)]);
         Code("KORM-MAP-002", () => runtime.QuerySingle(Bind(1, 2), Mapping<long>.Get().Bind(wrong, services)));
         Require(runtime.QuerySingle(Bind(1, 0), scalar) == 101L, "Connection could not continue after a shape error.");

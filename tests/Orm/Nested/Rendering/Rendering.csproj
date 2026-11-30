@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);$(MappingCase)</DefineConstants>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Korda.Orm.Nested.Tests</AssemblyName>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="[11.0.0]" />
+    <ProjectReference Include="../../../../src/Orm/Execution/Korda.Orm.Execution.csproj" />
+    <ProjectReference Include="../../../../src/Orm/Generation/Korda.Orm.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <Compile Include="../../Generation/Mappings/MappingServices.cs" Link="MappingServices.cs" />
+    <Compile Include="../../LanguageExpansion/ExpansionFixtureProfiles.cs" Link="ExpansionFixtureProfiles.cs" />
+    <ProjectReference Include="../../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
+    <ProjectReference Include="../../../../src/Orm/Nested/Korda.Orm.Nested.csproj" />
+  </ItemGroup>
+</Project>
