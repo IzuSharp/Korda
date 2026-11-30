@@ -12,7 +12,12 @@ internal static class GenerateCommand
     {
         if (SchemaSnapshotValidator.Validate(snapshot, UnresolvedTypePolicy.Error).Any(d => d.Severity == SchemaDiagnosticSeverity.Error))
             throw new SchemaGenerationException("ORMGEN007");
-        var sources = response == null ? SchemaSourceEmitter.Generate(snapshot) : WithMappings(snapshot, response, token);
+        System.Collections.Immutable.ImmutableArray<GeneratedSource> sources;
+        try { sources = response == null ? SchemaSourceEmitter.Generate(snapshot) : WithMappings(snapshot, response, token); }
+        catch (InvalidOperationException error) when (error.Message.StartsWith("ORMGEN004:", StringComparison.Ordinal))
+        {
+            throw new SchemaGenerationException("ORMGEN004");
+        }
         GeneratedFileManifest.Write(output, SchemaSnapshotCodec.Fingerprint(snapshot), sources, input, response, token);
     }
 

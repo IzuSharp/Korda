@@ -28,6 +28,12 @@ with tempfile.TemporaryDirectory() as directory:
     run("--version")
     run("validate", "--input", SNAPSHOT)
     run("validate", "--input", SNAPSHOT, "--password", "canary", code=2)
+    unbound = json.loads(SNAPSHOT.read_bytes())
+    unbound["types"][0]["binding"] = None
+    missing_binding = root / "missing-binding.json"
+    missing_binding.write_text(json.dumps(unbound))
+    error = run("generate", "--input", missing_binding, "--output", output, code=2)
+    assert "ORMGEN004" in error.stderr and not output.exists()
     run("generate", "--input", SNAPSHOT, "--output", output)
     manifest = output / "korda-generated.manifest.json"
     original = manifest.read_bytes()
