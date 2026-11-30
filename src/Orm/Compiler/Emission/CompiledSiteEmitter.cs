@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Text;
+using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
@@ -23,19 +24,16 @@ internal static class CompiledSiteEmitter
         missReason = "The emitter has no verified rewrite for this evaluation or replay recipe.";
         if (plan.Site.Root is not IInvocationOperation call || call.Syntax is not InvocationExpressionSyntax original ||
             !compilation.ContainsSyntaxTree(original.SyntaxTree) || original.ContainsDirectives ||
-            original.ArgumentList.Arguments.Count is not (1 or 2) ||
+            original.ArgumentList.Arguments.Count is < 1 or > 3 ||
             plan.Site.Policy == SqlPrecompilePolicy.Off || plan.Variants is not [var variant] ||
             variant.VariantIndex != 0 || !variant.SelectorPath.IsEmpty || !plan.ExplicitInputs.IsEmpty ||
             !plan.RuntimeValidations.IsEmpty || plan.CaptureReplayPlan is not { ExplicitInputs.IsEmpty: true, ListShapes.IsEmpty: true } replay ||
             plan.BindingBoundaries is not [{ Kind: BindingBoundaryKind.TerminalInternalBind, RequiresValidationMarker: false } boundary] ||
-            call.TargetMethod.Name is not ("First" or "FirstOrDefault" or "Single" or "SingleOrDefault") ||
-            call.Type?.SpecialType is not (SpecialType.System_Int32 or SpecialType.System_Int64) ||
-            call.TargetMethod.ContainingType.ToDisplayString() != "Korda.Orm.Execution.QueryExecutionExtensions" ||
-            call.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Execution")
+            !ScalarTerminal.TryResolve(call, compilation, out var terminal) || !terminal.HasIntegerRow ||
+            boundary.Operation.BindingId != terminal.OperationId)
             return false;
 
-        if (call.Arguments is not [_, _] ||
-            call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation select ||
+        if (call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation select ||
             select.Syntax is not InvocationExpressionSyntax query || select.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != SelectField ||
             select.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" || select.Arguments is not [{ Value: IInvocationOperation atom }] ||
             atom.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" || atom.Syntax is not InvocationExpressionSyntax field)
@@ -59,28 +57,29 @@ internal static class CompiledSiteEmitter
         var model = compilation.GetSemanticModel(original.SyntaxTree);
         if (!SessionConstruction.TryDescribe(session, model, call.TargetMethod.ContainingAssembly, qualified, out var operand, out missReason))
             return false;
-        bool staticCall = original.ArgumentList.Arguments.Count == 2;
-        bool directOperand = staticCall ? original.ArgumentList.Arguments.Any(argument => argument.Expression == query)
-            : original.Expression is MemberAccessExpressionSyntax member && member.Expression == query;
-        if (!directOperand)
+        bool staticCall = query.Parent is ArgumentSyntax argument && argument.Parent == original.ArgumentList;
+        if (!staticCall && (original.Expression is not MemberAccessExpressionSyntax member || member.Expression != query))
         {
             missReason = "The query is not a direct terminal operand.";
             return false;
         }
         var scalar = ScalarExpressionEmitter.Build(expression, plan, variant, replay, qualified);
         var replacement = QueryExpressionRewriter.Replace(original, qualified, query, scalar.Edits, operand.Rewrite, staticCall);
-        string resultType = call.Type.SpecialType == SpecialType.System_Int32 ? "int" : "long";
-        var source = EmitClass(className, plan, variant, boundary, operand.Helper, scalar, resultType, call.TargetMethod.Name);
+        string resultType = terminal.RowType.SpecialType == SpecialType.System_Int32 ? "int" : "long";
+        var source = EmitClass(className, plan, variant, boundary, operand.Helper, scalar, resultType, call.TargetMethod.Name, terminal.IsAsync);
         output = new(original, replacement, className + ".g.cs", source);
         missReason = null;
         return true;
     }
 
     private static string EmitClass(string name, CompiledSitePlan plan, VariantPlan variant,
-        BindingBoundaryPlan boundary, string sessionHelper, ScalarExpressionEmitter scalar, string resultType, string terminal)
+        BindingBoundaryPlan boundary, string sessionHelper, ScalarExpressionEmitter scalar, string resultType, string terminal, bool isAsync)
     {
         var fields = new StringBuilder();
         var dispatch = new StringBuilder();
+        string returnType = isAsync ? $"global::System.Threading.Tasks.Task<{resultType}>" : resultType;
+        string tokenParameter = isAsync ? ", global::System.Threading.CancellationToken cancellationToken = default" : "";
+        string tokenArgument = isAsync ? ", cancellationToken" : "";
         int index = 0;
         foreach (var candidate in plan.ProfileCandidates.OrderBy(c => c.Name, StringComparer.Ordinal))
         {
@@ -92,7 +91,7 @@ internal static class CompiledSiteEmitter
             fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {StaticTemplateEmitter.Scalar(template, profile, resultType)};");
             fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures.Length));
-            dispatch.AppendLine($"        if (session.Profile == {profile}) return Plan{index}.{terminal}(session.Session, field);");
+            dispatch.AppendLine($"        if (session.Profile == {profile}) return Plan{index}.{terminal}(session.Session, field{tokenArgument});");
             index++;
         }
         return $$"""
@@ -103,10 +102,10 @@ internal static class CompiledSiteEmitter
             {{scalar.Helpers}}
             {{fields}}
                 {{sessionHelper}}
-                internal static {{resultType}} Run(Args field, ({{Exec}}OrmSession Session, {{Orm}}SqlProfile Profile) session)
+                internal static {{returnType}} Run(Args field, ({{Exec}}OrmSession Session, {{Orm}}SqlProfile Profile) session{{tokenParameter}})
                 {
             {{dispatch}}
-                    return {{Exec}}QueryExecutionExtensions.{{terminal}}({{Orm}}Sql.Select({{scalar.Replay}}), session.Session);
+                    return {{Exec}}QueryExecutionExtensions.{{terminal}}({{Orm}}Sql.Select({{scalar.Replay}}), session.Session{{tokenArgument}});
                 }
             }
             """;
