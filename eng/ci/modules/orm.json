@@ -149,7 +149,9 @@
   },
   "orm-schema": {
     "sources": ["src/Orm/Schema/"],
-    "tests": ["tests/Orm/Schema/"]
+    "tests": ["tests/Orm/Schema/"],
+    "run": ["bash", "tests/Orm/Schema/check.sh"],
+    "resources": ["dotnet", "native"]
   },
   "orm-execution": {
     "sources": ["src/Orm/Execution/Korda.Orm.Execution.csproj", "src/Orm/Execution/packages.lock.json", "src/Orm/Execution/packages.*.aot.lock.json"],
@@ -181,6 +183,8 @@
     "sources": ["src/Orm/Generation/", "src/Orm/Generation/Raw/RowGenerator.Raw.cs"],
     "tests": ["tests/Orm/Generation/"],
     "depends": ["orm-schema", "orm-contracts", "orm-execution"],
+    "run": ["bash", "tests/Orm/Generation/check.sh"],
+    "resources": ["dotnet", "native"],
     "shared_inputs": ["Directory.Build.props", "global.json", "NuGet.Config"]
   },
   "orm-postgres-driver": {
@@ -197,7 +201,9 @@
   },
   "orm-advanced-types": {
     "sources": ["src/Orm/AdvancedTypes/"],
-    "tests": ["tests/Orm/AdvancedTypes/"]
+    "tests": ["tests/Orm/AdvancedTypes/"],
+    "run": ["python3", "tests/Orm/AdvancedTypes/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-nested": {
     "sources": ["src/Orm/Nested/"],
