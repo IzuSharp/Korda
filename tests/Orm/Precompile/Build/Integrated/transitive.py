@@ -1,10 +1,12 @@
 """Publish a business package consumer with a transitive compiler and raw binder."""
+from collections import Counter
 import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
+from zipfile import ZipFile
 from xml.etree import ElementTree as XML
 
 
@@ -19,16 +21,41 @@ def verify(root, config, product_feed, product_version, run):
     for directory in (library, app, feed):
         directory.mkdir()
     shutil.copyfile(config, library / "NuGet.Config")
-    (library / "Library.csproj").write_text(f'''<Project Sdk="Microsoft.NET.Sdk">
-<PropertyGroup><TargetFramework>net11.0</TargetFramework><PackageId>{PACKAGE}</PackageId><Version>{VERSION}</Version></PropertyGroup>
-<ItemGroup><PackageReference Include="Korda.Orm" Version="[{product_version}]" /></ItemGroup></Project>''')
-    (library / "Reading.cs").write_text('public static class ReadingSource { public static int Seed => 23; }')
-    env = dict(os.environ, NUGET_PACKAGES=str(root / "transitive-producer-cache"))
-    run("dotnet", "pack", library / "Library.csproj", "-c", "Release", "-m:1", "-o", feed, env=env)
+    second = root / "offset-library"
+    second.mkdir()
+    shutil.copyfile(config, second / "NuGet.Config")
+    package_file, = product_feed.glob("*.nupkg")
+    assets = {}
+    with ZipFile(package_file) as package:
+        for family, stem in (("PostgreSql", "postgresql-18"), ("Sqlite", "sqlite-3.45"),
+                             ("MySql", "mysql-8.4"), ("MariaDb", "mariadb-11.8")):
+            path = f"tools/net11.0/any/catalog/profiles/{stem}.json"
+            assets[family] = (path, hashlib.sha256(package.read(path)).hexdigest())
+    producer = dict(os.environ, NUGET_PACKAGES=str(root / "transitive-producer-cache"))
+    for folder, name, kind, value, families in (
+        (library, PACKAGE, "ReadingSource", 23, ("PostgreSql", "Sqlite")),
+        (second, "Fixture.Offsets", "OffsetSource", 5, ("MySql", "MariaDb", "Sqlite")),
+    ):
+        (folder / "Library.csproj").write_text(f'''<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net11.0</TargetFramework><PackageId>{name}</PackageId><Version>{VERSION}</Version>
+<AssemblyName>{name}</AssemblyName></PropertyGroup>
+<ItemGroup><PackageReference Include="Korda.Orm" Version="[{product_version}]" />
+<None Update="{name}.props" Pack="true" PackagePath="buildTransitive/" /></ItemGroup></Project>''')
+        (folder / "Library.cs").write_text(f"public static class {kind} {{ public static int Seed => {value}; }}")
+        props = XML.Element("Project")
+        items = XML.SubElement(props, "ItemGroup")
+        for family in families:
+            path, digest = assets[family]
+            XML.SubElement(items, "KordaOrmProviderCatalog",
+                           Include=f"$(NuGetPackageRoot)/korda.orm/{product_version}/{path}",
+                           KordaOrmProviderFamily=family, KordaOrmCohort="0.4.0", KordaOrmCatalogSha256=digest)
+        XML.ElementTree(props).write(folder / f"{name}.props", encoding="utf-8")
+        run("dotnet", "pack", folder / "Library.csproj", "-c", "Release", "-m:1", "-o", feed, env=producer)
     settings = XML.parse(config)
     XML.SubElement(settings.find("packageSources"), "add", key="readings", value=str(feed))
     owner = XML.SubElement(settings.find("packageSourceMapping"), "packageSource", key="readings")
-    XML.SubElement(owner, "package", pattern=PACKAGE)
+    for name in (PACKAGE, "Fixture.Offsets"):
+        XML.SubElement(owner, "package", pattern=name)
     settings.write(app / "NuGet.Config", encoding="utf-8", xml_declaration=True)
     project = app / "Consumer.csproj"
     project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk">
@@ -38,6 +65,9 @@ def verify(root, config, product_feed, product_version, run):
 <Target Name="ObserveConsumerTools" BeforeTargets="CoreCompile">
   <WriteLinesToFile File="$(IntermediateOutputPath)analyzers.txt" Lines="@(Analyzer->'%(FullPath)')" Overwrite="true" />
 </Target>
+<Target Name="ObserveCompilerRequest" AfterTargets="KordaOrmCaptureCompilerRequest">
+  <Copy SourceFiles="$(_KordaOrmRequestPath)" DestinationFiles="$(IntermediateOutputPath)observed-request.json" />
+</Target>
 <Target Name="ObserveCompilerHost" AfterTargets="KordaOrmRunHost">
   <WriteLinesToFile File="$(IntermediateOutputPath)observed-host.txt" Lines="$(_KordaOrmDotNetHost)" />
 </Target></Project>''')
@@ -45,18 +75,11 @@ def verify(root, config, product_feed, product_version, run):
     cache = root / "transitive-app-cache"
     env = dict(os.environ, NUGET_PACKAGES=str(cache))
     run("dotnet", "build", project, "-c", "Release", "-m:1", env=env)
-    for name, version, source in (("korda.orm", product_version, product_feed), (PACKAGE.lower(), VERSION, feed)):
-        resolved = cache / name / version
-        assert json.loads((resolved / ".nupkg.metadata").read_bytes())["source"] == str(source)
-        installed, = resolved.glob("*.nupkg")
-        candidate, = source.glob("*.nupkg")
-        with installed.open("rb") as actual, candidate.open("rb") as expected:
-            assert hashlib.file_digest(actual, "sha256").digest() == hashlib.file_digest(expected, "sha256").digest()
+    check_package(cache, "Korda.Orm", product_version, product_feed)
+    check_package(cache, PACKAGE, VERSION, feed)
     intermediate = app / "obj/Release/net11.0/linux-x64"
     store = intermediate / "KordaOrm"
-    pointer = json.loads((store / "current.json").read_bytes())
-    manifest = json.loads((store / "generations" / pointer["inputHash"] / "manifest.json").read_bytes())
-    assert sum(site["classification"] == "Compiled" for site in manifest["sites"]) == 1
+    check_profiles(intermediate, {"PostgreSql", "Sqlite"}, assets)
     check_analyzer(intermediate, cache)
     observed_hosts = intermediate / "observed-host.txt"
     dotnet = Path(shutil.which("dotnet")).resolve()
@@ -65,22 +88,67 @@ def verify(root, config, product_feed, product_version, run):
         publish(project, mode, env, run)
     assert [Path(p).resolve() for p in observed_hosts.read_text().splitlines()] == [dotnet, dotnet]
     verify_host_selection(app, project, env, dotnet, observed_hosts, run)
-    verify_rejection(project, env, cache / "korda.orm" / product_version, store, run)
+    verify_rejection(project, env, cache / "korda.orm" / product_version, store, library, producer, feed, run)
 
-    # Repeat with a real ProjectReference and separate SDK outputs. The executable has no
-    # direct package dependency; the class library supplies Korda.Orm in the project graph.
+    # Each upstream project has its own business package. Both packages transitively
+    # import the same product and redeclare its SQLite asset along with other families.
     source_app = root / "project-reference-app"
     source_app.mkdir()
     source_project = source_app / project.name
     description = XML.parse(project)
     group = description.find("ItemGroup")
     group.remove(group.find("PackageReference"))
-    XML.SubElement(group, "ProjectReference", Include=str(library / "Library.csproj"))
+    for name, package, upstream in (("LeftBranch", PACKAGE, "ReadingSource"),
+                                    ("RightBranch", "Fixture.Offsets", "OffsetSource")):
+        folder = root / name
+        folder.mkdir()
+        shutil.copyfile(app / "NuGet.Config", folder / "NuGet.Config")
+        (folder / "Branch.cs").write_text(f"public class {name} {{ public static int Seed => {upstream}.Seed; }}")
+        path = folder / f"{name}.csproj"
+        path.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework>
+</PropertyGroup><ItemGroup><PackageReference Include="{package}" Version="[{VERSION}]" /></ItemGroup></Project>''')
+        XML.SubElement(group, "ProjectReference", Include=str(path))
     description.write(source_project, encoding="utf-8", xml_declaration=True)
     shutil.copyfile(app / "NuGet.Config", source_app / "NuGet.Config")
-    shutil.copyfile(app / "Program.cs", source_app / "Program.cs")
+    program = (app / "Program.cs").read_text().replace("ReadingSource.Seed", "LeftBranch.Seed")
+    program = program.replace("bias = 5", "bias = RightBranch.Seed")
+    (source_app / "Program.cs").write_text(program)
     run("dotnet", "build", source_project, "-c", "Release", "-m:1", env=env)
+    observed = source_app / "obj/Release/net11.0/linux-x64"
+    check_package(cache, "Fixture.Offsets", VERSION, feed)
+    check_profiles(observed, set(assets), assets)
+    assert (observed / "observed-host.txt").read_text().splitlines() == [str(dotnet)]
     publish(source_project, "Auto", env, run)
+    assert (observed / "observed-host.txt").read_text().splitlines() == [str(dotnet)] * 2
+
+
+def check_package(cache, name, version, feed):
+    resolved = cache / name.lower() / version
+    assert json.loads((resolved / ".nupkg.metadata").read_bytes())["source"] == str(feed)
+    installed, = resolved.glob("*.nupkg")
+    candidate, = (file for file in feed.glob("*.nupkg") if file.name.lower() == installed.name.lower())
+    with installed.open("rb") as actual, candidate.open("rb") as expected:
+        assert hashlib.file_digest(actual, "sha256").digest() == hashlib.file_digest(expected, "sha256").digest()
+
+
+def check_profiles(intermediate, selected, assets):
+    request = json.loads((intermediate / "observed-request.json").read_bytes())
+    declarations = [file for file in request["generators"]["additionalFiles"] if "KordaOrmProviderFamily" in file["metadata"]]
+    assert sorted(file["metadata"]["KordaOrmProviderFamily"] for file in declarations) == sorted(selected), declarations
+    counts = Counter()
+    for file in declarations:
+        family = file["metadata"]["KordaOrmProviderFamily"]
+        suffix, digest = assets[family]
+        assert file["file"]["fullPath"].endswith(suffix) and file["file"]["sha256"] == digest
+        counts["catalog:" + digest] = 3 if family in ("MySql", "MariaDb") else 1
+    store = intermediate / "KordaOrm"
+    pointer = json.loads((store / "current.json").read_bytes())
+    manifest = json.loads((store / "generations" / pointer["inputHash"] / "manifest.json").read_bytes())
+    site, = (s for s in manifest["sites"] if s["classification"] == "Compiled")
+    assert Counter(c["provenance"] for c in site["candidates"]) == counts, site
+    identities = [c["profileIdentity"] for c in site["candidates"]]
+    assert len(identities) == len(set(identities)) and all(c["rejectionReason"] is None for c in site["candidates"])
+    assert sorted(t["profileIdentity"] for t in site["templates"]) == sorted(identities)
 
 
 def check_analyzer(intermediate, cache):
@@ -117,7 +185,7 @@ def verify_host_selection(app, project, env, dotnet, observed, run):
         assert observed.read_text().splitlines() == [*before, str(configured or dotnet)]
 
 
-def verify_rejection(project, env, package, store, run):
+def verify_rejection(project, env, package, store, library, producer, feed, run):
     pointer = (store / "current.json").read_bytes()
     host = package / "tools/net11.0/any/Korda.Orm.Compiler.dll"
     saved = host.with_suffix(".absent")
@@ -127,13 +195,25 @@ def verify_rejection(project, env, package, store, run):
         assert (store / "current.json").read_bytes() == pointer
     finally:
         saved.rename(host)
-    props = package / "buildTransitive/Korda.Orm.props"
+    # NuGet treats installed package contents as immutable. Give the conflicting
+    # business-package declaration its own version and let the SDK restore it.
+    props = library / (PACKAGE + ".props")
     original = props.read_bytes()
     changed = original.replace(b'KordaOrmCohort="0.4.0"', b'KordaOrmCohort="0.0.0"')
     assert changed != original
+    rejected = VERSION + "-mixed"
     try:
         props.write_bytes(changed)
-        run("dotnet", "build", project, "-c", "Release", "-m:1", "--no-restore", env=env, failure="ORMPC001")
-        assert (store / "current.json").read_bytes() == pointer
+        run("dotnet", "pack", library / "Library.csproj", "-c", "Release", "-m:1", "-o", feed,
+            f"-p:PackageVersion={rejected}", env=producer)
     finally:
         props.write_bytes(original)
+    original_project = project.read_bytes()
+    invalid = XML.fromstring(original_project)
+    invalid.find("ItemGroup/PackageReference").set("Version", f"[{rejected}]")
+    try:
+        XML.ElementTree(invalid).write(project, encoding="utf-8")
+        run("dotnet", "build", project, "-c", "Release", "-m:1", env=env, failure="ORMPC001")
+        assert (store / "current.json").read_bytes() == pointer
+    finally:
+        project.write_bytes(original_project)
