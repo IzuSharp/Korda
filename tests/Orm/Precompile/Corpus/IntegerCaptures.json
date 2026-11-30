@@ -1,0 +1,30 @@
+{
+  "Left": -2147483648,
+  "Right": 7,
+  "Cases": [
+    {
+      "Operation": "scalar.bitXor",
+      "Source": "Sql.Select(Sql.BitXor(Sql.Value(left), Sql.Value<int>(right))).First(session)",
+      "ResultType": "int32",
+      "ExpectedRow": -2147483641,
+      "Profiles": {
+        "postgres18": {"Sql": "SELECT ($1 # $2) AS \"Value1\"", "Operands": [0, 1]},
+        "sqlite": {"Sql": "SELECT ((@p0 | @p1) - (@p2 & @p3)) AS \"Value1\"", "Operands": [0, 1, 0, 1]},
+        "mysql84": {"Sql": "SELECT CAST((@p0 ^ @p1) AS SIGNED) AS `Value1`", "Operands": [0, 1]},
+        "mariadb118": {"Sql": "SELECT CAST((@p0 ^ @p1) AS SIGNED) AS `Value1`", "Operands": [0, 1]}
+      }
+    },
+    {
+      "Operation": "arithmetic.subtract",
+      "Source": "Sql.Select(Sql.Value(left).Subtract(Sql.Value<int>(right))).First(session)",
+      "ResultType": "int64",
+      "ExpectedRow": -2147483655,
+      "Profiles": {
+        "postgres18": {"Sql": "SELECT (CAST($1 AS bigint) - CAST($2 AS bigint)) AS \"Value1\"", "Operands": [0, 1]},
+        "sqlite": {"Sql": "SELECT (CAST(@p0 AS INTEGER) - CAST(@p1 AS INTEGER)) AS \"Value1\"", "Operands": [0, 1]},
+        "mysql84": {"Sql": "SELECT (CAST(@p0 AS SIGNED) - CAST(@p1 AS SIGNED)) AS `Value1`", "Operands": [0, 1]},
+        "mariadb118": {"Sql": "SELECT (CAST(@p0 AS SIGNED) - CAST(@p1 AS SIGNED)) AS `Value1`", "Operands": [0, 1]}
+      }
+    }
+  ]
+}

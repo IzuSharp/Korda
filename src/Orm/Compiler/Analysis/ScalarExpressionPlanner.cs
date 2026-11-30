@@ -1,0 +1,170 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Metadata;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Analysis;
+
+internal sealed record ScalarProblem(IOperation Origin, string Code, string Reason);
+
+internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token)
+{
+    internal SqlTypeDescriptor Int32Descriptor { get; } = Int32Metadata(model.Compilation);
+
+    private static SqlTypeDescriptor Int32Metadata(Microsoft.CodeAnalysis.Compilation compilation)
+    {
+        var builtin = SqlTypes.Int32.Descriptor;
+        var identity = ClrIdentityBuilder.FromSymbol(compilation.GetSpecialType(SpecialType.System_Int32), compilation);
+        return SqlTypeDescriptor.FromMetadata(builtin.Id, identity, builtin.Nullability, builtin.Facets);
+    }
+
+    internal ImmutableArray<EvaluationStep>.Builder Steps { get; } = ImmutableArray.CreateBuilder<EvaluationStep>();
+    internal ImmutableArray<CaptureSlot>.Builder Captures { get; } = ImmutableArray.CreateBuilder<CaptureSlot>();
+    private readonly List<EvaluationGroup> groups = [];
+    internal ImmutableArray<EvaluationGroup> Groups => [.. groups.OrderBy(g => g.GroupId)];
+    internal ScalarProblem? Problem { get; private set; }
+    private int nextGroup;
+
+    internal void TerminalArgument(IArgumentOperation argument) =>
+        Steps.Add(new(Steps.Count, EvaluationStepKind.TerminalArgument, RuntimeValuePlanner.SourceExpression(argument).Span,
+            [], argument.Parameter!.Type));
+
+    internal ScalarExpressionPlan? Build(IOperation expression, int? parentGroup = null)
+    {
+        token.ThrowIfCancellationRequested();
+        if (expression is not IInvocationOperation call)
+            return Reject(expression, "ORMPC003", "The SQL field has no proved construction.");
+        var (binding, error) = matcher.Match(call.TargetMethod);
+        if (error == "ORMPC002" && FluentFrontend.IsApplicationOperation(model, call))
+            return Reject(call, "ORMPC003", "An application call owns the field construction.");
+        if (error is not null) return Reject(call, error, "The field needs one exact catalogue binding.");
+        if (binding!.ReplayRecipeId is null)
+            return Reject(call, "ORMPC012", "The field has no frozen replay recipe.");
+
+        var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
+        if (field is null || call.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
+            !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, field))
+            return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
+        string id = binding.OperationId;
+        bool numeric = id is "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply";
+        if (carrier.SpecialType != (numeric ? SpecialType.System_Int64 : SpecialType.System_Int32))
+            return Reject(call, "ORMPC012", "This scalar carrier has no typed result recipe.");
+        if (id is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && call.Arguments.IsEmpty)
+            return new(binding, call, id == "atom.a02.zero" ? 0 : id == "atom.a02.one" ? 1 : 2, null, [], null);
+        if (id is "atom.a02.literal" or "atom.a02.value")
+            return Leaf(call, binding, parentGroup);
+        if (numeric || id is "scalar.bitAnd" or "scalar.bitOr" or "scalar.bitXor" or "scalar.bitNot")
+            return Composite(call, binding, field, numeric, parentGroup);
+        return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
+    }
+
+    private ScalarExpressionPlan? Leaf(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        var arguments = call.Arguments;
+        var value = arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0);
+        if (arguments.Length is not (1 or 2) || value?.Parameter?.Type.SpecialType != SpecialType.System_Int32 ||
+            arguments.Any(a => a.Parameter?.RefKind != RefKind.None) ||
+            arguments.Length == 2 && !KnownInt32Descriptor(arguments.Single(a => a.Parameter!.Ordinal == 1).Value))
+            return Reject(call, "ORMPC012", "The closed Int32 descriptor and capture policy must be proved.");
+
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        foreach (var argument in arguments)
+        {
+            var kind = argument.Parameter!.Ordinal == 0 ? EvaluationInputKind.RawValue : EvaluationInputKind.Barrier;
+            inputs.Add(Input(argument, operation, inputs.Count, kind, [], null));
+        }
+        if (binding.OperationId == "atom.a02.literal")
+        {
+            if (value.Value.ConstantValue is not { HasValue: true, Value: int constant })
+                return Reject(value.Value, "ORMPC004", "A structural SQL literal requires a C# Int32 constant.");
+            return new(binding, call, constant, null, [], null);
+        }
+        int id = nextGroup++;
+        int captured = Capture(call, binding, operation, inputs, id, parentGroup, 0);
+        return new(binding, call, null, captured, [], null);
+    }
+
+    private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol field,
+        bool numeric, int? parentGroup)
+    {
+        int arity = binding.OperationId == "scalar.bitNot" ? 1 : 2;
+        if (call.Arguments.Length != arity || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
+            return Reject(call, "ORMPC012", "Unexpected scalar operation inputs.");
+        int id = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        var children = new ScalarExpressionPlan?[arity];
+        bool raw = false;
+        foreach (var argument in call.Arguments)
+        {
+            var parameter = argument.Parameter!;
+            if (numeric && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_Int32)
+            {
+                raw = true;
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
+                continue;
+            }
+            if (parameter.Type is not INamedTypeSymbol { TypeArguments: [{ SpecialType: SpecialType.System_Int32 }] } childType ||
+                !SymbolEqualityComparer.Default.Equals(childType.OriginalDefinition, field))
+                return Reject(argument.Value, "ORMPC012", "The operation requires closed Int32 field operands.");
+            int start = Steps.Count;
+            int group = nextGroup;
+            var child = Build(argument.Value, id);
+            if (child is null) return null;
+            children[parameter.Ordinal] = child;
+            bool nested = nextGroup != group;
+            var kind = nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier;
+            inputs.Add(Input(argument, operation, inputs.Count, kind,
+                [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
+        }
+        int? rawCapture = null;
+        if (raw)
+            rawCapture = Capture(call, binding, operation, inputs, id, parentGroup, 1);
+        else
+            groups.Add(new(id, operation, call.Syntax.Span, parentGroup, inputs.ToImmutable(), binding.EvaluationRecipeId, [],
+                new(id, GroupName(id), [])));
+        return new(binding, call, null, null, [.. children.OfType<ScalarExpressionPlan>()], rawCapture);
+    }
+
+    private EvaluationGroupInput Input(IArgumentOperation argument, BoundOperation operation, int index,
+        EvaluationInputKind kind, ImmutableArray<int> dependencies, int? nestedGroup)
+    {
+        var parameter = argument.Parameter!;
+        var span = RuntimeValuePlanner.SourceExpression(argument).Span;
+        int step = Steps.Count;
+        Steps.Add(new(step, EvaluationStepKind.Value, span, dependencies, parameter.Type));
+        return new(index, step, kind, parameter.Type, argument.Value, span, operation.Conversions[index],
+            parameter.Ordinal, null, nestedGroup, null);
+    }
+
+    private int Capture(IInvocationOperation call, MethodBinding binding, BoundOperation operation,
+        ImmutableArray<EvaluationGroupInput>.Builder inputs, int group, int? parentGroup, int parameterOrdinal)
+    {
+        int ordinal = Captures.Count, step = Steps.Count;
+        var value = inputs.Single(i => i.ParameterOrdinal == parameterOrdinal);
+        var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
+        var capture = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers("Capture").OfType<IMethodSymbol>().Single().Construct(value.ParameterType);
+        Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
+            [.. inputs.Select(i => i.EvaluationStepOrdinal)], value.ParameterType));
+        Captures.Add(new(ordinal, value.ParameterType, Int32Descriptor, value.Expression, operation, parameterOrdinal, capture, null, step));
+        groups.Add(new(group, operation, call.Syntax.Span, parentGroup, inputs.ToImmutable(), binding.EvaluationRecipeId,
+            [step], new(group, GroupName(group), [new(0, ordinal, value.ParameterType, Int32Descriptor)])));
+        return ordinal;
+    }
+
+    private bool KnownInt32Descriptor(IOperation input) =>
+        input is IPropertyReferenceOperation { Instance: null, Property.Name: "Int32" } property &&
+        property.Property.ContainingAssembly.Name == "Korda.Orm.Types" &&
+        SymbolEqualityComparer.Default.Equals(property.Property.ContainingType,
+            model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlTypes"));
+
+    private string GroupName(int id) => $"Tokens_{site.SiteId}_{id}";
+
+    private ScalarExpressionPlan? Reject(IOperation origin, string code, string reason)
+    {
+        Problem = new(origin, code, reason);
+        return null;
+    }
+}

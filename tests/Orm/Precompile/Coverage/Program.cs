@@ -39,6 +39,7 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
 PublicInventory.Verify(compilation, directory);
+ScalarBindingCases.Verify(compilation, catalog);
 var model = compilation.GetSemanticModel(tree);
 var expected = test.GetProperty("Operations").EnumerateArray().Select(e => e.GetString()!).ToHashSet();
 foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>())
@@ -74,6 +75,8 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
         Check(seen.SetEquals(["atom.a02.value", "select.projection", "execution.first"]), "Missing typed capture recipe");
 }
 
+using var captures = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(args[1])!, "IntegerCaptures.json")));
+IntegerCaptureCases.VerifySource(captures.RootElement, compilation, catalog);
 var result = test.GetProperty("Result");
 foreach (var key in args[2].Split(','))
 {
@@ -83,6 +86,7 @@ foreach (var key in args[2].Split(','))
         "mysql84" => MySqlProfile.Create(0), "mariadb118" => MariaDbProfile.Create(0),
         _ => throw new ArgumentException("Unknown profile " + key)
     };
+    IntegerCaptureCases.Verify(captures.RootElement, key, profile);
     var template = SqlRenderer.Render(Sql.Select(Sql.One()), profile);
     Check(template.Sql == test.GetProperty("Profiles").GetProperty(key).GetString(), $"{key} SQL: {template.Sql}");
     Check(template.Parameters.IsEmpty && template.ListParameters.IsEmpty, "Constant generated a bind slot");

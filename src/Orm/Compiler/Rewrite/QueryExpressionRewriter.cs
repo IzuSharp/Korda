@@ -10,7 +10,7 @@ internal static class QueryExpressionRewriter
     // Apply every span against the original document. Preserve the caller's complete value,
     // type, connection and session argument syntax (including named arguments and conversions).
     internal static InvocationExpressionSyntax Replace(InvocationExpressionSyntax original, string owner,
-        InvocationExpressionSyntax select, InvocationExpressionSyntax? capture, TextChange session, bool staticCall)
+        InvocationExpressionSyntax select, IReadOnlyList<TextChange> scalar, TextChange session, bool staticCall)
     {
         var source = SourceText.From(original.ToString());
         var edits = new List<TextChange>();
@@ -25,35 +25,20 @@ internal static class QueryExpressionRewriter
         {
             Edit(original.Expression.Span, owner + ".Run");
             var argument = (ArgumentSyntax)select.Parent!;
-            if (capture is null)
-            {
-                // Remove the structural constant and its separator. The remaining session
-                // keeps its exact source span and is evaluated once.
-                var args = original.ArgumentList.Arguments;
-                var separator = args.GetSeparator(0).Span;
-                Edit(args[0] == argument ? TextSpan.FromBounds(argument.SpanStart, separator.End)
-                    : TextSpan.FromBounds(separator.Start, argument.Span.End), "");
-            }
-            else
-            {
-                // Keep the original static argument order, even when the named session
-                // occurs first. Only the query argument changes into its captured token.
-                if (argument.NameColon is { } name) Edit(name.Name.Span, "field");
-                Edit(TextSpan.FromBounds(select.SpanStart, capture.SpanStart), "");
-                Edit(capture.Expression.Span, owner + ".Capture");
-                Edit(TextSpan.FromBounds(capture.Span.End, select.Span.End), "");
-            }
+            if (argument.NameColon is { } name) Edit(name.Name.Span, "field");
+            // Retain checked/unchecked and parenthesized contexts surrounding the field.
+            Edit(TextSpan.FromBounds(select.SpanStart, select.ArgumentList.OpenParenToken.Span.End), "");
+            if (select.ArgumentList.Arguments[0].NameColon is { } fieldName) Edit(fieldName.Span, "");
+            Edit(select.ArgumentList.CloseParenToken.Span, "");
         }
-        else if (capture is null)
-            Edit(original.Expression.Span, owner + ".Run");
         else
         {
             Edit(select.Expression.Span, owner + ".Run");
-            Edit(capture.Expression.Span, owner + ".Capture");
             Edit(TextSpan.FromBounds(select.ArgumentList.CloseParenToken.SpanStart,
                 original.ArgumentList.OpenParenToken.Span.End), ",");
         }
-        var changed = source.WithChanges(edits.OrderBy(e => e.Span.Start)).ToString();
+        foreach (var change in scalar) Edit(change.Span, change.NewText!);
+        var changed = source.WithChanges(edits.OrderBy(e => e.Span.Start).ThenBy(e => e.Span.Length)).ToString();
         return SyntaxFactory.ParseExpression(changed, options: (CSharpParseOptions)original.SyntaxTree.Options)
             is InvocationExpressionSyntax { ContainsDiagnostics: false } replacement
             ? replacement.WithTriviaFrom(original) : throw RewriteVerifier.Invalid("Invalid replacement expression.");
