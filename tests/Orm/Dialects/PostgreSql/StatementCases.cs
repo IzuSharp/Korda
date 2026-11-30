@@ -143,14 +143,17 @@ internal static partial class Program
     {
         // jOOQ 3.21.10 And.accept, Or.accept and Not.accept, upstream commit
         // 3c58109e7ab69772de75e640852935ee7e284177, ORACLE-TRUTH-01 through 21.
-        var values = new[] { (Sql.True(), "TRUE"), (Sql.False(), "FALSE"), (Sql.Unknown(), "NULL") };
-        foreach (var (left, a) in values)
+        Condition[] inputs = [Sql.True(), Sql.False(), Sql.Unknown()];
+        string[] negated = ["FALSE", "TRUE", "NULL"];
+        string[,] conjunction = { { "TRUE", "FALSE", "NULL" }, { "FALSE", "FALSE", "FALSE" }, { "NULL", "FALSE", "NULL" } };
+        string[,] disjunction = { { "TRUE", "TRUE", "TRUE" }, { "TRUE", "FALSE", "NULL" }, { "TRUE", "NULL", "NULL" } };
+        for (int left = 0; left < inputs.Length; left++)
         {
-            Assert(left.Not(), $"(NOT {a})");
-            foreach (var (right, b) in values)
+            Assert(inputs[left].Not(), negated[left]);
+            for (int right = 0; right < inputs.Length; right++)
             {
-                Assert(left.And(right), $"({a} AND {b})");
-                Assert(left.Or(right), $"({a} OR {b})");
+                Assert(inputs[left].And(inputs[right]), conjunction[left, right]);
+                Assert(inputs[left].Or(inputs[right]), disjunction[left, right]);
             }
         }
 
