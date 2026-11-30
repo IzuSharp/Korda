@@ -45,7 +45,7 @@ public static class NestedJsonDecoder
         }
         catch (JsonException ex)
         {
-            if (DepthExceeded(ref reader, utf8.Span, limits.MaxDepth))
+            if (DepthExceeded(ex, utf8.Span, limits.MaxDepth))
                 throw NestedDiagnostics.Budget(context);
             throw NestedDiagnostics.Payload(context, ex);
         }
@@ -94,19 +94,31 @@ public static class NestedJsonDecoder
         throw NestedDiagnostics.Payload(context);
     }
 
-    // Utf8JsonReader reports malformed input and exhausted depth through the same exception.
-    // Only inspect its failing opening delimiter. Whitespace and an intervening comma may
-    // still be uncommitted when Read() detects the error.
-    private static bool DepthExceeded(ref Utf8JsonReader reader, ReadOnlySpan<byte> bytes, int maxDepth)
+    // Utf8JsonReader rolls back on a failed TrySkip, so its visible depth may be the
+    // envelope's depth. Inspect only the failing byte and its already-validated prefix.
+    private static bool DepthExceeded(JsonException ex, ReadOnlySpan<byte> bytes, int limit)
     {
-        int open = reader.CurrentDepth + (reader.TokenType is JsonTokenType.StartArray or JsonTokenType.StartObject ? 1 : 0);
-        if (open < maxDepth) return false;
-        var rest = bytes[(int)reader.BytesConsumed..];
-        foreach (byte value in rest)
+        if (ex.LineNumber is not { } line || ex.BytePositionInLine is not { } column) return false;
+        int start = 0;
+        for (long i = 0; i < line; i++)
         {
-            if (value is (byte)' ' or (byte)'\t' or (byte)'\r' or (byte)'\n' or (byte)',') continue;
-            return value is (byte)'[' or (byte)'{';
+            int next = bytes[start..].IndexOf((byte)'\n');
+            if (next < 0) return false;
+            start += next + 1;
         }
-        return false;
+        long position = start + column;
+        if ((ulong)position >= (ulong)bytes.Length || bytes[(int)position] is not ((byte)'[' or (byte)'{'))
+            return false;
+        int depth = 0;
+        bool quoted = false;
+        for (int i = 0; i < position; i++)
+        {
+            byte b = bytes[i];
+            if (quoted && b == (byte)'\\') i++;
+            else if (b == (byte)'"') quoted = !quoted;
+            else if (!quoted && b is (byte)'[' or (byte)'{') depth++;
+            else if (!quoted && b is (byte)']' or (byte)'}') depth--;
+        }
+        return !quoted && depth == limit;
     }
 }
