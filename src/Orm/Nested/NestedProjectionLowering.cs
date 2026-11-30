@@ -95,6 +95,8 @@ internal sealed class NestedProjectionLowering(SqlProfile profile, ImmutableArra
     private void Add(SqlNode expression, string alias, SqlTypeDescriptor type, bool nullable, string? conversion)
     {
         var physical = nullable ? type with { Nullability = SqlNullability.Nullable } : type;
+        if (conversion == "nested.payload.utf8")
+            expression = new NullabilityNode(expression, physical, conversion);
         columns.Add(new(columns.Count, alias, physical, conversion));
         output.Add(new(expression, alias, physical));
     }
