@@ -2,6 +2,7 @@ namespace Korda.Orm.Execution;
 
 internal interface IOutputSlot
 {
+    bool IsFresh { get; }
     bool TryClaim();
     void FailClaimed();
 }
@@ -27,6 +28,7 @@ public sealed class OutputValue<T> : IOutputSlot
         return available;
     }
 
+    bool IOutputSlot.IsFresh => Volatile.Read(ref state) == Fresh;
     bool IOutputSlot.TryClaim() => Interlocked.CompareExchange(ref state, Claimed, Fresh) == Fresh;
     void IOutputSlot.FailClaimed() => Interlocked.CompareExchange(ref state, Failed, Claimed);
 

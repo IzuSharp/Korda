@@ -317,7 +317,7 @@ internal sealed class BatchReadLease(OrmSession session, ImmutableArray<Executio
             if (secondary is not null)
             {
                 if (first.Data["KordaCleanupException"] is Exception previous) secondary.Insert(0, previous);
-                first.Data["KordaCleanupException"] = secondary.Count == 1 ? secondary[0] : new AggregateException(secondary);
+                first.Data["KordaCleanupException"] = secondary.Count == 1 ? secondary[0] : secondary.AsReadOnly();
             }
         }
         catch (Exception) { /* Exception.Data is provider-owned and may reject writes. */ }
