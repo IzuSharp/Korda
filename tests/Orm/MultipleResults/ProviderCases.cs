@@ -15,7 +15,7 @@ public static class ResultProviderCases
         await using var probe = connection.CreateCommand();
         probe.CommandText = "create temporary table grid_numbers(amount bigint not null primary key)";
         await probe.ExecuteNonQueryAsync();
-        probe.CommandText = "insert into grid_numbers values(11),(13),(17),(19),(23),(29),(31),(37),(38),(39),(41),(42),(43)";
+        probe.CommandText = "insert into grid_numbers values(11),(13),(37),(38),(39),(41),(42),(43)";
         await probe.ExecuteNonQueryAsync();
         var shape = ResultShape.Flat([new(0, "amount", SqlTypes.Int64.Descriptor)]);
         var value = Sql.Param("value", SqlTypes.Int64);
@@ -39,8 +39,12 @@ public static class ResultProviderCases
         }
         RowMappings<long, long>.EnsureRegistered();
         RowMappings<long, long, long>.EnsureRegistered();
-        const string two = "select b.amount as Value2, a.amount as Value1 from grid_numbers a, grid_numbers b where a.amount=17 and b.amount=19";
-        const string three = "select c.amount as Value3, a.amount as Value1, b.amount as Value2 from grid_numbers a, grid_numbers b, grid_numbers c where a.amount=23 and b.amount=29 and c.amount=31";
+        probe.CommandText = "create temporary table grid_shapes(a bigint not null, b bigint not null, c bigint not null)";
+        await probe.ExecuteNonQueryAsync();
+        probe.CommandText = "insert into grid_shapes values(17,19,0),(23,29,31)";
+        await probe.ExecuteNonQueryAsync();
+        const string two = "select b as Value2, a as Value1 from grid_shapes where a=17";
+        const string three = "select c as Value3, a as Value1, b as Value2 from grid_shapes where a=23";
         var distinct = new ExecutionCommand($"{two}; {three}", profile, CommandType.Text, new(),
             new RuntimeExecutionArguments(new(new("distinct-mapped-rows"), [], ParameterValues.Empty)), ExecutionResultContract.UnknownRaw);
         var mapped = await distinct.QueryMultipleAsync<Row<long, long>, Row<long, long, long>>(session);
