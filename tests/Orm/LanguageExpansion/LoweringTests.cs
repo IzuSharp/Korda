@@ -158,7 +158,9 @@ static class LoweringTests
         var query = Sql.Select(Id.As("__korda_qualify")).From(Book).Qualify(rank.Le(bound))
             .DistinctOn(Author).OrderBy(Author.Asc(), Price.Desc(), Id.Asc()).Limit(2);
         QueryValidator.Validate(query.Node);
-        var outer = (SelectNode)Before(query.Node, Sqlite);
+        var trace = new List<string>();
+        var outer = (SelectNode)ExpansionLowering.BeforeDialect(query.Node, Sqlite, ExpansionCatalog.Describe(Sqlite), trace.Add);
+        Expect(trace.SequenceEqual(["qualify.window-filter", "distinct-on.row-number"]), "SQLite rewrite order");
         QueryValidator.Validate(outer);
         Expect(outer.Projection.Length == 1 && outer.Projection[0].Alias == "__korda_qualify" && outer.Limit is not null,
             "Hidden ranking/ordering expressions must stay outside the visible projection and query tail.");
@@ -172,7 +174,9 @@ static class LoweringTests
         var phase = (SelectNode)((DerivedTableNode)predicate.From!).Query;
         Expect(phase.Projection.Any(i => i.Expression == rank.Node) && phase.Qualify is null && phase.OrderBy.IsEmpty,
             "The source window is evaluated in its original SELECT block.");
-        var nativeDistinct = (SelectNode)Before(query.Node, Pg);
+        trace.Clear();
+        var nativeDistinct = (SelectNode)ExpansionLowering.BeforeDialect(query.Node, Pg, ExpansionCatalog.Describe(Pg), trace.Add);
+        Expect(trace.SequenceEqual(["qualify.window-filter"]), "Native DISTINCT ON must not report a rewrite");
         Expect(nativeDistinct.Distinct.Kind == SelectDistinctKind.On, "Native PostgreSQL DISTINCT ON was lost.");
         var locked = ((SelectNode)query.Node) with { LockClause = new(LockStrength.Share, [], LockWait.Wait) };
         Reject(() => Before(locked, Sqlite), "KORM-DIALECT-001");
@@ -545,10 +549,12 @@ static class LoweringTests
         var lower = ExpansionLowering.BeforeDialect(filtered, Maria, ExpansionCatalog.Describe(Maria));
         Expect(lower is AggregateCallNode { Filter: null, Arguments.Length: 1 } a && a.Arguments[0] is CaseNode,
             "MySQL-family FILTER must lower to an operand CASE.");
-        var post = ExpansionLowering.AfterDialect(filtered, Maria, ExpansionCatalog.Describe(Maria));
+        var trace = new List<string>();
+        var post = ExpansionLowering.AfterDialect(filtered, Maria, ExpansionCatalog.Describe(Maria), trace.Add);
         Expect(post is AggregateCallNode { Filter: null }, "A dialect-emitted FILTER did not reach the finite after-pass.");
-        Expect(ReferenceEquals(ExpansionLowering.AfterDialect(post, Maria, ExpansionCatalog.Describe(Maria)),post),
+        Expect(ReferenceEquals(ExpansionLowering.AfterDialect(post, Maria, ExpansionCatalog.Describe(Maria), trace.Add),post),
             "A completed post-dialect expansion was applied again.");
+        Expect(trace.SequenceEqual(["aggregate.filter.case"]), "Only the actual FILTER replacement is reported");
     }
 
     private sealed class LockWriter(SqlProfile profile) : ISqlWriter
