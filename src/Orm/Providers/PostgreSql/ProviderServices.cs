@@ -26,7 +26,7 @@ public sealed class PostgreSqlServices : ProviderServices
     /// <inheritdoc/>
     public override SqlProfile Profile { get; }
     /// <inheritdoc/>
-    public override ProviderCapabilities Capabilities { get; } = new(true,true,true);
+    public override ProviderCapabilities Capabilities { get; } = new(true, true, true);
     /// <inheritdoc/>
     public override Dapper.CommandFactory<BoundArguments> Commands { get; }
     /// <inheritdoc/>
@@ -117,15 +117,15 @@ public sealed class PostgreSqlServices : ProviderServices
     /// <inheritdoc/>
     public override ParameterNameRules GetParameterNameRules(CommandType commandType) => commandType switch
     {
-        CommandType.Text => new(true,true,StringComparer.OrdinalIgnoreCase),
-        CommandType.StoredProcedure => new(true,false,StringComparer.OrdinalIgnoreCase),
+        CommandType.Text => new(true, true, StringComparer.OrdinalIgnoreCase),
+        CommandType.StoredProcedure => new(true, false, StringComparer.OrdinalIgnoreCase),
         _ => throw OrmSession.Incompatible()
     };
     /// <inheritdoc/>
     public override ProviderExecutionCapabilities GetExecutionCapabilities(DbConnection connection)
     {
         ValidateConnection(connection, null);
-        return new(true,true,true,true,true,true);
+        return new(true, true, true, true, true, true);
     }
     /// <inheritdoc/>
     public override int GetDefaultCommandTimeout(DbConnection connection) => connection is NpgsqlConnection pg
@@ -135,9 +135,9 @@ public sealed class PostgreSqlServices : ProviderServices
         ? new NpgsqlParameter() : throw OrmSession.Incompatible();
     /// <inheritdoc/>
     public override void ValidateOutput<T>(SqlType<T> type, ParameterDirection direction) =>
-        Output(type).ValidateDirection(type,direction);
+        Output(type).ValidateDirection(type, direction);
     /// <inheritdoc/>
-    public override T ReadOutput<T>(DbParameter parameter, SqlType<T> type) => Output(type).ReadOutput(parameter,type);
+    public override T ReadOutput<T>(DbParameter parameter, SqlType<T> type) => Output(type).ReadOutput(parameter, type);
     private IProviderOutputCodec<T> Output<T>(SqlType<T> type) =>
         codecs.GetWrite<T>(type.Descriptor.Id) as IProviderOutputCodec<T> ?? throw OrmSession.Incompatible();
 }

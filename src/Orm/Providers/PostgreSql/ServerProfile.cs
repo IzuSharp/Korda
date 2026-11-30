@@ -5,7 +5,7 @@ namespace Korda.Orm.PostgreSql;
 
 internal static class ServerProfile
 {
-    internal static async Task<SqlProfile> ReadAsync(NpgsqlConnection connection,NpgsqlTransaction? transaction,CancellationToken token)
+    internal static async Task<SqlProfile> ReadAsync(NpgsqlConnection connection, NpgsqlTransaction? transaction, CancellationToken token)
     {
         await using var command = connection.CreateCommand();
         command.Transaction = transaction;

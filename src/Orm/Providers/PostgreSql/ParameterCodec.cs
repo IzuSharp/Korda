@@ -21,7 +21,7 @@ internal sealed class PostgreSqlParameterEncoder(ProviderCodecCatalog codecs) : 
     {
         if (target.Parameters is not NpgsqlParameterCollection ||
             codecs.GetWrite<T>(type.Descriptor.Id) is not IProviderOutputCodec<T> codec) throw OrmSession.Incompatible();
-        codec.ValidateDirection(type,direction);
-        return codec.CreateOutput(target,type,direction,input,occurrence);
+        codec.ValidateDirection(type, direction);
+        return codec.CreateOutput(target, type, direction, input, occurrence);
     }
 }
