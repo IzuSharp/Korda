@@ -5,7 +5,8 @@
     <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../MapperA/MapperA.csproj;../MapperB/MapperB.csproj" />
+    <ProjectReference Include="../MapperA/MapperA.csproj" />
+    <ProjectReference Include="../MapperB/MapperB.csproj" />
     <ProjectReference Include="../../../../../src/Orm/Generation/Korda.Orm.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 </Project>
