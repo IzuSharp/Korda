@@ -1,0 +1,97 @@
+using static Korda.Orm.AdvancedTypes.Tests.Program;
+
+namespace Korda.Orm.AdvancedTypes.Tests;
+
+internal static class AdvancedCompilerMetadataTests
+{
+    internal static void JsonPaths()
+    {
+        var path = JsonPath.Property("items").Then(JsonPath.Index(0)).Then(JsonPath.Property("_a9"));
+        foreach (string name in new[] { "", "a.b", "*", "$", "é", "0bad", "a\0b" })
+            Reject("KORM-TYPE-006", () => JsonPath.Property(name));
+        Reject("KORM-TYPE-006", () => JsonPath.Index(-1));
+        var slot = Sql.Param("document", Sql.GetDataType<JsonText?>());
+        var document = Sql.Value(slot);
+        var runtime = Korda.Orm.Json.Value(document, path);
+        var portable = new AdvancedPortableMetadata(document.TypeDescriptor, "json.validated");
+        var portableParam = SqlSemanticBuilder.Parameter(slot.Id, portable.Type);
+        var portablePath = SqlSemanticBuilder.JsonPath([new JsonPathSegment.Property("items"), new JsonPathSegment.Index(0),
+            new JsonPathSegment.Property("_a9")]);
+        var result = SqlSemanticBuilder.JsonValue(portableParam, portable.Type, portablePath, portable.Type);
+        var actual = (JsonValueNode)runtime.Node;
+        Check(actual.ResultType == result.ResultType && actual.Path.Segments.SequenceEqual(result.Path.Segments));
+        Check(((ParameterNode)result.Document).Slot == slot.Id);
+        Check(result.ResultType.RuntimeClrType is null && actual.ResultType.RuntimeClrType == typeof(JsonText?));
+        Check(Korda.Orm.Json.Text(document, path).Node is JsonTextNode { ResultType: var t } && t == SqlTypes.NullableText.Descriptor);
+        Check(Korda.Orm.Json.Exists(document, path).Node is JsonExistsNode { Document: var node } && ReferenceEquals(node, document.Node));
+        Reject("KORM-TYPE-006", () => SqlSemanticBuilder.JsonText(portableParam, portable.Type, portablePath, portable.Type));
+        var binary = Sql.Value(JsonbText.Parse("null"), AdvancedTypeCatalog.Jsonb);
+        Check(Korda.Orm.Json.Value(binary, path).TypeDescriptor.Id == AdvancedTypeCatalog.Jsonb.Descriptor.Id);
+        Check(Korda.Orm.Json.Exists(binary, JsonPath.Root).Node is JsonExistsNode { Path.Segments.Length: 0 });
+
+        foreach (JsonText? value in new JsonText?[] { null, JsonText.Parse("{}"), JsonText.Parse("{\"n\":null}"), JsonText.Parse("{\"n\":\"null\"}") })
+        {
+            var captured = ParameterValues.Empty.With(slot, value).GetCaptured(slot);
+            Check(captured.Value?.ToString() == value?.ToString());
+        }
+    }
+
+    internal static void Descriptors()
+    {
+        int callbacks = 0;
+        var invoice = DomainType<long>.Create(Sql.Name("public", "invoice_id"), SqlTypes.Int64, _ => { callbacks++; return true; });
+        var customer = DomainType<long>.Create(Sql.Name("public", "customer_id"), SqlTypes.Int64, _ => { callbacks++; return true; });
+        var first = new AdvancedPortableMetadata(invoice.Type.Descriptor, "invoice.copy", "invoice.int64");
+        var second = new AdvancedPortableMetadata(customer.Type.Descriptor, "customer.copy", "customer.int64");
+        Check(first != second && callbacks == 0 && first.Type.RuntimeClrType is null);
+        Check(first.Restore<long>() == invoice.Type.Descriptor && first.Restore<long>().RuntimeClrType == typeof(long));
+        Reject("KORM-TYPE-001", () => first.Restore<int>());
+        var declaration = AdvancedTypeCatalog.Array(SqlTypes.NullableInt32);
+        var meta = new AdvancedPortableMetadata(declaration.Type.Descriptor, "array.owned", element: declaration.Element.Descriptor, rank: 1);
+        Check(meta.Element!.Nullability == SqlNullability.Nullable && meta.Element.RuntimeClrType is null && meta.Rank == 1);
+        Reject("KORM-TYPE-006", () => new AdvancedPortableMetadata(declaration.Type.Descriptor, "array", element: declaration.Element.Descriptor, rank: 2));
+        Reject("KORM-TYPE-001", () => new AdvancedPortableMetadata(declaration.Type.Descriptor, "array", element: SqlTypes.Int64.Descriptor, rank: 1));
+        var money = SqlTypes.Define<decimal>(SqlTypes.Decimal.Descriptor with { Facets = new(Precision: 5, Scale: 2) });
+        var moneyArray = AdvancedTypeCatalog.Array(money);
+        var prices = new AdvancedPortableMetadata(moneyArray.Type.Descriptor, "array.price", element: money.Descriptor, rank: 1);
+        var nullableMoney = SqlTypes.Nullable(money);
+        prices.ValidateElement(nullableMoney.Descriptor);
+        var actual = Sql.Array(moneyArray, Sql.Value(1.25m, money));
+        Check(Arrays.Element(actual, 1, nullableMoney).TypeDescriptor == nullableMoney.Descriptor);
+        Reject("KORM-TYPE-003", () => prices.ValidateElement(SqlTypes.NullableDecimal.Descriptor));
+        Reject("KORM-TYPE-003", () => Arrays.Element(actual, 1, SqlTypes.NullableDecimal));
+        Check(first.Type.Facets == invoice.Type.Descriptor.Facets && callbacks == 0);
+    }
+
+    internal static void ArrayAndRange()
+    {
+        var decl = AdvancedTypeCatalog.Array(SqlTypes.NullableInt32);
+        var slot = Sql.Param("array", decl.Type);
+        var array = Sql.Value(slot);
+        var item = Sql.Value((int?)3);
+        var member = Arrays.Contains(array, item);
+        Check(member.Node is ArrayContainsNode { Array: var a, Value: var v } && a == array.Node && v == item.Node);
+        var metadata = new AdvancedPortableMetadata(decl.Type.Descriptor, "array.owned", element: decl.Element.Descriptor, rank: 1);
+        var portableArray = SqlSemanticBuilder.Parameter(slot.Id, metadata.Type);
+        var membership = SqlSemanticBuilder.ArrayContains(portableArray, metadata.Type, item.Node, item.TypeDescriptor);
+        Check(((ParameterNode)membership.Array).Slot == slot.Id && membership.Value == item.Node);
+        var element = Arrays.Element(array, 1);
+        Check(element.Node is ArrayElementNode { Index: ParameterNode p } && element.TypeDescriptor == SqlTypes.NullableInt32.Descriptor &&
+            element.Captured.GetCaptured(new Param<int>(p.Slot, "index", SqlTypes.Int32)).Value == 1);
+        Check(Arrays.Contains(array, Sql.Value(3)).Node is ArrayContainsNode);
+        var names = AdvancedTypeCatalog.Array(SqlTypes.NullableText);
+        var words = Sql.Array(names, Sql.Value((string?)null, SqlTypes.NullableText));
+        Check(Arrays.Element(words, 1).TypeDescriptor == SqlTypes.NullableText.Descriptor);
+        Reject("KORM-TYPE-006", () => Arrays.Element(array, 0));
+        Reject("KORM-TYPE-006", () => Arrays.Element(array, 1, SqlTypes.NullableInt64));
+        Reject("KORM-TYPE-006", () => SqlSemanticBuilder.ArrayContains(portableArray, metadata.Type, Sql.Value(3L).Node, SqlTypes.Int64.Descriptor));
+        var range = AdvancedTypeCatalog.Int4Range.Value(SqlRange<int>.Empty);
+        var contains = Ranges.Contains(range, Sql.Value((int?)null));
+        Check(contains.Node is RangeContainsNode { Range: var r } && r == range.Node);
+        var rangeMeta = new AdvancedPortableMetadata(range.TypeDescriptor, "pg.range.copy", element: SqlTypes.Int32.Descriptor);
+        var portableRange = SqlSemanticBuilder.Parameter(new SlotId(100), rangeMeta.Type);
+        var same = SqlSemanticBuilder.RangeContains(portableRange, rangeMeta.Type, item.Node, item.TypeDescriptor);
+        Check(same.Value == item.Node);
+        Reject("KORM-TYPE-006", () => SqlSemanticBuilder.RangeContains(portableRange, rangeMeta.Type, Sql.Value(3L).Node, SqlTypes.Int64.Descriptor));
+    }
+}

@@ -76,6 +76,8 @@ internal static class ValueCases
         var customer = DomainType<long>.Create(Sql.Name("public", "customer_id"), SqlTypes.Int64, value => value > 0);
         Check(invoice.Type.Descriptor != customer.Type.Descriptor && invoice.StoreType == customer.StoreType);
         Check(invoice.Validate(1) == 1 && invoice.AsConversion("domain.invoice").ConvertFromStore(1) == 1);
+        var invalid = Reject("KORM-TYPE-003", () => invoice.AsConversion("domain.invoice").ConvertFromStore(-1));
+        Check(invalid.ExpressionPath == "domain.value");
         Reject("KORM-TYPE-003", () => invoice.Validate(0));
         var slot = Sql.Param("invoice", invoice.Type);
         var rejected = Reject("KORM-BIND-005", () => ParameterValues.Empty.With(slot, 0L));
@@ -129,6 +131,6 @@ internal static class ValueCases
         Check(invoked.ConvertToStore(null) == "0" && invoked.ConvertFromStore(null) == 0 && calls.SequenceEqual(["write", "read"]));
         var limited = SqlTypes.Define<string>(SqlTypes.Text.Descriptor with { Facets = new(Length: 1) });
         var tooLong = StaticConversion<string,int>.Create("int.text1", limited, SqlTypes.Int32, _ => "10", int.Parse);
-        Check(Reject("KORM-TYPE-005", () => tooLong.ConvertToStore(10)).InnerException is KordaOrmException { Code: "KORM-BIND-005" });
+        Reject("KORM-BIND-005", () => tooLong.ConvertToStore(10));
     }
 }

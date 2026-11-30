@@ -64,24 +64,26 @@ public sealed class StaticConversion<TStore, TUser>
     private TOut Convert<TIn, TOut>(TIn value, SqlType<TIn> source, SqlType<TOut> target,
         Func<TIn, TOut> converter)
     {
+        ParameterCapture.ValidateValue(source.Descriptor, value);
+        if (value is null)
+        {
+            if (NullPolicy == NullConversionPolicy.Propagate) return default!;
+            if (NullPolicy == NullConversionPolicy.Reject) throw Diagnostics.Required();
+        }
+
         TOut result;
         try
         {
-            ParameterCapture.ValidateValue(source.Descriptor, value);
-            if (value is null)
-            {
-                if (NullPolicy == NullConversionPolicy.Propagate) return default!;
-                if (NullPolicy == NullConversionPolicy.Reject) throw Diagnostics.Required();
-            }
             result = converter(value);
-            if (result is null && NullPolicy == NullConversionPolicy.Reject) throw Diagnostics.Required();
-            ParameterCapture.ValidateValue(target.Descriptor, result);
         }
-        catch (Exception error)
+        catch (Exception error) when (error is not KordaOrmException)
         {
             throw new KordaOrmException("KORM-TYPE-005", Id,
                 $"Conversion '{Id}' between '{source.Descriptor.Id.Value}' and '{target.Descriptor.Id.Value}' failed.", error);
         }
+
+        if (result is null && NullPolicy == NullConversionPolicy.Reject) throw Diagnostics.Required();
+        ParameterCapture.ValidateValue(target.Descriptor, result);
         return result;
     }
 }
