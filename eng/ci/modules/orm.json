@@ -80,6 +80,9 @@
   "orm-render": {
     "sources": ["src/Orm/Rendering/"],
     "tests": ["tests/Orm/Rendering/"],
+    "shared_tests": ["tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs"],
+    "run": ["python3", "tests/Orm/Rendering/verify.py"],
+    "resources": ["dotnet", "native"],
     "includes": ["orm-render-expansion"]
   },
   "orm-render-expansion": {

@@ -4,6 +4,9 @@ internal interface IDialectRules
 {
     DialectCapabilitySet DescribeCapabilities(SqlProfile profile);
     SqlNode Lower(SqlNode root, SqlProfile profile);
+    // Existing dialects retain their pure lowering entry. Traced implementations report a rule
+    // only when its checked transform actually applies to this invocation.
+    SqlNode Lower(SqlNode root, SqlProfile profile, Action<string> appliedRule) => Lower(root, profile);
     void Write(SqlNode node, ISqlWriter writer, int parentPrecedence);
 }
 
