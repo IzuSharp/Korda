@@ -9,6 +9,12 @@ using Microsoft.Data.Sqlite;
 internal sealed record Address(string? Name);
 
 [DbRow]
+internal sealed record RequiredName(string Name);
+
+[DbRow]
+internal sealed record WithOptionalName([property: DbNested(ResultMemberKind.OptionalRow)] NestedRow<RequiredName> Child);
+
+[DbRow]
 internal sealed record Parent(long Id,
     [property: DbNested(ResultMemberKind.OptionalRow)] NestedRow<Address> Address,
     [property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Numbers);
@@ -18,6 +24,9 @@ internal sealed record Document(JsonText? Payload);
 
 [DbRow]
 internal sealed record DocumentGroup([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Document> Values);
+
+[DbRow]
+internal sealed record BatchOfParents([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Parent> Parents);
 
 internal static class GeneratedReadChecks
 {
@@ -37,6 +46,7 @@ internal static class GeneratedReadChecks
             .From(parent).LeftJoin(address).On(parentId.Eq(pk)).OrderBy(parentId.Asc());
         var profile = ExpansionFixtureProfiles.For(DatabaseFamily.Sqlite) with { Rules = new Rules() };
         var template = SqlRenderer.Render(query, profile);
+        var batch = SqlRenderer.Render(Sql.Select(Sql.Project<BatchOfParents>(Nested.Collect(query).As("Parents"))), profile);
         var services = new MappingServices();
         var mapping = Mapping<Parent>.Get();
         var factory = mapping.Bind(template.Result, services);
@@ -47,6 +57,7 @@ internal static class GeneratedReadChecks
         var group = SqlRenderer.Render(Sql.Select(Sql.Project<DocumentGroup>(Nested.Collect(docs).As("Values"))), profile);
         var documentFactory = Mapping<DocumentGroup>.Get().Bind(group.Result, services);
         List<Parent> rows;
+        ImmutableArray<Parent> collected;
         ImmutableArray<Document> values;
         using (var connection = new SqliteConnection("Data Source=:memory:"))
         {
@@ -67,6 +78,32 @@ internal static class GeneratedReadChecks
             rows = queryCommand.QueryBuffered(default, factory);
             if (!services.ReadOrdinals.SequenceEqual([0,1,2,3,0,1,3]))
                 throw new Exception("Physical values must be read once in order, skipping an absent child.");
+            var nameField = address.Column("name", SqlTypes.Text);
+            var child = Nested.Optional(Sql.Project<RequiredName>(nameField.As("Name")), pk);
+            var joined = Sql.Select(Sql.Project<WithOptionalName>(child.As("Child")))
+                .From(parent).LeftJoin(address).On(parentId.Eq(pk));
+            WithOptionalName ReadJoined(bool absent)
+            {
+                var ordered = joined.OrderBy(absent ? parentId.Desc() : parentId.Asc()).LimitLiteral(1);
+                var rendered = SqlRenderer.Render(ordered, profile);
+                var reader = Mapping<WithOptionalName>.Get().Bind(rendered.Result, services);
+                var cmd = DapperAotExtensions.Command(connection, rendered.Sql, CommandType.Text, -1, CommandFactory.Simple);
+                return cmd.QuerySingle(default, reader);
+            }
+            services.ReadOrdinals.Clear();
+            if (ReadJoined(true).Child.HasValue || !services.ReadOrdinals.SequenceEqual([0]))
+                throw new Exception("An absent child must skip its required NULL field.");
+            services.ReadOrdinals.Clear();
+            try
+            {
+                ReadJoined(false);
+                throw new Exception("A present child must validate its required NULL field.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-MAP-003") { }
+            if (!services.ReadOrdinals.SequenceEqual([0,1]))
+                throw new Exception("A present child must read the discriminator and its required field.");
+            var batchCommand = DapperAotExtensions.Command(connection, batch.Sql, CommandType.Text, -1, CommandFactory.Simple);
+            collected = batchCommand.QuerySingle(default, Mapping<BatchOfParents>.Get().Bind(batch.Result, services)).Parents;
             var groupCommand = DapperAotExtensions.Command(connection, group.Sql, CommandType.Text, -1, CommandFactory.Simple);
             values = groupCommand.QuerySingle(default, documentFactory).Values;
 
@@ -88,6 +125,10 @@ internal static class GeneratedReadChecks
         if (rows is not [{ Id: 1, Address.HasValue: true }, { Id: 2, Address.HasValue: false }] ||
             rows[0].Address.Value.Name != null || !rows[0].Numbers.SequenceEqual([21,456,456]) || !rows[1].Numbers.IsEmpty)
             throw new Exception("Joined presence, collection order or owned values differed after reader disposal.");
+        if (collected is not [{ Id: 1, Address.HasValue: true }, { Id: 2, Address.HasValue: false }] ||
+            collected[0].Address.Value.Name != null || !collected[0].Numbers.SequenceEqual(rows[0].Numbers) ||
+            !collected[1].Numbers.IsEmpty)
+            throw new Exception("Recursive optional or collection cells lost shape, order or presence.");
         if (!values.Select(d => d.Payload?.ToString()).SequenceEqual(new[] { null, "null", "\"null\"", "{}", "{\"a\":null}" }))
             throw new Exception("SQL NULL, JSON null, JSON string or property presence changed after disposal.");
         if (!services.BindIds.Contains("nested.payload.utf8"))

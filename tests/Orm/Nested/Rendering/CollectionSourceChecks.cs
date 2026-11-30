@@ -11,6 +11,9 @@ internal sealed record IntGroup([property: DbNested(ResultMemberKind.Collection)
 [DbRow]
 internal sealed record RankGroup([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<long> Ranks);
 
+[DbRow]
+internal sealed record Counts([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<long?> Values);
+
 internal static class CollectionSourceChecks
 {
     internal static void Run()
@@ -52,6 +55,7 @@ internal static class CollectionSourceChecks
         }
 
         Check(ordered.LimitLiteral(2), true, 1, 1);
+        Check(ordered.Offset(Sql.Literal(1)).LimitLiteral(1), true, 1);
         Check(source.GroupBy(value).Having(Sql.Count().Gt(Sql.Literal(1L))).OrderBy(value.Asc()), true, 1);
         Check(source.Distinct().OrderBy(value.Asc()), true, 1, 3);
         var threes = source.AndWhere(value.Eq(Sql.Literal(3)));
@@ -63,6 +67,37 @@ internal static class CollectionSourceChecks
             throw new Exception("Unprojected DISTINCT ordering was accepted.");
         }
         catch (KordaOrmException error) when (error.Code == "KORM-NESTED-004" && error.Operation == "collection.order-not-projectable") { }
+
+        var cte = Sql.Cte("visible_children", Sql.Select(value.As("v"), owner.As("p")).From(children));
+        var named = cte.As("visible");
+        var v = named.Column("v", SqlTypes.Int32);
+        var shared = named.Column("p", SqlTypes.Int32);
+        Check(Sql.Select(v).From(named).Where(shared.Eq(parent)).OrderBy(v.Asc()).With(cte), true, 1, 1, 3);
+
+        var other = children.As("other");
+        var sameValue = other.Column("value", SqlTypes.Int32);
+        var count = Sql.Scalar(Sql.Select(Sql.Count()).From(other).Where(sameValue.Eq(value)));
+        var counts = Sql.Select(count.As("count")).From(children).Where(owner.Eq(parent)).OrderBy(value.Asc(), seq.Asc());
+        var counted = SqlRenderer.Render(Sql.Select(Sql.Project<Counts>(Nested.Collect(counts).As("Values")))
+            .From(parents).OrderBy(parent.Asc()), profile);
+        var countRows = DapperAotExtensions.Command(db, counted.Sql, CommandType.Text, -1, CommandFactory.Simple)
+            .QueryBuffered(default, Mapping<Counts>.Get().Bind(counted.Result, services));
+        if (countRows.Count != 2 || !countRows[0].Values.SequenceEqual([2L,2L,1L]) || !countRows[1].Values.IsEmpty)
+            throw new Exception("Scalar subquery lost its source or outer correlation.");
+
+        var slot = Sql.Param("threshold", SqlTypes.Int32);
+        var nested = ordered.AndWhere(value.Gt(slot));
+        Query<IntGroup> Group(NestedOptions options) =>
+            Sql.Select(Sql.Project<IntGroup>(Nested.Collect(nested, options).As("Items"))).From(parents).Where(parent.Gt(slot));
+        var bound = SqlRenderer.RenderAndBind(Group(new(256,10,6)), profile, ParameterValues.Empty.With(slot, 2));
+        var again = bound.Template.Bind(ParameterValues.Empty.With(slot, 7));
+        var restored = SqlTemplates.FromCompiled<IntGroup>(bound.Template.Id, bound.Template.Sql, bound.Template.Profile,
+            bound.Template.Parameters, bound.Template.ListParameters, bound.Template.Result, "0.4.0", bound.Template.AppliedRuleIds);
+        if (!bound.Template.Parameters.Select(p => p.Slot).SequenceEqual([slot.Id, slot.Id]) ||
+            bound.Values.GetCaptured(slot).Value != 2 || again.Values.GetCaptured(slot).Value != 7 ||
+            restored.Id != bound.Template.Id || restored.Result.Members.Single().Nested?.Budget != new NestedBudget(256,10,6) ||
+            SqlRenderer.Render(Group(new(256,9,6)), profile).Id == restored.Id)
+            throw new Exception("Nested budget, slot occurrence or value isolation changed at the template boundary.");
 
         var rank = Sql.RowNumber().Over(Sql.Window().OrderBy(value.Asc(), seq.Asc()));
         var ranks = Sql.Select(rank.As("r")).From(children).Where(owner.Eq(parent)).OrderBy(value.Asc(), seq.Asc());

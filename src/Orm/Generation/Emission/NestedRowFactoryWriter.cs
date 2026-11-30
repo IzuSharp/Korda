@@ -78,7 +78,7 @@ internal static class NestedRowFactoryWriter
         private static string Q(string value) => SchemaDeclarationWriter.Literal(value);
         private static string Bool(bool value) => value ? "true" : "false";
 
-        internal string EmitRow(RowPlan row)
+        internal string EmitRow(RowPlan row, bool positional = false)
         {
             string name = "BindRow" + serial++;
             var children = row.Members.Select(m => m.Nested == null ? null : EmitChild(m.Nested)).ToArray();
@@ -89,7 +89,12 @@ internal static class NestedRowFactoryWriter
             {
                 var m = row.Members[i];
                 string path = "path + " + Q("." + m.Alias);
-                Line($"        var m{i} = Find(members, {Q(m.Alias)}, ResultMemberKind.{m.Nested?.Kind ?? "Scalar"});");
+                if (positional)
+                {
+                    Line($"        var m{i} = members[{i}];");
+                    Line($"        if (m{i}.Kind != ResultMemberKind.Scalar) throw ShapeError();");
+                }
+                else Line($"        var m{i} = Find(members, {Q(m.Alias)}, ResultMemberKind.{m.Nested?.Kind ?? "Scalar"});");
                 if (m.Nested == null)
                 {
                     Line($"        if (m{i}.Width != 1) throw ShapeError();");
@@ -99,6 +104,12 @@ internal static class NestedRowFactoryWriter
                     Line($"        var read{i} = {children[i]}(state, m{i}, start + m{i}.FirstOrdinal, bind, {path});");
             }
             Line("        if (!bind) return null;");
+            if (positional)
+            {
+                Line("        return reader => " + Construct(row, i => $"read{i}!(reader)") + ";");
+                Line("    }");
+                return name;
+            }
             Line("        var order = new int[members.Length];");
             Line("        for (int i = 0; i < order.Length; i++) order[i] = members[i].Name switch");
             Line("        {");
@@ -129,7 +140,7 @@ internal static class NestedRowFactoryWriter
             string name = "BindChild" + serial++;
             bool collection = nested.Kind == "Collection", optional = nested.Kind == "OptionalRow";
             string element = nested.ElementType;
-            string? rowReader = !collection && nested.Row != null ? EmitRow(nested.Row) : null;
+            string? rowReader = !collection && nested.Row != null ? EmitRow(nested.Row, nested.Positional) : null;
             string? jsonReader = collection ? EmitJsonRow(nested) : null;
             string result = collection ? $"ImmutableArray<{element}>" : optional ? $"NestedRow<{element}>" : element;
             Line($"    private static Func<DbDataReader, {result}>? {name}(Binding state, ResultMember member, int start, bool bind, string path)");
@@ -196,19 +207,21 @@ internal static class NestedRowFactoryWriter
             Line($"    private static void Validate{name}(NestedShapeDescriptor shape, ProviderServices services)");
             Line("    {");
             Line($"        if (shape.JsonMembers.Length != {count} || shape.MappingId != {Q(plan.ElementIdentity)}) throw ShapeError();");
-            if (row != null) Line($"        var seen = new bool[{count}];");
+            if (row != null && !plan.Positional) Line($"        var seen = new bool[{count}];");
             Line("        for (int i = 0; i < shape.JsonMembers.Length; i++)");
             Line("        {");
             Line("            var cell = shape.JsonMembers[i];");
             Line("            if (cell.CellIndex != i) throw ShapeError();");
-            if (row != null) Line("            switch (cell.Name) {");
+            string selector = plan.Positional ? "cell.CellIndex" : "cell.Name";
+            string Case(int index) => plan.Positional ? index.ToString(System.Globalization.CultureInfo.InvariantCulture) : Q(row!.Members[index].Alias);
+            if (row != null) Line($"            switch ({selector}) {{");
             for (int i = 0; i < count; i++)
             {
                 var member = members?[i];
                 if (member != null)
                 {
-                    Line($"            case {Q(member.Alias)}:");
-                    Line($"                if (seen[{i}]) throw ShapeError(); seen[{i}] = true;");
+                    Line($"            case {Case(i)}:");
+                    if (!plan.Positional) Line($"                if (seen[{i}]) throw ShapeError(); seen[{i}] = true;");
                 }
                 string type = member?.TypeName ?? plan.ElementType;
                 string? conversion = member?.ConversionId;
@@ -242,12 +255,12 @@ internal static class NestedRowFactoryWriter
             Line("        foreach (var cell in ctx.Shape.JsonMembers)");
             Line("        {");
             Line("            if (!r.Read()) throw Payload(ctx);");
-            if (row != null) Line("            switch (cell.Name) {");
+            if (row != null) Line($"            switch ({selector}) {{");
             for (int i = 0; i < count; i++)
             {
                 var m = members?[i];
                 string type = m?.TypeName ?? plan.ElementType;
-                if (m != null) Line($"            case {Q(m.Alias)}:");
+                if (m != null) Line($"            case {Case(i)}:");
                 if (m?.Nested is { } child)
                 {
                     string context = $"child{i}";
