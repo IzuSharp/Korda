@@ -7,6 +7,17 @@ if [[ ${!#:-} == --list ]]; then list=true; set -- "${@:1:$#-1}"; fi
 run() {
     if $list; then printf '%q ' "$@"; printf '\n'; else "$@"; fi
 }
+if [[ ${1:-} == --mode && ${3:-} == --provider && $# == 4 ]]; then
+    case "$2" in
+        packaged|performance)
+            entry=Archive/check.py
+            if [[ $2 == performance ]]; then entry=Performance/check.py; fi
+            options=(--provider "$4")
+            if $list; then options+=(--list); fi
+            exec python3 "$entry" "${options[@]}"
+            ;;
+    esac
+fi
 case "$*" in
     "--mode contracts") run python3 compile.py contracts; exit ;;
     "--mode generator") run python3 compile.py generator; exit ;;
