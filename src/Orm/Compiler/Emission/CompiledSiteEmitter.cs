@@ -29,7 +29,8 @@ internal static class CompiledSiteEmitter
             variant.VariantIndex != 0 || !variant.SelectorPath.IsEmpty || !plan.ExplicitInputs.IsEmpty ||
             !plan.RuntimeValidations.IsEmpty || plan.CaptureReplayPlan is not { ExplicitInputs.IsEmpty: true, ListShapes.IsEmpty: true } replay ||
             plan.BindingBoundaries is not [{ Kind: BindingBoundaryKind.TerminalInternalBind, RequiresValidationMarker: false } boundary] ||
-            !ScalarTerminal.TryResolve(call, compilation, out var terminal) || boundary.Operation.BindingId != terminal.OperationId)
+            !ScalarTerminal.TryResolve(call, compilation, out var terminal) || !terminal.HasIntegerRow ||
+            boundary.Operation.BindingId != terminal.OperationId)
             return false;
 
         if (call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation select ||

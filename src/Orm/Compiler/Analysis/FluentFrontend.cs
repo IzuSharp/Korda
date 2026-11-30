@@ -84,6 +84,8 @@ internal static class FluentFrontend
             select.Arguments[0].Value is not IInvocationOperation field)
             return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");
 
+        if (!scalarTerminal.HasIntegerRow)
+            return Reject(site, terminal, "ORMPC012", "This terminal has no proved scalar result recipe.");
         if (projection.ReplayRecipeId is null)
             return Reject(site, select, "ORMPC012", "The catalogue is missing a projection replay recipe.");
 

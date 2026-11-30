@@ -30,6 +30,8 @@ internal static class CardinalityCases
                 Task<long> SingleOrAsync(OrmSession s, int n) => Sql.Select(Sql.Value(n).Add(1)).SingleOrDefaultAsync(s);
                 Task<int> BoundAsync(BoundCommand<int> cmd, OrmSession s) => cmd.SingleAsync(s);
                 int Owned(BoundCommand<int> cmd, OrmSession session) => cmd.SingleOrDefault(session);
+                string UnknownSource(Query<string> opaque, OrmSession s) => opaque.First(s);
+                Task<string> UnsupportedRow(OrmSession s) => Sql.Select(Sql.Value("text")).FirstAsync(s);
             }
             """;
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -39,8 +41,10 @@ internal static class CardinalityCases
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
         var names = new[] { "FirstOrDefault", "Single", "SingleOrDefault" };
-        if (sites.Length != 9 || sites.Skip(7).Any(s => s is not { Plan: null, Diagnostic.Code: "ORMPC002" }))
+        if (sites.Length != 11 || sites.Skip(7).Take(2).Any(s => s is not { Plan: null, Diagnostic.Code: "ORMPC002" }))
             throw new InvalidOperationException("An independently bound command was admitted as a query terminal.");
+        if (sites[9].Diagnostic?.Code != "ORMPC003" || sites[10].Diagnostic?.Code != "ORMPC012")
+            throw new InvalidOperationException("The original source ownership or missing row recipe was misclassified.");
         foreach (var (site, name) in sites.Take(3).Zip(names))
         {
             var plan = site.Plan ?? throw new InvalidOperationException(site.Diagnostic?.Message);

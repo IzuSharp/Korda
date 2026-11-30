@@ -8,6 +8,8 @@ namespace Korda.Orm.Compiler.Analysis;
 // and row mapping use T in both cases. Keep these identities separate through emit.
 internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, bool IsAsync)
 {
+    internal bool HasIntegerRow => RowType.SpecialType is SpecialType.System_Int32 or SpecialType.System_Int64;
+
     internal static bool TryResolve(IInvocationOperation call, Microsoft.CodeAnalysis.Compilation compilation,
         [NotNullWhen(true)] out ScalarTerminal? terminal)
     {
@@ -16,7 +18,7 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
         if (method.ContainingAssembly.Name != "Korda.Orm.Execution" ||
             !SymbolEqualityComparer.Default.Equals(method.ContainingType,
                 method.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.Execution.QueryExecutionExtensions")) ||
-            method.TypeArguments is not [var row] || row.SpecialType is not (SpecialType.System_Int32 or SpecialType.System_Int64))
+            method.TypeArguments is not [var row])
             return false;
         string? operation = method.Name switch
         {
