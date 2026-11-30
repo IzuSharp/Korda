@@ -14,6 +14,12 @@ internal static class AdvancedTypeValidator
         if (name.Segments.Length < 2) throw Invalid("qualified name", "name");
     }
 
+    internal static void Element(SqlTypeDescriptor declared, SqlTypeDescriptor operand)
+    {
+        if (declared.Id != operand.Id) throw Outside("Arrays.ElementType");
+        SqlSemanticBuilder.RequireMatch(declared, operand, "Arrays.ElementType", allowNullablePair: true);
+    }
+
     internal static void Exact<T>(SqlType<T> type, T value, string path)
     {
         try { ParameterCapture.ValidateValue(type.Descriptor, value); }
