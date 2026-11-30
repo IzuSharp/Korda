@@ -12,10 +12,10 @@ internal static partial class Program
             {
                 await using var add = conn.CreateCommand();
                 add.Transaction = tx;
-                add.CommandText = "INSERT INTO parent_key VALUES(1,6)";
+                add.CommandText = "INSERT INTO users VALUES(6,'Iris',20,1,NULL)";
                 await add.ExecuteNonQueryAsync();
                 await tx.SaveAsync("nested");
-                add.CommandText = "DELETE FROM parent_key";
+                add.CommandText = "DELETE FROM users WHERE id=6";
                 await add.ExecuteNonQueryAsync();
                 await tx.RollbackAsync("nested");
                 await tx.ReleaseAsync("nested");
@@ -29,7 +29,10 @@ internal static partial class Program
         try { await cmd.ExecuteNonQueryAsync(timeout.Token); throw new Exception("Expected cancellation"); }
         catch (OperationCanceledException) when (timeout.IsCancellationRequested) { }
         Check(timer.Elapsed < TimeSpan.FromSeconds(5));
-        cmd.CommandText = "SELECT count(*) FROM parent_key";
-        Check((long)(await cmd.ExecuteScalarAsync())! == 0);
+        cmd.CommandTimeout = 1;
+        try { await cmd.ExecuteNonQueryAsync(); throw new Exception("A one-second timeout did not expire"); }
+        catch (NpgsqlException e) when (e.InnerException is TimeoutException) { }
+        cmd.CommandText = "SELECT array_agg(id ORDER BY id)::text FROM users";
+        Check((string)(await cmd.ExecuteScalarAsync())! == "{1,2,3,4,5}");
     }
 }

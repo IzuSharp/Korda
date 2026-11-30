@@ -49,6 +49,26 @@ internal static partial class Program
         await RoundTrip(conn, services, SqlTypes.DayToSecond, TimeSpan.FromTicks(-TimeSpan.TicksPerDay - 123450));
         await RoundTrip(conn, services, AdvancedTypeCatalog.Json, JsonText.Parse("null"), (a, b) => a.ToString() == b.ToString());
         await RoundTrip(conn, services, AdvancedTypeCatalog.Jsonb, JsonbText.Parse("[42]"), (a, b) => a.ToString() == b.ToString());
+        await RoundTrip(conn, services, Sql.GetDataType<JsonText?>(), null);
+        await RoundTrip(conn, services, AdvancedTypeCatalog.Json, JsonText.Parse("\"null\""), (a,b) => a.ToString()==b.ToString());
+        var longArray = AdvancedTypeCatalog.Array(SqlTypes.Int64);
+        await RoundTrip(conn, services, longArray.Type, SqlArray<long>.Create(longArray.Element, []), (a,b) => b.Count==0);
+        var strings = AdvancedTypeCatalog.Array(SqlTypes.NullableText);
+        await RoundTrip(conn, services, strings.Type, SqlArray<string?>.Create(strings.Element, ["one",null]), (a,b) => b.Count==2 && b[0]=="one" && b[1]==null);
+        await using (var query = conn.CreateCommand())
+        {
+            query.CommandText = "SELECT '[0:2]={11,22,33}'::integer[]";
+            await using var data = await query.ExecuteReaderAsync();
+            Check(await data.ReadAsync());
+            var type = AdvancedTypeCatalog.Array(SqlTypes.Int32).Type;
+            var sequence = services.BindReader<SqlArray<int>>(type.Descriptor)(data,0);
+            Check(sequence.Count==3 && sequence[0]==11 && sequence[2]==33);
+        }
+        var halfOpen = SqlRange<int>.Create(RangeBound<int>.Finite(1,true), RangeBound<int>.Finite(4,true), Comparer<int>.Default);
+        await RoundTrip(conn, services, AdvancedTypeCatalog.Int4Range.Type, halfOpen, (a,b) =>
+            b.Lower.IsInclusive && b.Lower.Value==1 && !b.Upper.IsInclusive && b.Upper.Value==5);
+        var unbounded = SqlRange<long>.Create(RangeBound<long>.Infinite,RangeBound<long>.Infinite,Comparer<long>.Default);
+        await RoundTrip(conn, services, AdvancedTypeCatalog.Int8Range.Type, unbounded, (a,b) => b.Lower.IsInfinite && b.Upper.IsInfinite);
         var array = AdvancedTypeCatalog.Array(SqlTypes.NullableInt32);
         await RoundTrip(conn, services, array.Type, SqlArray<int?>.Create(array.Element, [1, null, 5]),
             (a, b) => a.Count == b.Count && b[0] == 1 && b[1] == null && b[2] == 5);
