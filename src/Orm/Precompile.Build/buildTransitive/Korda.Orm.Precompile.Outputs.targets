@@ -1,0 +1,17 @@
+<Project>
+  <UsingTask TaskName="Korda.Orm.Precompile.Build.ApplyCompileOutputs" AssemblyFile="$(_KordaOrmBuildTask)" />
+  <UsingTask TaskName="Korda.Orm.Precompile.Build.RetainedOutputInventory" AssemblyFile="$(_KordaOrmBuildTask)" />
+  <Target Name="KordaOrmTrackRetainedOutputs" BeforeTargets="_CleanGetCurrentAndPriorFileWrites"
+          DependsOnTargets="KordaOrmAcquireBuildLease"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <RetainedOutputInventory ProjectFile="$(MSBuildProjectFullPath)" IntermediateRoot="$(IntermediateOutputPath)"
+                             InvocationId="$(_KordaOrmInvocationId)">
+      <Output TaskParameter="RetainedFileWrites" ItemName="FileWrites" />
+    </RetainedOutputInventory>
+  </Target>
+  <Target Name="KordaOrmCleanGenerations" BeforeTargets="CoreClean" DependsOnTargets="KordaOrmAcquireBuildLease"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <RetainedOutputInventory ProjectFile="$(MSBuildProjectFullPath)" IntermediateRoot="$(IntermediateOutputPath)"
+                             InvocationId="$(_KordaOrmInvocationId)" Clean="true" />
+  </Target>
+</Project>
