@@ -1,0 +1,66 @@
+using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
+
+internal static class ScalarBindingCases
+{
+    private sealed record Case(string Call, string? Operation, string? Replay, params ArgumentRole[] Roles);
+
+    internal static void Verify(CSharpCompilation compilation, MethodBindingCatalog catalog)
+    {
+        const string captured = "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured";
+        const string literal = "Korda.Orm.Sql.Literal";
+        const ArgumentRole constant = ArgumentRole.StructuralConstant, value = ArgumentRole.RuntimeValue;
+        const ArgumentRole child = ArgumentRole.SqlChild;
+        Case[] cases = [
+            new("Sql.Zero()", "atom.a02.zero", "Korda.Orm.Sql.Zero"),
+            new("Sql.Two()", "atom.a02.two", "Korda.Orm.Sql.Two"),
+            new("Sql.Literal(-3)", "atom.a02.literal", literal, constant),
+            new("Sql.Literal<int>(-3)", "atom.a02.literal", literal, constant),
+            new("Sql.Literal(type: SqlTypes.Int32, value: -3)", "atom.a02.literal", literal, ArgumentRole.SqlTypeReference, constant),
+            new("Sql.Value(i)", "atom.a02.value", captured, value),
+            new("Sql.Value<int>(i)", "atom.a02.value", captured, value),
+            new("Sql.BitAnd(f, f)", "scalar.bitAnd", "Korda.Orm.Sql.BitAnd", child, child),
+            new("Sql.BitOr(right: f, left: f)", "scalar.bitOr", "Korda.Orm.Sql.BitOr", child, child),
+            new("Sql.BitXor(f, f)", "scalar.bitXor", "Korda.Orm.Sql.BitXor", child, child),
+            new("Sql.BitNot(f)", "scalar.bitNot", "Korda.Orm.Sql.BitNot", child),
+            new("Sql.BitAnd(i, f)", null, null),
+            new("Sql.BitXor(f, i)", null, null),
+            new("Sql.BitNotNullable((int?)i)", null, null),
+            new("f.Add(f)", "arithmetic.add", "Korda.Orm.NumericFields.Add", child, child),
+            new("NumericFields.Add(right: i, left: f)", "arithmetic.add", "Korda.Orm.NumericFields.Add", value, child),
+            new("f.Subtract(i)", "arithmetic.subtract", "Korda.Orm.NumericFields.Subtract", child, value),
+            new("NumericFields.Subtract(f, f)", "arithmetic.subtract", "Korda.Orm.NumericFields.Subtract", child, child),
+            new("f.Multiply(f)", "arithmetic.multiply", "Korda.Orm.NumericFields.Multiply", child, child),
+            new("NumericFields.Multiply(f, i)", "arithmetic.multiply", "Korda.Orm.NumericFields.Multiply", child, value),
+            new("f.Add(p)", null, null),
+            new("f.Subtract((int?)i)", null, null),
+            new("Sql.Literal((long)i)", null, null),
+            new("Sql.Literal(i, f)", null, null),
+            new("Sql.Value(p)", null, null),
+            new("Sql.Value(SqlTypes.Int32)", null, null),
+        ];
+        var methods = cases.Select((c, index) => $"object Case{index}(int i, Field<int> f, Param<int> p) => {c.Call};");
+        var tree = CSharpSyntaxTree.ParseText("using Korda.Orm; class Scalars {\n" + string.Join("\n", methods) + "\n}");
+        var input = compilation.AddSyntaxTrees(tree);
+        var errors = input.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
+        if (errors.Length > 0) throw new Exception(string.Join("\n", errors.AsEnumerable()));
+        var model = input.GetSemanticModel(tree);
+        var declarations = tree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>();
+        foreach (var (sample, method) in cases.Zip(declarations))
+        {
+            var call = (IInvocationOperation)model.GetOperation(method.ExpressionBody!.Expression)!;
+            var row = catalog.Bindings.SingleOrDefault(b => catalog.Matches(call.TargetMethod, b));
+            if (row?.OperationId != sample.Operation || row?.ReplayRecipeId != sample.Replay)
+                throw new Exception($"Wrong binding for {sample.Call}: {row?.OperationId} / {row?.ReplayRecipeId}");
+            if (row is null) continue;
+            var roles = call.Arguments.Select(a => row.ParameterRoles[a.Parameter!.Ordinal]);
+            if (!roles.Select(r => r.Role).SequenceEqual(sample.Roles) ||
+                roles.Any(r => r.Role == constant && r.StaticDomain?.Value != "literal.int32"))
+                throw new Exception($"Wrong operand roles in C# evaluation order for {sample.Call}");
+        }
+    }
+}
