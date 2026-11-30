@@ -202,6 +202,7 @@
   "orm-rawsql": {
     "sources": ["src/Orm/Execution/Raw/", "src/Orm/Execution/Raw/RawExecutionExtensions.cs", "src/Orm/Execution/Raw/RawParameters.cs", "src/Orm/Execution/Raw/RawParameterBuilder.cs", "src/Orm/Execution/Raw/RawParameterBindings.cs", "src/Orm/Execution/Raw/RawBindingAttributes.cs"],
     "tests": ["tests/Orm/RawSql/"],
+    "checks": ["orm.rawsql.contracts", "orm.rawsql.generator", "orm.rawsql.sqlite.native"],
     "depends": ["orm-execution-core", "orm-multiresult", "orm-types"]
   },
   "orm-generator": {
@@ -420,6 +421,7 @@
     "shared_tests": ["tests/Orm/Batch/Native/Postgres/ProviderSession.cs", "tests/Orm/MultipleResults/ProviderCases.cs", "tests/Orm/MultipleResults/ProcedureOutputCases.cs"]
   },
   "orm-rawsql-native-postgres": {
+    "checks": ["orm.rawsql.postgres.native"],
     "tests": ["tests/Orm/RawSql/Native/Postgres/"],
     "depends": ["orm-rawsql", "orm-postgres-driver", "orm-postgres-dialect"]
   },
@@ -440,6 +442,7 @@
     "shared_tests": ["tests/Orm/Batch/Native/Sqlite/ProviderSession.cs", "tests/Orm/MultipleResults/ProviderCases.cs"]
   },
   "orm-rawsql-native-sqlite": {
+    "checks": ["orm.rawsql.sqlite.native"],
     "tests": ["tests/Orm/RawSql/Native/Sqlite/"],
     "depends": ["orm-rawsql", "orm-sqlite-driver", "orm-sqlite-dialect"]
   },
@@ -460,7 +463,8 @@
     "shared_tests": ["tests/Orm/Batch/Native/MySql/ProviderSession.cs", "tests/Orm/MultipleResults/ProviderCases.cs", "tests/Orm/MultipleResults/ProcedureOutputCases.cs"]
   },
   "orm-rawsql-native-mysql": {
-    "tests": ["tests/Orm/RawSql/Native/MySql/"],
+    "checks": ["orm.rawsql.mysql.native"],
+    "tests": ["tests/Orm/RawSql/Native/MySql/", "tests/Orm/RawSql/Native/MySqlFamily/"],
     "depends": ["orm-rawsql", "orm-mysql-driver", "orm-mysql-dialect"]
   },
   "orm-integration-mysql": {
@@ -480,7 +484,9 @@
     "shared_tests": ["tests/Orm/Batch/Native/MariaDb/ProviderSession.cs", "tests/Orm/MultipleResults/ProviderCases.cs", "tests/Orm/MultipleResults/ProcedureOutputCases.cs"]
   },
   "orm-rawsql-native-mariadb": {
+    "checks": ["orm.rawsql.mariadb.native"],
     "tests": ["tests/Orm/RawSql/Native/MariaDb/"],
+    "shared_tests": ["tests/Orm/RawSql/Native/MySqlFamily/NetworkChecks.cs"],
     "depends": ["orm-rawsql", "orm-mysql-driver", "orm-mariadb-dialect"]
   },
   "orm-integration-mariadb": {
@@ -492,13 +498,26 @@
   },
   "orm-rawsql-contract-tests": {
     "tests": ["tests/Orm/RawSql/Contracts/"],
+    "checks": ["orm.rawsql.contracts"],
     "depends": ["orm-rawsql"]
+  },
+  "orm-rawsql-archive-cli": {
+    "tests": ["tests/Orm/RawSql/Archive/"],
+    "shared_tests": ["tests/Orm/RawSql/check.sh"],
+    "run": ["python3", "tests/Orm/RawSql/Archive/check_cli.py", "packaged"]
+  },
+  "orm-rawsql-performance-cli": {
+    "tests": ["tests/Orm/RawSql/Performance/"],
+    "shared_tests": ["tests/Orm/RawSql/check.sh", "tests/Orm/RawSql/Archive/check_cli.py"],
+    "run": ["python3", "tests/Orm/RawSql/Archive/check_cli.py", "performance"]
   },
   "orm-rawsql-generator-tests": {
     "tests": ["tests/Orm/RawSql/Generator/"],
+    "checks": ["orm.rawsql.generator"],
     "depends": ["orm-rawsql", "orm-generator"]
   },
   "orm-rawsql-emitter-consumers": {
+    "checks": ["orm.rawsql.contracts", "orm.rawsql.generator", "orm.rawsql.sqlite.native"],
     "depends": ["orm-generator", "orm-rawsql"]
   },
   "orm-precompile-verify": {
