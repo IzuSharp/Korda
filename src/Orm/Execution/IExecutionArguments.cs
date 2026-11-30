@@ -51,12 +51,12 @@ internal abstract class ExecutionArguments<TArgs>(TArgs values) : IExecutionArgu
         if (!OutputSlots.IsEmpty)
             factory = new OutputFactory(factory, this, context.Services, context.Outputs);
         return DapperAotExtensions.Command(context.Connection, context.Transaction, context.Sql, context.CommandType,
-            context.TimeoutSeconds, factory);
+            context.TimeoutSeconds, DeclaredNonQueryFactory<TArgs>.For(factory, context.RequiresZeroRowsets));
     }
 
-    public int ExecuteOriginal(in SingleExecutionContext context) => NonQueryExecution.Execute(Original(context), Values, context.RequiresZeroRowsets);
+    public int ExecuteOriginal(in SingleExecutionContext context) => Original(context).Execute(Values);
     public Task<int> ExecuteOriginalAsync(SingleExecutionContext context, CancellationToken cancellationToken)
-        => NonQueryExecution.ExecuteAsync(Original(context), Values, context.RequiresZeroRowsets, cancellationToken);
+        => Original(context).ExecuteAsync(Values, cancellationToken);
 
     private sealed class OutputFactory(CommandFactory<TArgs> inner, IExecutionArguments capture, ProviderServices services,
         PendingOutputValues pending) : CommandFactory<TArgs>

@@ -7,14 +7,14 @@ using Microsoft.Data.Sqlite;
 
 internal sealed class TestServices : ProviderServices
 {
-    internal RenderProfiles.Rules Rules { get; } = new() { Rewrite = static node => node };
+    internal int Lowerings { get; private set; }
     public override SqlProfile Profile { get; }
     public override ProviderCapabilities Capabilities => new(true, true, true);
     public override ParameterEncoder Parameters { get; } = new Encoder();
     public override CommandFactory<BoundArguments> Commands { get; }
     public TestServices()
     {
-        Profile = RenderProfiles.For(DatabaseFamily.Sqlite, Rules);
+        Profile = RenderProfiles.Sqlite(() => Lowerings++);
         Commands = new LayoutCommandFactory(Parameters, this);
     }
 

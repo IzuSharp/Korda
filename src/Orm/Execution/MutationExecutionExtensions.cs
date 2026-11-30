@@ -82,7 +82,7 @@ public static class MutationExecutionExtensions
     public static int Execute(this BoundMutation command, OrmSession session)
     {
         var state = Prepare(command, session, default);
-        try { return NonQueryExecution.Execute(state.Command, state.Arguments, command.Template.RequiresZeroRowsets); }
+        try { return state.Command.Execute(state.Arguments); }
         finally { session.Release(); }
     }
 
@@ -90,8 +90,8 @@ public static class MutationExecutionExtensions
     public static Task<int> ExecuteAsync(this BoundMutation command, OrmSession session, CancellationToken cancellationToken = default)
     {
         var state = Prepare(command, session, cancellationToken);
-        return Completion.Await(session, (state, command.Template.RequiresZeroRowsets), cancellationToken,
-            static (s, token) => NonQueryExecution.ExecuteAsync(s.state.Command, s.state.Arguments, s.RequiresZeroRowsets, token));
+        return Completion.Await(session, state, cancellationToken,
+            static (s, token) => s.Command.ExecuteAsync(s.Arguments, token));
     }
 
     private static (Command<BoundArguments> Command, BoundArguments Arguments) Prepare(BoundMutation command,
@@ -106,40 +106,10 @@ public static class MutationExecutionExtensions
         var args = new BoundArguments(template.Id, template.Parameters, command.Values);
         BoundPreflight.Validate(args, session);
         var original = DapperAotExtensions.Command(session.Connection, session.Transaction, template.Sql, CommandType.Text,
-            session.Options.TimeoutSeconds ?? -1, session.Services.Commands);
+            session.Options.TimeoutSeconds ?? -1, DeclaredNonQueryFactory<BoundArguments>.For(session.Services.Commands, template.RequiresZeroRowsets));
         session.Enter();
         if (command.TryConsume()) return (original, args);
         session.Release();
         throw OrmSession.Consumed();
-    }
-}
-
-internal static class NonQueryExecution
-{
-    // A declared DML fragment promises zero rowsets. ExecuteNonQuery hides a RETURNING rowset,
-    // so use the original runtime's command-owning reader for that distinct contract.
-    internal static int Execute<TArgs>(Command<TArgs> command, TArgs args, bool requiresZeroRowsets)
-    {
-        if (!requiresZeroRowsets) return command.Execute(args);
-        using var reader = command.ExecuteReader(args);
-        do { CheckWidth(reader.FieldCount); } while (reader.NextResult());
-        return reader.RecordsAffected;
-    }
-
-    internal static Task<int> ExecuteAsync<TArgs>(Command<TArgs> command, TArgs args,
-        bool requiresZeroRowsets, CancellationToken token)
-        => requiresZeroRowsets ? ReadStatuses(command, args, token) : command.ExecuteAsync(args, token);
-
-    private static async Task<int> ReadStatuses<TArgs>(Command<TArgs> command, TArgs args, CancellationToken token)
-    {
-        await using var reader = await command.ExecuteReaderAsync(args, cancellationToken: token).ConfigureAwait(false);
-        do { CheckWidth(reader.FieldCount); } while (await reader.NextResultAsync(token).ConfigureAwait(false));
-        return reader.RecordsAffected;
-    }
-
-    private static void CheckWidth(int width)
-    {
-        if (width > 0) throw new KordaOrmException("KORM-GRID-EXTRA", "Execute",
-            "A nonreturning SQL command produced a result set.");
     }
 }

@@ -48,6 +48,14 @@ internal static partial class Program
             => pending.Stage(slot, 37L);
     }
 
+    private sealed class ObservedFactory : Dapper.CommandFactory<int>
+    {
+        internal int Affected;
+        public override bool RequirePostProcess => true;
+        public override void PostProcess(in Dapper.UnifiedCommand command, int args, int rowCount)
+            => Affected = rowCount;
+    }
+
     private sealed class ThrowingEncoder(Exception failure) : ParameterEncoder
     {
         public override DbParameter Create<T>(in ParameterTarget target, SqlType<T> type, T value, ParameterOccurrence occurrence)
@@ -76,6 +84,11 @@ internal static partial class Program
             _ = entry.Execute(session);
             Require(connection.LastTimeout == timeout, "An explicit command timeout was lost.");
         }
+
+        var observed = new ObservedFactory();
+        var checkedCommand = Dapper.DapperAotExtensions.Command(connection, "insert into fixture values(4), (5)",
+            CommandType.Text, -1, DeclaredNonQueryFactory<int>.For(observed, true));
+        Require(checkedCommand.Execute(0) == 2 && observed.Affected == 2, "The checked command dropped provider post-processing.");
 
         var op = new InvalidDataException("binding failed");
         var cleanupFault = new ApplicationException("dispose failed");

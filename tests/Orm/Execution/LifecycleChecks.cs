@@ -31,12 +31,12 @@ internal static partial class Program
         Require(literal.First(session) == 13L && await literal.SingleAsync(session) == 13L,
             "Fluent cardinality did not execute the rendered projection.");
         var loose = Sql.Select(Sql.Value(Sql.Param("missing", SqlTypes.Int64)).As("Value1"));
-        int renders = services.Rules.Lowerings;
+        int renders = services.Lowerings;
         try { _ = loose.FirstAsync(session, new CancellationToken(true)); throw new InvalidDataException("Expected pre-cancel."); }
         catch (OperationCanceledException) { }
         var lazy = loose.StreamAsync(session);
         await lazy.GetAsyncEnumerator().DisposeAsync();
-        Require(services.Rules.Lowerings == renders, "Pre-cancel or stream construction rendered the query.");
+        Require(services.Lowerings == renders, "Pre-cancel or stream construction rendered the query.");
         Code("KORM-BIND-001", () => loose.ToList(session));
         var shape = ResultShape.Flat([new(0, "value", SqlTypes.Int64.Descriptor)]);
         var rows = SqlTemplates.Declare<long>("select 5 as value union all select 6", services.Profile, [], shape);

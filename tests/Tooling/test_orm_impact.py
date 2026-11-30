@@ -572,7 +572,7 @@ class OrmImpactTests(unittest.TestCase):
     def test_shared_command_entries_belong_to_execution_core(self):
         paths = ["src/Orm/Execution/" + name + ".cs" for name in
                  ("ExecutionCommand", "ExecutionCommandExtensions", "ParameterTarget", "IExecutionArguments",
-                  "IExecutionReaderLease", "DeclaredExecutionResult", "PendingOutputValues",
+                  "IExecutionReaderLease", "DeclaredExecutionResult", "DeclaredNonQueryFactory", "PendingOutputValues",
                   "OutputValue", "SingleExecutionContext", "ParameterNameRules", "ProviderExecutionCapabilities")]
         plan = self.plan(*paths)
         self.assertEqual(set(plan["reasons"]["orm-execution-core"]), set(paths))

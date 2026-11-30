@@ -26,4 +26,3 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("Korda.Orm.AdvancedTypes.Tests")]
 [assembly: InternalsVisibleTo("Korda.Orm.Nested.Tests")]
 [assembly: InternalsVisibleTo("Korda.Orm.Rendering.Tests")]
-[assembly: InternalsVisibleTo("Korda.Orm.Execution.Tests")]

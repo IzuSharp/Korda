@@ -30,7 +30,7 @@ public sealed class CompiledCommand<TArgs> where TArgs : struct
         factory.Validate(args);
         session.Services.ValidateConnection(session.Connection, session.Transaction);
         var command = DapperAotExtensions.Command(session.Connection, session.Transaction, template.Sql, CommandType.Text,
-            session.Options.TimeoutSeconds ?? -1, factory);
+            session.Options.TimeoutSeconds ?? -1, DeclaredNonQueryFactory<TArgs>.For(factory, template.RequiresZeroRowsets));
         session.Enter();
         return command;
     }
@@ -39,7 +39,7 @@ public sealed class CompiledCommand<TArgs> where TArgs : struct
     public int Execute(OrmSession session, in TArgs args)
     {
         var command = Prepare(session, args, default);
-        try { return NonQueryExecution.Execute(command, args, template.RequiresZeroRowsets); }
+        try { return command.Execute(args); }
         finally { session.Release(); }
     }
 
@@ -47,8 +47,8 @@ public sealed class CompiledCommand<TArgs> where TArgs : struct
     public Task<int> ExecuteAsync(OrmSession session, TArgs args, CancellationToken cancellationToken = default)
     {
         var command = Prepare(session, args, cancellationToken);
-        return Completion.Await(session, (command, args, template.RequiresZeroRowsets), cancellationToken,
-            static (state, token) => NonQueryExecution.ExecuteAsync(state.command, state.args, state.RequiresZeroRowsets, token));
+        return Completion.Await(session, (command, args), cancellationToken,
+            static (state, token) => state.command.ExecuteAsync(state.args, token));
     }
 
     /// <summary>Creates a fresh, single-use entry after validating the frozen arguments.</summary>
