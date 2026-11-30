@@ -23,7 +23,7 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
     public void Visit(SqlNode node, int parentPrecedence)
     {
         var previous = scope;
-        scope = ScopeFrame.Enter(node, previous);
+        scope = ScopeFrame.Enter(node, previous, profile);
         try { profile.Rules!.Write(node, this, parentPrecedence); }
         finally { scope = previous; }
     }
