@@ -600,7 +600,7 @@ class OrmImpactTests(unittest.TestCase):
         self.assertNotIn("orm-language-expansion-tests", plan["modules"])
         self.no_legacy(plan)
         shared = self.plan("tests/Orm/Rendering/RenderProfiles.cs")
-        self.assertEqual(set(shared["modules"]), {"orm-render", "orm-execution-core", "orm-generator"})
+        self.assertEqual(set(shared["modules"]), {"orm-render", "orm-execution-core", "orm-generator", "orm-language-expansion-tests"})
         self.assertFalse(shared["module_packages"])
         fixture = self.plan("tests/Orm/Execution/LifecycleChecks.cs")
         self.assertEqual(fixture["modules"], ["orm-execution-core"])
