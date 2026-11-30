@@ -21,7 +21,8 @@ internal static class ParameterFactoryEmitter
         {
             var token = layout.OccurrenceTokenMap[occurrence.Ordinal];
             if (occurrence.Type != SqlTypes.Int32.Descriptor || token.SourceKind != TokenSourceKind.CaptureSlot ||
-                (uint)token.SourceId >= (uint)captureCount || token.ResultTokenOrdinal != 0 || token.ElementIndex != -1 || occurrence.ElementIndex != -1)
+                (uint)token.SourceId >= (uint)captureCount || token.LogicalSlot != token.SourceId ||
+                occurrence.Slot.Value != token.LogicalSlot + 1L || token.ResultTokenOrdinal != 0 || token.ElementIndex != -1 || occurrence.ElementIndex != -1)
                 throw RewriteVerifier.Invalid("The physical parameter does not identify the captured Int32.");
             int i = occurrence.Ordinal;
             string parameter = $"Template{index}.Parameters[{i}]";

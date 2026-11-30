@@ -103,14 +103,15 @@ internal sealed class ScalarExpressionEmitter
             string value = node.RawOperandCaptureOrdinal.HasValue ? "@right" : "@value";
             string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" : Orm + "SqlTypes.Int32";
             sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + value + ")");
-            replayOperands.Add("global::" + Frozen + "(in args.C" + ordinal + ")");
+            replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
         }
         string replay = node.Binding.OperationId switch
         {
             "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
-            "atom.a02.literal" when node.ConstantValue is int literal =>
+            "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && node.ConstantValue is int literal &&
+                call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value.ConstantValue is { HasValue: true, Value: int original } && original == literal =>
                 Orm + "Sql.Literal(" + literal.ToString(CultureInfo.InvariantCulture) + ")",
-            "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" => Orm + "Sql." + method.Name + "()",
+            "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
             _ when children.Length > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")

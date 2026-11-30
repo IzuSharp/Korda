@@ -45,7 +45,8 @@ internal static class StaticTemplateEmitter
             $"[new {Orm}ResultMember({Literal(member.Name)}, 0, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, resultType)})])";
         string parameters = string.Join(", ", template.Parameters.Select(p => FormattableString.Invariant(
             $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, "int")}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
+        string rules = string.Join(", ", template.AppliedRuleIds.Select(Literal));
         return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(id)}), {Literal(template.Sql)}, " +
-            $"{profileField}, [{parameters}], [], {shape}, \"0.4.0\")";
+            $"{profileField}, [{parameters}], [], {shape}, \"0.4.0\", [{rules}])";
     }
 }

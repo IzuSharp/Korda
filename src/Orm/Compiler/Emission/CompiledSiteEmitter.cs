@@ -92,7 +92,7 @@ internal static class CompiledSiteEmitter
             fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {StaticTemplateEmitter.Scalar(template, profile, resultType)};");
             fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures.Length));
-            dispatch.AppendLine($"        if (session.Profile == {profile}) return Plan{index}.{terminal}(session.Session, args);");
+            dispatch.AppendLine($"        if (session.Profile == {profile}) return Plan{index}.{terminal}(session.Session, field);");
             index++;
         }
         return $$"""
@@ -105,7 +105,6 @@ internal static class CompiledSiteEmitter
                 {{sessionHelper}}
                 internal static {{resultType}} Run(Args field, ({{Exec}}OrmSession Session, {{Orm}}SqlProfile Profile) session)
                 {
-                    ref readonly Args args = ref field;
             {{dispatch}}
                     return {{Exec}}QueryExecutionExtensions.{{terminal}}({{Orm}}Sql.Select({{scalar.Replay}}), session.Session);
                 }
