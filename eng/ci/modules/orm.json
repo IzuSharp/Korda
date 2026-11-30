@@ -283,6 +283,7 @@
   "orm-schema-acquire-sqlite": {
     "checks": ["orm.sqlite.acquire"],
     "tests": ["tests/Orm/SchemaTool/Sqlite/"],
+    "shared_tests": ["tests/Orm/SchemaTool/LifecycleFixture/Program.cs", "tests/Orm/SchemaTool/LifecycleFixture/LifecycleFixture.csproj", "tests/Orm/SchemaTool/LifecycleFixture/packages.lock.json"],
     "depends": ["orm-schema-tool-cli", "orm-sqlite-driver", "orm-sqlite-dialect"]
   },
   "orm-schema-acquire-postgres": {
