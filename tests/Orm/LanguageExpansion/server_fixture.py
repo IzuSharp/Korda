@@ -133,10 +133,10 @@ def main():
     parser.add_argument("--suite", required=True, choices=sorted({s.partition(".")[0] for s in SERVER_SUITES}))
     parser.add_argument("--family", required=True, choices=ENGINE)
     parser.add_argument("--low-packet", action="store_true",
-                        help="Exercise a dedicated 4096-byte MySQL packet endpoint with temporary table privileges")
+                        help="Exercise a dedicated 4096-byte document endpoint with temporary table privileges")
     args = parser.parse_args()
-    if args.low_packet and (args.suite, args.family) != ("documents", "mysql"):
-        parser.error("--low-packet requires --suite documents --family mysql")
+    if args.low_packet and (args.suite != "documents" or args.family not in ("mysql", "mariadb")):
+        parser.error("--low-packet requires a MySQL or MariaDB documents fixture")
     if f"{args.suite}.{args.family}" not in SERVER_SUITES:
         parser.error(f"{args.suite} has no dedicated {args.family} fixture")
     client, env = connection(args.family)
@@ -164,22 +164,22 @@ def main():
                 return subprocess.run([*client, "--batch", "--raw", "--skip-column-names", "--default-character-set=utf8mb4"],
                                       input=sql, text=True, env=env, stdout=subprocess.PIPE, check=True).stdout.rstrip("\n")
             version = run("SELECT VERSION()")
-            if mysql:
-                if not version.startswith("8.4.") or "MariaDB" in version:
-                    raise ValueError(f"Expected MySQL 8.4, found {version}")
-                if args.low_packet:
-                    ordered_json_arrays.verify_low_packet(client, directory, env)
-                    return
-                ordered_json_arrays.verify(client, args.family, directory, env)
-                mysql_json_value.verify(client, directory, env)
-                mysql_document_paths.verify(client, args.family, directory, env)
-                return
-            if not version.startswith("11.8.") or "MariaDB" not in version:
+            if mysql and (not version.startswith("8.4.") or "MariaDB" in version):
+                raise ValueError(f"Expected MySQL 8.4, found {version}")
+            if not mysql and (not version.startswith("11.8.") or "MariaDB" not in version):
                 raise ValueError(f"Expected MariaDB 11.8, found {version}")
+            if args.low_packet:
+                if mysql:
+                    ordered_json_arrays.verify_low_packet(client, directory, env)
+                mysql_document_paths.verify_packet(client, args.family, directory, env)
+                return
             ordered_json_arrays.verify(client, args.family, directory, env)
-            maria_json.verify(client, run, directory, env)
+            if mysql:
+                mysql_json_value.verify(client, directory, env)
+            else:
+                maria_json.verify(client, run, directory, env)
+                print(f"MariaDB {version} verified guarded JSON aggregation and its cardinality errors.", flush=True)
             mysql_document_paths.verify(client, args.family, directory, env)
-            print(f"MariaDB {version} verified guarded JSON aggregation and its cardinality errors.", flush=True)
 
 
 if __name__ == "__main__":

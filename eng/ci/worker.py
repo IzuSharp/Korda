@@ -149,13 +149,29 @@ def main():
     ):
         raise ValueError("Plan is missing a prerequisite")
     resources = plan["resources"][args.group]
-    with postgres(ctx, "pg-server" in resources), orm_services(ctx, resources):
-        with tempfile.TemporaryDirectory(prefix="nw-native-check-") as session:
-            os.environ["NW_NATIVE_CHECK_SESSION"] = session
-            try:
+    documents = {family: f"orm.language.documents.{family}" for family in ("mysql", "mariadb")
+                 if f"orm.language.documents.{family}" in names}
+    with tempfile.TemporaryDirectory(prefix="nw-native-check-") as session:
+        os.environ["NW_NATIVE_CHECK_SESSION"] = session
+        # Package runs already share a publish across their serial worker processes.
+        # A standalone Documents worker also reuses its publish for the packet pass.
+        shared = bool(documents) and "KORDA_ORM_TEST_RUN_DIRECTORY" not in os.environ
+        if shared:
+            os.environ["KORDA_ORM_TEST_RUN_DIRECTORY"] = session
+        try:
+            with postgres(ctx, "pg-server" in resources), orm_services(ctx, resources) as managed:
                 ctx.execute(steps, names)
-            finally:
-                os.environ.pop("NW_NATIVE_CHECK_SESSION", None)
+            for family, action in documents.items():
+                if family in managed:
+                    # A borrowed endpoint has no managed-family entry. Only a new
+                    # private server booted for this action gets the smaller limit.
+                    with orm_services(ctx, {f"orm-{family}-server"}, low_packet=True):
+                        command, = steps[action].commands
+                        ctx.call([*command, "--low-packet"])
+        finally:
+            if shared:
+                os.environ.pop("KORDA_ORM_TEST_RUN_DIRECTORY", None)
+            os.environ.pop("NW_NATIVE_CHECK_SESSION", None)
 
 
 if __name__ == "__main__":

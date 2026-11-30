@@ -290,7 +290,7 @@ def owns_listener(pid, port):
     return False
 
 
-def init_and_start(family, tools, temp, port, log):
+def init_and_start(family, tools, temp, port, log, *, low_packet=False):
     data = temp / "data"
     if family == "postgres":
         init = [tools.initializer, "-D", data, "-U", USER, "-A", "trust", "--no-locale", "--encoding=UTF8"]
@@ -341,6 +341,9 @@ def init_and_start(family, tools, temp, port, log):
             "--character-set-server=utf8mb4",
             "--collation-server=utf8mb4_bin",
         ]
+        if low_packet:
+            # The initializer needs its normal packet budget to build the system tables.
+            start.append("--max-allowed-packet=4096")
         if family == "mysql":
             start.append("--mysqlx=0")
 
@@ -422,7 +425,7 @@ def endpoint(family, port):
 
 
 @contextmanager
-def owned(family, root, key):
+def owned(family, root, key, *, low_packet=False):
     tools = resolve(family, root)
     announce(family, tools)
     if os.geteuid() == 0:
@@ -439,7 +442,7 @@ def owned(family, root, key):
             listener.bind(("127.0.0.1", 0))
             port = listener.getsockname()[1]
         with (temp / "process.log").open("ab") as log:
-            process = init_and_start(family, tools, temp, port, log)
+            process = init_and_start(family, tools, temp, port, log, low_packet=low_packet)
             with cleanup_with(lambda: stop_group(process)):
                 wait_ready(family, tools, process, port, log)
                 old = os.environ.get(key)
@@ -454,9 +457,10 @@ def owned(family, root, key):
 
 
 @contextmanager
-def orm_services(ctx, resources):
+def orm_services(ctx, resources, *, low_packet=False):
     """Enter exactly the selected family scopes; caller-supplied endpoints are borrowed."""
     with ExitStack() as stack:
+        managed = set()
         handles_term = False
         for family in FAMILIES:
             key = "KORDA_TEST_" + family.upper()
@@ -467,8 +471,9 @@ def orm_services(ctx, resources):
                 previous = signal.signal(signal.SIGTERM, cancel)
                 stack.callback(signal.signal, signal.SIGTERM, previous)
                 handles_term = True
-            stack.enter_context(owned(family, Path(ctx.variables["root"]), key))
-        yield
+            stack.enter_context(owned(family, Path(ctx.variables["root"]), key, low_packet=low_packet))
+            managed.add(family)
+        yield managed
 
 
 def cancel(signum, _frame):
