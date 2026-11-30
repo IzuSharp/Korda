@@ -7,6 +7,8 @@ using MySqlConnector;
 
 namespace Korda.Orm.MySql;
 
+// Catalog semantics: jOOQ-meta 3.21.10 (3c58109e7ab69772de75e640852935ee7e284177),
+// MySQLDatabase and MariaDBDatabase. This adapter uses MySqlConnector ADO.NET metadata.
 /// <summary>Reads two complete metadata passes from a borrowed MySQL or MariaDB connection.</summary>
 public sealed class MySqlCatalogReader : ISchemaCatalogReader
 {
@@ -72,7 +74,11 @@ public sealed class MySqlCatalogReader : ISchemaCatalogReader
             {
                 var ddl = r.GetString(1);
                 if (view) definitions.Add(ddl);
-                else relation.Ddl = DdlScanner.Columns(ddl);
+                else
+                {
+                    relation.Ddl = DdlScanner.Columns(ddl,out var definition);
+                    definitions.Add(definition);
+                }
             }).ConfigureAwait(false);
         }
 

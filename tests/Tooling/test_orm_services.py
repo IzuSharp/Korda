@@ -143,6 +143,7 @@ class OwnedServices(unittest.TestCase):
                     port = servers[0]["port"]
                     env_key = "KORDA_TEST_" + family.upper()
                     self.assertEqual(os.environ[env_key], service.endpoint(family, port))
+                    self.assertEqual("NoBackslashEscapes=true" in os.environ[env_key].split(";"), family in ("mysql", "mariadb"))
                     self.assertEqual(
                         [f for f in service.FAMILIES if "KORDA_TEST_" + f.upper() in os.environ], [family]
                     )

@@ -14,7 +14,7 @@ internal static class DdlScanner
         internal string Name => Text[0] == (char)96 ? Text[1..^1].Replace("``", "`", StringComparison.Ordinal) : Text;
     }
 
-    internal static Dictionary<string,Column> Columns(string ddl)
+    internal static Dictionary<string,Column> Columns(string ddl, out string definition)
     {
         var result = new Dictionary<string,Column>(StringComparer.Ordinal);
         var tokens = Tokens(ddl);
@@ -26,7 +26,20 @@ internal static class DdlScanner
             if (depth == 0 && tokens[i].Text is "," or ")")
             {
                 ParseClause(ddl, tokens.GetRange(start, i-start), result);
-                if (tokens[i].Text == ")") return result;
+                if (tokens[i].Text == ")")
+                {
+                    definition = ddl;
+                    // This table option changes after an insert. A same-named column modifier,
+                    // quoted comment or default expression is part of the structural definition.
+                    for (int j = i+1; j+2 < tokens.Count; j++)
+                    {
+                        if (!tokens[j].Is("AUTO_INCREMENT") || tokens[j+1].Text != "=") continue;
+                        if (!tokens[j+2].Text.All(char.IsAsciiDigit)) throw Invalid();
+                        definition = ddl.Remove(tokens[j].Start,tokens[j+2].End-tokens[j].Start);
+                        break;
+                    }
+                    return result;
+                }
                 start = i+1;
             }
             else if (tokens[i].Text == "(") depth++;
