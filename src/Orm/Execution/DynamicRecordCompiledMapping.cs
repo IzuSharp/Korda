@@ -7,6 +7,8 @@ internal sealed class DynamicRecordCompiledMapping() : CompiledMapping<DynamicRe
 {
     public override Dapper.RowFactory<DynamicRecord> Bind(ResultShape shape, ProviderServices services)
     {
+        ExecutionArgument.NotNull(shape, "KORM-MAP-002");
+        ExecutionArgument.NotNull(services);
         var reads = new Func<DbDataReader, int, DynamicCell>[shape.Columns.Length];
         var physical = new RowMember[reads.Length];
         if (shape.Members.Length != reads.Length) throw ProviderCodecCatalog.Mismatch("", 0);
@@ -25,7 +27,7 @@ internal sealed class DynamicRecordCompiledMapping() : CompiledMapping<DynamicRe
         return new Factory(services, shape, reads, physical);
     }
 
-    public override Dapper.RowFactory<DynamicRecord> BindRaw(ProviderServices services) => new Factory(services);
+    public override Dapper.RowFactory<DynamicRecord> BindRaw(ProviderServices services) => new Factory(ExecutionArgument.NotNull(services));
 
     private sealed class ReaderPlan(string[] aliases, Func<DbDataReader, int, DynamicCell>[] reads, ResultShape? shape)
     {

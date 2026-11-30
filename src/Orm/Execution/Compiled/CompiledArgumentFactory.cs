@@ -10,7 +10,7 @@ public abstract class CompiledArgumentFactory<TArgs> : Dapper.CommandFactory<TAr
 
     /// <summary>Stores the provider used for this prepared factory.</summary>
     protected CompiledArgumentFactory(ProviderServices services) =>
-        this.services = services ?? throw new ArgumentNullException(nameof(services));
+        this.services = ExecutionArgument.NotNull(services);
 
     /// <summary>Checks the prepared writers against the captured arguments before admission.</summary>
     public abstract void Validate(in TArgs args);

@@ -31,7 +31,7 @@ public static class Mapping<T>
     /// <summary>Registers a handwritten mapping exactly once.</summary>
     public static void Register(CompiledMapping<T> mapping)
     {
-        ArgumentNullException.ThrowIfNull(mapping);
+        ExecutionArgument.NotNull(mapping, "KORM-MAP-001");
         if (Interlocked.CompareExchange(ref registration, new(mapping, null), null) is not null)
             throw Duplicate();
     }
@@ -39,7 +39,7 @@ public static class Mapping<T>
     /// <summary>Registers a generated mapping idempotently across assemblies with the same fingerprint.</summary>
     public static void RegisterGenerated(CompiledMapping<T> mapping, string mappingIdentity)
     {
-        ArgumentNullException.ThrowIfNull(mapping);
+        ExecutionArgument.NotNull(mapping, "KORM-MAP-001");
         if (mappingIdentity is not { Length: 64 } || mappingIdentity.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')))
             throw Diagnostics.Argument("KORM-MAP-001", nameof(mappingIdentity), "A generated mapping identity is required.");
         var previous = Interlocked.CompareExchange(ref registration, new(mapping, mappingIdentity), null);

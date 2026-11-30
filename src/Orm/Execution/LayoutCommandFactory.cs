@@ -11,8 +11,8 @@ public sealed class LayoutCommandFactory : Dapper.CommandFactory<BoundArguments>
 
     /// <summary>Constructs a factory for one immutable provider configuration.</summary>
     public LayoutCommandFactory(ParameterEncoder encoder, ProviderServices services)
-        => (this.encoder, this.services) = (encoder ?? throw new ArgumentNullException(nameof(encoder)),
-            services ?? throw new ArgumentNullException(nameof(services)));
+        => (this.encoder, this.services) = (ExecutionArgument.NotNull(encoder),
+            ExecutionArgument.NotNull(services));
 
     /// <inheritdoc/>
     public override DbCommand GetCommand(DbConnection connection, string sql, CommandType commandType, BoundArguments args)

@@ -6,6 +6,8 @@ internal sealed class ScalarCompiledMapping<T>() : CompiledMapping<T>([])
 {
     public override Dapper.RowFactory<T> Bind(ResultShape shape, ProviderServices services)
     {
+        ExecutionArgument.NotNull(shape, "KORM-MAP-002");
+        ExecutionArgument.NotNull(services);
         if (shape.Members.Length != 1 || shape.Columns.Length != 1 || shape.Members[0].Kind != ResultMemberKind.Scalar)
             throw ProviderCodecCatalog.Mismatch(shape.Columns.FirstOrDefault()?.Alias ?? "", 0);
         var column = shape.Columns[0];
@@ -15,7 +17,7 @@ internal sealed class ScalarCompiledMapping<T>() : CompiledMapping<T>([])
         return new ScalarFactory(services, column, member, read);
     }
 
-    public override Dapper.RowFactory<T> BindRaw(ProviderServices services) => new ScalarFactory(services);
+    public override Dapper.RowFactory<T> BindRaw(ProviderServices services) => new ScalarFactory(ExecutionArgument.NotNull(services));
 
     private static bool AcceptsNull(SqlTypeDescriptor? declared) => typeof(T).IsValueType
         ? default(T) is null : declared?.Nullability != SqlNullability.NonNull;
