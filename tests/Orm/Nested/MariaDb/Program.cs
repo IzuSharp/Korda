@@ -9,7 +9,8 @@ using Korda.Orm.Execution;
 using MySqlConnector;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Expected a Native AOT consumer.");
-using var connection = new MySqlConnection(Environment.GetEnvironmentVariable("KORDA_TEST_MARIADB"));
+var endpoint = Environment.GetEnvironmentVariable("KORDA_TEST_MARIADB") ?? throw new Exception("Missing MariaDB test endpoint.");
+using var connection = new MySqlConnection(new MySqlConnectionStringBuilder(endpoint) { Pooling = false }.ConnectionString);
 connection.Open();
 if (!connection.ServerVersion.StartsWith("11.8.", StringComparison.Ordinal) || !connection.ServerVersion.Contains("MariaDB"))
     throw new Exception("Expected MariaDB 11.8.");
@@ -78,6 +79,7 @@ void Check(Cell[] expected, int size)
     Read(size, size - 1, 0, true);
     Read(size - 1, size, 0, true);
     Read(2, 4, int.MaxValue, false);
+    Console.WriteLine($"MariaDB {connection.ServerVersion} passed the {size}/{size - 1}-byte boundary and empty input.");
 }
 
 [DbRow]
