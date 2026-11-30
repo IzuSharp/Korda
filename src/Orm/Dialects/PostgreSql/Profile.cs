@@ -63,6 +63,9 @@ internal sealed class PostgreSqlRules : IDialectRules
                 writer.Visit(cast.Value, 0);
                 writer.Write(" AS " + target + ")");
                 break;
+            case TruthNode { Value: null }:
+                writer.Write("CAST(NULL AS boolean)");
+                break;
             case LiteralNode literal when PostgreSqlLiteralWriter.TryWrite(literal, writer):
                 break;
             default:

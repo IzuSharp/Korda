@@ -6,6 +6,26 @@ internal static class PostgreSqlLiteralWriter
 {
     internal static bool TryWrite(LiteralNode literal, ISqlWriter writer)
     {
+        // PostgreSQL resolves a bare NULL in a subquery projection to text. Numeric
+        // tokens also infer their own width independently of the declared result.
+        if (literal.Value is TypedLiteral.NullValue && literal.Type.Id.Value is not ("timetz" or "interval-day-second"))
+        {
+            writer.Write("CAST(NULL AS " + PostgreSqlTypeNames.ForCast(literal.Type, writer) + ")");
+            return true;
+        }
+        string? numeric = (literal.Type.Id.Value, literal.Value) switch
+        {
+            ("int16" or "int64", TypedLiteral.IntegerValue integer) => integer.Value.ToString(CultureInfo.InvariantCulture),
+            ("float32", TypedLiteral.FloatValue f) when float.IsFinite(f.Value) => f.Value.ToString("R", CultureInfo.InvariantCulture),
+            ("float64", TypedLiteral.DoubleValue d) when double.IsFinite(d.Value) => d.Value.ToString("R", CultureInfo.InvariantCulture),
+            ("decimal", TypedLiteral.DecimalValue d) => d.Value.ToString(CultureInfo.InvariantCulture),
+            _ => null
+        };
+        if (numeric is not null)
+        {
+            writer.Write("CAST(" + numeric + " AS " + PostgreSqlTypeNames.ForCast(literal.Type, writer) + ")");
+            return true;
+        }
         string? token = (literal.Type.Id.Value, literal.Value) switch
         {
             ("binary", TypedLiteral.BytesValue bytes) =>

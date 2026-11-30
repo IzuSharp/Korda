@@ -99,6 +99,11 @@ internal static partial class Program
 
     private static void WindowAndLock()
     {
+        var nil = Sql.Select(Sql.Literal<long?>(null, SqlTypes.NullableInt64));
+        var any = SqlRenderer.Render(Sql.Select(Sql.Field(Score.Gt(Sql.Any(nil))).As("hit")).From(U), Pg);
+        Check(any.Result.Columns is [{ Type.Nullability: SqlNullability.Nullable }] &&
+            any.Sql.Contains("ANY (SELECT CAST(NULL AS bigint)", StringComparison.Ordinal));
+        Check(SqlRenderer.Render(Sql.Select(Sql.Literal(1L, SqlTypes.Int64)), Pg).Sql.Contains("CAST(1 AS bigint)"));
         var frame = Sql.Window().OrderBy(Id.Asc()).GroupsBetween(WindowBound.Preceding(1), WindowBound.CurrentRow).Exclude(WindowExclusion.Ties);
         var query = Sql.Select(Sql.Count().FilterWhere(Score.IsNull()).Over("w").As("n")).From(U).Window(frame.As("w"));
         var text = SqlRenderer.Render(query, Pg).Sql;
@@ -160,7 +165,8 @@ internal static partial class Program
         static void Assert(Condition expression, string sql)
         {
             var rendered = SqlRenderer.Render(Sql.Select(Sql.Field(expression).As("Value")), Pg);
-            Exact(rendered.Sql, "SELECT " + sql + " AS \"Value\"");
+            string token = sql == "NULL" ? "CAST(NULL AS boolean)" : sql;
+            Exact(rendered.Sql, "SELECT " + token + " AS \"Value\"");
             Check(rendered.Result.Columns is [{ Alias: "Value", Type.Nullability: SqlNullability.Nullable }] &&
                 rendered.Parameters.IsEmpty);
         }
