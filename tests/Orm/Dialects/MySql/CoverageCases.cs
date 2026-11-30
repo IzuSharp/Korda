@@ -40,6 +40,7 @@ internal static class CoverageCases
         Save("qualify", qualify.Sql);
 
         var filter = SqlRenderer.Render(Sql.Select(Sql.Count().FilterWhere(score.IsNotNull()).As("n")).From(users), profile);
+        Check(filter.Sql == "SELECT count((CASE WHEN (`users`.`score` IS NOT NULL) THEN 1 END)) AS `n` FROM `users`", filter.Sql);
         Save("filter", filter.Sql);
         var rhs = Sql.Select(score.As("score")).From(users);
         var quantified = SqlRenderer.Render(Sql.Select(Sql.Field(score.Gt(Sql.Any(rhs))).As("gt")).From(users)
@@ -47,6 +48,8 @@ internal static class CoverageCases
         Save("quantified", quantified.Sql);
         var named = Sql.Window().OrderBy(id.Asc()).RowsBetween(WindowBound.Preceding(1), WindowBound.CurrentRow).As("w");
         var window = SqlRenderer.Render(Sql.Select(Sql.Count().Over("w").As("n")).From(users).Window(named).OrderBy(id.Asc()), profile);
+        Check(window.Sql == "SELECT count(*) OVER `w` AS `n` FROM `users` WINDOW `w` AS " +
+            "(ORDER BY `users`.`id` ASC ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) ORDER BY `users`.`id` ASC", window.Sql);
         Save("window", window.Sql);
         var lockRows = Sql.Select(id).From(users).OrderBy(id.Asc()).ForUpdate();
         var noWait = SqlRenderer.Render(lockRows.NoWait(), profile);
@@ -57,8 +60,12 @@ internal static class CoverageCases
         Save("skip-locked", skip.Sql);
 
         var name = Sql.Name("mysql_pc05");
-        Save("create", SqlRenderer.Render(Sql.CreateTable(name).Column("id", SqlTypes.Int64).PrimaryKey(Sql.Name("id")).ToCommand(), profile).Sql);
-        Save("drop", SqlRenderer.Render(Sql.DropTable(name).ToCommand(), profile).Sql);
+        var create = SqlRenderer.Render(Sql.CreateTable(name).Column("id", SqlTypes.Int64).PrimaryKey(Sql.Name("id")).ToCommand(), profile);
+        var drop = SqlRenderer.Render(Sql.DropTable(name).ToCommand(), profile);
+        Check(create.Sql == "CREATE TABLE `mysql_pc05` (`id` BIGINT NOT NULL, PRIMARY KEY (`id`))", create.Sql);
+        Check(drop.Sql == "DROP TABLE `mysql_pc05`", drop.Sql);
+        Save("create", create.Sql);
+        Save("drop", drop.Sql);
         try { _ = SqlRenderer.Render(Sql.AlterTable(name).RenameConstraint(Sql.Name("old")).To(Sql.Name("new")).ToCommand(), profile); }
         catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-004" && error.Operation == "alter.rename-constraint") { return; }
         throw new InvalidOperationException("Expected unsupported MySQL RENAME CONSTRAINT.");
