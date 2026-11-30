@@ -449,6 +449,7 @@
   },
   "orm-rawsql-contract-tests": {
     "tests": ["tests/Orm/RawSql/Contracts/"],
+    "checks": ["orm.rawsql.contracts"],
     "depends": ["orm-rawsql"]
   },
   "orm-rawsql-generator-tests": {

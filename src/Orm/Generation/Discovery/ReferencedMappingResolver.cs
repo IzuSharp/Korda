@@ -75,7 +75,7 @@ internal static class ReferencedMappingResolver
         var arguments = attribute.ConstructorArguments;
         int index = row ? 1 : 0;
         if (arguments.Length != index + 2 || arguments[index].Value is not INamedTypeSymbol registrar ||
-            arguments[index + 1].Value is not string identity || !IsDigest(identity) ||
+            arguments[index + 1].Value is not string identity || !(row ? IsDigest(identity) : ValidInventory(identity)) ||
             !Closed(registrar) || !PublicChain(registrar) || !registrar.IsStatic ||
             !registrar.GetMembers("EnsureRegistered").OfType<IMethodSymbol>().Any(ValidMethod))
             return false;
@@ -119,6 +119,10 @@ internal static class ReferencedMappingResolver
             && (named.ContainingType is null || Closed(named.ContainingType)) && named.TypeArguments.All(Closed),
         _ => false
     };
+
+    private const string RawInventoryPrefix = "raw-bindings-v1:";
+    private static bool ValidInventory(string value) => value.StartsWith(RawInventoryPrefix, StringComparison.Ordinal)
+        && IsDigest(value.Substring(RawInventoryPrefix.Length));
 
     private static bool IsDigest(string value) => value.Length == 64
         && value.All(c => c is >= 'a' and <= 'f' or >= '0' and <= '9');
