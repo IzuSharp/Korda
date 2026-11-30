@@ -31,7 +31,7 @@ public sealed partial class RowGenerator : IIncrementalGenerator
         var usage = context.SyntaxProvider.CreateSyntaxProvider(
             static (node, _) => node is InvocationExpressionSyntax or GenericNameSyntax { Identifier.ValueText: "Row" },
             ResultUsageDiscovery.Usage)
-            .Where(static item => item is not null).Select(static (item, _) => item!);
+            .SelectMany(static (items, _) => items);
         var hints = context.CompilationProvider.Select(ResultUsageDiscovery.Hints)
             .Combine(context.CompilationProvider.Select(GenericRowDemandGraph.Resolve))
             .Select(static (input, _) => input.Left.AddRange(input.Right));
@@ -54,7 +54,7 @@ public sealed partial class RowGenerator : IIncrementalGenerator
             .Where(d => d.Plan is { } plan && !input.Right.Rows.Contains(plan.ClrIdentity))
             .GroupBy(d => d.Plan!.ClrIdentity, StringComparer.Ordinal).OrderBy(g => g.Key, StringComparer.Ordinal)
             .Select(group => new RowOutput(group.First().Plan!, group.First().BuiltInRegistrar)).ToImmutableArray())
-            .WithComparer(RowOutputComparer.Instance);
+            .WithComparer(RowOutputComparer.Instance).WithTrackingName("KordaRowOutput");
         context.RegisterSourceOutput(rows, static (output, row) =>
         {
             var plan = row.Plan;
@@ -72,6 +72,7 @@ public sealed partial class RowGenerator : IIncrementalGenerator
             if (!all.IsEmpty)
                 output.AddSource("KordaOrm.Registration.g.cs", RegistrationWriter.Emit(all));
         });
+        SchemaInputPipeline.Initialize(context);
         InitializeRaw(context);
     }
 
