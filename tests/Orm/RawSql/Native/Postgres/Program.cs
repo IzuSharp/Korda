@@ -7,7 +7,7 @@ using Npgsql;
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
 var endpoint = Environment.GetEnvironmentVariable("KORDA_TEST_POSTGRES") ?? throw new ArgumentException("Missing fixture endpoint.");
 var builder = new NpgsqlSlimDataSourceBuilder(endpoint);
-builder.EnableArrays();
+builder.EnableArrays().EnableKordaOffsetTime();
 await using var source = builder.Build();
 await using var session = await PostgreSqlSession.OpenAsync(source);
 var text = await session.QuerySingleAsync<string>("SELECT @word::text || '@age' /* @missing */", new { word = "raw" });
@@ -30,3 +30,5 @@ if (session.QuerySingle<int>("SELECT (@data ->> 'n')::int", document) != 42) thr
 
 await DynamicResults.Check(session);
 await ProcedureResults.Check(session);
+await TemporalOutputs.Intervals(session);
+await TemporalOutputs.Clocks(session);

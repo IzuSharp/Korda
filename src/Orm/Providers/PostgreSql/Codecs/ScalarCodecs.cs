@@ -1,5 +1,6 @@
 using System.Data.Common;
 using Korda.Orm.Execution;
+using Npgsql;
 using NpgsqlTypes;
 
 namespace Korda.Orm.PostgreSql;
@@ -48,9 +49,10 @@ internal sealed partial class ScalarCodecs
     }
 
     private void Add<T, TStore>(string id, NpgsqlDbType store, string[] wires, Func<T, TStore> encode, Func<TStore, T> decode,
-        string[]? aliases = null, SqlTypeId? element = null, Func<DbDataReader, int, TStore>? read = null)
+        string[]? aliases = null, SqlTypeId? element = null, Func<DbDataReader, int, TStore>? read = null,
+        Func<NpgsqlParameter>? createOutput = null)
     {
-        var codec = new PgCodec<T, TStore>(id, store, wires, encode, decode, element, read);
+        var codec = new PgCodec<T, TStore>(id, store, wires, encode, decode, element, read, createOutput);
         builder.AddWrite<T>(new(id), codec).AddRead<T>(new(id), null, codec);
         foreach (var alias in aliases ?? []) builder.AddRead<T>(new(id), alias, codec);
     }
@@ -59,7 +61,8 @@ internal sealed partial class ScalarCodecs
     private void Value<T, TStore>(string id, NpgsqlDbType store, string wire, Func<T, TStore> encode, Func<TStore, T> decode,
         params string[] aliases) where T : struct where TStore : struct
     {
-        Add(id, store, [wire], encode, decode, aliases);
-        Add<T?, TStore?>(id, store, [wire], v => encode(v!.Value), v => decode(v!.Value), aliases);
+        static NpgsqlParameter CreateOutput() => new NpgsqlParameter<TStore?>();
+        Add(id, store, [wire], encode, decode, aliases, createOutput: CreateOutput);
+        Add<T?, TStore?>(id, store, [wire], v => encode(v!.Value), v => decode(v!.Value), aliases, createOutput: CreateOutput);
     }
 }
