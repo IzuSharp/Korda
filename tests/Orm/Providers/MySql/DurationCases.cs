@@ -31,7 +31,10 @@ internal static class DurationCases
     {
         string codecId = services.Profile.Family == DatabaseFamily.MySql
             ? "mysql.interval-day-second.micros.v1" : "mariadb.interval-day-second.micros.v1";
+        string otherCodec = services.Profile.Family == DatabaseFamily.MySql
+            ? "mariadb.interval-day-second.micros.v1" : "mysql.interval-day-second.micros.v1";
         var type = SqlTypes.DayToSecond;
+        ScalarTests.Reject("KORM-MAP-002", () => services.BindReader<TimeSpan>(type.Descriptor, otherCodec));
         var nullable = SqlTypes.NullableDayToSecond;
         var read = services.BindReader<TimeSpan>(type.Descriptor, codecId);
         var readNullable = services.BindReader<TimeSpan?>(nullable.Descriptor, codecId);
