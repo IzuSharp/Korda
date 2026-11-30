@@ -2,8 +2,12 @@ using Korda.Orm;
 
 // The complete generated catalogue supplies the capability side of the test contract.
 // These fixtures delegate SQL writing to the production visitor.
-internal static class RenderProfiles
+public static class RenderProfiles
 {
+    /// <summary>Creates the SQLite fixture profile and observes each dialect lowering invocation.</summary>
+    public static SqlProfile Sqlite(Action? onLower = null) =>
+        For(DatabaseFamily.Sqlite, new Rules { OnLower = onLower });
+
     internal static SqlProfile For(DatabaseFamily family, IDialectRules? rules = null)
     {
         var profile = ExpansionFixtureProfiles.For(family);
@@ -12,6 +16,7 @@ internal static class RenderProfiles
 
     internal sealed class Rules : IDialectRules
     {
+        internal Action? OnLower;
         internal int Descriptions;
         internal int Lowerings;
         internal Func<SqlNode, SqlNode>? Rewrite;
@@ -24,6 +29,7 @@ internal static class RenderProfiles
         public SqlNode Lower(SqlNode root, SqlProfile profile)
         {
             Interlocked.Increment(ref Lowerings);
+            OnLower?.Invoke();
             return Rewrite is null ? root : Rewrite(root);
         }
         public SqlNode Lower(SqlNode root, SqlProfile profile, Action<string> appliedRule)

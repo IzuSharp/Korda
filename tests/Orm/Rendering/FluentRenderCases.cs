@@ -65,6 +65,20 @@ internal static class FluentRenderCases
         Fails("KORM-DIALECT-001", () => SqlRenderer.Render(query, pg with { Rules = null }));
         Fails("KORM-SCOPE-001", () => SqlRenderer.Render(Sql.Select(id), pg));
 
+        var innerTable = users.Where(id.Gt(slot));
+        var filtered = SqlRenderer.Render(Sql.Select(innerTable.Column("id", SqlTypes.Int32)).From(innerTable), pg);
+        Require(filtered.Sql.Contains("SELECT * FROM", StringComparison.Ordinal) &&
+            filtered.Parameters is [{ Slot: var filterSlot }] && filterSlot == slot.Id, "Table-local predicate scope");
+        var upper = users.As("U");
+        var twoNames = Sql.Select(id).From(users).Join(upper, upper.Column("id", SqlTypes.Int32).Eq(id));
+        Fails("KORM-SCOPE-002", () => SqlRenderer.Render(twoNames, RenderProfiles.For(DatabaseFamily.Sqlite)));
+        Require(SqlRenderer.Render(twoNames, pg).Sql.Contains("\"U\"", StringComparison.Ordinal), "PostgreSQL quoted alias case");
+        var aliases = Sql.Select(id.As("ID"), id.As("id")).From(users);
+        Fails("KORM-SCOPE-002", () => SqlRenderer.Render(aliases, RenderProfiles.For(DatabaseFamily.Sqlite)));
+        var unicodeAliases = Sql.Select(id.As("Å"), id.As("å")).From(users);
+        Require(SqlRenderer.Render(unicodeAliases, RenderProfiles.For(DatabaseFamily.Sqlite)).Result.Columns.Length == 2,
+            "SQLite folds only ASCII identifiers");
+
         var registeredRules = ExpansionCatalog.ForProfile(pg).Where(entry => entry.Phase == ExpansionPhase.Dialect &&
             entry.State == SqlCapabilityState.Emulated).Select(entry => entry.LoweringRuleId!).Distinct().Take(2).ToArray();
         Require(registeredRules.Length == 2, "Expected registered dialect rules");
