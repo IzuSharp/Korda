@@ -7,9 +7,12 @@ if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Native execution
 
 // The unannotated record is discovered from the exact Fluent projection symbol.
 _ = Sql.Project<RecordCtor>(Sql.Value(1L, SqlTypes.Int64).As("Id"));
+GenericProjection.Forward<GenericDto>();
 var services = new MappingServices();
 using var connection = new SqliteConnection("Data Source=:memory:");
 connection.Open();
+var viaHelper = Read(Mapping<Envelope<GenericDto>>.Get().BindRaw(services), "SELECT 22 AS Id");
+Require(viaHelper.Id == 22, "Transitive source-local generic projection demand");
 var row = Mapping<RecordCtor>.Get();
 var shape = ResultShape.Flat([
     new(0, "Score", SqlTypes.NullableInt64.Descriptor),
