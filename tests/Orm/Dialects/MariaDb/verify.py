@@ -1,4 +1,5 @@
 """Check profile declarations and run the driver-free MariaDB consumer under Native AOT."""
+import json
 from pathlib import Path
 import platform
 import subprocess
@@ -24,7 +25,14 @@ def main():
             raise SystemExit(invalid.stdout)
         subprocess.run(["dotnet", "publish", PROJECT, *common, "-r", "linux-x64", "-p:PublishAot=true",
                         "-o", work / "publish"], cwd=ROOT, check=True)
-        subprocess.run([work / "publish" / PROJECT.stem], check=True)
+        outputs = work / "sql"
+        outputs.mkdir()
+        subprocess.run([work / "publish" / PROJECT.stem, outputs], check=True)
+        actual = {p.stem: p.read_text() for p in outputs.glob("*.sql")}
+        expected = json.loads((HERE / "expected-sql.json").read_text())
+        for case in sorted(actual.keys() | expected.keys()):
+            if actual.get(case) != expected.get(case):
+                raise SystemExit(f"{case} SQL mismatch\nexpected {expected.get(case)!r}\nactual   {actual.get(case)!r}")
 
 
 if __name__ == "__main__":
