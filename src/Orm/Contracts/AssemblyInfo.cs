@@ -26,3 +26,7 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("Korda.Orm.AdvancedTypes.Tests")]
 [assembly: InternalsVisibleTo("Korda.Orm.Nested.Tests")]
 [assembly: InternalsVisibleTo("Korda.Orm.Rendering.Tests")]
+[assembly: InternalsVisibleTo("Korda.Orm.Dialects.PostgreSql.Tests")]
+[assembly: InternalsVisibleTo("Korda.Orm.Dialects.Sqlite.Tests")]
+[assembly: InternalsVisibleTo("Korda.Orm.Dialects.MySql.Tests")]
+[assembly: InternalsVisibleTo("Korda.Orm.Dialects.MariaDb.Tests")]

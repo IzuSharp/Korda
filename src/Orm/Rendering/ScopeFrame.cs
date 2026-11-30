@@ -9,8 +9,17 @@ internal sealed class ScopeFrame(ScopeFrame? parent, SqlProfile profile)
     private readonly HashSet<string> relationNames = new(StringComparer.Ordinal);
     private readonly HashSet<string> cteNames = new(StringComparer.Ordinal);
 
+    private bool singleTarget;
+    internal RelationId? UnqualifiedTarget { get; private init; }
+
     internal static ScopeFrame? Enter(SqlNode node, ScopeFrame? parent, SqlProfile profile)
     {
+        if (node is ReturningProjectionNode { Image: null } returning)
+        {
+            CheckResultNames(returning.Items.Select(p => p.Alias), profile);
+            if (parent?.singleTarget == true || profile.Family == DatabaseFamily.Sqlite)
+                return new ScopeFrame(parent, profile) { UnqualifiedTarget = returning.Target };
+        }
         if (node is not (SelectNode or SetNode or TableProjectionNode or DmlNode)) return parent;
         var frame = new ScopeFrame(parent, profile);
         switch (node)
@@ -19,9 +28,7 @@ internal sealed class ScopeFrame(ScopeFrame? parent, SqlProfile profile)
                 frame.Bind(projection.Source);
                 break;
             case SelectNode select:
-                if (profile.Family == DatabaseFamily.Sqlite &&
-                    select.Projection.Select(p => FoldAscii(p.Alias)).Distinct(StringComparer.Ordinal).Count() != select.Projection.Length)
-                    throw DuplicateName();
+                CheckResultNames(select.Projection.Select(p => p.Alias), profile);
                 frame.Definitions(select.Ctes);
                 if (select.From is not null) frame.Bind(select.From);
                 foreach (var join in select.Joins) frame.Bind(join.Right);
@@ -30,6 +37,7 @@ internal sealed class ScopeFrame(ScopeFrame? parent, SqlProfile profile)
                 frame.Definitions(set.Ctes);
                 break;
             case DmlNode mutation:
+                frame.singleTarget = mutation is InsertNode or UpdateNode { From.IsEmpty: true } or DeleteNode { Using.IsEmpty: true };
                 frame.Bind(mutation is KeyedMergeNode keyed ? keyed.Target : DmlValidator.Target(mutation));
                 frame.Definitions(DmlValidator.Ctes(mutation));
                 if (mutation is UpdateNode update) foreach (var table in update.From) frame.Bind(table);
@@ -98,7 +106,17 @@ internal sealed class ScopeFrame(ScopeFrame? parent, SqlProfile profile)
             ? FoldAscii(name.Segments[0]) : ComparisonKey(name.Segments[0]);
 
     private string ComparisonKey(string name) =>
-        profile.Family == DatabaseFamily.Sqlite ? FoldAscii(name) : name;
+        profile.Family == DatabaseFamily.Sqlite ||
+        profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
+            profile.Settings.GetValueOrDefault("lower_case_table_names") is "1" or "2" ? FoldAscii(name) : name;
+
+    private static void CheckResultNames(IEnumerable<string> names, SqlProfile profile)
+    {
+        if (profile.Family == DatabaseFamily.PostgreSql) return;
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var name in names)
+            if (!seen.Add(FoldAscii(name))) throw DuplicateName();
+    }
 
     private static string FoldAscii(string name) => string.Create(name.Length, name,
         static (result, value) =>

@@ -36,8 +36,11 @@ internal static class CoreSqlWriter
                 WriteLiteral(literal, w);
                 break;
             case ColumnNode column:
-                w.Write(w.Identifier(w.Scope.Relation(column.Relation)));
-                w.Write(".");
+                if (w.Scope.UnqualifiedTarget != column.Relation)
+                {
+                    w.Write(w.Identifier(w.Scope.Relation(column.Relation)));
+                    w.Write(".");
+                }
                 w.Write(w.Identifier(column.Name));
                 break;
             case TableNode table:
