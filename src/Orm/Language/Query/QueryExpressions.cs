@@ -70,6 +70,47 @@ internal static partial class QueryExpressions
     private static IEnumerable<SqlNode> Defaults(IEnumerable<DocumentTableColumn> columns) =>
         columns.SelectMany(column => Present(column.OnEmpty.DefaultValue, column.OnError.DefaultValue));
 
+    // Visit executable expressions retained by the finished DDL model. Declaration
+    // identities (such as a referenced table or source field) are not expression uses.
+    private static IEnumerable<SqlNode> DdlInputs(DdlAction action) => action switch
+    {
+        AlterTableActions a => a.Actions.SelectMany(DdlInputs),
+        DefineTable a => a.Elements.SelectMany(ElementInputs).Concat(Present(a.As, a.Storage)),
+        DefineIndex a => Order(a.Keys).Concat(Present(a.Predicate)),
+        DefineView a => Present(a.As),
+        DefineDomain a => Present(a.Default).Concat(a.Constraints.SelectMany(c => Present(c.Check))),
+        DefineComposite a => a.Attributes.SelectMany(ColumnInputs),
+        DefineSequence a => Present(a.Start.Value, a.Increment.Value, a.Min.Value, a.Max.Value, a.Cache.Value, a.RestartWith),
+        DefineEnumExpressions a => a.Labels,
+        AddEnumExpression a => [a.Label],
+        RenameEnumExpression a => [a.OldLabel, a.NewLabel],
+        AddColumn a => ColumnInputs(a.Column),
+        ChangeColumnDefinition a => ColumnInputs(a.Column),
+        AddConstraint a => Present(a.Constraint.Check),
+        ChangeColumnType a => Present(a.Using),
+        ChangeDefault a => Present(a.DefaultValue),
+        ChangeGeneratedExpression a => Present(a.Generation),
+        RestartSequence a => Present(a.WithValue),
+        PendingDdlSelection a => Present(a.LabelExpression),
+        DefineEnum or DefineNamespace or RenameObject or ChangeOwner or ChangeNamespace or DropColumn
+            or DropConstraint or ChangeNullability or ChangeEnumLabel or RenameEnumLabel or RenameColumn
+            or RenameConstraint or ChangeConstraintEnforcement or ChangeColumnIdentity or ChangeTableComment
+            or RenameIndex or AlterIndexOn or ChangeDomainNullability or RenameConstraintIfExists
+            or DropKey or DropObject or TruncateTables or CommentOn or Privileges => [],
+        _ => throw new KordaOrmException("KORM-MODEL-001", "Children", "Unknown DDL action.")
+    };
+
+    private static IEnumerable<SqlNode> ColumnInputs(DdlColumn column) => Present(column.Default, column.GeneratedExpression);
+
+    private static IEnumerable<SqlNode> ElementInputs(TableElement element) => element switch
+    {
+        TableColumnElement c => ColumnInputs(c.Column),
+        TableConstraintElement c => Present(c.Constraint.Check),
+        TableIndexElement i => DdlInputs(i.Definition),
+        TableOutputName => [],
+        _ => throw new KordaOrmException("KORM-MODEL-001", "Children", "Unknown table element.")
+    };
+
     private static IEnumerable<SqlNode> MutationChildren(DmlNode node)
     {
         IEnumerable<SqlNode>? children = null;
@@ -82,7 +123,11 @@ internal static partial class QueryExpressions
     internal static IEnumerable<SqlNode> Children(SqlNode node) => node switch
     {
         ParameterNode or DomainValueNode or LiteralNode or ColumnNode or TruthNode or TableNode or CteReferenceNode or ExcludedNode
-            or JsonPathNode or SqlVariableNode or SequenceValueNode or DefaultNode or QualifiedAsteriskNode or NoConditionNode => [],
+            or JsonPathNode or SqlVariableNode or SequenceValueNode or DefaultNode or QualifiedAsteriskNode or NoConditionNode or NoTableNode or IdentifierPartNode or KeywordPartNode => [],
+        ControlStatementNode n => Present(n.Value),
+        StatementSequenceNode n => n.Statements,
+        StatementBlockNode n => n.Statements,
+        DdlCommandNode n => n.Actions.SelectMany(DdlInputs),
         TryCastNode n => [n.Value],
         SqlFragmentCommandNode n => [n.Fragment],
         SqlFragmentStorageNode n => [n.Fragment],
