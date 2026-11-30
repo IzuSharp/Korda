@@ -151,7 +151,9 @@
   },
   "orm-mysql-dialect": {
     "sources": ["src/Orm/Dialects/MySql/"],
-    "tests": ["tests/Orm/Dialects/MySql/"]
+    "tests": ["tests/Orm/Dialects/MySql/"],
+    "run": ["python3", "tests/Orm/Dialects/MySql/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-mariadb-dialect": {
     "sources": ["src/Orm/Dialects/MariaDb/"],
