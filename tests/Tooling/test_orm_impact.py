@@ -605,6 +605,7 @@ class OrmImpactTests(unittest.TestCase):
         self.no_legacy(plan)
         shared = self.plan("tests/Orm/Rendering/RenderProfiles.cs")
         self.assertEqual(set(shared["modules"]), {"orm-render", "orm-execution-core", "orm-generator", "orm-language-expansion-tests"})
+        self.assertIn("orm.batch.contracts.native", actions(shared))
         self.assertFalse(shared["module_packages"])
         fixture = self.plan("tests/Orm/Execution/LifecycleChecks.cs")
         self.assertEqual(fixture["modules"], ["orm-execution-core"])
