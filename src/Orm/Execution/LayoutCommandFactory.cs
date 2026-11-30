@@ -53,6 +53,13 @@ public sealed class LayoutCommandFactory : Dapper.CommandFactory<BoundArguments>
 
 internal static class CommandInitialization
 {
+    internal static void RecordCleanup(Exception primary, Exception cleanup)
+    {
+        // A provider exception may expose read-only or throwing Data. The primary failure owns the stack.
+        try { primary.Data["KordaCleanupException"] = cleanup; }
+        catch (Exception) { }
+    }
+
     internal static DbCommand Create<TFactory, TArgs>(DbConnection connection, string sql, CommandType commandType,
         TFactory factory, TArgs args, Action<TFactory, ParameterTarget, TArgs> bind)
     {
@@ -69,7 +76,7 @@ internal static class CommandInitialization
         catch (Exception primary)
         {
             try { command.Dispose(); }
-            catch (Exception cleanup) { primary.Data["KordaCleanupException"] = cleanup; }
+            catch (Exception cleanup) { RecordCleanup(primary, cleanup); }
             throw;
         }
     }
