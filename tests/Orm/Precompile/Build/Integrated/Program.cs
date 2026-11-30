@@ -21,10 +21,16 @@ internal static class Program
             .First(OrmSession.Borrow(services: Read(services, "services"), connection: Read(connection, "connection"),
                 profile: SqliteProfile.Create(Read(limit, "profile"))));
 
+#if EXPLICIT_RUNTIME_DTO
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Exercise the generated DTO mapper at runtime.")]
+#endif
+    private static Reading ReadDto(OrmSession session) =>
+        Sql.Select(Sql.Project<Reading>(Sql.One().As("Value"))).First(session);
+
     public static void Main(string[] args)
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected a native executable.");
-        bool enabled = args.Single() == "Auto";
+        bool enabled = args.Single() is "Auto" or "Require";
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
         foreach (int limit in new[] { 32766, 41 })
@@ -46,7 +52,7 @@ internal static class Program
             catch (OverflowException) { }
             if (string.Join(',', Events) != "value") throw new Exception("Session ran after failed conversion.");
             var session = OrmSession.Borrow(connection, profile, services);
-            var reading = Sql.Select(Sql.Project<Reading>(Sql.One().As("Value"))).First(session);
+            var reading = ReadDto(session);
             if (reading.Value != 1) throw new Exception("Ordinary generated DTO mapping failed.");
         }
         Console.WriteLine($"{args[0]} native routes, capture effects, checked overflow and ordinary DTO mapping passed.");

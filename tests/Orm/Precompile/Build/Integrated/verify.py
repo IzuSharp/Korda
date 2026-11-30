@@ -119,36 +119,40 @@ def verify(root):
         assert hashlib.file_digest(candidate, "sha256").digest() == hashlib.file_digest(consumed, "sha256").digest()
     build_folder, build_files = generation()
     assert len(build_files) == 2 and all(path.is_file() for path in build_files)
-    folder = None
-    requests = set()
-    for mode in ("Auto", "Off", "Auto"):
-        sdk("publish", "--no-restore", f"-p:KordaOrmPrecompileMode={mode}")
-        native = app / "bin/Release/net11.0/linux-x64/publish/Consumer"
-        with native.open("rb") as binary:
-            assert binary.read(4) == b"\x7fELF"
-        run(native, mode, env=env)
-        stamp = json.loads((intermediate / "KordaOrmCompileState.cache").read_bytes())
-        assert stamp["mode"] == mode
-        deps = json.loads((app / "bin/Release/net11.0/linux-x64/Consumer.deps.json").read_bytes())
-        forbidden = ("Korda.Orm.Compiler", "Microsoft.CodeAnalysis", "Korda.Orm.Precompile.Build", "Korda.Orm.Generators")
-        for target in deps["targets"].values():
-            for library in target.values():
-                assert all(not Path(path).name.startswith(forbidden) for path in library.get("runtime", {}))
-        if folder is None:
-            # The SDK's publish resolves additional runtime implementations. Compare like
-            # publish inputs across mode switches, and also retain the plain build's outputs.
-            folder, generated = generation()
-            generation_times = {p: p.stat().st_mtime_ns for p in (*generated, folder / "manifest.json")}
-        items = {Path(line) for line in (intermediate / "observed-compile.txt").read_text(encoding="utf-8-sig").splitlines()}
-        assert (app / "Program.cs" in items) == (mode == "Off")
-        assert (generated.isdisjoint(items) if mode == "Off" else generated <= items), items
-        current = set((store / "requests").iterdir())
-        if mode == "Off":
-            assert requests == current and stamp["inputHash"] == "none"
-        else:
-            assert generation()[0] == folder
-        assert all(p.stat().st_mtime_ns == timestamp for p, timestamp in generation_times.items())
-        requests = current
+    def modes(enabled, *options):
+        folder = None
+        requests = set()
+        for mode in (enabled, "Off", enabled):
+            sdk("publish", "--no-restore", f"-p:KordaOrmPrecompileMode={mode}", *options)
+            native = app / "bin/Release/net11.0/linux-x64/publish/Consumer"
+            with native.open("rb") as binary:
+                assert binary.read(4) == b"\x7fELF"
+            run(native, mode, env=env)
+            stamp = json.loads((intermediate / "KordaOrmCompileState.cache").read_bytes())
+            assert stamp["mode"] == mode
+            deps = json.loads((app / "bin/Release/net11.0/linux-x64/Consumer.deps.json").read_bytes())
+            forbidden = ("Korda.Orm.Compiler", "Microsoft.CodeAnalysis", "Korda.Orm.Precompile.Build", "Korda.Orm.Generators")
+            for target in deps["targets"].values():
+                for library in target.values():
+                    assert all(not Path(path).name.startswith(forbidden) for path in library.get("runtime", {}))
+            if folder is None:
+                # The SDK's publish resolves additional runtime implementations. Compare like
+                # publish inputs across mode switches, and also retain the plain build's outputs.
+                folder, generated = generation()
+                generation_times = {p: p.stat().st_mtime_ns for p in (*generated, folder / "manifest.json")}
+            items = {Path(line) for line in (intermediate / "observed-compile.txt").read_text(encoding="utf-8-sig").splitlines()}
+            assert (app / "Program.cs" in items) == (mode == "Off")
+            assert (generated.isdisjoint(items) if mode == "Off" else generated <= items), items
+            current = set((store / "requests").iterdir())
+            if mode == "Off":
+                assert requests == current and stamp["inputHash"] == "none"
+            else:
+                assert generation()[0] == folder
+            assert all(p.stat().st_mtime_ns == timestamp for p, timestamp in generation_times.items())
+            requests = current
+        return folder, generated
+
+    auto_folder, generated = modes("Auto")
     assert (app / "Program.cs").read_bytes() == (HERE / "Program.cs").read_bytes()
     prior = (store / "current.json").read_bytes()
     sdk("build", "--no-restore", "-p:KordaOrmPrecompileMode=Require", failure="ORMPC002")
@@ -158,9 +162,13 @@ def verify(root):
     file.write_bytes(content + b"\n#error corrupt\n")
     sdk("build", "--no-restore", failure="ORMPC018")
     file.write_bytes(content)
+    # Allow only the DTO site to use the runtime pipeline. The scalar query must now
+    # compile in Require and use its retained generation on the last publish.
+    require_folder, _ = modes("Require", "-p:DefineConstants=EXPLICIT_RUNTIME_DTO")
+    assert require_folder != auto_folder
     sdk("clean")
-    assert not folder.exists() and not build_folder.exists() and (intermediate / "KordaOrm.Build.lock").is_file()
-    print("Automatic compiler import, Native AOT Auto/Off/Auto, immutable output reuse and corruption checks passed.")
+    assert not require_folder.exists() and not auto_folder.exists() and not build_folder.exists() and (intermediate / "KordaOrm.Build.lock").is_file()
+    print("Automatic compiler import, Native AOT Auto/Off/Auto and Require/Off/Require, immutable output reuse and corruption checks passed.")
 
 
 if __name__ == "__main__":
