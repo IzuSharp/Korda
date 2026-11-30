@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Korda.Orm.Nested.Tests</AssemblyName>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MySqlConnector" Version="[3.0.0]" />
+    <ProjectReference Include="../../../../src/Orm/Execution/Korda.Orm.Execution.csproj" />
+    <ProjectReference Include="../../../../src/Orm/Generation/Korda.Orm.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../../../src/Orm/Nested/Korda.Orm.Nested.csproj" />
+    <Compile Include="../Rendering/Rules.cs" Link="Rules.cs" />
+    <Compile Include="../../Generation/Mappings/MappingServices.cs" Link="MappingServices.cs" />
+    <Compile Include="../../LanguageExpansion/ExpansionFixtureProfiles.cs" Link="ExpansionFixtureProfiles.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+<Project>
+  <Target Name="IsolateNormalGenerator" BeforeTargets="CoreCompile" Condition="'$(MSBuildProjectName)' == 'Korda.Orm.Generators'">
+    <ItemGroup>
+      <Compile Remove="Raw/**/*.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

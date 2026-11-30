@@ -914,9 +914,10 @@ internal class ExpansionTree
     private NestedMultisetNode RewriteNestedMultisetNode(NestedMultisetNode n)
     {
         var newQuery = (QueryNode)Visit(n.Query);
-        var newOrder = Map(n.Order, item => Rewrite(item));
-        if (ReferenceEquals(newQuery, n.Query) &&
-            newOrder == n.Order) return n;
+        if (ReferenceEquals(newQuery, n.Query)) return n;
+        // A rewrite can move the ordering into a new relation. The aggregate must
+        // consume the same keys as its completed source, including their new IDs.
+        var newOrder = newQuery switch { SelectNode select => select.OrderBy, SetNode set => set.OrderBy, _ => [] };
         return n with { Query = newQuery, Order = newOrder };
     }
 
