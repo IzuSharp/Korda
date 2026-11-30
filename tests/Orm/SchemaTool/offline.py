@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 
@@ -14,6 +15,59 @@ def run(*args, code=0):
     result = subprocess.run(["dotnet", str(TOOL), *args], capture_output=True, text=True)
     assert result.returncode == code, (args, result.stdout, result.stderr)
     return result
+
+
+def verify_physical_owner(directory, compiler, references):
+    snapshot = json.loads(SNAPSHOT.read_bytes())
+    snapshot["generation"]["namespace"] = "Renamed.Catalog"
+    snapshot["types"][0]["binding"]["sqlTypeMember"] = "CatalogTypes.ArchiveKey"
+    schema = directory / "catalog.korda-schema.json"
+    schema.write_text(json.dumps(snapshot))
+    custom = directory / "CatalogTypes.cs"
+    custom.write_text("public static class CatalogTypes { public static Korda.Orm.SqlType<long> ArchiveKey "
+                      "=> Korda.Orm.SqlTypes.Int64; }")
+    library = directory / "Catalog.dll"
+    response = directory / "catalog.rsp"
+    response.write_text(f'-target:library\n-out:"{library}"\n"{custom}"\n' + references)
+    physical = directory / "catalog-src"
+    run("generate", "--input", schema, "--output", physical, "--mappings", "true", "--mapping-compilation", response)
+
+    project = Path("src/Orm/Generation").resolve()
+    subprocess.run(["dotnet", "build", project, "-c", "Release", "-p:RestoreLockedMode=true"], check=True)
+    analyzer = project / "bin/Release/netstandard2.0/Korda.Orm.Generators.dll"
+    config = directory / "schema.globalconfig"
+    config.write_text(f"is_global = true\n[{schema}]\nbuild_metadata.AdditionalFiles.KordaOrmGeneration = None\n")
+    csc = ["dotnet", compiler, "-nologo", "-nullable:enable"]
+    build = [*csc, f"@{response}", f"-analyzer:{analyzer}", f"-additionalfile:{schema}", *sorted(physical.glob("*.g.cs"))]
+    subprocess.run([*build, f"-analyzerconfig:{config}"], check=True)
+
+    consumer = directory / "Consumer.cs"
+    consumer.write_text("""using System.Collections.Immutable;
+using System.Linq;
+using System.Reflection;
+using Korda.Orm;
+using Korda.Orm.Schema;
+var chunks = typeof(Renamed.Catalog.Rows.Archive).Assembly.GetCustomAttributes<CompiledSchemaAttribute>()
+    .Select(a => new SchemaMetadataChunk(a.SchemaId, a.CanonicalHash, a.ChunkIndex, a.ChunkCount, a.CanonicalJsonChunk))
+    .ToImmutableArray();
+var schema = Korda.Orm.Schema.SchemaMetadata.Read(chunks).Snapshot;
+return new Renamed.Catalog.Rows.Archive(42).Id == 42 && schema?.Generation.Namespace == "Renamed.Catalog"
+    && schema.Types.Single().Binding?.SqlTypeMember == "CatalogTypes.ArchiveKey"
+    && SchemaSnapshotCodec.Fingerprint(schema) == args[0] ? 0 : 1;
+""")
+    executable = directory / "Consumer.dll"
+    external = directory / "consumer.rsp"
+    external.write_text(f'-target:exe\n-out:"{executable}"\n-r:"{library}"\n"{consumer}"\n' + references)
+    subprocess.run([*csc, f"@{external}"], check=True)
+    for dependency in [*TOOL.parent.glob("Korda.Orm.*.dll"), TOOL.parent / "Dapper.AOT.dll"]:
+        (directory / dependency.name).symlink_to(dependency)
+    fingerprint = json.loads((physical / "korda-generated.manifest.json").read_bytes())["inputFingerprint"]
+    subprocess.run(["dotnet", "exec", "--runtimeconfig", TOOL.with_suffix(".runtimeconfig.json"),
+                    executable, fingerprint], check=True)
+
+    duplicate = subprocess.run(build, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    errors = set(re.findall(r"\berror ([A-Z]+\d+):", duplicate.stdout))
+    assert duplicate.returncode and errors == {"ORMGEN009"}, duplicate.stdout
 
 
 with tempfile.TemporaryDirectory() as directory:
@@ -51,9 +105,11 @@ with tempfile.TemporaryDirectory() as directory:
     dotnet = Path(location.rstrip("]")).parent
     refs = sorted((dotnet / "packs/Microsoft.NETCore.App.Ref").glob("11.*/ref/net11.0"))[-1]
     response = root / "schema.rsp"
-    response.write_text("-target:library\n-out:Fixture.dll\n" + "".join(
+    references = "".join(
         f'-r:"{path}"\n' for path in [*refs.glob("*.dll"), *TOOL.parent.glob("Korda.Orm.*.dll"), TOOL.parent / "Dapper.AOT.dll"]
-        if path != TOOL))
+        if path != TOOL)
+    response.write_text("-target:library\n-out:Fixture.dll\n" + references)
+    verify_physical_owner(root, dotnet / "sdk" / sdk / "Roslyn/bincore/csc.dll", references)
     run("generate", "--input", SNAPSHOT, "--output", output, "--mappings", "true", "--mapping-compilation", response)
     mapped = {e["path"] for e in json.loads(manifest.read_bytes())["files"]}
     assert any(p.startswith("Row_") for p in mapped)
