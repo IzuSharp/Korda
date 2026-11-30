@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Negative/**/*.cs" Condition="'$(CheckRejectedMariaDb)' != 'true'" />
+    <ProjectReference Include="../../../../src/Orm/Dialects/MariaDb/Korda.Orm.Dialects.MariaDb.csproj" />
+    <ProjectReference Include="../../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
+  </ItemGroup>
+</Project>
