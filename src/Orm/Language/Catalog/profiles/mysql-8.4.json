@@ -13737,6 +13737,25 @@
     },
     {
       "OperationId": "document.aggregate-order",
+      "AvailabilityId": "checked-array.direct-unary-enclosure",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.aggregate-options",
+        "document.aggregate.stored-argument",
+        "document.aggregate.exact-payload-octets",
+        "document.aggregate.null-or-empty",
+        "document.aggregate.mysql-canonical-octets",
+        "document.aggregate.mysql-session-packet",
+        "document.aggregate.mysql-reserve-unary-brackets"
+      ],
+      "LoweringRuleId": "document.aggregate.guarded-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
       "AvailabilityId": "checked-array.filter",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -13776,6 +13795,19 @@
     },
     {
       "OperationId": "document.aggregate-order",
+      "AvailabilityId": "checked-array.unproved-dependent-consumer",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.mysql-enclosing-packet",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
       "AvailabilityId": "checked-array.volatile",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -13808,11 +13840,27 @@
         "document.aggregate-options",
         "document.aggregate.stored-argument",
         "document.aggregate.exact-payload-octets",
-        "document.aggregate.null-or-empty"
+        "document.aggregate.null-or-empty",
+        "document.aggregate.mysql-canonical-octets",
+        "document.aggregate.mysql-session-packet",
+        "document.aggregate.mysql-consumer-provenance"
       ],
       "LoweringRuleId": "document.aggregate.guarded-array",
       "Phase": "Dialect",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.aggregate-order",
+      "AvailabilityId": "distinct-custom-conversion-or-domain",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.distinct-input",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -13852,7 +13900,10 @@
         "document.aggregate.exact-payload-octets",
         "document.aggregate.null-or-empty",
         "document.aggregate.scalar-encoding",
-        "document.aggregate.full-sort"
+        "document.aggregate.full-sort",
+        "document.aggregate.mysql-canonical-octets",
+        "document.aggregate.mysql-session-packet",
+        "document.aggregate.mysql-consumer-provenance"
       ],
       "LoweringRuleId": "document.aggregate.guarded-array",
       "Phase": "Dialect",
@@ -13870,7 +13921,10 @@
         "document.aggregate.exact-payload-octets",
         "document.aggregate.null-or-empty",
         "document.aggregate.signed-int16-int32-int64",
-        "document.aggregate.same-value-order"
+        "document.aggregate.same-value-order",
+        "document.aggregate.mysql-canonical-octets",
+        "document.aggregate.mysql-session-packet",
+        "document.aggregate.mysql-consumer-provenance"
       ],
       "LoweringRuleId": "document.aggregate.distinct-integer-array",
       "Phase": "Dialect",
@@ -14612,6 +14666,27 @@
     },
     {
       "OperationId": "document.json-array-agg",
+      "AvailabilityId": "checked-array.direct-unary-enclosure",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.aggregate-options",
+        "document.aggregate.stored-argument",
+        "document.aggregate.exact-payload-octets",
+        "document.aggregate.null-or-empty",
+        "document.aggregate.signed-int16-int32-int64",
+        "document.aggregate.same-value-order",
+        "document.aggregate.mysql-canonical-octets",
+        "document.aggregate.mysql-session-packet",
+        "document.aggregate.mysql-reserve-unary-brackets"
+      ],
+      "LoweringRuleId": "document.aggregate.distinct-integer-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg",
       "AvailabilityId": "checked-array.filter",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -14646,6 +14721,19 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.aggregate.unmaterialized-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg",
+      "AvailabilityId": "checked-array.unproved-dependent-consumer",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.mysql-enclosing-packet",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -14690,6 +14778,19 @@
     },
     {
       "OperationId": "document.json-array-agg",
+      "AvailabilityId": "distinct-custom-conversion-or-domain",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.distinct-input",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg",
       "AvailabilityId": "distinct-noninteger",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -14724,7 +14825,10 @@
         "document.aggregate.exact-payload-octets",
         "document.aggregate.null-or-empty",
         "document.aggregate.scalar-encoding",
-        "document.aggregate.full-sort"
+        "document.aggregate.full-sort",
+        "document.aggregate.mysql-canonical-octets",
+        "document.aggregate.mysql-session-packet",
+        "document.aggregate.mysql-consumer-provenance"
       ],
       "LoweringRuleId": "document.aggregate.guarded-array",
       "Phase": "Dialect",
@@ -14742,7 +14846,10 @@
         "document.aggregate.exact-payload-octets",
         "document.aggregate.null-or-empty",
         "document.aggregate.signed-int16-int32-int64",
-        "document.aggregate.same-value-order"
+        "document.aggregate.same-value-order",
+        "document.aggregate.mysql-canonical-octets",
+        "document.aggregate.mysql-session-packet",
+        "document.aggregate.mysql-consumer-provenance"
       ],
       "LoweringRuleId": "document.aggregate.distinct-integer-array",
       "Phase": "Dialect",
@@ -14760,6 +14867,27 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.aggregate.omitted-null-array",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "checked-array.direct-unary-enclosure",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.aggregate-options",
+        "document.aggregate.stored-argument",
+        "document.aggregate.exact-payload-octets",
+        "document.aggregate.null-or-empty",
+        "document.aggregate.signed-int16-int32-int64",
+        "document.aggregate.same-value-order",
+        "document.aggregate.mysql-canonical-octets",
+        "document.aggregate.mysql-session-packet",
+        "document.aggregate.mysql-reserve-unary-brackets"
+      ],
+      "LoweringRuleId": "document.aggregate.distinct-integer-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -14804,6 +14932,19 @@
     },
     {
       "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "checked-array.unproved-dependent-consumer",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.mysql-enclosing-packet",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
       "AvailabilityId": "checked-array.volatile",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -14838,11 +14979,27 @@
         "document.aggregate.exact-payload-octets",
         "document.aggregate.null-or-empty",
         "document.aggregate.signed-int16-int32-int64",
-        "document.aggregate.same-value-order"
+        "document.aggregate.same-value-order",
+        "document.aggregate.mysql-canonical-octets",
+        "document.aggregate.mysql-session-packet",
+        "document.aggregate.mysql-consumer-provenance"
       ],
       "LoweringRuleId": "document.aggregate.distinct-integer-array",
       "Phase": "Dialect",
       "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-array-agg-distinct",
+      "AvailabilityId": "distinct-custom-conversion-or-domain",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.aggregate-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.aggregate.distinct-input",
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -14882,7 +15039,10 @@
         "document.aggregate.exact-payload-octets",
         "document.aggregate.null-or-empty",
         "document.aggregate.signed-int16-int32-int64",
-        "document.aggregate.same-value-order"
+        "document.aggregate.same-value-order",
+        "document.aggregate.mysql-canonical-octets",
+        "document.aggregate.mysql-session-packet",
+        "document.aggregate.mysql-consumer-provenance"
       ],
       "LoweringRuleId": "document.aggregate.distinct-integer-array",
       "Phase": "Dialect",
