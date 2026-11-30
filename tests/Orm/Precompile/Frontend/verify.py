@@ -1,0 +1,16 @@
+"""Build-host tests for Roslyn binding, evaluation order and scalar template parity."""
+import argparse
+from pathlib import Path
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+parser = argparse.ArgumentParser()
+parser.add_argument("--suite", choices=("binding", "evaluation", "semantics", "coverage"), default="all")
+if __name__ == "__main__":
+    args = parser.parse_args()
+    if args.suite == "coverage":
+        # Full acceptance also needs the production catalogue and the cross-family corpus.
+        coverage = HERE.parent / "Coverage" / "verify.py"
+        subprocess.run(["python3", str(coverage)], check=True)
+    subprocess.run(["dotnet", "run", "--configuration", "Release", "--project", str(HERE),
+                    "--", "all" if args.suite == "coverage" else args.suite], check=True)
