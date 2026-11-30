@@ -1,0 +1,19 @@
+{
+  "sql": "SELECT \"u\".\"id\" AS \"Id\" FROM \"users\" AS \"u\" EXCEPT SELECT \"__korda_set_0\".\"__korda_c0\" AS \"Id\" FROM (SELECT \"u\".\"id\" AS \"__korda_c0\" FROM \"users\" AS \"u\" WHERE \"u\".\"id\" >= 2 EXCEPT SELECT \"u\".\"id\" AS \"Id\" FROM \"users\" AS \"u\" WHERE \"u\".\"id\" = 3) AS \"__korda_set_0\"",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int64"
+    }
+  ],
+  "rows": [
+    [
+      1
+    ],
+    [
+      3
+    ]
+  ]
+}

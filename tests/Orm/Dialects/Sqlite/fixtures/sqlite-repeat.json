@@ -1,0 +1,37 @@
+{
+  "sql": "SELECT \"u\".\"id\" AS \"Id\" FROM \"users\" AS \"u\" WHERE (\"u\".\"score\" >= @p0 OR \"u\".\"id\" = @p1) ORDER BY \"u\".\"id\" ASC",
+  "parameters": [
+    {
+      "slot": "threshold",
+      "elementIndex": -1,
+      "ordinal": 0,
+      "name": "p0",
+      "sqlType": "int64"
+    },
+    {
+      "slot": "threshold",
+      "elementIndex": -1,
+      "ordinal": 1,
+      "name": "p1",
+      "sqlType": "int64"
+    }
+  ],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int64"
+    }
+  ],
+  "rows": [
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ]
+  ]
+}

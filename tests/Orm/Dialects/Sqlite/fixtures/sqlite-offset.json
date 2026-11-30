@@ -1,0 +1,27 @@
+{
+  "sql": "SELECT \"u\".\"id\" AS \"Id\" FROM \"users\" AS \"u\" LIMIT -1 OFFSET @p0",
+  "parameters": [
+    {
+      "slot": "offset",
+      "elementIndex": -1,
+      "ordinal": 0,
+      "name": "p0",
+      "sqlType": "int32"
+    }
+  ],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int64"
+    }
+  ],
+  "rows": [
+    [
+      2
+    ],
+    [
+      3
+    ]
+  ]
+}

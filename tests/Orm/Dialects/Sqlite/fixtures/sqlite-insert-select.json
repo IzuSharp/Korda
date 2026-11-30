@@ -1,0 +1,6 @@
+{
+  "sql": "INSERT INTO \"users\" AS \"u\" (\"id\", \"name\") SELECT \"u\".\"id\" AS \"Value1\", \"u\".\"name\" AS \"Value2\" FROM \"users\" AS \"u\" WHERE 1 ON CONFLICT DO NOTHING",
+  "parameters": [],
+  "result": [],
+  "rows": []
+}

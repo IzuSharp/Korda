@@ -1,0 +1,22 @@
+{
+  "sql": "SELECT (CASE json_type(\"u\".\"doc\", '$.n') WHEN 'true' THEN 'true' WHEN 'false' THEN 'false' ELSE ((\"u\".\"doc\") -> '$.n') END) AS \"v\" FROM \"users\" AS \"u\" ORDER BY \"u\".\"id\" ASC",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "v",
+      "sqlType": "json"
+    }
+  ],
+  "rows": [
+    [
+      null
+    ],
+    [
+      "null"
+    ],
+    [
+      "\"null\""
+    ]
+  ]
+}

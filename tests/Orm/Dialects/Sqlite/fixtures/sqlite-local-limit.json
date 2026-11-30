@@ -1,0 +1,33 @@
+{
+  "sql": "SELECT \"u\".\"id\" AS \"Id\" FROM \"users\" AS \"u\" UNION ALL SELECT \"__korda_set_0\".\"__korda_c0\" AS \"Id\" FROM (SELECT \"u\".\"id\" AS \"__korda_c0\" FROM \"users\" AS \"u\" ORDER BY \"u\".\"id\" DESC LIMIT @p0) AS \"__korda_set_0\"",
+  "parameters": [
+    {
+      "slot": "limit",
+      "elementIndex": -1,
+      "ordinal": 0,
+      "name": "p0",
+      "sqlType": "int32"
+    }
+  ],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int64"
+    }
+  ],
+  "rows": [
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      3
+    ]
+  ]
+}

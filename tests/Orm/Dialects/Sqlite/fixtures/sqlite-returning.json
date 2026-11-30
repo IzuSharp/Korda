@@ -1,0 +1,37 @@
+{
+  "sql": "UPDATE \"users\" AS \"u\" SET \"name\" = @p0 WHERE \"u\".\"id\" = @p1 RETURNING \"id\" AS \"Id\", \"name\" AS \"Name\"",
+  "parameters": [
+    {
+      "slot": "newName",
+      "elementIndex": -1,
+      "ordinal": 0,
+      "name": "p0",
+      "sqlType": "text"
+    },
+    {
+      "slot": "id",
+      "elementIndex": -1,
+      "ordinal": 1,
+      "name": "p1",
+      "sqlType": "int64"
+    }
+  ],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int64"
+    },
+    {
+      "ordinal": 1,
+      "alias": "Name",
+      "sqlType": "text"
+    }
+  ],
+  "rows": [
+    [
+      1,
+      "newName"
+    ]
+  ]
+}

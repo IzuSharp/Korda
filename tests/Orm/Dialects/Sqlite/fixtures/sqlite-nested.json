@@ -1,0 +1,46 @@
+{
+  "sql": "SELECT \"u\".\"id\" AS \"Id\", CAST((CASE WHEN (\"c\".\"id\" IS NULL) THEN 0 ELSE 1 END) AS INTEGER) AS \"__korda_n0_p\", \"c\".\"id\" AS \"__korda_n0_c0\", ((SELECT json_group_array(JSON_ARRAY(\"c\".\"id\") ORDER BY \"c\".\"id\" ASC) AS \"nested_payload\" FROM \"children\" AS \"c\" WHERE \"c\".\"parent\" = \"u\".\"id\")) AS \"__korda_n1_c0\" FROM \"users\" AS \"u\" LEFT JOIN \"children\" AS \"c\" ON \"c\".\"parent\" = \"u\".\"id\" ORDER BY \"u\".\"id\" ASC",
+  "parameters": [],
+  "result": [
+    {
+      "ordinal": 0,
+      "alias": "Id",
+      "sqlType": "int64"
+    },
+    {
+      "ordinal": 1,
+      "alias": "__korda_n0_p",
+      "sqlType": "int64"
+    },
+    {
+      "ordinal": 2,
+      "alias": "__korda_n0_c0",
+      "sqlType": "int64"
+    },
+    {
+      "ordinal": 3,
+      "alias": "__korda_n1_c0",
+      "sqlType": "text"
+    }
+  ],
+  "rows": [
+    [
+      1,
+      1,
+      42,
+      "[[42]]"
+    ],
+    [
+      2,
+      0,
+      null,
+      "[]"
+    ],
+    [
+      3,
+      0,
+      null,
+      "[]"
+    ]
+  ]
+}
