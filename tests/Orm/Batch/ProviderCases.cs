@@ -1,4 +1,6 @@
+using System.Data;
 using System.Data.Common;
+using Dapper;
 using System.Runtime.CompilerServices;
 using Korda.Orm.Execution;
 
@@ -34,6 +36,19 @@ public static class ProviderCases
         {
             await using var transactional = await borrow(tx);
             Require(BatchPlan.Create(Entry(30)).Execute(transactional, new(TimeoutSeconds: 7)).RecordsAffected == 1);
+            if (mysql)
+            {
+                // Pinned Dapper.AOT's native array route leaves DbBatch.Transaction unset.
+                var original = DapperAotExtensions.Command(connection, tx, insert.Sql, CommandType.Text, 7,
+                    session.Services.Commands);
+                BoundArguments Arguments(long n) => new(insert.Id, insert.Parameters, ParameterValues.Empty.With(value, n));
+                try
+                {
+                    original.Execute(new[] { Arguments(31), Arguments(32) }, batchSize: -1);
+                    throw new InvalidDataException("Expected the upstream transaction assignment gap.");
+                }
+                catch (InvalidOperationException error) when (error.Message.Contains("transaction", StringComparison.OrdinalIgnoreCase)) { }
+            }
             await tx.RollbackAsync();
         }
         try
@@ -44,6 +59,30 @@ public static class ProviderCases
         catch (DbException e)
         {
             Require(e.Data["KordaBatchFailure"] is BatchFailureContext { DispatchStarted: true, Outcome: BatchOutcome.RolledBack });
+        }
+        if (profile.Family == DatabaseFamily.PostgreSql)
+        {
+            try
+            {
+                BatchPlan.Create(Entry(50), Entry(10)).Execute(session);
+                throw new InvalidDataException("Duplicate insert succeeded without a caller transaction.");
+            }
+            catch (DbException) { }
+        }
+        if (!sqlite)
+        {
+            string wait = mysql ? "select sleep(10)" : "select pg_sleep(10)";
+            var slow = SqlTemplates.DeclareMutation(wait, profile, []).Bind(ParameterValues.Empty).AsCommand();
+            using var stop = new CancellationTokenSource(TimeSpan.FromMilliseconds(300));
+            try
+            {
+                await BatchPlan.Create(slow).ExecuteAsync(session, cancellationToken: stop.Token);
+                throw new InvalidDataException("The provider failed to cancel the executing batch.");
+            }
+            catch (OperationCanceledException e) when (stop.IsCancellationRequested)
+            {
+                Require(e.Data["KordaBatchFailure"] is BatchFailureContext { DispatchStarted: true, Outcome: BatchOutcome.Unknown });
+            }
         }
         setup.CommandText = "select n from batch_probe order by n";
         using var rows = setup.ExecuteReader();
