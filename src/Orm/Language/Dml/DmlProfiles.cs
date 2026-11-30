@@ -129,19 +129,32 @@ internal static partial class DmlValidator
 
     private static void CheckOldRowReferences(IEnumerable<AssignmentNode> assignments, SqlProfile profile)
     {
-        var written = assignments.Select(a => a.Target.Name.Segments[0]).ToHashSet(StringComparer.Ordinal);
-        foreach (var assignment in assignments)
+        var writes = assignments.ToArray();
+        var written = writes.Select(a => a.Target.Name.Segments[0]).ToHashSet(StringComparer.Ordinal);
+        for (int i = 0; i < writes.Length; i++)
         {
-            var own = assignment.Target;
-            foreach (var read in Descendants(assignment.Value).OfType<ColumnNode>())
-                if (read.Relation == own.Relation && read.Name.Segments[0] != own.Name.Segments[0] &&
-                    written.Contains(read.Name.Segments[0]))
-                    throw Unsupported(profile, "KORM-DIALECT-007", "OldRowAssignments");
+            var own = writes[i].Target;
+            Check(writes[i].Value, $"Assignments[{i}].Value");
+            void Check(SqlNode node, string path)
+            {
+                if (node is ColumnNode read && read.Relation == own.Relation &&
+                    read.Name.Segments[0] != own.Name.Segments[0] && written.Contains(read.Name.Segments[0]))
+                    throw new KordaOrmException("KORM-DIALECT-007", "OldRowAssignments",
+                        $"Assignment to '{own.Name.Segments[0]}' reads another assigned column '{read.Name.Segments[0]}' under non-simultaneous update semantics.")
+                        { Profile = profile, ExpressionPath = path };
+                int childIndex = 0;
+                foreach (var child in Children(node)) Check(child, $"{path}[{childIndex++}]");
+            }
         }
     }
 
     private static KordaOrmException Unsupported(SqlProfile profile, string code, string feature) =>
-        new(code, feature, $"{feature} is unavailable for {profile.Family}.") { Profile = profile };
+        new(code, feature, code switch
+        {
+            "KORM-DIALECT-004" => $"Conflict policy '{feature}' cannot preserve its declared target on '{profile.Family}'.",
+            "KORM-DIALECT-005" => $"RETURNING form '{feature}' is not supported by profile '{profile.Family}'.",
+            _ => $"{feature} is unavailable for {profile.Family}."
+        }) { Profile = profile };
 
     private static IEnumerable<SqlNode> Descendants(SqlNode root, bool enterQueries = true)
     {

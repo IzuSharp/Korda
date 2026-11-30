@@ -13,15 +13,15 @@ internal static class RankedSelections
             throw new KordaOrmException("KORM-QUERY-002", "DistinctOn", "DISTINCT ON requires a key.");
         source = SqlSemanticBuilder.ResolvePositions(source);
         var keys = source.Distinct.Keys;
-        var seen = new HashSet<int>();
+        var remaining = keys.ToList();
         foreach (var order in source.OrderBy)
         {
-            int i = 0;
-            while (i < keys.Length && !QueryExpressions.Equivalent(keys[i], order.Expression)) i++;
-            if (i < keys.Length) seen.Add(i);
-            else if (seen.Count < keys.Length)
-                throw new KordaOrmException("KORM-QUERY-002", "DistinctOn", "The initial ordering must cover the DISTINCT ON keys.");
-            else break;
+            if (remaining.RemoveAll(key => QueryExpressions.Equivalent(key, order.Expression)) > 0) continue;
+            if (remaining.Count == 0) break;
+            if (!keys.Any(key => QueryExpressions.Equivalent(key, order.Expression)))
+                throw new KordaOrmException("KORM-DIALECT-006", "DistinctOn",
+                    "Lowering 'DistinctOn' cannot preserve evaluation semantics at 'OrderBy'.")
+                    { Profile = profile, ExpressionPath = "OrderBy" };
         }
         if (profile.Family == DatabaseFamily.PostgreSql) return source;
         RequireMovable(source, profile);
