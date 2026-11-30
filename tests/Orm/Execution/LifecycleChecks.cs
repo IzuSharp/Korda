@@ -56,6 +56,19 @@ internal static partial class Program
         original[1] = 9;
         Require(score.Bind(frozen).Single(session) == 717, "List parameters lost their frozen values or physical occurrences.");
 
+        var binary = Sql.Param("payload", SqlTypes.Binary);
+        var mutable = new byte[] { 1, 2, 255 };
+        var captured = ParameterValues.Empty.With(binary, mutable);
+        mutable[0] = 0;
+        var binaryOccurrence = new ParameterOccurrence(binary.Id, -1, 0, "p0", binary.Type.Descriptor);
+        var checkBlob = SqlTemplates.Declare<long>("select case when hex(@p0)='0102FF' then 1 else 0 end as value",
+            services.Profile, [binaryOccurrence], shape);
+        Require(checkBlob.Bind(captured).First(session) == 1, "Caller mutation changed a frozen binary parameter.");
+        int sessionReads = 0;
+        OrmSession ObserveSession() { sessionReads++; return session; }
+        Code("KORM-BIND-001", () => checkBlob.Bind(ParameterValues.Empty).First(ObserveSession()));
+        Require(sessionReads == 0, "Pure binding moved past evaluation of a later session argument.");
+
         var one = Fresh();
         Require(await one.FirstAsync(session) == 5L, "FirstAsync returned the wrong row.");
         Code("KORM-EXEC-006", () => one.FirstAsync(session));
@@ -85,6 +98,9 @@ internal static partial class Program
         await iter.DisposeAsync();
         Code("KORM-EXEC-006", () => streaming.First(session));
         Require(blocked.First(session) == 5, "Busy preflight consumed its invocation.");
+        var all = new List<long>();
+        await foreach (var item in Fresh().StreamAsync(session)) all.Add(item);
+        Require(all.SequenceEqual([5L, 6L]) && Fresh().First(session) == 5L, "Stream EOF lost rows or retained the lease.");
 
         var nullSql = "select NULL as value";
         var optionalShape = ResultShape.Flat([new(0, "value", SqlTypes.NullableInt64.Descriptor)]);
@@ -92,6 +108,19 @@ internal static partial class Program
             .Single(session) is null, "A nullable SQL value became a CLR default.");
         Code("KORM-MAP-003", () => SqlTemplates.Declare<long>(nullSql, services.Profile, [], shape)
             .Bind(ParameterValues.Empty).First(session));
+
+        var noArgs = new BoundArguments(new("raw"), [], ParameterValues.Empty);
+        Command<BoundArguments> Raw(string sql) => DapperAotExtensions.Command(connection, sql, CommandType.Text, -1, services.Commands);
+        Require(Raw("select 42 as custom").QuerySingle(noArgs, Mapping<long>.Get().BindRaw(services)) == 42,
+            "A raw scalar required a fixed alias.");
+        Code("KORM-MAP-002", () => Raw("select 1 as a, 2 as b").QuerySingle(noArgs, Mapping<long>.Get().BindRaw(services)));
+        var dynamicMapping = Mapping<DynamicRecord>.Get().BindRaw(services);
+        var dynamicRows = Raw("select 7 as result union all select NULL").QueryBuffered(noArgs, dynamicMapping);
+        Require(dynamicRows.Count == 2 && ReferenceEquals(dynamicRows[0].Shape, dynamicRows[1].Shape) &&
+            dynamicRows[0].Get("result", SqlTypes.NullableInt64) == 7 && dynamicRows[1].Get("result", SqlTypes.NullableInt64) is null &&
+            services.RawBindings == 1 && services.CellReads == 2, "Raw dynamic rows rebound or decoded their first cell twice.");
+        Code("KORM-MAP-002", () => Raw("select 1 as x, 2 as X").QuerySingle(noArgs, dynamicMapping));
+        Code("KORM-MAP-002", () => Raw("select 1 as x union all select 'different'").QueryBuffered(noArgs, dynamicMapping));
 
         var wrong = SqlTemplates.Declare<long>("select 0 as wrong", services.Profile, [], shape);
         Code("KORM-MAP-002", () => wrong.Bind(ParameterValues.Empty).First(session));
@@ -125,6 +154,13 @@ internal static partial class Program
         Require(compiled.Single(session, Capture(12L)) == 12 && await compiled.SingleAsync(session, Capture(27L)) == 27,
             "Compiled execution retained a previous argument.");
         Require(preparations == 1, "The session prepared one immutable plan more than once.");
+        int renderedBeforeCompiled = services.Lowerings;
+        var iterator = compiled.StreamAsync(session, Capture(54L)).GetAsyncEnumerator();
+        Require(await iterator.MoveNextAsync() && iterator.Current == 54, "Compiled stream did not read its frozen value.");
+        Code("KORM-EXEC-002", () => compiled.First(session, Capture(3L)));
+        await iterator.DisposeAsync();
+        Require(compiled.First(session, Capture(4L)) == 4 && services.Lowerings == renderedBeforeCompiled,
+            "Compiled execution rendered a runtime AST or failed to release its stream.");
         await using var second = OrmSession.Borrow(connection, services.Profile, services);
         Require(compiled.Single(second, Capture(45L)) == 45 && preparations == 2, "Compiled metadata escaped its session.");
 
@@ -180,6 +216,31 @@ internal static partial class Program
         Sql.Rollback().ToSavepoint("recovery").Execute(caller);
         await Sql.ReleaseSavepoint("recovery").ExecuteAsync(caller);
         control.Commit();
+        using var nativeDdl = connection.CreateCommand();
+        nativeDdl.CommandText = "create table driver_probe(x integer)";
+        int expectedDdl = nativeDdl.ExecuteNonQuery();
+        var ddl = Sql.CreateTable("typed_probe").Column("x", SqlTypes.Int64).ToCommand();
+        Require(await DdlExecutionExtensions.ExecuteAsync(ddl, session) == expectedDdl, "Typed DDL changed the driver sentinel.");
+        var table = Table.Define(new(["typed_probe"]));
+        var col = table.Column("x", SqlTypes.Int64);
+        using (var recoveryTx = connection.BeginTransaction())
+        {
+            await using var recoverySession = OrmSession.Borrow(connection, services.Profile, services, recoveryTx);
+            void Add(long x) => Sql.InsertInto(table, col).Values(Sql.Value(x, SqlTypes.Int64)).Execute(recoverySession);
+            Add(1L);
+            SqlStatementExecutionExtensions.Execute(Sql.Savepoint("retry_point"), recoverySession);
+            Add(99L);
+            Sql.Rollback().ToSavepoint("retry_point").Execute(recoverySession);
+            Add(2L);
+            Sql.ReleaseSavepoint("retry_point").Execute(recoverySession);
+            recoveryTx.Commit();
+        }
+        Require(Sql.Select(col).From(table).OrderBy(col.Asc()).ToList(session).SequenceEqual([1L, 2L]),
+            "The savepoint did not restore the [1,2] recovery vector.");
+        var insertRow = Sql.InsertInto(table, col).Values(Sql.Value(31L, SqlTypes.Int64));
+        Require(insertRow.Execute(session) == 1, "Fluent mutation did not use the driver's nonquery path.");
+        var returning = insertRow.Returning(Sql.Project<long>(col.As("value")));
+        Require(await returning.SingleAsync(session) == 31L, "RETURNING lost the user's projection or returned an affected count.");
         Require(SqlTemplates.Declare<long>("select sum(x) as value from lifecycle_fixture", services.Profile, [], shape)
             .Bind(ParameterValues.Empty).Single(session) == 148L, "The driver transaction or savepoint was bypassed.");
     }
