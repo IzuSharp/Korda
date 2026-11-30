@@ -25,7 +25,19 @@ internal static partial class Program
         RoundTrip(SqlTypes.Text,"O'Brien\0one");
         RoundTrip(SqlTypes.Binary,new byte[]{0,255,2},(a,b) => a.SequenceEqual(b));
         RoundTrip(SqlTypes.Uuid,Guid.NewGuid());
-        RoundTrip(SqlTypes.Decimal,999.99m);
+        RoundTrip(SqlTypes.Boolean,true);
+        RoundTrip(SqlTypes.Boolean,false);
+        var fixedPoint = SqlTypes.Define<decimal>(SqlTypes.Decimal.Descriptor with { Facets = new(Precision:5, Scale:2) });
+        RoundTrip(fixedPoint,999.99m);
+        void Reject<T>(SqlType<T> type, T value) => Throws("KORM-BIND-005", () =>
+            services.ValidateValue(type,value,new(default,-1,0,"p0",type.Descriptor)));
+        Reject(fixedPoint,1000m);
+        Reject(fixedPoint,1.001m);
+        Reject(SqlTypes.Timestamp,DateTime.UnixEpoch);
+        Reject(SqlTypes.Timestamp,new DateTime(2024,1,1).AddTicks(1));
+        Throws("KORM-BIND-005", () => services.ValidateParameter(AdvancedTypeCatalog.Jsonb.Descriptor));
+        Throws("KORM-EXEC-001", () => services.ValidateOutput(SqlTypes.Int64,System.Data.ParameterDirection.Output));
+        RoundTrip(Sql.GetDataType<JsonText?>(), null);
         RoundTrip(SqlTypes.Date,new DateOnly(2021,12,29));
         RoundTrip(SqlTypes.Timestamp,new DateTime(2021,12,29).AddTicks(1234560));
         RoundTrip(SqlTypes.TimestampTz,new DateTimeOffset(2021,12,29,23,24,25,TimeSpan.Zero).AddTicks(1234560));
@@ -47,6 +59,16 @@ internal static partial class Program
             Throws("KORM-MAP-002", () => services.BindReader<long>(SqlTypes.Int64.Descriptor)(r,6));
             Throws("KORM-TYPE-005", () => services.BindReader<TimeSpan>(SqlTypes.DayToSecond.Descriptor)(r,7));
             Throws("KORM-MAP-002", () => services.BindRawDynamicReader(r,3));
+        }
+        cmd.CommandText = "SELECT 32768, -32769, 'bad', '1.00'";
+        using (var invalid = cmd.ExecuteReader())
+        {
+            Check(invalid.Read());
+            var narrow = services.BindReader<short>(SqlTypes.Int16.Descriptor, "cast.int16.checked");
+            Throws("KORM-TYPE-005", () => narrow(invalid,0));
+            Throws("KORM-TYPE-005", () => narrow(invalid,1));
+            Throws("KORM-TYPE-005", () => services.BindReader<JsonText>(AdvancedTypeCatalog.Json.Descriptor)(invalid,2));
+            Throws("KORM-TYPE-005", () => services.BindReader<decimal>(fixedPoint.Descriptor)(invalid,3));
         }
         cmd.CommandText = "SELECT '123'";
         using (var first = cmd.ExecuteReader())

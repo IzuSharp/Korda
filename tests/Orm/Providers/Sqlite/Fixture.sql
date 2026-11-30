@@ -12,3 +12,9 @@ CREATE TABLE indexed_values(id INTEGER,value TEXT);
 CREATE UNIQUE INDEX unconditional ON indexed_values(value,id);
 CREATE UNIQUE INDEX partial_only ON indexed_values(value) WHERE value IS NOT NULL;
 CREATE UNIQUE INDEX expression_only ON indexed_values(length(value));
+CREATE TABLE departments(id bigint PRIMARY KEY, name varchar(100) NOT NULL);
+CREATE TABLE users(id bigint PRIMARY KEY, name varchar(100) NOT NULL, age bigint,
+                   active bigint NOT NULL, department_id bigint);
+INSERT INTO departments VALUES (1,'Engineering'),(2,'Operations');
+INSERT INTO users VALUES (1,'Alice',32,1,1),(2,'Bob',18,1,1),(3,'Carol',NULL,0,2),
+    (4,'Dana',44,1,2),(5,'Eve',18,1,NULL);
