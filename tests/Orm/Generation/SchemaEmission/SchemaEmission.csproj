@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/Orm/Schema/Korda.Orm.SchemaModel.csproj" />
+    <Compile Include="Program.cs" />
+    <Compile Include="../../../../src/Orm/Generation/Model/SchemaPlanBuilder.cs" />
+    <Compile Include="../../../../src/Orm/Generation/Emission/SchemaDeclarationWriter.cs" />
+    <Compile Include="../../../../src/Orm/Generation/Emission/SchemaSourceEmitter.cs" />
+  </ItemGroup>
+</Project>

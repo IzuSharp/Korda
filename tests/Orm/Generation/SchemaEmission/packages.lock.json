@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net11.0": {
+      "korda.orm.contracts": {
+        "type": "Project"
+      },
+      "korda.orm.schemamodel": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
+          "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.types": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Contracts": "[0.1.0-preview.1, )"
+        }
+      }
+    }
+  }
+}
