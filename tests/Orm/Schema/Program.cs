@@ -18,7 +18,7 @@ internal static class Program
         var declared = SchemaBindingResolver.Resolve(archive, archive.Relations[0].Columns[0].Id)!;
         var descriptor = Korda.Orm.SqlTypes.Int64.Descriptor;
         Require(declared.SqlTypeMember == "Korda.Orm.SqlTypes." + nameof(Korda.Orm.SqlTypes.Int64) &&
-            descriptor.RuntimeClrType == typeof(long) && declared.ClrTypeName == typeof(long).FullName, "Built-in Types binding");
+            descriptor.ClrType == typeof(long) && declared.ClrTypeName == typeof(long).FullName, "Built-in Types binding");
         var canonical = File.ReadAllBytes(args.Single());
         Require(SchemaSnapshotCodec.Write(archive).SequenceEqual(canonical), "Hand-authored declarative schema");
         var fromJson = SchemaSnapshotCodec.Read(canonical);
