@@ -15,18 +15,26 @@ var source = SourceText.From(input, Encoding.UTF8, SourceHashAlgorithm.Sha256);
 var tree = CSharpSyntaxTree.ParseText(source, path: args[0]);
 var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
     .Distinct().Select(path => MetadataReference.CreateFromFile(path));
-var compilation = CSharpCompilation.Create("IndependentConsumer", [tree], references,
+// Compile the exact original async method alongside the generated sites, so the native
+// consumer observes the same C# source once through each route.
+var unit = tree.GetCompilationUnitRoot();
+var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
+var asyncOriginal = consumer.Members.OfType<MethodDeclarationSyntax>().Single(m => m.Identifier.ValueText == "AsyncCardinality")
+    .WithIdentifier(SyntaxFactory.Identifier("OriginalAsyncCardinality"));
+var baseline = unit.WithMembers([consumer.WithMembers([asyncOriginal])]);
+var oracle = CSharpSyntaxTree.Create(baseline, (CSharpParseOptions)tree.Options, "OriginalAsync.g.cs", Encoding.UTF8);
+var compilation = CSharpCompilation.Create("IndependentConsumer", [tree, oracle], references,
     new CSharpCompilationOptions(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable));
 var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
 var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, SqlPrecompilePolicy.Auto,
     [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
-if (sites.Length != 27) throw new Exception("Expected all original scalar terminal and expression sites.");
+if (sites.Length != 28) throw new Exception("Expected all original scalar terminal and expression sites.");
 var replacements = new List<SiteReplacement>();
 foreach (var site in sites)
 {
     if (site.Plan is not { } plan) throw new Exception(site.Diagnostic?.Message);
-    if (compilation.GetSemanticModel(tree).GetEnclosingSymbol(site.Site.SourceSpan.Start)?.Name == "Unknown")
+    if (compilation.GetSemanticModel(tree).GetEnclosingSymbol(site.Site.SourceSpan.Start)?.Name is "Unknown" or "UnknownAsync")
     {
         if (CompiledSiteEmitter.TryEmit(compilation, plan, out _, out var reason) || string.IsNullOrEmpty(reason))
             throw new Exception("Unknown session provenance was not retained.");
