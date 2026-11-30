@@ -330,7 +330,9 @@
   "orm-precompile-emit": {
     "sources": ["src/Orm/Compiler/Emission/", "src/Orm/Compiler/Rewrite/"],
     "tests": ["tests/Orm/Precompile/Emission/"],
-    "depends": ["orm-compiler-model", "orm-precompile-frontend", "orm-types", "orm-render", "orm-execution", "orm-generator"]
+    "depends": ["orm-compiler-model", "orm-precompile-frontend", "orm-types", "orm-render", "orm-execution", "orm-generator"],
+    "run": ["python3", "tests/Orm/Precompile/Emission/verify.py", "--all"],
+    "resources": ["dotnet", "native"]
   },
   "orm-precompile-host": {
     "sources": ["src/Orm/Compiler/Program.cs", "src/Orm/Compiler/Hosting/", "src/Orm/Compiler/Inputs/", "src/Orm/Compiler/IO/"],

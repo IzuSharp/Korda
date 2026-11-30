@@ -1,0 +1,90 @@
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace Korda.Orm.Compiler.Rewrite;
+
+internal sealed record SiteReplacement(InvocationExpressionSyntax Original, InvocationExpressionSyntax Replacement,
+    string GeneratedPath, string GeneratedSource);
+
+internal static class RewriteVerifier
+{
+    // Rebind the entire cohort together. In particular, two generated names that collide must
+    // never appear as individually successful sites in the build result.
+    internal static CSharpCompilation Apply(CSharpCompilation original, IReadOnlyList<SiteReplacement> sites)
+    {
+        var rewritten = original;
+        var checks = new List<(SyntaxTree Tree, SyntaxAnnotation Marker, Binding Before, bool CompareSymbol)>();
+        var names = original.SyntaxTrees.Select(t => t.FilePath).ToHashSet(StringComparer.Ordinal);
+        foreach (var group in sites.GroupBy(s => s.Original.SyntaxTree))
+        {
+            var tree = group.Key;
+            var model = original.GetSemanticModel(tree);
+            var root = tree.GetRoot();
+            var replacements = new Dictionary<SyntaxNode, SyntaxNode>();
+            var markers = new Dictionary<ExpressionSyntax, SyntaxAnnotation>();
+            var before = new Dictionary<ExpressionSyntax, Binding>();
+            int previousEnd = 0;
+            foreach (var site in group.OrderBy(s => s.Original.SpanStart))
+            {
+                if (!names.Add(site.GeneratedPath) || !replacements.TryAdd(site.Original, site.Replacement))
+                    throw Invalid("Duplicate generated document or source replacement.");
+                if (site.Original.ContainsDirectives || site.Original.SpanStart < previousEnd)
+                    throw Invalid("A source region overlaps another owner or contains an active directive.");
+                previousEnd = site.Original.Span.End;
+                foreach (var ancestor in site.Original.AncestorsAndSelf().OfType<ExpressionSyntax>())
+                {
+                    if (!markers.TryAdd(ancestor, new SyntaxAnnotation())) continue;
+                    before.Add(ancestor, Binding.At(model, ancestor));
+                }
+                var generated = CSharpSyntaxTree.ParseText(site.GeneratedSource, (CSharpParseOptions)tree.Options,
+                    site.GeneratedPath, System.Text.Encoding.UTF8);
+                rewritten = rewritten.AddSyntaxTrees(generated);
+            }
+            var output = root.ReplaceNodes(markers.Keys, (node, withChildren) =>
+            {
+                SyntaxNode result = replacements.TryGetValue(node, out var replacement)
+                    ? replacement.WithTriviaFrom(node)
+                    : CallerInfoPreserver.Preserve(model, node, withChildren);
+                return result.WithAdditionalAnnotations(markers[node]);
+            });
+            var changed = tree.WithRootAndOptions(output, tree.Options);
+            rewritten = rewritten.ReplaceSyntaxTree(tree, changed);
+            foreach (var (node, marker) in markers)
+                checks.Add((changed, marker, before[node], !replacements.ContainsKey(node)));
+        }
+        var error = rewritten.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error);
+        if (error is not null) throw Invalid(error.ToString());
+
+        foreach (var (tree, marker, before, compareSymbol) in checks)
+        {
+            var node = (ExpressionSyntax)tree.GetRoot().GetAnnotatedNodes(marker).Single();
+            var after = Binding.At(rewritten.GetSemanticModel(tree), node);
+            if (before.Type != after.Type || before.Converted != after.Converted ||
+                before.Conversion != after.Conversion || compareSymbol && before.Symbol != after.Symbol)
+                throw Invalid("A source replacement changed an enclosing symbol, type or conversion at " + node.GetLocation());
+        }
+        return rewritten;
+    }
+
+    private sealed record Binding(string? Symbol, string? Type, string? Converted, string Conversion)
+    {
+        internal static Binding At(SemanticModel model, ExpressionSyntax expression)
+        {
+            var type = model.GetTypeInfo(expression);
+            var conversion = model.GetConversion(expression);
+            return new(Identity(model.GetSymbolInfo(expression).Symbol), Identity(type.Type), Identity(type.ConvertedType),
+                conversion + "|" + Identity(conversion.MethodSymbol));
+        }
+
+        private static string? Identity(ISymbol? symbol) => symbol is null ? null :
+            symbol.ContainingAssembly?.Identity + "|" + symbol.GetDocumentationCommentId() + "|" +
+            symbol.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat
+                .WithMemberOptions(SymbolDisplayMemberOptions.IncludeContainingType |
+                    SymbolDisplayMemberOptions.IncludeParameters | SymbolDisplayMemberOptions.IncludeType)
+                .WithMiscellaneousOptions(SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier |
+                    SymbolDisplayMiscellaneousOptions.EscapeKeywordIdentifiers));
+    }
+
+    internal static InvalidOperationException Invalid(string message) => new("ORMPC017: " + message);
+}
