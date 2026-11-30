@@ -101,7 +101,7 @@ var bad = Bindings();
 bad["Bindings"]![0]!["GenericArity"] = -1;
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(bad.ToJsonString())), "negative arity");
 var wrong = Bindings();
-wrong["Bindings"]![0]!["ReturnType"] = "System.Void";
+wrong["Bindings"]!.AsArray().Single(row => (string?)row!["OperationId"] == "execution.first")!["ReturnType"] = "System.Void";
 var altered = MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrong.ToJsonString()));
 var first = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
     .First(call => call.Expression.ToString().EndsWith(".First", StringComparison.Ordinal));
