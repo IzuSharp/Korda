@@ -1,0 +1,3 @@
+{
+  "sql": "INSERT INTO \"users\" (\"id\", \"name\", \"score\", \"email\") VALUES ($1, $2, $3, $4) ON CONFLICT (\"id\") DO UPDATE SET \"name\" = \"excluded\".\"name\" RETURNING \"id\" AS \"Id\", \"name\" AS \"Name\""
+}

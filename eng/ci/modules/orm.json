@@ -143,7 +143,10 @@
   },
   "orm-postgres-dialect": {
     "sources": ["src/Orm/Dialects/PostgreSql/"],
-    "tests": ["tests/Orm/Dialects/PostgreSql/"]
+    "tests": ["tests/Orm/Dialects/PostgreSql/"],
+    "shared_tests": ["tests/Orm/LanguageExpansion/native_fixture.py"],
+    "run": ["python3", "tests/Orm/Dialects/PostgreSql/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-sqlite-dialect": {
     "sources": ["src/Orm/Dialects/Sqlite/"],

@@ -1,0 +1,3 @@
+{
+  "sql": "ORDER BY \"u\".\"score\" ASC NULLS LAST, \"u\".\"id\" ASC"
+}

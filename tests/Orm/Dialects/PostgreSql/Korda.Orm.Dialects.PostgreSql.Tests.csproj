@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <DefineConstants Condition="'$(CheckRejectedPostgres)' == 'true'">$(DefineConstants);REJECT_PACKET_DECLARATION</DefineConstants>
+    <OutputType>Exe</OutputType>
+    <IsAotCompatible>true</IsAotCompatible>
+    <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/Orm/Dialects/PostgreSql/Korda.Orm.Dialects.PostgreSql.csproj" />
+    <ProjectReference Include="../../../../src/Orm/Rendering/Korda.Orm.Rendering.csproj" />
+  </ItemGroup>
+</Project>
