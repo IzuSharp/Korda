@@ -5,6 +5,8 @@ import re
 import subprocess
 import sys
 
+from bindings import verify as verify_bindings
+
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -17,7 +19,7 @@ def main():
     build = ["dotnet", "build", HERE / "CompileCases/CompileCases.csproj", "-c", "Release",
              "--artifacts-path", OUTPUT / "compile"]
     subprocess.run(build, cwd=ROOT, check=True)
-    for case in ("WrongMetadata", "WrongRange"):
+    for case in ("WrongMetadata", "WrongRange", "WrongJsonField"):
         run = subprocess.run([*build, "--no-restore", f"-p:Negative={case}"], cwd=ROOT,
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         errors = [line for line in run.stdout.splitlines() if ": error " in line]
@@ -28,6 +30,7 @@ def main():
     subprocess.run(["dotnet", "publish", HERE / "Korda.Orm.AdvancedTypes.Tests.csproj", "-c", "Release",
                     "-r", "linux-x64", "-p:PublishAot=true", "--artifacts-path", OUTPUT / "aot",
                     "-o", publish], cwd=ROOT, check=True)
+    verify_bindings(publish)
     subprocess.run([publish / "Korda.Orm.AdvancedTypes.Tests"], cwd=ROOT, check=True)
 
 
