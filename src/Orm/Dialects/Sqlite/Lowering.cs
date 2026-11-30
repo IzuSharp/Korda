@@ -52,7 +52,24 @@ internal sealed class SqliteLowering(SqlNode root, SqlProfile profile) : SqlTree
     private QueryNode RenameOutputs(QueryNode child, ImmutableArray<ProjectionItem> columns)
     {
         if (child is SelectNode select)
-            return select with { Projection = columns };
+        {
+            // ORDER BY the original projected alias must read the projected value once.
+            // Repeating its expression can duplicate a parameter or a volatile SQL call.
+            var order = select.OrderBy.Select(sort =>
+            {
+                if (sort.Expression is AliasNode alias)
+                {
+                    for (int i = 0; i < select.Projection.Length; i++)
+                    {
+                        var item = select.Projection[i];
+                        if (item.Alias == alias.Alias && QueryExpressions.Equivalent(item.Expression, alias.Expression))
+                            return sort with { Expression = new LiteralNode(new TypedLiteral.IntegerValue(i + 1), SqlTypes.Int32.Descriptor) };
+                    }
+                }
+                return sort;
+            }).ToImmutableArray();
+            return select with { Projection = columns, OrderBy = order };
+        }
         if (child is SetNode set)
         {
             var original = SqlSemanticBuilder.QueryOutputs(set.Left);

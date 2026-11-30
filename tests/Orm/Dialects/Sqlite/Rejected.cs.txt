@@ -1,0 +1,6 @@
+using Korda.Orm;
+
+internal static class Rejected
+{
+    internal static SqlProfile TooManyParameters() => SqliteProfile.Create(long.MaxValue);
+}

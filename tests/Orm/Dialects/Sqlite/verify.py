@@ -31,6 +31,12 @@ def main():
                 raise ValueError(f"Parameter or result layout differs for {fixture.name}")
             if (outputs / (case + ".sql")).read_text() != expected["sql"]:
                 raise ValueError(f"SQL differs for {fixture.name}")
+        rejected = subprocess.run(
+            ["dotnet", "build", project, "-c", "Release", "--artifacts-path", work / "artifacts",
+             "-p:CheckRejectedSqlite=true", "-p:RestoreLockedMode=true"], capture_output=True, text=True)
+        errors = [line for line in rejected.stdout.splitlines() if ": error " in line]
+        if rejected.returncode == 0 or not errors or any("Rejected.cs.txt" not in line or "CS1503" not in line for line in errors):
+            raise RuntimeError("Expected an out-of-range parameter limit declaration to fail compilation.\n" + rejected.stdout)
         oracle = ORM_TESTS / "Conformance/cases/types/ORACLE-PARAM-03.json"
         if (outputs / "oracle-param-03.sql").read_text() != json.loads(oracle.read_text())["expectedSql"]["sqlite-3.45"]:
             raise ValueError("ORACLE-PARAM-03 SQLite SQL mismatch")

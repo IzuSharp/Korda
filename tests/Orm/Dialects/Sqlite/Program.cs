@@ -38,6 +38,12 @@ Reject("KORM-DIALECT-002", () => SqlRenderer.Render(membership, profile, RenderS
 var empty = SqlRenderer.Render(membership, small, RenderShape.Empty.WithList(list, 0));
 Check(empty.Parameters.IsEmpty && empty.Sql.EndsWith("WHERE FALSE", StringComparison.Ordinal), empty.Sql);
 
+var marker = Sql.Value(two).As("marker");
+var localAlias = Sql.Select(marker).From(users).OrderBy(marker.Desc()).LimitLiteral(1);
+var aliasSort = SqlRenderer.Render(rows.UnionAll(localAlias), profile);
+Check(aliasSort.Parameters is [{ Slot: var localSlot }] && localSlot == two.Id &&
+    aliasSort.Sql.Contains("ORDER BY 1 DESC LIMIT 1", StringComparison.Ordinal), aliasSort.Sql);
+
 var b = rows.Where(id.Ge(Sql.Literal(2L)));
 var c = rows.Where(id.Eq(Sql.Literal(3L)));
 var set = SqlRenderer.Render(rows.Except(b.Except(c)), profile);
