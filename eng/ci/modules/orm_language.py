@@ -4,7 +4,7 @@ import json
 from pathlib import PurePosixPath
 
 from catalog import git
-from modules.orm_language_servers import AGGREGATE_SERVERS, ATOM_SERVERS, NESTED_SERVERS, TABLE_SERVERS, SERVER_SUITES, fixture_suites, source_servers
+from modules.orm_language_servers import AGGREGATE_SERVERS, ATOM_SERVERS, DECLARED_SERVERS, NESTED_SERVERS, TABLE_SERVERS, SERVER_SUITES, fixture_suites, source_servers
 
 MODULE = "orm-language-expansion-tests"
 TESTS = "tests/Orm/LanguageExpansion/"
@@ -125,6 +125,8 @@ def profile_suites(path, entries, old_entries):
                 owned = {op["OperationId"] for op in blob(entry)["Operations"]} & remaining
                 if owned:
                     suites.update(FAMILIES[family].split())
+                    if engine and family == "X01":
+                        suites.add("declared." + engine)
                     if engine and family in AGGREGATE_FAMILIES:
                         suites.add("aggregates." + engine)
                     remaining -= owned
@@ -146,6 +148,8 @@ def family_suites(families):
     if families is None or any(f not in FAMILIES for f in families):
         return set(COMMANDS)
     suites = {suite for f in families for suite in FAMILIES[f].split()}
+    if "X01" in families:
+        suites.update(DECLARED_SERVERS)
     if "N01" in families:
         suites.update(NESTED_SERVERS)
     if AGGREGATE_FAMILIES.intersection(families):

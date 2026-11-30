@@ -66,6 +66,9 @@ public static class ExecutionCommandExtensions
         session.ValidateProfile(command.Profile);
         session.CheckRequirement(command.SessionRequirement);
         session.Services.ValidateConnection(session.Connection, session.Transaction);
+        if (command.CommandType != CommandType.Text &&
+            (command.CommandType != CommandType.StoredProcedure || !session.Services.GetExecutionCapabilities(session.Connection).StoredProcedures))
+            throw OrmSession.Incompatible();
         command.Arguments.Preflight(session.Services, command.CommandType);
         command.Result.Declared?.Preflight(session.Services);
         var slots = command.Arguments.OutputSlots;
