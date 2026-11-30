@@ -74,6 +74,15 @@ Require(session.QuerySingle<int>("SELECT @first", new { first = 7, unused = 4 })
 Require(session.QuerySingle<string?>("SELECT @value", RawParameters.Empty.With("value", SqlTypes.NullableText, null)) == null);
 Require(session.QuerySingle<int>("SELECT @Value", new ClosedArguments<int>(9)) == 9);
 Require(session.QuerySingle<int>("SELECT @Value", new StructArguments(11)) == 11);
+OrmSession? optionalSession = session;
+Require(optionalSession?.QuerySingle<int>("SELECT @conditional", new { conditional = 8 }) == 8);
+Require(session.QuerySingle<int>("SELECT @a - @b", new { a = 7, b = 3 }) == 4);
+Require(session.QuerySingle<int>("SELECT @a - @b", new { b = 4, a = 7 }) == 3);
+Require(session.QuerySingle<long>("SELECT @a - @b", new { a = 7L, b = 2 }) == 5);
+string known = "value";
+string? absent = null;
+Require(session.QuerySingle<string?>("SELECT @shared", new { shared = known }) == known);
+Require(session.QuerySingle<string?>("SELECT @shared", new { shared = absent }) == null);
 var injected = "'; DROP TABLE stable; --";
 Require(session.QuerySingle<string>("SELECT @payload AS value /* @unused */", new { payload = injected }) == injected);
 session.Execute("CREATE TABLE nullable_column (value TEXT)");

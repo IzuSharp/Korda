@@ -22,8 +22,7 @@ internal static class RawBindingPipeline
 {
     internal static void Initialize(IncrementalGeneratorInitializationContext context)
     {
-        var calls = context.SyntaxProvider.CreateSyntaxProvider(static (node, _) => node is InvocationExpressionSyntax
-            { Expression: MemberAccessExpressionSyntax or SimpleNameSyntax }, Discover)
+        var calls = context.SyntaxProvider.CreateSyntaxProvider(static (node, _) => node is InvocationExpressionSyntax call && IsCandidate(call.Expression), Discover)
             .Where(static c => c != null).Select(static (c, _) => c!);
         context.RegisterSourceOutput(calls.Where(static c => c.Error != null), static (output, c) => output.ReportDiagnostic(c.Error!));
         var plans = calls.Where(static c => c.Plan != null).Select(static (c, _) => c.Plan!).Collect();
@@ -33,6 +32,22 @@ internal static class RawBindingPipeline
             if (input.Left.Length != 0)
                 output.AddSource("KordaOrm.RawBindings.g.cs", SourceText.From(RawBinderWriter.Emit(input.Left, input.Right), Encoding.UTF8));
         });
+    }
+
+    private static bool IsCandidate(ExpressionSyntax expression)
+    {
+        var name = expression switch
+        {
+            MemberAccessExpressionSyntax member => member.Name,
+            MemberBindingExpressionSyntax conditional => conditional.Name,
+            SimpleNameSyntax simple => simple,
+            _ => null
+        };
+        return name?.Identifier.ValueText is "Command" or "Procedure" or "Add" or "AddRaw" or
+            "Execute" or "ExecuteAsync" or "ExecuteScalar" or "ExecuteScalarAsync" or
+            "Stream" or "StreamAsync" or "Query" or "QueryAsync" or "QueryMultiple" or "QueryMultipleAsync" or
+            "QueryFirst" or "QueryFirstAsync" or "QueryFirstOrDefault" or "QueryFirstOrDefaultAsync" or
+            "QuerySingle" or "QuerySingleAsync" or "QuerySingleOrDefault" or "QuerySingleOrDefaultAsync";
     }
 
     private static Candidate? Discover(GeneratorSyntaxContext context, CancellationToken token)
@@ -45,8 +60,8 @@ internal static class RawBindingPipeline
         var arg = call.Arguments.FirstOrDefault(a => a.Parameter?.Name == "parameters" && a.ArgumentKind != ArgumentKind.DefaultValue);
         if (arg == null) return null;
         var value = arg.Value;
-        while (value is IConversionOperation { IsImplicit: true } conversion) value = conversion.Operand;
-        if (value.ConstantValue is { HasValue: true, Value: null } || value.Type?.ToDisplayString() == "Korda.Orm.Execution.RawParameters") return null;
+        while (value is IConversionOperation { IsImplicit: true, Type.SpecialType: SpecialType.System_Object } conversion) value = conversion.Operand;
+        if (value.ConstantValue is { HasValue: true, Value: null } || SymbolEqualityComparer.Default.Equals(value.Type, target.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.Execution.RawParameters"))) return null;
         Candidate Invalid() => new(null, Diagnostic.Create(OrmGeneratorDiagnostics.RawShape, arg.Syntax.GetLocation(),
             "Expected a closed accessible Raw parameter shape. Use RawParameters for explicitly typed values."));
         if (value.Type is not INamedTypeSymbol type || type.SpecialType == SpecialType.System_Object ||
