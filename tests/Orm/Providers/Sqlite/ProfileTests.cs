@@ -9,23 +9,27 @@ internal static partial class Program
 {
     private static async Task ProfileChecks(OrmSession owned, SqliteConnection borrowed)
     {
-        string version = owned.QuerySingle<string>("SELECT sqlite_version()");
-        string source = owned.QuerySingle<string>("SELECT sqlite_source_id()");
+        var handle = borrowed.Handle!;
+        var profile = SqliteProfile.Create(raw.sqlite3_limit(handle, raw.SQLITE_LIMIT_VARIABLE_NUMBER, -1));
+        var text = ResultShape.Flat([new(0, "value", SqlTypes.Text.Descriptor)]);
+        string ReadText(string sql) => SqlTemplates.Declare<string>(sql, profile, [], text).Bind(ParameterValues.Empty).Single(owned);
+        string version = ReadText("SELECT sqlite_version() AS value");
+        string source = ReadText("SELECT sqlite_source_id() AS value");
         Check(version == raw.sqlite3_libversion().utf8_to_string());
         Check(source == raw.sqlite3_sourceid().utf8_to_string());
         Check(Version.Parse(version) >= new Version(3, 45) && Version.Parse(version) < new Version(4, 0));
         Check(source.Length >= 60 && DateTime.TryParseExact(source[..19], "yyyy-MM-dd HH:mm:ss",
             CultureInfo.InvariantCulture, DateTimeStyles.None, out _));
-        try { owned.QuerySingle<string>("SELECT \"missing_column\""); throw new Exception("Unexpected DQS string literal."); }
+        try { ReadText("SELECT \"missing_column\" AS value"); throw new Exception("Unexpected DQS string literal."); }
         catch (SqliteException error) when (error.SqliteErrorCode == 1 && error.Message.Contains("missing_column", StringComparison.Ordinal)) { }
         try
         {
-            owned.Execute("CREATE TABLE bad_check (amount INTEGER CHECK (amount <> \"missing_column\"))");
+            SqlTemplates.DeclareMutation("CREATE TABLE bad_check (amount INTEGER CHECK (amount <> \"missing_column\"))", profile, [])
+                .Bind(ParameterValues.Empty).Execute(owned);
             throw new Exception("A missing quoted identifier was treated as a string inside a DDL expression.");
         }
         catch (SqliteException error) when (error.SqliteErrorCode == 1 && error.Message.Contains("missing_column", StringComparison.Ordinal)) { }
 
-        var handle = borrowed.Handle!;
         int[] flags = [raw.SQLITE_DBCONFIG_DQS_DDL, raw.SQLITE_DBCONFIG_DQS_DML];
         foreach (int flag in flags) Check(raw.sqlite3_db_config(handle, flag, 0, out _) == raw.SQLITE_OK);
         foreach (int flag in flags)
@@ -45,7 +49,10 @@ internal static partial class Program
         try
         {
             await using var limited = await SqliteSession.BorrowAsync(borrowed);
-            Check(limited.Command("SELECT 1").Profile.Settings["max_parameters"] == "3");
+            var term = Sql.Value(1L);
+            var allowed = term.Add(term).Add(term);
+            Check(await Sql.Select(allowed.As("value")).SingleAsync(limited) == 3L);
+            Throws("KORM-DIALECT-002", () => Sql.Select(allowed.Add(term).As("value")).Single(limited));
             Check(raw.sqlite3_limit(handle, raw.SQLITE_LIMIT_VARIABLE_NUMBER, -1) == 3);
         }
         finally { raw.sqlite3_limit(handle, raw.SQLITE_LIMIT_VARIABLE_NUMBER, previous); }

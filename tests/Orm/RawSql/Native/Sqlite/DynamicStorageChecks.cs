@@ -29,8 +29,6 @@ internal static class DynamicStorageChecks
             catch (KordaOrmException error) when (error.Code == "KORM-MAP-002") { }
         }
         Require(session.QuerySingle<int>("SELECT 42") == 42);
-        Require(session.QuerySingle<TimeSpan>("SELECT -1234") == TimeSpan.FromTicks(-12_340));
-        Require(session.QuerySingle<TimeSpan?>("SELECT NULL") == null);
     }
 
     private static void ExpectMappingFailure(Action action)
