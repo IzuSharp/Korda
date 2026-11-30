@@ -10,7 +10,7 @@ namespace Korda.Orm.PostgreSql;
 // The explicitly closed wire type is shared by ordinary and native batch commands.
 internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[] storageNames,
     Func<T, TStore> encode, Func<TStore, T> decode, SqlTypeId? element = null,
-    Func<DbDataReader,int,TStore>? read = null)
+    Func<DbDataReader,int,TStore>? read = null, Func<NpgsqlParameter>? createOutput = null)
     : IProviderReadCodec<T>, IProviderWriteCodec<T>, IProviderOutputCodec<T>
 {
     public void ValidateType(SqlTypeDescriptor type)
@@ -67,14 +67,15 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     public DbParameter CreateOutput(in ParameterTarget target, SqlType<T> type, ParameterDirection direction, T input, ParameterOccurrence occurrence)
     {
         ValidateDirection(type, direction);
-        // Npgsql assigns the returned field or DBNull through the untyped Value setter.
-        // A non-nullable NpgsqlParameter<TStore> would throw before the required-NULL policy can run.
-        var parameter = new NpgsqlParameter();
+        // Npgsql reads typed outputs using GetFieldValue<T>. Nullable storage preserves SQL NULL
+        // and the requested wire carrier even when GetValue would select a different default.
+        var parameter = createOutput?.Invoke() ?? new NpgsqlParameter();
         Initialize(parameter, target, type, occurrence, direction);
         if (direction == ParameterDirection.InputOutput)
         {
             ValidateValue(type, input, occurrence);
-            parameter.Value = input is null ? DBNull.Value : encode(input);
+            if (input is not null) parameter.Value = encode(input);
+            else if (createOutput is null) parameter.Value = DBNull.Value;
         }
         return parameter;
     }
