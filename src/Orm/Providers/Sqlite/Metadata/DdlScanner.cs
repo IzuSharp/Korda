@@ -19,8 +19,9 @@ internal sealed class DdlScanner
         if (first < 0) throw Unsupported();
         var declaration = new List<Token>();
         int depth = 1;
-        foreach (var t in tokens.Skip(first + 1))
+        for (int i = first + 1; i < tokens.Count; i++)
         {
+            var t = tokens[i];
             if (t.Is(")")) depth--;
             if (depth == 0 || depth == 1 && t.Is(","))
             {
@@ -29,7 +30,11 @@ internal sealed class DdlScanner
                 if (!(name.Is("CONSTRAINT") || name.Is("PRIMARY") || name.Is("UNIQUE") || name.Is("CHECK") || name.Is("FOREIGN"))
                     && !columns.TryAdd(name.Text, declaration)) throw Unsupported();
                 declaration = [];
-                if (depth == 0) return;
+                if (depth == 0)
+                {
+                    if (tokens.Skip(i + 1).Any(tail => tail.Is("(") || tail.Is(")"))) throw Unsupported();
+                    return;
+                }
                 continue;
             }
             if (t.Is("(")) depth++;
