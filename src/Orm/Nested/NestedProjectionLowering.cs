@@ -43,13 +43,13 @@ internal sealed class NestedProjectionLowering(SqlProfile profile, ImmutableArra
                 kind = ResultMemberKind.Collection;
                 shape = collection.Shape;
                 NestedValidator.ValidateCellEncoding(shape, profile);
-                Add(expression, parent.HasValue ? alias : PhysicalAlias(nodeIndex++, 0), PayloadType(), nullable, "nested.payload.utf8");
+                Add(expression, parent.HasValue ? alias : PhysicalAlias(nodeIndex++, 0), PayloadType(item.Type), nullable, "nested.payload.utf8");
                 break;
             case AggregateCallNode {Operation: AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct} aggregate:
                 kind = ResultMemberKind.Collection;
                 shape = SqlSemanticBuilder.RequireCollectionShape(aggregate);
                 NestedValidator.ValidateCellEncoding(shape, profile);
-                Add(expression, parent.HasValue ? alias : PhysicalAlias(nodeIndex++, 0), PayloadType(), nullable, "nested.payload.utf8");
+                Add(expression, parent.HasValue ? alias : PhysicalAlias(nodeIndex++, 0), PayloadType(item.Type), nullable, "nested.payload.utf8");
                 break;
             default:
                 kind = ResultMemberKind.Scalar;
@@ -61,11 +61,11 @@ internal sealed class NestedProjectionLowering(SqlProfile profile, ImmutableArra
     }
 
     private NestedShapeDescriptor ExpandRow(ImmutableArray<ProjectionItem> children, NestedShapeDescriptor declared,
-        SqlNode? presence, bool nullable)
+        CastNode? presence, bool nullable)
     {
         int index = nodeIndex++, start = columns.Count;
         if (presence is not null)
-            Add(presence, PhysicalAlias(index, null), SqlTypes.Int64.Descriptor, nullable, null);
+            Add(presence, PhysicalAlias(index, null), presence.ResultType, nullable, null);
         var members = ImmutableArray.CreateBuilder<ResultMember>(children.Length);
         var json = ImmutableArray.CreateBuilder<NestedJsonMember>(children.Length);
         for (int i = 0; i < children.Length; i++)
@@ -84,13 +84,19 @@ internal sealed class NestedProjectionLowering(SqlProfile profile, ImmutableArra
             JsonMembers = json.MoveToImmutable() };
     }
 
-    private SqlTypeDescriptor PayloadType() => new(new(profile.Family switch
+    private SqlTypeDescriptor PayloadType(SqlTypeDescriptor collectionType)
     {
-        DatabaseFamily.PostgreSql => "pg.jsonb",
-        DatabaseFamily.MySql => "json",
-        DatabaseFamily.Sqlite or DatabaseFamily.MariaDb => "text",
-        _ => throw new ArgumentOutOfRangeException(nameof(profile))
-    }), typeof(ReadOnlyMemory<byte>), SqlNullability.NonNull, new());
+        var id = new SqlTypeId(profile.Family switch
+        {
+            DatabaseFamily.PostgreSql => "pg.jsonb",
+            DatabaseFamily.MySql => "json",
+            DatabaseFamily.Sqlite or DatabaseFamily.MariaDb => "text",
+            _ => throw new ArgumentOutOfRangeException(nameof(profile))
+        });
+        return collectionType.RuntimeClrType is null
+            ? SqlTypeDescriptor.FromMetadata(id, ClrTypeIdentity.FromRuntime(typeof(ReadOnlyMemory<byte>)), SqlNullability.NonNull, new())
+            : new(id, typeof(ReadOnlyMemory<byte>), SqlNullability.NonNull, new());
+    }
 
     private void Add(SqlNode expression, string alias, SqlTypeDescriptor type, bool nullable, string? conversion)
     {
@@ -111,8 +117,12 @@ internal sealed class NestedProjectionLowering(SqlProfile profile, ImmutableArra
         return alias;
     }
 
-    private static SqlNode Presence(NestedOptionalRowNode optional)
+    private static CastNode Presence(NestedOptionalRowNode optional)
     {
+        if (optional.Shape.RowColumns is not [{ Type: var type, ConversionId: null }, ..] || type != SqlTypes.Int64.Descriptor)
+            throw new KordaOrmException("KORM-NESTED-001", "Nested.Optional",
+                $"Nested row '{optional.Shape.MappingId}' requires a non-null Int64 presence column.")
+                { ExpressionPath = optional.Shape.MappingId };
         SqlNode absent = optional.Shape.Presence switch
         {
             NestedPresencePolicy.Key when optional.PresenceKey is not null => new NullTestNode(optional.PresenceKey, false),
@@ -122,7 +132,6 @@ internal sealed class NestedProjectionLowering(SqlProfile profile, ImmutableArra
             _ => throw new KordaOrmException("KORM-NESTED-001", "Nested.Optional",
                 $"Nested row '{optional.Shape.MappingId}' has no valid presence proof.")
         };
-        var type = SqlTypes.Int64.Descriptor;
         var zero = new LiteralNode(new TypedLiteral.IntegerValue(0), type);
         var one = new LiteralNode(new TypedLiteral.IntegerValue(1), type);
         return new CastNode(new CaseNode(CaseKind.Searched, null, [new(absent, zero)], one, type, null), type, null);
