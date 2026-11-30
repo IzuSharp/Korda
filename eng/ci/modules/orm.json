@@ -199,7 +199,9 @@
   },
   "orm-advanced-types": {
     "sources": ["src/Orm/AdvancedTypes/"],
-    "tests": ["tests/Orm/AdvancedTypes/"]
+    "tests": ["tests/Orm/AdvancedTypes/"],
+    "run": ["python3", "tests/Orm/AdvancedTypes/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-nested": {
     "sources": ["src/Orm/Nested/"],
