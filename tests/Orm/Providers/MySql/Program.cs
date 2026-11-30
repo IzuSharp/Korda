@@ -81,7 +81,15 @@ try
     cmd.CommandText = "INSERT INTO korda_driver_parent VALUES (1,1)";
     await cmd.ExecuteNonQueryAsync();
     var reader = new MySqlCatalogReader();
-    var snapshot = await reader.ReadAsync(db,new(profile,[new("*",db.Database,"korda_driver_*")],[],new("Demo.Rows",true,true),[],UnresolvedTypePolicy.Record));
+    var catalogOptions = new SchemaReadOptions(profile,[new("*",db.Database,"korda_driver_*")],[],
+        new("Demo.Rows",true,true),[],UnresolvedTypePolicy.Record);
+    var snapshot = await reader.ReadAsync(db,catalogOptions);
+    try
+    {
+        await reader.ReadAsync(db,catalogOptions with { UnresolvedTypes = UnresolvedTypePolicy.Error });
+        throw new Exception("Expected an unresolved MySQL enum to require an explicit codec.");
+    }
+    catch (SchemaValidationException error) when (error.Diagnostics.Any(d => d.Code == "ORMSCHEMA007")) { }
     var table = snapshot.Relations.Single(t => t.Name.Name == "korda_driver_values");
     var byName = table.Columns.ToDictionary(c => c.Name);
     Check(table.ForeignKeys.Single().SourceColumns.SequenceEqual(new[]{byName["a"].Id,byName["b"].Id}),"foreign key order");
@@ -92,6 +100,17 @@ try
     Check(snapshot.Types.Single(t => t.Id == byName["json_value"].TypeId).Binding?.ClrTypeName == "Korda.Orm.JsonText" &&
         snapshot.Types.Single(t => t.Id == byName["plain_text"].TypeId).Binding?.ClrTypeName == "System.String","JSON versus ordinary text");
     Check(snapshot.Types.Single(t => t.Id == byName["mood"].TypeId).EnumLabels.SequenceEqual(new[]{"sad","ok","happy"}),"enum label order");
+    var choicesType = snapshot.Types.Single(t => t.Id == byName["choices"].TypeId);
+    Check(choicesType.StoreName.Name.StartsWith("set(",StringComparison.OrdinalIgnoreCase) &&
+        choicesType.Id != byName["mood"].TypeId && choicesType.EnumLabels.SequenceEqual(new[]{"sad","ok","happy"}),"distinct SET physical type");
+    var moodCodec = new SchemaTypeBinding("System.String","Korda.Orm.SqlTypes.NullableText","fixture.mysql.mood");
+    var setCodec = moodCodec with { CodecId = "fixture.mysql.choices" };
+    var strict = await reader.ReadAsync(db,catalogOptions with {
+        UnresolvedTypes = UnresolvedTypePolicy.Error,
+        Overrides = [new(byName["mood"].Id, TypeBinding:moodCodec), new(choicesType.Id, TypeBinding:setCodec)]
+    });
+    Check(SchemaBindingResolver.Resolve(strict,byName["mood"].Id) == moodCodec &&
+        SchemaBindingResolver.Resolve(strict,byName["choices"].Id) == setCodec,"explicit enum and set bindings");
     cmd.CommandText = "SELECT a FROM korda_driver_parent WHERE SLEEP(10)=0 ORDER BY a";
     using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(250));
     var watch = System.Diagnostics.Stopwatch.StartNew();

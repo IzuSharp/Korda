@@ -9,6 +9,8 @@ internal static class ScalarTests
     internal static async Task Run(MySqlConnection connection, MySqlServices services)
     {
         await using var cmd = connection.CreateCommand();
+        Reject("KORM-MAP-002", () => services.ValidateResult(new(0,"required",SqlTypes.NullableText.Descriptor),
+            new(0,"required",typeof(string),false)));
         var amount = SqlTypes.Define<decimal>(new(new("decimal"),typeof(decimal),SqlNullability.NonNull,new(Precision:5,Scale:2)));
         var decimalUse = Use(amount, "amount");
         services.ValidateValue(amount,999.99m,decimalUse);

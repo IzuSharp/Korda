@@ -63,17 +63,29 @@ public sealed class MySqlServices : ProviderServices
         codecs.GetWrite<T>(type.Descriptor.Id).ValidateValue(type, value, occurrence);
     }
     /// <inheritdoc/>
-    public override void ValidateResult(ResultColumn column, RowMember member) =>
+    public override void ValidateResult(ResultColumn column, RowMember member)
+    {
+        if (!member.IsNullable && column.Type.Nullability != SqlNullability.NonNull)
+            throw ProviderCodecCatalog.Mismatch(column.Alias, column.Ordinal);
         codecs.GetRead(column, member).ValidateDescriptor(column.Type);
+    }
     /// <inheritdoc/>
     public override Func<DbDataReader, int, T> BindReader<T>(SqlTypeDescriptor sourceType, string? conversionId = null)
-        => codecs.GetRead<T>(sourceType.Id, conversionId).Bind(sourceType);
+    {
+        var codec = codecs.GetRead<T>(sourceType.Id, conversionId);
+        codec.ValidateType(sourceType);
+        return codec.Bind(sourceType);
+    }
     /// <inheritdoc/>
     public override Func<DbDataReader, int, DynamicCell> BindDynamicReader(SqlTypeDescriptor sourceType, string? conversionId = null)
     {
         if (codecs.Reads.TryGetValue(new(sourceType.Id, conversionId), out var entries))
             foreach (var entry in entries)
-                if (entry.ClrType == sourceType.ClrType) return entry.BindDynamic(sourceType);
+                if (entry.ClrType == sourceType.RuntimeClrType)
+                {
+                    entry.ValidateDescriptor(sourceType);
+                    return entry.BindDynamic(sourceType);
+                }
         throw ProviderCodecCatalog.MissingRead();
     }
 
