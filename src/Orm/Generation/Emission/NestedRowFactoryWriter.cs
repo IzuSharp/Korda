@@ -285,8 +285,8 @@ internal static class NestedRowFactoryWriter
                     string conversion = m?.ConversionId == null ? "cell.ConversionId" : Q(m.ConversionId);
                     bool nullable = m?.Nullable ?? IsNullable(type);
                     string args = method switch {
-                        "Int16" or "Int32" or "Double" => ", " + conversion,
-                        "Decimal" => ", cell.LogicalType.Facets, " + conversion,
+                        "Int16" or "Int32" or "Double" => ", " + conversion + ", cell.Name",
+                        "Decimal" => ", cell.LogicalType.Facets, " + conversion + ", cell.Name",
                         "Time" or "Timestamp" or "Instant" => ", cell.LogicalType.Facets.Precision ?? 6",
                         "Json" or "Jsonb" => ", " + Bool(nullable), _ => ""
                     };

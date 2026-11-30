@@ -13,6 +13,12 @@ internal sealed record NestedPair(int Id, long? Metric);
 internal sealed record NestedPairs([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<NestedPair> Items);
 
 [DbRow]
+internal sealed record RequiredNestedPair(int Id, long Metric);
+
+[DbRow]
+internal sealed record RequiredNestedPairs([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<RequiredNestedPair> Items);
+
+[DbRow]
 internal sealed record GroupedSums([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<decimal?> Items);
 
 [DbRow]
@@ -33,11 +39,26 @@ internal static partial class CollectionSourceChecks
         {
             var collection = ordered ? Nested.Collect(source) : Nested.Multiset(source);
             var query = Sql.Select(Sql.Project<NestedPairs>(collection.As("Items"))).From(parents).OrderBy(parent.Asc());
+            Read(query, row => row.Items, ordered, expected);
+        }
+
+        Query<RequiredNestedPair> Required(Field<long> metric) => Sql.Select(
+            Sql.Project<RequiredNestedPair>(id.As("Id"), metric.As("Metric"))).From(children).Where(owner.Eq(parent));
+
+        void CheckRequired(Query<RequiredNestedPair> source, params NestedPair[] expected)
+        {
+            var query = Sql.Select(Sql.Project<RequiredNestedPairs>(Nested.Collect(source).As("Items"))).From(parents).OrderBy(parent.Asc());
+            Read(query, row => row.Items.Select(pair => new NestedPair(pair.Id, pair.Metric)), true, expected);
+        }
+
+        void Read<TRow>(Query<TRow> query, Func<TRow, IEnumerable<NestedPair>> items, bool ordered, NestedPair[] expected)
+        {
             var template = SqlRenderer.Render(query, profile);
             var command = DapperAotExtensions.Command(db, template.Sql, CommandType.Text, -1, CommandFactory.Simple);
-            var rows = command.QueryBuffered(default, Mapping<NestedPairs>.Get().Bind(template.Result, services));
-            if (rows.Count != 2 || !rows[1].Items.IsEmpty) throw new Exception("The second parent lost its empty collection.");
-            var actual = ordered ? rows[0].Items.AsEnumerable() : rows[0].Items.OrderBy(pair => pair.Id).ThenBy(pair => pair.Metric);
+            var rows = command.QueryBuffered(default, Mapping<TRow>.Get().Bind(template.Result, services));
+            if (rows.Count != 2 || items(rows[1]).Any()) throw new Exception("The second parent lost its empty collection.");
+            var actual = items(rows[0]);
+            if (!ordered) actual = actual.OrderBy(pair => pair.Id).ThenBy(pair => pair.Metric);
             if (!actual.SequenceEqual(expected))
                 throw new Exception($"Unexpected collection pairs [{string.Join(", ", actual)}] for {template.Sql}");
         }
@@ -46,6 +67,8 @@ internal static partial class CollectionSourceChecks
         var sorted = pairs.OrderBy(id.Asc(), seq.Asc());
         Check(sorted.LimitLiteral(2), true, new(1, 1), new(1, 2));
         Check(sorted.Offset(Sql.Literal(1)).LimitLiteral(1), true, new NestedPair(1, 2));
+        CheckRequired(Required(Sql.Count()).GroupBy(id).Having(Sql.Count().Gt(Sql.Literal(1L))).OrderBy(id.Asc()),
+            new NestedPair(1, 2));
         Check(Source(Sql.Count().Nullable()).GroupBy(id).Having(Sql.Count().Gt(Sql.Literal(1L))).OrderBy(id.Asc()),
             true, new NestedPair(1, 2));
         var sum = Sql.Select(Sql.Sum(id).As("Total")).From(children).Where(owner.Eq(parent))
@@ -59,6 +82,7 @@ internal static partial class CollectionSourceChecks
         if (totalRows is not [{ Items: [2m] }, { Items.IsEmpty: true }])
             throw new Exception("The grouped integer SUM did not reach the generated decimal decoder.");
         var rank = Sql.RowNumber().Over(Sql.Window().OrderBy(id.Asc(), seq.Asc()));
+        CheckRequired(Required(rank).OrderBy(id.Asc(), seq.Asc()), new(1, 1), new(1, 2), new(3, 3));
         Check(Source(rank.Nullable()).OrderBy(id.Asc(), seq.Asc()), true, new(1, 1), new(1, 2), new(3, 3));
         Check(Source(Sql.Literal(0L).Nullable()).Distinct().OrderBy(id.Asc()), true, new(1, 0), new(3, 0));
 
@@ -90,6 +114,7 @@ internal static partial class CollectionSourceChecks
             throw new Exception("The MariaDB payload guard duplicated a potentially failing scalar cell.");
         }
         catch (KordaOrmException error) when (error.Code == "KORM-NESTED-004" && error.Operation == "MultisetAgg") { }
+
         var many = Sql.Scalar(Sql.Select(other.Column("value", SqlTypes.Int64)).From(other));
         try
         {
