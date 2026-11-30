@@ -12,19 +12,22 @@ public static class ResultProviderCases
         Require(!RuntimeFeature.IsDynamicCodeSupported);
         var profile = session.Profile;
         if (profile.Family != DatabaseFamily.Sqlite) await ProcedureOutputCases.Run(session, connection);
-        bool mysql = profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
-        string Cast(string value) => mysql ? $"cast({value} as signed)" : $"cast({value} as bigint)";
+        await using var probe = connection.CreateCommand();
+        probe.CommandText = "create temporary table grid_numbers(amount bigint not null primary key)";
+        await probe.ExecuteNonQueryAsync();
+        probe.CommandText = "insert into grid_numbers values(11),(13),(17),(19),(23),(29),(31),(37),(38),(39),(41),(42),(43)";
+        await probe.ExecuteNonQueryAsync();
         var shape = ResultShape.Flat([new(0, "amount", SqlTypes.Int64.Descriptor)]);
         var value = Sql.Param("value", SqlTypes.Int64);
         bool numbered = profile.Placeholders == PlaceholderStyle.Numbered;
         var marker = numbered ? "$1" : "@p0";
-        var query = SqlTemplates.Declare<long>($"select {Cast(marker)} as amount", profile,
+        var query = SqlTemplates.Declare<long>($"select amount from grid_numbers where amount={marker}", profile,
             [new(value.Id, -1, 0, numbered ? "" : "p0", value.Type.Descriptor)], shape);
         ExecutionCommand Select(long n) => query.Bind(ParameterValues.Empty.With(value, n)).AsCommand();
         var tuple = await BatchPlan.Create(Select(11), Select(13)).QueryMultipleAsync<long, long>(session);
         Require(tuple.Item1.SequenceEqual([11]) && tuple.Item2.SequenceEqual([13]));
-        string first = $"select {Cast("37")} as amount union all select {Cast("38")}";
-        string last = $"select {Cast("39")} as other";
+        const string first = "select amount from grid_numbers where amount in (37,38) order by amount";
+        const string last = "select amount as other from grid_numbers where amount=39";
         var text = new ExecutionCommand($"{first}; {last}", profile, CommandType.Text, new(),
             new RuntimeExecutionArguments(new(new("multi-result-provider"), [], ParameterValues.Empty)), ExecutionResultContract.UnknownRaw);
         await using (var grid = await text.QueryMultipleAsync(session))
@@ -36,14 +39,13 @@ public static class ResultProviderCases
         }
         RowMappings<long, long>.EnsureRegistered();
         RowMappings<long, long, long>.EnsureRegistered();
-        var two = $"select {Cast("19")} as Value2, {Cast("17")} as Value1";
-        var three = $"select {Cast("31")} as Value3, {Cast("23")} as Value1, {Cast("29")} as Value2";
+        const string two = "select b.amount as Value2, a.amount as Value1 from grid_numbers a, grid_numbers b where a.amount=17 and b.amount=19";
+        const string three = "select c.amount as Value3, a.amount as Value1, b.amount as Value2 from grid_numbers a, grid_numbers b, grid_numbers c where a.amount=23 and b.amount=29 and c.amount=31";
         var distinct = new ExecutionCommand($"{two}; {three}", profile, CommandType.Text, new(),
             new RuntimeExecutionArguments(new(new("distinct-mapped-rows"), [], ParameterValues.Empty)), ExecutionResultContract.UnknownRaw);
         var mapped = await distinct.QueryMultipleAsync<Row<long, long>, Row<long, long, long>>(session);
         Require(mapped.Item1.Single() == new Row<long, long>(17, 19));
         Require(mapped.Item2.Single() == new Row<long, long, long>(23, 29, 31));
-        await using var probe = connection.CreateCommand();
         probe.CommandText = "create temporary table grid_rollback(amount bigint)";
         await probe.ExecuteNonQueryAsync();
         var write = SqlTemplates.DeclareMutation("insert into grid_rollback values(40)", profile, [])
