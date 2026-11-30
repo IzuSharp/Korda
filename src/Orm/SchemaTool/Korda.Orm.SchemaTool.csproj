@@ -13,6 +13,8 @@
     <ProjectReference Include="../Providers/PostgreSql/Korda.Orm.PostgreSql.csproj" />
     <ProjectReference Include="../Providers/Sqlite/Korda.Orm.Sqlite.csproj" />
     <ProjectReference Include="../Providers/MySql/Korda.Orm.MySql.csproj" />
+    <Compile Include="../Generation/Model/RowPlan.cs;../Generation/Model/MappingIdentity.cs" Link="Generation/Model/%(Filename)%(Extension)" />
+    <Compile Include="../Generation/Emission/RowFactoryWriter.cs" Link="Generation/Emission/%(Filename)%(Extension)" />
     <Compile Include="../Generation/Model/Schema*.cs" Link="Generation/Model/%(Filename)%(Extension)" />
     <Compile Include="../Generation/Emission/Schema*.cs" Link="Generation/Emission/%(Filename)%(Extension)" />
   </ItemGroup>
