@@ -19,10 +19,26 @@ internal static class NestedLoweringCarrierChecks
                 [{ Kind: ResultMemberKind.OptionalRow, Width: 2 }, { Kind: ResultMemberKind.Collection, Width: 1 }],
                 family + " presence and collection physical cells");
         }
+
+        var sqlite = ExpansionFixtureProfiles.For(DatabaseFamily.Sqlite) with { Rules = new Rules() };
+        Reject(sqlite, shape => shape with { RowColumns = [] });
+        Reject(sqlite, shape => shape with { RowColumns = shape.RowColumns.SetItem(0,
+            shape.RowColumns[0] with { Type = SqlTypes.Int32.Descriptor }) });
+        Reject(sqlite, shape => shape with { RowColumns = shape.RowColumns.SetItem(0,
+            shape.RowColumns[0] with { Type = SqlTypes.Int64.Descriptor with { Nullability = SqlNullability.Nullable } }) });
+    }
+
+    private static void Reject(SqlProfile profile, Func<NestedShapeDescriptor, NestedShapeDescriptor> alter)
+    {
+        try { Render(profile, true, alter); }
+        catch (KordaOrmException error) when (error.Code == "KORM-NESTED-001" &&
+            error.Operation == "Nested.Optional" && error.ExpressionPath == "number") { return; }
+        throw new InvalidOperationException("Expected invalid presence metadata to fail during lowering.");
     }
 
     // Builds only the Contracts nodes needed to reach both synthetic physical columns.
-    private static RenderedTemplate<object> Render(SqlProfile profile, bool metadataOnly)
+    private static RenderedTemplate<object> Render(SqlProfile profile, bool metadataOnly,
+        Func<NestedShapeDescriptor, NestedShapeDescriptor>? alter = null)
     {
         SqlTypeDescriptor Carrier(SqlTypeDescriptor type) => metadataOnly
             ? SqlTypeDescriptor.FromMetadata(type.Id, type.ClrIdentity, type.Nullability, type.Facets)
@@ -41,7 +57,7 @@ internal static class NestedLoweringCarrierChecks
             [new(0, "presence", presence), new(1, "number", integer with { Nullability = SqlNullability.Nullable })],
             [member with { FirstOrdinal = 1 }], json, NestedPresencePolicy.AllNull, budget, "number");
 
-        var maybe = new NestedOptionalRowNode(items, null, optional);
+        var maybe = new NestedOptionalRowNode(items, null, alter?.Invoke(optional) ?? optional);
         var bag = new NestedMultisetNode(SqlSemanticBuilder.SelectProjection(items), [], false, required);
         var maybeType = Carrier(new(new("nested.optional"), typeof(NestedRow<int>), SqlNullability.NonNull, new()));
         var bagType = Carrier(new(new("nested.collection"), typeof(ImmutableArray<int>), SqlNullability.NonNull, new()));
