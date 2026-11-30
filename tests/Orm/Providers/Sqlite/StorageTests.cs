@@ -54,6 +54,7 @@ internal static partial class Program
             Check(first.Read());
             Throws("KORM-MAP-002", () => services.BindRawReader<long>(first, 0, new(0, "id", typeof(long), false)));
         }
+        Throws("KORM-MAP-002", () => services.BindReader<long>(SqlTypes.NullableInt64.Descriptor));
         var json = AdvancedTypeCatalog.Json;
         Throws("KORM-BIND-005", () => services.ValidateValue(json, default, new(default, -1, 0, "p0", json.Descriptor)));
         cmd.CommandText = "SELECT 1 UNION ALL SELECT NULL UNION ALL SELECT '2'";

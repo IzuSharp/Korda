@@ -29,6 +29,12 @@ internal sealed class SqliteCodec<T>(string id, SqliteType storage, Func<DbDataR
             throw Diagnostics.Conflict();
     }
 
+    void IProviderReadCodec<T>.ValidateType(SqlTypeDescriptor type)
+    {
+        if (type.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(T))) throw ProviderCodecCatalog.MissingRead();
+        ValidateType(type);
+    }
+
     public void ValidateValue(SqlType<T> type, T value, ParameterOccurrence occurrence)
     {
         if (occurrence.Type != type.Descriptor) throw Diagnostics.Conflict();
