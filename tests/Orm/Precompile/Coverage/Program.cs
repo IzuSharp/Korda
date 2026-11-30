@@ -21,6 +21,12 @@ var source = $$"""
         int Read(OrmSession session) => {{expression}};
         int Named(OrmSession session) => QueryExecutionExtensions.First(session: session, query: Sql.Select(field: Sql.One()));
         int Capture(OrmSession session, int value) => Sql.Select(Sql.Value(type: SqlTypes.Int32, value: value)).First(session);
+        int ReadFirstOrDefault(OrmSession session, Query<int> query) => query.FirstOrDefault(session);
+        int ReadSingle(OrmSession session, Query<int> query) => query.Single(session);
+        int ReadSingleOrDefault(OrmSession session, Query<int> query) => query.SingleOrDefault(session);
+        int BoundFirstOrDefault(OrmSession session, BoundCommand<int> command) => command.FirstOrDefault(session);
+        int BoundSingle(OrmSession session, BoundCommand<int> command) => command.Single(session);
+        int BoundSingleOrDefault(OrmSession session, BoundCommand<int> command) => command.SingleOrDefault(session);
         int Foreign() => One();
         int One() => 2;
     }
@@ -42,8 +48,8 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
     {
         var symbol = (IMethodSymbol)model.GetSymbolInfo(call).Symbol!;
         var binding = catalog.Bindings.SingleOrDefault(b => catalog.Matches(symbol, b));
-        if (method.Identifier.ValueText == "Foreign")
-            Check(binding is null, "A foreign method was accepted");
+        if (method.Identifier.ValueText == "Foreign" || method.Identifier.ValueText.StartsWith("Bound", StringComparison.Ordinal))
+            Check(binding is null, "A foreign method or a different receiver overload was accepted");
         else
         {
             seen.Add(binding?.OperationId ?? throw new Exception("Unbound public operation " + symbol));
@@ -58,6 +64,12 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
     }
     if (method.Identifier.ValueText is "Read" or "Named")
         Check(seen.SetEquals(expected), "Static, reduced or named operation mismatch");
+    string? endpoint = method.Identifier.ValueText switch
+    {
+        "ReadFirstOrDefault" => "execution.first-or-default", "ReadSingle" => "execution.single",
+        "ReadSingleOrDefault" => "execution.single-or-default", _ => null
+    };
+    if (endpoint is not null) Check(seen.SetEquals([endpoint]), "Wrong cardinality endpoint: " + endpoint);
     if (method.Identifier.ValueText == "Capture")
         Check(seen.SetEquals(["atom.a02.value", "select.projection", "execution.first"]), "Missing typed capture recipe");
 }
@@ -89,7 +101,7 @@ var bad = Bindings();
 bad["Bindings"]![0]!["GenericArity"] = -1;
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(bad.ToJsonString())), "negative arity");
 var wrong = Bindings();
-wrong["Bindings"]![0]!["ReturnType"] = "System.Void";
+wrong["Bindings"]!.AsArray().Single(row => (string?)row!["OperationId"] == "execution.first")!["ReturnType"] = "System.Void";
 var altered = MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrong.ToJsonString()));
 var first = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
     .First(call => call.Expression.ToString().EndsWith(".First", StringComparison.Ordinal));

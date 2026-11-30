@@ -68,7 +68,8 @@ internal static class FluentFrontend
     {
         var (endpoint, error) = matcher.Match(terminal.TargetMethod);
         if (error is not null) return Reject(site, terminal, error, "The terminal needs one exact catalogue binding.");
-        if (endpoint!.OperationId != "execution.first")
+        if (endpoint!.OperationId is not ("execution.first" or "execution.first-or-default" or
+            "execution.single" or "execution.single-or-default"))
             return Reject(site, terminal, "ORMPC012", "The terminal has no frozen execution recipe.");
 
         var query = terminal.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value ?? terminal.Instance;

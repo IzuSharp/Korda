@@ -8,6 +8,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using Microsoft.CodeAnalysis.Operations;
 
 using var input = File.OpenRead(args[0]);
 var source = SourceText.From(input, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -20,7 +21,7 @@ var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
 var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, SqlPrecompilePolicy.Auto,
     [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
-if (sites.Length != 4) throw new Exception("Expected all four original terminal shapes.");
+if (sites.Length != 7) throw new Exception("Expected both terminal styles and every scalar cardinality.");
 var replacements = new List<SiteReplacement>();
 foreach (var site in sites)
 {
@@ -34,6 +35,20 @@ foreach (var site in sites)
     Reject(() => CompiledSiteEmitter.TryEmit(compilation, plan with { Site = site.Site with { SourceChecksum = "" } }, out _, out _));
 }
 var output = RewriteVerifier.Apply(compilation, replacements);
+foreach (var (site, replacement) in sites.Zip(replacements))
+{
+    var expected = ((IInvocationOperation)site.Site.Root).TargetMethod.OriginalDefinition;
+    var document = output.SyntaxTrees.Single(t => t.FilePath == replacement.GeneratedPath);
+    var model = output.GetSemanticModel(document);
+    var methods = document.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
+        .Select(node => model.GetSymbolInfo(node).Symbol).OfType<IMethodSymbol>().ToArray();
+    var compiled = methods.Single(method => method.ContainingType.OriginalDefinition.GetDocumentationCommentId() ==
+        "T:Korda.Orm.Execution.CompiledQuery`2");
+    var replay = methods.Single(method => method.ContainingType.GetDocumentationCommentId() ==
+        "T:Korda.Orm.Execution.QueryExecutionExtensions");
+    if (compiled.Name != expected.Name || replay.OriginalDefinition.GetDocumentationCommentId() != expected.GetDocumentationCommentId())
+        throw new Exception($"The {expected.Name} site dispatched to {compiled.Name} or replayed {replay.Name}.");
+}
 foreach (var document in output.SyntaxTrees)
     File.WriteAllText(Path.Combine(args[1], Path.GetFileName(document.FilePath)), document.GetRoot().ToFullString());
 

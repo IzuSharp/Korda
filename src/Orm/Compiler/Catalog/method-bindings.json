@@ -3,6 +3,45 @@
   "Bindings": [
     {
       "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.QueryExecutionExtensions.FirstOrDefault``1(Korda.Orm.Query{``0},Korda.Orm.Execution.OrmSession)",
+      "DeclaringType": "Korda.Orm.Execution.QueryExecutionExtensions",
+      "MethodName": "FirstOrDefault",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Execution.OrmSession"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!0",
+      "OperationId": "execution.first-or-default",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.QueryExecutionExtensions.FirstOrDefault",
+      "ResultRuleId": "terminal.first-or-default",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.first-or-default"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.Execution.QueryExecutionExtensions.First``1(Korda.Orm.Query{``0},Korda.Orm.Execution.OrmSession)",
       "DeclaringType": "Korda.Orm.Execution.QueryExecutionExtensions",
       "MethodName": "First",
@@ -39,6 +78,84 @@
       "EvaluationRecipeId": "terminal.internal-bind",
       "ReplayRecipeId": null,
       "AvailabilityId": "execution.first"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.QueryExecutionExtensions.SingleOrDefault``1(Korda.Orm.Query{``0},Korda.Orm.Execution.OrmSession)",
+      "DeclaringType": "Korda.Orm.Execution.QueryExecutionExtensions",
+      "MethodName": "SingleOrDefault",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Execution.OrmSession"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!0",
+      "OperationId": "execution.single-or-default",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.QueryExecutionExtensions.SingleOrDefault",
+      "ResultRuleId": "terminal.single-or-default",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.single-or-default"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.QueryExecutionExtensions.Single``1(Korda.Orm.Query{``0},Korda.Orm.Execution.OrmSession)",
+      "DeclaringType": "Korda.Orm.Execution.QueryExecutionExtensions",
+      "MethodName": "Single",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Execution.OrmSession"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!0",
+      "OperationId": "execution.single",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.QueryExecutionExtensions.Single",
+      "ResultRuleId": "terminal.single",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.single"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
