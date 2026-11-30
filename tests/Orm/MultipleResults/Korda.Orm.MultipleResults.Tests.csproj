@@ -5,6 +5,7 @@
     <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Native/**" />
     <ProjectReference Include="../Batch/Korda.Orm.Batch.Tests.csproj" />
   </ItemGroup>
 </Project>

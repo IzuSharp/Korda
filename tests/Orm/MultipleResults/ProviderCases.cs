@@ -1,0 +1,52 @@
+using System.Data;
+using System.Data.Common;
+using System.Runtime.CompilerServices;
+using Korda.Orm.Execution;
+
+namespace Korda.Orm.Testing;
+
+public static class ResultProviderCases
+{
+    public static async Task Run(OrmSession session, DbConnection connection, Func<DbTransaction, Task<OrmSession>> borrow)
+    {
+        Require(!RuntimeFeature.IsDynamicCodeSupported);
+        var profile = session.Profile;
+        bool mysql = profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+        string Cast(string value) => mysql ? $"cast({value} as signed)" : $"cast({value} as bigint)";
+        var shape = ResultShape.Flat([new(0, "amount", SqlTypes.Int64.Descriptor)]);
+        var value = Sql.Param("value", SqlTypes.Int64);
+        bool numbered = profile.Placeholders == PlaceholderStyle.Numbered;
+        var marker = numbered ? "$1" : "@p0";
+        var query = SqlTemplates.Declare<long>($"select {Cast(marker)} as amount", profile,
+            [new(value.Id, -1, 0, numbered ? "" : "p0", value.Type.Descriptor)], shape);
+        ExecutionCommand Select(long n) => query.Bind(ParameterValues.Empty.With(value, n)).AsCommand();
+        var tuple = await BatchPlan.Create(Select(11), Select(13)).QueryMultipleAsync<long, long>(session);
+        Require(tuple.Item1.SequenceEqual([11]) && tuple.Item2.SequenceEqual([13]));
+        string first = $"select {Cast("37")} as amount union all select {Cast("38")}";
+        string last = $"select {Cast("39")} as other";
+        var text = new ExecutionCommand($"{first}; {last}", profile, CommandType.Text, new(),
+            new RuntimeExecutionArguments(new(new("multi-result-provider"), [], ParameterValues.Empty)), ExecutionResultContract.UnknownRaw);
+        await using (var grid = await text.QueryMultipleAsync(session))
+        {
+            await foreach (long row in grid.StreamAsync<long>()) { Require(row == 37); break; }
+            Require(grid.ResultIndex == 1 && await grid.ReadSingleAsync<long>() == 39);
+            await grid.CompleteAsync();
+            Require(grid.IsCompleted);
+        }
+        await using var incomplete = await BatchPlan.Create(Select(41), Select(42)).QueryMultipleAsync(session,
+            new(TransactionMode: BatchTransactionMode.Atomic));
+        Require(incomplete.ReadFirst<long>() == 41);
+        await incomplete.DisposeAsync();
+        Require(!incomplete.IsCompleted && connection.State == ConnectionState.Open);
+        Require(Select(43).QueryMultiple(session) is { } final && Finish(final));
+    }
+
+    private static bool Finish(ResultReader grid)
+    {
+        using (grid) { long last = grid.ReadSingle<long>(); grid.Complete(); return last == 43; }
+    }
+    private static void Require(bool value, [CallerArgumentExpression(nameof(value))] string? message = null)
+    {
+        if (!value) throw new InvalidDataException(message);
+    }
+}

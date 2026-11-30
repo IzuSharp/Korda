@@ -384,11 +384,15 @@
   },
   "orm-batch-native-postgres": {
     "tests": ["tests/Orm/Batch/Native/Postgres/"],
-    "depends": ["orm-batch", "orm-postgres-driver", "orm-postgres-dialect"]
+    "depends": ["orm-batch", "orm-postgres-driver", "orm-postgres-dialect"],
+    "checks": ["orm.batch.postgres.native"],
+    "shared_tests": ["tests/Orm/Batch/ProviderCases.cs"]
   },
   "orm-multiresult-native-postgres": {
     "tests": ["tests/Orm/MultipleResults/Native/Postgres/"],
-    "depends": ["orm-multiresult", "orm-postgres-driver", "orm-postgres-dialect"]
+    "depends": ["orm-multiresult", "orm-postgres-driver", "orm-postgres-dialect"],
+    "checks": ["orm.multiresult.postgres.native"],
+    "shared_tests": ["tests/Orm/Batch/Native/Postgres/ProviderSession.cs", "tests/Orm/MultipleResults/ProviderCases.cs"]
   },
   "orm-rawsql-native-postgres": {
     "tests": ["tests/Orm/RawSql/Native/Postgres/"],
@@ -400,11 +404,15 @@
   },
   "orm-batch-native-sqlite": {
     "tests": ["tests/Orm/Batch/Native/Sqlite/"],
-    "depends": ["orm-batch", "orm-sqlite-driver", "orm-sqlite-dialect"]
+    "depends": ["orm-batch", "orm-sqlite-driver", "orm-sqlite-dialect"],
+    "checks": ["orm.batch.sqlite.native"],
+    "shared_tests": ["tests/Orm/Batch/ProviderCases.cs"]
   },
   "orm-multiresult-native-sqlite": {
     "tests": ["tests/Orm/MultipleResults/Native/Sqlite/"],
-    "depends": ["orm-multiresult", "orm-sqlite-driver", "orm-sqlite-dialect"]
+    "depends": ["orm-multiresult", "orm-sqlite-driver", "orm-sqlite-dialect"],
+    "checks": ["orm.multiresult.sqlite.native"],
+    "shared_tests": ["tests/Orm/Batch/Native/Sqlite/ProviderSession.cs", "tests/Orm/MultipleResults/ProviderCases.cs"]
   },
   "orm-rawsql-native-sqlite": {
     "tests": ["tests/Orm/RawSql/Native/Sqlite/"],
@@ -416,11 +424,15 @@
   },
   "orm-batch-native-mysql": {
     "tests": ["tests/Orm/Batch/Native/MySql/"],
-    "depends": ["orm-batch", "orm-mysql-driver", "orm-mysql-dialect"]
+    "depends": ["orm-batch", "orm-mysql-driver", "orm-mysql-dialect"],
+    "checks": ["orm.batch.mysql.native"],
+    "shared_tests": ["tests/Orm/Batch/ProviderCases.cs"]
   },
   "orm-multiresult-native-mysql": {
     "tests": ["tests/Orm/MultipleResults/Native/MySql/"],
-    "depends": ["orm-multiresult", "orm-mysql-driver", "orm-mysql-dialect"]
+    "depends": ["orm-multiresult", "orm-mysql-driver", "orm-mysql-dialect"],
+    "checks": ["orm.multiresult.mysql.native"],
+    "shared_tests": ["tests/Orm/Batch/Native/MySql/ProviderSession.cs", "tests/Orm/MultipleResults/ProviderCases.cs"]
   },
   "orm-rawsql-native-mysql": {
     "tests": ["tests/Orm/RawSql/Native/MySql/"],
@@ -432,11 +444,15 @@
   },
   "orm-batch-native-mariadb": {
     "tests": ["tests/Orm/Batch/Native/MariaDb/"],
-    "depends": ["orm-batch", "orm-mysql-driver", "orm-mariadb-dialect"]
+    "depends": ["orm-batch", "orm-mysql-driver", "orm-mariadb-dialect"],
+    "checks": ["orm.batch.mariadb.native"],
+    "shared_tests": ["tests/Orm/Batch/ProviderCases.cs"]
   },
   "orm-multiresult-native-mariadb": {
     "tests": ["tests/Orm/MultipleResults/Native/MariaDb/"],
-    "depends": ["orm-multiresult", "orm-mysql-driver", "orm-mariadb-dialect"]
+    "depends": ["orm-multiresult", "orm-mysql-driver", "orm-mariadb-dialect"],
+    "checks": ["orm.multiresult.mariadb.native"],
+    "shared_tests": ["tests/Orm/Batch/Native/MariaDb/ProviderSession.cs", "tests/Orm/MultipleResults/ProviderCases.cs"]
   },
   "orm-rawsql-native-mariadb": {
     "tests": ["tests/Orm/RawSql/Native/MariaDb/"],
