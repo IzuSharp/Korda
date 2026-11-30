@@ -137,6 +137,15 @@ internal static partial class Program
                      scan.Where(tenant.Eq(2).Or(id.Eq(1))), scan.Where(tenant.Eq(2).And(id.Eq(id))) })
             Reject("KORM-DIALECT-006", () => RelationalValidator.ValidateProfile(Sql.Scalar(unsafeQuery).Node, sqlite));
 
+        var optionalKey = Table.Define(new(["optional_keys"]), [new(["id"], false, false)]);
+        var optionalId = optionalKey.Column("id", SqlTypes.NullableInt32);
+        var optionalRows = Sql.Select(optionalId).From(optionalKey);
+        var nullableSlot = Sql.Param("lookup", SqlTypes.NullableInt32);
+        Reject("KORM-DIALECT-006", () => RelationalValidator.ValidateProfile(
+            Sql.Scalar(optionalRows.Where(optionalId.Eq(nullableSlot))).Node, sqlite));
+        RelationalValidator.ValidateProfile(Sql.Scalar(optionalRows.Where(optionalId.Eq(
+            Sql.Literal<int?>(3, SqlTypes.NullableInt32)))).Node, sqlite);
+
         var converted = Sql.Select(id.Cast(SqlTypes.Int16).As("item")).From(table);
         var rebinding = converted.AsTable("d");
         var rebound = rebinding.Column("item", SqlTypes.Int16);
