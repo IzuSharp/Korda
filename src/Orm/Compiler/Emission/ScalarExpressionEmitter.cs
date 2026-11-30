@@ -1,0 +1,129 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using System.Text;
+using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Rewrite;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
+
+namespace Korda.Orm.Compiler.Emission;
+
+internal sealed class ScalarExpressionEmitter
+{
+    private const string Orm = "global::Korda.Orm.";
+    private const string Frozen = "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured";
+    private readonly List<TextChange> edits = [];
+    private readonly List<string> recipes = [];
+    private readonly StringBuilder helpers = new();
+    private readonly CompiledSitePlan site;
+    private readonly string owner;
+    private int nextGroup;
+
+    private ScalarExpressionEmitter(CompiledSitePlan site, string owner) => (this.site, this.owner) = (site, owner);
+
+    internal IReadOnlyList<TextChange> Edits => edits;
+    internal string Helpers => helpers.ToString();
+    internal string Replay { get; private set; } = "";
+
+    internal static bool Supports(ScalarExpressionPlan node) => node.Binding.OperationId is
+        ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
+        "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply" or
+        "scalar.bitAnd" or "scalar.bitOr" or "scalar.bitXor" or "scalar.bitNot") && node.Operands.All(Supports);
+
+    internal static ScalarExpressionEmitter Build(ScalarExpressionPlan root, CompiledSitePlan site,
+        VariantPlan variant, CaptureReplayPlan replay, string owner)
+    {
+        var emitter = new ScalarExpressionEmitter(site, owner);
+        var result = emitter.Emit(root, root: true);
+        emitter.Replay = result.Replay;
+        emitter.recipes.Add("Korda.Orm.Sql.Select");
+        var ordinals = Enumerable.Range(0, site.Captures.Length);
+        if (!result.Ordinals.SequenceEqual(ordinals) || !variant.UsedCaptureOrdinals.Order().SequenceEqual(ordinals) ||
+            !replay.ReplayRecipeIds.SequenceEqual(emitter.recipes) || !replay.FrozenCaptures.SequenceEqual(
+                ordinals.Select(i => new ReplayBinding(i, i, null, null))))
+            throw RewriteVerifier.Invalid("The scalar evaluation, replay and capture inventories differ.");
+        return emitter;
+    }
+
+    private sealed record Group(string Type, ImmutableArray<int> Ordinals, string Replay);
+
+    private Group Emit(ScalarExpressionPlan node, bool root)
+    {
+        var call = node.Invocation;
+        var method = call.TargetMethod;
+        if (call.Syntax is not InvocationExpressionSyntax syntax ||
+            method.OriginalDefinition.GetDocumentationCommentId() != node.Binding.DocumentationId ||
+            method.ContainingAssembly.Name != "Korda.Orm.Language" || node.Binding.ReplayRecipeId is not { } recipe)
+            throw RewriteVerifier.Invalid("Unbound scalar expression.");
+
+        // Rewrite only the original callee (and extension separator). All C# arguments, names,
+        // conversions and nested calls stay at their respective evaluation boundaries.
+        int number = nextGroup++;
+        string function = "Evaluate" + number;
+        string type = root ? "Args" : "Group" + number;
+        if (method.IsExtensionMethod && syntax.ArgumentList.Arguments.Count + 1 == method.Parameters.Length &&
+            syntax.Expression is MemberAccessExpressionSyntax access)
+        {
+            edits.Add(new(new TextSpan(access.Expression.SpanStart, 0), owner + "." + function + "("));
+            edits.Add(new(TextSpan.FromBounds(access.Expression.Span.End, syntax.ArgumentList.OpenParenToken.Span.End), ","));
+        }
+        else edits.Add(new(syntax.Expression.Span, owner + "." + function));
+
+        var children = node.Operands.Select(child => Emit(child, root: false)).ToArray();
+        var sources = new SortedDictionary<int, string>();
+        var parameters = new List<string>();
+        for (int i = 0; i < method.Parameters.Length; i++)
+        {
+            var parameter = method.Parameters[i];
+            string name = "@" + parameter.Name;
+            if (i < children.Length)
+            {
+                parameters.Add(children[i].Type + " " + name);
+                foreach (int slot in children[i].Ordinals) sources.Add(slot, name + ".C" + slot);
+            }
+            else if (parameter.Type.SpecialType == SpecialType.System_Int32)
+                parameters.Add("int " + name);
+            else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
+                TypeArguments: [{ SpecialType: SpecialType.System_Int32 }] })
+                parameters.Add(Orm + "SqlType<int> " + name);
+            else throw RewriteVerifier.Invalid("Unsupported scalar helper parameter.");
+        }
+
+        var replayOperands = children.Select(child => child.Replay).ToList();
+        int? capture = node.CaptureOrdinal ?? node.RawOperandCaptureOrdinal;
+        if (capture is int ordinal)
+        {
+            if ((uint)ordinal >= (uint)site.Captures.Length || site.Captures[ordinal] is not
+                { ValueType.SpecialType: SpecialType.System_Int32, CaptureGuard: null } slot ||
+                slot.Descriptor != SqlTypes.Int32.Descriptor || slot.Operation.SourceSpan != syntax.Span ||
+                slot.Ordinal != ordinal || !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span &&
+                    g.Result.Slots.Any(s => s.CaptureOrdinal == ordinal)))
+                throw RewriteVerifier.Invalid("The expression does not own its Int32 capture.");
+            string value = node.RawOperandCaptureOrdinal.HasValue ? "@right" : "@value";
+            string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" : Orm + "SqlTypes.Int32";
+            sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + value + ")");
+            replayOperands.Add("global::" + Frozen + "(in args.C" + ordinal + ")");
+        }
+        string replay = node.Binding.OperationId switch
+        {
+            "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
+            "atom.a02.literal" when node.ConstantValue is int literal =>
+                Orm + "Sql.Literal(" + literal.ToString(CultureInfo.InvariantCulture) + ")",
+            "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" => Orm + "Sql." + method.Name + "()",
+            _ when children.Length > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
+                "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
+            _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
+        };
+        recipes.Add(recipe);
+        const string token = Orm + "CapturedParameter<int>";
+        var ordinals = sources.Keys.ToImmutableArray();
+        string fields = string.Join(" ", ordinals.Select(i => $"internal readonly {token} C{i} = c{i};"));
+        string constructor = ordinals.IsEmpty ? "" : "(" + string.Join(", ", ordinals.Select(i => $"{token} c{i}")) + ")";
+        helpers.AppendLine($"    internal readonly struct {type}{constructor} {{ {fields} }}");
+        // The node's capture runs in the helper body, after C# evaluated every source operand.
+        // This also applies when a static extension call puts a named raw right operand first.
+        helpers.AppendLine($"    internal static {type} {function}({string.Join(", ", parameters)}) => new({string.Join(", ", sources.Values)});");
+        return new(type, ordinals, replay);
+    }
+}

@@ -21,18 +21,18 @@ internal static class StaticTemplateEmitter
             $"new global::System.Version({Literal(profile.MaximumExclusive.ToString())}), {Orm}PlaceholderStyle.{profile.Placeholders}, {settings})";
     }
 
-    private static string Int32Descriptor(SqlTypeDescriptor descriptor)
+    private static string Descriptor(SqlTypeDescriptor descriptor, string type)
     {
-        if (descriptor.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(int)))
+        if (descriptor.ClrIdentity != ClrTypeIdentity.FromRuntime(type == "int" ? typeof(int) : typeof(long)))
             throw RewriteVerifier.Invalid("The scalar template requires a different CLR carrier.");
         var facets = descriptor.Facets;
-        string element = facets.ElementType is { } type ? $"new {Orm}SqlTypeId({Literal(type.Value)})" : "null";
-        return $"new {Orm}SqlTypeDescriptor(new {Orm}SqlTypeId({Literal(descriptor.Id.Value)}), typeof(int), " +
+        string element = facets.ElementType is { } elementType ? $"new {Orm}SqlTypeId({Literal(elementType.Value)})" : "null";
+        return $"new {Orm}SqlTypeDescriptor(new {Orm}SqlTypeId({Literal(descriptor.Id.Value)}), typeof({type}), " +
             $"{Orm}SqlNullability.{descriptor.Nullability}, new {Orm}TypeFacets({Number(facets.Length)}, {Number(facets.Precision)}, " +
             $"{Number(facets.Scale)}, {element}, {Literal(facets.Domain)}))";
     }
 
-    internal static string ScalarInt32(RenderedPlan template, string profileField)
+    internal static string Scalar(RenderedPlan template, string profileField, string resultType)
     {
         if (template.Result is not { Columns: [var column], Members: [var member] } ||
             member.Kind != ResultMemberKind.Scalar || member.Nested is not null ||
@@ -41,11 +41,11 @@ internal static class StaticTemplateEmitter
             template.TemplateId.Value is not { Length: 64 } id || id.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')))
             throw RewriteVerifier.Invalid("Inconsistent scalar template metadata.");
 
-        string shape = $"new {Orm}ResultShape([new {Orm}ResultColumn(0, {Literal(column.Alias)}, {Int32Descriptor(column.Type)}, {Literal(column.ConversionId)})], " +
-            $"[new {Orm}ResultMember({Literal(member.Name)}, 0, 1, {Orm}ResultMemberKind.Scalar, {Int32Descriptor(member.LogicalType)})])";
+        string shape = $"new {Orm}ResultShape([new {Orm}ResultColumn(0, {Literal(column.Alias)}, {Descriptor(column.Type, resultType)}, {Literal(column.ConversionId)})], " +
+            $"[new {Orm}ResultMember({Literal(member.Name)}, 0, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, resultType)})])";
         string parameters = string.Join(", ", template.Parameters.Select(p => FormattableString.Invariant(
-            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Int32Descriptor(p.Type)}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
-        return $"{Orm}SqlTemplates.FromCompiled<int>(new {Orm}TemplateId({Literal(id)}), {Literal(template.Sql)}, " +
+            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, "int")}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
+        return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(id)}), {Literal(template.Sql)}, " +
             $"{profileField}, [{parameters}], [], {shape}, \"0.4.0\")";
     }
 }
