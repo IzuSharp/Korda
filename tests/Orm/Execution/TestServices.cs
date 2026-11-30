@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using System.Data;
 using System.Data.Common;
 using Dapper;
@@ -8,12 +7,16 @@ using Microsoft.Data.Sqlite;
 
 internal sealed class TestServices : ProviderServices
 {
-    public override SqlProfile Profile { get; } = new(DatabaseFamily.Sqlite, new(3, 45), new(4, 0),
-        PlaceholderStyle.Named, ImmutableDictionary<string, string>.Empty);
+    internal int Lowerings { get; private set; }
+    public override SqlProfile Profile { get; }
     public override ProviderCapabilities Capabilities => new(true, true, true);
     public override ParameterEncoder Parameters { get; } = new Encoder();
     public override CommandFactory<BoundArguments> Commands { get; }
-    public TestServices() => Commands = new LayoutCommandFactory(Parameters, this);
+    public TestServices()
+    {
+        Profile = RenderProfiles.Sqlite(() => Lowerings++);
+        Commands = new LayoutCommandFactory(Parameters, this);
+    }
 
     public override void ValidateConnection(DbConnection connection, DbTransaction? transaction)
     {
@@ -30,6 +33,11 @@ internal sealed class TestServices : ProviderServices
 
     public override Func<DbDataReader, int, T> BindReader<T>(SqlTypeDescriptor type, string? conversionId = null)
     {
+        if (typeof(T) == typeof(long?))
+        {
+            Func<DbDataReader, int, long?> optional = (reader, i) => reader.IsDBNull(i) ? null : reader.GetInt64(i);
+            return (Func<DbDataReader, int, T>)(object)optional;
+        }
         if (typeof(T) != typeof(long)) throw new InvalidDataException("Unexpected read codec.");
         Func<DbDataReader, int, long> read = (reader, i) => reader.IsDBNull(i)
             ? throw new KordaOrmException("KORM-MAP-003", "Read", "NULL in required column.") : reader.GetInt64(i);
@@ -45,11 +53,19 @@ internal sealed class TestServices : ProviderServices
 
     public override void ValidateReaderColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member)
     {
-        if (reader.GetName(ordinal) != expected.Alias || reader.GetFieldType(ordinal) != typeof(long))
+        if (reader.GetName(ordinal) != expected.Alias || !reader.IsDBNull(ordinal) && reader.GetFieldType(ordinal) != typeof(long))
             throw new InvalidDataException("Unexpected physical column.");
     }
 
-    public override PreparedParameterWriter<T> PrepareWriter<T>(SqlType<T> type) => throw new NotSupportedException();
+    public override PreparedParameterWriter<T> PrepareWriter<T>(SqlType<T> type) => new(type, new TestWriteCodec<T>(Parameters));
+
+    private sealed class TestWriteCodec<T>(ParameterEncoder encoder) : IProviderWriteCodec<T>
+    {
+        public void ValidateType(SqlTypeDescriptor type) { }
+        public void ValidateValue(SqlType<T> type, T value, ParameterOccurrence occurrence) { }
+        public DbParameter Create(in ParameterTarget target, SqlType<T> type, T value, ParameterOccurrence occurrence)
+            => encoder.Create(target, type, value, occurrence);
+    }
     public override ParameterNameRules GetParameterNameRules(CommandType commandType) => new(true, false, StringComparer.Ordinal);
     public override ProviderExecutionCapabilities GetExecutionCapabilities(DbConnection connection) => new(false, false, false, false, false, false);
     public override int GetDefaultCommandTimeout(DbConnection connection) => 30;

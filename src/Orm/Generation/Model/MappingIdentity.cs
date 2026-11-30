@@ -22,7 +22,12 @@ internal static class MappingIdentity
             Write(bytes, member.ClrIdentity);
             Write(bytes, member.Nullable ? "nullable" : "required");
             Write(bytes, member.ConversionId ?? "");
-            Write(bytes, "scalar");
+            Write(bytes, member.Nested?.Kind ?? "scalar");
+            if (member.Nested is { } nested)
+            {
+                Write(bytes, nested.ElementIdentity);
+                Write(bytes, nested.Row == null ? "scalar" : Compute(nested.Row));
+            }
         }
         Write(bytes, ".ctor");
         Count(bytes, plan.Constructor.Parameters.Length);

@@ -2,20 +2,20 @@ using System.Collections.Immutable;
 
 namespace Korda.Orm;
 
-internal sealed class DataChangeDeltaLowering(SqlProfile profile, ExpansionNames names) : ExpansionTree
+internal sealed class DataChangeDeltaLowering(SqlProfile profile, ExpansionNames names, Action<string>? report) : ExpansionTree
 {
     private readonly Dictionary<CteId, CteDefinitionNode> changes = [];
     private readonly ImmutableArray<CteDefinitionNode>.Builder definitions = ImmutableArray.CreateBuilder<CteDefinitionNode>();
     private ImmutableHashSet<CteId> visible = [];
 
-    internal static SqlNode Apply(SqlNode root, SqlProfile profile)
+    internal static SqlNode Apply(SqlNode root, SqlProfile profile, Action<string>? report = null)
     {
         var scan = new Detection();
         scan.Visit(root);
         if (!scan.Found) return root;
         if (root is not (SelectNode or SetNode or InsertNode or UpdateNode or DeleteNode or MergeNode))
             throw ExpansionSelect.Unsupported(profile, "delta.table.statement-context");
-        var pass = new DataChangeDeltaLowering(profile, new ExpansionNames(root));
+        var pass = new DataChangeDeltaLowering(profile, new ExpansionNames(root), report);
         return pass.Hoist(root);
     }
 
@@ -84,6 +84,7 @@ internal sealed class DataChangeDeltaLowering(SqlProfile profile, ExpansionNames
             Declare(captured);
             change = action is null ? captured : FilterActions(delta, captured, action);
             changes.Add(delta.Change, change);
+            report?.Invoke("delta.writable-cte");
         }
         return new CteReferenceNode(change.Id, delta.Relation, delta.Alias);
     }

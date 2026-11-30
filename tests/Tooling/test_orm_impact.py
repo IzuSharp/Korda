@@ -119,6 +119,21 @@ class OrmImpactTests(unittest.TestCase):
         self.assertTrue(all(m.startswith("orm-") for m in plan["modules"] + plan["module_packages"]))
         self.assertTrue(all(a.startswith("orm.") for a in actions(plan)))
 
+    def test_nested_mapping_fixture_selects_its_native_consumer(self):
+        module = "orm-nested-mapping-tests"
+        for path, expected in (
+            ("tests/Orm/Nested/Rendering/GeneratedReadChecks.cs", {module}),
+            ("tests/Orm/Generation/Mappings/MappingServices.cs", {module, "orm-generator"}),
+            ("tests/Orm/Nested/BudgetTests.cs", {"orm-nested"}),
+        ):
+            with self.subTest(path=path):
+                plan = self.plan(path)
+                self.assertEqual(set(plan["modules"]), expected)
+                self.assertFalse(plan["module_packages"] or plan["packages"] or actions(plan))
+                self.assertFalse(plan["resources"])
+                if module in expected:
+                    self.assertEqual(set(plan["module_resources"][module]), {"dotnet", "native"})
+
     def test_docs_and_benchmark(self):
         for path in [
             "docs/orm/guide.md",
@@ -568,6 +583,23 @@ class OrmImpactTests(unittest.TestCase):
         self.assertEqual(actions(plan), {action for action in self.spec["orm-language-expansion-tests"]["checks"]
                                          if action.count(".") == 2})
         self.assertFalse(plan["module_packages"] or plan["packages"])
+
+    def test_shared_command_entries_belong_to_execution_core(self):
+        paths = ["src/Orm/Execution/" + name + ".cs" for name in
+                 ("ExecutionCommand", "ExecutionCommandExtensions", "ParameterTarget", "IExecutionArguments",
+                  "IExecutionReaderLease", "DeclaredExecutionResult", "DeclaredNonQueryFactory", "PendingOutputValues",
+                  "OutputValue", "SingleExecutionContext", "ParameterNameRules", "ProviderExecutionCapabilities")]
+        plan = self.plan(*paths)
+        self.assertEqual(set(plan["reasons"]["orm-execution-core"]), set(paths))
+        self.assertNotIn("orm-language-expansion-tests", plan["modules"])
+        self.no_legacy(plan)
+        shared = self.plan("tests/Orm/Rendering/RenderProfiles.cs")
+        self.assertEqual(set(shared["modules"]), {"orm-render", "orm-execution-core"})
+        self.assertFalse(shared["module_packages"])
+        fixture = self.plan("tests/Orm/Execution/LifecycleChecks.cs")
+        self.assertEqual(fixture["modules"], ["orm-execution-core"])
+        self.assertFalse(fixture["module_packages"] or actions(fixture))
+        self.assertEqual(set(fixture["module_resources"]["orm-execution-core"]), set(NATIVE))
 
     def test_execution_leaves_and_host_only_fixtures(self):
         p = self.plan("src/Orm/Execution/Korda.Orm.Execution.csproj")
