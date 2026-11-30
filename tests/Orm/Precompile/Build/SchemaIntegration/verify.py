@@ -166,7 +166,7 @@ public class App {
         assert combined["sites"][0]["candidates"] == [candidate]
         assert combined["sites"][0]["templates"] == site["templates"]
 
-        provider_assets.verify(root, project, run)
+        provider_assets.verify(root, project, ORM, run)
 
         # Change only the referenced model. The consumer source and project stay byte-identical.
         setting = next(v for v in snapshot["profile"]["settings"] if v["name"] == "max_parameters")
