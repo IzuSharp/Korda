@@ -1,4 +1,5 @@
 using System.Buffers;
+using System.Collections.Immutable;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -19,7 +20,7 @@ internal static class CompilerProtocol
         RespectNullableAnnotations = true,
         RespectRequiredConstructorParameters = true,
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
-        Converters = { new ExactEnum<CompilerOutcome>(), new ExactEnum<ProtocolSeverity>() }
+        Converters = { new ExactEnum<CompilerOutcome>(), new ExactEnum<ProtocolSeverity>(), new StringMap() }
     };
 
     internal static CompilerRequest ReadRequest(string path)
@@ -36,7 +37,11 @@ internal static class CompilerProtocol
     }
 
     internal static CompilerResult ReadResult(string path) => Read<CompilerResult>(path);
-    internal static void WriteRequest(string path, CompilerRequest value) => Write(path, value);
+    internal static void WriteRequest(string path, CompilerRequest value)
+    {
+        ProtocolPaths.Validate(value, path, value.Output.ResultManifestPath);
+        Write(path, value);
+    }
     internal static void WriteResult(string path, CompilerResult value) => Write(path, value);
 
     internal static string Fingerprint(CompilerRequest request)
@@ -120,7 +125,7 @@ internal static class CompilerProtocol
         {
             using (var stream = new FileStream(temp, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 JsonSerializer.Serialize(stream, value, Options);
-            File.Move(temp, path, overwrite: true);
+            File.Move(temp, path);
         }
         finally { File.Delete(temp); }
     }
@@ -144,6 +149,34 @@ internal static class CompilerProtocol
             writer.WriteEndArray();
         }
         else element.WriteTo(writer);
+    }
+
+    // Nullable annotations on collection elements are erased in the runtime serializer contract.
+    private sealed class StringMap : JsonConverter<ImmutableDictionary<string, string>>
+    {
+        public override ImmutableDictionary<string, string> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        {
+            if (reader.TokenType != JsonTokenType.StartObject) throw new JsonException();
+            var values = ImmutableDictionary.CreateBuilder<string, string>(StringComparer.Ordinal);
+            while (reader.Read() && reader.TokenType == JsonTokenType.PropertyName)
+            {
+                var name = reader.GetString()!;
+                if (!reader.Read() || reader.TokenType != JsonTokenType.String ||
+                    !values.TryAdd(name, reader.GetString()!)) throw new JsonException();
+            }
+            return reader.TokenType == JsonTokenType.EndObject ? values.ToImmutable() : throw new JsonException();
+        }
+
+        public override void Write(Utf8JsonWriter writer, ImmutableDictionary<string, string> value, JsonSerializerOptions options)
+        {
+            writer.WriteStartObject();
+            foreach (var pair in value.OrderBy(p => p.Key, StringComparer.Ordinal))
+            {
+                if (pair.Value is null) throw new JsonException();
+                writer.WriteString(pair.Key, pair.Value);
+            }
+            writer.WriteEndObject();
+        }
     }
 
     private sealed class ExactEnum<T> : JsonConverter<T> where T : struct, Enum

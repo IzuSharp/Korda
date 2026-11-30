@@ -41,7 +41,7 @@ internal static class ProtocolInputs
 
     private static ProtocolException Stale() => new("ORMPC018", "A compiler input is missing, changed or incorrectly identified.");
 
-    private static IEnumerable<ContentFile> Files(CompilerRequest request)
+    internal static IEnumerable<ContentFile> Files(CompilerRequest request)
     {
         foreach (var source in request.Sources) yield return source.File;
         if (request.CSharp.SourceLink is { } link) yield return link;
