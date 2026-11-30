@@ -78,6 +78,7 @@ var nested = SqlRenderer.Render(Sql.Select(Nested.Collect(children, new NestedOp
 Check(nested.Result.Columns.Single().ConversionId == "nested.payload.utf8" &&
     nested.Sql.Contains("LEAST(4096, @@session.group_concat_max_len)", StringComparison.OrdinalIgnoreCase), nested.Sql);
 Save("nested", nested.Sql);
+ProfileRecipes.Check(profile, Save);
 Console.WriteLine("MariaDB 11.8 profile, DML, occurrence order, literals and nested byte guard passed.");
 
 void Save(string key, string sql)
