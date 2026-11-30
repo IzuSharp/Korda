@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using Korda.Orm.Generation.Model;
-using Microsoft.CodeAnalysis.CSharp;
 
 namespace Korda.Orm.Generation.Emission;
 
@@ -46,6 +45,12 @@ internal static class RowFactoryWriter
         }
         Line("    ]) { }");
         Line("    private static KordaOrmException ShapeError() => new(\"KORM-MAP-002\", \"Mapping\", \"The result columns do not match the compiled row.\");");
+        if (plan.Members.Any(m => m.Nested != null))
+        {
+            NestedRowFactoryWriter.Append(code, plan);
+            Line("}");
+            return code.ToString();
+        }
         Line("    private int Find(string alias, StringComparison comparison)");
         Line("    {");
         Line("        int match = -1;");
@@ -149,5 +154,5 @@ internal static class RowFactoryWriter
     }
 
     private static string Index(int index) => index.ToString(CultureInfo.InvariantCulture);
-    private static string Literal(string text) => SymbolDisplay.FormatLiteral(text, true);
+    private static string Literal(string text) => SchemaDeclarationWriter.Literal(text);
 }

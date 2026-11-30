@@ -30,8 +30,10 @@ internal static partial class Program
 
     private static void Main(string[] args)
     {
-        if (args.SequenceEqual(["native"]))
+        if (args[0] == "native")
             Require(!RuntimeFeature.IsDynamicCodeSupported, "Execution consumer must be native.");
+        VerifyAssemblyInputs(args[1]);
+        CatalogChecks();
         var mapping = new ExampleMapping();
         Code("KORM-MAP-001", () => Mapping<Example>.Get());
         Parallel.For(0, 32, _ => Mapping<Example>.RegisterGenerated(mapping, new string('a', 64)));
@@ -41,6 +43,7 @@ internal static partial class Program
         Code("KORM-EXEC-001", () => _ = new CommandOptions(-1));
         Code("KORM-EXEC-001", () => _ = default(ParameterTarget).Parameters);
         var services = new TestServices();
+        BatchTargetChecks(services);
         var slot = Sql.Param("shared", SqlTypes.Int64);
         var other = Sql.Param("shared", SqlTypes.Int64);
         BoundArguments Bind(long a, long b) => new(new("fixture"),
@@ -59,6 +62,8 @@ internal static partial class Program
             Require(command.Parameters.Cast<DbParameter>().Select(p => (long)p.Value!).SequenceEqual([2L, 7L, 2L]),
                 "Repeated slot did not retain its own value.");
         }
+        LifecycleAsync(connection, services).GetAwaiter().GetResult();
+        CommandFaultsAsync(services).GetAwaiter().GetResult();
         var runtime = DapperAotExtensions.Command(connection, sql, CommandType.Text, -1, services.Commands);
         var shape = ResultShape.Flat([new(0, "Amount", SqlTypes.Int64.Descriptor)]);
         var scalar = Mapping<long>.Get().Bind(shape, services);
@@ -66,8 +71,9 @@ internal static partial class Program
             "Reused template retained invocation values.");
         var dynamicRow = runtime.QuerySingle(Bind(1, 2), Mapping<DynamicRecord>.Get().Bind(shape, services));
         Require(dynamicRow.Get("Amount", SqlTypes.Int64) == 121L, "Dynamic scalar cell did not retain its type.");
+        var externalPair = RowProducer.Register();
         RowMappings<long, long>.EnsureRegistered();
-        RowMappings<long, long>.EnsureRegistered();
+        Require(ReferenceEquals(externalPair, Mapping<Row<long, long>>.Get()), "Two assemblies installed different closed Row mappings.");
         var pair = DapperAotExtensions.Command(connection, "select 23 as Value2, 19 as Value1",
             CommandType.Text, -1, services.Commands);
         var pairShape = ResultShape.Flat([new(0, "Value2", SqlTypes.Int64.Descriptor), new(1, "Value1", SqlTypes.Int64.Descriptor)]);

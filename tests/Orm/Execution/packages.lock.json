@@ -67,6 +67,12 @@
           "SQLitePCLRaw.core": "3.0.5"
         }
       },
+      "externalrows": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Execution": "[0.1.0-preview.1, )"
+        }
+      },
       "korda.orm.contracts": {
         "type": "Project"
       },
@@ -94,6 +100,12 @@
           "Korda.Orm.Contracts": "[0.1.0-preview.1, )",
           "Korda.Orm.Language": "[0.1.0-preview.1, )",
           "Korda.Orm.Types": "[0.1.0-preview.1, )"
+        }
+      },
+      "korda.orm.rendering.tests": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Rendering": "[0.1.0-preview.1, )"
         }
       },
       "korda.orm.schemamodel": {
