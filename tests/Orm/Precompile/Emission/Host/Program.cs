@@ -21,7 +21,7 @@ var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
 var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, SqlPrecompilePolicy.Auto,
     [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
-if (sites.Length != 23) throw new Exception("Expected all original scalar terminal and expression sites.");
+if (sites.Length != 27) throw new Exception("Expected all original scalar terminal and expression sites.");
 var replacements = new List<SiteReplacement>();
 foreach (var site in sites)
 {

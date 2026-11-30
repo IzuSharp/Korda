@@ -68,9 +68,9 @@ internal static class FluentFrontend
     {
         var (endpoint, error) = matcher.Match(terminal.TargetMethod);
         if (error is not null) return Reject(site, terminal, error, "The terminal needs one exact catalogue binding.");
-        if (endpoint!.OperationId is not ("execution.first" or "execution.first-or-default" or
-            "execution.single" or "execution.single-or-default"))
-            return Reject(site, terminal, "ORMPC012", "The terminal has no frozen execution recipe.");
+        if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var scalarTerminal) ||
+            endpoint!.OperationId != scalarTerminal.OperationId)
+            return Reject(site, terminal, "ORMPC012", "The terminal has no frozen scalar execution recipe.");
 
         var query = terminal.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value ?? terminal.Instance;
         if (query is not IInvocationOperation select)
@@ -84,9 +84,6 @@ internal static class FluentFrontend
             select.Arguments[0].Value is not IInvocationOperation field)
             return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");
 
-        if (terminal.Type?.SpecialType is not (SpecialType.System_Int32 or SpecialType.System_Int64) ||
-            terminal.Arguments.Length != 2 || terminal.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
-            return Reject(site, terminal, "ORMPC012", "This terminal has no proved scalar result recipe.");
         if (projection.ReplayRecipeId is null)
             return Reject(site, select, "ORMPC012", "The catalogue is missing a projection replay recipe.");
 
@@ -94,7 +91,8 @@ internal static class FluentFrontend
         ScalarExpressionPlan? expression = null;
         foreach (var argument in terminal.Arguments)
         {
-            if (argument.Parameter!.Ordinal == 1)
+            if (argument.ArgumentKind == ArgumentKind.DefaultValue) continue;
+            if (argument.Parameter!.Ordinal != 0)
                 planner.TerminalArgument(argument);
             else if ((expression = planner.Build(field)) is null)
                 return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
@@ -104,7 +102,7 @@ internal static class FluentFrontend
         if (profiles.IsEmpty)
             return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
 
-        return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, expression!, projection,
+        return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, scalarTerminal.RowType, expression!, projection,
             planner, profiles, token), null);
     }
 

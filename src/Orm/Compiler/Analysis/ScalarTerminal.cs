@@ -1,0 +1,47 @@
+using System.Diagnostics.CodeAnalysis;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Analysis;
+
+// The enclosing C# expression returns Task<T> for asynchronous endpoints. Rendering
+// and row mapping use T in both cases. Keep these identities separate through emit.
+internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, bool IsAsync)
+{
+    internal static bool TryResolve(IInvocationOperation call, Microsoft.CodeAnalysis.Compilation compilation,
+        [NotNullWhen(true)] out ScalarTerminal? terminal)
+    {
+        terminal = null;
+        var method = call.TargetMethod;
+        if (method.ContainingAssembly.Name != "Korda.Orm.Execution" ||
+            !SymbolEqualityComparer.Default.Equals(method.ContainingType,
+                method.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.Execution.QueryExecutionExtensions")) ||
+            method.TypeArguments is not [var row] || row.SpecialType is not (SpecialType.System_Int32 or SpecialType.System_Int64))
+            return false;
+        string? operation = method.Name switch
+        {
+            "First" or "FirstAsync" => "execution.first",
+            "FirstOrDefault" or "FirstOrDefaultAsync" => "execution.first-or-default",
+            "Single" or "SingleAsync" => "execution.single",
+            "SingleOrDefault" or "SingleOrDefaultAsync" => "execution.single-or-default",
+            _ => null
+        };
+        if (operation is null) return false;
+        bool isAsync = method.Name.EndsWith("Async", StringComparison.Ordinal);
+        if (call.Arguments.Length != (isAsync ? 3 : 2) || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
+            return false;
+        ITypeSymbol? result = call.Type;
+        if (isAsync)
+        {
+            if (result is not INamedTypeSymbol { TypeArguments: [var element] } task ||
+                !SymbolEqualityComparer.Default.Equals(task.OriginalDefinition, compilation.GetTypeByMetadataName("System.Threading.Tasks.Task`1")) ||
+                !SymbolEqualityComparer.Default.Equals(method.Parameters[2].Type, compilation.GetTypeByMetadataName("System.Threading.CancellationToken")))
+                return false;
+            operation += "-async";
+            result = element;
+        }
+        if (!SymbolEqualityComparer.Default.Equals(result, row)) return false;
+        terminal = new(operation, row, isAsync);
+        return true;
+    }
+}

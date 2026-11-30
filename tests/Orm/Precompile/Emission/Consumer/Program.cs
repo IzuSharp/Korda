@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using System.Threading;
+using System.Threading.Tasks;
 using Korda.Orm;
 using Korda.Orm.Execution;
 using Korda.Orm.Sqlite;
@@ -116,6 +118,67 @@ internal static class Program
         if (string.Join(",", Events) != "right") throw new Exception("A named failing right operand evaluated the left or session.");
     }
 
+    private static Task<long> AsyncCardinality(int endpoint, SqliteConnection db, SqliteServices services, int limit,
+        long input, CancellationToken token, bool throwOnToken = false)
+    {
+        CancellationToken GetToken()
+        {
+            Read(token, "token");
+            return throwOnToken ? throw new FormatException("token getter") : token;
+        }
+
+        return endpoint switch
+        {
+            0 => Sql.Select(Sql.Value(checked((int)Read(input, "value"))).Add(Sql.One())).FirstAsync(
+                OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services), GetToken()),
+            1 => Sql.Select(Sql.Value(checked((int)Read(input, "value"))).Add(Sql.One())).FirstOrDefaultAsync(
+                OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            2 => QueryExecutionExtensions.SingleAsync(cancellationToken: GetToken(),
+                query: Sql.Select(Sql.Value(checked((int)Read(input, "value"))).Add(Sql.One())),
+                session: OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            3 => Sql.Select(Sql.Value(checked((int)Read(input, "value"))).Add(Sql.One())).SingleOrDefaultAsync(
+                cancellationToken: GetToken(), session: OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            _ => throw new ArgumentOutOfRangeException(nameof(endpoint))
+        };
+    }
+
+    private static void CheckAsync(SqliteConnection db, SqliteServices services, int limit)
+    {
+        string[] traces = ["value,profile,token", "value,profile", "token,value,profile", "value,token,profile"];
+        bool compiled = limit == 32766;
+        var canceled = new CancellationToken(canceled: true);
+        for (int endpoint = 0; endpoint < traces.Length; endpoint++)
+        {
+            if (endpoint != 1)
+            {
+                Events.Clear();
+                try
+                {
+                    _ = AsyncCardinality(endpoint, db, services, limit, 31, canceled);
+                    throw new Exception("An already-canceled call returned a task.");
+                }
+                catch (OperationCanceledException e) when (e.CancellationToken == canceled) { }
+                if (string.Join(",", Events) != traces[endpoint]) throw new Exception("Cancellation moved across source inputs.");
+            }
+
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            long result = AsyncCardinality(endpoint, db, services, limit, int.MaxValue, default).GetAwaiter().GetResult();
+            long allocated = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (result != (long)int.MaxValue + 1 || allocated != (compiled ? 0 : 1) ||
+                string.Join(",", Events) != traces[endpoint])
+                throw new Exception($"Async endpoint {endpoint}: row {result}, slots {allocated}, trace {string.Join(",", Events)}.");
+        }
+        Events.Clear();
+        try { _ = AsyncCardinality(2, db, services, limit, 7, default, throwOnToken: true); throw new Exception("Expected throwing getter."); }
+        catch (FormatException error) when (error.Message == "token getter") { }
+        if (string.Join(",", Events) != "token") throw new Exception("The throwing token getter ran later inputs.");
+        Events.Clear();
+        try { _ = AsyncCardinality(2, db, services, limit, long.MaxValue, default); throw new Exception("Expected checked overflow."); }
+        catch (OverflowException) { }
+        if (string.Join(",", Events) != "token,value") throw new Exception("Session ran after an overflowing capture.");
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -125,6 +188,7 @@ internal static class Program
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             CheckExpressions(connection, services, limit);
+            CheckAsync(connection, services, limit);
             Events.Clear();
 #line 111 "Program.cs"
             Equal(Sql.Select(Sql.One())
