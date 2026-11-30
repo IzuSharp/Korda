@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsAotCompatible>false</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/Orm/Schema/Korda.Orm.SchemaModel.csproj" />
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(MSBuildToolsPath)/Roslyn/bincore/Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(MSBuildToolsPath)/Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll" />
+    <Compile Include="../../../../src/Orm/Generation/Model/*.cs" Link="Model/%(Filename)%(Extension)" />
+    <Compile Include="../../../../src/Orm/Generation/Emission/Schema*.cs;../../../../src/Orm/Generation/Emission/RowFactoryWriter.cs" Link="Emission/%(Filename)%(Extension)" />
+    <Compile Include="../../../../src/Orm/Generation/Analysis/SchemaMappingContextBuilder.cs" />
+    <Compile Include="../../../../src/Orm/Generation/Compatibility/*.cs" />
+    <Compile Include="../../../../src/Orm/Contracts/Compilation/PlatformAssemblyIdentityCatalog.cs" />
+    <Compile Include="../../../../src/Orm/Generation/Diagnostics/OrmGeneratorDiagnostics.cs" />
+  </ItemGroup>
+</Project>
