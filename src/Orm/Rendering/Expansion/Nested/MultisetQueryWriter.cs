@@ -86,7 +86,8 @@ internal static class MultisetQueryWriter
     {
         var effects = SqlSemanticBuilder.Effects(value);
         if (effects.Volatility <= SqlVolatility.StablePerStatement) return;
-        if (value is NestedMultisetNode or NestedRowNode or NestedOptionalRowNode or ScalarSubqueryNode or QueryNode or AggregateCallNode or OverNode or WindowCallNode or WindowNode ||
+        if (value is AliasNode or NullabilityNode or NestedMultisetNode or NestedRowNode or NestedOptionalRowNode or
+            ScalarSubqueryNode or QueryNode or AggregateCallNode or OverNode or WindowCallNode or WindowNode ||
             QueryExpressions.IsAggregate(value))
         {
             foreach (var child in QueryExpressions.Children(value)) CheckStable(child);

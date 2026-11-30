@@ -69,6 +69,8 @@ internal static partial class CollectionSourceChecks
         Check(sorted.Offset(Sql.Literal(1)).LimitLiteral(1), true, new NestedPair(1, 2));
         CheckRequired(Required(Sql.Count()).GroupBy(id).Having(Sql.Count().Gt(Sql.Literal(1L))).OrderBy(id.Asc()),
             new NestedPair(1, 2));
+        Check(Source(Sql.Count().Nullable()).GroupBy(id).Having(Sql.Count().Gt(Sql.Literal(1L))).OrderBy(id.Asc()),
+            true, new NestedPair(1, 2));
         var sum = Sql.Select(Sql.Sum(id).As("Total")).From(children).Where(owner.Eq(parent))
             .GroupBy(id).Having(Sql.Count().Gt(Sql.Literal(1L))).OrderBy(id.Asc());
         var totals = SqlRenderer.Render(Sql.Select(Sql.Project<GroupedSums>(Nested.Collect(sum).As("Items")))
@@ -81,6 +83,7 @@ internal static partial class CollectionSourceChecks
             throw new Exception("The grouped integer SUM did not reach the generated decimal decoder.");
         var rank = Sql.RowNumber().Over(Sql.Window().OrderBy(id.Asc(), seq.Asc()));
         CheckRequired(Required(rank).OrderBy(id.Asc(), seq.Asc()), new(1, 1), new(1, 2), new(3, 3));
+        Check(Source(rank.Nullable()).OrderBy(id.Asc(), seq.Asc()), true, new(1, 1), new(1, 2), new(3, 3));
         Check(Source(Sql.Literal(0L).Nullable()).Distinct().OrderBy(id.Asc()), true, new(1, 0), new(3, 0));
 
         var third = pairs.AndWhere(id.Eq(Sql.Literal(3)));
@@ -91,12 +94,26 @@ internal static partial class CollectionSourceChecks
         var count = Sql.Scalar(Sql.Select(Sql.Count()).From(other).Where(other.Column("value", SqlTypes.Int32).Eq(id)));
         var counted = Source(count).OrderBy(id.Asc(), seq.Asc());
         Check(counted, true, new(1, 2), new(1, 2), new(3, 1));
+        foreach (var family in Enum.GetValues<DatabaseFamily>())
+        {
+            var dialect = ExpansionFixtureProfiles.For(family) with { Rules = new Rules() };
+            SqlRenderer.Render(Sql.Select(Nested.Collect(counted).As("counts")).From(parents), dialect);
+        }
+
         var independent = Sql.Select(Sql.Project<NestedPair>(id.As("Id"), seq.Nullable().As("Metric"))).From(children)
             .OrderBy(id.Asc(), seq.Asc()).LimitLiteral(2);
         var maria = ExpansionFixtureProfiles.For(DatabaseFamily.MariaDb) with { Rules = new Rules() };
         var uncorrelated = SqlRenderer.Render(Sql.Select(Nested.Collect(independent).As("Items")), maria);
         if (!uncorrelated.Sql.Contains("LIMIT 2", StringComparison.OrdinalIgnoreCase))
             throw new Exception("MariaDB lost LIMIT on an uncorrelated derived collection.");
+
+        var mayRaise = Sql.Scalar(Sql.Select(Sql.Literal(7).Cast(SqlTypes.Int64)));
+        try
+        {
+            SqlRenderer.Render(Sql.Select(Nested.Multiset(Source(mayRaise)).As("rows")).From(parents), maria);
+            throw new Exception("The MariaDB payload guard duplicated a potentially failing scalar cell.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-NESTED-004" && error.Operation == "MultisetAgg") { }
 
         var many = Sql.Scalar(Sql.Select(other.Column("value", SqlTypes.Int64)).From(other));
         try
