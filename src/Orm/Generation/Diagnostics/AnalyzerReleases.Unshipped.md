@@ -13,4 +13,6 @@ ORMGEN006 | Korda.Orm | Error | Terminal requires a static result mapping.
 ORMGEN007 | Korda.Orm | Error | Invalid schema input.
 ORMGEN008 | Korda.Orm | Error | Mapping-enabled schema requires Execution.
 ORMGEN009 | Korda.Orm | Error | Duplicate schema ownership.
+ORMGEN010 | Korda.Orm | Error | Runtime-only CLR result selection.
 ORMGEN011 | Korda.Orm | Error | Invalid compiled registrar or conflicting mapping identities.
+ORMGEN012 | Korda.Orm | Error | Unsupported natural Raw parameter shape.

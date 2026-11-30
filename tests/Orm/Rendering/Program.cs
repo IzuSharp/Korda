@@ -12,6 +12,7 @@ if (args is ["--declared-ddl", var family, var directory, var suffix])
 
 FluentRenderCases.Run();
 AdvancedRenderCases.Run();
+ParameterAndShapeCases.Run();
 
 var profile = new SqlProfile(DatabaseFamily.PostgreSql, new(18, 0), new(19, 0),
     PlaceholderStyle.Numbered, ImmutableDictionary<string, string>.Empty.Add("max_parameters", "2"));
