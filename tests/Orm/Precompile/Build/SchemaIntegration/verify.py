@@ -122,6 +122,27 @@ public class App {
         before = (next_folder / "manifest.json").stat().st_mtime_ns
         build("--no-restore")
         assert before == (next_folder / "manifest.json").stat().st_mtime_ns
+        # The referencing assembly has no source schema and imports no provider catalogue.
+        consumer = root / "reference-consumer"
+        consumer.mkdir()
+        consumer_project = XML.fromstring(XML.tostring(project))
+        group = consumer_project.find("ItemGroup")
+        group.remove(group.find("AdditionalFiles"))
+        XML.SubElement(group, "ProjectReference", Include=str(path))
+        consumer_path = consumer / "Consumer.csproj"
+        XML.ElementTree(consumer_project).write(consumer_path, encoding="utf-8")
+        (consumer / "Public.cs").write_text((app / "Public.cs").read_text().replace("class App", "class Consumer"))
+        run("dotnet", "build", consumer_path, "-c", "Release", "-m:1")
+        ref_store = consumer / "obj/Release/net11.0/KordaOrm"
+        ref_hash = json.loads((ref_store / "current.json").read_bytes())["inputHash"]
+        ref_result = json.loads((ref_store / "generations" / ref_hash / "manifest.json").read_bytes())
+        ref_schema, = ref_result["analyzedSchemas"]
+        assert ref_schema["referenceHash"] != "source" and ref_schema["canonicalHash"] == evidence["canonicalHash"]
+        assert ref_schema["additionalFileIdentity"] is None
+        ref_site, = ref_result["sites"]
+        assert ref_site["classification"] == "Compiled" and ref_site["candidates"] == [candidate]
+        assert ref_site["templates"] == site["templates"]
+
         # All four versioned, package-owned provider inputs are validated. A verified schema
         # still supplies the more specific candidate, independent of the order of those assets.
         for family, stem in (("PostgreSql", "postgresql-18"), ("Sqlite", "sqlite-3.45"),
