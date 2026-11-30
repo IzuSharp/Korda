@@ -53,18 +53,18 @@ public sealed partial class RowGenerator : IIncrementalGenerator
         var rows = bindings.SelectMany(static (input, _) => input.Left
             .Where(d => d.Plan is { } plan && !input.Right.Rows.Contains(plan.ClrIdentity))
             .GroupBy(d => d.Plan!.ClrIdentity, StringComparer.Ordinal).OrderBy(g => g.Key, StringComparer.Ordinal)
-            .Select(group => new RowOutput(group.First().Plan!, group.First().BuiltInRegistrar)).ToImmutableArray())
+            .Select(group => new RowOutput(group.First().Plan!, group.First().BuiltInRegistrar, group.First().ExternalProducer)).ToImmutableArray())
             .WithComparer(RowOutputComparer.Instance).WithTrackingName("KordaRowOutput");
         context.RegisterSourceOutput(rows, static (output, row) =>
         {
             var plan = row.Plan;
             string name = MappingIdentity.HashName(plan.MetadataName);
-            string source = row.BuiltInRegistrar is null ? RowFactoryWriter.Emit(plan)
+            string source = row.BuiltInRegistrar is null ? RowFactoryWriter.Emit(plan, row.ExternalProducer)
                 : $"[assembly: global::Korda.Orm.Execution.CompiledRow(typeof({plan.TypeName}), typeof({row.BuiltInRegistrar}), \"{MappingIdentity.Compute(plan)}\")]\n";
             output.AddSource("Row_" + name + ".g.cs", SourceText.From(source, Encoding.UTF8));
         });
         var localRoots = rows.Select(static (row, _) => row.BuiltInRegistrar ??
-            "global::Korda.Orm.Generated.RowRegistrar_" + MappingIdentity.HashName(row.Plan.MetadataName)).Collect();
+            "global::Korda.Orm.Generated." + RowFactoryWriter.RegistrarName(row.Plan, row.ExternalProducer)).Collect();
         context.RegisterSourceOutput(registrations.Combine(localRoots), static (output, sources) =>
         {
             var all = sources.Left.Registrars.Concat(sources.Right).Distinct(StringComparer.Ordinal)
@@ -76,13 +76,13 @@ public sealed partial class RowGenerator : IIncrementalGenerator
         InitializeRaw(context);
     }
 
-    private sealed record RowOutput(RowPlan Plan, string? BuiltInRegistrar);
+    private sealed record RowOutput(RowPlan Plan, string? BuiltInRegistrar, string? ExternalProducer);
 
     private sealed class RowOutputComparer : IEqualityComparer<RowOutput>
     {
         internal static RowOutputComparer Instance { get; } = new();
         public bool Equals(RowOutput? a, RowOutput? b) => ReferenceEquals(a, b) || (a is not null && b is not null
-            && a.BuiltInRegistrar == b.BuiltInRegistrar && a.Plan.TypeName == b.Plan.TypeName
+            && a.BuiltInRegistrar == b.BuiltInRegistrar && a.ExternalProducer == b.ExternalProducer && a.Plan.TypeName == b.Plan.TypeName
             && a.Plan.MetadataName == b.Plan.MetadataName && a.Plan.ClrIdentity == b.Plan.ClrIdentity
             && a.Plan.Members.SequenceEqual(b.Plan.Members) && a.Plan.Constructor.Parameters.SequenceEqual(b.Plan.Constructor.Parameters)
             && a.Plan.Constructor.Assignments.SequenceEqual(b.Plan.Constructor.Assignments));

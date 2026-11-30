@@ -9,10 +9,14 @@ namespace Korda.Orm.Generation.Emission;
 // Korda fixes declared aliases before dispatch and keeps Raw metadata in per-reader state.
 internal static class RowFactoryWriter
 {
-    internal static string Emit(RowPlan plan)
+    internal static string RegistrarName(RowPlan plan, string? externalProducer) =>
+        "RowRegistrar_" + MappingIdentity.HashName(plan.MetadataName) +
+        (externalProducer is null ? "" : "_" + MappingIdentity.HashName(externalProducer));
+
+    internal static string Emit(RowPlan plan, string? externalProducer = null)
     {
         string hash = MappingIdentity.HashName(plan.MetadataName);
-        string registrar = "RowRegistrar_" + hash;
+        string registrar = RegistrarName(plan, externalProducer);
         string mapping = "RowMapping_" + hash;
         string identity = Literal(MappingIdentity.Compute(plan));
         var code = new StringBuilder();

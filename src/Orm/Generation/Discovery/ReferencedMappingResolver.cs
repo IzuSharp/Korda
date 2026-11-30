@@ -82,14 +82,18 @@ internal static class ReferencedMappingResolver
 
         // The closed Row registrar is supplied by Execution itself. DTO and Raw registrars
         // are emitted into the assembly making the claim.
-        if (!SymbolEqualityComparer.Default.Equals(registrar.ContainingAssembly, producer) &&
-            !(row && SymbolEqualityComparer.Default.Equals(registrar.ContainingAssembly, execution)
-                && registrar.Name == "RowMappings" && registrar.ContainingNamespace.ToDisplayString() == "Korda.Orm.Execution"))
+        bool builtIn = row && SymbolEqualityComparer.Default.Equals(registrar.ContainingAssembly, execution)
+            && registrar.ContainingType is null && registrar.Name == "RowMappings"
+            && registrar.ContainingNamespace.ToDisplayString() == "Korda.Orm.Execution";
+        if (!builtIn && !SymbolEqualityComparer.Default.Equals(registrar.ContainingAssembly, producer))
             return false;
 
         if (row)
         {
             if (arguments[0].Value is not INamedTypeSymbol result || !Closed(result))
+                return false;
+            if (builtIn && (!ResultUsageDiscovery.IsBuiltInRow(result) ||
+                !Enumerable.SequenceEqual<ITypeSymbol>(result.TypeArguments, registrar.TypeArguments, SymbolEqualityComparer.Default)))
                 return false;
             key = PortableTypeIdentity.FromSymbol(result);
         }

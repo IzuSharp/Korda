@@ -29,6 +29,16 @@ def main():
         subprocess.run(["dotnet", "publish", str(project), "-c", "Release", "-r", "linux-x64",
                         "-p:PublishAot=true", "-o", output], check=True)
         subprocess.run([Path(output) / "Mappings"], check=True)
+    external = project.parent.parent / "External" / "Consumer" / "Consumer.csproj"
+    invalid = subprocess.run(["dotnet", "build", str(external), "-c", "Release",
+                              "-p:RegistrarCase=MISMATCHED_ROW_REGISTRAR"],
+                             text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if invalid.returncode == 0 or set(re.findall(r": error (\w+):", invalid.stdout)) != {"ORMGEN011"}:
+        raise AssertionError(f"Wrong closed Row registrar should produce ORMGEN011:\n{invalid.stdout}")
+    with tempfile.TemporaryDirectory(prefix="orm-external-mappers-") as output:
+        subprocess.run(["dotnet", "publish", str(external), "-c", "Release", "-r", "linux-x64",
+                        "-p:PublishAot=true", "-o", output], check=True)
+        subprocess.run([Path(output) / "Consumer"], check=True)
 
 
 if __name__ == "__main__":

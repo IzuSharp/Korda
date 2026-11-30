@@ -14,7 +14,7 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Generation.Discovery;
 
-internal sealed record ResultDemand(RowPlan? Plan, string? BuiltInRegistrar, Diagnostic? Error, string? RequestedIdentity = null);
+internal sealed record ResultDemand(RowPlan? Plan, string? BuiltInRegistrar, Diagnostic? Error, string? RequestedIdentity = null, string? ExternalProducer = null);
 
 internal static class ResultUsageDiscovery
 {
@@ -139,7 +139,9 @@ internal static class ResultUsageDiscovery
         string? requested = PortableTypeIdentity.Closed(row) ? PortableTypeIdentity.FromSymbol(row) : null;
         return terminal && analysis.Error is { } error
             ? new(null, null, Diagnostic.Create(OrmGeneratorDiagnostics.Unmapped, location, error.GetMessage()), requested)
-            : new(analysis.Plan, null, analysis.Error, requested);
+            : new(analysis.Plan, null, analysis.Error, requested,
+                SymbolEqualityComparer.Default.Equals(row.ContainingAssembly, compilation.Assembly)
+                    ? null : compilation.Assembly.Identity.GetDisplayName());
     }
 
     internal static bool IsBuiltInRow(INamedTypeSymbol row) => row.Name == "Row" && row.Arity is >= 1 and <= 22
