@@ -40,5 +40,31 @@ internal static partial class Program
                 ProviderCodecCatalog.EffectiveConversion(converted, member with { ConversionId = "explicit" }) == "explicit",
             "The column's conversion identity changed.");
         Code("KORM-MAP-002", () => ProviderCodecCatalog.EffectiveConversion(converted, member with { ConversionId = "foreign" }));
+
+        CheckRegisteredScalar(SqlTypes.Int8, SqlTypes.NullableInt8);
+        CheckRegisteredScalar(SqlTypes.UInt8, SqlTypes.NullableUInt8);
+        CheckRegisteredScalar(SqlTypes.UInt16, SqlTypes.NullableUInt16);
+        CheckRegisteredScalar(SqlTypes.UInt32, SqlTypes.NullableUInt32);
+        CheckRegisteredScalar(SqlTypes.DecimalInteger, SqlTypes.NullableDecimalInteger);
+        CheckRegisteredScalar(SqlTypes.TupleId, SqlTypes.NullableTupleId);
+
+        const string tidConversion = "postgresql.tid.exact.v1";
+        var tid = SqlTypes.NullableTupleId;
+        var tidCodec = new TestCodec<SqlTupleId?>();
+        var tidCatalog = new ProviderCodecCatalogBuilder().AddRead(tid.Descriptor.Id, tidConversion, tidCodec).Build();
+        var tidColumn = new ResultColumn(0, "locator", tid.Descriptor) { ConversionId = tidConversion };
+        var locator = new RowMember(0, "locator", typeof(SqlTupleId?), true);
+        Require(tidCatalog.GetRead(tidColumn, locator) is IReadEntry<SqlTupleId?> entry && ReferenceEquals(entry.Codec, tidCodec),
+            "The tuple identifier reader lost its nullable closure or exact conversion.");
+        Code("KORM-MAP-002", () => tidCatalog.GetRead(tidColumn with { ConversionId = null }, locator));
+        Code("KORM-MAP-002", () => tidCatalog.GetRead(tidColumn with { Type = SqlTypes.NullableInt64.Descriptor }, locator));
+        Code("KORM-MAP-002", () => tidCatalog.GetRead(tidColumn, locator with { ConversionId = "custom" }));
+    }
+
+    private static void CheckRegisteredScalar<T>(SqlType<T> required, SqlType<T?> optional) where T : struct
+    {
+        Require(required.Descriptor.ClrType == typeof(T) && optional.Descriptor.ClrType == typeof(T?) &&
+                Mapping<T>.Get() is ScalarCompiledMapping<T> && Mapping<T?>.Get() is ScalarCompiledMapping<T?>,
+            $"Missing closed scalar mapping for {required.Descriptor.Id}.");
     }
 }
