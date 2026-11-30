@@ -36,6 +36,19 @@ internal static class FluentRenderCases
         Require(three.Template.Parameters.Select(p => p.ElementIndex).SequenceEqual([0, 1, 2]), "Expanded physical indices");
         Fails("KORM-BIND-003", () => three.Template.Bind(ParameterValues.Empty.WithList(list, new[] { 2, 5 })));
 
+        var distinct = Sql.Select(id).From(users).DistinctOn(id).OrderBy(id.Asc());
+        var nativeDistinct = SqlRenderer.Render(distinct, pg);
+        var emulatedDistinct = SqlRenderer.Render(distinct, RenderProfiles.For(DatabaseFamily.Sqlite));
+        Require(nativeDistinct.AppliedRuleIds.IsEmpty && nativeDistinct.Sql.Contains("DISTINCT ON", StringComparison.Ordinal),
+            "Native DISTINCT ON");
+        Require(emulatedDistinct.AppliedRuleIds.SequenceEqual(["distinct-on.row-number"]) &&
+            emulatedDistinct.Sql.Contains("ROW_NUMBER()", StringComparison.OrdinalIgnoreCase),
+            $"Ranked DISTINCT ON ({string.Join(", ", emulatedDistinct.AppliedRuleIds)}): {emulatedDistinct.Sql}");
+        var compiledDistinct = SqlTemplates.FromCompiled<int>(emulatedDistinct.Id, emulatedDistinct.Sql,
+            emulatedDistinct.Profile, emulatedDistinct.Parameters, emulatedDistinct.ListParameters,
+            emulatedDistinct.Result, "0.4.0", emulatedDistinct.AppliedRuleIds);
+        Require(compiledDistinct.AppliedRuleIds.SequenceEqual(emulatedDistinct.AppliedRuleIds), "Compiled expansion trace");
+
         var output = Enumerable.Range(0, 12).AsParallel().Select(_ => SqlRenderer.Render(query, pg)).ToArray();
         Require(output.All(t => t.Sql == plan.Sql && t.Id == plan.Id && t.Parameters.AsSpan().SequenceEqual(plan.Parameters.AsSpan())), "Concurrent deterministic rendering");
         var independent = Table.Define(new(["users"])).As("u");
@@ -73,6 +86,15 @@ internal static class FluentRenderCases
         var declaredUpdate = SqlRenderer.Render(declared, pg);
         Require(declaredUpdate.Sql == "UPDATE ledger SET amount=$1+$2 WHERE amount>0" &&
             declaredUpdate.Parameters.Select(p => p.Slot).SequenceEqual([slot.Id, slot.Id]), "Declared UPDATE hole order");
+        Require(declaredUpdate.RequiresZeroRowsets && declaredUpdate.Bind(ParameterValues.Empty.With(slot, 3)).Template.RequiresZeroRowsets &&
+            !mutation.Template.RequiresZeroRowsets && !savepoint.RequiresZeroRowsets, "Declared DML result protocol");
+        var restoredUpdate = SqlTemplates.FromCompiledCommand(declaredUpdate.Id, declaredUpdate.Sql,
+            declaredUpdate.Profile, declaredUpdate.Parameters, declaredUpdate.ListParameters, "0.4.0",
+            declaredUpdate.SessionRequirement, declaredUpdate.AppliedRuleIds, declaredUpdate.RequiresZeroRowsets);
+        Require(restoredUpdate.RequiresZeroRowsets, "Restored declared command observes result sets");
+        Fails("KORM-BIND-002", () => SqlTemplates.FromCompiledCommand(declaredUpdate.Id, declaredUpdate.Sql,
+            declaredUpdate.Profile, declaredUpdate.Parameters, declaredUpdate.ListParameters, "0.4.0",
+            StatementSessionRequirement.CallerSavepoints, declaredUpdate.AppliedRuleIds, true));
         var tid = SqlRenderer.Render(Sql.Select(Sql.Literal(new SqlTupleId(65537, 258), SqlTypes.TupleId)), pg);
         Require(tid.Sql.Contains("CAST('(65537,258)' AS pg_catalog.tid)", StringComparison.Ordinal), "Typed tuple-id literal");
         var tooMany = RenderShape.Empty.WithList(list, 65536);

@@ -81,7 +81,8 @@ public static class SqlRenderer
     private static RenderedMutationTemplate CommandTemplate(IStatementPart part, SqlProfile profile, RenderShape? shape)
     {
         var plan = Compile(part, profile, shape);
-        return new(plan.Id, plan.Sql, profile, plan.Parameters, plan.Lists, plan.Requirement, plan.AppliedRules);
+        return new(plan.Id, plan.Sql, profile, plan.Parameters, plan.Lists, plan.Requirement, plan.AppliedRules,
+            part is DeclaredSqlCommand);
     }
 
     private sealed record Plan(TemplateId Id, string Sql, ImmutableArray<ParameterOccurrence> Parameters,
@@ -98,8 +99,8 @@ public static class SqlRenderer
         var active = profile with { Rules = new Capability(dialect, snapshot) };
         shape ??= RenderShape.Empty;
         var lists = SemanticValidation.Lists(root, shape);
-        var before = ExpansionLowering.BeforeDialect(root, active, snapshot);
         var applied = ImmutableArray.CreateBuilder<string>();
+        var before = ExpansionLowering.BeforeDialect(root, active, snapshot, applied.Add);
         var dialectOutput = dialect.Lower(before, active, rule =>
         {
             if (string.IsNullOrWhiteSpace(rule) || !snapshot.Entries.Any(entry =>
@@ -107,8 +108,8 @@ public static class SqlRenderer
                 throw ExpansionSelect.Unsupported(active, "dialect.unknown-applied-rule");
             applied.Add(rule);
         }) ?? throw ExpansionSelect.Unsupported(active, "dialect.missing-lowered-model");
+        var lowered = ExpansionLowering.AfterDialect(dialectOutput, active, snapshot, applied.Add);
         var appliedRules = applied.ToImmutable();
-        var lowered = ExpansionLowering.AfterDialect(dialectOutput, active, snapshot);
         SemanticValidation.Validate(lowered, active);
         var context = new RenderContext(active, snapshot, shape);
         context.Visit(lowered, 0);

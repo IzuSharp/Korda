@@ -193,6 +193,7 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
             ValidateResult(result);
             shape.Result(result.Columns, result.Members);
         }
+        if (root is SqlFragmentCommandNode) shape.Text("declared-dml-zero-rowsets-v1");
         if (requirement is { } policy) StatementSessionPolicy.WriteFingerprintSuffix(writer, policy);
         return new(Convert.ToHexStringLower(SHA256.HashData(bytes.GetBuffer().AsSpan(0, checked((int)bytes.Length)))));
     }
