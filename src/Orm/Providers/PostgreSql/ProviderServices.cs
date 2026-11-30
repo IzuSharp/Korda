@@ -77,12 +77,19 @@ public sealed class PostgreSqlServices : ProviderServices
     /// <inheritdoc/>
     public override Func<DbDataReader, int, T> BindRawReader<T>(DbDataReader reader, int ordinal, RowMember member)
     {
-        if (reader is not NpgsqlDataReader || member.ClrType != typeof(T)) throw ProviderCodecCatalog.MissingRead();
+        if (reader is not NpgsqlDataReader pg || member.ClrType != typeof(T)) throw ProviderCodecCatalog.MissingRead();
         SqlTypeDescriptor type;
         try { type = Sql.GetDataType<T>().Descriptor; }
         catch (KordaOrmException) { throw ProviderCodecCatalog.MissingRead(); }
         type = type with { Nullability = member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull };
-        return BindReader<T>(type, member.ConversionId);
+        var wire = pg.GetPostgresType(ordinal);
+        if ((typeof(T) == typeof(DateTime) || typeof(T) == typeof(DateTime?)) &&
+            wire.Namespace == "pg_catalog" && wire.InternalName == "timestamptz")
+            type = type with { Id = new("timestamptz") };
+        var codec = codecs.GetRead<T>(type.Id, member.ConversionId);
+        codec.ValidateType(type);
+        if (codec is IPgColumnReader physical) physical.CheckWire(reader, ordinal);
+        return codec.Bind(type);
     }
     /// <inheritdoc/>
     public override Func<DbDataReader, int, DynamicCell> BindRawDynamicReader(DbDataReader reader, int ordinal)

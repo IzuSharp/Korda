@@ -29,10 +29,25 @@ internal sealed class SqliteCodec<T>(string id, SqliteType storage, Func<DbDataR
             throw Diagnostics.Conflict();
     }
 
+    void IProviderReadCodec<T>.ValidateType(SqlTypeDescriptor type)
+    {
+        if (type.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(T))) throw ProviderCodecCatalog.MissingRead();
+        ValidateType(type);
+    }
+
     public void ValidateValue(SqlType<T> type, T value, ParameterOccurrence occurrence)
     {
         if (occurrence.Type != type.Descriptor) throw Diagnostics.Conflict();
         ParameterCapture.ValidateValue(type.Descriptor, value);
+        if (value is JsonText json)
+        {
+            // A default JsonText has no validated document. Check before session admission.
+            try { _ = json.ToString(); }
+            catch (KordaOrmException error)
+            {
+                throw new KordaOrmException("KORM-BIND-005", "Bind", "An initialized SQLite JSON value is required.", error);
+            }
+        }
     }
 
     public DbParameter Create(in ParameterTarget target, SqlType<T> type, T value, ParameterOccurrence occurrence)
@@ -46,9 +61,12 @@ internal sealed class SqliteCodec<T>(string id, SqliteType storage, Func<DbDataR
     }
 
     public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member)
+        => ValidateStorage(reader, ordinal, expected.Alias);
+
+    internal void ValidateStorage(DbDataReader reader, int ordinal, string alias)
     {
         if (reader is not SqliteDataReader || !reader.IsDBNull(ordinal) && reader.GetFieldType(ordinal) != fieldType)
-            throw ProviderCodecCatalog.Mismatch(expected.Alias, ordinal);
+            throw ProviderCodecCatalog.Mismatch(alias, ordinal);
     }
 
     public Func<DbDataReader, int, T> Bind(SqlTypeDescriptor sourceType) => (reader, ordinal) =>

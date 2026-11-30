@@ -12,6 +12,12 @@ internal static partial class Program
 {
     private static async Task Main(string[] args)
     {
+        if (args is ["engine"])
+        {
+            using var probe = new SqliteConnection("Data Source=:memory:");
+            probe.Open();
+            return;
+        }
         if (args is ["native"] && RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Native AOT required.");
         string dir = Directory.CreateTempSubdirectory().FullName;
         try
@@ -28,9 +34,17 @@ internal static partial class Program
             raw.sqlite3_db_config(handle, raw.SQLITE_DBCONFIG_DQS_DML,0,out _);
             raw.sqlite3_db_config(handle, raw.SQLITE_DBCONFIG_DQS_DDL,0,out _);
             await using var session = await SqliteSession.BorrowAsync(connection);
+            var query = Sql.Select(Sql.Literal(13L, SqlTypes.Int64).As("Value1"));
+            await foreach (var item in query.StreamAsync(session))
+            {
+                Check(item == 13L);
+                break;
+            }
+            Check(await query.SingleAsync(session) == 13L);
             var services = new SqliteServices(SqliteProfile.Create(),SqliteServices.DefaultCodecs);
             Storage(connection,services);
             await Catalog(connection);
+            await CatalogFailures(settings);
             await Lifetime(connection,settings,services);
             Console.WriteLine($"SQLite {connection.ServerVersion} storage, catalog and lifetime passed.");
         }
@@ -48,6 +62,8 @@ internal static partial class Program
         var result = await reader.ReadAsync(conn,options);
         var tables = result.Relations.ToDictionary(t => t.Name.Name);
         Check(tables["row_alias"].Columns[0].Options == new SchemaColumnOptions(true,true));
+        var unique = tables["indexed_values"].Keys.Where(k => k.Kind == SchemaKeyKind.Unique).Single();
+        Check(unique.Name == "unconditional" && unique.Columns.SequenceEqual([tables["indexed_values"].Columns[1].Id, tables["indexed_values"].Columns[0].Id]));
         Check(tables["row_desc"].Columns[0].Options.SqliteRowIdAlias == false && tables["row_desc"].Columns[0].Nullable);
         Check(!tables["strict_key"].Columns[0].Nullable && tables["strict_key"].Options.Strict == true);
         Check(tables["ordered_key"].Options.WithoutRowId == true && !tables["ordered_key"].Columns[0].Nullable);
