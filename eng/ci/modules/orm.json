@@ -468,6 +468,16 @@
     "checks": ["orm.rawsql.contracts"],
     "depends": ["orm-rawsql"]
   },
+  "orm-rawsql-archive-cli": {
+    "tests": ["tests/Orm/RawSql/Archive/"],
+    "shared_tests": ["tests/Orm/RawSql/check.sh"],
+    "run": ["python3", "tests/Orm/RawSql/Archive/check_cli.py", "packaged"]
+  },
+  "orm-rawsql-performance-cli": {
+    "tests": ["tests/Orm/RawSql/Performance/"],
+    "shared_tests": ["tests/Orm/RawSql/check.sh", "tests/Orm/RawSql/Archive/check_cli.py"],
+    "run": ["python3", "tests/Orm/RawSql/Archive/check_cli.py", "performance"]
+  },
   "orm-rawsql-generator-tests": {
     "tests": ["tests/Orm/RawSql/Generator/"],
     "checks": ["orm.rawsql.generator"],

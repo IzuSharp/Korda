@@ -666,6 +666,18 @@ class OrmImpactTests(unittest.TestCase):
             self.assertEqual(actions(p), {"orm.rawsql." + scope.lower()})
             self.assertEqual(list(p["resources"].values()), [["dotnet"]])
 
+    def test_raw_archive_and_performance_cli_only_run_host_checks(self):
+        archive = "orm-rawsql-archive-cli"
+        performance = "orm-rawsql-performance-cli"
+        for path, expected in (("Archive/check.py", [archive]), ("Performance/check.py", [performance]),
+                               ("Archive/check_cli.py", [archive, performance])):
+            plan = self.plan("tests/Orm/RawSql/" + path)
+            self.assertEqual(plan["modules"], expected)
+            self.assertFalse(actions(plan) or plan["module_packages"] or plan["packages"])
+            self.assertFalse(any(plan["module_resources"].values()))
+        plan = self.plan("tests/Orm/RawSql/check.sh")
+        self.assertTrue({archive, performance} <= set(plan["modules"]))
+
     def test_package_test_jobs_follow_the_registered_payloads(self):
         plan = self.plan("tests/Orm/Query/Projection.cs", "tests/Orm/Generation/Consumer.cs")
         schedule = workflow_plan(plan | {"publication_stages": [[], [], []]})
