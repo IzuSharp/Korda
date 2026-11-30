@@ -4,6 +4,7 @@ using Korda.Orm;
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
 NestedLoweringCarrierChecks.Run();
 GeneratedReadChecks.Run();
+NestedPortableRecipeCases.Run();
 CollectionSourceChecks.Run();
 WideReadChecks.Run();
 var parent = Table.Define(Sql.Name("parent"));
