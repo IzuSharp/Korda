@@ -106,3 +106,51 @@ internal static partial class Program
         Check(SqlRenderer.Render(Sql.DropTable(name).ToCommand(), Pg).Sql.StartsWith("""DROP TABLE "pg_sample" """.TrimEnd()));
     }
 }
+
+internal static partial class Program
+{
+    private static void PortableDescriptor()
+    {
+        var slot = Sql.Param("payload", SqlTypes.Binary);
+        var query = Sql.Select(Sql.Value(slot).Cast(SqlTypes.Binary).As("bytes"));
+        var select = (SelectNode)query.Node;
+        var item = select.Projection.Single();
+        var portable = SqlTypeDescriptor.FromMetadata(item.Type.Id, item.Type.ClrIdentity, item.Type.Nullability, item.Type.Facets);
+        var cast = new CastNode(new ParameterNode(slot.Id, portable), portable, null);
+        var reconstructed = new Query<byte[]>(query.Projection, select with {
+            Projection = [item with { Expression = cast, Type = portable }]
+        }, query.Captured);
+        var compilerModel = SqlRenderer.Render(reconstructed, Pg);
+        var runtime = SqlRenderer.Render(query, Pg);
+        Check(compilerModel.Parameters is [{ Type.RuntimeClrType: null }] &&
+            compilerModel.Sql == runtime.Sql && compilerModel.Result == runtime.Result &&
+            compilerModel.Parameters.SequenceEqual(runtime.Parameters) && compilerModel.Id == runtime.Id);
+        var restored = SqlTemplates.FromCompiled<byte[]>(compilerModel.Id, compilerModel.Sql, compilerModel.Profile,
+            compilerModel.Parameters, compilerModel.ListParameters, compilerModel.Result, "0.4.0", compilerModel.AppliedRuleIds);
+        Check(restored.Bind(ParameterValues.Empty.With(slot, [1, 2])).Template.Id == runtime.Id);
+    }
+
+    private static void TruthTable()
+    {
+        // jOOQ 3.21.10 And.accept, Or.accept and Not.accept, upstream commit
+        // 3c58109e7ab69772de75e640852935ee7e284177, ORACLE-TRUTH-01 through 21.
+        var values = new[] { (Sql.True(), "TRUE"), (Sql.False(), "FALSE"), (Sql.Unknown(), "NULL") };
+        foreach (var (left, a) in values)
+        {
+            Assert(left.Not(), $"(NOT {a})");
+            foreach (var (right, b) in values)
+            {
+                Assert(left.And(right), $"({a} AND {b})");
+                Assert(left.Or(right), $"({a} OR {b})");
+            }
+        }
+
+        static void Assert(Condition expression, string sql)
+        {
+            var rendered = SqlRenderer.Render(Sql.Select(Sql.Field(expression).As("Value")), Pg);
+            Exact(rendered.Sql, "SELECT " + sql + " AS \"Value\"");
+            Check(rendered.Result.Columns is [{ Alias: "Value", Type.Nullability: SqlNullability.Nullable }] &&
+                rendered.Parameters.IsEmpty);
+        }
+    }
+}

@@ -14,7 +14,7 @@ internal static partial class Program
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Requires Native AOT.");
         bool passed = true;
         foreach (Action test in new Action[] { Profile, Parameters, Nulls, IdentifiersAndTypes, Upsert, SetAndCte,
-            DistinctAndQualify, NestedAndAdvanced, Budget, WindowAndLock, Ddl })
+            DistinctAndQualify, NestedAndAdvanced, Budget, WindowAndLock, Ddl, TruthTable, PortableDescriptor })
         {
             try { test(); }
             catch (Exception e) { Console.Error.WriteLine(e); passed = false; }

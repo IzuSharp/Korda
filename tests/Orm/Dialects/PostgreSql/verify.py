@@ -10,5 +10,13 @@ from native_fixture import published
 
 if __name__ == "__main__":
     name = "Korda.Orm.Dialects.PostgreSql.Tests"
-    with published(HERE / (name + ".csproj"), name) as (_, binary):
+    project = HERE / (name + ".csproj")
+    with published(project, name) as (work, binary):
         subprocess.run([binary], cwd=HERE, check=True)
+
+        invalid = subprocess.run(["dotnet", "build", project, "-c", "Release", "-p:CheckRejectedPostgres=true",
+                                  "-p:RestoreLockedMode=true", "--artifacts-path", work / "negative"],
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        errors = [line for line in invalid.stdout.splitlines() if ": error " in line]
+        if invalid.returncode == 0 or not errors or any("Rejected.cs(" not in line for line in errors):
+            raise SystemExit("Expected a compiler error at the mistyped PostgreSQL fixture.\n" + invalid.stdout)
