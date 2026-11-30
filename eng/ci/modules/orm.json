@@ -325,6 +325,7 @@
   "orm-precompile-frontend": {
     "sources": ["src/Orm/Compiler/Analysis/", "src/Orm/Compiler/Lowering/", "src/Orm/Compiler/Metadata/"],
     "tests": ["tests/Orm/Precompile/Frontend/"],
+    "shared_tests": ["tests/Orm/Schema/Archive.korda-schema.json"],
     "depends": ["orm-compiler-model", "orm-precompile-coverage", "orm-types", "orm-query", "orm-expressions", "orm-dml", "orm-relational", "orm-schema", "orm-render"],
     "run": ["python3", "tests/Orm/Precompile/Frontend/verify.py"],
     "resources": ["dotnet"]
