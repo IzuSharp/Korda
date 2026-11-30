@@ -46,9 +46,20 @@ Reject("KORM-DIALECT-007", () => SqlRenderer.Render(Sql.Update(users).Set(name, 
 _ = SqlRenderer.Render(Sql.Update(users).Set(name, name).AllRows(), profile);
 Reject("KORM-DIALECT-004", () => SqlRenderer.Render(insert.OnConflict(id).DoNothing(), profile));
 
+var cte = Sql.Cte("source", Sql.Select(Sql.Literal(1).As("n")));
+var reference = cte.As("s");
+var fromCte = Sql.Select(reference.Column("n", SqlTypes.Int32)).From(reference);
+_ = SqlRenderer.Render(fromCte.With(cte), profile);
+Reject("KORM-DIALECT-001", () => SqlRenderer.Render(fromCte.With(cte.Materialize(CteMaterialization.Materialized)), profile));
+Reject("KORM-DIALECT-001", () => SqlRenderer.Render(delete.With(cte), profile));
+Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Update(users).Set(name, email).AllRows().With(cte), profile));
+foreach (var setting in new[] { "ORACLE", "SIMULTANEOUS_ASSIGNMENT", "HIGH_NOT_PRECEDENCE", "EMPTY_STRING_IS_NULL",
+    "NO_BACKSLASH_ESCAPES", "ONLY_FULL_GROUP_BY", "STRICT_TRANS_TABLES", "time_zone", "character_set_connection" })
+    Reject("KORM-DIALECT-003", () => SqlRenderer.Render(projection, profile with { Settings = profile.Settings.Remove(setting) }));
+
 var ids = Sql.ListParam("ids", SqlTypes.Int64);
 Reject("KORM-DIALECT-002", () => SqlRenderer.Render(projection.Where(uid.In(ids)), profile, RenderShape.Empty.WithList(ids, 65536)));
-Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, profile with { MaximumExclusive = new(12, 0) }));
+Reject("KORM-DIALECT-003", () => SqlRenderer.Render(projection, profile with { MaximumExclusive = new(12, 0) }));
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, profile with { Settings = profile.Settings.Remove("command_transport") }));
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(projection, profile with { Settings = profile.Settings.SetItem("command_transport", "prepared") }));
 var outer = users.As("U");

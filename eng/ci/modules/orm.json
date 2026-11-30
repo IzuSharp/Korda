@@ -155,7 +155,10 @@
   },
   "orm-mariadb-dialect": {
     "sources": ["src/Orm/Dialects/MariaDb/"],
-    "tests": ["tests/Orm/Dialects/MariaDb/"]
+    "tests": ["tests/Orm/Dialects/MariaDb/"],
+    "shared_tests": ["tests/Orm/LanguageExpansion/native_fixture.py"],
+    "run": ["python3", "tests/Orm/Dialects/MariaDb/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-schema": {
     "sources": ["src/Orm/Schema/"],
