@@ -1,0 +1,143 @@
+using System.Data;
+using System.Data.Common;
+
+using Korda.Orm.Execution;
+using Npgsql;
+
+namespace Korda.Orm.PostgreSql;
+
+/// <summary>PostgreSQL parameter, storage-class and execution policies for a verified profile.</summary>
+public sealed class PostgreSqlServices : ProviderServices
+{
+    private readonly ProviderCodecCatalog codecs;
+    /// <summary>The standard closed PostgreSQL codecs.</summary>
+    public static ProviderCodecCatalog DefaultCodecs { get; } = ScalarCodecs.Build();
+
+    /// <summary>Uses an immutable PostgreSQL profile and codec catalog without opening a connection.</summary>
+    public PostgreSqlServices(SqlProfile profile, ProviderCodecCatalog codecs)
+    {
+        if (!PostgreSqlProfile.Create().Equals(profile)) throw OrmSession.Incompatible();
+        Profile = PostgreSqlProfile.Create();
+        this.codecs = codecs ?? throw OrmSession.Incompatible();
+        Parameters = new PostgreSqlParameterEncoder(codecs);
+        Commands = new LayoutCommandFactory(Parameters, this);
+    }
+
+    /// <inheritdoc/>
+    public override SqlProfile Profile { get; }
+    /// <inheritdoc/>
+    public override ProviderCapabilities Capabilities { get; } = new(true,true,true);
+    /// <inheritdoc/>
+    public override Dapper.CommandFactory<BoundArguments> Commands { get; }
+    /// <inheritdoc/>
+    public override ParameterEncoder Parameters { get; }
+    /// <inheritdoc/>
+    public override void ValidateConnection(DbConnection connection, DbTransaction? transaction)
+    {
+        if (connection is not NpgsqlConnection || transaction is not null &&
+            (transaction is not NpgsqlTransaction || transaction.Connection != connection)) throw OrmSession.Incompatible();
+    }
+    /// <inheritdoc/>
+    public override void ValidateParameter(SqlTypeDescriptor type) => codecs.GetWrite(type).ValidateDescriptor(type);
+    /// <inheritdoc/>
+    public override void ValidateValue<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)
+    {
+        ParameterConstraintValidator.Validate(type, value, occurrence);
+        var codec = codecs.GetWrite<T>(type.Descriptor.Id);
+        codec.ValidateType(type.Descriptor);
+        codec.ValidateValue(type, value, occurrence);
+    }
+    /// <inheritdoc/>
+    public override PreparedParameterWriter<T> PrepareWriter<T>(SqlType<T> type) => new(type, codecs.GetWrite<T>(type.Descriptor.Id));
+    /// <inheritdoc/>
+    public override void ValidateResult(ResultColumn column, RowMember member)
+    {
+        if (!member.IsNullable && column.Type.Nullability != SqlNullability.NonNull)
+            throw ProviderCodecCatalog.Mismatch(column.Alias, column.Ordinal);
+        codecs.GetRead(column, member).ValidateDescriptor(column.Type);
+    }
+    /// <inheritdoc/>
+    public override Func<DbDataReader, int, T> BindReader<T>(SqlTypeDescriptor sourceType, string? conversionId = null)
+    {
+        var codec = codecs.GetRead<T>(sourceType.Id, conversionId);
+        codec.ValidateType(sourceType);
+        return codec.Bind(sourceType);
+    }
+    /// <inheritdoc/>
+    public override Func<DbDataReader, int, DynamicCell> BindDynamicReader(SqlTypeDescriptor sourceType, string? conversionId = null)
+    {
+        foreach (var entry in codecs.Reads.GetValueOrDefault(new(sourceType.Id, conversionId), []))
+            if (entry.ClrType == sourceType.RuntimeClrType)
+            {
+                entry.ValidateDescriptor(sourceType);
+                return entry.BindDynamic(sourceType);
+            }
+        throw ProviderCodecCatalog.MissingRead();
+    }
+    /// <inheritdoc/>
+    public override Func<DbDataReader, int, T> BindRawReader<T>(DbDataReader reader, int ordinal, RowMember member)
+    {
+        if (reader is not NpgsqlDataReader || member.ClrType != typeof(T)) throw ProviderCodecCatalog.MissingRead();
+        SqlTypeDescriptor type;
+        try { type = Sql.GetDataType<T>().Descriptor; }
+        catch (KordaOrmException) { throw ProviderCodecCatalog.MissingRead(); }
+        type = type with { Nullability = member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull };
+        return BindReader<T>(type, member.ConversionId);
+    }
+    /// <inheritdoc/>
+    public override Func<DbDataReader, int, DynamicCell> BindRawDynamicReader(DbDataReader reader, int ordinal)
+    {
+        if (reader is not NpgsqlDataReader) throw ProviderCodecCatalog.MissingRead();
+        var pg = ((NpgsqlDataReader)reader).GetPostgresType(ordinal);
+        if (pg.Namespace != "pg_catalog") throw ProviderCodecCatalog.MissingRead();
+        return BindDynamicReader(pg.InternalName switch
+        {
+            "int2" => SqlTypes.NullableInt16.Descriptor,
+            "int4" => SqlTypes.NullableInt32.Descriptor,
+            "int8" => SqlTypes.NullableInt64.Descriptor,
+            "bool" => SqlTypes.NullableBoolean.Descriptor,
+            "float4" => SqlTypes.NullableFloat32.Descriptor,
+            "float8" => SqlTypes.NullableFloat64.Descriptor,
+            "numeric" => SqlTypes.NullableDecimal.Descriptor,
+            "text" or "varchar" or "bpchar" => SqlTypes.NullableText.Descriptor,
+            "bytea" => SqlTypes.NullableBinary.Descriptor,
+            "uuid" => SqlTypes.NullableUuid.Descriptor,
+            "date" => SqlTypes.NullableDate.Descriptor,
+            "time" => SqlTypes.NullableTime.Descriptor,
+            "timestamp" => SqlTypes.NullableTimestamp.Descriptor,
+            "timestamptz" => SqlTypes.NullableTimestampTz.Descriptor,
+            "json" => Sql.GetDataType<JsonText?>().Descriptor,
+            "jsonb" => Sql.GetDataType<JsonbText?>().Descriptor,
+            _ => throw ProviderCodecCatalog.MissingRead()
+        });
+    }
+    /// <inheritdoc/>
+    public override void ValidateReaderColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member) =>
+        codecs.GetRead(expected, member).ValidateColumn(reader, ordinal, expected, member);
+    /// <inheritdoc/>
+    public override ParameterNameRules GetParameterNameRules(CommandType commandType) => commandType switch
+    {
+        CommandType.Text => new(true,true,StringComparer.OrdinalIgnoreCase),
+        CommandType.StoredProcedure => new(true,false,StringComparer.OrdinalIgnoreCase),
+        _ => throw OrmSession.Incompatible()
+    };
+    /// <inheritdoc/>
+    public override ProviderExecutionCapabilities GetExecutionCapabilities(DbConnection connection)
+    {
+        ValidateConnection(connection, null);
+        return new(true,true,true,true,true,true);
+    }
+    /// <inheritdoc/>
+    public override int GetDefaultCommandTimeout(DbConnection connection) => connection is NpgsqlConnection pg
+        ? pg.CommandTimeout : throw OrmSession.Incompatible();
+    /// <inheritdoc/>
+    public override DbParameter CreateBatchParameter(DbBatchCommand command) => command is NpgsqlBatchCommand
+        ? new NpgsqlParameter() : throw OrmSession.Incompatible();
+    /// <inheritdoc/>
+    public override void ValidateOutput<T>(SqlType<T> type, ParameterDirection direction) =>
+        Output(type).ValidateDirection(type,direction);
+    /// <inheritdoc/>
+    public override T ReadOutput<T>(DbParameter parameter, SqlType<T> type) => Output(type).ReadOutput(parameter,type);
+    private IProviderOutputCodec<T> Output<T>(SqlType<T> type) =>
+        codecs.GetWrite<T>(type.Descriptor.Id) as IProviderOutputCodec<T> ?? throw OrmSession.Incompatible();
+}
