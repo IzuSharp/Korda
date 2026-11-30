@@ -193,6 +193,7 @@
   "orm-generator": {
     "sources": ["src/Orm/Generation/", "src/Orm/Generation/Raw/RowGenerator.Raw.cs"],
     "tests": ["tests/Orm/Generation/"],
+    "shared_tests": ["tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs", "tests/Orm/Rendering/RenderProfiles.cs"],
     "depends": ["orm-schema", "orm-contracts", "orm-execution"],
     "run": ["bash", "tests/Orm/Generation/check.sh"],
     "resources": ["dotnet", "native"],

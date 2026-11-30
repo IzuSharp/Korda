@@ -5,7 +5,7 @@ using Dapper;
 using Korda.Orm;
 using Korda.Orm.Execution;
 
-internal sealed class MappingServices : ProviderServices
+internal class MappingServices : ProviderServices
 {
     internal List<int> ReadOrdinals { get; } = [];
     internal List<string?> BindIds { get; } = [];
