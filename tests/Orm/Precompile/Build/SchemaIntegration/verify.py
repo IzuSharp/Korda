@@ -157,6 +157,22 @@ public class App {
         assert combined["sites"][0]["candidates"] == [candidate]
         assert combined["sites"][0]["templates"] == site["templates"]
 
+        # Change only the referenced model. The consumer source and project stay byte-identical.
+        setting = next(v for v in snapshot["profile"]["settings"] if v["name"] == "max_parameters")
+        setting["value"] = "41"
+        schema.write_text(json.dumps(snapshot))
+        run("dotnet", "build", consumer_path, "--no-restore", "-c", "Release", "-m:1")
+        changed_ref_hash = json.loads((ref_store / "current.json").read_bytes())["inputHash"]
+        assert changed_ref_hash != ref_hash
+        changed_ref = json.loads((ref_store / "generations" / changed_ref_hash / "manifest.json").read_bytes())
+        changed_schema, = changed_ref["analyzedSchemas"]
+        changed_site, = changed_ref["sites"]
+        assert changed_schema["referenceHash"] != ref_schema["referenceHash"]
+        assert changed_schema["schemaId"] == ref_schema["schemaId"] and changed_schema["canonicalHash"] != ref_schema["canonicalHash"]
+        assert changed_site["classification"] == "Compiled"
+        assert changed_site["candidates"][0]["provenance"] == "schema:" + changed_schema["canonicalHash"]
+        assert changed_site["templates"] != ref_site["templates"]
+
         # A supplied explicit file without a default does not implicitly select a schema or catalogue.
         explicit = app / "korda-orm.profiles.json"
         explicit.write_text('{"formatVersion":1,"profiles":[],"defaultProfiles":[]}')

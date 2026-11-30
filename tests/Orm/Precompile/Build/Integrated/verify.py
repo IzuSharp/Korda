@@ -10,6 +10,7 @@ import tempfile
 import xml.etree.ElementTree as XML
 
 import generated_input
+import source_edits
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -171,6 +172,7 @@ def verify(root):
     assert require_folder != auto_folder
     sdk("clean")
     assert not require_folder.exists() and not auto_folder.exists() and not build_folder.exists() and (intermediate / "KordaOrm.Build.lock").is_file()
+    source_edits.verify(app, sdk, env)
     print("Automatic compiler import, Native AOT Auto/Off/Auto and Require/Off/Require, immutable output reuse and corruption checks passed.")
 
 
