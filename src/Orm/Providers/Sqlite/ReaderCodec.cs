@@ -1,0 +1,77 @@
+using System.Data.Common;
+using Korda.Orm.Execution;
+using Microsoft.Data.Sqlite;
+
+namespace Korda.Orm.Sqlite;
+
+// Microsoft.Data.Sqlite 11.0.0, EF Core 9e685c7, SqliteDataRecord.GetFieldType:
+// every non-null row reports its own storage class even when its declaration differs.
+internal sealed class SqliteCodec<T>(string id, SqliteType storage, Func<DbDataReader, int, T> read,
+    Func<T, object>? encode = null) : IProviderReadCodec<T>, IProviderWriteCodec<T>
+{
+    private readonly Type fieldType = storage switch
+    {
+        SqliteType.Integer => typeof(long), SqliteType.Real => typeof(double),
+        SqliteType.Text => typeof(string), SqliteType.Blob => typeof(byte[]),
+        _ => throw new ArgumentOutOfRangeException(nameof(storage))
+    };
+
+    public void ValidateType(SqlTypeDescriptor type)
+    {
+        if (type.Id.Value != id || type.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(T)))
+            throw Diagnostics.Conflict();
+        var facets = type.Facets;
+        if (facets.Domain is not null || facets.ElementType is not null ||
+            facets.Length.HasValue && id is not ("text" or "binary") ||
+            facets.Scale.HasValue && id != "decimal" ||
+            facets.Precision.HasValue && id is not ("decimal" or "time" or "timestamp" or "timestamptz" or "interval-day-second") ||
+            id is "time" or "timestamp" or "timestamptz" or "interval-day-second" && facets.Precision is not (>= 0 and <= 6))
+            throw Diagnostics.Conflict();
+    }
+
+    public void ValidateValue(SqlType<T> type, T value, ParameterOccurrence occurrence)
+    {
+        if (occurrence.Type != type.Descriptor) throw Diagnostics.Conflict();
+        ParameterCapture.ValidateValue(type.Descriptor, value);
+    }
+
+    public DbParameter Create(in ParameterTarget target, SqlType<T> type, T value, ParameterOccurrence occurrence)
+    {
+        if (target.Parameters is not SqliteParameterCollection || string.IsNullOrEmpty(occurrence.Name))
+            throw OrmSession.Incompatible();
+        ParameterConstraintValidator.Validate(type, value, occurrence);
+        ValidateType(type.Descriptor);
+        ValidateValue(type, value, occurrence);
+        return new SqliteParameter(occurrence.Name, storage) { Value = value is null ? DBNull.Value : encode!(value) };
+    }
+
+    public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member)
+    {
+        if (reader is not SqliteDataReader || !reader.IsDBNull(ordinal) && reader.GetFieldType(ordinal) != fieldType)
+            throw ProviderCodecCatalog.Mismatch(expected.Alias, ordinal);
+    }
+
+    public Func<DbDataReader, int, T> Bind(SqlTypeDescriptor sourceType) => (reader, ordinal) =>
+    {
+        if (reader is not SqliteDataReader) throw ProviderCodecCatalog.MissingRead();
+        if (reader.IsDBNull(ordinal))
+        {
+            if (sourceType.Nullability == SqlNullability.NonNull || default(T) is not null)
+                throw new KordaOrmException("KORM-MAP-003", "Read", "SQL NULL cannot populate the required column.");
+            return default!;
+        }
+        if (reader.GetFieldType(ordinal) != fieldType)
+            throw ProviderCodecCatalog.Mismatch(reader.GetName(ordinal), ordinal);
+        try
+        {
+            var result = read(reader, ordinal);
+            ParameterCapture.ValidateValue(sourceType, result);
+            return result;
+        }
+        catch (Exception error) when (error is OverflowException or FormatException or ArgumentException or KordaOrmException)
+        {
+            throw new KordaOrmException("KORM-TYPE-005", "Read", $"Cannot convert SQLite {storage} to {id}.", error)
+                { ColumnOrdinal = ordinal };
+        }
+    };
+}
