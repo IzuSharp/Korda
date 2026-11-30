@@ -23,7 +23,7 @@ public static class MariaDbProfile
     }.ToImmutableDictionary(StringComparer.Ordinal);
 
     /// <summary>Creates the profile with the server's observed lower_case_table_names value (0, 1 or 2).</summary>
-    public static SqlProfile Create(int lowerCaseTableNames = 0)
+    public static SqlProfile Create(int lowerCaseTableNames)
     {
         if (lowerCaseTableNames is < 0 or > 2)
             throw Invalid("lower_case_table_names", "0, 1 or 2");

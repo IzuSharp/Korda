@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 using Korda.Orm;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
-var profile = MariaDbProfile.Create();
+var profile = MariaDbProfile.Create(0);
 var users = Table.Define(Sql.Name("users"), [new(["id"], true, true)]);
 var id = users.Column("id", SqlTypes.Int64);
 var name = users.Column("name", SqlTypes.Text);
@@ -69,6 +69,10 @@ foreach (int mode in new[] { 1, 2 }) Reject("KORM-SCOPE-002", () => SqlRenderer.
 Reject("KORM-SCOPE-002", () => SqlRenderer.Render(Sql.Select(id.As("X"), name.As("x")).From(users), profile));
 var literal = SqlRenderer.Render(Sql.Select(Sql.Literal(new byte[] { 0, 255 }, SqlTypes.Binary).As("b`q")), profile);
 Check(literal.Sql == "SELECT X'00FF' AS `b``q`", literal.Sql);
+var vendor = u.Column("doc", AdvancedTypeCatalog.Jsonb);
+Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(vendor).From(u), profile));
+var date = SqlRenderer.Render(Sql.Select(Sql.Literal(new DateOnly(2024, 2, 29), SqlTypes.Date).As("day")), profile);
+Check(date.Sql == "SELECT DATE '2024-02-29' AS `day`", date.Sql);
 var json = users.Column("doc", AdvancedTypeCatalog.Json);
 var path = SqlRenderer.Render(Sql.Select(id).From(users).Where(Json.Exists(json, JsonPath.Property("key"))), profile);
 Check(path.Sql.Contains("JSON_CONTAINS_PATH(", StringComparison.Ordinal), path.Sql);
