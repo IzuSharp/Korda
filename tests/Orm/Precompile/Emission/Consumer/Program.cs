@@ -42,6 +42,25 @@ internal static class Program
             _ => throw new ArgumentOutOfRangeException(nameof(endpoint))
         };
 
+    private static int LocalBorrow(SqliteConnection connection, SqliteServices services, int limit, long input)
+    {
+        var @event = SqliteProfile.Create(Read(limit, "factory"));
+        var session = OrmSession.Borrow(Read(connection, "connection"), @event, Read(services, "services"));
+        return Sql.Select(Sql.Value(checked((int)Read(input, "value")), SqlTypes.Int32)).First(session);
+    }
+
+    private static int LocalOwn(SqliteConnection connection, SqliteServices services, int limit, int input)
+    {
+        var profile = SqliteProfile.Create(Read(limit, "factory"));
+        var owner = OrmSession.Own(Read(connection, "connection"), profile, Read(services, "services"));
+        int result = Sql.Select(Sql.Value(Read(input, "value"), SqlTypes.Int32)).Single(owner);
+        owner.DisposeAsync().GetAwaiter().GetResult();
+        return result;
+    }
+
+    private static int Unknown(OrmSession session, int input) =>
+        Sql.Select(Sql.Value(Read(input, "value"), SqlTypes.Int32)).First(session);
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -86,6 +105,24 @@ internal static class Program
                 Read(connection, "connection"), SqliteProfile.Create(limit), services));
             if (one != 1 || string.Join(",", Events) != "connection")
                 throw new InvalidOperationException("The positional static terminal changed its inputs.");
+            foreach (bool owned in new[] { false, true })
+            {
+                using var db = new SqliteConnection("Data Source=:memory:");
+                db.Open();
+                Events.Clear();
+                before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+                int actual = owned ? LocalOwn(db, services, limit, expected) : LocalBorrow(db, services, limit, expected);
+                after = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+                if (actual != expected || (after - before == 1) != (limit == 32766) ||
+                    string.Join(",", Events) != "factory,connection,services,value" ||
+                    (db.State == System.Data.ConnectionState.Closed) != owned)
+                    throw new Exception("A local session changed construction effects, ownership, route or row.");
+            }
+            Events.Clear();
+            before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            if (Unknown(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), expected) != expected ||
+                Sql.Param("probe", SqlTypes.Int32).Id.Value - before <= 1 || string.Join(",", Events) != "value")
+                throw new Exception("An unknown session did not execute the original dynamic query.");
             for (int endpoint = 0; endpoint < 3; endpoint++)
             {
                 Events.Clear();

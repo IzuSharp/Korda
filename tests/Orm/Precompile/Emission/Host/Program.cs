@@ -21,11 +21,17 @@ var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
 var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, SqlPrecompilePolicy.Auto,
     [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
-if (sites.Length != 7) throw new Exception("Expected both terminal styles and every scalar cardinality.");
+if (sites.Length != 10) throw new Exception("Expected inline, local and unknown scalar session sites.");
 var replacements = new List<SiteReplacement>();
 foreach (var site in sites)
 {
     if (site.Plan is not { } plan) throw new Exception(site.Diagnostic?.Message);
+    if (compilation.GetSemanticModel(tree).GetEnclosingSymbol(site.Site.SourceSpan.Start)?.Name == "Unknown")
+    {
+        if (CompiledSiteEmitter.TryEmit(compilation, plan, out _, out var reason) || string.IsNullOrEmpty(reason))
+            throw new Exception("Unknown session provenance was not retained.");
+        continue;
+    }
     if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var miss))
         throw new Exception("Expected complete site emission: " + miss);
     if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var repeat, out _) ||
@@ -35,8 +41,9 @@ foreach (var site in sites)
     Reject(() => CompiledSiteEmitter.TryEmit(compilation, plan with { Site = site.Site with { SourceChecksum = "" } }, out _, out _));
 }
 var output = RewriteVerifier.Apply(compilation, replacements);
-foreach (var (site, replacement) in sites.Zip(replacements))
+foreach (var replacement in replacements)
 {
+    var site = sites.Single(s => s.Site.Root.Syntax == replacement.Original);
     var expected = ((IInvocationOperation)site.Site.Root).TargetMethod.OriginalDefinition;
     var document = output.SyntaxTrees.Single(t => t.FilePath == replacement.GeneratedPath);
     var model = output.GetSemanticModel(document);
@@ -56,6 +63,7 @@ var first = replacements[0];
 Reject(() => RewriteVerifier.Apply(compilation, [first, first]));
 Reject(() => RewriteVerifier.Apply(compilation, [first with { GeneratedSource = first.GeneratedSource + "#error invalid" }]));
 CheckOverloadChange();
+SessionLocalCases.Verify(compilation, catalog);
 
 void CheckOverloadChange()
 {
