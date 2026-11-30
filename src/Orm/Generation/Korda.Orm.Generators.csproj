@@ -16,6 +16,7 @@
     <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="[4.14.0]" PrivateAssets="all" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="[4.14.0]" PrivateAssets="all" />
     <PackageReference Include="System.Text.Json" Version="[11.0.0]" PrivateAssets="all" />
+    <Compile Include="../Contracts/Compilation/PlatformAssemblyIdentityCatalog.cs" Link="Compatibility/PlatformAssemblyIdentityCatalog.cs" />
     <Compile Include="../Schema/Model/**/*.cs" Link="Input/Model/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../Schema/Format/**/*.cs" Link="Input/Format/%(RecursiveDir)%(Filename)%(Extension)" />
     <Compile Include="../Schema/Generation/**/*.cs" Link="Input/Generation/%(RecursiveDir)%(Filename)%(Extension)" />

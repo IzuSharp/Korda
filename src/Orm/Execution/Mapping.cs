@@ -40,7 +40,7 @@ public static class Mapping<T>
     public static void RegisterGenerated(CompiledMapping<T> mapping, string mappingIdentity)
     {
         ArgumentNullException.ThrowIfNull(mapping);
-        if (string.IsNullOrWhiteSpace(mappingIdentity))
+        if (mappingIdentity is not { Length: 64 } || mappingIdentity.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')))
             throw Diagnostics.Argument("KORM-MAP-001", nameof(mappingIdentity), "A generated mapping identity is required.");
         var previous = Interlocked.CompareExchange(ref registration, new(mapping, mappingIdentity), null);
         if (previous is not null && previous.Identity != mappingIdentity) throw Duplicate();
