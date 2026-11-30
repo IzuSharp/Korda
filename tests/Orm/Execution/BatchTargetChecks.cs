@@ -37,5 +37,15 @@ internal static partial class Program
             "A parameter target selected the wrong creation route.");
         Require(local.Parameters.Count == 1 && fallback.Parameters.Count == 1 && local.Parameters[0].Value is DBNull &&
                 !ReferenceEquals(local.Parameters[0], fallback.Parameters[0]), "A target reused an attached parameter or lost SQL NULL.");
+
+        var nullableOutput = new OutputValue<long?>();
+        var pending = new PendingOutputValues();
+        Require(((IOutputSlot)nullableOutput).TryClaim(), "A fresh output could not be claimed.");
+        pending.AddClaim(nullableOutput);
+        pending.Stage(nullableOutput, (long?)null);
+        Require(!nullableOutput.TryGetValue(out _), "An output NULL was visible before publication.");
+        pending.Publish();
+        Require(nullableOutput.TryGetValue(out var result) && result is null,
+            "A published nullable output was mistaken for an unavailable value.");
     }
 }

@@ -14,6 +14,7 @@ internal static partial class Program
         internal Exception? DisposeFailure;
         internal Action? Disposing;
         internal int LastTimeout;
+        internal int? NonQueryResult;
 
         protected override DbCommand CreateDbCommand()
         {
@@ -23,6 +24,8 @@ internal static partial class Program
 
         private sealed class FaultCommand(FaultConnection owner) : SqliteCommand("", owner)
         {
+            public override int ExecuteNonQuery() => owner.NonQueryResult ?? base.ExecuteNonQuery();
+
             protected override void Dispose(bool disposing)
             {
                 if (disposing)
@@ -125,6 +128,10 @@ internal static partial class Program
             Require(connection.LastTimeout == timeout, "An explicit command timeout was lost.");
         }
 
+        connection.NonQueryResult = -1;
+        var ddl = Sql.CreateTable("sentinel_probe").Column("id", SqlTypes.Int64).ToCommand();
+        Require(ddl.Execute(session) == -1, "A negative DDL sentinel was normalized.");
+        connection.NonQueryResult = null;
         var observed = new ObservedFactory();
         var checkedCommand = Dapper.DapperAotExtensions.Command(connection, "insert into fixture values(4), (5)",
             CommandType.Text, -1, DeclaredNonQueryFactory<int>.For(observed, true));

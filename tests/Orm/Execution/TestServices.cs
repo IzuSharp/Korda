@@ -32,6 +32,7 @@ internal sealed class TestServices : ProviderServices
         if (member.ClrType != column.Type.ClrType) throw new InvalidDataException("Read carrier mismatch.");
     }
 
+    internal Action? BeforeRead { get; set; }
     public override Func<DbDataReader, int, T> BindReader<T>(SqlTypeDescriptor type, string? conversionId = null)
     {
         if (typeof(T) == typeof(long?))
@@ -40,8 +41,12 @@ internal sealed class TestServices : ProviderServices
             return (Func<DbDataReader, int, T>)(object)optional;
         }
         if (typeof(T) != typeof(long)) throw new InvalidDataException("Unexpected read codec.");
-        Func<DbDataReader, int, long> read = (reader, i) => reader.IsDBNull(i)
-            ? throw new KordaOrmException("KORM-MAP-003", "Read", "NULL in required column.") : reader.GetInt64(i);
+        Func<DbDataReader, int, long> read = (reader, i) =>
+        {
+            BeforeRead?.Invoke();
+            return reader.IsDBNull(i)
+                ? throw new KordaOrmException("KORM-MAP-003", "Read", "NULL in required column.") : reader.GetInt64(i);
+        };
         return (Func<DbDataReader, int, T>)(object)read;
     }
 

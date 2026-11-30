@@ -69,6 +69,13 @@ internal static partial class Program
         Code("KORM-BIND-001", () => checkBlob.Bind(ParameterValues.Empty).First(ObserveSession()));
         Require(sessionReads == 0, "Pure binding moved past evaluation of a later session argument.");
 
+        var textSlot = Sql.Param("text", SqlTypes.Text);
+        var optionalSlot = Sql.Param("optional", SqlTypes.NullableInt64);
+        var mixed = SqlTemplates.Declare<long>("select length(@p0)+coalesce(@p1,30) as value", services.Profile,
+            [new(textSlot.Id, -1, 0, "p0", textSlot.Type.Descriptor), new(optionalSlot.Id, -1, 1, "p1", optionalSlot.Type.Descriptor)], shape);
+        Require(mixed.Bind(ParameterValues.Empty.With(textSlot, "four").With(optionalSlot, (long?)null)).Single(session) == 34,
+            "Closed string/nullable parameter binding changed its physical value.");
+
         var one = Fresh();
         Require(await one.FirstAsync(session) == 5L, "FirstAsync returned the wrong row.");
         Code("KORM-EXEC-006", () => one.FirstAsync(session));
@@ -139,6 +146,17 @@ internal static partial class Program
         check.CommandText = "select count(*) from sqlite_master where name='lifecycle_fixture'";
         Require((long)check.ExecuteScalar()! == 0L, "The transaction was not attached to the command.");
 
+        var conversion = new KordaOrmException("KORM-TYPE-005", "Read", "Test conversion failed.", new OverflowException());
+        services.BeforeRead = () => throw conversion;
+        try { _ = await Fresh().ToListAsync(session); throw new InvalidDataException("A failing codec returned a row."); }
+        catch (KordaOrmException error) when (ReferenceEquals(error, conversion)) { }
+        finally { services.BeforeRead = null; }
+        Require(Fresh().First(session) == 5L, "Conversion failure retained the session.");
+        var missingTable = SqlTemplates.Declare<long>("select 1 as value from absent_reader_fixture", services.Profile, [], shape);
+        try { missingTable.Bind(ParameterValues.Empty).First(session); throw new InvalidDataException("Reader creation should fail."); }
+        catch (SqliteException error) when (error.SqliteErrorCode == 1) { }
+        Require(Fresh().First(session) == 5L, "Reader acquisition failure retained the session.");
+
         int preparations = 0;
         var slot = Sql.Param("count", SqlTypes.Int64);
         var occurrence = new ParameterOccurrence(slot.Id, -1, 0, "p0", SqlTypes.Int64.Descriptor)
@@ -156,13 +174,42 @@ internal static partial class Program
         Require(preparations == 1, "The session prepared one immutable plan more than once.");
         int renderedBeforeCompiled = services.Lowerings;
         var iterator = compiled.StreamAsync(session, Capture(54L)).GetAsyncEnumerator();
-        Require(await iterator.MoveNextAsync() && iterator.Current == 54, "Compiled stream did not read its frozen value.");
-        Code("KORM-EXEC-002", () => compiled.First(session, Capture(3L)));
+        using var reading = new ManualResetEventSlim();
+        using var resume = new ManualResetEventSlim();
+        services.BeforeRead = () =>
+        {
+            reading.Set();
+            if (!resume.Wait(TimeSpan.FromSeconds(10))) throw new TimeoutException("The compiled reader was not released.");
+        };
+        var firstMove = Task.Run(async () => await iterator.MoveNextAsync());
+        try
+        {
+            Require(reading.Wait(TimeSpan.FromSeconds(10)), "The compiled stream never entered its reader.");
+            Code("KORM-EXEC-005", () => iterator.MoveNextAsync());
+            Code("KORM-EXEC-005", () => iterator.DisposeAsync());
+            Code("KORM-EXEC-002", () => compiled.First(session, Capture(3L)));
+        }
+        finally
+        {
+            resume.Set();
+            services.BeforeRead = null;
+        }
+        Require(await firstMove && iterator.Current == 54, "Compiled stream did not read its frozen value.");
         await iterator.DisposeAsync();
         Require(compiled.First(session, Capture(4L)) == 4 && services.Lowerings == renderedBeforeCompiled,
             "Compiled execution rendered a runtime AST or failed to release its stream.");
-        await using var second = OrmSession.Borrow(connection, services.Profile, services);
-        Require(compiled.Single(second, Capture(45L)) == 45 && preparations == 2, "Compiled metadata escaped its session.");
+        var otherTemplate = SqlTemplates.Declare<long>("select 100+@p0 as value", services.Profile, [occurrence], shape);
+        var otherCompiled = new CompiledQuery<Args, long>(otherTemplate, (in Args a) => ParameterCapture.Validate(a.Count, occurrence),
+            provider => { preparations++; return new CountFactory(provider, occurrence); });
+        Require(otherCompiled.First(session, Capture(3L)) == 103L && preparations == 2, "Prepared metadata crossed compiled plans.");
+        var incompatible = SqlTemplates.Declare<long>("select @p0 as value", services.Profile with
+            { Settings = services.Profile.Settings.SetItem("settings-generation", "other") }, [occurrence], shape);
+        var foreign = new CompiledQuery<Args, long>(incompatible, (in Args a) => ParameterCapture.Validate(a.Count, occurrence),
+            _ => throw new InvalidOperationException("An incompatible profile prepared a factory."));
+        Code("KORM-EXEC-001", () => foreign.First(session, Capture(1L)));
+        var differentCatalog = new TestServices();
+        await using var second = OrmSession.Borrow(connection, differentCatalog.Profile, differentCatalog);
+        Require(compiled.Single(second, Capture(45L)) == 45 && preparations == 3, "Compiled metadata escaped its session.");
 
         var rebound = create.Bind(ParameterValues.Empty);
         var entry = rebound.AsCommand();
