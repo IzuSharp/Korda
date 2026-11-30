@@ -1,0 +1,61 @@
+using System.Text;
+using Korda.Orm;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Emission;
+using Korda.Orm.Compiler.Rewrite;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
+
+using var input = File.OpenRead(args[0]);
+var source = SourceText.From(input, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+var tree = CSharpSyntaxTree.ParseText(source, path: args[0]);
+var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
+    .Distinct().Select(path => MetadataReference.CreateFromFile(path));
+var compilation = CSharpCompilation.Create("IndependentConsumer", [tree], references,
+    new CSharpCompilationOptions(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable));
+var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
+var catalog = MethodBindingCatalog.Core;
+var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, SqlPrecompilePolicy.Auto,
+    [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
+if (sites.Length != 2) throw new Exception("Expected both original terminals.");
+var replacements = new List<SiteReplacement>();
+foreach (var site in sites)
+{
+    if (site.Plan is not { } plan) throw new Exception(site.Diagnostic?.Message);
+    if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var miss))
+        throw new Exception("Expected complete site emission: " + miss);
+    if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var repeat, out _) ||
+        repeat.GeneratedSource != replacement.GeneratedSource || repeat.Replacement.ToFullString() != replacement.Replacement.ToFullString())
+        throw new Exception("Emission changed across identical inputs.");
+    replacements.Add(replacement);
+    Reject(() => CompiledSiteEmitter.TryEmit(compilation, plan with { Site = site.Site with { SourceChecksum = "" } }, out _, out _));
+}
+var output = RewriteVerifier.Apply(compilation, replacements);
+foreach (var document in output.SyntaxTrees)
+    File.WriteAllText(Path.Combine(args[1], Path.GetFileName(document.FilePath)), document.GetRoot().ToFullString());
+
+var first = replacements[0];
+Reject(() => RewriteVerifier.Apply(compilation, [first, first]));
+Reject(() => RewriteVerifier.Apply(compilation, [first with { GeneratedSource = first.GeneratedSource + "#error invalid" }]));
+CheckOverloadChange();
+
+void CheckOverloadChange()
+{
+    const string overloads = "class C { static int A() => 1; static int B() => 1; static int M(int x) => 1; static int M(long x) => 2; static int F() => M(A()); }";
+    var original = CSharpSyntaxTree.ParseText(overloads, path: Path.GetFullPath("overloads.cs"));
+    var test = compilation.RemoveAllSyntaxTrees().AddSyntaxTrees(original)
+        .WithOptions(compilation.Options.WithOutputKind(OutputKind.DynamicallyLinkedLibrary));
+    var target = original.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>().Single(i => i.ToString() == "A()");
+    var changed = SyntaxFactory.ParseExpression("global::System.Convert.ToInt64(1)");
+    Reject(() => RewriteVerifier.Apply(test, [new(target, (InvocationExpressionSyntax)changed, "helper.g.cs", "")]));
+}
+
+static void Reject(Action action)
+{
+    try { action(); }
+    catch (InvalidOperationException e) when (e.Message.StartsWith("ORMPC017:", StringComparison.Ordinal)) { return; }
+    throw new InvalidOperationException("Invalid generated output was accepted.");
+}
