@@ -59,6 +59,26 @@ internal static class Program
         var mapped = new SchemaOverride(integer.Id, TypeBinding: new("Example.Carrier", "Example.Types.Custom", "private-codec"));
         Require(SchemaSnapshotTransform.Apply(unresolved, [], [], [mapped], UnresolvedTypePolicy.Error).Snapshot != null, "Explicit unresolved codec");
 
+        foreach (var (family, profile) in new[] { ("MySql", "mysql-8.4"), ("MariaDb", "mariadb-11.8") })
+        {
+            var enumRelation = relation with { Options = new(), Columns = [id with { TypeId = tag.Id, Options = new() }] };
+            var catalog = archive with { Profile = archive.Profile with { Family = family, Id = profile },
+                Types = [tag with { Binding = null }], Relations = [enumRelation] };
+            var record = SchemaSnapshotValidator.Validate(catalog, UnresolvedTypePolicy.Record);
+            Require(record.Length == 1 && record[0].Code == "ORMSCHEMA007" && record[0].Severity == SchemaDiagnosticSeverity.Warning,
+                "Recording an unbound native enum preserves its labels and reports the missing codec");
+            Require(SchemaSnapshotTransform.Apply(catalog, [], [], [], UnresolvedTypePolicy.Error).Snapshot == null,
+                "A native enum needs an explicit codec");
+            Require(SchemaSnapshotTransform.Apply(catalog, [], [], [mapped with { Target = id.Id }], UnresolvedTypePolicy.Error).Snapshot != null,
+                "A column-specific codec resolves a native enum");
+            var typeBinding = mapped with { Target = tag.Id };
+            var missingColumnCodec = new SchemaOverride(id.Id, TypeBinding: new("Example.Carrier", "Example.Types.Other"));
+            Require(SchemaSnapshotTransform.Apply(catalog, [], [], [typeBinding, missingColumnCodec], UnresolvedTypePolicy.Error).Snapshot == null,
+                "A replacement column binding without a codec supersedes the type-level codec");
+            Require(SchemaSnapshotTransform.Apply(catalog, [], [], [typeBinding, new(id.Id, "DisplayName")], UnresolvedTypePolicy.Error).Snapshot != null,
+                "Renaming a column preserves its inherited type-level codec");
+        }
+
         var shadowed = unresolved with { Types = [unresolved.Types[0] with { Binding = mapped.TypeBinding }] };
         var missingCodec = new SchemaOverride(integer.Id, TypeBinding: new("Example.Carrier", "Example.Types.Other"));
         Require(SchemaSnapshotTransform.Apply(shadowed, [], [], [missingCodec], UnresolvedTypePolicy.Error).Snapshot == null,

@@ -44,7 +44,7 @@ internal static class SchemaPlanBuilder
             string? identity = type.Kind switch
             {
                 SchemaTypeKind.Domain => QualifiedIdentity("pg.domain", type.StoreName),
-                SchemaTypeKind.Enum => QualifiedIdentity("pg.enum", type.StoreName),
+                SchemaTypeKind.Enum when snapshot.Profile.Family == "PostgreSql" => QualifiedIdentity("pg.enum", type.StoreName),
                 SchemaTypeKind.Range => QualifiedIdentity("pg.range", type.StoreName),
                 _ => null
             };

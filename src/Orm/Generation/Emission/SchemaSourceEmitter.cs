@@ -97,11 +97,15 @@ internal static partial class SchemaSourceEmitter
         string? identity, bool nullable, int? length, int? precision, int? scale)
     {
         var declared = source.Descriptor;
-        var facets = declared.Facets with
+        // Catalog precision for integer and floating-point storage describes the wire type.
+        // Only facets applicable to the closed logical declaration constrain a parameter.
+        var facets = declared.Id.Value switch
         {
-            Length = length ?? declared.Facets.Length,
-            Precision = precision ?? declared.Facets.Precision,
-            Scale = scale ?? declared.Facets.Scale
+            ""text"" or ""binary"" => declared.Facets with { Length = length ?? declared.Facets.Length },
+            ""decimal"" => declared.Facets with { Precision = precision ?? declared.Facets.Precision, Scale = scale ?? declared.Facets.Scale },
+            ""timestamp"" or ""timestamptz"" or ""time"" or ""timetz"" or ""interval-day-second"" =>
+                declared.Facets with { Precision = precision ?? declared.Facets.Precision },
+            _ => declared.Facets
         };
         var type = new global::Korda.Orm.SqlTypeDescriptor(identity == null ? declared.Id : new(identity),
             typeof(T), nullable ? global::Korda.Orm.SqlNullability.Nullable : global::Korda.Orm.SqlNullability.NonNull, facets);

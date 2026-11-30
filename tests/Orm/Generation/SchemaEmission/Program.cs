@@ -3,7 +3,8 @@ using Korda.Orm.Schema;
 
 var snapshot = SchemaSnapshotCodec.Read(File.ReadAllBytes(args[0])).Snapshot!;
 var relation = snapshot.Relations.Single();
-var column = relation.Columns.Single();
+// INTEGER catalog precision describes physical storage and remains available in Metadata.
+var column = relation.Columns.Single() with { Facets = new(Precision: 19, Scale: 0) };
 var optional = column with { Id = SchemaIdentity.Column(relation.Id, "Refine"), Name = "Refine",
     Ordinal = 1, Nullable = true, Options = new() };
 var hidden = column with { Id = SchemaIdentity.Column(relation.Id, "raw"), Name = "raw", Ordinal = 2, Hidden = true,
