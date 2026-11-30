@@ -20,6 +20,20 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+Third-party typed grid adaptations
+
+Korda's ordered typed ResultReader adapts the Tokenize/Read loops and result
+navigation from Dapper.AOT (0e071bf05e54caecfa98c885b075fa3e247f3ecc)
+and Dapper (188094784256da61d7a37c43ea54c64213c2ce7c). Both adaptations
+are licensed under Apache License, Version 2.0, reproduced below. Korda alters
+navigation and cleanup, transaction ownership and mapping registration.
+
+Dapper logo copyright Marc Gravell 2021 onwards. The upstream licenses permit
+referencing the Dapper library and tools. They grant no rights to use Dapper's
+name or logo for external branding or to imply endorsement or affiliation.
+https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/License.txt
+https://github.com/DapperLib/Dapper/blob/188094784256da61d7a37c43ea54c64213c2ce7c/License.txt
+
 Third-party SQL language and rendering adaptations
 
 Korda.Orm includes C# adaptations of public jOOQ SQL semantics and rendering
