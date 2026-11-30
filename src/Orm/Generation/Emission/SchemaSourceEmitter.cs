@@ -12,12 +12,17 @@ namespace Korda.Orm.Generation.Emission;
 
 internal sealed record GeneratedSource(string HintName, string Text);
 
-internal static class SchemaSourceEmitter
+internal static partial class SchemaSourceEmitter
 {
     internal static ImmutableArray<GeneratedSource> Generate(SchemaSnapshot snapshot)
     {
         if (snapshot.Generation.GenerateMappings)
             throw new InvalidOperationException("Schema mappings require the target row mapping context.");
+        return GenerateDeclarations(snapshot);
+    }
+
+    internal static ImmutableArray<GeneratedSource> GenerateDeclarations(SchemaSnapshot snapshot)
+    {
         var plan = SchemaPlanBuilder.Build(snapshot);
         var result = ImmutableArray.CreateBuilder<GeneratedSource>();
         var metadata = new StringBuilder();
@@ -30,7 +35,7 @@ internal static class SchemaSourceEmitter
         foreach (var table in plan.Tables)
         {
             string wrapper = $"global::{plan.Namespace}.TableRefs.{table.Name}";
-            string qualified = List(new[] { table.Relation.Name.Catalog, table.Relation.Name.Schema, table.Relation.Name.Name }
+            string qualified = List(new[] { table.Relation.Name.Schema, table.Relation.Name.Name }
                 .Where(n => n != null), Literal);
             var columns = table.Relation.Columns.ToDictionary(c => c.Id);
             string Key(SchemaKey key) => $"new({List(key.Columns, id => Literal(columns[id].Name))}, " +
