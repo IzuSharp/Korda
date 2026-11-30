@@ -9,13 +9,15 @@ namespace Korda.Orm.PostgreSql;
 // Npgsql 11.0.0 (4d174200), NpgsqlParameter<T>.TypedValue and NpgsqlDataReader.GetFieldValue<T>.
 // The explicitly closed wire type is shared by ordinary and native batch commands.
 internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[] storageNames,
-    Func<T, TStore> encode, Func<TStore, T> decode, SqlTypeId? element = null)
+    Func<T, TStore> encode, Func<TStore, T> decode, SqlTypeId? element = null,
+    Func<DbDataReader,int,TStore>? read = null)
     : IProviderReadCodec<T>, IProviderWriteCodec<T>, IProviderOutputCodec<T>
 {
     public void ValidateType(SqlTypeDescriptor type)
     {
         if (type.Id.Value != id || type.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(T)) ||
             type.Facets.ElementType != element || type.Facets.Length.HasValue && id is not ("text" or "binary") ||
+            id == "timetz" && (type.Facets.Precision ?? 6) > 6 ||
             id == "decimal" && type.Facets.Precision is < 1 or > 28 ||
             id is "timestamp" or "timestamptz" or "time" or "interval-day-second" && type.Facets.Precision is not (>= 0 and <= 6))
             throw Diagnostics.Conflict();
@@ -24,6 +26,8 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     {
         if (type.Descriptor != occurrence.Type) throw Diagnostics.Conflict();
         ParameterCapture.ValidateValue(type.Descriptor, value);
+        if (value is SqlOffsetTime clock && (clock.NanosecondsOfDay % 1000 != 0 || clock.OffsetSeconds is <= -57_600 or >= 57_600))
+            throw Diagnostics.Facet();
         if (value is string text && text.Contains('\0') ||
             value is DateOnly date && (date == DateOnly.MaxValue || date == DateOnly.MinValue) ||
             value is DateTime stamp && (stamp == DateTime.MinValue || stamp == DateTime.MaxValue))
@@ -34,21 +38,19 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
         ParameterConstraintValidator.Validate(type, value, occurrence);
         ValidateType(type.Descriptor);
         ValidateValue(type, value, occurrence);
-        var parameter = Parameter(target, type, occurrence, ParameterDirection.Input);
+        var parameter = new NpgsqlParameter<TStore>();
+        Initialize(parameter, target, type, occurrence, ParameterDirection.Input);
         parameter.TypedValue = value is null ? default : encode(value);
         return parameter;
     }
-    private NpgsqlParameter<TStore> Parameter(in ParameterTarget target, SqlType<T> type, ParameterOccurrence occurrence, ParameterDirection direction)
+    private void Initialize(NpgsqlParameter parameter, in ParameterTarget target, SqlType<T> type, ParameterOccurrence occurrence, ParameterDirection direction)
     {
         if (target.Parameters is not NpgsqlParameterCollection) throw OrmSession.Incompatible();
-        return new()
-        {
-            ParameterName = occurrence.Name,
-            Direction = direction,
-            NpgsqlDbType = id == "text" && type.Descriptor.Facets.Length.HasValue ? NpgsqlDbType.Varchar : dbType,
-            Precision = (byte)(type.Descriptor.Facets.Precision ?? 0),
-            Scale = (byte)(type.Descriptor.Facets.Scale ?? 0)
-        };
+        parameter.ParameterName = occurrence.Name;
+        parameter.Direction = direction;
+        parameter.NpgsqlDbType = id == "text" && type.Descriptor.Facets.Length.HasValue ? NpgsqlDbType.Varchar : dbType;
+        parameter.Precision = (byte)(type.Descriptor.Facets.Precision ?? 0);
+        parameter.Scale = (byte)(type.Descriptor.Facets.Scale ?? 0);
     }
     public void ValidateDirection(SqlType<T> type, ParameterDirection direction)
     {
@@ -58,11 +60,14 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     public DbParameter CreateOutput(in ParameterTarget target, SqlType<T> type, ParameterDirection direction, T input, ParameterOccurrence occurrence)
     {
         ValidateDirection(type, direction);
-        var parameter = Parameter(target, type, occurrence, direction);
+        // Npgsql assigns the returned field or DBNull through the untyped Value setter.
+        // A non-nullable NpgsqlParameter<TStore> would throw before the required-NULL policy can run.
+        var parameter = new NpgsqlParameter();
+        Initialize(parameter, target, type, occurrence, direction);
         if (direction == ParameterDirection.InputOutput)
         {
             ValidateValue(type, input, occurrence);
-            parameter.TypedValue = input is null ? default : encode(input);
+            parameter.Value = input is null ? DBNull.Value : encode(input);
         }
         return parameter;
     }
@@ -84,7 +89,7 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     {
         CheckWire(reader, i);
         if (reader.IsDBNull(i)) return Null(type);
-        try { return ConvertValue(type, reader.GetFieldValue<TStore>(i)); }
+        try { return ConvertValue(type, read is null ? reader.GetFieldValue<TStore>(i) : read(reader,i)); }
         catch (Exception error) when (error is InvalidCastException or OverflowException or FormatException)
         { throw Conversion(error); }
     };

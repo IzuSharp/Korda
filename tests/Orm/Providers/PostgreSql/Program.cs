@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using Korda.Orm;
+using Korda.Orm.Execution;
 using Korda.Orm.Execution.Metadata;
 using Korda.Orm.PostgreSql;
 using Korda.Orm.Schema;
@@ -12,20 +13,28 @@ internal static partial class Program
         if (args[0] == "native" && RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Native AOT required");
         var settings = new NpgsqlConnectionStringBuilder(Environment.GetEnvironmentVariable(args[1])) { Pooling = false };
         var builder = new NpgsqlSlimDataSourceBuilder(settings.ConnectionString);
-        builder.EnableArrays().EnableRanges().EnableTransportSecurity();
+        builder.EnableKordaOffsetTime().EnableArrays().EnableRanges().EnableTransportSecurity();
         await using var dataSource = builder.Build();
         await using var owned = await PostgreSqlSession.OpenAsync(dataSource);
         await using var connection = await dataSource.OpenConnectionAsync();
         await using var session = await PostgreSqlSession.BorrowAsync(connection);
         var services = new PostgreSqlServices(PostgreSqlProfile.Create(), PostgreSqlServices.DefaultCodecs);
         string schema = "korda_orm_" + Guid.NewGuid().ToString("N");
-        await Sql($"CREATE SCHEMA {schema}");
+        await ExecuteSql($"CREATE SCHEMA {schema}");
         try
         {
-            await Sql($"SET search_path TO {schema}");
+            await ExecuteSql($"SET search_path TO {schema}");
             using var fixture = new StreamReader(typeof(Program).Assembly.GetManifestResourceStream("Fixture.sql")!);
-            await Sql(fixture.ReadToEnd());
+            await ExecuteSql(fixture.ReadToEnd());
+            var query = Sql.Select(Sql.Literal(13L, SqlTypes.Int64).As("Value1"));
+            await foreach (var item in query.StreamAsync(session))
+            {
+                Check(item == 13L);
+                break;
+            }
+            Check(await query.SingleAsync(session) == 13L);
             await Scalar(connection, services);
+            await Outputs(connection, services);
             await Advanced(connection, services);
             await Lifetime(connection);
             var options = new SchemaReadOptions(PostgreSqlProfile.Create(), [new(connection.Database, schema, "child_key")], [],
@@ -40,8 +49,8 @@ internal static partial class Program
             Check(snapshot.Types.Single(t => t.Kind == SchemaTypeKind.Domain).BaseTypeId != null);
             Console.WriteLine($"PostgreSQL {connection.ServerVersion} storage, catalog, cancellation and transactions passed.");
         }
-        finally { await Sql($"DROP SCHEMA {schema} CASCADE"); }
-        async Task Sql(string sql)
+        finally { await ExecuteSql($"DROP SCHEMA {schema} CASCADE"); }
+        async Task ExecuteSql(string sql)
         {
             await using var cmd = connection.CreateCommand();
             cmd.CommandText = sql;

@@ -22,6 +22,7 @@ internal static class ScalarCodecs
         Identity<DateTime>("timestamp", NpgsqlDbType.Timestamp, "timestamp");
         Identity<DateTime>("timestamptz", NpgsqlDbType.TimestampTz, "timestamptz");
         Identity<DateTimeOffset>("timestamptz", NpgsqlDbType.TimestampTz, "timestamptz");
+        Identity<SqlOffsetTime>("timetz", NpgsqlDbType.TimeTz, "timetz", "postgresql.timetz.exact.v1");
         Add<string, string>("text", NpgsqlDbType.Text, ["text", "varchar", "bpchar"], v => v, v => v);
         Add<byte[], byte[]>("binary", NpgsqlDbType.Bytea, ["bytea"], v => v, v => v.AsSpan().ToArray());
         Add<JsonText, string>("json", NpgsqlDbType.Json, ["json"], v => v.ToString(), JsonText.Parse);
@@ -33,7 +34,9 @@ internal static class ScalarCodecs
             b.AddRead<ReadOnlyMemory<byte>>(new(id), "nested.payload.utf8", new PgCodec<ReadOnlyMemory<byte>, string>(
                 id, store, [wire], _ => throw OrmSession.Incompatible(), s => utf8.GetBytes(s)));
         b.AddRead<decimal?>(new("decimal"), "aggregate.int-sum.decimal", new PgCodec<decimal?, decimal?>(
-            "decimal", NpgsqlDbType.Numeric, ["numeric", "int8"], v => v, v => v));
+            "decimal", NpgsqlDbType.Numeric, ["numeric", "int8"], v => v, v => v,
+            read: (reader, ordinal) => ((Npgsql.NpgsqlDataReader)reader).GetPostgresType(ordinal).InternalName == "int8"
+                ? reader.GetInt64(ordinal) : reader.GetDecimal(ordinal)));
         Value<SqlTupleId, NpgsqlTid>("postgresql.tid", NpgsqlDbType.Tid, "tid",
             v => new(v.BlockNumber, v.OffsetNumber), v => new(v.BlockNumber, v.OffsetNumber), "postgresql.tid.exact.v1");
         Value<TimeSpan, NpgsqlInterval>("interval-day-second", NpgsqlDbType.Interval, "interval",
