@@ -15,9 +15,9 @@ public sealed class CompiledQuery<TArgs, TResult> where TArgs : struct
     public CompiledQuery(RenderedTemplate<TResult> template, CompiledArgumentValidator<TArgs> validateArguments,
         Func<ProviderServices, CompiledArgumentFactory<TArgs>> createFactory, CompiledMapping<TResult>? mapping = null)
     {
-        this.template = template ?? throw new ArgumentNullException(nameof(template));
-        this.validateArguments = validateArguments ?? throw new ArgumentNullException(nameof(validateArguments));
-        this.createFactory = createFactory ?? throw new ArgumentNullException(nameof(createFactory));
+        this.template = ExecutionArgument.NotNull(template);
+        this.validateArguments = ExecutionArgument.NotNull(validateArguments);
+        this.createFactory = ExecutionArgument.NotNull(createFactory);
         this.mapping = mapping;
     }
 
@@ -26,7 +26,7 @@ public sealed class CompiledQuery<TArgs, TResult> where TArgs : struct
 
     private CompiledInvocation<TArgs, TResult> Prepare(OrmSession session, in TArgs args, CancellationToken token)
     {
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(session);
         session.Before(token);
         session.ValidateProfile(template.Profile);
         validateArguments(args);
@@ -101,7 +101,7 @@ public sealed class CompiledQuery<TArgs, TResult> where TArgs : struct
     /// <summary>Returns a single-use stream over frozen arguments with lazy admission.</summary>
     public IAsyncEnumerable<TResult> StreamAsync(OrmSession session, TArgs args, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(session);
         return new SingleUseStream<TResult>(token =>
         {
             var state = Prepare(session, args, token);

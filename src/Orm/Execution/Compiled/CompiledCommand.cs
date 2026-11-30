@@ -14,14 +14,14 @@ public sealed class CompiledCommand<TArgs> where TArgs : struct
     public CompiledCommand(RenderedMutationTemplate template, CompiledArgumentValidator<TArgs> validateArguments,
         Func<ProviderServices, CompiledArgumentFactory<TArgs>> createFactory)
     {
-        this.template = template ?? throw new ArgumentNullException(nameof(template));
-        this.validateArguments = validateArguments ?? throw new ArgumentNullException(nameof(validateArguments));
-        this.createFactory = createFactory ?? throw new ArgumentNullException(nameof(createFactory));
+        this.template = ExecutionArgument.NotNull(template);
+        this.validateArguments = ExecutionArgument.NotNull(validateArguments);
+        this.createFactory = ExecutionArgument.NotNull(createFactory);
     }
 
     private Command<TArgs> Prepare(OrmSession session, in TArgs args, CancellationToken token)
     {
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(session);
         session.Before(token);
         session.ValidateProfile(template.Profile);
         session.CheckRequirement(template.SessionRequirement);

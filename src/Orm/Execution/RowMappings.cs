@@ -61,6 +61,8 @@ internal sealed class ClosedRowMapping<TRow>(ImmutableArray<RowMember> members,
 
     public override RowFactory<TRow> Bind(ResultShape shape, ProviderServices services)
     {
+        ExecutionArgument.NotNull(shape, "KORM-MAP-002");
+        ExecutionArgument.NotNull(services);
         if (shape.Columns.Length != Members.Length || shape.Members.Length != Members.Length)
             throw ProviderCodecCatalog.Mismatch("", 0);
         var ordinals = new int[Members.Length];
@@ -81,7 +83,7 @@ internal sealed class ClosedRowMapping<TRow>(ImmutableArray<RowMember> members,
         return new DeclaredFactory(shape, physical, services, read);
     }
 
-    public override RowFactory<TRow> BindRaw(ProviderServices services) => new RawFactory(Members, services, construct);
+    public override RowFactory<TRow> BindRaw(ProviderServices services) => new RawFactory(Members, ExecutionArgument.NotNull(services), construct);
 
     private sealed class DeclaredBinder(ResultShape shape, ImmutableArray<RowMember> members, int[] ordinals,
         ProviderServices services) : IRowFieldBinder

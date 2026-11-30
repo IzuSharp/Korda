@@ -19,9 +19,9 @@ public sealed class OrmSession : IAsyncDisposable
     private OrmSession(DbConnection connection, SqlProfile profile, ProviderServices services, DbTransaction? transaction,
         CommandOptions? options, bool owned)
     {
-        ArgumentNullException.ThrowIfNull(connection);
-        ArgumentNullException.ThrowIfNull(profile);
-        ArgumentNullException.ThrowIfNull(services);
+        ExecutionArgument.NotNull(connection);
+        ExecutionArgument.NotNull(profile);
+        ExecutionArgument.NotNull(services);
         Connection = connection;
         Transaction = transaction;
         Profile = profile;
@@ -90,4 +90,11 @@ public sealed class OrmSession : IAsyncDisposable
         "Execution profile, provider, transaction, or timeout is incompatible with this invocation.");
     internal static KordaOrmException Consumed() => new("KORM-EXEC-006", "Execute",
         "This bound invocation has already been consumed. Bind the template again.");
+}
+
+internal static class ExecutionArgument
+{
+    internal static T NotNull<T>(T? value, string code = "KORM-EXEC-001",
+        [CallerArgumentExpression(nameof(value))] string? parameter = null) where T : class
+        => value ?? throw new ArgumentNullException(parameter) { Data = { ["KordaCode"] = code } };
 }
