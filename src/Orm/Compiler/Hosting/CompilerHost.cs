@@ -39,7 +39,6 @@ internal static class CompilerHost
         if (requested.Select(p => p.Name).Distinct(StringComparer.Ordinal).Count() != requested.Length ||
             declared != null && requested.Any(p => !declared.Profiles.Any(f => f.Name == p.Name && f.Profile == p.Profile)))
             throw new ProtocolException("ORMPC006", "Conflicting explicit profile declarations.");
-        var profiles = declared?.Profiles ?? (requested.IsEmpty ? installed : requested);
         if (GenerationDirectory.Reuse(request, token) is { } cached) return cached;
         var original = CompilationInputLoader.Load(request.Project, request.CSharp, request.Sources, request.References, token);
         var schema = SchemaStage.Prepare(original, request.Generators.Schemas, token);
@@ -48,6 +47,8 @@ internal static class CompilerHost
                     d.GetMessage(), Range(d.Location.SourceSpan, d.Location.GetLineSpan().Span, d.Location.GetLineSpan().Path), null, null))]);
 
         var schemas = CompiledSchemaReader.Read(schema.Compilation, request.References, request.Generators.Schemas, token);
+        var profiles = declared?.Profiles ?? (!requested.IsEmpty ? requested :
+            schemas.IsEmpty ? installed : ProfileResolver.FromSchemas(schemas));
         var sites = ImmutableArray.CreateBuilder<SiteEvidence>();
         var coverage = ImmutableArray.CreateBuilder<SourceCoverage>();
         List<SiteReplacement> replacements = [];

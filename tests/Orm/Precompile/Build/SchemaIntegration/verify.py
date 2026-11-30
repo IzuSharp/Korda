@@ -36,10 +36,21 @@ def verify():
         app = root / "app"
         app.mkdir()
         schema = app / "Archive.korda-schema.json"
-        canonical = (ROOT / "tests/Orm/Schema/Archive.korda-schema.json").read_bytes()
+        snapshot = json.loads((ROOT / "tests/Orm/Schema/Archive.korda-schema.json").read_bytes())
+        settings = json.loads((host / "catalog/profiles/sqlite-3.45.json").read_bytes())["ProfileDomain"]["RequiredSettings"]
+        snapshot["profile"]["settings"] = [{"name": key, "value": value} for key, value in settings.items()]
+        canonical = json.dumps(snapshot).encode()
         # The same semantic snapshot can have a different byte fingerprint.
         schema.write_bytes(b"\n" + canonical)
-        (app / "Public.cs").write_text("public class App { public object Archive => Example.Archive.Tables.Archive; }")
+        (app / "Public.cs").write_text("""
+using Korda.Orm;
+using Korda.Orm.Execution;
+public class App {
+    public object Archive => Example.Archive.Tables.Archive;
+    public int Read(System.Data.Common.DbConnection connection, ProviderServices services) =>
+        Sql.Select(Sql.One()).First(OrmSession.Borrow(connection, SqliteProfile.Create(), services));
+}
+""")
         project = XML.fromstring("""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup>
 <Import Project="../cohort/buildTransitive/Korda.Orm.Precompile.props"/>
@@ -49,6 +60,8 @@ def verify():
 </Project>""")
         items = project.find("ItemGroup")
         XML.SubElement(items, "ProjectReference", Include=str(ORM / "Language/Korda.Orm.Language.csproj"))
+        XML.SubElement(items, "ProjectReference", Include=str(ORM / "Execution/Korda.Orm.Execution.csproj"))
+        XML.SubElement(items, "ProjectReference", Include=str(ORM / "Dialects/Sqlite/Korda.Orm.Dialects.Sqlite.csproj"))
         XML.SubElement(items, "ProjectReference", Include=str(ORM / "Schema/Korda.Orm.SchemaModel.csproj"))
         XML.SubElement(items, "Analyzer", Include=str(ORM / "Generation/bin/Release/netstandard2.0/Korda.Orm.Generators.dll"))
         path = app / "App.csproj"
@@ -61,6 +74,11 @@ def verify():
         pointer = (store / "current.json").read_bytes()
         manifest = json.loads((store / "generations" / json.loads(pointer)["inputHash"] / "manifest.json").read_bytes())
         evidence, = manifest["analyzedSchemas"]
+        site, = manifest["sites"]
+        assert site["classification"] == "Compiled", site
+        candidate, = site["candidates"]
+        assert candidate["provenance"] == "schema:" + evidence["canonicalHash"]
+        assert len(site["templates"]) == 1
         assert evidence["referenceHash"] == "source" and evidence["schemaId"] == "korda-schema-v1:Example.Archive"
         assert len(evidence["memberMapHash"]) == 64 and evidence["additionalFileIdentity"] == schema.name
         assert evidence["canonicalHash"] != hashlib.sha256(schema.read_bytes()).hexdigest()
@@ -85,9 +103,31 @@ def verify():
         before = (next_folder / "manifest.json").stat().st_mtime_ns
         build("--no-restore")
         assert before == (next_folder / "manifest.json").stat().st_mtime_ns
+        # All four versioned, package-owned provider inputs are validated. A verified schema
+        # still supplies the more specific candidate, independent of the order of those assets.
+        for family, stem in (("PostgreSql", "postgresql-18"), ("Sqlite", "sqlite-3.45"),
+                             ("MySql", "mysql-8.4"), ("MariaDb", "mariadb-11.8")):
+            asset = host / "catalog/profiles" / (stem + ".json")
+            XML.SubElement(items, "KordaOrmProviderCatalog", Include=str(asset), KordaOrmProviderFamily=family,
+                           KordaOrmCohort="0.4.0", KordaOrmCatalogSha256=hashlib.sha256(asset.read_bytes()).hexdigest())
+        XML.ElementTree(project).write(path, encoding="utf-8")
+        build("--no-restore")
+        selected = json.loads((store / "current.json").read_bytes())
+        combined = json.loads((store / "generations" / selected["inputHash"] / "manifest.json").read_bytes())
+        assert combined["sites"][0]["candidates"] == [candidate]
+        assert combined["sites"][0]["templates"] == site["templates"]
+
+        # A supplied explicit file without a default does not implicitly select a schema or catalogue.
+        explicit = app / "korda-orm.profiles.json"
+        explicit.write_text('{"formatVersion":1,"profiles":[],"defaultProfiles":[]}')
+        build("--no-restore")
+        pointer = (store / "current.json").read_bytes()
+        current = json.loads((store / "generations" / json.loads(pointer)["inputHash"] / "manifest.json").read_bytes())
+        assert current["sites"][0]["classification"] == "RuntimeProfileUnknown"
+        assert current["sites"][0]["missReasons"] == ["ORMPC027"]
         schema.write_bytes(b"{}")
         build("--no-restore", failure="ORMPC007")
-        assert (store / "current.json").read_bytes() == next_pointer
+        assert (store / "current.json").read_bytes() == pointer
 
 
 if __name__ == "__main__":
