@@ -9,8 +9,11 @@ internal sealed record SignatureIdentity(string Assembly, string DocumentationId
     internal bool Matches(IMethodSymbol symbol)
     {
         var method = (symbol.ReducedFrom ?? symbol).OriginalDefinition;
-        return method.ContainingAssembly.Identity.GetDisplayName() == Assembly &&
-            method.GetDocumentationCommentId() == DocumentationId && method.MetadataName == MethodName &&
+        return method.GetDocumentationCommentId() == DocumentationId && MatchesMetadata(method);
+    }
+
+    internal bool MatchesMetadata(IMethodSymbol method) =>
+            method.ContainingAssembly.Identity.GetDisplayName() == Assembly && method.MetadataName == MethodName &&
             FullName(method.ContainingType) == DeclaringType && method.Arity == GenericArity &&
             method.Parameters.Length == ParameterTypes.Length && TypeName(method.ReturnType) == ReturnType &&
             method.Parameters.Select(p => TypeName(p.Type)).SequenceEqual(ParameterTypes) &&
@@ -19,7 +22,6 @@ internal sealed record SignatureIdentity(string Assembly, string DocumentationId
                 RefKind.None => "none", RefKind.Ref => "ref", RefKind.In => "in",
                 RefKind.Out => "out", RefKind.RefReadOnlyParameter => "ref-readonly", _ => null
             }).SequenceEqual(RefKinds);
-    }
 
     private static string FullName(INamedTypeSymbol type) => type.ContainingType is { } outer
         ? FullName(outer) + "+" + type.MetadataName

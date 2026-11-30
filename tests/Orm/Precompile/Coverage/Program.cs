@@ -20,6 +20,7 @@ var source = $$"""
     class Consumer {
         int Read(OrmSession session) => {{expression}};
         int Named(OrmSession session) => QueryExecutionExtensions.First(session: session, query: Sql.Select(field: Sql.One()));
+        int Capture(OrmSession session, int value) => Sql.Select(Sql.Value(type: SqlTypes.Int32, value: value)).First(session);
         int Foreign() => One();
         int One() => 2;
     }
@@ -31,6 +32,7 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
     new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
+PublicInventory.Verify(compilation, directory);
 var model = compilation.GetSemanticModel(tree);
 var expected = test.GetProperty("Operations").EnumerateArray().Select(e => e.GetString()!).ToHashSet();
 foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>())
@@ -43,10 +45,21 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
         if (method.Identifier.ValueText == "Foreign")
             Check(binding is null, "A foreign method was accepted");
         else
+        {
             seen.Add(binding?.OperationId ?? throw new Exception("Unbound public operation " + symbol));
+            if (binding.OperationId == "atom.a02.value")
+            {
+                var operation = (Microsoft.CodeAnalysis.Operations.IInvocationOperation)model.GetOperation(call)!;
+                var actual = operation.Arguments.Select(arg => binding.ParameterRoles[arg.Parameter!.Ordinal].Role);
+                Check(actual.SequenceEqual([Korda.Orm.Compiler.Model.ArgumentRole.SqlTypeReference,
+                    Korda.Orm.Compiler.Model.ArgumentRole.RuntimeValue]), "Named capture reordered into declaration order");
+            }
+        }
     }
     if (method.Identifier.ValueText is "Read" or "Named")
         Check(seen.SetEquals(expected), "Static, reduced or named operation mismatch");
+    if (method.Identifier.ValueText == "Capture")
+        Check(seen.SetEquals(["atom.a02.value", "select.projection", "execution.first"]), "Missing typed capture recipe");
 }
 
 var result = test.GetProperty("Result");
