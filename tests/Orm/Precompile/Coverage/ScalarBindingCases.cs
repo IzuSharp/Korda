@@ -14,6 +14,7 @@ internal static class ScalarBindingCases
         const string captured = "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured";
         const string literal = "Korda.Orm.Sql.Literal";
         const ArgumentRole constant = ArgumentRole.StructuralConstant, value = ArgumentRole.RuntimeValue;
+        const ArgumentRole child = ArgumentRole.SqlChild;
         Case[] cases = [
             new("Sql.Zero()", "atom.a02.zero", "Korda.Orm.Sql.Zero"),
             new("Sql.Two()", "atom.a02.two", "Korda.Orm.Sql.Two"),
@@ -22,6 +23,13 @@ internal static class ScalarBindingCases
             new("Sql.Literal(type: SqlTypes.Int32, value: -3)", "atom.a02.literal", literal, ArgumentRole.SqlTypeReference, constant),
             new("Sql.Value(i)", "atom.a02.value", captured, value),
             new("Sql.Value<int>(i)", "atom.a02.value", captured, value),
+            new("Sql.BitAnd(f, f)", "scalar.bitAnd", "Korda.Orm.Sql.BitAnd", child, child),
+            new("Sql.BitOr(right: f, left: f)", "scalar.bitOr", "Korda.Orm.Sql.BitOr", child, child),
+            new("Sql.BitXor(f, f)", "scalar.bitXor", "Korda.Orm.Sql.BitXor", child, child),
+            new("Sql.BitNot(f)", "scalar.bitNot", "Korda.Orm.Sql.BitNot", child),
+            new("Sql.BitAnd(i, f)", null, null),
+            new("Sql.BitXor(f, i)", null, null),
+            new("Sql.BitNotNullable((int?)i)", null, null),
             new("Sql.Literal((long)i)", null, null),
             new("Sql.Literal(i, f)", null, null),
             new("Sql.Value(p)", null, null),
