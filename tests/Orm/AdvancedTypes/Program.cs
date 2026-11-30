@@ -15,6 +15,7 @@ internal static class Program
         Case(nameof(ValueCases.Conversions), ValueCases.Conversions);
         Case(nameof(AdvancedCompilerMetadataTests.JsonPaths), AdvancedCompilerMetadataTests.JsonPaths);
         Case(nameof(AdvancedCompilerMetadataTests.Descriptors), AdvancedCompilerMetadataTests.Descriptors);
+        Case(nameof(AdvancedCompilerMetadataTests.LambdaAndDocuments), AdvancedCompilerMetadataTests.LambdaAndDocuments);
         Case(nameof(AdvancedCompilerMetadataTests.ArrayAndRange), AdvancedCompilerMetadataTests.ArrayAndRange);
     }
 

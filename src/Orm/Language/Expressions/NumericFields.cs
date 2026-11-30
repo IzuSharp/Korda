@@ -1431,6 +1431,8 @@ internal static partial class SqlSemanticBuilder
             var descriptor = promoted == "int64"
                 ? (nullable ? SqlTypes.NullableInt64.Descriptor : SqlTypes.Int64.Descriptor)
                 : (nullable ? SqlTypes.NullableFloat64.Descriptor : SqlTypes.Float64.Descriptor);
+            if (type.RuntimeClrType is null)
+                descriptor = SqlTypeDescriptor.FromMetadata(descriptor.Id, descriptor.ClrIdentity, descriptor.Nullability, descriptor.Facets);
             return Cast(node, descriptor, null);
         }
         return Arithmetic(kind, Promote(left, leftType), right is null ? null : Promote(right, rightType!), result, null);

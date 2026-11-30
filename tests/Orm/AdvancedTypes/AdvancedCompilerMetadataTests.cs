@@ -94,4 +94,67 @@ internal static class AdvancedCompilerMetadataTests
         Check(same.Value == item.Node);
         Reject("KORM-TYPE-006", () => SqlSemanticBuilder.RangeContains(portableRange, rangeMeta.Type, Sql.Value(3L).Node, SqlTypes.Int64.Descriptor));
     }
+
+    internal static void LambdaAndDocuments()
+    {
+        var delta = Sql.Param("delta", SqlTypes.NullableInt32);
+        int callbacks = 0;
+        var mapper = Sql.Lambda("item", SqlTypes.NullableInt32, item =>
+        {
+            callbacks++;
+            return item.Add(Sql.Value(delta));
+        });
+        var metadata = new AdvancedPortableMetadata(SqlTypes.NullableInt32.Descriptor, "int32.copy");
+        var result = new AdvancedPortableMetadata(mapper.Result.TypeDescriptor, "sum.copy");
+        var variable = (SqlVariableNode)mapper.Argument.Node;
+        var portableVariable = variable with { Type = metadata.Type };
+        var portableDelta = SqlSemanticBuilder.Parameter(delta.Id, metadata.Type);
+        var portableBody = SqlSemanticBuilder.PromotedArithmetic(ArithmeticKind.Add, portableVariable, metadata.Type,
+            portableDelta, metadata.Type, result.Type);
+        var portable = SqlSemanticBuilder.LambdaBody(portableVariable, portableBody, result.Type);
+        Check(callbacks == 1 && portable.Parameters is [{ Id: var id, Type.RuntimeClrType: null }] && id == variable.Id);
+        Check(portable.CapturedSlots.SequenceEqual([delta.Id]) && portable.ResultType.RuntimeClrType is null);
+        Check(portable.Body is ArithmeticNode { Operation: ArithmeticKind.Add,
+            Left: CastNode { ResultType.RuntimeClrType: null }, Right: CastNode { ResultType.RuntimeClrType: null } });
+        var ints = Sql.ArrayType(SqlTypes.NullableInt32);
+        var longs = Sql.ArrayType(mapper.Result.Type);
+        var input = Sql.Array(ints, Sql.Literal((int?)1), Sql.Literal((int?)2), Sql.Literal((int?)null, SqlTypes.NullableInt32));
+        var call = Sql.ArrayMap(ints, input, longs, mapper);
+        var map = (FunctionNode)call.Node;
+        QueryValidator.Validate(Sql.Select(call).Node);
+        Check(map.Function == FunctionId.ArrayMap && map.Arguments.Length == 2 && map.Arguments[1] == mapper.Node &&
+            ParameterValues.Empty.With(delta, 2).GetCaptured(delta).Value == 2 &&
+            ParameterValues.Empty.With(delta, 3).GetCaptured(delta).Value == 3 && callbacks == 1);
+        Reject("KORM-SCOPE-001", () => QueryValidator.Validate(Sql.Select(mapper.Argument).Node));
+
+        var text = Sql.Param("xml", SqlXml.Type);
+        var payload = Sql.Value(text);
+        var xml = new AdvancedPortableMetadata(SqlXml.Type.Descriptor, "xml.copy");
+        var output = new AdvancedPortableMetadata(SqlTypes.Text.Descriptor, "string.copy");
+        var inputNode = SqlSemanticBuilder.Parameter(text.Id, xml.Type);
+        foreach (var kind in new[] { XmlConstruction.SerializeDocument, XmlConstruction.SerializeContent })
+        {
+            var runtime = kind == XmlConstruction.SerializeDocument ? Sql.XmlSerializeDocument(payload, SqlTypes.Text)
+                : Sql.XmlSerializeContent(payload, SqlTypes.Text);
+            var expected = SqlSemanticBuilder.SerializeXml(kind, inputNode, xml.Type, output.Type);
+            var actual = (XmlConstructionNode)runtime.Node;
+            Check(actual.Operation == expected.Operation && expected.Passing == actual.Passing &&
+                expected.ResultType.RuntimeClrType is null && expected.ResultType == actual.ResultType &&
+                expected.Arguments is [ParameterNode { Type.RuntimeClrType: null, Slot: var slot }] && slot == text.Id);
+        }
+        Reject("KORM-QUERY-004", () => SqlSemanticBuilder.SerializeXml(XmlConstruction.Forest, inputNode, xml.Type, output.Type));
+        Reject("KORM-TYPE-003", () => SqlSemanticBuilder.SerializeXml(XmlConstruction.SerializeDocument,
+            inputNode, output.Type, output.Type));
+        var doc = Sql.Param("doc", Sql.GetDataType<JsonText>());
+        var path = Sql.Param("path", SqlTypes.Text);
+        var update = Sql.JsonSet(Sql.Value(doc), Sql.Value(path), Sql.Value(delta));
+        var updated = (JsonConstructionNode)update.Node;
+        var jsonResult = new AdvancedPortableMetadata(update.TypeDescriptor, "json.copy");
+        var portableUpdate = SqlSemanticBuilder.DocumentCall(FunctionId.JsonSet, [],
+            [SqlSemanticBuilder.Parameter(doc.Id, new AdvancedPortableMetadata(doc.Type.Descriptor, "json.copy").Type),
+             SqlSemanticBuilder.Parameter(path.Id, output.Type), portableDelta], jsonResult.Type);
+        Check(updated.Operation == portableUpdate.Operation && updated.ResultType == portableUpdate.ResultType &&
+            portableUpdate.ResultType.RuntimeClrType is null && portableUpdate.Arguments.OfType<ParameterNode>()
+                .Select(p => p.Slot).SequenceEqual([doc.Id, path.Id, delta.Id]));
+    }
 }

@@ -89,9 +89,8 @@ public static partial class Sql
 
     private static Field<TResult> XmlSerialize<TXml,TResult>(XmlConstruction kind, Field<TXml> value, SqlType<TResult> result)
     {
-        RequireXml(value.TypeDescriptor);
-        if (result.Descriptor.Id.Value != "text") throw SqlSemanticBuilder.TypeMismatch("XmlSerialize.Result");
-        return XmlExpression(kind, null, null, result, [value]);
+        var node = SqlSemanticBuilder.SerializeXml(kind, value.Node, value.TypeDescriptor, result.Descriptor);
+        return new(result, node, value.Captured);
     }
 
     private static SqlXmlAttributes XmlMembers(IField[] fields)
@@ -128,5 +127,19 @@ public static partial class Sql
         var (nodes, _, captured) = DocumentArguments.Freeze(arguments);
         var node = new XmlConstructionNode(kind, name, attributes?.Members ?? [], nodes, (XmlPassing)mode, result.Descriptor);
         return new(result, node, attributes is null ? captured : ParameterValues.MergeCaptured(attributes.Captured, captured));
+    }
+}
+
+internal static partial class SqlSemanticBuilder
+{
+    internal static XmlConstructionNode SerializeXml(XmlConstruction kind, SqlNode value, SqlTypeDescriptor input,
+        SqlTypeDescriptor result)
+    {
+        if (input.Id.Value != "xml") throw TypeMismatch("XML.Type");
+        if (result.Id.Value != "text") throw TypeMismatch("XmlSerialize.Result");
+        if (kind is not (XmlConstruction.SerializeDocument or XmlConstruction.SerializeContent))
+            throw new KordaOrmException("KORM-QUERY-004", "XML", "Invalid XML serialization mode.");
+        RequireOperandDescriptor(value, input, "XML.Type");
+        return new(kind, null, [], [value], XmlPassing.Default, result);
     }
 }
