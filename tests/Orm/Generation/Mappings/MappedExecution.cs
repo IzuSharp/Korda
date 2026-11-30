@@ -7,6 +7,7 @@ using Microsoft.Data.Sqlite;
 
 internal sealed record MappedEntry(long Id, long? Score);
 internal readonly record struct EntryKey(long Id);
+internal readonly record struct CompiledKey(long Id);
 
 internal static class MappedExecution
 {
@@ -33,6 +34,13 @@ internal static class MappedExecution
         if (!(await Keys(2, 1)).SequenceEqual([new EntryKey(1), new(2)]) || (await Keys()).Count != 0 ||
             !(await Keys(2)).SequenceEqual([new EntryKey(2)]))
             throw new Exception("Expanded, empty and changed lists failed a generated struct mapping.");
+
+        var compiledTemplate = SqlTemplates.Declare<CompiledKey>("select id as Id from entries order by id",
+            services.Profile, [], ResultShape.Flat([new(0, "Id", SqlTypes.Int64.Descriptor)]));
+        var compiled = new CompiledQuery<int, CompiledKey>(compiledTemplate, static (in int _) => { },
+            static provider => new EmptyArguments(provider));
+        if (!(await compiled.ToListAsync(session, 0)).SequenceEqual([new CompiledKey(1), new(2)]))
+            throw new Exception("The real compiled terminal failed to discover or execute its generated row mapper.");
 
         var stream = query.StreamAsync(session).GetAsyncEnumerator();
         try
@@ -100,4 +108,10 @@ internal sealed class LifecycleServices : MappingServices
     }
     public override void ValidateValue<T>(SqlType<T> type, T value, ParameterOccurrence occurrence) => ValidateParameter(type.Descriptor);
     public override int GetDefaultCommandTimeout(DbConnection connection) => 30;
+}
+
+internal sealed class EmptyArguments(ProviderServices services) : CompiledArgumentFactory<int>(services)
+{
+    public override void Validate(in int args) { }
+    protected override void Add(in ParameterTarget target, in int args) { }
 }
