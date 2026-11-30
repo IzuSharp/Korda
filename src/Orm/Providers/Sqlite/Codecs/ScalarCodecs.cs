@@ -26,7 +26,7 @@ internal sealed partial class ScalarCodecs
         Register("text", SqliteType.Text, (string v) => v, (r,i) => r.GetString(i));
         Register("binary", SqliteType.Blob, (byte[] v) => v, (r,i) => r.GetFieldValue<byte[]>(i).AsSpan().ToArray());
         Scalar<TimeSpan>("interval-day-second", SqliteType.Integer, v => v.Ticks / 10,
-            (r,i) => TimeSpan.FromTicks(checked(r.GetInt64(i) * 10)));
+            (r,i) => TimeSpan.FromTicks(checked(r.GetInt64(i) * 10)), "sqlite.interval-day-second.micros.v1");
         builder.AddRead<decimal?>(new("decimal"), "aggregate.int-sum.decimal",
             new SqliteCodec<decimal?>("decimal", SqliteType.Integer, (r,i) => (decimal)r.GetInt64(i)));
         RegisterTextValues();
