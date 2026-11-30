@@ -54,7 +54,8 @@ internal static class DynamicResults
         }
 
         var shape = ResultShape.Flat([new(0, "expected", SqlTypes.Int32.Descriptor)]);
-        var declared = SqlTemplates.Declare<int>("SELECT 37 AS different", session.Profile, [], shape);
+        var command = session.Command("SELECT 37 AS different");
+        var declared = SqlTemplates.Declare<int>(command.Sql, command.Profile, [], shape);
         using (var grid = declared.Bind(ParameterValues.Empty).AsCommand().QueryMultiple(session))
             MappingError(() => grid.ReadSingle<int>());
         Require(await Sql.Select(Sql.Literal(37, SqlTypes.Int32).As("expected")).SingleAsync(session) == 37);
