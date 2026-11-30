@@ -95,7 +95,8 @@ def verify(root):
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework>
 <CodePage>1252</CodePage><PathMap>$(MSBuildProjectDirectory)/订单/=/_/映射/</PathMap><EnableSourceLink>false</EnableSourceLink>
-<SourceLink>$(MSBuildProjectDirectory)/订单/sourcelink.json</SourceLink><DebugType>portable</DebugType>
+<SourceLink Condition="Exists('$(MSBuildProjectDirectory)/订单/sourcelink.json')">$(MSBuildProjectDirectory)/订单/sourcelink.json</SourceLink>
+<DebugType>portable</DebugType>
 <PublishAot>true</PublishAot><RuntimeIdentifier>linux-x64</RuntimeIdentifier><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
 </PropertyGroup><ItemGroup><PackageReference Include="Korda.Orm" Version="[{VERSION}]" /></ItemGroup>
 <Target Name="ObserveCompilerInputs" AfterTargets="CoreCompile">
