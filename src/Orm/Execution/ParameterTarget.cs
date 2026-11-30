@@ -15,12 +15,12 @@ public readonly struct ParameterTarget
 
     /// <summary>Selects an ordinary command.</summary>
     public static ParameterTarget For(DbCommand command)
-        => new(command ?? throw new ArgumentNullException(nameof(command)));
+        => new(ExecutionArgument.NotNull(command));
 
     /// <summary>Selects a provider batch entry with its parameter factory.</summary>
     public static ParameterTarget For(DbBatchCommand command, ProviderServices services)
-        => new(command ?? throw new ArgumentNullException(nameof(command)),
-               services ?? throw new ArgumentNullException(nameof(services)));
+        => new(ExecutionArgument.NotNull(command),
+               ExecutionArgument.NotNull(services));
 
     internal static ParameterTarget For(in Dapper.UnifiedCommand command, ProviderServices services) =>
         command.Command is { } single ? For(single) :
