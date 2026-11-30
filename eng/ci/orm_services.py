@@ -420,7 +420,8 @@ def endpoint(family, port):
     return (
         f"Server=127.0.0.1;Port={port};Database=korda_orm;User ID=korda_orm;Password={FIXTURE_PASSWORD};"
         "SslMode=None;Pooling=false;AllowPublicKeyRetrieval=True;TreatTinyAsBoolean=false;GuidFormat=None;"
-        "DateTimeKind=Unspecified;AllowZeroDateTime=false;ConvertZeroDateTime=false;IgnoreCommandTransaction=false"
+        "DateTimeKind=Unspecified;AllowZeroDateTime=false;ConvertZeroDateTime=false;IgnoreCommandTransaction=false;"
+        "NoBackslashEscapes=true"
     )
 
 
