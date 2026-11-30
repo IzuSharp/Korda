@@ -1,0 +1,5 @@
+# Typed result reader attribution
+
+The typed tokenization and row-reading loops adapt [Dapper.AOT 1.1.0 AotGridReader.cs](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT.Analyzers/AotGridReader.cs). The ordered result-consumption algorithm follows [Dapper 2.1.100 GridReader](https://github.com/DapperLib/Dapper/blob/188094784256da61d7a37c43ea54c64213c2ce7c/Dapper/SqlMapper.GridReader.cs) and its [asynchronous implementation](https://github.com/DapperLib/Dapper/blob/188094784256da61d7a37c43ea54c64213c2ce7c/Dapper/SqlMapper.GridReader.Async.cs). Both projects are licensed under Apache-2.0. Dapper and Dapper.AOT are their respective authors' projects.
+
+Korda retains tokenization on the first row and typed factory reads. The result lease controls provider reader acquisition, asynchronous navigation, command transitions, cleanup and output publication. A failed read immediately aborts the operation. Secondary cleanup failures attach to the primary exception. Completion validates declared arity before publishing outputs. Mapping uses closed generated or manually registered factories.

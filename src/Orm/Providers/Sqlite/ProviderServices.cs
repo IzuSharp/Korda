@@ -84,7 +84,10 @@ public sealed class SqliteServices : ProviderServices
         try { type = Sql.GetDataType<T>().Descriptor; }
         catch (KordaOrmException) { throw ProviderCodecCatalog.MissingRead(); }
         type = type with { Nullability = member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull };
-        return BindReader<T>(type, member.ConversionId);
+        var codec = codecs.GetRead<T>(type.Id, member.ConversionId);
+        codec.ValidateType(type);
+        if (codec is SqliteCodec<T> storage) storage.ValidateStorage(reader, ordinal, member.Alias);
+        return codec.Bind(type);
     }
     /// <inheritdoc/>
     public override Func<DbDataReader, int, DynamicCell> BindRawDynamicReader(DbDataReader reader, int ordinal)
