@@ -1,0 +1,57 @@
+<Project>
+  <UsingTask TaskName="Korda.Orm.Precompile.Build.PrepareCompilerRequest" AssemblyFile="$(_KordaOrmBuildTask)" />
+  <PropertyGroup Condition="'$(EnableSourceLink)' == 'true'">
+    <_KordaOrmSourceLinkDependency>GenerateSourceLinkFile</_KordaOrmSourceLinkDependency>
+  </PropertyGroup>
+  <Target Name="KordaOrmCaptureCompilerRequest"
+          DependsOnTargets="ResolveReferences;FindReferenceAssembliesForReferences;GenerateGlobalUsings;GenerateAssemblyInfo;GenerateMSBuildEditorConfigFile;_SetPathMapFromSourceRoots;$(_KordaOrmSourceLinkDependency)">
+    <PropertyGroup>
+      <_KordaOrmCscPath Condition="'$(CscToolPath)' != ''">$(CscToolPath)/csc.dll</_KordaOrmCscPath>
+      <_KordaOrmCatalogPath>$([System.IO.Path]::GetDirectoryName('$(_KordaOrmCompiler)'))/catalog/catalog.json</_KordaOrmCatalogPath>
+    </PropertyGroup>
+    <ItemGroup>
+      <_KordaOrmRequestProject Include="$(MSBuildProjectFullPath)">
+        <Configuration>$(Configuration)</Configuration>
+        <TargetFramework>$(TargetFramework)</TargetFramework>
+        <RuntimeIdentifier>$(RuntimeIdentifier)</RuntimeIdentifier>
+        <AssemblyName>$(AssemblyName)</AssemblyName>
+        <OutputType>$(OutputType)</OutputType>
+        <DesignTimeBuild>$(DesignTimeBuild)</DesignTimeBuild>
+        <CompilerPath>$(_KordaOrmCompiler)</CompilerPath>
+        <CscPath>$(_KordaOrmCscPath)</CscPath>
+        <CatalogPath>$(_KordaOrmCatalogPath)</CatalogPath>
+        <SdkDirectory>$(MSBuildToolsPath)</SdkDirectory>
+        <SdkVersion>$(NETCoreSdkVersion)</SdkVersion>
+        <OwnedRoot>$(IntermediateOutputPath)</OwnedRoot>
+        <InvocationId>$(_KordaOrmInvocationId)</InvocationId>
+        <Mode>$(KordaOrmPrecompileMode)</Mode>
+        <MaxVariants>$(KordaOrmMaxVariants)</MaxVariants>
+        <MaxSqlBytes>$(KordaOrmMaxSqlBytes)</MaxSqlBytes>
+        <ProfilesFile>$(KordaOrmProfilesFile)</ProfilesFile>
+        <PathMap>$(PathMap)</PathMap>
+        <LangVersion>$(LangVersion)</LangVersion>
+        <Nullable>$(Nullable)</Nullable>
+        <DefineConstants>$(DefineConstants)</DefineConstants>
+        <AllowUnsafeBlocks>$(AllowUnsafeBlocks)</AllowUnsafeBlocks>
+        <CheckForOverflowUnderflow>$(CheckForOverflowUnderflow)</CheckForOverflowUnderflow>
+        <Optimize>$(Optimize)</Optimize>
+        <RootNamespace>$(RootNamespace)</RootNamespace>
+        <SourceLink>$(SourceLink)</SourceLink>
+        <CodePage>$(CodePage)</CodePage>
+        <WarningLevel>$(WarningLevel)</WarningLevel>
+        <TreatWarningsAsErrors>$(TreatWarningsAsErrors)</TreatWarningsAsErrors>
+        <NoWarn>$(NoWarn)</NoWarn>
+        <WarningsAsErrors>$(WarningsAsErrors)</WarningsAsErrors>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors)</WarningsNotAsErrors>
+      </_KordaOrmRequestProject>
+    </ItemGroup>
+    <PrepareCompilerRequest Project="@(_KordaOrmRequestProject)" Sources="@(Compile)" References="@(ReferencePathWithRefAssemblies)"
+                            RuntimeFiles="@(ReferenceCopyLocalPaths)" AnalyzerConfigs="@(EditorConfigFiles)"
+                            AdditionalFiles="@(AdditionalFiles)" ProviderCatalogs="@(KordaOrmProviderCatalog)" OriginalSchemas="@(_KordaOrmOriginalSchema)"
+                            SourceRoots="@(SourceRoot)" PreviousOwnedFiles="@(_KordaOrmPreviousOwnedFile)">
+      <Output TaskParameter="RequestPath" PropertyName="_KordaOrmRequestPath" />
+      <Output TaskParameter="ResultPath" PropertyName="_KordaOrmResultPath" />
+      <Output TaskParameter="InputHash" PropertyName="_KordaOrmInputHash" />
+    </PrepareCompilerRequest>
+  </Target>
+</Project>
