@@ -37495,7 +37495,7 @@
     {
       "OperationId": "relation.rowid",
       "AvailabilityId": "postgresql.tid",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "relation.source",
         "relation.output",
@@ -37503,7 +37503,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.tid.exact-codec",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "postgresql.tid.exact.v1"
       ],
@@ -39017,7 +39017,7 @@
     {
       "OperationId": "scalar.currentOffsetTime",
       "AvailabilityId": "scalar.currentOffsetTime",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
@@ -39025,7 +39025,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.timetz.exact-provider-pending",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
@@ -39782,7 +39782,7 @@
     {
       "OperationId": "scalar.offsetTime",
       "AvailabilityId": "scalar.offsetTime",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
@@ -39790,7 +39790,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.timetz.exact-provider-pending",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
@@ -40324,7 +40324,7 @@
     {
       "OperationId": "scalar.timezone",
       "AvailabilityId": "scalar.timezone",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
@@ -40333,7 +40333,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.timetz.exact-provider-pending",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
@@ -40342,7 +40342,7 @@
     {
       "OperationId": "scalar.timezoneHour",
       "AvailabilityId": "scalar.timezoneHour",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
@@ -40351,7 +40351,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.timetz.exact-provider-pending",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
@@ -40360,7 +40360,7 @@
     {
       "OperationId": "scalar.timezoneMinute",
       "AvailabilityId": "scalar.timezoneMinute",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
@@ -40369,7 +40369,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.timetz.exact-provider-pending",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
@@ -41910,7 +41910,7 @@
     {
       "OperationId": "temporal.extract",
       "AvailabilityId": "temporal.extract.timetz",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "extract.input-unit",
         "extract.numeric-result",
@@ -41920,7 +41920,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.timetz.exact-provider-pending",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],
@@ -41946,7 +41946,7 @@
     {
       "OperationId": "temporal.extractLarge",
       "AvailabilityId": "temporal.extractLarge.timetz",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "extract.input-unit",
         "extract.numeric-result",
@@ -41956,7 +41956,7 @@
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.timetz.exact-provider-pending",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "postgresql.timetz.exact.v1"
       ],

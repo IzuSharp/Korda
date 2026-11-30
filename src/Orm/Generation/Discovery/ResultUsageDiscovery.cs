@@ -158,7 +158,7 @@ internal static class ResultUsageDiscovery
             or SpecialType.System_Decimal or SpecialType.System_String or SpecialType.System_DateTime
             || type.ToDisplayString() is "System.Guid" or "System.DateOnly" or "System.TimeOnly" or "System.TimeSpan" or "System.DateTimeOffset"
             || (type.ToDisplayString() == "System.Numerics.BigInteger" && type.ContainingAssembly.Name == "System.Runtime.Numerics")
-            || (type.Name is "DynamicRecord" or "SqlTupleId" && type.ContainingType is null &&
+            || (type.Name is "DynamicRecord" or "SqlTupleId" or "SqlOffsetTime" && type.ContainingType is null &&
                 type.ContainingNamespace.ToDisplayString() == "Korda.Orm" && type.ContainingAssembly.Name == "Korda.Orm.Contracts");
     }
 }
