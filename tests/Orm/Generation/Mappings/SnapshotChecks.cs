@@ -17,8 +17,10 @@ internal static class SnapshotChecks
         var input = new MutableCell([5, 7]);
         var values = ParameterValues.Empty.With(copied, input).With(lifted, (MutableCell?)input).With(absent, null);
         input.Codes[0] = 100;
-        var query = Sql.SelectDynamic(Sql.Value(copied).As("Copied"), Sql.Value(lifted).As("Lifted"),
+        var projection = Sql.Project<Row<MutableCell, MutableCell?, MutableCell?, MutableCell>>(
+            Sql.Value(copied).As("Copied"), Sql.Value(lifted).As("Lifted"),
             Sql.Value(absent).As("Absent"), Sql.Value(copied).As("Reused"));
+        var query = Sql.Select(projection);
         var bound = SqlRenderer.RenderAndBind(query, RenderProfiles.Sqlite(), values);
         var template = bound.Template;
         var factory = new LayoutCommandFactory(new Encoder(), new MappingServices());
