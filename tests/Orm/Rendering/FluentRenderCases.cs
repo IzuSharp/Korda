@@ -126,10 +126,10 @@ internal static class FluentRenderCases
             e.Message == "Parameter count 4294967295 exceeds profile limit 65535.") { }
 
         var maria = RenderProfiles.For(DatabaseFamily.MariaDb);
-        Require(SqlTypes.Decimal.Precision(65, 38).GetCastTypeName(maria) == "DECIMAL(65,38)", "MariaDB decimal upper boundary");
-        Fails("KORM-DIALECT-001", () => SqlTypes.Decimal.Precision(65, 39).GetCastTypeName(maria));
-        Fails("KORM-DIALECT-001", () => SqlTypes.Decimal.Precision(66, 1).GetDdlTypeName(maria));
-        Fails("KORM-DIALECT-001", () => SqlTypes.Decimal.Precision(65, 31).GetCastTypeName(RenderProfiles.For(DatabaseFamily.MySql)));
+        Require(DecimalSpelling(maria, 65, 38, SqlTypeSpelling.Cast) == "DECIMAL(65,38)", "MariaDB decimal upper boundary");
+        Fails("KORM-DIALECT-001", () => DecimalSpelling(maria, 65, 39, SqlTypeSpelling.Cast));
+        Fails("KORM-DIALECT-001", () => DecimalSpelling(maria, 66, 1, SqlTypeSpelling.Declaration));
+        Fails("KORM-DIALECT-001", () => DecimalSpelling(RenderProfiles.For(DatabaseFamily.MySql), 65, 31, SqlTypeSpelling.Cast));
         Require(SqlTypes.Uuid.GetCastTypeName(maria) == "UUID" && SqlTypes.Time.GetCastTypeName(maria) == "TIME(6)" &&
             SqlTypes.Timestamp.GetCastTypeName(maria) == "DATETIME(6)", "MariaDB UUID and temporal cast targets");
 
@@ -172,6 +172,14 @@ internal static class FluentRenderCases
             SqlTypes.Timestamp.GetCastTypeName(mysql) == "DATETIME(6)", "MySQL temporal cast names");
         Require(SqlTypeSpellings.Cast(SqlTypes.Decimal.Descriptor with { Facets = new(Precision: 66) }, mysql.Family) is null,
             "MySQL decimal precision limit");
+    }
+
+    private static string DecimalSpelling(SqlProfile profile, int precision, int scale, SqlTypeSpelling spelling)
+    {
+        var runtime = SqlTypes.Decimal.Descriptor;
+        var metadata = SqlTypeDescriptor.FromMetadata(runtime.Id, runtime.ClrIdentity, runtime.Nullability,
+            new(Precision: precision, Scale: scale));
+        return SqlTypeSpellings.Get(metadata, profile, spelling);
     }
 
     private static void Fails(string diagnostic, Action action)
