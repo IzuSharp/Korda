@@ -37,3 +37,11 @@ internal sealed class BadCtor
     public BadCtor(string name) => Name = name;
 }
 #endif
+
+internal sealed record GenericDto;
+internal sealed record Envelope<T>(long Id);
+internal static class GenericProjection
+{
+    internal static void Forward<T>() => Project<Envelope<T>>();
+    private static void Project<T>() => _ = Sql.Project<T>(Sql.Value(1L, SqlTypes.Int64).As("Id"));
+}
