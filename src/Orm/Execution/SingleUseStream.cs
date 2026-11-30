@@ -49,7 +49,7 @@ internal sealed class SingleUseStream<T>(Func<CancellationToken, IAsyncEnumerato
             catch (Exception primary)
             {
                 try { await Finish().ConfigureAwait(false); }
-                catch (Exception cleanup) { primary.Data["KordaCleanupException"] = cleanup; }
+                catch (Exception cleanup) { CommandInitialization.RecordCleanup(primary, cleanup); }
                 throw;
             }
             finally { Volatile.Write(ref moving, 0); }
