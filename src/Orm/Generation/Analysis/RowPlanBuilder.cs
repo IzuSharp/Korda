@@ -141,6 +141,7 @@ internal static class RowPlanBuilder
                 type = wrapped.TypeArguments[0];
             }
             RowPlan? child = null;
+            bool positional = false;
             if (type is INamedTypeSymbol childDto && Attribute(childDto, dbRow) != null)
             {
                 var analyzed = Build(childDto, compilation, Source(member, location), ancestors);
@@ -148,11 +149,14 @@ internal static class RowPlanBuilder
                 child = analyzed.Plan;
             }
             else if (type is INamedTypeSymbol builtin && Discovery.ResultUsageDiscovery.IsBuiltInRow(builtin))
+            {
                 child = Discovery.ResultUsageDiscovery.Demand(builtin, compilation, location, false).Plan;
+                positional = true;
+            }
             else if (!NestedScalar(type))
                 return Fail(OrmGeneratorDiagnostics.Conversion, Source(member, location), $"'{type}' requires a known nested element plan.");
             plans[i] = plans[i] with { Nested = new(kind switch { 1 => "RequiredRow", 2 => "OptionalRow", _ => "Collection" },
-                type.ToDisplayString(NullableName), PortableTypeIdentity.FromSymbol(type), type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), child) };
+                type.ToDisplayString(NullableName), PortableTypeIdentity.FromSymbol(type), type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), child, positional) };
         }
         var typeName = row.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
         var metadataName = PortableTypeIdentity.ClosedMetadataName(row);

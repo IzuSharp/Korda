@@ -8,7 +8,7 @@ public static class ExecutionCommandExtensions
     /// <summary>Transfers single-use ownership of a validated nonquery invocation.</summary>
     public static ExecutionCommand AsCommand(this BoundMutation command, CommandOptions? options = null)
     {
-        ArgumentNullException.ThrowIfNull(command);
+        ExecutionArgument.NotNull(command);
         var template = command.Template;
         var result = new ExecutionCommand(template.Sql, template.Profile, CommandType.Text, options ?? new(),
             new RuntimeExecutionArguments(new(template.Id, template.Parameters, command.Values)), ExecutionResultContract.NonQuery)
@@ -19,7 +19,7 @@ public static class ExecutionCommandExtensions
     /// <summary>Transfers a typed bound invocation and its optional explicit result mapping.</summary>
     public static ExecutionCommand AsCommand<T>(this BoundCommand<T> command, CommandOptions? options = null, CompiledMapping<T>? mapping = null)
     {
-        ArgumentNullException.ThrowIfNull(command);
+        ExecutionArgument.NotNull(command);
         var template = command.Template;
         var result = new ExecutionCommand(template.Sql, template.Profile, CommandType.Text, options ?? new(),
             new RuntimeExecutionArguments(new(template.Id, template.Parameters, command.Values)), ExecutionResultContract.Single(template.Result, mapping));
@@ -60,8 +60,8 @@ public static class ExecutionCommandExtensions
 
     private static SingleExecutionContext Admit(ExecutionCommand command, OrmSession session, CancellationToken token)
     {
-        ArgumentNullException.ThrowIfNull(command);
-        ArgumentNullException.ThrowIfNull(session);
+        ExecutionArgument.NotNull(command);
+        ExecutionArgument.NotNull(session);
         session.Before(token);
         session.ValidateProfile(command.Profile);
         session.CheckRequirement(command.SessionRequirement);
