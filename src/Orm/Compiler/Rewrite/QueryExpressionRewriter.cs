@@ -10,7 +10,7 @@ internal static class QueryExpressionRewriter
     // Apply every span against the original document. Preserve the caller's complete value,
     // type, connection and session argument syntax (including named arguments and conversions).
     internal static InvocationExpressionSyntax Replace(InvocationExpressionSyntax original, string owner,
-        InvocationExpressionSyntax select, IReadOnlyList<TextChange> scalar, TextChange session, bool staticCall)
+        InvocationExpressionSyntax select, IReadOnlyList<TextChange> scalar, TextChange? session, bool staticCall)
     {
         var source = SourceText.From(original.ToString());
         var edits = new List<TextChange>();
@@ -20,7 +20,7 @@ internal static class QueryExpressionRewriter
             var range = source.Lines.GetLinePositionSpan(relative);
             edits.Add(new(relative, replacement + new string('\n', range.End.Line - range.Start.Line)));
         }
-        Edit(session.Span, session.NewText!);
+        if (session is { } edit) Edit(edit.Span, edit.NewText!);
         if (staticCall)
         {
             Edit(original.Expression.Span, owner + ".Run");

@@ -21,7 +21,14 @@ var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
 var asyncOriginal = consumer.Members.OfType<MethodDeclarationSyntax>().Single(m => m.Identifier.ValueText == "AsyncCardinality")
     .WithIdentifier(SyntaxFactory.Identifier("OriginalAsyncCardinality"));
-var baseline = unit.WithMembers([consumer.WithMembers([asyncOriginal])]);
+// Derive the fixture expectation independently from the real execution assembly loaded
+// by this host. The generated native consumer itself needs no reflection.
+bool runtimeGuard = typeof(Korda.Orm.Execution.OrmSession).GetMethod("MatchesCompiledProfile",
+    [typeof(Korda.Orm.Execution.OrmSession), typeof(SqlProfile)]) is { IsPublic: true, IsStatic: true, ReturnType: var resultType }
+    && resultType == typeof(bool);
+var expectedGuard = SyntaxFactory.ParseMemberDeclaration("private static bool HasCallerSessionGuard => " +
+    (runtimeGuard ? "true;" : "false;"))!;
+var baseline = unit.WithMembers([consumer.WithMembers([asyncOriginal, expectedGuard])]);
 var oracle = CSharpSyntaxTree.Create(baseline, (CSharpParseOptions)tree.Options, "OriginalAsync.g.cs", Encoding.UTF8);
 var compilation = CSharpCompilation.Create("IndependentConsumer", [tree, oracle], references,
     new CSharpCompilationOptions(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable));
@@ -34,7 +41,7 @@ var replacements = new List<SiteReplacement>();
 foreach (var site in sites)
 {
     if (site.Plan is not { } plan) throw new Exception(site.Diagnostic?.Message);
-    if (compilation.GetSemanticModel(tree).GetEnclosingSymbol(site.Site.SourceSpan.Start)?.Name is "Unknown" or "UnknownAsync")
+    if (!runtimeGuard && compilation.GetSemanticModel(tree).GetEnclosingSymbol(site.Site.SourceSpan.Start)?.Name is ("Unknown" or "UnknownAsync"))
     {
         if (CompiledSiteEmitter.TryEmit(compilation, plan, out _, out var reason) || string.IsNullOrEmpty(reason))
             throw new Exception("Unknown session provenance was not retained.");
@@ -77,7 +84,8 @@ var first = replacements[0];
 Reject(() => RewriteVerifier.Apply(compilation, [first, first]));
 Reject(() => RewriteVerifier.Apply(compilation, [first with { GeneratedSource = first.GeneratedSource + "#error invalid" }]));
 CheckOverloadChange();
-SessionLocalCases.Verify(compilation, catalog);
+SessionLocalCases.Verify(compilation, catalog, runtimeGuard);
+CallerSessionAbiCases.Verify(compilation);
 
 void CheckOverloadChange()
 {
