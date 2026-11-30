@@ -14,9 +14,10 @@ if __name__ == "__main__":
     with published(project, name) as (work, binary):
         subprocess.run([binary], cwd=HERE, check=True)
 
-        invalid = subprocess.run(["dotnet", "build", project, "-c", "Release", "-p:CheckRejectedPostgres=true",
-                                  "-p:RestoreLockedMode=true", "--artifacts-path", work / "negative"],
+        invalid = subprocess.run(["dotnet", "build", project, "-c", "Release", "-r", "linux-x64", "--no-restore",
+                                  "-p:PublishAot=true", "-p:BuildProjectReferences=false",
+                                  "-p:CheckRejectedPostgres=true", "--artifacts-path", work / "artifacts"],
                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         errors = [line for line in invalid.stdout.splitlines() if ": error " in line]
-        if invalid.returncode == 0 or not errors or any("Rejected.cs(" not in line for line in errors):
+        if invalid.returncode == 0 or not errors or any("Rejected.cs(" not in line or ": error CS1503:" not in line for line in errors):
             raise SystemExit("Expected a compiler error at the mistyped PostgreSQL fixture.\n" + invalid.stdout)
