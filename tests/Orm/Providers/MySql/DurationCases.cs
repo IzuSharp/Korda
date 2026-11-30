@@ -18,10 +18,13 @@ internal static class DurationCases
             await bound.SingleAsync(session) != TimeSpan.FromTicks(10))
             throw new InvalidOperationException("The reversed physical endpoints changed a one-microsecond difference.");
         var before = midnight.AddDays(-2).AddTicks(-10);
-        if (await Sql.Select(Sql.LocalDateTimeDiff(before, midnight).As("elapsed")).SingleAsync(session) != before - midnight ||
+        var firstSupported = new DateTime(1000, 1, 1);
+        var last = new DateTime(9999, 12, 30).AddTicks(10);
+        if (await Sql.Select(Sql.TimestampDiff(last, firstSupported).As("long_span")).SingleAsync(session) != last - firstSupported ||
+            await Sql.Select(Sql.LocalDateTimeDiff(before, midnight).As("elapsed")).SingleAsync(session) != before - midnight ||
             await Sql.Select(Sql.TimestampDiff(midnight, midnight).As("zero")).SingleAsync(session) != TimeSpan.Zero ||
             await Sql.Select(Sql.TimestampDiffNullable(Sql.Value(midnight), (DateTime?)null).As("missing")).SingleAsync(session) is not null)
-            throw new InvalidOperationException("Negative elapsed time, zero or SQL NULL changed across the driver.");
+            throw new InvalidOperationException("Elapsed intervals across long endpoints, a negative span, zero or SQL NULL changed.");
     }
 
     internal static async Task Run(MySqlConnection connection, MySqlServices services)
