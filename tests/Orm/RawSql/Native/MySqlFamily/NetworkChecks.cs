@@ -18,6 +18,17 @@ internal static class NetworkChecks
         await session.ExecuteAsync("INSERT INTO raw_fixture VALUES (@id, @label)", new { id = 7, label = text });
         var found = await session.QuerySingleAsync<NetworkRow>("SELECT label AS Label, id AS Id FROM raw_fixture");
         if (found != new NetworkRow(7, text)) throw new InvalidDataException("Raw text did not round trip.");
+        var ordered = RawParameters.Empty.WithPosition(2, SqlTypes.Int32, 4).WithPosition(1, SqlTypes.Int32, 9);
+        if (session.QuerySingle<string>("SELECT CASE WHEN ? - ? = 5 THEN 'ok' ELSE 'bad' END", ordered) != "ok")
+            throw new InvalidDataException("Positional parameters were sent out of order.");
+        try
+        {
+            var collision = RawParameters.Empty.With("key", SqlTypes.Int32, 1).With("KEY", SqlTypes.Int32, 2);
+            session.Execute("SELECT @key", collision);
+            throw new InvalidDataException("Provider-equivalent names were accepted.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-RAW-002") { }
+
         var procedure = "korda_raw_" + Guid.NewGuid().ToString("N");
         session.Execute($"CREATE PROCEDURE {procedure}(INOUT amount INT) BEGIN SELECT amount AS observed; SET amount = amount + 1; END");
         try
