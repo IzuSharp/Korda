@@ -35,7 +35,11 @@ internal static class DdlScanner
                     {
                         if (!tokens[j].Is("AUTO_INCREMENT") || tokens[j+1].Text != "=") continue;
                         if (!tokens[j+2].Text.All(char.IsAsciiDigit)) throw Invalid();
-                        definition = ddl.Remove(tokens[j].Start,tokens[j+2].End-tokens[j].Start);
+                        // The option can be absent before the first allocation. Remove its
+                        // leading separator as well so the surrounding options remain identical.
+                        int first = tokens[j].Start;
+                        while (first > tokens[i].End && char.IsWhiteSpace(ddl[first-1])) first--;
+                        definition = ddl.Remove(first,tokens[j+2].End-first);
                         break;
                     }
                     return result;

@@ -84,6 +84,7 @@ try
     var catalogOptions = new SchemaReadOptions(profile,[new("*",db.Database,"korda_driver_*")],[],
         new("Demo.Rows",true,true),[],UnresolvedTypePolicy.Record);
     var snapshot = await reader.ReadAsync(db,catalogOptions);
+    await CatalogTests.CheckCoherence(db,endpoint,catalogOptions);
     try
     {
         await reader.ReadAsync(db,catalogOptions with { UnresolvedTypes = UnresolvedTypePolicy.Error });
