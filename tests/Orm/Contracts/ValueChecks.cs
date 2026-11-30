@@ -102,6 +102,13 @@ internal static class ValueChecks
 
         var logical = new ListParameterShape(slot.Id, type.Descriptor, 0);
         var mutation = new RenderedMutationTemplate(new("empty"), "delete from t where false", Profile, [], [logical]);
+        string[] originalRules = ["query.qualify", "query.qualify", "array.ordered-unnest"];
+        var rules = ImmutableCollectionsMarshal.AsImmutableArray(originalRules);
+        var rewritten = new RenderedMutationTemplate(new("rules"), "select 1", Profile, [], [],
+            StatementSessionRequirement.None, rules);
+        originalRules[0] = "changed";
+        Require(rewritten.AppliedRuleIds.AsSpan().SequenceEqual(["query.qualify", "query.qualify", "array.ordered-unnest"]) &&
+            mutation.AppliedRuleIds.IsEmpty, "Applied rule history must preserve order and own its input.");
         _ = mutation.Bind(empty);
         Fails("KORM-BIND-001", () => mutation.Bind(ParameterValues.Empty));
         Fails("KORM-BIND-003", () => mutation.Bind(values));
