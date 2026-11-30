@@ -35,7 +35,10 @@ internal static class ScalarCodecs
         Add("timestamptz", MySqlDbType.Timestamp, (r,i) => new DateTimeOffset(TemporalCodecs.Utc(r.GetDateTime(i))),
             v => v.UtcDateTime, v => new DateTimeOffset(TemporalCodecs.Utc((DateTime)v)));
         Add("interval-day-second", MySqlDbType.Int64, (r,i) => TimeSpan.FromTicks(checked(r.GetInt64(i) * 10)),
-            v => v.Ticks / 10, v => TimeSpan.FromTicks(checked((long)v * 10)));
+            v => v.Ticks / 10, v => TimeSpan.FromTicks(checked((long)v * 10)),
+            conversions: [family == DatabaseFamily.MySql
+                ? "mysql.interval-day-second.micros.v1"
+                : "mariadb.interval-day-second.micros.v1"]);
         Func<MySqlDbColumn, bool> json = family == DatabaseFamily.MySql ? c => c.ProviderType == MySqlDbType.JSON : Text;
         Add("json", MySqlDbType.JSON, (r,i) => JsonText.Parse(r.GetString(i)), v => v.ToString(), v => JsonText.Parse((string)v), json);
 

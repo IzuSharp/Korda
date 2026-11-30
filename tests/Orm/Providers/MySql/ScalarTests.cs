@@ -34,7 +34,7 @@ internal static class ScalarTests
         var readMicros = services.BindReader<TimeSpan>(SqlTypes.DayToSecond.Descriptor);
         if (!reader.GetFieldValue<byte[]>(0).SequenceEqual(new byte[]{0,255}) || readMicros(reader,1) != interval ||
             readMicros(reader,3) != -interval) throw new Exception("Binary capture or interval sign changed.");
-        Reject("KORM-TYPE-005", () => readMicros(reader,2));
+        Reject("KORM-MAP-002", () => readMicros(reader,2));
     }
 
     internal static async Task VendorBinary(OrmSession session, DatabaseFamily family)
