@@ -73,9 +73,16 @@ with tempfile.TemporaryDirectory() as tmp:
         data = json.loads(expected)
         relation, = data["relations"]
         assert data["profile"]["id"] == profile and relation["name"]["name"] == table
-        assert [c["name"] for c in relation["columns"]] == (["id", "amount", "choice", "flags"] if mysql_family else ["id", "amount"])
-        assert all(not c["nullable"] for c in relation["columns"])
-        assert relation["columns"][1]["generation"]["kind"] == "default"
+        expected_columns = ["id", "amount", "parent_id", "doubled"] + (["choice", "flags"] if mysql_family else [])
+        assert [c["name"] for c in relation["columns"]] == expected_columns
+        columns = {c["name"]: c for c in relation["columns"]}
+        assert not any(columns[name]["nullable"] for name in ("id", "amount", "parent_id"))
+        assert columns["amount"]["generation"]["kind"] == "default"
+        assert columns["doubled"]["generation"]["kind"] == "computedStored"
+        foreign, = relation["foreignKeys"]
+        assert foreign["externalTarget"] and foreign["targetRelationName"]["name"] == table + "_parent"
+        assert foreign["sourceColumns"] == [columns["parent_id"]["id"]]
+        assert [c["name"] for c in foreign["targetColumns"]] == ["id"]
         assert any(k["kind"] == "primary" and k["columns"] == [relation["columns"][0]["id"]] for k in relation["keys"])
     finally:
         run([*fixture, "drop", family, key, table], env)

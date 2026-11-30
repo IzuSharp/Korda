@@ -12,12 +12,30 @@ await using DbConnection connection = args[1] switch
     "mysql" or "mariadb" => new MySqlConnection(secret), _ => throw new ArgumentException()
 };
 await connection.OpenAsync();
-using var command = connection.CreateCommand();
-command.CommandText = args[0] switch
+string table = args[3], parent = table + "_parent";
+async Task Execute(string sql)
 {
-    "create" when args[1] is "mysql" or "mariadb" => $"CREATE TABLE {args[3]} (id INTEGER NOT NULL PRIMARY KEY, amount INTEGER NOT NULL DEFAULT 7, choice ENUM('b','a') NOT NULL, flags SET('b','a') NOT NULL)",
-    "create" => $"CREATE TABLE {args[3]} (id INTEGER NOT NULL PRIMARY KEY, amount INTEGER NOT NULL DEFAULT 7)",
-    "drop" => $"DROP TABLE {args[3]}", _ => throw new ArgumentException()
-};
-await command.ExecuteNonQueryAsync();
+    using var command = connection.CreateCommand();
+    command.CommandText = sql;
+    await command.ExecuteNonQueryAsync();
+}
+switch (args[0])
+{
+    case "create":
+        await Execute($"CREATE TABLE {parent} (id INTEGER NOT NULL PRIMARY KEY)");
+        try
+        {
+            var native = args[1] is "mysql" or "mariadb" ? ", choice ENUM('b','a') NOT NULL, flags SET('b','a') NOT NULL" : "";
+            await Execute($"CREATE TABLE {table} (id INTEGER NOT NULL PRIMARY KEY, amount INTEGER NOT NULL DEFAULT 7, " +
+                "parent_id INTEGER NOT NULL, doubled INTEGER GENERATED ALWAYS AS (amount + amount) STORED" +
+                $"{native}, FOREIGN KEY (parent_id) REFERENCES {parent}(id))");
+        }
+        catch { await Execute($"DROP TABLE {parent}"); throw; }
+        break;
+    case "drop":
+        try { await Execute($"DROP TABLE {table}"); }
+        finally { await Execute($"DROP TABLE {parent}"); }
+        break;
+    default: return 2;
+}
 return 0;
