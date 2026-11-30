@@ -11,6 +11,7 @@ public static class ResultProviderCases
     {
         Require(!RuntimeFeature.IsDynamicCodeSupported);
         var profile = session.Profile;
+        if (profile.Family != DatabaseFamily.Sqlite) await ProcedureOutputCases.Run(session, connection);
         bool mysql = profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
         string Cast(string value) => mysql ? $"cast({value} as signed)" : $"cast({value} as bigint)";
         var shape = ResultShape.Flat([new(0, "amount", SqlTypes.Int64.Descriptor)]);
