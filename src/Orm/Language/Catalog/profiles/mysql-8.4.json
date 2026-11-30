@@ -16525,15 +16525,15 @@
     {
       "OperationId": "duration.localDateTimeDiff",
       "AvailabilityId": "duration.localDateTimeDiff",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "duration.type",
         "duration.precision",
         "duration.codec"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "mysql.interval-day-second.exact-provider-pending",
+      "LoweringRuleId": "duration.localDateTimeDiff.mysql",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "mysql.interval-day-second.micros.v1"
       ],
@@ -16542,15 +16542,15 @@
     {
       "OperationId": "duration.timestampDiff",
       "AvailabilityId": "duration.timestampDiff",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "duration.type",
         "duration.precision",
         "duration.codec"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "mysql.interval-day-second.exact-provider-pending",
+      "LoweringRuleId": "duration.timestampDiff.mysql",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "mysql.interval-day-second.micros.v1"
       ],

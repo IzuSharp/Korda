@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "a27a95b16fc1eef78327fa582e4f12e6ff3f97e0b2a197fc0983fb2b8e1b87d2";
+    internal const string Hash = "578deffc00076d3acf0975d51b39dfeda040996d7d024acd36afe762bb6c904b";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -1845,10 +1845,10 @@ internal static class ExpansionCatalog
             ["document.xml-type"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.xml-serialize-document", "default", SqlCapabilityState.Native,
             ["document.xml-type"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("duration.localDateTimeDiff", "duration.localDateTimeDiff", SqlCapabilityState.Unimplemented,
-            ["duration.type", "duration.precision", "duration.codec"], null, ExpansionPhase.None, "postgresql.interval-day-second.exact-provider-pending", ["postgresql.interval-day-second.exact.v1"], CommandTransportRequirement.Any),
-        new("duration.timestampDiff", "duration.timestampDiff", SqlCapabilityState.Unimplemented,
-            ["duration.type", "duration.precision", "duration.codec"], null, ExpansionPhase.None, "postgresql.interval-day-second.exact-provider-pending", ["postgresql.interval-day-second.exact.v1"], CommandTransportRequirement.Any),
+        new("duration.localDateTimeDiff", "duration.localDateTimeDiff", SqlCapabilityState.Native,
+            ["duration.type", "duration.precision", "duration.codec"], null, ExpansionPhase.None, null, ["postgresql.interval-day-second.exact.v1"], CommandTransportRequirement.Any),
+        new("duration.timestampDiff", "duration.timestampDiff", SqlCapabilityState.Native,
+            ["duration.type", "duration.precision", "duration.codec"], null, ExpansionPhase.None, null, ["postgresql.interval-day-second.exact.v1"], CommandTransportRequirement.Any),
         new("enum.index", "default", SqlCapabilityState.Native,
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("function.aggregate", "undeclared", SqlCapabilityState.Unsupported,
@@ -8092,10 +8092,10 @@ internal static class ExpansionCatalog
             ["document.xml-type"], null, ExpansionPhase.None, "document.xml-type", [], CommandTransportRequirement.Any),
         new("document.xml-serialize-document", "default", SqlCapabilityState.Unsupported,
             ["document.xml-type"], null, ExpansionPhase.None, "document.xml-type", [], CommandTransportRequirement.Any),
-        new("duration.localDateTimeDiff", "duration.localDateTimeDiff", SqlCapabilityState.Unimplemented,
-            ["duration.type", "duration.precision", "duration.codec"], null, ExpansionPhase.None, "sqlite.interval-day-second.exact-provider-pending", ["sqlite.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
-        new("duration.timestampDiff", "duration.timestampDiff", SqlCapabilityState.Unimplemented,
-            ["duration.type", "duration.precision", "duration.codec"], null, ExpansionPhase.None, "sqlite.interval-day-second.exact-provider-pending", ["sqlite.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
+        new("duration.localDateTimeDiff", "duration.localDateTimeDiff", SqlCapabilityState.Emulated,
+            ["duration.type", "duration.precision", "duration.codec"], "duration.localDateTimeDiff.sqlite", ExpansionPhase.Dialect, null, ["sqlite.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
+        new("duration.timestampDiff", "duration.timestampDiff", SqlCapabilityState.Emulated,
+            ["duration.type", "duration.precision", "duration.codec"], "duration.timestampDiff.sqlite", ExpansionPhase.Dialect, null, ["sqlite.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("enum.index", "default", SqlCapabilityState.Native,
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("function.aggregate", "undeclared", SqlCapabilityState.Unsupported,
@@ -14920,10 +14920,10 @@ internal static class ExpansionCatalog
             ["document.xml-type"], null, ExpansionPhase.None, "document.xml-type", [], CommandTransportRequirement.Any),
         new("document.xml-serialize-document", "default", SqlCapabilityState.Unsupported,
             ["document.xml-type"], null, ExpansionPhase.None, "document.xml-type", [], CommandTransportRequirement.Any),
-        new("duration.localDateTimeDiff", "duration.localDateTimeDiff", SqlCapabilityState.Unimplemented,
-            ["duration.type", "duration.precision", "duration.codec"], null, ExpansionPhase.None, "mysql.interval-day-second.exact-provider-pending", ["mysql.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
-        new("duration.timestampDiff", "duration.timestampDiff", SqlCapabilityState.Unimplemented,
-            ["duration.type", "duration.precision", "duration.codec"], null, ExpansionPhase.None, "mysql.interval-day-second.exact-provider-pending", ["mysql.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
+        new("duration.localDateTimeDiff", "duration.localDateTimeDiff", SqlCapabilityState.Emulated,
+            ["duration.type", "duration.precision", "duration.codec"], "duration.localDateTimeDiff.mysql", ExpansionPhase.Dialect, null, ["mysql.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
+        new("duration.timestampDiff", "duration.timestampDiff", SqlCapabilityState.Emulated,
+            ["duration.type", "duration.precision", "duration.codec"], "duration.timestampDiff.mysql", ExpansionPhase.Dialect, null, ["mysql.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("enum.index", "default", SqlCapabilityState.Native,
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("function.aggregate", "undeclared", SqlCapabilityState.Unsupported,
@@ -21683,10 +21683,10 @@ internal static class ExpansionCatalog
             ["document.xml-type"], null, ExpansionPhase.None, "document.xml-type", [], CommandTransportRequirement.Any),
         new("document.xml-serialize-document", "default", SqlCapabilityState.Unsupported,
             ["document.xml-type"], null, ExpansionPhase.None, "document.xml-type", [], CommandTransportRequirement.Any),
-        new("duration.localDateTimeDiff", "duration.localDateTimeDiff", SqlCapabilityState.Unimplemented,
-            ["duration.type", "duration.precision", "duration.codec"], null, ExpansionPhase.None, "mariadb.interval-day-second.exact-provider-pending", ["mariadb.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
-        new("duration.timestampDiff", "duration.timestampDiff", SqlCapabilityState.Unimplemented,
-            ["duration.type", "duration.precision", "duration.codec"], null, ExpansionPhase.None, "mariadb.interval-day-second.exact-provider-pending", ["mariadb.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
+        new("duration.localDateTimeDiff", "duration.localDateTimeDiff", SqlCapabilityState.Emulated,
+            ["duration.type", "duration.precision", "duration.codec"], "duration.localDateTimeDiff.mariadb", ExpansionPhase.Dialect, null, ["mariadb.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
+        new("duration.timestampDiff", "duration.timestampDiff", SqlCapabilityState.Emulated,
+            ["duration.type", "duration.precision", "duration.codec"], "duration.timestampDiff.mariadb", ExpansionPhase.Dialect, null, ["mariadb.interval-day-second.micros.v1"], CommandTransportRequirement.Any),
         new("enum.index", "default", SqlCapabilityState.Native,
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("function.aggregate", "undeclared", SqlCapabilityState.Unsupported,
