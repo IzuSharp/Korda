@@ -33,18 +33,25 @@ public static class ResultProviderCases
             await grid.CompleteAsync();
             Require(grid.IsCompleted);
         }
+        RowMappings<long, long>.EnsureRegistered();
+        RowMappings<long, long, long>.EnsureRegistered();
+        var two = $"select {Cast("19")} as Value2, {Cast("17")} as Value1";
+        var three = $"select {Cast("31")} as Value3, {Cast("23")} as Value1, {Cast("29")} as Value2";
+        var distinct = new ExecutionCommand($"{two}; {three}", profile, CommandType.Text, new(),
+            new RuntimeExecutionArguments(new(new("distinct-mapped-rows"), [], ParameterValues.Empty)), ExecutionResultContract.UnknownRaw);
+        var mapped = await distinct.QueryMultipleAsync<Row<long, long>, Row<long, long, long>>(session);
+        Require(mapped.Item1.Single() == new Row<long, long>(17, 19));
+        Require(mapped.Item2.Single() == new Row<long, long, long>(23, 29, 31));
         await using var incomplete = await BatchPlan.Create(Select(41), Select(42)).QueryMultipleAsync(session,
             new(TransactionMode: BatchTransactionMode.Atomic));
         Require(incomplete.ReadFirst<long>() == 41);
         await incomplete.DisposeAsync();
         Require(!incomplete.IsCompleted && connection.State == ConnectionState.Open);
-        Require(Select(43).QueryMultiple(session) is { } final && Finish(final));
+        using var final = Select(43).QueryMultiple(session);
+        Require(final.ReadSingle<long>() == 43);
+        final.Complete();
     }
 
-    private static bool Finish(ResultReader grid)
-    {
-        using (grid) { long last = grid.ReadSingle<long>(); grid.Complete(); return last == 43; }
-    }
     private static void Require(bool value, [CallerArgumentExpression(nameof(value))] string? message = null)
     {
         if (!value) throw new InvalidDataException(message);
