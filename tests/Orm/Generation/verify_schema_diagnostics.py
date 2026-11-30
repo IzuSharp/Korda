@@ -42,6 +42,31 @@ def main():
         variant["relations"][0]["columns"][0]["options"]["sqliteRowIdAlias"] = False
         path.write_text(json.dumps(variant))
         expect("ORMGEN005")
+        variant = copy.deepcopy(snapshot)
+        variant["types"].clear()
+        columns = variant["relations"][0]["columns"]
+        template = columns.pop()
+        for ordinal, name in enumerate(("Copied", "Optional", "NoSnapshot", "Failing")):
+            sql_type = copy.deepcopy(snapshot["types"][0])
+            sql_type["id"] = f"type|-1:-1:{len(name)}:{name}"
+            sql_type["storeName"]["name"] = name
+            nullable = name == "Optional"
+            sql_type["binding"] = {
+                "clrTypeName": "SchemaFixture.MutableCell" + ("?" if nullable else ""),
+                "sqlTypeMember": "SchemaFixture.SnapshotTypes." + name,
+                "codecId": "fixture.mutable-cell",
+            }
+            variant["types"].append(sql_type)
+            column = copy.deepcopy(template)
+            column.update(id=f"column|21:table|-1:-1:7:Archive{len(name)}:{name}", typeId=sql_type["id"],
+                          name=name, ordinal=ordinal, nullable=nullable)
+            column["options"]["sqliteRowIdAlias"] = False
+            columns.append(column)
+        path.write_text(json.dumps(variant))
+        native = Path(output) / "consumer"
+        subprocess.run(["dotnet", "publish", here / "Mappings/Mappings.csproj", "-c", "Release", "-r", "linux-x64",
+                        "-p:PublishAot=true", f"-p:FixtureSchema={path}", "-p:MappingCase=SNAPSHOTS", "-o", native], check=True)
+        subprocess.run([native / "Mappings"], check=True)
 
 
 if __name__ == "__main__":
