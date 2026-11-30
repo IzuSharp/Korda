@@ -213,7 +213,8 @@
   },
   "orm-postgres-driver": {
     "sources": ["src/Orm/Providers/PostgreSql/"],
-    "tests": ["tests/Orm/Providers/PostgreSql/"]
+    "tests": ["tests/Orm/Providers/PostgreSql/"],
+    "checks": ["orm.postgres.driver"]
   },
   "orm-sqlite-driver": {
     "sources": ["src/Orm/Providers/Sqlite/"],
