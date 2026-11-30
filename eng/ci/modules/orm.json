@@ -257,6 +257,7 @@
     "resources": ["dotnet", "native"]
   },
   "orm-schema-tool": {
+    "checks": ["orm.schema.offline"],
     "sources": ["src/Orm/SchemaTool/Korda.Orm.SchemaTool.csproj", "src/Orm/SchemaTool/packages.lock.json"],
     "depends": ["orm-generator"],
     "includes": ["orm-schema-tool-cli", "orm-schema-acquire-sqlite", "orm-schema-acquire-postgres", "orm-schema-acquire-mysql", "orm-schema-acquire-mariadb"]
@@ -266,22 +267,38 @@
     "depends": ["orm-schema", "orm-generator"]
   },
   "orm-schema-tool-tests": {
+    "checks": ["orm.schema.offline", "orm.postgres.acquire", "orm.sqlite.acquire", "orm.mysql.acquire", "orm.mariadb.acquire"],
     "tests": ["tests/Orm/SchemaTool/"],
     "depends": ["orm-schema-tool-cli"]
   },
+  "orm-schema-offline-tests": {
+    "checks": ["orm.schema.offline"],
+    "tests": ["tests/Orm/SchemaTool/offline.py", "tests/Orm/SchemaTool/LifecycleFixture/"],
+    "depends": ["orm-schema-tool-cli"]
+  },
+  "orm-schema-live-tests": {
+    "checks": ["orm.postgres.acquire", "orm.sqlite.acquire", "orm.mysql.acquire", "orm.mariadb.acquire"],
+    "tests": ["tests/Orm/SchemaTool/live.py", "tests/Orm/SchemaTool/LiveFixture/", "tests/Orm/SchemaTool/GeneratedConsumer/"],
+    "depends": ["orm-schema-tool-cli"]
+  },
   "orm-schema-acquire-sqlite": {
+    "checks": ["orm.sqlite.acquire"],
     "tests": ["tests/Orm/SchemaTool/Sqlite/"],
+    "shared_tests": ["tests/Orm/SchemaTool/LifecycleFixture/Program.cs", "tests/Orm/SchemaTool/LifecycleFixture/LifecycleFixture.csproj", "tests/Orm/SchemaTool/LifecycleFixture/packages.lock.json"],
     "depends": ["orm-schema-tool-cli", "orm-sqlite-driver", "orm-sqlite-dialect"]
   },
   "orm-schema-acquire-postgres": {
+    "checks": ["orm.postgres.acquire"],
     "tests": ["tests/Orm/SchemaTool/PostgreSql/"],
     "depends": ["orm-schema-tool-cli", "orm-postgres-driver", "orm-postgres-dialect"]
   },
   "orm-schema-acquire-mysql": {
+    "checks": ["orm.mysql.acquire"],
     "tests": ["tests/Orm/SchemaTool/MySql/"],
     "depends": ["orm-schema-tool-cli", "orm-mysql-driver", "orm-mysql-dialect"]
   },
   "orm-schema-acquire-mariadb": {
+    "checks": ["orm.mariadb.acquire"],
     "tests": ["tests/Orm/SchemaTool/MariaDb/"],
     "depends": ["orm-schema-tool-cli", "orm-mysql-driver", "orm-mariadb-dialect"]
   },
@@ -393,11 +410,15 @@
   },
   "orm-batch-native-postgres": {
     "tests": ["tests/Orm/Batch/Native/Postgres/"],
-    "depends": ["orm-batch", "orm-postgres-driver", "orm-postgres-dialect"]
+    "depends": ["orm-batch", "orm-postgres-driver", "orm-postgres-dialect"],
+    "checks": ["orm.batch.postgres.native"],
+    "shared_tests": ["tests/Orm/Batch/ProviderCases.cs"]
   },
   "orm-multiresult-native-postgres": {
     "tests": ["tests/Orm/MultipleResults/Native/Postgres/"],
-    "depends": ["orm-multiresult", "orm-postgres-driver", "orm-postgres-dialect"]
+    "depends": ["orm-multiresult", "orm-postgres-driver", "orm-postgres-dialect"],
+    "checks": ["orm.multiresult.postgres.native"],
+    "shared_tests": ["tests/Orm/Batch/Native/Postgres/ProviderSession.cs", "tests/Orm/MultipleResults/ProviderCases.cs", "tests/Orm/MultipleResults/ProcedureOutputCases.cs"]
   },
   "orm-rawsql-native-postgres": {
     "checks": ["orm.rawsql.postgres.native"],
@@ -410,11 +431,15 @@
   },
   "orm-batch-native-sqlite": {
     "tests": ["tests/Orm/Batch/Native/Sqlite/"],
-    "depends": ["orm-batch", "orm-sqlite-driver", "orm-sqlite-dialect"]
+    "depends": ["orm-batch", "orm-sqlite-driver", "orm-sqlite-dialect"],
+    "checks": ["orm.batch.sqlite.native"],
+    "shared_tests": ["tests/Orm/Batch/ProviderCases.cs"]
   },
   "orm-multiresult-native-sqlite": {
     "tests": ["tests/Orm/MultipleResults/Native/Sqlite/"],
-    "depends": ["orm-multiresult", "orm-sqlite-driver", "orm-sqlite-dialect"]
+    "depends": ["orm-multiresult", "orm-sqlite-driver", "orm-sqlite-dialect"],
+    "checks": ["orm.multiresult.sqlite.native"],
+    "shared_tests": ["tests/Orm/Batch/Native/Sqlite/ProviderSession.cs", "tests/Orm/MultipleResults/ProviderCases.cs"]
   },
   "orm-rawsql-native-sqlite": {
     "checks": ["orm.rawsql.sqlite.native"],
@@ -427,11 +452,15 @@
   },
   "orm-batch-native-mysql": {
     "tests": ["tests/Orm/Batch/Native/MySql/"],
-    "depends": ["orm-batch", "orm-mysql-driver", "orm-mysql-dialect"]
+    "depends": ["orm-batch", "orm-mysql-driver", "orm-mysql-dialect"],
+    "checks": ["orm.batch.mysql.native"],
+    "shared_tests": ["tests/Orm/Batch/ProviderCases.cs"]
   },
   "orm-multiresult-native-mysql": {
     "tests": ["tests/Orm/MultipleResults/Native/MySql/"],
-    "depends": ["orm-multiresult", "orm-mysql-driver", "orm-mysql-dialect"]
+    "depends": ["orm-multiresult", "orm-mysql-driver", "orm-mysql-dialect"],
+    "checks": ["orm.multiresult.mysql.native"],
+    "shared_tests": ["tests/Orm/Batch/Native/MySql/ProviderSession.cs", "tests/Orm/MultipleResults/ProviderCases.cs", "tests/Orm/MultipleResults/ProcedureOutputCases.cs"]
   },
   "orm-rawsql-native-mysql": {
     "checks": ["orm.rawsql.mysql.native"],
@@ -444,11 +473,15 @@
   },
   "orm-batch-native-mariadb": {
     "tests": ["tests/Orm/Batch/Native/MariaDb/"],
-    "depends": ["orm-batch", "orm-mysql-driver", "orm-mariadb-dialect"]
+    "depends": ["orm-batch", "orm-mysql-driver", "orm-mariadb-dialect"],
+    "checks": ["orm.batch.mariadb.native"],
+    "shared_tests": ["tests/Orm/Batch/ProviderCases.cs"]
   },
   "orm-multiresult-native-mariadb": {
     "tests": ["tests/Orm/MultipleResults/Native/MariaDb/"],
-    "depends": ["orm-multiresult", "orm-mysql-driver", "orm-mariadb-dialect"]
+    "depends": ["orm-multiresult", "orm-mysql-driver", "orm-mariadb-dialect"],
+    "checks": ["orm.multiresult.mariadb.native"],
+    "shared_tests": ["tests/Orm/Batch/Native/MariaDb/ProviderSession.cs", "tests/Orm/MultipleResults/ProviderCases.cs", "tests/Orm/MultipleResults/ProcedureOutputCases.cs"]
   },
   "orm-rawsql-native-mariadb": {
     "checks": ["orm.rawsql.mariadb.native"],

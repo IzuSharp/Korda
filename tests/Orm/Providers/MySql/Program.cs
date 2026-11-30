@@ -7,7 +7,8 @@ using Korda.Orm.MySql;
 using Korda.Orm.Schema;
 using MySqlConnector;
 
-if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Expected Native AOT.");
+if (RuntimeFeature.IsDynamicCodeSupported != (args.ElementAtOrDefault(3) == "managed"))
+    throw new Exception("Unexpected dynamic code capability for the selected consumer.");
 var family = args[0] == "MySql" ? DatabaseFamily.MySql : DatabaseFamily.MariaDb;
 var endpoint = Environment.GetEnvironmentVariable(args[1]) ?? throw new Exception("Missing test endpoint.");
 await using var db = new MySqlConnection(endpoint);
@@ -37,6 +38,7 @@ await using (var wrong = new MySqlConnection(wrongClient.ConnectionString))
 await ScalarTests.Run(db,services);
 await AdvancedTests.RoundTrip(db,services);
 await ScalarTests.VendorBinary(session,family);
+await SessionTests.CallerTransaction(db, services, session);
 var caps = services.GetExecutionCapabilities(db);
 Check(caps == new ProviderExecutionCapabilities(true,true,true,true,true,false), "transport capabilities");
 Check(services.GetDefaultCommandTimeout(db) == new MySqlConnectionStringBuilder(endpoint).DefaultCommandTimeout, "command timeout");
@@ -56,7 +58,9 @@ await using (var reader = await cmd.ExecuteReaderAsync())
 cmd.Parameters.Clear();
 cmd.CommandText = """
     SELECT CAST(1.2300 AS DECIMAL(10,4)) d, CAST(0.123456789012345678901234567891 AS DECIMAL(31,30)) loss,
-           CAST(32767 AS SIGNED) hi, CAST(32768 AS SIGNED) excess, CAST(NULL AS SIGNED) n
+           CAST(32767 AS SIGNED) hi, CAST(32768 AS SIGNED) excess, CAST(NULL AS SIGNED) n,
+           CAST(2147483647 AS SIGNED) hi32, CAST(2147483648 AS SIGNED) excess32,
+           CAST(-32768 AS SIGNED) lo, CAST(-2147483648 AS SIGNED) lo32, CAST('0000-00-00 00:00:00' AS DATETIME) zero_stamp
     """;
 await using (var reader = await cmd.ExecuteReaderAsync())
 {
@@ -66,6 +70,17 @@ await using (var reader = await cmd.ExecuteReaderAsync())
     await Error("KORM-TYPE-005",() => Task.FromResult(Read<decimal>("loss",1)));
     await Error("KORM-TYPE-005",() => Task.FromResult(Read<short>("excess",3,"cast.int16.checked")));
     await Error("KORM-MAP-002",() => Task.FromResult(Read<short>("hi",2)));
+    var checkedColumn = new ResultColumn(5, "hi32", SqlTypes.Int32.Descriptor, "cast.int32.checked");
+    var member = new RowMember(0, "hi32", typeof(int), false);
+    services.ValidateResult(checkedColumn, member);
+    services.ValidateReaderColumn(reader, 5, checkedColumn, member);
+    Check(Read<int>("hi32", 5, "cast.int32.checked") == int.MaxValue &&
+        Read<short>("lo", 7, "cast.int16.checked") == short.MinValue &&
+        Read<int>("lo32", 8, "cast.int32.checked") == int.MinValue, "checked signed extrema");
+    await Error("KORM-TYPE-005", () => Task.FromResult(Read<int>("excess32", 6, "cast.int32.checked")));
+    await Error("KORM-MAP-002", () => { services.ValidateResult(checkedColumn, member with { ConversionId = "cast.int16.checked" }); return Task.CompletedTask; });
+    await Error("KORM-MAP-003", () => Task.FromResult(Read<int>("n", 4, "cast.int32.checked")));
+    await Error("KORM-TYPE-005", () => Task.FromResult(Read<DateTime>("zero_stamp", 9)));
     T Read<T>(string alias,int ordinal,string? conversion=null) =>
         services.BindRawReader<T>(reader,ordinal,new(0,alias,typeof(T),default(T) is null,conversion))(reader,ordinal);
 }
@@ -84,6 +99,7 @@ try
     var catalogOptions = new SchemaReadOptions(profile,[new("*",db.Database,"korda_driver_*")],[],
         new("Demo.Rows",true,true),[],UnresolvedTypePolicy.Record);
     var snapshot = await reader.ReadAsync(db,catalogOptions);
+    await CatalogTests.CheckCoherence(db,endpoint,catalogOptions);
     try
     {
         await reader.ReadAsync(db,catalogOptions with { UnresolvedTypes = UnresolvedTypePolicy.Error });
