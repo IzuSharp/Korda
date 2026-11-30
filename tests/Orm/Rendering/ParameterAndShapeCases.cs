@@ -11,6 +11,7 @@ internal static class ParameterAndShapeCases
         Frame(pg);
         FinalListShape();
         Temporal(pg);
+        Durations();
         Transport();
         IdentityAndNames(pg);
     }
@@ -136,6 +137,29 @@ internal static class ParameterAndShapeCases
         var changed = SqlRenderer.RenderAndBind(query, pg, ParameterValues.Empty.With(slot, west));
         Expect(bound.Template.Id == changed.Template.Id && changed.Values.GetCaptured(slot).Value == west,
             "Bound time values retain the static shape");
+    }
+
+    private static void Durations()
+    {
+        var first = Sql.Param("first", SqlTypes.Timestamp);
+        var second = Sql.Param("second", SqlTypes.Timestamp);
+        var elapsed = Sql.Select(Sql.TimestampDiff(Sql.Value(first), Sql.Value(second)).As("delta"));
+        var reverse = Sql.Select(Sql.TimestampDiff(Sql.Value(second), Sql.Value(first)).As("delta"));
+        foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.Sqlite, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
+        {
+            var profile = RenderProfiles.For(family);
+            var forward = SqlRenderer.Render(elapsed, profile);
+            var backward = SqlRenderer.Render(reverse, profile);
+            bool swapped = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+            Expect(forward.Parameters.Select(p => p.Slot).SequenceEqual(swapped ? [second.Id, first.Id] : [first.Id, second.Id]) &&
+                backward.Parameters.Select(p => p.Slot).SequenceEqual(swapped ? [first.Id, second.Id] : [second.Id, first.Id]) &&
+                forward.Result.Columns is [{ Type.Id.Value: "interval-day-second", Type.Facets.Precision: 6 }],
+                "Physical interval endpoint order and result precision: " + family);
+
+            var plus = SqlRenderer.Render(Sql.Select(Sql.Literal(TimeSpan.FromTicks(10), SqlTypes.DayToSecond)), profile);
+            var minus = SqlRenderer.Render(Sql.Select(Sql.Literal(TimeSpan.FromTicks(-10), SqlTypes.DayToSecond)), profile);
+            Expect(plus.Id != minus.Id, "One-microsecond duration sign");
+        }
     }
 
     private static void Transport()
