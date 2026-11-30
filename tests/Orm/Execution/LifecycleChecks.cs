@@ -1,0 +1,186 @@
+using System.Data;
+using Dapper;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Microsoft.Data.Sqlite;
+
+internal static partial class Program
+{
+    private readonly record struct Args(CapturedParameter<long> Count);
+
+    private sealed class CountFactory(ProviderServices services, ParameterOccurrence occurrence)
+        : CompiledArgumentFactory<Args>(services)
+    {
+        private readonly PreparedParameterWriter<long> writer = services.PrepareWriter(SqlTypes.Int64);
+        public override void Validate(in Args args) => writer.Validate(args.Count, occurrence);
+        protected override void Add(in ParameterTarget target, in Args args)
+            => writer.Add(target, args.Count, occurrence);
+    }
+
+    private sealed class NoArgsFactory(ProviderServices services) : CompiledArgumentFactory<Args>(services)
+    {
+        public override void Validate(in Args args) { }
+        protected override void Add(in ParameterTarget target, in Args args) { }
+    }
+
+    private static async Task LifecycleAsync(SqliteConnection connection, TestServices services)
+    {
+        await using var session = OrmSession.Borrow(connection, services.Profile, services);
+        await OverlappingStreamAsync(session);
+        var literal = Sql.Select(Sql.Literal(13L, SqlTypes.Int64).As("Value1"));
+        Require(literal.First(session) == 13L && await literal.SingleAsync(session) == 13L,
+            "Fluent cardinality did not execute the rendered projection.");
+        var loose = Sql.Select(Sql.Value(Sql.Param("missing", SqlTypes.Int64)).As("Value1"));
+        int renders = services.Rules.Lowerings;
+        try { _ = loose.FirstAsync(session, new CancellationToken(true)); throw new InvalidDataException("Expected pre-cancel."); }
+        catch (OperationCanceledException) { }
+        var lazy = loose.StreamAsync(session);
+        await lazy.GetAsyncEnumerator().DisposeAsync();
+        Require(services.Rules.Lowerings == renders, "Pre-cancel or stream construction rendered the query.");
+        Code("KORM-BIND-001", () => loose.ToList(session));
+        var shape = ResultShape.Flat([new(0, "value", SqlTypes.Int64.Descriptor)]);
+        var rows = SqlTemplates.Declare<long>("select 5 as value union all select 6", services.Profile, [], shape);
+        var empty = SqlTemplates.Declare<long>("select 5 as unexpected where 0", services.Profile, [], shape);
+        BoundCommand<long> Fresh() => rows.Bind(ParameterValues.Empty);
+
+        var ids = Sql.ListParam("ids", SqlTypes.Int64);
+        var none = SqlTemplates.Declare<long>("select 1 as value", services.Profile, [], [new(ids.Id, ids.ElementType.Descriptor, 0)], shape);
+        Code("KORM-BIND-001", () => none.Bind(ParameterValues.Empty));
+        Code("KORM-BIND-003", () => none.Bind(ParameterValues.Empty.WithList(ids, [1L])));
+        Require(none.Bind(ParameterValues.Empty.WithList(ids, Array.Empty<long>())).Single(session) == 1, "An empty list acquired a parameter.");
+        var score = SqlTemplates.Declare<long>("select @p0*100+@p1*10+@p2 as value", services.Profile,
+            [new(ids.Id, 1, 0, "p0", ids.ElementType.Descriptor), new(ids.Id, 0, 1, "p1", ids.ElementType.Descriptor),
+             new(ids.Id, 1, 2, "p2", ids.ElementType.Descriptor)], [new(ids.Id, ids.ElementType.Descriptor, 2)], shape);
+        var original = new long[] { 1L, 7L };
+        var frozen = ParameterValues.Empty.WithList(ids, original);
+        original[1] = 9;
+        Require(score.Bind(frozen).Single(session) == 717, "List parameters lost their frozen values or physical occurrences.");
+
+        var one = Fresh();
+        Require(await one.FirstAsync(session) == 5L, "FirstAsync returned the wrong row.");
+        Code("KORM-EXEC-006", () => one.FirstAsync(session));
+        bool tooMany = false;
+        try { Fresh().Single(session); } catch (InvalidOperationException) { tooMany = true; }
+        Require(tooMany, "Single accepted a second row.");
+        Require(empty.Bind(ParameterValues.Empty).SingleOrDefault(session) == 0, "Empty result was tokenized.");
+        var precancel = Fresh();
+        try { _ = precancel.ToListAsync(session, new CancellationToken(true)); throw new InvalidDataException("Expected synchronous cancellation."); }
+        catch (OperationCanceledException) { }
+        Require(precancel.ToList(session).SequenceEqual([5L, 6L]), "Pre-cancel consumed the bound command.");
+
+        var unused = Fresh();
+        var neverMoved = unused.StreamAsync(session);
+        await neverMoved.GetAsyncEnumerator().DisposeAsync();
+        Require(unused.First(session) == 5L, "Disposal before first move consumed the invocation.");
+
+        var streaming = Fresh();
+        var stream = streaming.StreamAsync(session);
+        var iter = stream.GetAsyncEnumerator();
+        Code("KORM-EXEC-004", () => stream.GetAsyncEnumerator());
+        Require(await iter.MoveNextAsync() && iter.Current == 5L, "First stream row differs.");
+        var blocked = Fresh();
+        Code("KORM-EXEC-002", () => blocked.FirstAsync(session));
+        Code("KORM-EXEC-003", () => session.DisposeAsync());
+        await iter.DisposeAsync();
+        await iter.DisposeAsync();
+        Code("KORM-EXEC-006", () => streaming.First(session));
+        Require(blocked.First(session) == 5, "Busy preflight consumed its invocation.");
+
+        var nullSql = "select NULL as value";
+        var optionalShape = ResultShape.Flat([new(0, "value", SqlTypes.NullableInt64.Descriptor)]);
+        Require(SqlTemplates.Declare<long?>(nullSql, services.Profile, [], optionalShape).Bind(ParameterValues.Empty)
+            .Single(session) is null, "A nullable SQL value became a CLR default.");
+        Code("KORM-MAP-003", () => SqlTemplates.Declare<long>(nullSql, services.Profile, [], shape)
+            .Bind(ParameterValues.Empty).First(session));
+
+        var wrong = SqlTemplates.Declare<long>("select 0 as wrong", services.Profile, [], shape);
+        Code("KORM-MAP-002", () => wrong.Bind(ParameterValues.Empty).First(session));
+        Require(Fresh().First(session) == 5L, "A result-shape failure retained the lease.");
+
+        using var transaction = connection.BeginTransaction();
+        await using var borrowed = OrmSession.Borrow(connection, services.Profile, services, transaction);
+        var create = SqlTemplates.DeclareMutation("create table lifecycle_fixture(x integer)", services.Profile, []);
+        create.Bind(ParameterValues.Empty).Execute(borrowed);
+        var insert = SqlTemplates.DeclareMutation("insert into lifecycle_fixture values (1), (2)", services.Profile, []);
+        var once = insert.Bind(ParameterValues.Empty);
+        Require(await once.ExecuteAsync(borrowed) == 2, "Affected count changed.");
+        Code("KORM-EXEC-006", () => once.ExecuteAsync(borrowed));
+        transaction.Rollback();
+        using var check = connection.CreateCommand();
+        check.CommandText = "select count(*) from sqlite_master where name='lifecycle_fixture'";
+        Require((long)check.ExecuteScalar()! == 0L, "The transaction was not attached to the command.");
+
+        int preparations = 0;
+        var slot = Sql.Param("count", SqlTypes.Int64);
+        var occurrence = new ParameterOccurrence(slot.Id, -1, 0, "p0", SqlTypes.Int64.Descriptor)
+            { Constraint = ParameterValueConstraint.NonNegativeInt64 };
+        var template = SqlTemplates.Declare<long>("select @p0 as value", services.Profile, [occurrence], shape);
+        var compiled = new CompiledQuery<Args, long>(template,
+            (in Args args) => ParameterCapture.Validate(args.Count, occurrence),
+            provider => { preparations++; return new CountFactory(provider, occurrence); });
+        Code("KORM-BIND-001", () => compiled.ToListAsync(session, default));
+        Code("KORM-BIND-005", () => compiled.ToListAsync(session, new(ParameterCapture.Capture(SqlTypes.Int64, -1L))));
+        Require(preparations == 0, "Invalid compiled arguments prepared a provider factory.");
+        Args Capture(long n) => new(ParameterCapture.Capture(SqlTypes.Int64, n));
+        Require(compiled.Single(session, Capture(12L)) == 12 && await compiled.SingleAsync(session, Capture(27L)) == 27,
+            "Compiled execution retained a previous argument.");
+        Require(preparations == 1, "The session prepared one immutable plan more than once.");
+        await using var second = OrmSession.Borrow(connection, services.Profile, services);
+        Require(compiled.Single(second, Capture(45L)) == 45 && preparations == 2, "Compiled metadata escaped its session.");
+
+        var rebound = create.Bind(ParameterValues.Empty);
+        var entry = rebound.AsCommand();
+        Code("KORM-EXEC-006", () => rebound.AsCommand());
+        Code("KORM-EXEC-006", () => rebound.Execute(session));
+        try { _ = entry.ExecuteAsync(session, new CancellationToken(true)); throw new InvalidDataException("Expected cancellation."); }
+        catch (OperationCanceledException) { }
+        await entry.ExecuteAsync(session);
+        Code("KORM-EXEC-006", () => entry.Execute(session));
+
+        var compiledInsert = new CompiledCommand<Args>(
+            SqlTemplates.DeclareMutation("insert into lifecycle_fixture values (@p0)", services.Profile, [occurrence]),
+            (in Args args) => ParameterCapture.Validate(args.Count, occurrence), provider => new CountFactory(provider, occurrence));
+        Code("KORM-BIND-001", () => compiledInsert.AsCommand(default));
+        var insertEntry = compiledInsert.AsCommand(Capture(55L));
+        Require(insertEntry.Execute(second) == 1 && await compiledInsert.ExecuteAsync(session, Capture(89L)) == 1,
+            "Compiled nonquery lost the driver's affected count.");
+        Require(SqlTemplates.Declare<long>("select sum(x) as value from lifecycle_fixture", services.Profile, [], shape)
+            .Bind(ParameterValues.Empty).Single(session) == 144L, "The transferred/compiled commands lost their captured values.");
+
+        var badSql = SqlTemplates.DeclareMutation("insert into missing_fixture values (1)", services.Profile, []);
+        var failed = badSql.Bind(ParameterValues.Empty).AsCommand();
+        Task<int> faulted = failed.ExecuteAsync(session);
+        try { _ = await faulted; throw new InvalidDataException("Expected the original SQLite error."); }
+        catch (SqliteException ex) when (ex.SqliteErrorCode == 1) { }
+        Code("KORM-EXEC-006", () => failed.Execute(session));
+        Require(Fresh().First(session) == 5, "A provider fault retained the lease.");
+
+        var declared = Sql.Command(services.Profile, "update lifecycle_fixture set x=x+1 where x>0");
+        Require(declared.Execute(session) == 2 && await declared.ExecuteAsync(session) == 2,
+            "The declared nonquery reader lost the affected count.");
+        var checkedTemplate = SqlRenderer.Render(declared, services.Profile);
+        // A compiler or a driver can disagree with the declared row count. The extra result exists even with no rows.
+        var unexpected = SqlTemplates.FromCompiledCommand(checkedTemplate.Id, "select 1 as surprise where 0",
+            checkedTemplate.Profile, [], [], "0.4.0", checkedTemplate.SessionRequirement, checkedTemplate.AppliedRuleIds, true);
+        Code("KORM-GRID-EXTRA", () => unexpected.Bind(ParameterValues.Empty).Execute(session));
+        Code("KORM-GRID-EXTRA", () => unexpected.Bind(ParameterValues.Empty).AsCommand().Execute(session));
+        var badCompiled = new CompiledCommand<Args>(unexpected, (in Args args) => { },
+            provider => new NoArgsFactory(provider));
+        try { _ = await badCompiled.ExecuteAsync(session, default); throw new InvalidDataException("Expected an extra result."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-GRID-EXTRA") { }
+        Code("KORM-GRID-EXTRA", () => badCompiled.AsCommand(default).Execute(session));
+        Require(Fresh().First(session) == 5, "A result protocol error retained the session.");
+
+        Code("KORM-EXEC-001", () => Sql.Savepoint("recovery").Execute(session));
+        Code("KORM-EXEC-001", () => Sql.Commit().Execute(session));
+        using var control = connection.BeginTransaction();
+        await using var caller = OrmSession.Borrow(connection, services.Profile, services, control);
+        Sql.Savepoint("recovery").Execute(caller);
+        declared.Execute(caller);
+        Sql.Rollback().ToSavepoint("recovery").Execute(caller);
+        await Sql.ReleaseSavepoint("recovery").ExecuteAsync(caller);
+        control.Commit();
+        Require(SqlTemplates.Declare<long>("select sum(x) as value from lifecycle_fixture", services.Profile, [], shape)
+            .Bind(ParameterValues.Empty).Single(session) == 148L, "The driver transaction or savepoint was bypassed.");
+    }
+}

@@ -5,6 +5,8 @@
     <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../LanguageExpansion/ExpansionFixtureProfiles.cs" />
+    <Compile Include="../Rendering/RenderProfiles.cs" />
     <ProjectReference Include="../../../src/Orm/Execution/Korda.Orm.Execution.csproj" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="[11.0.0]" />
   </ItemGroup>
