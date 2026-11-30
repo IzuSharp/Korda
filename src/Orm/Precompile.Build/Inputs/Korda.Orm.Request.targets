@@ -47,7 +47,7 @@
     </ItemGroup>
     <PrepareCompilerRequest Project="@(_KordaOrmRequestProject)" Sources="@(Compile)" References="@(ReferencePathWithRefAssemblies)"
                             RuntimeFiles="@(ReferenceCopyLocalPaths)" AnalyzerConfigs="@(EditorConfigFiles)"
-                            AdditionalFiles="@(AdditionalFiles)" OriginalSchemas="@(_KordaOrmOriginalSchema)"
+                            AdditionalFiles="@(AdditionalFiles)" ProviderCatalogs="@(KordaOrmProviderCatalog)" OriginalSchemas="@(_KordaOrmOriginalSchema)"
                             SourceRoots="@(SourceRoot)" PreviousOwnedFiles="@(_KordaOrmPreviousOwnedFile)">
       <Output TaskParameter="RequestPath" PropertyName="_KordaOrmRequestPath" />
       <Output TaskParameter="ResultPath" PropertyName="_KordaOrmResultPath" />

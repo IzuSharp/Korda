@@ -22,6 +22,8 @@ public sealed class PrepareCompilerRequest : Microsoft.Build.Utilities.Task
     public ITaskItem[] AnalyzerConfigs { get; set; } = [];
     /// <summary>Additional files as staged for Csc.</summary>
     public ITaskItem[] AdditionalFiles { get; set; } = [];
+    /// <summary>Private catalogue files explicitly contributed by the provider package.</summary>
+    public ITaskItem[] ProviderCatalogs { get; set; } = [];
     /// <summary>Original owned schema inputs captured before editorconfig generation.</summary>
     public ITaskItem[] OriginalSchemas { get; set; } = [];
     /// <summary>SDK source roots with computed document maps.</summary>
@@ -82,7 +84,7 @@ public sealed class PrepareCompilerRequest : Microsoft.Build.Utilities.Task
         var sourceInputs = Sources.Select(item => new SourceInput(files.Item(item), encoding, RequestFiles.Metadata(item))).ToImmutableArray();
         if (sourceInputs.GroupBy(s => s.File.LogicalPath, StringComparer.Ordinal).Any(g => g.Count() > 1))
             throw new InvalidDataException("Duplicate logical source path.");
-        var additional = AdditionalFiles.Select(item => new AdditionalFileInput(files.Item(item), RequestFiles.Metadata(item))).ToImmutableArray();
+        var additional = ProviderCatalogInputs.Capture(files, AdditionalFiles, ProviderCatalogs);
         var schemas = OriginalSchemas.Select(item =>
         {
             var metadata = RequestFiles.Metadata(item);

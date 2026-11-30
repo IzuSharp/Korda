@@ -34,6 +34,12 @@ def fixture(directory, host, task):
     items = ET.SubElement(project, "ItemGroup")
     ET.SubElement(items, "ProjectReference", Include=str(SRC / "Contracts/Korda.Orm.Contracts.csproj"))
     ET.SubElement(items, "AdditionalFiles", Include="Notes.txt", Role="extra")
+    catalog = directory / "Sqlite.json"
+    catalog.write_text("provider catalogue")
+    for _ in range(2):  # Two imports can carry the same privately declared asset.
+        ET.SubElement(items, "KordaOrmProviderCatalog", Include=str(catalog),
+                      KordaOrmProviderFamily="Sqlite", KordaOrmCohort="0.4.0",
+                      KordaOrmCatalogSha256=hashlib.sha256(catalog.read_bytes()).hexdigest())
     ET.SubElement(items, "Compile", Update="Value.cs", Link="Sources/linked.cs")
     ET.SubElement(project, "Import", Project=str(SRC / "Precompile.Build/Inputs/Korda.Orm.Request.targets"))
     ET.SubElement(project, "Target", Name="CaptureForTest", BeforeTargets="CoreCompile",
@@ -56,7 +62,10 @@ def main():
         (private / "catalog").mkdir(exist_ok=True)
         source_hash = hashlib.sha256((SRC / "Language/Catalog/catalog.json").read_bytes()).hexdigest()
         (private / "catalog/catalog.json").write_text(json.dumps({"SourceCatalogHash": source_hash}))
-        fixture(app, private / "Korda.Orm.Compiler.dll", task)
+        # A loaded task remains in an MSBuild node. Mimic an immutable package path.
+        private_task = directory / task.name
+        shutil.copyfile(task, private_task)
+        fixture(app, private / "Korda.Orm.Compiler.dll", private_task)
 
         def build(expected=0):
             invocation = uuid.uuid4().hex
@@ -76,7 +85,10 @@ def main():
         assert first["cSharp"]["diagnosticOptions"]["CS0414"] == "Suppress"
         assert first["cSharp"]["diagnosticOptions"]["GeneralDiagnosticOption"] == "Error"
         assert first["cSharp"]["unsafe"] and first["cSharp"]["nullable"] == "enable"
-        assert first["generators"]["additionalFiles"][0]["metadata"]["Role"] == "extra"
+        notes, catalog = first["generators"]["additionalFiles"]
+        assert notes["metadata"]["Role"] == "extra"
+        assert catalog["metadata"]["KordaOrmProviderFamily"] == "Sqlite"
+        assert catalog["metadata"]["KordaOrmCatalogSha256"] == catalog["file"]["sha256"]
         assert first["sources"][0]["file"]["logicalPath"] == "Sources/linked.cs"
         assert "NET11_0" in first["cSharp"]["defines"] and first["generators"]["analyzerConfigs"]
         implementation, = first["implementations"]
@@ -86,6 +98,11 @@ def main():
         assert first["output"]["inputHash"] == build()["output"]["inputHash"]
         (app / "Notes.txt").write_text("v2")
         assert build()["output"]["inputHash"] != first["output"]["inputHash"]
+        asset = app / "Sqlite.json"
+        data = asset.read_bytes()
+        asset.write_bytes(data + b"corrupt")
+        build(expected=1)
+        asset.write_bytes(data)
         # It is still a valid reference assembly with an identical declaring identity.
         shutil.copyfile(reference["file"]["fullPath"], private / "Korda.Orm.Contracts.dll")
         build(expected=1)
