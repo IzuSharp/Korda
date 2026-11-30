@@ -22,23 +22,35 @@ public static class NestedJsonCells
 
     /// <summary>Reads a checked 32-bit integer with its declared conversion diagnostic.</summary>
     public static int Int32(ref Utf8JsonReader r, NestedReadContext c, string? conversion = null)
+        => Int32(ref r, c, conversion, null);
+
+    /// <summary>Reads the value and identifies its logical cell on conversion failure.</summary>
+    public static int Int32(ref Utf8JsonReader r, NestedReadContext c, string? conversion, string? member)
     {
         if (r.TokenType != JsonTokenType.Number) throw NestedDiagnostics.Payload(c);
-        return r.TryGetInt32(out int v) ? v : throw Conversion(c, conversion);
+        return r.TryGetInt32(out int v) ? v : throw Conversion(c, conversion, member);
     }
 
     /// <summary>Reads a checked 16-bit integer with its declared conversion diagnostic.</summary>
     public static short Int16(ref Utf8JsonReader r, NestedReadContext c, string? conversion = null)
+        => Int16(ref r, c, conversion, null);
+
+    /// <summary>Reads the value and identifies its logical cell on conversion failure.</summary>
+    public static short Int16(ref Utf8JsonReader r, NestedReadContext c, string? conversion, string? member)
     {
         if (r.TokenType != JsonTokenType.Number) throw NestedDiagnostics.Payload(c);
-        return r.TryGetInt16(out short v) ? v : throw Conversion(c, conversion);
+        return r.TryGetInt16(out short v) ? v : throw Conversion(c, conversion, member);
     }
 
     /// <summary>Reads a finite double with its declared conversion diagnostic.</summary>
     public static double Double(ref Utf8JsonReader r, NestedReadContext c, string? conversion = null)
+        => Double(ref r, c, conversion, null);
+
+    /// <summary>Reads the value and identifies its logical cell on conversion failure.</summary>
+    public static double Double(ref Utf8JsonReader r, NestedReadContext c, string? conversion, string? member)
     {
         if (r.TokenType != JsonTokenType.Number) throw NestedDiagnostics.Payload(c);
-        return r.TryGetDouble(out var v) && double.IsFinite(v) ? v : throw Conversion(c, conversion);
+        return r.TryGetDouble(out var v) && double.IsFinite(v) ? v : throw Conversion(c, conversion, member);
     }
 
     /// <summary>Reads a finite single-precision number.</summary>
@@ -50,6 +62,10 @@ public static class NestedJsonCells
 
     /// <summary>Reads exact invariant fixed-point text and rejects rounded or out-of-facet values.</summary>
     public static decimal Decimal(ref Utf8JsonReader r, NestedReadContext c, TypeFacets facets, string? conversion = null)
+        => Decimal(ref r, c, facets, conversion, null);
+
+    /// <summary>Reads the value and identifies its logical cell on conversion failure.</summary>
+    public static decimal Decimal(ref Utf8JsonReader r, NestedReadContext c, TypeFacets facets, string? conversion, string? member)
     {
         var raw = Text(ref r, c);
         ReadOnlySpan<char> digits = raw;
@@ -61,7 +77,7 @@ public static class NestedJsonCells
             facets.Precision is { } precision && (integer.Length > precision - (facets.Scale ?? 0) || fraction.Length > (facets.Scale ?? 0)) ||
             !decimal.TryParse(raw, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
                 CultureInfo.InvariantCulture, out var value))
-            throw Conversion(c, conversion);
+            throw Conversion(c, conversion, member);
 
         Span<char> canonical = stackalloc char[32];
         decimal.Abs(value).TryFormat(canonical, out int length, "0.############################", CultureInfo.InvariantCulture);
@@ -69,7 +85,7 @@ public static class NestedJsonCells
         int separator = expected.IndexOf('.');
         var whole = (separator < 0 ? expected : expected[..separator]).TrimStart('0');
         ReadOnlySpan<char> frac = separator < 0 ? default : expected[(separator + 1)..];
-        if (!integer.SequenceEqual(whole) || !fraction.SequenceEqual(frac)) throw Conversion(c, conversion);
+        if (!integer.SequenceEqual(whole) || !fraction.SequenceEqual(frac)) throw Conversion(c, conversion, member);
         return value;
     }
 
@@ -164,7 +180,10 @@ public static class NestedJsonCells
         0 => false, 1 => true, _ => throw NestedDiagnostics.Presence(path)
     };
 
-    private static KordaOrmException Conversion(NestedReadContext c, string? conversion) =>
-        conversion is null ? NestedDiagnostics.Payload(c) : new("KORM-TYPE-005", "Nested.Convert",
-            $"Conversion '{conversion}' at '{c.Path}' is outside the target range.") {ExpressionPath = c.Path};
+    private static KordaOrmException Conversion(NestedReadContext context, string? conversion, string? member)
+    {
+        var cell = member == null ? context : context with { Path = context.Path + "." + member };
+        return conversion == null ? NestedDiagnostics.Payload(cell) : new("KORM-TYPE-005", "Nested.Convert",
+            $"Conversion '{conversion}' at '{cell.Path}' is outside the target range.") { ExpressionPath = cell.Path };
+    }
 }
