@@ -51,7 +51,7 @@ internal static class NestedRowFactoryWriter
                 throw ShapeError();
             }
             private static Func<DbDataReader, T>? Leaf<T>(Binding state, int ordinal, SqlTypeDescriptor logical,
-                string? conversion, bool nullable, bool bind, string path)
+                string? conversion, bool nullable, bool bind)
             {
                 var column = state.Shape.Columns[ordinal];
                 if (conversion != null && column.ConversionId != null && column.ConversionId != conversion) throw ShapeError();
@@ -65,14 +65,7 @@ internal static class NestedRowFactoryWriter
                     return null;
                 }
                 var read = state.Services.BindReader<T>(logical, id);
-                return reader => {
-                    if (reader.IsDBNull(ordinal))
-                    {
-                        if (nullable) return default!;
-                        throw new KordaOrmException("KORM-MAP-003", "Mapping", $"Required value at '{path}' is SQL NULL.") { ExpressionPath = path };
-                    }
-                    return read(reader, ordinal);
-                };
+                return reader => read(reader, ordinal);
             }
             private static KordaOrmException Payload(NestedReadContext ctx) => new("KORM-NESTED-003", "Nested.Decode",
                 $"Nested payload at '{ctx.Path}' does not match shape '{ctx.Shape.Id}'.") { ExpressionPath = ctx.Path };
@@ -101,15 +94,31 @@ internal static class NestedRowFactoryWriter
                 if (m.Nested == null)
                 {
                     Line($"        if (m{i}.Width != 1) throw ShapeError();");
-                    Line($"        var read{i} = Leaf<{m.TypeName}>(state, start + m{i}.FirstOrdinal, m{i}.LogicalType, {ConvertId(m)}, {Bool(m.Nullable)}, bind, {path});");
+                    Line($"        var read{i} = Leaf<{m.TypeName}>(state, start + m{i}.FirstOrdinal, m{i}.LogicalType, {ConvertId(m)}, {Bool(m.Nullable)}, bind);");
                 }
                 else
                     Line($"        var read{i} = {children[i]}(state, m{i}, start + m{i}.FirstOrdinal, bind, {path});");
             }
             Line("        if (!bind) return null;");
+            Line("        var order = new int[members.Length];");
+            Line("        for (int i = 0; i < order.Length; i++) order[i] = members[i].Name switch");
+            Line("        {");
+            for (int i = 0; i < row.Members.Length; i++)
+                Line($"            {Q(row.Members[i].Alias)} => {i},");
+            Line("            _ => throw ShapeError()");
+            Line("        };");
             Line("        return reader =>");
             Line("        {");
-            for (int i = 0; i < row.Members.Length; i++) Line($"            var value{i} = read{i}!(reader);");
+            for (int i = 0; i < row.Members.Length; i++)
+                Line($"            {row.Members[i].TypeName} value{i} = default!;");
+            Line("            foreach (int memberIndex in order)");
+            Line("            {");
+            Line("                switch (memberIndex)");
+            Line("                {");
+            for (int i = 0; i < row.Members.Length; i++)
+                Line($"                    case {i}: value{i} = read{i}!(reader); break;");
+            Line("                }");
+            Line("            }");
             Line("            return " + Construct(row, i => "value" + i) + ";");
             Line("        };");
             Line("    }");
@@ -131,15 +140,16 @@ internal static class NestedRowFactoryWriter
             if (collection)
             {
                 Line("        if (member.Width != 1 || state.Shape.Columns[start].ConversionId != \"nested.payload.utf8\") throw ShapeError();");
-                Line($"        Validate{jsonReader}(shape);");
+                Line($"        Validate{jsonReader}(shape, state.Services);");
                 Line("        var wire = state.Shape.Columns[start].Type with { Nullability = SqlNullability.NonNull };");
-                Line("        var bytes = Leaf<ReadOnlyMemory<byte>>(state, start, wire, \"nested.payload.utf8\", false, bind, path);");
+                Line("        var bytes = Leaf<ReadOnlyMemory<byte>>(state, start, wire, \"nested.payload.utf8\", false, bind);");
                 Line("        if (!bind) return null;");
                 Line($"        return reader => {{ var data = bytes!(reader); return NestedJsonDecoder.ReadCollection<{element}>(data, new(data, shape, path, shape.Budget.MaxDepth), {jsonReader}); }};");
             }
             else
             {
                 Line($"        if (shape.RowColumns.Length != member.Width || (shape.Presence == NestedPresencePolicy.Required) == {Bool(optional)}) throw ShapeError();");
+                Line("        if (shape.RowMembers.IsEmpty || (long)shape.RowMembers[^1].FirstOrdinal + shape.RowMembers[^1].Width != member.Width) throw ShapeError();");
                 Line("        for (int i = 0; i < member.Width; i++)");
                 Line("        {");
                 Line("            var physical = state.Shape.Columns[start + i];");
@@ -149,14 +159,14 @@ internal static class NestedRowFactoryWriter
                 {
                     Line("        var discriminator = state.Shape.Columns[start].Type with { Nullability = SqlNullability.NonNull };");
                     Line("        if (discriminator.Id.Value != \"int64\") throw ShapeError();");
-                    Line("        var present = Leaf<long>(state, start, discriminator, null, false, bind, path);");
+                    Line("        var present = Leaf<long>(state, start, discriminator, null, false, bind);");
                 }
                 if (rowReader != null)
                     Line($"        var child = {rowReader}(state, shape.RowMembers, start, bind, path);");
                 else
                 {
                     Line("        if (shape.RowMembers is not [{Kind:ResultMemberKind.Scalar, Width:1} scalar]) throw ShapeError();");
-                    Line($"        var child = Leaf<{element}>(state, start + scalar.FirstOrdinal, scalar.LogicalType, null, {Bool(IsNullable(element))}, bind, path);");
+                    Line($"        var child = Leaf<{element}>(state, start + scalar.FirstOrdinal, scalar.LogicalType, null, {Bool(IsNullable(element))}, bind);");
                 }
                 Line("        if (!bind) return null;");
                 Line(optional ? $"        return reader => NestedJsonCells.Presence(reader.IsDBNull(start) ? null : present!(reader), path) ? NestedRow<{element}>.Some(child!(reader)) : NestedRow<{element}>.None;" : "        return child;");
@@ -184,7 +194,7 @@ internal static class NestedRowFactoryWriter
             for (int i = 0; i < count; i++)
                 if (members?[i].Nested is { } child) children[i] = EmitJsonRow(child);
 
-            Line($"    private static void Validate{name}(NestedShapeDescriptor shape)");
+            Line($"    private static void Validate{name}(NestedShapeDescriptor shape, ProviderServices services)");
             Line("    {");
             Line($"        if (shape.JsonMembers.Length != {count} || shape.MappingId != {Q(plan.ElementIdentity)}) throw ShapeError();");
             if (row != null) Line($"        var seen = new bool[{count}];");
@@ -207,7 +217,7 @@ internal static class NestedRowFactoryWriter
                 if (member?.Nested != null)
                 {
                     Line("                if (cell.Nested == null || cell.ConversionId != null) throw ShapeError();");
-                    Line($"                Validate{children[i]}(cell.Nested);");
+                    Line($"                Validate{children[i]}(cell.Nested, services);");
                 }
                 else
                 {
@@ -216,7 +226,9 @@ internal static class NestedRowFactoryWriter
                     var (ids, conversions, _) = JsonType(type);
                     string id = conversion == null ? "cell.ConversionId" : Q(conversion);
                     Line($"                if (!(cell.LogicalType.Id.Value is {ids}) || !({id} is {conversions}))");
-                    Line("                    throw new KordaOrmException(\"KORM-NESTED-006\", \"Nested.Cell\", $\"Unsupported nested cell '{cell.Name}'.\");");
+                    Line("                    throw new KordaOrmException(\"KORM-NESTED-006\", \"Nested.Cell\",");
+                    Line("                        $\"Nested cell '{cell.LogicalType.Id.Value}' has no lossless encoding for '{services.Profile.Family}'.\")");
+                    Line("                        { Profile = services.Profile, ExpressionPath = cell.Name };");
                 }
                 if (member != null) Line("                break;");
             }

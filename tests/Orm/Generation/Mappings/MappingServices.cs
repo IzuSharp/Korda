@@ -7,6 +7,7 @@ using Korda.Orm.Execution;
 
 internal sealed class MappingServices : ProviderServices
 {
+    internal List<int> ReadOrdinals { get; } = [];
     internal List<string?> BindIds { get; } = [];
 
     public override void ValidateResult(ResultColumn column, RowMember member)
@@ -18,7 +19,14 @@ internal sealed class MappingServices : ProviderServices
     public override Func<DbDataReader, int, T> BindReader<T>(SqlTypeDescriptor sourceType, string? conversionId = null)
     {
         BindIds.Add(conversionId);
-        return Reader<T>();
+        var read = Reader<T>();
+        return (reader, ordinal) =>
+        {
+            ReadOrdinals.Add(ordinal);
+            if (!reader.IsDBNull(ordinal)) return read(reader, ordinal);
+            if (sourceType.Nullability == SqlNullability.Nullable) return default!;
+            throw new KordaOrmException("KORM-MAP-003", "Read", "A required fixture column was SQL NULL.");
+        };
     }
 
     public override Func<DbDataReader, int, T> BindRawReader<T>(DbDataReader reader, int ordinal, RowMember member)

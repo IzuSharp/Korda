@@ -3,6 +3,7 @@ using Korda.Orm;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
 GeneratedReadChecks.Run();
+CollectionSourceChecks.Run();
 var parent = Table.Define(Sql.Name("parent"));
 var child = Table.Define(Sql.Name("child"), [new(["seq"], true, true)]);
 var parentId = parent.Column("id", SqlTypes.Int32);

@@ -65,6 +65,8 @@ internal static class GeneratedReadChecks
             command.ExecuteNonQuery();
             var queryCommand = DapperAotExtensions.Command(connection, template.Sql, CommandType.Text, -1, CommandFactory.Simple);
             rows = queryCommand.QueryBuffered(default, factory);
+            if (!services.ReadOrdinals.SequenceEqual([0,1,2,3,0,1,3]))
+                throw new Exception("Physical values must be read once in order, skipping an absent child.");
             var groupCommand = DapperAotExtensions.Command(connection, group.Sql, CommandType.Text, -1, CommandFactory.Simple);
             values = groupCommand.QuerySingle(default, documentFactory).Values;
 
