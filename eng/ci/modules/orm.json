@@ -272,7 +272,7 @@
   },
   "orm-schema-offline-tests": {
     "checks": ["orm.schema.offline"],
-    "tests": ["tests/Orm/SchemaTool/offline.py"],
+    "tests": ["tests/Orm/SchemaTool/offline.py", "tests/Orm/SchemaTool/LifecycleFixture/"],
     "depends": ["orm-schema-tool-cli"]
   },
   "orm-schema-live-tests": {
