@@ -41,6 +41,11 @@ def inspect(root, binding_path=BINDINGS):
         registered[key] = row
         doc_ids.add(doc)
     operations = defaultdict(set)
+    core_names = set()
+    dialect_names = set()
+    qom_names = set()
+    renderer_names = set()
+    no_type = Counter()
     families = []
     unfinished = Counter()
     for entry in source["Files"]:
@@ -52,8 +57,34 @@ def inspect(root, binding_path=BINDINGS):
         for operation in data["Operations"]:
             for method in operation["CSharpMethods"]:
                 operations[source_catalog.public_method_key(method)].add(operation["OperationId"])
+        for signature in data["Signatures"]:
+            owner = signature["DeclaringType"]
+            method = signature["Id"][len(owner) + 1:].rsplit(".", 1)[0]
+            if owner == "org.jooq.impl.DSL":
+                core_names.add(method)
+            elif owner.startswith("org.jooq.util."):
+                dialect_names.add((owner, method))
+        for symbol in data["SourceEntries"]:
+            filename = Path(symbol["File"])
+            if symbol["Kind"] == "qom":
+                qom_names.add(symbol["Symbol"].rsplit(".", 1)[-1])
+            elif symbol["Kind"] == "renderer-candidate":
+                renderer_names.add(filename.stem)
+            elif symbol["Kind"] == "no-type-file":
+                no_type[filename.parent.name] += 1
         families.append({"FamilyId": path.stem, "Signatures": [
             {key: row[key] for key in ("Id", "OperationId", "Disposition")} for row in data["Signatures"]]})
+    denominator = {
+        "CoreMethodNames": len(core_names),
+        "DialectOwnerNames": len(dialect_names),
+        "DialectOnlyNames": len({method for _, method in dialect_names} - core_names),
+        "QomInterfaces": len(qom_names),
+        "ExtraRendererFiles": len(renderer_names - qom_names),
+        "PublicNoTypeFiles": no_type["jooq"],
+        "ImplementationNoTypeFiles": no_type["impl"],
+    }
+    if tuple(denominator.values()) != (552, 41, 20, 433, 173, 74, 124):
+        raise ValueError(f"Unexpected jOOQ declaration, renderer or no-type denominator: {denominator}")
     for key, row in registered.items():
         if row["Assembly"].startswith("Korda.Orm.Execution,"):
             # Terminals belong to the C07 ABI. Resolve them against the real execution reference in the host test.
@@ -62,6 +93,7 @@ def inspect(root, binding_path=BINDINGS):
             raise ValueError(f"ORMPC026 wrong method or operation {row['DocumentationId']}")
     missing = operations.keys() - registered.keys()
     return source, source_hash, {"FormatVersion": 1, "Families": families}, {
+        "PinnedSurface": denominator,
         "PublicSqlSignatures": len(operations),
         "BoundSqlSignatures": len(operations) - len(missing),
         "MissingBindings": len(missing),
