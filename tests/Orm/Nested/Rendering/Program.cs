@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using Korda.Orm;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
+NestedLoweringCarrierChecks.Run();
 GeneratedReadChecks.Run();
 CollectionSourceChecks.Run();
 WideReadChecks.Run();
