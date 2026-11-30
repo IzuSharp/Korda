@@ -159,9 +159,7 @@ internal static class RowPlanBuilder
                 type.ToDisplayString(NullableName), PortableTypeIdentity.FromSymbol(type), type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), child, positional) };
         }
         var typeName = row.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
-        var metadataName = PortableTypeIdentity.MetadataName(row);
-        if (row.IsGenericType)
-            metadataName += "[" + string.Join(",", row.TypeArguments.Select(PortableTypeIdentity.FromSymbol)) + "]";
+        var metadataName = PortableTypeIdentity.ClosedMetadataName(row);
         return new(new(typeName, metadataName, PortableTypeIdentity.FromSymbol(row), plans.ToImmutable(), valid[0].Plan!), null);
     }
 

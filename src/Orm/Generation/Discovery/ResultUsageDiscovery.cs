@@ -8,6 +8,7 @@ using Korda.Orm.Generation.Compatibility;
 using Korda.Orm.Generation.Diagnostics;
 using Korda.Orm.Generation.Model;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -45,9 +46,8 @@ internal static class ResultUsageDiscovery
             return [];
         }
         if (model.GetOperation(context.Node, cancellation) is not IInvocationOperation invocation) return [];
-        return ResultTypes(invocation).OfType<INamedTypeSymbol>()
-            .Where(result => PortableTypeIdentity.Closed(result) && !IsScalar(result))
-            .Select(result => Demand(result, model.Compilation, invocation.Syntax.GetLocation(), true)).ToImmutableArray();
+        return ResultTypes(invocation).Select(type => TerminalMappingAnalyzer.Analyze(type, model.Compilation, invocation.Syntax.GetLocation()))
+            .Where(demand => demand is not null).Select(demand => demand!).ToImmutableArray();
     }
 
     internal static ImmutableArray<ITypeSymbol> ResultTypes(IInvocationOperation invocation)
@@ -110,6 +110,15 @@ internal static class ResultUsageDiscovery
 
     internal static ResultDemand Demand(INamedTypeSymbol row, Compilation compilation, Location location, bool terminal)
     {
+        if (PortableTypeIdentity.Closed(row) && location.SourceTree is { } tree)
+        {
+            var syntax = SyntaxFactory.ParseTypeName(row.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat));
+            var rebound = compilation.GetSemanticModel(tree).GetSpeculativeTypeInfo(location.SourceSpan.Start, syntax,
+                SpeculativeBindingOption.BindAsTypeOrNamespace).Type;
+            if (!SymbolEqualityComparer.Default.Equals(row, rebound))
+                return new(null, null, Diagnostic.Create(OrmGeneratorDiagnostics.UnsupportedType, location,
+                    "The generated mapping cannot name the result type unambiguously: " + row), PortableTypeIdentity.FromSymbol(row));
+        }
         if (IsBuiltInRow(row) && PortableTypeIdentity.Closed(row))
         {
             var members = ImmutableArray.CreateBuilder<MemberPlan>();
@@ -143,10 +152,13 @@ internal static class ResultUsageDiscovery
     {
         if (type.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T && type.TypeArguments[0] is INamedTypeSymbol value)
             return IsScalar(value);
-        return type.SpecialType is SpecialType.System_Boolean or SpecialType.System_Int16 or SpecialType.System_Int32
+        return type.SpecialType is SpecialType.System_Boolean or SpecialType.System_SByte or SpecialType.System_Byte
+            or SpecialType.System_Int16 or SpecialType.System_UInt16 or SpecialType.System_Int32 or SpecialType.System_UInt32
             or SpecialType.System_Int64 or SpecialType.System_UInt64 or SpecialType.System_Single or SpecialType.System_Double
             or SpecialType.System_Decimal or SpecialType.System_String or SpecialType.System_DateTime
             || type.ToDisplayString() is "System.Guid" or "System.DateOnly" or "System.TimeOnly" or "System.DateTimeOffset"
-            || (type.Name == "DynamicRecord" && type.ContainingAssembly.Name == "Korda.Orm.Contracts");
+            || (type.ToDisplayString() == "System.Numerics.BigInteger" && type.ContainingAssembly.Name == "System.Runtime.Numerics")
+            || (type.Name is "DynamicRecord" or "SqlTupleId" && type.ContainingType is null &&
+                type.ContainingNamespace.ToDisplayString() == "Korda.Orm" && type.ContainingAssembly.Name == "Korda.Orm.Contracts");
     }
 }

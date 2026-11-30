@@ -13,7 +13,10 @@ internal static class OrmGeneratorDiagnostics
     internal static readonly DiagnosticDescriptor InvalidSchema = Rule("ORMGEN007", "Invalid schema input");
     internal static readonly DiagnosticDescriptor MissingExecution = Rule("ORMGEN008", "Schema mappings require Execution");
     internal static readonly DiagnosticDescriptor DuplicateSchema = Rule("ORMGEN009", "Duplicate schema ownership");
+    internal static readonly DiagnosticDescriptor RuntimeType = Rule("ORMGEN010", "Runtime-only row selection");
     internal static readonly DiagnosticDescriptor InvalidMarker = Rule("ORMGEN011", "Invalid compiled mapping registration");
+
+    internal static readonly DiagnosticDescriptor RawShape = Rule("ORMGEN012", "Unsupported Raw parameter shape");
 
     private static DiagnosticDescriptor Rule(string id, string title)
         => new(id, title, "{0}", "Korda.Orm", DiagnosticSeverity.Error, true);

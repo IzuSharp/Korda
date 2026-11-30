@@ -15,6 +15,11 @@ def run(*args, **kwargs):
 
 
 def main():
+    # A future Raw partial must not become a compile-time dependency of normal mapping.
+    with tempfile.TemporaryDirectory(prefix="orm-normal-generator-") as artifacts:
+        run("dotnet", "run", "--project", HERE / "Discovery/Discovery.csproj", "-c", "Release",
+            "--artifacts-path", artifacts, f"-p:CustomAfterMicrosoftCommonTargets={HERE / 'Discovery/NormalSources.targets'}",
+            check=True)
     build = ["dotnet", "build", PROJECT, "-c", "Release"]
     run(*build, check=True)
     generated, = PROJECT.parent.glob("obj/Release/net11.0/generated/**/KordaOrm.Registration.g.cs")

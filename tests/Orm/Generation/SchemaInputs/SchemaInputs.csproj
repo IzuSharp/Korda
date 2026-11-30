@@ -6,10 +6,14 @@
     <CompilerGeneratedFilesOutputPath Condition="'$(FixtureGeneratedPath)' != ''">$(FixtureGeneratedPath)</CompilerGeneratedFilesOutputPath>
     <NuGetLockFilePath Condition="'$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != ''">$(MSBuildProjectDirectory)/packages.$(RuntimeIdentifier).aot.lock.json</NuGetLockFilePath>
     <DefineConstants>$(DefineConstants);$(SchemaCase)</DefineConstants>
+    <DefineConstants Condition="'$(FixtureCoreOnly)' == 'true'">$(DefineConstants);CORE_ONLY</DefineConstants>
+    <NuGetLockFilePath Condition="'$(FixtureCoreOnly)' == 'true'">$(MSBuildProjectDirectory)/packages.core.lock.json</NuGetLockFilePath>
     <AssemblyName Condition="'$(SchemaTarget)' != ''">$(SchemaTarget)</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../../../src/Orm/Execution/Korda.Orm.Execution.csproj" />
+    <ProjectReference Include="../../../../src/Orm/Execution/Korda.Orm.Execution.csproj" Condition="'$(FixtureCoreOnly)' != 'true'" />
+    <ProjectReference Include="../../../../src/Orm/Schema/Korda.Orm.SchemaModel.csproj" Condition="'$(FixtureCoreOnly)' == 'true'" />
+    <Compile Include="$(FixturePhysical)/**/*.g.cs" Condition="'$(FixturePhysical)' != ''" />
     <ProjectReference Include="../../../../src/Orm/Generation/Korda.Orm.Generators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <AdditionalFiles Include="$(FixtureSchema)" KordaOrmGeneration="$(FixtureMode)" />
     <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="KordaOrmGeneration" />
