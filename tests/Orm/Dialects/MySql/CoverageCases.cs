@@ -48,7 +48,13 @@ internal static class CoverageCases
         var named = Sql.Window().OrderBy(id.Asc()).RowsBetween(WindowBound.Preceding(1), WindowBound.CurrentRow).As("w");
         var window = SqlRenderer.Render(Sql.Select(Sql.Count().Over("w").As("n")).From(users).Window(named).OrderBy(id.Asc()), profile);
         Save("window", window.Sql);
-        Save("lock", SqlRenderer.Render(Sql.Select(id).From(users).OrderBy(id.Asc()).ForUpdate().NoWait(), profile).Sql);
+        var lockRows = Sql.Select(id).From(users).OrderBy(id.Asc()).ForUpdate();
+        var noWait = SqlRenderer.Render(lockRows.NoWait(), profile);
+        var skip = SqlRenderer.Render(lockRows.SkipLocked(), profile);
+        Check(noWait.Sql == "SELECT `users`.`id` AS `id` FROM `users` ORDER BY `users`.`id` ASC FOR UPDATE NOWAIT", noWait.Sql);
+        Check(skip.Sql == "SELECT `users`.`id` AS `id` FROM `users` ORDER BY `users`.`id` ASC FOR UPDATE SKIP LOCKED", skip.Sql);
+        Save("lock", noWait.Sql);
+        Save("skip-locked", skip.Sql);
 
         var name = Sql.Name("mysql_pc05");
         Save("create", SqlRenderer.Render(Sql.CreateTable(name).Column("id", SqlTypes.Int64).PrimaryKey(Sql.Name("id")).ToCommand(), profile).Sql);
