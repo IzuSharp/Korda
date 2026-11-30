@@ -100,6 +100,17 @@ try
     Check(snapshot.Types.Single(t => t.Id == byName["json_value"].TypeId).Binding?.ClrTypeName == "Korda.Orm.JsonText" &&
         snapshot.Types.Single(t => t.Id == byName["plain_text"].TypeId).Binding?.ClrTypeName == "System.String","JSON versus ordinary text");
     Check(snapshot.Types.Single(t => t.Id == byName["mood"].TypeId).EnumLabels.SequenceEqual(new[]{"sad","ok","happy"}),"enum label order");
+    var choicesType = snapshot.Types.Single(t => t.Id == byName["choices"].TypeId);
+    Check(choicesType.StoreName.Name.StartsWith("set(",StringComparison.OrdinalIgnoreCase) &&
+        choicesType.Id != byName["mood"].TypeId && choicesType.EnumLabels.SequenceEqual(new[]{"sad","ok","happy"}),"distinct SET physical type");
+    var moodCodec = new SchemaTypeBinding("System.String","Korda.Orm.SqlTypes.NullableText","fixture.mysql.mood");
+    var setCodec = moodCodec with { CodecId = "fixture.mysql.choices" };
+    var strict = await reader.ReadAsync(db,catalogOptions with {
+        UnresolvedTypes = UnresolvedTypePolicy.Error,
+        Overrides = [new(byName["mood"].Id, TypeBinding:moodCodec), new(choicesType.Id, TypeBinding:setCodec)]
+    });
+    Check(SchemaBindingResolver.Resolve(strict,byName["mood"].Id) == moodCodec &&
+        SchemaBindingResolver.Resolve(strict,byName["choices"].Id) == setCodec,"explicit enum and set bindings");
     cmd.CommandText = "SELECT a FROM korda_driver_parent WHERE SLEEP(10)=0 ORDER BY a";
     using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(250));
     var watch = System.Diagnostics.Stopwatch.StartNew();

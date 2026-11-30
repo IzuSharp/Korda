@@ -16,6 +16,7 @@ CREATE TABLE korda_driver_values (
   doubled INT GENERATED ALWAYS AS (a*2) STORED,
   hidden_sum INT GENERATED ALWAYS AS (a+b) VIRTUAL INVISIBLE,
   mood ENUM('sad','ok','happy'),
+  choices SET('sad','ok','happy'),
   plain_text LONGTEXT,
   CONSTRAINT fk_korda_driver FOREIGN KEY(a,b) REFERENCES korda_driver_parent(a,b)
 )
