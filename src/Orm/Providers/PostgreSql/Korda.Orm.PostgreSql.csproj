@@ -10,5 +10,6 @@
     <ProjectReference Include="../../AdvancedTypes/Korda.Orm.AdvancedTypes.csproj" />
     <ProjectReference Include="../../Dialects/PostgreSql/Korda.Orm.Dialects.PostgreSql.csproj" />
     <PackageReference Include="Npgsql" Version="[11.0.0]" />
+    <EmbeddedResource Include="Metadata/Catalog.sql" LogicalName="Korda.Orm.PostgreSql.Catalog.sql" />
   </ItemGroup>
 </Project>
