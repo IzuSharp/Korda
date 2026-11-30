@@ -18,6 +18,10 @@ RawParameterBindings.RegisterGenerated<int>(hash, Witness, Binder);
 RawParameterBindings.RegisterGenerated<int>(hash, Witness, Binder);
 Check("KORM-RAW-003", () => RawParameterBindings.RegisterGenerated<int>(new string('b',64), Witness, Binder));
 
+#if INVALID_BAG
+RawParameters.Empty.With("id", SqlTypes.Int32, "wrong CLR type");
+#endif
+
 static int Witness() => throw new Exception("Registration invoked a witness.");
 static RawParameters Binder(int value) => throw new Exception("Registration invoked a binder.");
 static void Check(string code, Action act)

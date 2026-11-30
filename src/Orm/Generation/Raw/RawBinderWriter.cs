@@ -7,10 +7,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using Korda.Orm.Generation.Compatibility;
-using Korda.Orm.Generation.Diagnostics;
 using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.CodeAnalysis.Text;
 
 namespace Korda.Orm.Generation.Raw;
 
@@ -31,6 +28,11 @@ internal static class RawBinderWriter
             var bytes = Encoding.UTF8.GetBytes(s);
             Count(bytes.Length);
             Write(bytes, 0, bytes.Length);
+        }
+        internal void Optional(string? value)
+        {
+            WriteByte(value == null ? (byte)0 : (byte)1);
+            if (value != null) Field(value);
         }
         internal string Hash()
         {
@@ -66,8 +68,20 @@ internal static class RawBinderWriter
             var m = members[i];
             data.Field(m.Owner.Length == 0 ? shape : m.Owner); data.Field(m.Name);
             if (m.Owner.Length == 0) data.Count(i);
-            data.Field(m.Alias); data.Field(m.ClrType); data.Field(m.Descriptor);
-            data.Field(m.Name); data.Count(0); data.Field("SqlTypes." + m.Descriptor);
+            data.Field(m.Alias);
+            bool nullable = m.Descriptor.StartsWith("Nullable", StringComparison.Ordinal);
+            var sqlId = (nullable ? m.Descriptor.Substring("Nullable".Length) : m.Descriptor).ToLowerInvariant();
+            data.Field(sqlId);
+            data.Field(m.ClrType);
+            data.Field(nullable ? "nullable" : "required");
+            data.Optional(null); // length
+            data.Optional(sqlId is "time" or "timestamp" or "timestamptz" ? "6" : null);
+            data.Optional(null); // scale
+            data.Optional(null); // element type
+            data.Optional(null); // domain
+            data.Field(m.Name);
+            data.Optional(null); // conversion ID
+            data.Field(sqlId == "binary" ? "binary-copy-v1" : "immutable-v1");
         }
         return data.Hash();
     }

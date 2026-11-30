@@ -198,6 +198,7 @@
   "orm-rawsql": {
     "sources": ["src/Orm/Execution/Raw/", "src/Orm/Execution/Raw/RawExecutionExtensions.cs", "src/Orm/Execution/Raw/RawParameters.cs", "src/Orm/Execution/Raw/RawParameterBuilder.cs", "src/Orm/Execution/Raw/RawParameterBindings.cs", "src/Orm/Execution/Raw/RawBindingAttributes.cs"],
     "tests": ["tests/Orm/RawSql/"],
+    "checks": ["orm.rawsql.contracts", "orm.rawsql.generator"],
     "depends": ["orm-execution-core", "orm-multiresult", "orm-types"]
   },
   "orm-generator": {
@@ -454,6 +455,7 @@
   },
   "orm-rawsql-generator-tests": {
     "tests": ["tests/Orm/RawSql/Generator/"],
+    "checks": ["orm.rawsql.generator"],
     "depends": ["orm-rawsql", "orm-generator"]
   },
   "orm-rawsql-emitter-consumers": {

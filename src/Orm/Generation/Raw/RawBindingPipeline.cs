@@ -53,10 +53,14 @@ internal static class RawBindingPipeline
 
         var members = ImmutableArray.CreateBuilder<CaptureMember>();
         var names = new HashSet<string>(StringComparer.Ordinal);
+        var overridden = new HashSet<ISymbol>(SymbolEqualityComparer.Default);
         for (var current = type; current != null && current.SpecialType != SpecialType.System_Object; current = current.BaseType)
         {
             foreach (var member in current.GetMembers().OfType<IPropertySymbol>())
             {
+                if (overridden.Contains(member) || !type.IsAnonymousType && member.IsImplicitlyDeclared) continue;
+                for (var parent = member.OverriddenProperty; parent != null; parent = parent.OverriddenProperty)
+                    overridden.Add(parent);
                 bool Attribute(AttributeData a, string name) => a.AttributeClass?.ContainingAssembly.Name == "Korda.Orm.Execution"
                     && a.AttributeClass.ToDisplayString() == "Korda.Orm.Execution." + name;
                 if (member.GetAttributes().Any(a => Attribute(a, "DbIgnoreAttribute"))) continue;

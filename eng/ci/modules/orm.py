@@ -70,7 +70,7 @@ def recipes():
     add("batch.contracts.native", NATIVE, py("Batch/check.py", "--mode", "native"))
     add("multiresult.contracts.native", NATIVE, py("MultipleResults/check.py", "--mode", "native"))
     for mode in ["contracts", "generator"]:
-        add("rawsql." + mode, NATIVE if mode == "contracts" else HOST, shell("RawSql/check.sh", "--mode", mode))
+        add("rawsql." + mode, HOST, shell("RawSql/check.sh", "--mode", mode))
     for suite in ["binding", "evaluation", "semantics", "coverage"]:
         add("precompile.frontend." + suite, HOST, py("Precompile/Frontend/verify.py", "--suite", suite))
     for suite in ["protocol", "schema-staging", "incremental", "failures", "native"]:
