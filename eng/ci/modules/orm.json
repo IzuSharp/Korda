@@ -183,6 +183,8 @@
     "sources": ["src/Orm/Generation/", "src/Orm/Generation/Raw/RowGenerator.Raw.cs"],
     "tests": ["tests/Orm/Generation/"],
     "depends": ["orm-schema", "orm-contracts", "orm-execution"],
+    "run": ["bash", "tests/Orm/Generation/check.sh"],
+    "resources": ["dotnet", "native"],
     "shared_inputs": ["Directory.Build.props", "global.json", "NuGet.Config"]
   },
   "orm-postgres-driver": {
