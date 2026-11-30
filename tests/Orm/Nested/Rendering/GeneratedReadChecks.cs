@@ -108,18 +108,24 @@ internal static class GeneratedReadChecks
             values = groupCommand.QuerySingle(default, documentFactory).Values;
 
             var aliases = template.Result.Columns.Select(column => column.Alias).ToArray();
-            void Invalid(string payload, string presence, string expected)
+            void Invalid(string payload, string presence, string expected, string? path = null)
             {
                 command.CommandText = $"SELECT {payload} AS {aliases[0]}, {presence} AS {aliases[1]}, NULL AS {aliases[2]}, 8 AS {aliases[3]}";
                 var corrupt = DapperAotExtensions.Command(connection, command.CommandText, CommandType.Text, -1, CommandFactory.Simple);
                 try { corrupt.QuerySingle(default, factory); }
-                catch (KordaOrmException error) when (error.Code == expected) { return; }
+                catch (KordaOrmException error) when (error.Code == expected)
+                {
+                    if (path != null && (error.ExpressionPath != path || !error.Message.Contains("cast.int32.checked", StringComparison.Ordinal)))
+                        throw new Exception($"Expected checked conversion at {path}; got {error.Message}", error);
+                    return;
+                }
                 throw new Exception("Expected " + expected);
             }
             Invalid("'[]'", "2", "KORM-NESTED-002");
             Invalid("'[]'", "NULL", "KORM-NESTED-002");
             Invalid("NULL", "0", "KORM-MAP-003");
-            Invalid("'[[2147483648]]'", "0", "KORM-TYPE-005");
+            var element = template.Result.Members.Single(member => member.Name == "Numbers").Nested!.JsonMembers.Single();
+            Invalid("'[[2147483648]]'", "0", "KORM-TYPE-005", "result.Numbers." + element.Name);
             Invalid("'[[1,2]]'", "0", "KORM-NESTED-003");
         }
         if (rows is not [{ Id: 1, Address.HasValue: true }, { Id: 2, Address.HasValue: false }] ||

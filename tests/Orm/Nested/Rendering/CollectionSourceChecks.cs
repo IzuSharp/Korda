@@ -8,13 +8,7 @@ using Microsoft.Data.Sqlite;
 [DbRow]
 internal sealed record IntGroup([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Items);
 
-[DbRow]
-internal sealed record RankGroup([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<long> Ranks);
-
-[DbRow]
-internal sealed record Counts([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<long?> Values);
-
-internal static class CollectionSourceChecks
+internal static partial class CollectionSourceChecks
 {
     internal static void Run()
     {
@@ -34,9 +28,9 @@ internal static class CollectionSourceChecks
         {
             ddl.CommandText = """
                 CREATE TABLE parents(id INTEGER);
-                CREATE TABLE children(seq INTEGER, value INTEGER, parent INTEGER);
+                CREATE TABLE children(seq INTEGER, value INTEGER, parent INTEGER, score INTEGER);
                 INSERT INTO parents VALUES(1),(2);
-                INSERT INTO children VALUES(0,3,1),(1,1,1),(2,1,1);
+                INSERT INTO children VALUES(0,3,1,30),(1,1,1,NULL),(2,1,1,NULL);
                 """;
             ddl.ExecuteNonQuery();
         }
@@ -54,13 +48,8 @@ internal static class CollectionSourceChecks
                 throw new Exception("Unexpected collection rows for " + template.Sql);
         }
 
-        Check(ordered.LimitLiteral(2), true, 1, 1);
-        Check(ordered.Offset(Sql.Literal(1)).LimitLiteral(1), true, 1);
-        Check(source.GroupBy(value).Having(Sql.Count().Gt(Sql.Literal(1L))).OrderBy(value.Asc()), true, 1);
-        Check(source.Distinct().OrderBy(value.Asc()), true, 1, 3);
-        var threes = source.AndWhere(value.Eq(Sql.Literal(3)));
-        Check(source.UnionAll(threes), false, 1, 1, 3, 3);
-        Check(source.Union(threes), false, 1, 3);
+        CheckPairedRows(db, parents, children, profile, services);
+        CheckNestedCaptures(db, parents, children, profile, services);
         try
         {
             Check(source.Distinct().OrderBy(seq.Asc()), true);
@@ -92,17 +81,6 @@ internal static class CollectionSourceChecks
             catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "DmlCteTopLevel") { }
         }
 
-        var other = children.As("other");
-        var sameValue = other.Column("value", SqlTypes.Int32);
-        var count = Sql.Scalar(Sql.Select(Sql.Count()).From(other).Where(sameValue.Eq(value)));
-        var counts = Sql.Select(count.As("count")).From(children).Where(owner.Eq(parent)).OrderBy(value.Asc(), seq.Asc());
-        var counted = SqlRenderer.Render(Sql.Select(Sql.Project<Counts>(Nested.Collect(counts).As("Values")))
-            .From(parents).OrderBy(parent.Asc()), profile);
-        var countRows = DapperAotExtensions.Command(db, counted.Sql, CommandType.Text, -1, CommandFactory.Simple)
-            .QueryBuffered(default, Mapping<Counts>.Get().Bind(counted.Result, services));
-        if (countRows.Count != 2 || !countRows[0].Values.SequenceEqual([2L,2L,1L]) || !countRows[1].Values.IsEmpty)
-            throw new Exception("Scalar subquery lost its source or outer correlation.");
-
         var slot = Sql.Param("threshold", SqlTypes.Int32);
         var nested = ordered.AndWhere(value.Gt(slot));
         Query<IntGroup> Group(NestedOptions options) =>
@@ -116,14 +94,5 @@ internal static class CollectionSourceChecks
             restored.Id != bound.Template.Id || restored.Result.Members.Single().Nested?.Budget != new NestedBudget(256,10,6) ||
             SqlRenderer.Render(Group(new(256,9,6)), profile).Id == restored.Id)
             throw new Exception("Nested budget, slot occurrence or value isolation changed at the template boundary.");
-
-        var rank = Sql.RowNumber().Over(Sql.Window().OrderBy(value.Asc(), seq.Asc()));
-        var ranks = Sql.Select(rank.As("r")).From(children).Where(owner.Eq(parent)).OrderBy(value.Asc(), seq.Asc());
-        var ranking = SqlRenderer.Render(Sql.Select(Sql.Project<RankGroup>(Nested.Collect(ranks).As("Ranks")))
-            .From(parents).OrderBy(parent.Asc()), profile);
-        var ranked = DapperAotExtensions.Command(db, ranking.Sql, CommandType.Text, -1, CommandFactory.Simple)
-            .QueryBuffered(default, Mapping<RankGroup>.Get().Bind(ranking.Result, services));
-        if (ranked.Count != 2 || !ranked[0].Ranks.SequenceEqual([1L,2L,3L]) || !ranked[1].Ranks.IsEmpty)
-            throw new Exception("Window evaluation or parent correlation changed.");
     }
 }
