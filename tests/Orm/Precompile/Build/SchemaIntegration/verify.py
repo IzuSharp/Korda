@@ -39,6 +39,8 @@ def verify():
         snapshot = json.loads((ROOT / "tests/Orm/Schema/Archive.korda-schema.json").read_bytes())
         settings = json.loads((host / "catalog/profiles/sqlite-3.45.json").read_bytes())["ProfileDomain"]["RequiredSettings"]
         snapshot["profile"]["settings"] = [{"name": key, "value": value} for key, value in settings.items()]
+        # Csc's fallback code page also applies to newly generated physical C# files.
+        snapshot["generation"]["namespace"] = "Example.Archivé"
         canonical = json.dumps(snapshot).encode()
         # The same semantic snapshot can have a different byte fingerprint.
         schema.write_bytes(b"\n" + canonical)
@@ -46,13 +48,13 @@ def verify():
 using Korda.Orm;
 using Korda.Orm.Execution;
 public class App {
-    public object Archive => Example.Archive.Tables.Archive;
+    public object Archive => Example.Archiv\\u00e9.Tables.Archive;
     public int Read(System.Data.Common.DbConnection connection, ProviderServices services) =>
         Sql.Select(Sql.One()).First(OrmSession.Borrow(connection, SqliteProfile.Create(), services));
 }
 """)
         project = XML.fromstring("""<Project Sdk="Microsoft.NET.Sdk">
-<PropertyGroup><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup>
+<PropertyGroup><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable><CodePage>1252</CodePage></PropertyGroup>
 <Import Project="../cohort/buildTransitive/Korda.Orm.Precompile.props"/>
 <ItemGroup><AdditionalFiles Include="Archive.korda-schema.json" KordaOrmGeneration="Generate" />
 <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="KordaOrmGeneration" /></ItemGroup>
@@ -84,7 +86,7 @@ public class App {
         candidate, = site["candidates"]
         assert candidate["provenance"] == "schema:" + evidence["canonicalHash"]
         assert len(site["templates"]) == 1
-        assert evidence["referenceHash"] == "source" and evidence["schemaId"] == "korda-schema-v1:Example.Archive"
+        assert evidence["referenceHash"] == "source" and evidence["schemaId"] == "korda-schema-v1:Example.Archivé"
         assert len(evidence["memberMapHash"]) == 64 and evidence["additionalFileIdentity"] == schema.name
         assert evidence["canonicalHash"] != hashlib.sha256(schema.read_bytes()).hexdigest()
         assert any(f["kind"] == "Schema" for f in manifest["generatedFiles"])
@@ -156,6 +158,22 @@ public class App {
         combined = json.loads((store / "generations" / selected["inputHash"] / "manifest.json").read_bytes())
         assert combined["sites"][0]["candidates"] == [candidate]
         assert combined["sites"][0]["templates"] == site["templates"]
+
+        # Change only the referenced model. The consumer source and project stay byte-identical.
+        setting = next(v for v in snapshot["profile"]["settings"] if v["name"] == "max_parameters")
+        setting["value"] = "41"
+        schema.write_text(json.dumps(snapshot))
+        run("dotnet", "build", consumer_path, "--no-restore", "-c", "Release", "-m:1")
+        changed_ref_hash = json.loads((ref_store / "current.json").read_bytes())["inputHash"]
+        assert changed_ref_hash != ref_hash
+        changed_ref = json.loads((ref_store / "generations" / changed_ref_hash / "manifest.json").read_bytes())
+        changed_schema, = changed_ref["analyzedSchemas"]
+        changed_site, = changed_ref["sites"]
+        assert changed_schema["referenceHash"] != ref_schema["referenceHash"]
+        assert changed_schema["schemaId"] == ref_schema["schemaId"] and changed_schema["canonicalHash"] != ref_schema["canonicalHash"]
+        assert changed_site["classification"] == "Compiled"
+        assert changed_site["candidates"][0]["provenance"] == "schema:" + changed_schema["canonicalHash"]
+        assert changed_site["templates"] != ref_site["templates"]
 
         # A supplied explicit file without a default does not implicitly select a schema or catalogue.
         explicit = app / "korda-orm.profiles.json"
