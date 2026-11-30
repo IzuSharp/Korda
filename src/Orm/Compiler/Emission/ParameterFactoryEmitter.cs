@@ -1,0 +1,52 @@
+using System.Text;
+using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Rewrite;
+
+namespace Korda.Orm.Compiler.Emission;
+
+internal static class ParameterFactoryEmitter
+{
+    internal static string Write(int index, RenderedPlan plan, BoundaryLayout layout, bool captured)
+    {
+        string exec = "global::Korda.Orm.Execution.";
+        string name = "Factory" + index;
+        var fields = new StringBuilder();
+        var pure = new StringBuilder();
+        var validate = new StringBuilder();
+        var add = new StringBuilder();
+        if (layout.OccurrenceTokenMap.Length != plan.Parameters.Length || !layout.ListShapeInputIds.IsEmpty ||
+            captured && plan.Parameters.IsEmpty)
+            throw RewriteVerifier.Invalid("Inconsistent direct capture layout.");
+        foreach (var occurrence in plan.Parameters)
+        {
+            var token = layout.OccurrenceTokenMap[occurrence.Ordinal];
+            if (!captured || occurrence.Type != SqlTypes.Int32.Descriptor || token.SourceKind != TokenSourceKind.CaptureSlot ||
+                token.SourceId != 0 || token.ResultTokenOrdinal != 0 || token.ElementIndex != -1 || occurrence.ElementIndex != -1)
+                throw RewriteVerifier.Invalid("The physical parameter does not identify the captured Int32.");
+            int i = occurrence.Ordinal;
+            string parameter = $"Template{index}.Parameters[{i}]";
+            fields.AppendLine($"        private readonly {exec}PreparedParameterWriter<int> Writer{i} = services.PrepareWriter(global::Korda.Orm.SqlTypes.Define<int>({parameter}.Type));");
+            pure.AppendLine($"        global::Korda.Orm.ParameterCapture.Validate(in args.C0, {parameter});");
+            validate.AppendLine($"            Writer{i}.Validate(in args.C0, {parameter});");
+            add.AppendLine($"            Writer{i}.Add(in target, in args.C0, {parameter});");
+        }
+        return $$"""
+                private sealed class {{name}}({{exec}}ProviderServices services) : {{exec}}CompiledArgumentFactory<Args>(services)
+                {
+            {{fields}}
+                    public override void Validate(in Args args)
+                    {
+            {{validate}}
+                    }
+                    protected override void Add(in {{exec}}ParameterTarget target, in Args args)
+                    {
+            {{add}}
+                    }
+                }
+                private static void Validate{{index}}(in Args args)
+                {
+            {{pure}}
+                }
+            """;
+    }
+}
