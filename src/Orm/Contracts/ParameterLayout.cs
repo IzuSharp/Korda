@@ -72,6 +72,8 @@ public sealed class RenderedTemplate<TRow>
     public ImmutableArray<ParameterOccurrence> Parameters => layout.Parameters;
     /// <summary>Logical expanded lists, including empty ones.</summary>
     public ImmutableArray<ListParameterShape> ListParameters => layout.ListParameters;
+    /// <summary>Lowering rules actually applied to this template, in application order.</summary>
+    public ImmutableArray<string> AppliedRuleIds => layout.AppliedRuleIds;
     /// <summary>Declared physical and logical row metadata.</summary>
     public ResultShape Result { get; }
 
@@ -82,11 +84,16 @@ public sealed class RenderedTemplate<TRow>
     internal RenderedTemplate(TemplateId id, string sql, SqlProfile profile,
         ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
         ResultShape result)
+        : this(id, sql, profile, parameters, listParameters, result, []) { }
+
+    internal RenderedTemplate(TemplateId id, string sql, SqlProfile profile,
+        ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
+        ResultShape result, ImmutableArray<string> appliedRuleIds)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sql);
         ArgumentNullException.ThrowIfNull(profile);
         ArgumentNullException.ThrowIfNull(result);
-        layout = new TemplateLayout(parameters, listParameters, profile);
+        layout = new TemplateLayout(parameters, listParameters, profile, appliedRuleIds);
         Id = id;
         Sql = sql;
         Profile = profile with { Rules = null };
@@ -121,6 +128,8 @@ public sealed class RenderedMutationTemplate
     public ImmutableArray<ParameterOccurrence> Parameters => layout.Parameters;
     /// <inheritdoc cref="RenderedTemplate{TRow}.ListParameters"/>
     public ImmutableArray<ListParameterShape> ListParameters => layout.ListParameters;
+    /// <summary>Lowering rules actually applied to this template, in application order.</summary>
+    public ImmutableArray<string> AppliedRuleIds => layout.AppliedRuleIds;
 
     /// <summary>Gets the execution admission requirement of a typed statement.</summary>
     public StatementSessionRequirement SessionRequirement { get; }
@@ -135,12 +144,17 @@ public sealed class RenderedMutationTemplate
     internal RenderedMutationTemplate(TemplateId id, string sql, SqlProfile profile,
         ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
         StatementSessionRequirement sessionRequirement)
+        : this(id, sql, profile, parameters, listParameters, sessionRequirement, []) { }
+
+    internal RenderedMutationTemplate(TemplateId id, string sql, SqlProfile profile,
+        ImmutableArray<ParameterOccurrence> parameters, ImmutableArray<ListParameterShape> listParameters,
+        StatementSessionRequirement sessionRequirement, ImmutableArray<string> appliedRuleIds)
     {
         if (!Enum.IsDefined(sessionRequirement)) throw Diagnostics.Conflict();
         SessionRequirement = sessionRequirement;
         ArgumentException.ThrowIfNullOrWhiteSpace(sql);
         ArgumentNullException.ThrowIfNull(profile);
-        layout = new TemplateLayout(parameters, listParameters, profile);
+        layout = new TemplateLayout(parameters, listParameters, profile, appliedRuleIds);
         Id = id;
         Sql = sql;
         Profile = profile with { Rules = null };
@@ -155,11 +169,16 @@ internal sealed class TemplateLayout
     internal ImmutableArray<ParameterOccurrence> Parameters { get; }
     internal ImmutableArray<ListParameterShape> ListParameters { get; }
 
+    internal ImmutableArray<string> AppliedRuleIds { get; }
+
     internal TemplateLayout(ImmutableArray<ParameterOccurrence> parameters,
-        ImmutableArray<ListParameterShape> listParameters, SqlProfile profile)
+        ImmutableArray<ListParameterShape> listParameters, SqlProfile profile, ImmutableArray<string> appliedRuleIds)
     {
         if (parameters.IsDefault || listParameters.IsDefault)
             throw Diagnostics.Conflict();
+        if (appliedRuleIds.IsDefault || appliedRuleIds.Any(string.IsNullOrWhiteSpace))
+            throw Diagnostics.Argument("KORM-MODEL-001", nameof(appliedRuleIds), "Applied rules require stable nonempty identifiers.");
+        AppliedRuleIds = ImmutableArray.Create(appliedRuleIds.AsSpan());
         Parameters = ImmutableArray.Create(parameters.AsSpan());
         ListParameters = ImmutableArray.Create(listParameters.AsSpan());
         var lists = new Dictionary<SlotId, ListParameterShape>();
