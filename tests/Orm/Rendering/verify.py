@@ -18,7 +18,7 @@ def main():
     with published(HERE / "Korda.Orm.Rendering.Tests.csproj", "Korda.Orm.Rendering.Tests") as (_, binary):
         subprocess.run([binary], cwd=ROOT, check=True)
         with tempfile.TemporaryDirectory() as destination, sqlite3.connect(":memory:") as db:
-            subprocess.run([binary, "--declared-ddl", "Sqlite", destination], cwd=ROOT, check=True)
+            subprocess.run([binary, "--declared-ddl", "Sqlite", destination, ""], cwd=ROOT, check=True)
             def sql(name):
                 return (Path(destination) / (name + ".sql")).read_text()
             db.execute(sql("view"))

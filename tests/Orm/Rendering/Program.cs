@@ -4,9 +4,9 @@ using Korda.Orm;
 
 if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Native AOT required.");
 
-if (args is ["--declared-ddl", var family, var directory])
+if (args is ["--declared-ddl", var family, var directory, var suffix])
 {
-    DeclaredDdlCases.Render(Enum.Parse<DatabaseFamily>(family), directory);
+    DeclaredDdlCases.Render(Enum.Parse<DatabaseFamily>(family), directory, suffix);
     return;
 }
 
