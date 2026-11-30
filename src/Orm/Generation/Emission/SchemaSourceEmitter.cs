@@ -21,7 +21,7 @@ internal static class SchemaSourceEmitter
         var plan = SchemaPlanBuilder.Build(snapshot);
         var result = ImmutableArray.CreateBuilder<GeneratedSource>();
         var metadata = new StringBuilder();
-        foreach (var chunk in SchemaMetadata.Create(snapshot))
+        foreach (var chunk in global::Korda.Orm.Schema.SchemaMetadata.Create(snapshot))
             metadata.AppendLine($"[assembly: global::Korda.Orm.CompiledSchemaAttribute({Literal(chunk.SchemaId)}, {Literal(chunk.CanonicalHash)}, " +
                 $"{Number(chunk.ChunkIndex)}, {Number(chunk.ChunkCount)}, {Literal(chunk.CanonicalJsonChunk)})]");
         result.Add(Source("schema", plan.Namespace, metadata));
