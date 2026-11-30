@@ -12592,15 +12592,15 @@
     {
       "OperationId": "duration.localDateTimeDiff",
       "AvailabilityId": "duration.localDateTimeDiff",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "duration.type",
         "duration.precision",
         "duration.codec"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "sqlite.interval-day-second.exact-provider-pending",
+      "LoweringRuleId": "duration.localDateTimeDiff.sqlite",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "sqlite.interval-day-second.micros.v1"
       ],
@@ -12609,15 +12609,15 @@
     {
       "OperationId": "duration.timestampDiff",
       "AvailabilityId": "duration.timestampDiff",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "duration.type",
         "duration.precision",
         "duration.codec"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "sqlite.interval-day-second.exact-provider-pending",
+      "LoweringRuleId": "duration.timestampDiff.sqlite",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [
         "sqlite.interval-day-second.micros.v1"
       ],
