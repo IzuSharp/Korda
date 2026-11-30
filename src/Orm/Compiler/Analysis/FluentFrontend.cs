@@ -80,9 +80,11 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
-        if (projection!.OperationId != "select.projection" || select.Arguments.Length != 1 ||
-            select.Arguments[0].Value is not IInvocationOperation field)
-            return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");
+        IOperation expressionRoot;
+        if (projection!.OperationId == "select.where") expressionRoot = select;
+        else if (projection.OperationId == "select.projection" && select.Arguments is [{ Value: IInvocationOperation field }])
+            expressionRoot = field;
+        else return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");
 
         if (!scalarTerminal.HasIntegerRow)
             return Reject(site, terminal, "ORMPC012", "This terminal has no proved scalar result recipe.");
@@ -96,7 +98,7 @@ internal static class FluentFrontend
             if (argument.ArgumentKind == ArgumentKind.DefaultValue) continue;
             if (argument.Parameter!.Ordinal != 0)
                 planner.TerminalArgument(argument);
-            else if ((expression = planner.Build(field)) is null)
+            else if ((expression = planner.Build(expressionRoot)) is null)
                 return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
         }
         if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))

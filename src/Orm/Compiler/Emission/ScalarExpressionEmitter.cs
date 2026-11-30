@@ -29,7 +29,10 @@ internal sealed class ScalarExpressionEmitter
     internal static bool Supports(ScalarExpressionPlan node) => node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply" or
-        "scalar.bitAnd" or "scalar.bitOr" or "scalar.bitXor" or "scalar.bitNot") && node.Operands.All(Supports);
+        "scalar.bitAnd" or "scalar.bitOr" or "scalar.bitXor" or "scalar.bitNot" or
+        "select.where" or "select.projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
+        "atom.a04.and" or "atom.a04.or" or "atom.a04.not" or
+        "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge") && node.Operands.All(Supports);
 
     internal static ScalarExpressionEmitter Build(ScalarExpressionPlan root, CompiledSitePlan site,
         VariantPlan variant, CaptureReplayPlan replay, string owner)
@@ -37,9 +40,15 @@ internal sealed class ScalarExpressionEmitter
         var emitter = new ScalarExpressionEmitter(site, owner);
         var result = emitter.Emit(root, root: true);
         emitter.Replay = result.Replay;
-        emitter.recipes.Add("Korda.Orm.Sql.Select");
+        if (root.Binding.OperationId != "select.where")
+        {
+            emitter.recipes.Add("Korda.Orm.Sql.Select");
+            emitter.Replay = Orm + "Sql.Select(" + result.Replay + ")";
+        }
+        var used = site.BindingBoundaries.Single().Layouts.Values.SelectMany(l => l.OccurrenceTokenMap)
+            .Select(o => o.SourceId).Distinct().Order();
         var ordinals = Enumerable.Range(0, site.Captures.Length);
-        if (!result.Ordinals.SequenceEqual(ordinals) || !variant.UsedCaptureOrdinals.Order().SequenceEqual(ordinals) ||
+        if (!result.Ordinals.SequenceEqual(ordinals) || !variant.UsedCaptureOrdinals.Order().SequenceEqual(used) ||
             !replay.ReplayRecipeIds.SequenceEqual(emitter.recipes) || !replay.FrozenCaptures.SequenceEqual(
                 ordinals.Select(i => new ReplayBinding(i, i, null, null))))
             throw RewriteVerifier.Invalid("The scalar evaluation, replay and capture inventories differ.");
@@ -66,7 +75,8 @@ internal sealed class ScalarExpressionEmitter
             syntax.Expression is MemberAccessExpressionSyntax access)
         {
             edits.Add(new(new TextSpan(access.Expression.SpanStart, 0), owner + "." + function + "("));
-            edits.Add(new(TextSpan.FromBounds(access.Expression.Span.End, syntax.ArgumentList.OpenParenToken.Span.End), ","));
+            edits.Add(new(TextSpan.FromBounds(access.Expression.Span.End, syntax.ArgumentList.OpenParenToken.Span.End),
+                syntax.ArgumentList.Arguments.Count == 0 ? "" : ","));
         }
         else edits.Add(new(syntax.Expression.Span, owner + "." + function));
 
@@ -111,7 +121,8 @@ internal sealed class ScalarExpressionEmitter
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && node.ConstantValue is int literal &&
                 call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value.ConstantValue is { HasValue: true, Value: int original } && original == literal =>
                 Orm + "Sql.Literal(" + literal.ToString(CultureInfo.InvariantCulture) + ")",
-            "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
+            "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
+                when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
             _ when children.Length > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")

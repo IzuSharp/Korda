@@ -78,7 +78,7 @@ internal static class ScalarExpressionCases
             throw new InvalidOperationException("Numeric raw arguments must be read in C# order and captured after nested field expressions.");
     }
 
-    private static void Compare<T>(CompiledSitePlan plan, ProfileCandidate profile, Query<T> query)
+    internal static void Compare<T>(CompiledSitePlan plan, ProfileCandidate profile, Query<T> query)
     {
         var runtime = SqlRenderer.Render(query, profile.Profile);
         var compiled = plan.Variants.Single().Templates[profile.Name];
