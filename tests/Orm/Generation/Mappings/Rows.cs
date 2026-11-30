@@ -29,6 +29,29 @@ internal sealed class InitClass
 }
 
 [DbRow]
+internal sealed class MarkedConstructor
+{
+    [DbConstructor]
+    public MarkedConstructor(long id) => Id = id;
+    public MarkedConstructor(string label) => Label = label;
+    public long Id { get; init; }
+    public string Label { get; init; } = "";
+}
+
+[DbRow]
+internal sealed class RequiredConstructor
+{
+    public RequiredConstructor(long id) => Id = id;
+    public required long Id { get; init; }
+}
+
+[DbRow]
+internal sealed record AggregateTotal(decimal? Total);
+
+[DbRow]
+internal sealed record MissingCodec([property: DbColumn("Id", ConversionId = "fixture.missing")] long Id);
+
+[DbRow]
 internal sealed record CastValues(short Small, int Medium);
 
 #if BAD_ALIAS

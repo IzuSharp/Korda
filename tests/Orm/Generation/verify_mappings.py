@@ -1,5 +1,6 @@
 """Verify static row discovery, compilation diagnostics and generated SQLite readers."""
 
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -10,6 +11,13 @@ def main():
     project = Path(__file__).resolve().parent / "Mappings" / "Mappings.csproj"
     build = ["dotnet", "build", str(project), "-c", "Release"]
     subprocess.run(build, check=True)
+    deps = json.loads((project.parent / "bin/Release/net11.0/Mappings.deps.json").read_text())
+    target = deps["targets"][deps["runtimeTarget"]["name"]]
+    if "Dapper.AOT/1.1.0" not in target or not any(Path(asset).name == "Dapper.AOT.dll"
+            for asset in target["Dapper.AOT/1.1.0"]["runtime"]):
+        raise AssertionError("The consumer lost the upstream Dapper.AOT 1.1.0 runtime.")
+    if any(name.split("/")[0] == "Korda.Orm.Generators" for name in target):
+        raise AssertionError("The host generator leaked into runtime dependencies.")
     for name, expected in [("BAD_OPEN", "ORMGEN001"), ("BAD_ALIAS", "ORMGEN003"), ("BAD_CTOR", "ORMGEN002"),
                            ("BAD_RUNTIME", "ORMGEN010"), ("BAD_ABSTRACT", "ORMGEN001"),
                            ("BAD_PRIVATE", "ORMGEN001"), ("BAD_UNMAPPED", "ORMGEN006")]:

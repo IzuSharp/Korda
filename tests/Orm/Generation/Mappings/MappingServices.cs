@@ -9,6 +9,7 @@ internal sealed class MappingServices : ProviderServices
 {
     internal List<int> ReadOrdinals { get; } = [];
     internal List<string?> BindIds { get; } = [];
+    internal int IdentityReads { get; private set; }
 
     public override void ValidateResult(ResultColumn column, RowMember member)
     {
@@ -19,11 +20,16 @@ internal sealed class MappingServices : ProviderServices
     public override Func<DbDataReader, int, T> BindReader<T>(SqlTypeDescriptor sourceType, string? conversionId = null)
     {
         BindIds.Add(conversionId);
+        if (conversionId == "fixture.missing") throw new KordaOrmException("KORM-MAP-002", "Bind", "Absent fixture codec.");
         var read = Reader<T>();
         return (reader, ordinal) =>
         {
             ReadOrdinals.Add(ordinal);
-            if (!reader.IsDBNull(ordinal)) return read(reader, ordinal);
+            if (!reader.IsDBNull(ordinal))
+            {
+                if (conversionId == "fixture.identity.int64") IdentityReads++;
+                return read(reader, ordinal);
+            }
             if (sourceType.Nullability == SqlNullability.Nullable) return default!;
             throw new KordaOrmException("KORM-MAP-003", "Read", "A required fixture column was SQL NULL.");
         };
@@ -41,6 +47,7 @@ internal sealed class MappingServices : ProviderServices
             read = (Func<DbDataReader, int, ReadOnlyMemory<byte>>)((r, i) => System.Text.Encoding.UTF8.GetBytes(r.GetString(i)));
         else if (typeof(T) == typeof(short)) read = (Func<DbDataReader, int, short>)((r, i) => checked((short)r.GetInt64(i)));
         else if (typeof(T) == typeof(int)) read = (Func<DbDataReader, int, int>)((r, i) => checked((int)r.GetInt64(i)));
+        else if (typeof(T) == typeof(decimal?)) read = (Func<DbDataReader, int, decimal?>)((r, i) => r.IsDBNull(i) ? null : r.GetDecimal(i));
         else if (typeof(T) == typeof(string)) read = (Func<DbDataReader, int, string>)((r, i) => r.GetString(i));
         else throw new InvalidOperationException("Unexpected fixture codec.");
         return (Func<DbDataReader, int, T>)read;
