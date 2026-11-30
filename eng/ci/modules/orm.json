@@ -80,7 +80,7 @@
   "orm-render": {
     "sources": ["src/Orm/Rendering/"],
     "tests": ["tests/Orm/Rendering/"],
-    "shared_tests": ["tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs"],
+    "shared_tests": ["tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs", "tests/Orm/LanguageExpansion/native_fixture.py", "tests/Orm/LanguageExpansion/Declared/DeclaredDdlCases.cs"],
     "run": ["python3", "tests/Orm/Rendering/verify.py"],
     "resources": ["dotnet", "native"],
     "includes": ["orm-render-expansion"]
@@ -91,7 +91,11 @@
   },
   "orm-language-expansion-tests": {
     "tests": ["tests/Orm/LanguageExpansion/"],
-    "shared_tests": ["eng/ci/modules/orm_language.py", "eng/ci/modules/orm_language_servers.py"],
+    "shared_tests": [
+      "eng/ci/modules/orm_language.py", "eng/ci/modules/orm_language_servers.py",
+      "tests/Orm/Rendering/Program.cs", "tests/Orm/Rendering/RenderProfiles.cs",
+      "tests/Orm/Rendering/Korda.Orm.Rendering.Tests.csproj", "tests/Orm/Rendering/packages.linux-x64.aot.lock.json"
+    ],
     "depends": ["orm-language-expansion", "orm-render", "orm-render-expansion"],
     "run": ["python3", "tests/Orm/LanguageExpansion/verify.py", "--catalog-only"],
     "checks": [
@@ -107,6 +111,9 @@
       "orm.language.compounds",
       "orm.language.ddl",
       "orm.language.ddl.postgres",
+      "orm.language.declared.mariadb",
+      "orm.language.declared.mysql",
+      "orm.language.declared.postgres",
       "orm.language.documents",
       "orm.language.documents.mariadb",
       "orm.language.documents.mysql",
@@ -207,6 +214,13 @@
     "sources": ["src/Orm/AdvancedTypes/"],
     "tests": ["tests/Orm/AdvancedTypes/"],
     "run": ["python3", "tests/Orm/AdvancedTypes/verify.py"],
+    "resources": ["dotnet", "native"]
+  },
+  "orm-nested-mapping-tests": {
+    "tests": ["tests/Orm/Nested/Rendering/"],
+    "shared_tests": ["tests/Orm/Generation/Mappings/MappingServices.cs", "tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs"],
+    "depends": ["orm-nested", "orm-render", "orm-generator", "orm-execution-core"],
+    "run": ["python3", "tests/Orm/Nested/Rendering/verify.py"],
     "resources": ["dotnet", "native"]
   },
   "orm-nested": {

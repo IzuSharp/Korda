@@ -5,11 +5,13 @@ _AGGREGATE_MY = AGGREGATE_SERVERS[1:]
 ATOM_SERVERS = ("atoms.postgres", "atoms.mysql", "atoms.mariadb")
 NESTED_SERVERS = ("nested.mysql", "nested.mariadb")
 
+DECLARED_SERVERS = ("declared.postgres", "declared.mysql", "declared.mariadb")
+
 TABLE_SERVERS = ("tables.postgres", "tables.mysql", "tables.mariadb")
 
 SERVER_SUITES = {
     "ddl.postgres": "postgres",
-    **{suite: suite.partition(".")[2] for suite in (*TABLE_SERVERS, *AGGREGATE_SERVERS, *ATOM_SERVERS)},
+    **{suite: suite.partition(".")[2] for suite in (*TABLE_SERVERS, *AGGREGATE_SERVERS, *ATOM_SERVERS, *DECLARED_SERVERS)},
     **{suite: suite.partition(".")[2] for suite in NESTED_SERVERS},
     "documents.mariadb": "mariadb",
     "documents.mysql": "mysql",
@@ -22,6 +24,8 @@ _SCALAR = ("scalar.postgres", "scalar.mysql", "scalar.mariadb")
 _DOCUMENTS = ("documents.mysql", "documents.mariadb")
 
 _FIXTURES = {
+    "Declared/DeclaredDdlCases.cs": DECLARED_SERVERS,
+    "Declared/server_cases.py": DECLARED_SERVERS,
     "Ddl/server_cases.py": ("ddl.postgres",),
     **{"Ddl/" + name: ("ddl", "ddl.postgres") for name in (
         "Program.cs", "RenderCases.cs", "PublicProfileCases.cs", "CapabilityCases.Table.cs", "Korda.Orm.Ddl.Tests.csproj",
@@ -76,6 +80,11 @@ _FIXTURES = {
 
 def fixture_suites(path):
     prefix = "tests/Orm/LanguageExpansion/"
+    if path in {
+        "tests/Orm/Rendering/Program.cs", "tests/Orm/Rendering/RenderProfiles.cs",
+        "tests/Orm/Rendering/Korda.Orm.Rendering.Tests.csproj", "tests/Orm/Rendering/packages.linux-x64.aot.lock.json",
+    }:
+        return DECLARED_SERVERS
     return _FIXTURES.get(path[len(prefix):], ()) if path.startswith(prefix) else ()
 
 
@@ -84,9 +93,18 @@ def fixture_suites(path):
 _RENDER = "src/Orm/Rendering/Expansion/"
 _LANG = "src/Orm/Language/Extended/"
 _SOURCES = {
+    **{_LANG + "Templates/" + file: DECLARED_SERVERS for file in (
+        "DeclaredSql.cs", "Sql.Fragment.cs", "SqlFragmentQuery.cs", "SqlFragmentCommand.cs", "SqlParts.cs",
+        "SqlFragmentLexer.cs", "SqlFragmentLexer.Command.cs", "SqlFragmentLexer.Select.cs", "TableStorage.cs",
+    )},
+    _RENDER + "SqlFragmentWriter.cs": DECLARED_SERVERS,
+    "src/Orm/Rendering/SqlRenderer.cs": DECLARED_SERVERS,
+    "src/Orm/Rendering/RenderContext.cs": DECLARED_SERVERS,
+    "src/Orm/Rendering/CoreSqlWriter.cs": DECLARED_SERVERS,
+    _RENDER + "DdlStatementRenderer.cs": ("ddl.postgres", *DECLARED_SERVERS),
+    _RENDER + "DdlStatementRenderer.Tables.cs": ("ddl.postgres", *DECLARED_SERVERS),
     **{_RENDER + file: ("ddl.postgres",) for file in (
-        "DdlStatementRenderer.cs", "DdlStatementRenderer.Block.cs", "DdlStatementRenderer.TableBlocks.cs",
-        "DdlStatementRenderer.Tables.cs",
+        "DdlStatementRenderer.Block.cs", "DdlStatementRenderer.TableBlocks.cs",
     )},
     _LANG + "Sql.Values.cs": TABLE_SERVERS,
     _RENDER + "ValuesSqlWriter.cs": TABLE_SERVERS,
@@ -113,7 +131,7 @@ _SOURCES = {
         "ArithmeticScalarWriter.cs", "PortableScalarWriter.cs", "ScalarFunctionWriter.cs",
         "TemporalExtractWriter.cs", "TemporalPartWriter.cs", "TemporalScalarWriter.cs",
     )},
-    "tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs": ("documents.mysql", *NESTED_SERVERS),
+    "tests/Orm/LanguageExpansion/ExpansionFixtureProfiles.cs": ("documents.mysql", *NESTED_SERVERS, *DECLARED_SERVERS),
     **{_RENDER + "Nested/" + file: NESTED_SERVERS for file in (
         "MultisetDistinctLowering.cs", "MultisetAggregateWriter.cs", "MultisetQueryWriter.cs",
     )},

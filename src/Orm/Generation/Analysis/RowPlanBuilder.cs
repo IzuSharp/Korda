@@ -17,8 +17,15 @@ internal static class RowPlanBuilder
         .WithMiscellaneousOptions(SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions
             | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
 
-    internal static RowAnalysis Build(INamedTypeSymbol row, Compilation compilation, Location location)
+    internal static RowAnalysis Build(INamedTypeSymbol row, Compilation compilation, Location location) =>
+        Build(row, compilation, location, ImmutableHashSet.Create<INamedTypeSymbol>(SymbolEqualityComparer.Default));
+
+    private static RowAnalysis Build(INamedTypeSymbol row, Compilation compilation, Location location,
+        ImmutableHashSet<INamedTypeSymbol> ancestors)
     {
+        if (ancestors.Count > 32 || ancestors.Contains(row))
+            return Fail(OrmGeneratorDiagnostics.Conversion, location, $"Nested mapping for '{row}' is cyclic or exceeds depth 32.");
+        ancestors = ancestors.Add(row);
         var execution = compilation.SourceModule.ReferencedAssemblySymbols.Append(compilation.Assembly)
             .FirstOrDefault(a => a.Identity.Name == "Korda.Orm.Execution");
         if (execution is null || row.IsAbstract || row.IsStatic || row.IsFileLocal || row.IsAnonymousType ||
@@ -78,7 +85,7 @@ internal static class RowPlanBuilder
             names.Add(member.Name, member);
             aliases.Add(alias, member);
             var type = MemberType(member);
-            if (Attribute(member, dbNested) is not null || !PortableTypeIdentity.Closed(type) || type.SpecialType == SpecialType.System_Object)
+            if (!PortableTypeIdentity.Closed(type) || type.SpecialType == SpecialType.System_Object)
                 return Fail(OrmGeneratorDiagnostics.Conversion, Source(member, location), $"'{member}' requires a supported static member plan.");
             var conversion = column?.NamedArguments.FirstOrDefault(pair => pair.Key == "ConversionId").Value.Value as string;
             plans.Add(new(member.Name, alias, type.ToDisplayString(NullableName),
@@ -104,11 +111,67 @@ internal static class RowPlanBuilder
                 $"'{row}' requires one accessible constructor and assignments for required members. Candidates: {signatures}.");
         }
 
+        var constructor = valid[0].Method;
+        var ctorPlan = valid[0].Plan!;
+        var dbRow = execution.GetTypeByMetadataName("Korda.Orm.Execution.DbRowAttribute");
+        for (int i = 0; i < selected.Count; i++)
+        {
+            var member = selected[i];
+            var annotation = Attribute(member, dbNested);
+            int parameter = ctorPlan.Parameters.IndexOf(i);
+            var parameterAnnotation = parameter < 0 ? null : Attribute(constructor.Parameters[parameter], dbNested);
+            int? Kind(AttributeData? a) => a?.ConstructorArguments.FirstOrDefault().Value as int?;
+            var type = MemberType(member);
+            if (annotation == null && parameterAnnotation == null)
+            {
+                if (type is INamedTypeSymbol named && (Wrapper(named, compilation, "Korda.Orm.NestedRow`1")
+                    || Wrapper(named, compilation, "System.Collections.Immutable.ImmutableArray`1") || Attribute(named, dbRow) != null))
+                    return Fail(OrmGeneratorDiagnostics.Conversion, Source(member, location), $"Nested member '{member}' requires DbNested.");
+                continue;
+            }
+            var kind = Kind(annotation ?? parameterAnnotation);
+            if (annotation != null && parameterAnnotation != null && Kind(annotation) != Kind(parameterAnnotation)
+                || kind is not (1 or 2 or 3) || plans[i].ConversionId != null)
+                return Fail(OrmGeneratorDiagnostics.Conversion, Source(member, location), $"Invalid nested mapping kind for '{member}'.");
+            if (kind != 1)
+            {
+                string wrapper = kind == 2 ? "Korda.Orm.NestedRow`1" : "System.Collections.Immutable.ImmutableArray`1";
+                if (type is not INamedTypeSymbol wrapped || !Wrapper(wrapped, compilation, wrapper))
+                    return Fail(OrmGeneratorDiagnostics.Conversion, Source(member, location), $"'{member}' requires '{wrapper}'.");
+                type = wrapped.TypeArguments[0];
+            }
+            RowPlan? child = null;
+            if (type is INamedTypeSymbol childDto && Attribute(childDto, dbRow) != null)
+            {
+                var analyzed = Build(childDto, compilation, Source(member, location), ancestors);
+                if (analyzed.Error != null) return analyzed;
+                child = analyzed.Plan;
+            }
+            else if (type is INamedTypeSymbol builtin && Discovery.ResultUsageDiscovery.IsBuiltInRow(builtin))
+                child = Discovery.ResultUsageDiscovery.Demand(builtin, compilation, location, false).Plan;
+            else if (!NestedScalar(type))
+                return Fail(OrmGeneratorDiagnostics.Conversion, Source(member, location), $"'{type}' requires a known nested element plan.");
+            plans[i] = plans[i] with { Nested = new(kind switch { 1 => "RequiredRow", 2 => "OptionalRow", _ => "Collection" },
+                type.ToDisplayString(NullableName), PortableTypeIdentity.FromSymbol(type), type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), child) };
+        }
         var typeName = row.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
         var metadataName = PortableTypeIdentity.MetadataName(row);
         if (row.IsGenericType)
             metadataName += "[" + string.Join(",", row.TypeArguments.Select(PortableTypeIdentity.FromSymbol)) + "]";
         return new(new(typeName, metadataName, PortableTypeIdentity.FromSymbol(row), plans.ToImmutable(), valid[0].Plan!), null);
+    }
+
+    private static bool Wrapper(INamedTypeSymbol type, Compilation compilation, string name) =>
+        SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, compilation.GetTypeByMetadataName(name));
+
+    private static bool NestedScalar(ITypeSymbol type)
+    {
+        if (type is IArrayTypeSymbol array)
+            return array.IsSZArray && array.ElementType.SpecialType == SpecialType.System_Byte;
+        if (type is not INamedTypeSymbol named) return false;
+        if (named.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T) return NestedScalar(named.TypeArguments[0]);
+        return Discovery.ResultUsageDiscovery.IsScalar(named) && named.Name != "DynamicRecord"
+            || named.ContainingAssembly.Name == "Korda.Orm.Contracts" && named.ToDisplayString() is ("Korda.Orm.JsonText" or "Korda.Orm.JsonbText");
     }
 
     private static ConstructorPlan? TryConstructor(IMethodSymbol ctor, List<ISymbol> members,
