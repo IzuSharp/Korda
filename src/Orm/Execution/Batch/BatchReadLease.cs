@@ -24,7 +24,7 @@ internal sealed class BatchReadLease(OrmSession session, ImmutableArray<Executio
     private DbTransaction? Transaction => ownedTransaction ?? session.Transaction;
 
     private SingleExecutionContext Context(ExecutionCommand entry) => new(session.Connection, Transaction,
-        entry.Sql, entry.CommandType, timeout, session.Services, Outputs, entry.RequiresZeroRowsets);
+        entry.Sql, entry.CommandType, timeout, session.Services, Outputs, entry.RequiresZeroRowsets, OwnCommand);
 
     private async ValueTask Start(bool async, CancellationToken token)
     {
@@ -89,13 +89,13 @@ internal sealed class BatchReadLease(OrmSession session, ImmutableArray<Executio
                 if (repeated is { Length: > 0 })
                 {
                     var entry = entries[0];
-                    var factory = new RepeatFactory(session.Services.Commands, counts);
+                    var factory = new RepeatFactory(DeclaredNonQueryFactory<BoundArguments>.For(session.Services.Commands, entry.RequiresZeroRowsets), counts, OwnCommand);
                     var runtime = DapperAotExtensions.Command(session.Connection, Transaction, entry.Sql, entry.CommandType,
-                        timeout, DeclaredNonQueryFactory<BoundArguments>.For(factory, entry.RequiresZeroRowsets));
+                        timeout, factory);
                     token.ThrowIfCancellationRequested();
-                    dispatched = true;
                     if (async) await runtime.ExecuteAsync(repeated, batchSize: 0, cancellationToken: token).ConfigureAwait(false);
                     else runtime.Execute(repeated, batchSize: 0);
+                    await ReleaseCommand(async).ConfigureAwait(false);
                     next = repeated.Length;
                 }
                 else
@@ -105,10 +105,10 @@ internal sealed class BatchReadLease(OrmSession session, ImmutableArray<Executio
                         FailedIndex = next;
                         token.ThrowIfCancellationRequested();
                         var entry = entries[next];
-                        dispatched = true;
                         int count = async ? await entry.Arguments.ExecuteOriginalAsync(Context(entry), token).ConfigureAwait(false)
                                           : entry.Arguments.ExecuteOriginal(Context(entry));
                         counts.Add(new(next++, count));
+                        await ReleaseCommand(async).ConfigureAwait(false);
                     }
                 }
                 total = counts.All(c => c.RecordsAffected >= 0) ? counts.Sum(c => c.RecordsAffected!.Value) : null;
@@ -125,11 +125,26 @@ internal sealed class BatchReadLease(OrmSession session, ImmutableArray<Executio
         }
     }
 
-    private sealed class RepeatFactory(CommandFactory<BoundArguments> inner, List<BatchCommandResult> counts)
+    private DbCommand OwnCommand(DbCommand provider)
+    {
+        command = provider;
+        return new SequentialBatchCommand(provider, () => dispatched = true);
+    }
+
+    private async ValueTask ReleaseCommand(bool async)
+    {
+        if (command is not { } current) return;
+        command = null;
+        if (async) await current.DisposeAsync().ConfigureAwait(false);
+        else current.Dispose();
+    }
+
+    private sealed class RepeatFactory(CommandFactory<BoundArguments> inner, List<BatchCommandResult> counts,
+        Func<DbCommand, DbCommand> own)
         : CommandFactory<BoundArguments>
     {
         public override DbCommand GetCommand(DbConnection connection, string sql, CommandType commandType, BoundArguments args)
-            => inner.GetCommand(connection, sql, commandType, args);
+            => own(inner.GetCommand(connection, sql, commandType, args));
         public override void AddParameters(in UnifiedCommand command, BoundArguments args) => inner.AddParameters(command, args);
         public override void UpdateParameters(in UnifiedCommand command, BoundArguments args) => inner.UpdateParameters(command, args);
         public override bool RequirePostProcess => true;
