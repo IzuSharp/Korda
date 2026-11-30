@@ -351,14 +351,17 @@ internal static class Program
         var overflow = Fails("KORM-TYPE-005", () => storage.ConvertFromStore(long.MaxValue));
         Require(overflow.InnerException is OverflowException && ((KordaOrmException)overflow).Operation == "storage", "Checked conversion cause");
 
+        var nestedOverflow = Fails("KORM-TYPE-005", () => composed.ConvertFromStore(long.MaxValue));
+        Require(nestedOverflow is KordaOrmException { Operation: "storage", InnerException: OverflowException },
+            "Composed conversions preserve the failing conversion and its original cause");
+
         var limited = SqlTypes.Define<string>(SqlTypes.Text.Descriptor with { Facets = new(Length: 1) });
         var convert = StaticConversion<string, int>.Create("digit", limited, SqlTypes.Int32, _ => "12", _ => 0);
-        Fails("KORM-TYPE-005", () => convert.ConvertToStore(1));
-        Fails("KORM-TYPE-005", () => convert.ConvertFromStore("12"));
+        Fails("KORM-BIND-005", () => convert.ConvertToStore(1));
+        Fails("KORM-BIND-005", () => convert.ConvertFromStore("12"));
         var reject = StaticConversion<string?, string?>.Create("reject", SqlTypes.NullableText, SqlTypes.NullableText,
             _ => throw new InvalidOperationException(), s => s);
-        var nullRejected = Fails("KORM-TYPE-005", () => reject.ConvertToStore(null));
-        Require(nullRejected.InnerException is KordaOrmException { Code: "KORM-BIND-004" }, "Reject happens before callback");
+        Fails("KORM-BIND-004", () => reject.ConvertToStore(null));
         var invoke = StaticConversion<string?, string?>.Create("default", SqlTypes.NullableText, SqlTypes.NullableText,
             s => s ?? "empty", _ => null, NullConversionPolicy.Invoke);
         Require(invoke.ConvertToStore(null) == "empty" && invoke.ConvertFromStore("x") is null, "Invoke accepts both null endpoints");
