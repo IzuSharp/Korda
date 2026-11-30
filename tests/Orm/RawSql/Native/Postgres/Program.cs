@@ -29,3 +29,4 @@ var document = RawParameters.Empty.With("data", AdvancedTypeCatalog.Jsonb, Jsonb
 if (session.QuerySingle<int>("SELECT (@data ->> 'n')::int", document) != 42) throw new InvalidDataException();
 
 await DynamicResults.Check(session);
+await ProcedureResults.Check(session);
