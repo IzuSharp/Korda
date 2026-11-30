@@ -122,6 +122,9 @@ def verify(root):
         assert hashlib.file_digest(candidate, "sha256").digest() == hashlib.file_digest(consumed, "sha256").digest()
     build_folder, build_files = generation()
     assert len(build_files) == 2 and all(path.is_file() for path in build_files)
+    from overlapping_builds import verify as verify_overlapping_builds
+    verify_overlapping_builds(root, env)
+
     def modes(enabled, *options):
         folder = None
         requests = set()
