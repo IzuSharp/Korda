@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Threading;
+using Korda.Orm.Generation.Analysis;
 using Korda.Orm.Generation.Compatibility;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -33,7 +34,7 @@ internal static class GenericRowDemandGraph
                 var caller = model.GetEnclosingSymbol(node.SpanStart, cancellation) as IMethodSymbol;
                 if (caller is not null)
                     foreach (var result in ResultUsageDiscovery.ResultTypes(invocation))
-                        if (!PortableTypeIdentity.Closed(result))
+                        if (result.TypeKind != TypeKind.Dynamic && !PortableTypeIdentity.Closed(result))
                             pending.Enqueue(new(caller.OriginalDefinition, result,
                                 ImmutableDictionary.Create<IMethodSymbol, int>(SymbolEqualityComparer.Default)));
                 if (target.DeclaringSyntaxReferences.IsEmpty || !(target.IsGenericMethod || target.ContainingType.IsGenericType))
@@ -64,10 +65,10 @@ internal static class GenericRowDemandGraph
             foreach (var site in sites)
             {
                 var type = Substitute(demand.Row, site.Target, compilation);
-                if (PortableTypeIdentity.Closed(type))
+                if (type.TypeKind == TypeKind.Dynamic || PortableTypeIdentity.Closed(type))
                 {
-                    if (type is INamedTypeSymbol named && !ResultUsageDiscovery.IsScalar(named) && closed.Add(type))
-                        rows.Add(ResultUsageDiscovery.Demand(named, compilation, site.Location, true));
+                    if (closed.Add(type) && TerminalMappingAnalyzer.Analyze(type, compilation, site.Location) is { } result)
+                        rows.Add(result);
                 }
                 else if (site.Caller is not null)
                     pending.Enqueue(new(site.Caller, type, path));

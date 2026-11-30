@@ -20,6 +20,16 @@ internal static class PortableTypeIdentity
         ? MetadataName(outer) + "+" + type.MetadataName
         : (type.ContainingNamespace.IsGlobalNamespace ? "" : type.ContainingNamespace.ToDisplayString() + ".") + type.MetadataName;
 
+    internal static string ClosedMetadataName(INamedTypeSymbol type)
+    {
+        var chain = new Stack<INamedTypeSymbol>();
+        for (var current = type; current is not null; current = current.ContainingType)
+            if (current.Arity != 0) chain.Push(current);
+        var name = MetadataName(type);
+        return chain.Count == 0 ? name : name + "[" +
+            string.Join(",", chain.SelectMany(owner => owner.TypeArguments).Select(FromSymbol)) + "]";
+    }
+
     internal static bool Closed(ITypeSymbol type) => type switch
     {
         IArrayTypeSymbol array => Closed(array.ElementType),

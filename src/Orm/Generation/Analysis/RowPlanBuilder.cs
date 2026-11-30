@@ -105,9 +105,7 @@ internal static class RowPlanBuilder
         }
 
         var typeName = row.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
-        var metadataName = PortableTypeIdentity.MetadataName(row);
-        if (row.IsGenericType)
-            metadataName += "[" + string.Join(",", row.TypeArguments.Select(PortableTypeIdentity.FromSymbol)) + "]";
+        var metadataName = PortableTypeIdentity.ClosedMetadataName(row);
         return new(new(typeName, metadataName, PortableTypeIdentity.FromSymbol(row), plans.ToImmutable(), valid[0].Plan!), null);
     }
 

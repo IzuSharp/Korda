@@ -41,6 +41,9 @@ var castShape = ResultShape.Flat([new(0, "Medium", SqlTypes.Int32.Descriptor, "c
 var cast = Read(Mapping<CastValues>.Get().Bind(castShape, services), "SELECT 456 AS Medium, 123 AS Small");
 Require(cast == new CastValues(123, 456) &&
     services.BindIds.Order().SequenceEqual(new[] { "cast.int16.checked", "cast.int32.checked" }), "Projection-only conversions");
+Require(Read(Mapping<Container<int>.Inner>.Get().BindRaw(services), "SELECT 32 AS Value").Value == 32 &&
+    Read(Mapping<Container<long>.Inner>.Get().BindRaw(services), "SELECT 64 AS Value").Value == 64,
+    "Distinct closures of a generic declaring type");
 var box = Read(Mapping<Box<long>>.Get().BindRaw(services), "SELECT 51 AS Value");
 Require(box.Value == 51, "Explicit closed generic hint and required initializer");
 Require(Mapping<Row<long, long?>>.Get() is not null, "Closed built-in row registration");

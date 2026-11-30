@@ -10,7 +10,9 @@ def main():
     project = Path(__file__).resolve().parent / "Mappings" / "Mappings.csproj"
     build = ["dotnet", "build", str(project), "-c", "Release"]
     subprocess.run(build, check=True)
-    for name, expected in [("BAD_OPEN", "ORMGEN001"), ("BAD_ALIAS", "ORMGEN003"), ("BAD_CTOR", "ORMGEN002")]:
+    for name, expected in [("BAD_OPEN", "ORMGEN001"), ("BAD_ALIAS", "ORMGEN003"), ("BAD_CTOR", "ORMGEN002"),
+                           ("BAD_RUNTIME", "ORMGEN010"), ("BAD_ABSTRACT", "ORMGEN001"),
+                           ("BAD_PRIVATE", "ORMGEN001"), ("BAD_UNMAPPED", "ORMGEN006")]:
         result = subprocess.run([*build, "--no-restore", f"-p:MappingCase={name}"],
                                 text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if result.returncode == 0 or set(re.findall(r": error (\w+):", result.stdout)) != {expected}:

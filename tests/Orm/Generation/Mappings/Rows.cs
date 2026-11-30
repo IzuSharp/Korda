@@ -5,9 +5,16 @@ using Korda.Orm.Execution;
 [assembly: DbCompileRow(typeof(Box<>))]
 #endif
 [assembly: DbCompileRow(typeof(Box<long>))]
+[assembly: DbCompileRow(typeof(Container<int>.Inner))]
+[assembly: DbCompileRow(typeof(Container<long>.Inner))]
 [assembly: DbCompileRow(typeof(Row<long, long?>))]
 
 internal sealed record RecordCtor(long Id, string Name, long? Score);
+
+internal static class Container<T>
+{
+    internal sealed record Inner(T Value);
+}
 
 internal sealed class Box<T>
 {
@@ -45,3 +52,26 @@ internal static class GenericProjection
     internal static void Forward<T>() => Project<Envelope<T>>();
     private static void Project<T>() => _ = Sql.Project<T>(Sql.Value(1L, SqlTypes.Int64).As("Id"));
 }
+
+#if BAD_RUNTIME
+internal static class RuntimeSelection
+{
+    internal static Projection<dynamic> Read(IField field) => Sql.Project<dynamic>(field);
+}
+#elif BAD_ABSTRACT
+[DbRow]
+internal abstract record AbstractDto(long Id);
+#elif BAD_PRIVATE
+internal static class InaccessibleType
+{
+    [DbRow]
+    private sealed record PrivateDto(long Id);
+}
+#elif BAD_UNMAPPED
+internal sealed record Unconstructible
+{
+    public long Id { get; }
+    private Unconstructible(long id) => Id = id;
+    internal static Projection<Unconstructible> Read(IField field) => Sql.Project<Unconstructible>(field);
+}
+#endif
