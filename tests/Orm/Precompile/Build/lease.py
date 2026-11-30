@@ -1,5 +1,6 @@
 """Exercise build-lifetime exclusion in independent, real dotnet MSBuild nodes."""
 from pathlib import Path
+import json
 import shutil
 import subprocess
 import sys
@@ -67,7 +68,15 @@ def verify():
         lock = root / "obj/Debug/net11.0/KordaOrm.Build.lock"
         inode = lock.stat().st_ino
         run("Rebuild", "-p:KordaOrmPrecompileMode=Off")
+        stamp = lock.with_name("KordaOrmCompileState.cache")
+        state = json.loads(stamp.read_bytes())
+        assert state["schemaOwnership"] == "generator" and state["inputHash"] == "none"
+        assert state["mode"] == "Off" and len(state["compileHash"]) == 64
+        written = stamp.stat().st_mtime_ns
+        run("Build", "-p:KordaOrmPrecompileMode=Off")
+        assert stamp.stat().st_mtime_ns == written
         run("Clean")
+        assert not stamp.exists()
         assert lock.stat().st_ino == inode
         assert (root / "obj/second/KordaOrm.Build.lock").is_file()
 

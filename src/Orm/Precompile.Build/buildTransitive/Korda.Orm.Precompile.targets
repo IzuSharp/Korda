@@ -1,5 +1,6 @@
 <Project>
   <UsingTask TaskName="Korda.Orm.Precompile.Build.BuildRootLease" AssemblyFile="$(_KordaOrmBuildTask)" />
+  <UsingTask TaskName="Korda.Orm.Precompile.Build.CompileStateStamp" AssemblyFile="$(_KordaOrmBuildTask)" />
   <Target Name="KordaOrmAcquireBuildLease"
           BeforeTargets="PrepareForBuild;BeforeClean;CoreClean;CoreCompile"
           Condition="'$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
@@ -8,5 +9,18 @@
     </PropertyGroup>
     <BuildRootLease ProjectFile="$(MSBuildProjectFullPath)" IntermediateRoot="$(IntermediateOutputPath)"
                     InvocationId="$(_KordaOrmInvocationId)" />
+  </Target>
+  <Target Name="KordaOrmPrepareOffCompilation"
+          BeforeTargets="_GenerateCompileDependencyCache;CoreCompile"
+          DependsOnTargets="KordaOrmAcquireBuildLease;GenerateGlobalUsings;GenerateAssemblyInfo"
+          Condition="'$(KordaOrmPrecompileMode)' == 'Off' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <PropertyGroup>
+      <_KordaOrmStateStamp>$(IntermediateOutputPath)KordaOrmCompileState.cache</_KordaOrmStateStamp>
+    </PropertyGroup>
+    <CompileStateStamp StampPath="$(_KordaOrmStateStamp)" Mode="Off" InputHash="none" Sources="@(Compile)" />
+    <ItemGroup>
+      <CustomAdditionalCompileInputs Include="$(_KordaOrmStateStamp)" />
+      <FileWrites Include="$(_KordaOrmStateStamp)" />
+    </ItemGroup>
   </Target>
 </Project>
