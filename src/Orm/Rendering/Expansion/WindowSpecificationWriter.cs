@@ -104,12 +104,20 @@ internal static class WindowSpecificationWriter
     {
         bool mysql = writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
         bool ascending = sort.Direction != SortDirection.Descending;
-        if (mysql && sort.Nulls != NullOrder.Unspecified && (sort.Nulls == NullOrder.First) != ascending)
+        if (mysql && sort.Nulls != NullOrder.Unspecified)
         {
-            if (boundedRange) throw ExpansionSelect.Unsupported(writer.Profile, "window.range.null-order");
-            SqlSemanticBuilder.RequireDuplicable(sort.Expression, "window.order.nulls", writer.Profile);
-            writer.Write("("); writer.Visit(sort.Expression, 0);
-            writer.Write(sort.Nulls == NullOrder.First ? " IS NULL) DESC, " : " IS NULL) ASC, ");
+            bool nativeOrder = (sort.Nulls == NullOrder.First) == ascending;
+            // An offset RANGE frame admits exactly one key. Preserve its native NULL order.
+            if (boundedRange && !nativeOrder) throw ExpansionSelect.Unsupported(writer.Profile, "window.range.null-order");
+            if (!boundedRange && SqlSemanticBuilder.Effects(sort.Expression).CanDuplicate)
+            {
+                writer.Write("(");
+                writer.Visit(sort.Expression, 0);
+                writer.Write(sort.Nulls == NullOrder.First ? " IS NOT NULL) ASC, " : " IS NULL) ASC, ");
+            }
+            else if (!nativeOrder)
+                throw new KordaOrmException("KORM-DIALECT-006", "order.nulls",
+                    "Explicit NULL ordering would evaluate an unsafe sort expression twice.") { Profile = writer.Profile };
         }
         writer.Visit(sort.Expression, 0);
         writer.Write(sort.Direction.SqlSuffix());

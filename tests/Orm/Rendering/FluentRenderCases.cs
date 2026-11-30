@@ -4,6 +4,7 @@ internal static class FluentRenderCases
 {
     internal static void Run()
     {
+        MySqlOrderAndCast();
         var rules = new RenderProfiles.Rules();
         var pg = RenderProfiles.For(DatabaseFamily.PostgreSql, rules);
         var users = Table.Define(new(["users"])).As("u");
@@ -130,6 +131,29 @@ internal static class FluentRenderCases
         duplicate.AppliedRules = [""];
         Fails("KORM-DIALECT-001", () => SqlRenderer.Render(query, RenderProfiles.For(DatabaseFamily.PostgreSql, duplicate)));
         Console.WriteLine("Native Fluent rendering, scopes, dialect callback order and shape identities passed.");
+    }
+
+    private static void MySqlOrderAndCast()
+    {
+        foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb })
+        {
+            var profile = RenderProfiles.For(family);
+            var param = Sql.Param("n", SqlTypes.NullableInt32);
+            var n = Sql.Value(param);
+            var order = SqlRenderer.Render(Sql.Select(n.As("n")).OrderBy(n.Desc().NullsFirst()), profile);
+            Require(order.Sql == "SELECT @p0 AS `n` ORDER BY (@p1 IS NOT NULL) ASC, @p2 DESC" &&
+                order.Parameters.All(p => p.Slot == param.Id), order.Sql);
+            var random = Sql.Rand().As("r");
+            Fails("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(random).OrderBy(random.Asc().NullsLast()), profile));
+        }
+        var mysql = RenderProfiles.For(DatabaseFamily.MySql);
+        var cast = SqlRenderer.Render(Sql.Select(Sql.Literal("42").Cast(SqlTypes.Text).As("s")), mysql);
+        Require(cast.Sql == "SELECT CAST('42' AS " + SqlTypes.Text.GetCastTypeName(mysql) + ") AS `s`" &&
+            cast.Sql.Contains("CHAR CHARACTER SET utf8mb4", StringComparison.Ordinal), cast.Sql);
+        Require(SqlTypes.Time.GetCastTypeName(mysql) == "TIME(6)" &&
+            SqlTypes.Timestamp.GetCastTypeName(mysql) == "DATETIME(6)", "MySQL temporal cast names");
+        Require(SqlTypeSpellings.Cast(SqlTypes.Decimal.Descriptor with { Facets = new(Precision: 66) }, mysql.Family) is null,
+            "MySQL decimal precision limit");
     }
 
     private static void Fails(string diagnostic, Action action)
