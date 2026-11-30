@@ -1,0 +1,26 @@
+namespace Korda.Orm.Execution;
+
+internal static class BuiltInMapping<T>
+{
+    internal static readonly CompiledMapping<T>? Instance;
+    static BuiltInMapping()
+    {
+        if (typeof(T) == typeof(DynamicRecord))
+            Instance = (CompiledMapping<T>)(object)new DynamicRecordCompiledMapping();
+        else if (typeof(T) == typeof(bool) || typeof(T) == typeof(bool?) ||
+                 typeof(T) == typeof(short) || typeof(T) == typeof(short?) ||
+                 typeof(T) == typeof(int) || typeof(T) == typeof(int?) ||
+                 typeof(T) == typeof(long) || typeof(T) == typeof(long?) ||
+                 typeof(T) == typeof(ulong) || typeof(T) == typeof(ulong?) ||
+                 typeof(T) == typeof(float) || typeof(T) == typeof(float?) ||
+                 typeof(T) == typeof(double) || typeof(T) == typeof(double?) ||
+                 typeof(T) == typeof(decimal) || typeof(T) == typeof(decimal?) ||
+                 typeof(T) == typeof(Guid) || typeof(T) == typeof(Guid?) ||
+                 typeof(T) == typeof(DateOnly) || typeof(T) == typeof(DateOnly?) ||
+                 typeof(T) == typeof(TimeOnly) || typeof(T) == typeof(TimeOnly?) ||
+                 typeof(T) == typeof(DateTime) || typeof(T) == typeof(DateTime?) ||
+                 typeof(T) == typeof(DateTimeOffset) || typeof(T) == typeof(DateTimeOffset?) ||
+                 typeof(T) == typeof(string) || typeof(T) == typeof(byte[]))
+            Instance = new ScalarCompiledMapping<T>();
+    }
+}

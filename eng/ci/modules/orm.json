@@ -152,16 +152,20 @@
   },
   "orm-schema": {
     "sources": ["src/Orm/Schema/"],
-    "tests": ["tests/Orm/Schema/"]
+    "tests": ["tests/Orm/Schema/"],
+    "run": ["bash", "tests/Orm/Schema/check.sh"],
+    "resources": ["dotnet", "native"]
   },
   "orm-execution": {
     "sources": ["src/Orm/Execution/Korda.Orm.Execution.csproj", "src/Orm/Execution/packages.lock.json", "src/Orm/Execution/packages.*.aot.lock.json"],
     "includes": ["orm-execution-core", "orm-batch", "orm-multiresult", "orm-rawsql"]
   },
   "orm-execution-core": {
-    "sources": ["src/Orm/Execution/OrmSession.cs", "src/Orm/Execution/QueryExecutionExtensions.cs", "src/Orm/Execution/Mapping.cs", "src/Orm/Execution/LayoutCommandFactory.cs", "src/Orm/Execution/InvocationLease.cs", "src/Orm/Execution/CommandOptions.cs", "src/Orm/Execution/ProviderCodecCatalog.cs", "src/Orm/Execution/ProviderCodecCatalogBuilder.cs", "src/Orm/Execution/ProviderCodecs.cs", "src/Orm/Execution/AssemblyInfo.cs", "src/Orm/Execution/Compiled/", "src/Orm/Execution/Metadata/", "src/Orm/Execution/ProviderServices.cs", "src/Orm/Execution/BoundArguments.cs", "src/Orm/Execution/MutationExecutionExtensions.cs", "src/Orm/Execution/MappingAttributes.cs", "src/Orm/Execution/ScalarCompiledMapping.cs", "src/Orm/Execution/BuiltInMapping.cs", "src/Orm/Execution/RowMappings.cs", "src/Orm/Execution/DynamicRecordCompiledMapping.cs", "src/Orm/Execution/SingleUseStream.cs"],
+    "sources": ["src/Orm/Execution/OrmSession.cs", "src/Orm/Execution/QueryExecutionExtensions.cs", "src/Orm/Execution/Mapping.cs", "src/Orm/Execution/LayoutCommandFactory.cs", "src/Orm/Execution/InvocationLease.cs", "src/Orm/Execution/CommandOptions.cs", "src/Orm/Execution/ProviderCodecCatalog.cs", "src/Orm/Execution/ProviderCodecCatalogBuilder.cs", "src/Orm/Execution/ProviderCodecs.cs", "src/Orm/Execution/AssemblyInfo.cs", "src/Orm/Execution/Compiled/", "src/Orm/Execution/Metadata/", "src/Orm/Execution/ProviderServices.cs", "src/Orm/Execution/BoundArguments.cs", "src/Orm/Execution/MutationExecutionExtensions.cs", "src/Orm/Execution/MappingAttributes.cs", "src/Orm/Execution/ScalarCompiledMapping.cs", "src/Orm/Execution/BuiltInMapping.cs", "src/Orm/Execution/RowMappings.cs", "src/Orm/Execution/DynamicRecordCompiledMapping.cs", "src/Orm/Execution/SingleUseStream.cs", "src/Orm/Execution/ParameterTarget.cs", "src/Orm/Execution/ParameterNameRules.cs", "src/Orm/Execution/ProviderExecutionCapabilities.cs"],
     "tests": ["tests/Orm/Execution/"],
-    "depends": ["orm-contracts", "orm-types", "orm-language", "orm-render", "orm-schema"]
+    "depends": ["orm-contracts", "orm-types", "orm-language", "orm-render", "orm-schema"],
+    "run": ["python3", "tests/Orm/Execution/check.py", "--mode", "native"],
+    "resources": ["dotnet", "native"]
   },
   "orm-batch": {
     "sources": ["src/Orm/Execution/Batch/", "src/Orm/Execution/Batch/BatchPlan.cs", "src/Orm/Execution/Batch/BatchOptions.cs", "src/Orm/Execution/Batch/BatchResult.cs"],
@@ -182,6 +186,8 @@
     "sources": ["src/Orm/Generation/", "src/Orm/Generation/Raw/RowGenerator.Raw.cs"],
     "tests": ["tests/Orm/Generation/"],
     "depends": ["orm-schema", "orm-contracts", "orm-execution"],
+    "run": ["bash", "tests/Orm/Generation/check.sh"],
+    "resources": ["dotnet", "native"],
     "shared_inputs": ["Directory.Build.props", "global.json", "NuGet.Config"]
   },
   "orm-postgres-driver": {
@@ -198,7 +204,9 @@
   },
   "orm-advanced-types": {
     "sources": ["src/Orm/AdvancedTypes/"],
-    "tests": ["tests/Orm/AdvancedTypes/"]
+    "tests": ["tests/Orm/AdvancedTypes/"],
+    "run": ["python3", "tests/Orm/AdvancedTypes/verify.py"],
+    "resources": ["dotnet", "native"]
   },
   "orm-nested": {
     "sources": ["src/Orm/Nested/"],
