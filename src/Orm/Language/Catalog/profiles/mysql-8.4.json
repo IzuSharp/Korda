@@ -13950,7 +13950,8 @@
       "AvailabilityId": "json-value.singular-path.bound-json-default",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
       "Phase": "Dialect",
@@ -13976,7 +13977,8 @@
       "AvailabilityId": "json-value.singular-path.scalar-json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
       "Phase": "Dialect",
@@ -14076,7 +14078,8 @@
       "AvailabilityId": "mysql.json-value.singular-path.text",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
       "Phase": "Dialect",
@@ -14102,7 +14105,8 @@
       "AvailabilityId": "json-value.singular-path.bound-json-default",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
       "Phase": "Dialect",
@@ -14128,7 +14132,8 @@
       "AvailabilityId": "json-value.singular-path.scalar-json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
       "Phase": "Dialect",
@@ -14228,7 +14233,8 @@
       "AvailabilityId": "mysql.json-value.singular-path.text",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
       "Phase": "Dialect",
@@ -14319,7 +14325,8 @@
       "AvailabilityId": "json-query.singular-path.json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.query",
       "Phase": "Dialect",
@@ -14332,7 +14339,8 @@
       "AvailabilityId": "json-value.singular-path.scalar-json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
       "Phase": "Dialect",
@@ -14416,7 +14424,8 @@
       "AvailabilityId": "mysql.json-value.singular-path.text",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
       "Phase": "Dialect",
@@ -14481,7 +14490,8 @@
       "AvailabilityId": "json-query.singular-path.json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.query",
       "Phase": "Dialect",
@@ -14494,7 +14504,8 @@
       "AvailabilityId": "json-value.singular-path.scalar-json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
       "Phase": "Dialect",
@@ -14578,7 +14589,8 @@
       "AvailabilityId": "mysql.json-value.singular-path.text",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
       "Phase": "Dialect",
@@ -15247,6 +15259,19 @@
     },
     {
       "OperationId": "document.json-query",
+      "AvailabilityId": "json-path.unproved-enclosing-width",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.enclosing-packet",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
       "AvailabilityId": "json-query.multiple-or-unverified-path",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -15289,7 +15314,8 @@
       "AvailabilityId": "json-query.singular-path.json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.query",
       "Phase": "Dialect",
@@ -15351,6 +15377,19 @@
     },
     {
       "OperationId": "document.json-value",
+      "AvailabilityId": "json-path.unproved-enclosing-width",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.enclosing-packet",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
       "AvailabilityId": "json-value.singular-path.correlated-default",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -15367,7 +15406,8 @@
       "AvailabilityId": "json-value.singular-path.scalar-json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
       "Phase": "Dialect",
@@ -15432,7 +15472,8 @@
       "AvailabilityId": "mysql.json-value.singular-path.text",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
       "Phase": "Dialect",
@@ -15796,7 +15837,8 @@
       "AvailabilityId": "json-query.singular-path.json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.query",
       "Phase": "Dialect",
@@ -15809,7 +15851,8 @@
       "AvailabilityId": "json-value.singular-path.scalar-json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
       "Phase": "Dialect",
@@ -15893,7 +15936,8 @@
       "AvailabilityId": "mysql.json-value.singular-path.text",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
       "Phase": "Dialect",
@@ -15958,7 +16002,8 @@
       "AvailabilityId": "json-query.singular-path.json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.query",
       "Phase": "Dialect",
@@ -15971,7 +16016,8 @@
       "AvailabilityId": "json-value.singular-path.scalar-json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
       "Phase": "Dialect",
@@ -16055,7 +16101,8 @@
       "AvailabilityId": "mysql.json-value.singular-path.text",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
       "Phase": "Dialect",
@@ -16091,6 +16138,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.unproved-enclosing-width",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.json-table-path.enclosing-packet",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-query.multiple-or-unverified-path",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -16133,7 +16193,8 @@
       "AvailabilityId": "json-query.singular-path.json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.query",
       "Phase": "Dialect",
@@ -16146,7 +16207,8 @@
       "AvailabilityId": "json-value.singular-path.scalar-json",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.scalar",
       "Phase": "Dialect",
@@ -16243,7 +16305,8 @@
       "AvailabilityId": "mysql.json-value.singular-path.text",
       "State": "Emulated",
       "ValidatorIds": [
-        "document.json-options"
+        "document.json-options",
+        "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
       "Phase": "Dialect",

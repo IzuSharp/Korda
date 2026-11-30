@@ -134,7 +134,7 @@ _SOURCES = {
     _RENDER + "Documents/MariaJsonAggregateWriter.cs": (*_DOCUMENTS, "aggregates.mariadb"),
     _RENDER + "Documents/JsonArrayQueryWriter.cs": ("documents.mariadb",),
     _RENDER + "Documents/DocumentAggregateWriter.cs": _DOCUMENTS,
-    _RENDER + "Documents/MySqlJsonPacket.cs": ("documents.mysql",),
+    _RENDER + "Documents/MySqlJsonPacket.cs": _DOCUMENTS,
     _RENDER + "Documents/MySqlDocumentPathWriter.cs": _DOCUMENTS,
     _RENDER + "Documents/MySqlJsonValueWriter.cs": ("documents.mysql",),
     _RENDER + "Documents/JsonFunctionWriter.cs": _DOCUMENTS,

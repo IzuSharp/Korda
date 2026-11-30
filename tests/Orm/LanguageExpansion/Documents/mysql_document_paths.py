@@ -7,6 +7,10 @@ import subprocess
 def verify(client, family, directory, env=None):
     mysql = family == "mysql"
     prefix = "MySql" if mysql else "MariaDb"
+    limit = subprocess.run([*client, "--batch", "--skip-column-names"], input="SELECT @@max_allowed_packet",
+                           text=True, capture_output=True, env=env, check=True)
+    if int(limit.stdout.strip()) == 4096:
+        return verify_packet(client, family, directory, env)
     executed = 0
 
     def execute(case, document, *, metadata=False):
@@ -103,3 +107,55 @@ def verify(client, family, directory, env=None):
     else:
         assert proof.stdout.rstrip("\n") == "NULL", proof.stdout
     print(f"{prefix} verified {executed} prepared SQL/JSON outcome, wrapper, type and error cases.")
+
+
+def verify_packet(client, family, directory, env=None):
+    """Replay the prepared source at the actual 4096-byte server limit."""
+    prefix = "MySql" if family == "mysql" else "MariaDb"
+
+    def run(sql):
+        return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+                              input=sql, text=True, capture_output=True, env=env)
+
+    assert run("SELECT @@max_allowed_packet").stdout.strip() == "4096"
+    forms = ["direct", "derived", "ctas"]
+    checked = 0
+    for n in (682, 683):
+        for name, wrappers in (("query", 0), ("conditional", 0), ("wrapped", 1), ("composed", 2), ("nested", 3)):
+            original = (directory / (prefix + "-path-" + name + ".sql")).read_text() + " AS result"
+            for form in forms:
+                selected = (original if form == "direct" else "SELECT result FROM (" + original + ") AS d"
+                            if form == "derived" else "CREATE TEMPORARY TABLE path_check AS " + original)
+                script = ("SET NAMES utf8mb4; SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY'; "
+                          "SET @p=CONCAT('{\"n\":[', REPEAT('1000,'," + str(n-1) + "),'1000]}'); "
+                          "SET @s=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4); PREPARE p FROM @s; EXECUTE p USING @p;")
+                if form == "ctas":
+                    script += " SELECT result FROM path_check;"
+                actual = run(script)
+                checked += 1
+                fits = n * 6 + wrappers * 2 <= 4096 or (family == "mariadb" and wrappers == 0)
+                if not fits:
+                    assert actual.returncode and ("1242" in actual.stderr or "1301" in actual.stderr), (family, n, name, form, actual.stdout[:150], actual.stderr)
+                    continue
+                assert actual.returncode == 0, (family, n, name, form, actual.stderr)
+                value = json.loads(actual.stdout)
+                for _ in range(wrappers):
+                    assert len(value) == 1
+                    value = value[0]
+                assert value == [1000] * n, (family, n, name, form)
+    fallback = (directory / (prefix + "-path-scalar-default.sql")).read_text()
+    for n in (681, 683):
+        for document in ({"n": 12}, {}, {"n": []}):
+            script = ("SET @fallback=CONCAT('[',REPEAT('1000,'," + str(n-1) + "),'1000]'); "
+                      "SET @doc=CONVERT(0x" + json.dumps(document).encode().hex() + " USING utf8mb4), "
+                      "@s=CONVERT(0x" + fallback.encode().hex() + " USING utf8mb4); "
+                      "PREPARE p FROM @s; EXECUTE p USING @fallback,@fallback,@doc;")
+            actual = run(script)
+            checked += 1
+            if document == {"n": 12}:
+                assert actual.returncode == 0 and actual.stdout.strip() == "12", (family, n, document, actual.stderr)
+            elif n == 683 and family == "mysql":
+                assert actual.returncode and ("1242" in actual.stderr or "1301" in actual.stderr), (family, n, document, actual.stderr)
+            else:
+                assert actual.returncode == 0 and json.loads(actual.stdout) == [1000] * n, (family, n, document, actual.stderr)
+    print(f"{prefix} verified {checked} packet-boundary rows through direct SELECT, derived SELECT and CTAS.")

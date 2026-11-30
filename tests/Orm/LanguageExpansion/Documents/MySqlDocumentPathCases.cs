@@ -6,7 +6,11 @@ internal static class MySqlDocumentPathCases
     {
         foreach (var family in families)
         {
-            var profile = ExpansionFixtureProfiles.For(family);
+            var declared = ExpansionFixtureProfiles.For(family);
+            var profile = declared with {
+                MinimumVersion = new Version(declared.MinimumVersion.Major, declared.MinimumVersion.Minor, 0),
+                MaximumExclusive = new Version(declared.MaximumExclusive.Major, declared.MaximumExclusive.Minor, 0, 0)
+            };
             var caps = ExpansionCatalog.Describe(profile);
             if (caps.Require("document.json-query", "json-query.singular-path.json").State != SqlCapabilityState.Emulated ||
                 caps.Require("document.default-on-empty", "json-value.singular-path.bound-json-default").State != SqlCapabilityState.Emulated ||
@@ -16,8 +20,38 @@ internal static class MySqlDocumentPathCases
             var input = Sql.Value(document);
             var path = Sql.Literal("$.n", SqlTypes.Text);
             var query = Sql.JsonQuery(input, path).Returning(Sql.NullableJsonType);
+            foreach (var outside in new[] {
+                profile with { MinimumVersion = new Version(profile.MinimumVersion.Major, profile.MinimumVersion.Minor - 1, 0) },
+                profile with { MaximumExclusive = new Version(profile.MaximumExclusive.Major, profile.MaximumExclusive.Minor, 0, 1) }
+            })
+            {
+                void Outside<T>(Field<T> expression, string reason)
+                {
+                    try { new TestWriter(outside, _ => throw new Exception("Out-of-range profile visited a bind.")).Render(expression.Node); }
+                    catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == reason) { return; }
+                    throw new Exception("An unverified version entered path lowering.");
+                }
+                Outside(query.NullOnEmpty(), "document.json-table-path.version");
+                if (family == DatabaseFamily.MySql)
+                    Outside(Sql.JsonValue(input,path).Returning(SqlTypes.NullableInt64), "document.mysql.json-value.version");
+            }
             Emit("query", query.WithoutWrapper().NullOnEmpty().ErrorOnError());
             Emit("quoted-member", Sql.JsonQuery(input, Sql.Literal("$.\"o'clock.🍑\"", SqlTypes.Text)).NullOnEmpty());
+            Emit("composed", Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty()));
+            Emit("nested", Sql.JsonArray(Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty())));
+            var sub = Sql.Select(query.WithoutWrapper().As("payload"));
+            var derived = sub.AsTable("results");
+            RequireRejection(Sql.Select(Sql.JsonArray(derived.Column("payload", Sql.NullableJsonType))).From(derived).Node);
+            var definition = Sql.Cte("paths", sub);
+            var cte = definition.As("p");
+            RequireRejection(Sql.Select(Sql.JsonArray(cte.Column("payload", Sql.NullableJsonType))).From(cte).With(definition).Node);
+            RequireRejection(Sql.Select(Sql.JsonArray(query, Sql.Literal(5,SqlTypes.Int32))).Node);
+            void RequireRejection(QueryNode select)
+            {
+                try { StoredAggregateInputs.Validate(select,profile); }
+                catch (KordaOrmException e) when (e.Code=="KORM-DIALECT-001" && e.Operation=="document.json-table-path.enclosing-packet") { return; }
+                throw new Exception("The outer JSON representation has no validated packet budget.");
+            }
             Emit("conditional", query.WithConditionalWrapper().NullOnEmpty());
             Emit("wrapped", query.WithUnconditionalWrapper().WithJsonOnEmpty(JsonPathOutcome.EmptyObject));
             Emit("query-error", query.ErrorOnEmpty().NullOnError());
@@ -67,6 +101,7 @@ internal static class MySqlDocumentPathCases
 
             void Emit<T>(string name, Field<T> field)
             {
+                StoredAggregateInputs.Validate(Sql.Select(field).Node, profile);
                 int count = 0;
                 var writer = new TestWriter(profile, parameter =>
                 {

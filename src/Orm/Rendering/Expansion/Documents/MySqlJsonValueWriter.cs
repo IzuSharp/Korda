@@ -6,7 +6,7 @@ internal static class MySqlJsonValueWriter
 {
     internal static void Write(JsonConstructionNode node, ISqlWriter writer)
     {
-        if (writer.Profile.MinimumVersion < new Version(8, 4) || writer.Profile.MaximumExclusive > new Version(8, 5))
+        if (writer.Profile.MinimumVersion < new Version(8, 4) || writer.Profile.MaximumExclusive > new Version(8, 5, 0, 0))
             throw Unsupported("document.mysql.json-value.version", "The supported MySQL JSON_VALUE profile is 8.4.");
 
         // A JSON null or SQL NULL can return SQL NULL even with ERROR on both exceptional outcomes.

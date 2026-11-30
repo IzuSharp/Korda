@@ -6,12 +6,17 @@ namespace Korda.Orm;
 // explicit outcomes, JSON_TABLE retains the empty/error distinction instead of dropping it.
 internal static class MySqlDocumentPathWriter
 {
-    internal static void Write(JsonConstructionNode node, ISqlWriter writer)
+    internal static bool CheckedOrigin(SqlNode value) => value is JsonConstructionNode node &&
+        node.Operation is FunctionId.JsonQuery or FunctionId.JsonValue &&
+        (node.Returning is not null || node.Wrapper != JsonWrapper.Default || node.OnEmpty.Policy != DocumentOnOutcome.Default || node.OnError.Policy != DocumentOnOutcome.Default) &&
+        (node.ResultType == Sql.NullableJsonType.Descriptor || node.ResultType == SqlTypes.NullableText.Descriptor);
+
+    internal static void Write(JsonConstructionNode node, ISqlWriter writer, int enclosingBytes = 0)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         var version = mysql ? new Version(8, 4) : new Version(11, 8);
         if (writer.Profile.MinimumVersion < version ||
-            writer.Profile.MaximumExclusive > new Version(version.Major, version.Minor + 1))
+            writer.Profile.MaximumExclusive > new Version(version.Major, version.Minor + 1, 0, 0))
             throw Guard("version", "Unverified JSON_TABLE path profile.");
 
         bool query = node.Operation == FunctionId.JsonQuery;
@@ -36,22 +41,22 @@ internal static class MySqlDocumentPathWriter
             // The text probe distinguishes a scalar from an object/array without changing its
             // JSON spelling. Each SQL fallback remains lazy in its own CASE branch.
             writer.Write("CASE WHEN j.scalar_value IS NULL THEN CASE WHEN j.present=0 THEN ");
-            WriteFallback(node.OnEmpty, mysql, writer);
+            WriteFallback(node.OnEmpty, mysql, writer, enclosingBytes);
             writer.Write(" WHEN JSON_TYPE(j.v) IN ('ARRAY','OBJECT') THEN ");
-            WriteFallback(node.OnError, mysql, writer);
-            writer.Write(" ELSE NULL END ELSE j.v END");
+            WriteFallback(node.OnError, mysql, writer, enclosingBytes);
+            writer.Write(" ELSE NULL END ELSE ");
+            CheckedJson("j", false, mysql, writer, enclosingBytes);
+            writer.Write(" END");
         }
         else if (!query)
-            writer.Write("j.v");
+            writer.Write("CASE WHEN OCTET_LENGTH(j.v)>@@max_allowed_packet THEN " + Overflow("j") + " ELSE j.v END");
         else
         {
             // MySQL maps a present JSON null to SQL NULL in JSON_TABLE. The independent
             // EXISTS column distinguishes it from a missing item. An SQL NULL document
             // yields no rows, so the enclosing scalar subquery also returns SQL NULL.
             writer.Write("CASE WHEN j.present=0 THEN j.v ELSE ");
-            if (node.Wrapper == JsonWrapper.Unconditional) writer.Write("JSON_ARRAY(JSON_EXTRACT(j.v, '$'))");
-            else if (mysql) writer.Write("COALESCE(j.v, CAST('null' AS JSON))");
-            else writer.Write("j.v");
+            CheckedJson("j", node.Wrapper == JsonWrapper.Unconditional, mysql, writer, enclosingBytes);
             writer.Write(" END");
         }
         writer.Write(" FROM JSON_TABLE(");
@@ -59,7 +64,7 @@ internal static class MySqlDocumentPathWriter
         writer.Visit(document, 0);
         if (mysql) writer.Write(" AS JSON)");
         writer.Write(", '$' COLUMNS(");
-        if (query || scalarJson) writer.Write("present INT EXISTS PATH '" + sqlPath + "', ");
+        writer.Write("present INT EXISTS PATH '" + sqlPath + "', ");
         if (scalarJson)
             writer.Write("v JSON PATH '" + sqlPath + "' NULL ON EMPTY NULL ON ERROR, scalar_value LONGTEXT");
         else writer.Write(query ? "v JSON" : "v LONGTEXT");
@@ -74,12 +79,35 @@ internal static class MySqlDocumentPathWriter
         _ => "NULL"
     };
 
-    private static void WriteFallback(DocumentOutcome outcome, bool mysql, ISqlWriter writer)
+    private static string Overflow(string alias) =>
+        "(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS k_overflow WHERE " + alias + ".present>=0)";
+
+    private static void CheckedJson(string alias, bool wrap, bool mysql, ISqlWriter writer, int enclosingBytes)
+    {
+        int reserve = checked(enclosingBytes + (wrap ? 2 : 0));
+        string value = alias + ".v";
+        string expanded = "JSON_EXTRACT(" + value + ", '$')";
+        string nullResult = wrap ? "JSON_ARRAY(NULL)" : mysql ? "CAST('null' AS JSON)" : "'null'";
+        string measured = !mysql && reserve == 0 ? value : expanded;
+        writer.Write("CASE WHEN " + value + " IS NULL THEN " + nullResult +
+            " WHEN COALESCE(OCTET_LENGTH(" + measured + "),0) NOT BETWEEN 1 AND @@max_allowed_packet-" +
+            reserve.ToString(CultureInfo.InvariantCulture) + " THEN " + Overflow(alias) + " ELSE ");
+        writer.Write(wrap ? "JSON_ARRAY(" + expanded + ")" : value);
+        writer.Write(" END");
+    }
+
+    private static void WriteFallback(DocumentOutcome outcome, bool mysql, ISqlWriter writer, int enclosingBytes)
     {
         if (outcome.Policy != DocumentOnOutcome.Value) { writer.Write("NULL"); return; }
-        writer.Write(mysql ? "CAST(" : "JSON_EXTRACT(");
+        // The fallback is bound and checked inside its CASE arm only. A non-null JSON null
+        // and an SQL NULL (no JSON_TABLE row) retain different values.
+        writer.Write("(SELECT ");
+        CheckedJson("f", false, mysql, writer, enclosingBytes);
+        writer.Write(" FROM JSON_TABLE(");
+        if (mysql) writer.Write("CAST(");
         writer.Visit(outcome.DefaultValue!, 0);
-        writer.Write(mysql ? " AS JSON)" : ", '$')");
+        if (mysql) writer.Write(" AS JSON)");
+        writer.Write(", '$' COLUMNS(present INT EXISTS PATH '$', v JSON PATH '$')) AS f)");
     }
 
     private static string Outcome(DocumentOutcome value, bool query, SqlProfile profile) => value.Policy switch
