@@ -145,8 +145,8 @@ internal static class ParameterAndShapeCases
         var second = Sql.Param("second", SqlTypes.Timestamp);
         var elapsed = Sql.Select(Sql.TimestampDiff(Sql.Value(first), Sql.Value(second)).As("delta"));
         var localElapsed = Sql.Select(Sql.LocalDateTimeDiff(Sql.Value(first), Sql.Value(second)).As("delta"));
-        var ticks = SqlTypes.Define<DateTime>(SqlTypes.Timestamp.Descriptor with { Facets = new(Precision: 7) }, v => v);
-        var fine = Sql.Select(Sql.TimestampDiff(Sql.Value(Sql.Param("ticks", ticks)), Sql.Value(second)));
+        var ticks = SqlTypes.Define(SqlTypes.DayToSecond.Descriptor with { Facets = new(Precision: 7) }, SqlTypes.DayToSecond);
+        var fine = Sql.Select(Sql.Literal(TimeSpan.FromTicks(1), ticks));
         foreach (var family in new[] { DatabaseFamily.PostgreSql, DatabaseFamily.Sqlite, DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
             var profile = RenderProfiles.For(family);

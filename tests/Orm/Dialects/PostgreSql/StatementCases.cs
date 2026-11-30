@@ -92,9 +92,11 @@ internal static partial class Program
         var field = U.Column("bounds", range.Type);
         var contains = Sql.RangeContains(range, field, Id);
         Check(SqlRenderer.Render(Sql.Select(Id).From(U).Where(contains), Pg).Sql.Contains(" @> "));
-        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.CurrentOffsetTime()), Pg));
-        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(U.Column("at", SqlTypes.OffsetTime)).From(U), Pg));
-        Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("at", SqlTypes.OffsetTime))), Pg));
+        Check(SqlRenderer.Render(Sql.Select(Sql.CurrentOffsetTime()), Pg).Sql.Contains("CURRENT_TIME", StringComparison.Ordinal));
+        var column = SqlRenderer.Render(Sql.Select(U.Column("at", SqlTypes.OffsetTime)).From(U), Pg);
+        Check(column.Result.Columns is [{ Type.Id.Value: "timetz" }]);
+        var bound = SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("at", SqlTypes.OffsetTime))), Pg);
+        Check(bound.Parameters is [{ Type.Id.Value: "timetz" }]);
     }
 
     private static void WindowAndLock()
