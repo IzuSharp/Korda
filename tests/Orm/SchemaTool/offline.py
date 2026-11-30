@@ -101,15 +101,19 @@ with tempfile.TemporaryDirectory() as directory:
     assert original == manifest.read_bytes()
     run("generate", "--input", SNAPSHOT, "--output", output, "--mappings", "true", code=2)
     assert original == manifest.read_bytes()
-    sdk, location = subprocess.check_output(["dotnet", "--list-sdks"], text=True).splitlines()[-1].split(" [")
-    dotnet = Path(location.rstrip("]")).parent
-    refs = sorted((dotnet / "packs/Microsoft.NETCore.App.Ref").glob("11.*/ref/net11.0"))[-1]
+    sdk = json.loads(subprocess.check_output([
+        "dotnet", "msbuild", "src/Orm/SchemaTool/Korda.Orm.SchemaTool.csproj", "-nologo", "-t:ResolveFrameworkReferences",
+        "-getProperty:MSBuildToolsPath,TargetFramework", "-getItem:ResolvedTargetingPack",
+    ]))
+    netcore, = (pack for pack in sdk["Items"]["ResolvedTargetingPack"] if pack["Identity"] == "Microsoft.NETCore.App")
+    refs = Path(netcore["Path"]) / "ref" / sdk["Properties"]["TargetFramework"]
+    compiler = Path(sdk["Properties"]["MSBuildToolsPath"]) / "Roslyn/bincore/csc.dll"
     response = root / "schema.rsp"
     references = "".join(
         f'-r:"{path}"\n' for path in [*refs.glob("*.dll"), *TOOL.parent.glob("Korda.Orm.*.dll"), TOOL.parent / "Dapper.AOT.dll"]
         if path != TOOL)
     response.write_text("-target:library\n-out:Fixture.dll\n" + references)
-    verify_physical_owner(root, dotnet / "sdk" / sdk / "Roslyn/bincore/csc.dll", references)
+    verify_physical_owner(root, compiler, references)
     run("generate", "--input", SNAPSHOT, "--output", output, "--mappings", "true", "--mapping-compilation", response)
     mapped = {e["path"] for e in json.loads(manifest.read_bytes())["files"]}
     assert any(p.startswith("Row_") for p in mapped)
