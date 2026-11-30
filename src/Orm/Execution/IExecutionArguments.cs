@@ -40,7 +40,7 @@ internal abstract class ExecutionArguments<TArgs>(TArgs values) : IExecutionArgu
         catch (Exception primary)
         {
             try { command.Dispose(); }
-            catch (Exception cleanup) { primary.Data["KordaCleanupException"] = cleanup; }
+            catch (Exception cleanup) { CommandInitialization.RecordCleanup(primary, cleanup); }
             throw;
         }
     }
