@@ -72,6 +72,7 @@ public sealed partial class RowGenerator : IIncrementalGenerator
             if (!all.IsEmpty)
                 output.AddSource("KordaOrm.Registration.g.cs", RegistrationWriter.Emit(all));
         });
+        SchemaInputPipeline.Initialize(context);
         InitializeRaw(context);
     }
 

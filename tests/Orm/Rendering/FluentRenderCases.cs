@@ -1,0 +1,146 @@
+using Korda.Orm;
+
+internal static class FluentRenderCases
+{
+    internal static void Run()
+    {
+        var rules = new RenderProfiles.Rules();
+        var pg = RenderProfiles.For(DatabaseFamily.PostgreSql, rules);
+        var users = Table.Define(new(["users"])).As("u");
+        var id = users.Column("id", SqlTypes.Int32);
+        var slot = Sql.Param("id", SqlTypes.Int32);
+        var query = Sql.Select(id.As("Id")).From(users).Where(id.Eq(slot)).OrderBy(id.Asc());
+        var plan = SqlRenderer.Render(query, pg);
+        Require(plan.Sql == """SELECT "u"."id" AS "Id" FROM "users" AS "u" WHERE "u"."id" = $1 ORDER BY "u"."id" ASC""", plan.Sql);
+        Require(plan.Parameters is [{ Slot: var actual, Ordinal: 0, Name.Length: 0 }] && actual == slot.Id, "PostgreSQL layout");
+        Require(plan.Result.Columns is [{ Alias: "Id" }] && plan.Profile.Rules is null, "Frozen result and profile");
+        Require(rules.Descriptions == 1 && rules.Lowerings == 1, "One capability snapshot and one dialect lowering");
+
+        var repeated = query.Where(id.Eq(slot).Or(id.Gt(slot)));
+        var numbered = SqlRenderer.Render(repeated, pg);
+        Require(numbered.Parameters.Select(p => p.Slot).SequenceEqual([slot.Id, slot.Id]) &&
+            numbered.Sql.Contains("$1", StringComparison.Ordinal) && numbered.Sql.Contains("$2", StringComparison.Ordinal), "Repeated slot");
+        var sqlite = SqlRenderer.Render(repeated, RenderProfiles.For(DatabaseFamily.Sqlite));
+        Require(sqlite.Parameters.Select(p => p.Name).SequenceEqual(["p0", "p1"]) && sqlite.Sql.Contains("@p1", StringComparison.Ordinal), "Named physical order");
+        var bound = SqlRenderer.RenderAndBind(repeated, pg, ParameterValues.Empty.With(slot, 4));
+        var rebound = SqlRenderer.RenderAndBind(repeated, pg, ParameterValues.Empty.With(slot, 9));
+        Require(bound.Template.Id == rebound.Template.Id && bound.Values.GetCaptured(slot).Value == 4 &&
+            rebound.Values.GetCaptured(slot).Value == 9, "No value retention across bindings");
+
+        var list = Sql.ListParam("ids", SqlTypes.Int32);
+        var membership = query.Where(id.In(list));
+        var zero = SqlRenderer.Render(membership, pg, RenderShape.Empty.WithList(list, 0));
+        Require(zero.ListParameters is [{ Count: 0 }] && zero.Parameters.IsEmpty && zero.Sql.Contains("WHERE FALSE", StringComparison.Ordinal), "Empty membership");
+        Fails("KORM-BIND-001", () => zero.Bind(ParameterValues.Empty));
+        var three = SqlRenderer.RenderAndBind(membership, pg, ParameterValues.Empty.WithList(list, new[] { 2, 3, 5 }));
+        Require(three.Template.Parameters.Select(p => p.ElementIndex).SequenceEqual([0, 1, 2]), "Expanded physical indices");
+        Fails("KORM-BIND-003", () => three.Template.Bind(ParameterValues.Empty.WithList(list, new[] { 2, 5 })));
+
+        var distinct = Sql.Select(id).From(users).DistinctOn(id).OrderBy(id.Asc());
+        var nativeDistinct = SqlRenderer.Render(distinct, pg);
+        var emulatedDistinct = SqlRenderer.Render(distinct, RenderProfiles.For(DatabaseFamily.Sqlite));
+        Require(nativeDistinct.AppliedRuleIds.IsEmpty && nativeDistinct.Sql.Contains("DISTINCT ON", StringComparison.Ordinal),
+            "Native DISTINCT ON");
+        Require(emulatedDistinct.AppliedRuleIds.SequenceEqual(["distinct-on.row-number"]) &&
+            emulatedDistinct.Sql.Contains("ROW_NUMBER()", StringComparison.OrdinalIgnoreCase),
+            $"Ranked DISTINCT ON ({string.Join(", ", emulatedDistinct.AppliedRuleIds)}): {emulatedDistinct.Sql}");
+        var compiledDistinct = SqlTemplates.FromCompiled<int>(emulatedDistinct.Id, emulatedDistinct.Sql,
+            emulatedDistinct.Profile, emulatedDistinct.Parameters, emulatedDistinct.ListParameters,
+            emulatedDistinct.Result, "0.4.0", emulatedDistinct.AppliedRuleIds);
+        Require(compiledDistinct.AppliedRuleIds.SequenceEqual(emulatedDistinct.AppliedRuleIds), "Compiled expansion trace");
+
+        var output = Enumerable.Range(0, 12).AsParallel().Select(_ => SqlRenderer.Render(query, pg)).ToArray();
+        Require(output.All(t => t.Sql == plan.Sql && t.Id == plan.Id && t.Parameters.AsSpan().SequenceEqual(plan.Parameters.AsSpan())), "Concurrent deterministic rendering");
+        var independent = Table.Define(new(["users"])).As("u");
+        var secondId = independent.Column("id", SqlTypes.Int32);
+        var secondSlot = Sql.Param("some-other-label", SqlTypes.Int32);
+        var other = SqlRenderer.Render(Sql.Select(secondId.As("Id")).From(independent)
+            .Where(secondId.Eq(secondSlot)).OrderBy(secondId.Asc()), pg);
+        Require(other.Id == plan.Id, "Equivalent independently allocated relations and slots");
+        Fails("KORM-BIND-001", () => other.Bind(ParameterValues.Empty.With(slot, 1)));
+        Require(SqlRenderer.Render(Sql.Select(Sql.Literal(1, SqlTypes.Int32)), pg).Id !=
+                SqlRenderer.Render(Sql.Select(Sql.Literal(2, SqlTypes.Int32)), pg).Id, "Literal bytes");
+        var escaped = SqlRenderer.Render(Sql.Select(id.As("x\"y")).From(users), pg);
+        Require(escaped.Sql.Contains("\"x\"\"y\"", StringComparison.Ordinal), "Identifier quoting");
+        Fails("KORM-DIALECT-001", () => SqlRenderer.Render(query, pg with { Rules = null }));
+        Fails("KORM-SCOPE-001", () => SqlRenderer.Render(Sql.Select(id), pg));
+
+        var innerTable = users.Where(id.Gt(slot));
+        var filtered = SqlRenderer.Render(Sql.Select(innerTable.Column("id", SqlTypes.Int32)).From(innerTable), pg);
+        Require(filtered.Sql.Contains("SELECT * FROM", StringComparison.Ordinal) &&
+            filtered.Parameters is [{ Slot: var filterSlot }] && filterSlot == slot.Id, "Table-local predicate scope");
+        var upper = users.As("U");
+        var twoNames = Sql.Select(id).From(users).Join(upper, upper.Column("id", SqlTypes.Int32).Eq(id));
+        Fails("KORM-SCOPE-002", () => SqlRenderer.Render(twoNames, RenderProfiles.For(DatabaseFamily.Sqlite)));
+        Require(SqlRenderer.Render(twoNames, pg).Sql.Contains("\"U\"", StringComparison.Ordinal), "PostgreSQL quoted alias case");
+        var aliases = Sql.Select(id.As("ID"), id.As("id")).From(users);
+        Fails("KORM-SCOPE-002", () => SqlRenderer.Render(aliases, RenderProfiles.For(DatabaseFamily.Sqlite)));
+        var unicodeAliases = Sql.Select(id.As("Å"), id.As("å")).From(users);
+        Require(SqlRenderer.Render(unicodeAliases, RenderProfiles.For(DatabaseFamily.Sqlite)).Result.Columns.Length == 2,
+            "SQLite folds only ASCII identifiers");
+
+        var registeredRules = ExpansionCatalog.ForProfile(pg).Where(entry => entry.Phase == ExpansionPhase.Dialect &&
+            entry.State == SqlCapabilityState.Emulated).Select(entry => entry.LoweringRuleId!).Distinct().Take(2).ToArray();
+        Require(registeredRules.Length == 2, "Expected registered dialect rules");
+        var commandTable = Table.Define(new(["ledger"]));
+        var amount = commandTable.Column("amount", SqlTypes.Int32);
+        var insert = Sql.InsertInto(commandTable, amount).Values(Sql.Value(slot));
+        var mutation = SqlRenderer.RenderAndBind(insert, pg, ParameterValues.Empty.With(slot, 11));
+        Require(mutation.Template.Sql == """INSERT INTO "ledger" ("amount") VALUES ($1)""" &&
+            mutation.Template.Parameters is [{ Slot: var amountSlot }] && amountSlot == slot.Id, "INSERT parameter");
+        Fails("KORM-QUERY-003", () => SqlRenderer.Render(Sql.DeleteFrom(commandTable), pg));
+        var savepoint = SqlRenderer.Render(Sql.Savepoint("anchor"), pg);
+        Require(savepoint.Sql == "SAVEPOINT \"anchor\"" &&
+            savepoint.SessionRequirement == StatementSessionRequirement.CallerSavepoints, "Savepoint admission");
+        Require(SqlRenderer.RenderAndBind(Sql.Commit(), pg).Template.SessionRequirement ==
+            StatementSessionRequirement.DriverOnly, "Driver-only SQL export");
+        Require(SqlRenderer.Render(Sql.SetLocal(new SqlName(["application_name"]), Sql.Literal("worker", SqlTypes.Text)),
+            pg).SessionRequirement == StatementSessionRequirement.CallerTransaction, "Caller transaction admission");
+        var declared = Sql.Command(pg, "UPDATE ledger SET amount={0}+{0} WHERE amount>0", SqlTemplatePart.From(Sql.Value(slot)));
+        var declaredUpdate = SqlRenderer.Render(declared, pg);
+        Require(declaredUpdate.Sql == "UPDATE ledger SET amount=$1+$2 WHERE amount>0" &&
+            declaredUpdate.Parameters.Select(p => p.Slot).SequenceEqual([slot.Id, slot.Id]), "Declared UPDATE hole order");
+        Require(declaredUpdate.RequiresZeroRowsets && declaredUpdate.Bind(ParameterValues.Empty.With(slot, 3)).Template.RequiresZeroRowsets &&
+            !mutation.Template.RequiresZeroRowsets && !savepoint.RequiresZeroRowsets, "Declared DML result protocol");
+        var restoredUpdate = SqlTemplates.FromCompiledCommand(declaredUpdate.Id, declaredUpdate.Sql,
+            declaredUpdate.Profile, declaredUpdate.Parameters, declaredUpdate.ListParameters, "0.4.0",
+            declaredUpdate.SessionRequirement, declaredUpdate.AppliedRuleIds, declaredUpdate.RequiresZeroRowsets);
+        Require(restoredUpdate.RequiresZeroRowsets, "Restored declared command observes result sets");
+        Fails("KORM-BIND-002", () => SqlTemplates.FromCompiledCommand(declaredUpdate.Id, declaredUpdate.Sql,
+            declaredUpdate.Profile, declaredUpdate.Parameters, declaredUpdate.ListParameters, "0.4.0",
+            StatementSessionRequirement.CallerSavepoints, declaredUpdate.AppliedRuleIds, true));
+        var tid = SqlRenderer.Render(Sql.Select(Sql.Literal(new SqlTupleId(65537, 258), SqlTypes.TupleId)), pg);
+        Require(tid.Sql.Contains("CAST('(65537,258)' AS pg_catalog.tid)", StringComparison.Ordinal), "Typed tuple-id literal");
+        var tooMany = RenderShape.Empty.WithList(list, 65536);
+        Fails("KORM-DIALECT-001", () => SqlRenderer.Render(membership, pg, tooMany));
+
+        var duplicate = new RenderProfiles.Rules { AppliedRules = registeredRules, Rewrite = node => node is SelectNode { Where: { } where } select
+            ? select with { Where = new JunctionNode(BooleanKind.Or, where, where) } : node };
+        var doubled = SqlRenderer.Render(query, RenderProfiles.For(DatabaseFamily.PostgreSql, duplicate));
+        Require(doubled.Parameters.Select(p => p.Slot).SequenceEqual([slot.Id, slot.Id]), "Dialect-introduced occurrence");
+        Require(doubled.AppliedRuleIds.SequenceEqual(registeredRules), "Applied rules retain dialect callback order");
+        var restored = SqlTemplates.FromCompiled<int>(doubled.Id, doubled.Sql, doubled.Profile, doubled.Parameters,
+            doubled.ListParameters, doubled.Result, "0.4.0", doubled.AppliedRuleIds);
+        Require(restored.AppliedRuleIds.SequenceEqual(registeredRules), "Compiled rule restoration");
+        duplicate.AppliedRules = [registeredRules[1], registeredRules[0]];
+        Require(SqlRenderer.Render(query, RenderProfiles.For(DatabaseFamily.PostgreSql, duplicate)).Id != doubled.Id,
+            "Rule order contributes to the fluent fingerprint");
+        duplicate.AppliedRules = ["unknown.rule"];
+        Fails("KORM-DIALECT-001", () => SqlRenderer.Render(query, RenderProfiles.For(DatabaseFamily.PostgreSql, duplicate)));
+        duplicate.AppliedRules = [""];
+        Fails("KORM-DIALECT-001", () => SqlRenderer.Render(query, RenderProfiles.For(DatabaseFamily.PostgreSql, duplicate)));
+        Console.WriteLine("Native Fluent rendering, scopes, dialect callback order and shape identities passed.");
+    }
+
+    private static void Fails(string diagnostic, Action action)
+    {
+        try { action(); }
+        catch (KordaOrmException exception) when (exception.Code == diagnostic) { return; }
+        throw new InvalidOperationException("Expected " + diagnostic);
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+    }
+}

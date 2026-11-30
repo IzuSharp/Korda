@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using Korda.Orm.Generation.Model;
-using Microsoft.CodeAnalysis.CSharp;
 
 namespace Korda.Orm.Generation.Emission;
 
@@ -153,5 +152,5 @@ internal static class RowFactoryWriter
     }
 
     private static string Index(int index) => index.ToString(CultureInfo.InvariantCulture);
-    private static string Literal(string text) => SymbolDisplay.FormatLiteral(text, true);
+    private static string Literal(string text) => SchemaDeclarationWriter.Literal(text);
 }

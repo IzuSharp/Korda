@@ -5,22 +5,24 @@ namespace Korda.Orm;
 // obtains provider services or invokes dialect lowering recursively.
 internal static class ExpansionLowering
 {
-    internal static SqlNode BeforeDialect(SqlNode root, SqlProfile profile, DialectCapabilitySet capabilities)
+    internal static SqlNode BeforeDialect(SqlNode root, SqlProfile profile, DialectCapabilitySet capabilities,
+        Action<string>? report = null)
     {
         Validate(profile, capabilities);
         StoredAggregateInputs.Validate(root, profile);
-        var withChanges = DataChangeDeltaLowering.Apply(root, profile);
-        var paged = new SeekPass(profile, capabilities).Visit(withChanges);
-        var selected = new Before(profile, capabilities, paged).Visit(paged);
-        var fetched = new FetchPass(profile, capabilities).Visit(selected);
-        var joined = new JoinPass(profile, capabilities).Visit(fetched);
-        return new AggregatePass(profile, capabilities, ExpansionPhase.BeforeDialect).Visit(joined);
+        var withChanges = DataChangeDeltaLowering.Apply(root, profile, report);
+        var paged = new SeekPass(profile, capabilities, report).Visit(withChanges);
+        var selected = new Before(profile, capabilities, paged, report).Visit(paged);
+        var fetched = new FetchPass(profile, capabilities, report).Visit(selected);
+        var joined = new JoinPass(profile, capabilities, report).Visit(fetched);
+        return new AggregatePass(profile, capabilities, ExpansionPhase.BeforeDialect, report).Visit(joined);
     }
 
-    internal static SqlNode AfterDialect(SqlNode root, SqlProfile profile, DialectCapabilitySet capabilities)
+    internal static SqlNode AfterDialect(SqlNode root, SqlProfile profile, DialectCapabilitySet capabilities,
+        Action<string>? report = null)
     {
         Validate(profile, capabilities);
-        return new AggregatePass(profile, capabilities, ExpansionPhase.AfterDialect).Visit(root);
+        return new AggregatePass(profile, capabilities, ExpansionPhase.AfterDialect, report).Visit(root);
     }
 
     private static void Validate(SqlProfile profile, DialectCapabilitySet capabilities)
@@ -59,21 +61,32 @@ internal static class ExpansionLowering
         throw ExpansionSelect.Unsupported(capabilities.ProfileMetadata, operation + ".unimplemented-or-invalid-rule");
     }
 
+    private abstract class TracedPass(Action<string>? report) : ExpansionTree
+    {
+        // A checked rule may defer an unsupported shape to a later implementation.
+        // Only a successful replacement contributes diagnostic metadata.
+        protected T Applied<T>(SqlNode before, T after, string rule) where T : SqlNode
+        {
+            if (!ReferenceEquals(before, after)) report?.Invoke(rule);
+            return after;
+        }
+    }
+
     // Place the seek predicate above grouped, windowed or duplicate-eliminating queries;
     // the original inner query then proceeds through its ordinary phase ordering.
-    private sealed class SeekPass(SqlProfile profile, DialectCapabilitySet capabilities) : ExpansionTree
+    private sealed class SeekPass(SqlProfile profile, DialectCapabilitySet capabilities, Action<string>? report) : TracedPass(report)
     {
         protected override SqlNode RewriteNode(SqlNode node)
         {
             var current = Children(node);
             if (current is SelectNode { Seek: not null } select &&
                 Emulated(capabilities, "query.seek", "default", "seek.lexicographic", ExpansionPhase.BeforeDialect))
-                return SeekLowering.Lower(select, profile);
+                return Applied(select, SeekLowering.Lower(select, profile), "seek.lexicographic");
             return current;
         }
     }
 
-    private sealed class Before(SqlProfile profile, DialectCapabilitySet capabilities, SqlNode root) : ExpansionTree
+    private sealed class Before(SqlProfile profile, DialectCapabilitySet capabilities, SqlNode root, Action<string>? report) : TracedPass(report)
     {
         private ExpansionNames? names;
         protected override SqlNode RewriteNode(SqlNode node)
@@ -91,31 +104,32 @@ internal static class ExpansionLowering
                     _ => null
                 };
                 if (operation is not null && Emulated(capabilities, operation, "default", "array.ordered-unnest", ExpansionPhase.BeforeDialect))
-                    return ArrayLambdaLowering.Lower(function, names ??= new ExpansionNames(root), profile);
+                    return Applied(function, ArrayLambdaLowering.Lower(function, names ??= new ExpansionNames(root), profile), "array.ordered-unnest");
             }
             if (result is QuantifiedComparisonNode { Source: ComparisonSource.Query } quantifier &&
                 quantifier.Comparison is not (ComparisonKind.IsDistinctFrom or ComparisonKind.IsNotDistinctFrom) &&
                 Emulated(capabilities, quantifier.Left is RowValueNode ? "row.quantified" : "comparison.quantified", "subquery", "quantifier.indicators", ExpansionPhase.BeforeDialect))
-                return QuantifiedComparisons.Lower(quantifier, profile);
+                return Applied(quantifier, QuantifiedComparisons.Lower(quantifier, profile), "quantifier.indicators");
             if (result is not SelectNode select) return result;
 
             if (profile.Family is (DatabaseFamily.MySql or DatabaseFamily.MariaDb) &&
                 select.Projection.Any(p => p.Expression is AggregateCallNode { Operation: AggregateId.MultisetAggDistinct }) &&
                 Emulated(capabilities, "nested.multiset-agg-distinct", "typed-input", "nested.distinct-input", ExpansionPhase.BeforeDialect))
-                select = MultisetDistinctLowering.Apply(select, profile, names ??= new ExpansionNames(root));
+                select = Applied(select, MultisetDistinctLowering.Apply(select, profile, names ??= new ExpansionNames(root)), "nested.distinct-input");
             select = WindowExpansion.Resolve(select, profile);
             if (select.Qualify is not null && Emulated(capabilities, "query.qualify", "default", "qualify.window-filter", ExpansionPhase.BeforeDialect))
-                select = RankedSelections.Qualify(select, profile);
+                select = Applied(select, RankedSelections.Qualify(select, profile), "qualify.window-filter");
             if (select.Distinct.Kind == SelectDistinctKind.On)
             {
-                Emulated(capabilities, "query.distinct-on", "default", "distinct-on.row-number", ExpansionPhase.BeforeDialect);
-                select = RankedSelections.DistinctOn(select, profile);
+                bool rewrite = Emulated(capabilities, "query.distinct-on", "default", "distinct-on.row-number", ExpansionPhase.BeforeDialect);
+                var resultSelect = RankedSelections.DistinctOn(select, profile);
+                select = rewrite ? Applied(select, resultSelect, "distinct-on.row-number") : resultSelect;
             }
             return select;
         }
     }
 
-    private sealed class FetchPass(SqlProfile profile, DialectCapabilitySet capabilities) : ExpansionTree
+    private sealed class FetchPass(SqlProfile profile, DialectCapabilitySet capabilities, Action<string>? report) : TracedPass(report)
     {
         protected override SqlNode RewriteNode(SqlNode node)
         {
@@ -123,12 +137,13 @@ internal static class ExpansionLowering
             bool percent = current is SelectNode { LimitPercent: true } or SetNode { LimitPercent: true };
             bool ties = current is SelectNode { LimitWithTies: true } or SetNode { LimitWithTies: true };
             if (!percent && !ties) return current;
-            Emulated(capabilities, percent ? "query.fetch-percent" : "query.fetch-ties", "default", "fetch.window-boundary", ExpansionPhase.BeforeDialect);
-            return FetchPageLowering.Apply((QueryNode)current, profile);
+            bool rewrite = Emulated(capabilities, percent ? "query.fetch-percent" : "query.fetch-ties", "default", "fetch.window-boundary", ExpansionPhase.BeforeDialect);
+            var fetched = FetchPageLowering.Apply((QueryNode)current, profile);
+            return rewrite ? Applied(current, fetched, "fetch.window-boundary") : fetched;
         }
     }
 
-    private sealed class JoinPass(SqlProfile profile, DialectCapabilitySet capabilities) : ExpansionTree
+    private sealed class JoinPass(SqlProfile profile, DialectCapabilitySet capabilities, Action<string>? report) : TracedPass(report)
     {
         protected override SqlNode RewriteNode(SqlNode node)
         {
@@ -136,16 +151,16 @@ internal static class ExpansionLowering
             current = GroupedMembership.PrepareFilters(current, profile);
             if (current is DmlNode mutation && GroupedMembership.Contains(mutation) &&
                 Emulated(capabilities, "join.membership", "default", "join.correlated-exists", ExpansionPhase.BeforeDialect))
-                return GroupedMembership.Prepare(mutation, profile);
+                return Applied(mutation, GroupedMembership.Prepare(mutation, profile), "join.correlated-exists");
             if (current is SelectNode select && (GroupedMembership.Contains(select.From) ||
                     select.Joins.Any(j => GroupedMembership.IsMembership(j) || GroupedMembership.Contains(j.Right)))
                 && Emulated(capabilities, "join.membership", "default", "join.correlated-exists", ExpansionPhase.BeforeDialect))
-                return MembershipJoins.Lower(select, profile);
+                return Applied(select, MembershipJoins.Lower(select, profile), "join.correlated-exists");
             return current;
         }
     }
 
-    private sealed class AggregatePass(SqlProfile profile, DialectCapabilitySet capabilities, ExpansionPhase phase) : ExpansionTree
+    private sealed class AggregatePass(SqlProfile profile, DialectCapabilitySet capabilities, ExpansionPhase phase, Action<string>? report) : TracedPass(report)
     {
         protected override SqlNode RewriteNode(SqlNode node)
         {
@@ -155,7 +170,7 @@ internal static class ExpansionLowering
             var current = Children(node);
             if (current is AggregateCallNode { Filter: not null } aggregate &&
                 Emulated(capabilities, "aggregate.filter", phase == ExpansionPhase.BeforeDialect ? "null-ignoring" : "dialect-emitted", "aggregate.filter.case", phase))
-                return AggregateFilterLowering.LowerFilter(aggregate, profile);
+                return Applied(aggregate, AggregateFilterLowering.LowerFilter(aggregate, profile), "aggregate.filter.case");
             return current;
         }
     }

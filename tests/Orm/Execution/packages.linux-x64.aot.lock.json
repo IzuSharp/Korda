@@ -102,6 +102,12 @@
           "Korda.Orm.Types": "[0.1.0-preview.1, )"
         }
       },
+      "korda.orm.rendering.tests": {
+        "type": "Project",
+        "dependencies": {
+          "Korda.Orm.Rendering": "[0.1.0-preview.1, )"
+        }
+      },
       "korda.orm.schemamodel": {
         "type": "Project",
         "dependencies": {
