@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 
-from Documents import maria_json, mysql_document_paths, mysql_json_value
+from Documents import maria_json, mysql_document_paths, mysql_json_value, ordered_json_arrays
 from native_fixture import published
 from Scalar import server_checks
 
@@ -132,7 +132,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--suite", required=True, choices=sorted({s.partition(".")[0] for s in SERVER_SUITES}))
     parser.add_argument("--family", required=True, choices=ENGINE)
+    parser.add_argument("--low-packet", action="store_true",
+                        help="Exercise a dedicated 4096-byte MySQL packet endpoint with temporary table privileges")
     args = parser.parse_args()
+    if args.low_packet and (args.suite, args.family) != ("documents", "mysql"):
+        parser.error("--low-packet requires --suite documents --family mysql")
     if f"{args.suite}.{args.family}" not in SERVER_SUITES:
         parser.error(f"{args.suite} has no dedicated {args.family} fixture")
     client, env = connection(args.family)
@@ -163,11 +167,16 @@ def main():
             if mysql:
                 if not version.startswith("8.4.") or "MariaDB" in version:
                     raise ValueError(f"Expected MySQL 8.4, found {version}")
+                if args.low_packet:
+                    ordered_json_arrays.verify_low_packet(client, directory, env)
+                    return
+                ordered_json_arrays.verify(client, args.family, directory, env)
                 mysql_json_value.verify(client, directory, env)
                 mysql_document_paths.verify(client, args.family, directory, env)
                 return
             if not version.startswith("11.8.") or "MariaDB" not in version:
                 raise ValueError(f"Expected MariaDB 11.8, found {version}")
+            ordered_json_arrays.verify(client, args.family, directory, env)
             maria_json.verify(client, run, directory, env)
             mysql_document_paths.verify(client, args.family, directory, env)
             print(f"MariaDB {version} verified guarded JSON aggregation and its cardinality errors.", flush=True)

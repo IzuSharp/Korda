@@ -8,6 +8,9 @@ if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("
 if (args is ["--mysql-json-value", var mysqlDirectory])
 {
     Directory.CreateDirectory(mysqlDirectory);
+    var profile = new SqlProfile(DatabaseFamily.MySql, new(8,4), new(8,5),
+        PlaceholderStyle.Named, ImmutableDictionary<string,string>.Empty);
+    OrderedJsonArrayCases.Run(mysqlDirectory, profile);
     MySqlJsonValueCases.Run(mysqlDirectory);
     MySqlDocumentPathCases.Run(mysqlDirectory, DatabaseFamily.MySql);
     return;
@@ -16,8 +19,10 @@ if (args is ["--maria-json", var directory])
 {
     Directory.CreateDirectory(directory);
     MySqlDocumentPathCases.Run(directory, DatabaseFamily.MariaDb);
-    MariaJsonCases.Run(directory, new SqlProfile(DatabaseFamily.MariaDb, new(11,8), new(11,9),
-        PlaceholderStyle.Named, ImmutableDictionary<string,string>.Empty));
+    var profile = new SqlProfile(DatabaseFamily.MariaDb, new(11,8), new(11,9),
+        PlaceholderStyle.Named, ImmutableDictionary<string,string>.Empty);
+    OrderedJsonArrayCases.Run(directory, profile);
+    MariaJsonCases.Run(directory, profile);
     return;
 }
 var pg = new SqlProfile(DatabaseFamily.PostgreSql, new(18,0), new(19,0), PlaceholderStyle.Numbered, ImmutableDictionary<string,string>.Empty);

@@ -55,6 +55,8 @@ _FIXTURES = {
     "verify_aggregates.py": ("aggregates", "aggregates.postgres"),
     "Documents/MariaJsonCases.cs": ("documents.mariadb",),
     "Documents/maria_json.py": ("documents.mariadb",),
+    "Documents/OrderedJsonArrayCases.cs": _DOCUMENTS,
+    "Documents/ordered_json_arrays.py": _DOCUMENTS,
     "Documents/MySqlDocumentPathCases.cs": _DOCUMENTS,
     "Documents/mysql_document_paths.py": _DOCUMENTS,
     "Documents/MySqlJsonValueCases.cs": ("documents.mysql",),
@@ -99,9 +101,9 @@ _SOURCES = {
         "DecimalProductFold.cs", "HypotheticalRankWriter.cs", "ProductSqlWriter.cs",
     )},
     **{_RENDER + file: _AGGREGATE_MY for file in (
-        "CheckedGroupConcat.cs", "IntegralRegressionWriter.cs", "MySqlOrderedAggregateWriter.cs",
-        "StoredAggregateInputs.cs", "RegressionSqlWriter.cs",
+        "IntegralRegressionWriter.cs", "MySqlOrderedAggregateWriter.cs", "RegressionSqlWriter.cs",
     )},
+    **{_RENDER + file: (*_AGGREGATE_MY, *_DOCUMENTS) for file in ("CheckedGroupConcat.cs", "StoredAggregateInputs.cs")},
     **{_RENDER + file: ("aggregates.mariadb",) for file in ("MariaProductFrames.cs", "MariaProductWriter.cs")},
     **{_LANG + file: AGGREGATE_SERVERS for file in (
         "AggregateModifierOperations.cs", "Sql.Aggregates.cs", "OrderedMode.cs", "WindowValueOperations.cs",
@@ -129,15 +131,16 @@ _SOURCES = {
     **{_LANG + "Model/" + file: _SCALAR for file in (
         "CommutativeOperators.cs", "ScalarOperatorModels.g.cs", "SqlOperatorModel.cs", "SqlOperatorPositions.g.cs",
     )},
-    _RENDER + "Documents/MariaJsonAggregateWriter.cs": ("documents.mariadb", "aggregates.mariadb"),
+    _RENDER + "Documents/MariaJsonAggregateWriter.cs": (*_DOCUMENTS, "aggregates.mariadb"),
     _RENDER + "Documents/JsonArrayQueryWriter.cs": ("documents.mariadb",),
-    _RENDER + "Documents/DocumentAggregateWriter.cs": ("documents.mariadb",),
+    _RENDER + "Documents/DocumentAggregateWriter.cs": _DOCUMENTS,
+    _RENDER + "Documents/MySqlJsonPacket.cs": ("documents.mysql",),
     _RENDER + "Documents/MySqlDocumentPathWriter.cs": _DOCUMENTS,
     _RENDER + "Documents/MySqlJsonValueWriter.cs": ("documents.mysql",),
     _RENDER + "Documents/JsonFunctionWriter.cs": _DOCUMENTS,
     _LANG + "Documents/DocumentFunctions.cs": _DOCUMENTS,
     _LANG + "Documents/Sql.DocumentFunctions.cs": _DOCUMENTS,
-    _LANG + "Documents/Sql.JsonConstructors.cs": ("documents.mariadb",),
+    _LANG + "Documents/Sql.JsonConstructors.cs": _DOCUMENTS,
 }
 
 
