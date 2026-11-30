@@ -37,16 +37,7 @@ internal static partial class Program
             await Outputs(connection, services);
             await Advanced(connection, services);
             await Lifetime(connection);
-            var options = new SchemaReadOptions(PostgreSqlProfile.Create(), [new(connection.Database, schema, "child_key")], [],
-                new("Example.Generated", true, false), [], UnresolvedTypePolicy.Record);
-            var snapshot = await new PostgreSqlCatalogReader().ReadAsync(connection, options);
-            var relation = snapshot.Relations.Single();
-            Check(relation.Name.Name == "child_key" && relation.Columns[0].Generation.Kind == SchemaColumnGenerationKind.IdentityAlways);
-            Check(relation.Columns[3].Facets.Length == 12 && relation.Columns[4].Generation.Kind == SchemaColumnGenerationKind.ComputedStored);
-            var foreign = relation.ForeignKeys.Single();
-            Check(foreign.ExternalTarget && foreign.TargetColumns.Select(c => c.Name).SequenceEqual(["tenant_id", "id"]));
-            Check(snapshot.Types.Single(t => t.Kind == SchemaTypeKind.Enum).EnumLabels.SequenceEqual(["sad", "ok", "happy"]));
-            Check(snapshot.Types.Single(t => t.Kind == SchemaTypeKind.Domain).BaseTypeId != null);
+            await Catalog(connection, schema);
             Console.WriteLine($"PostgreSQL {connection.ServerVersion} storage, catalog, cancellation and transactions passed.");
         }
         finally { await ExecuteSql($"DROP SCHEMA {schema} CASCADE"); }
