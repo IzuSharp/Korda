@@ -13,6 +13,9 @@ internal static class Program
         Case(nameof(ValueCases.Ranges), ValueCases.Ranges);
         Case(nameof(ValueCases.Precision), ValueCases.Precision);
         Case(nameof(ValueCases.Conversions), ValueCases.Conversions);
+        Case(nameof(AdvancedCompilerMetadataTests.JsonPaths), AdvancedCompilerMetadataTests.JsonPaths);
+        Case(nameof(AdvancedCompilerMetadataTests.Descriptors), AdvancedCompilerMetadataTests.Descriptors);
+        Case(nameof(AdvancedCompilerMetadataTests.ArrayAndRange), AdvancedCompilerMetadataTests.ArrayAndRange);
     }
 
     private static void Case(string name, Action run)
