@@ -39,8 +39,7 @@ public static partial class Sql
 
     private static Field<ImmutableArray<T>> Collection<T>(Query<T> query, string? mappingId, NestedBudget? budget, bool ordered)
     {
-        var node = SqlSemanticBuilder.NestedCollection(query.Node, QueryProjection.Items(query.Projection),
-            Mapping<T>(mappingId), budget, ordered);
+        var node = SqlSemanticBuilder.NestedCollection(query.Node, Mapping<T>(mappingId), budget, ordered);
         return new(CollectionType<T>(), node, query.Captured);
     }
 
@@ -64,8 +63,7 @@ internal static partial class SqlSemanticBuilder
     internal static NestedRowNode NestedRow(ImmutableArray<ProjectionItem> items, string mappingId, NestedBudget? budget) =>
         new(items, CollectionShape(items, mappingId, budget));
 
-    internal static NestedMultisetNode NestedCollection(QueryNode source, ImmutableArray<ProjectionItem> items,
-        string mappingId, NestedBudget? budget, bool ordered)
+    internal static NestedMultisetNode NestedCollection(QueryNode source, string mappingId, NestedBudget? budget, bool ordered)
     {
         var sort = source switch
         {
@@ -75,7 +73,7 @@ internal static partial class SqlSemanticBuilder
         };
         if (ordered && sort.IsEmpty)
             throw new KordaOrmException("KORM-NESTED-004", "Collect", "An ordered collection requires a nonempty explicit ORDER BY.");
-        return new(source, sort, ordered, CollectionShape(items, mappingId, budget));
+        return new(source, sort, ordered, CollectionShape(QueryOutputs(source), mappingId, budget));
     }
 
     internal static NestedShapeDescriptor CollectionShape(ImmutableArray<ProjectionItem> items, string mappingId, NestedBudget? requested)

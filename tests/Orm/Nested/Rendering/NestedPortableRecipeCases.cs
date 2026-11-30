@@ -27,8 +27,8 @@ internal static class NestedPortableRecipeCases
         var keyed = SqlSemanticBuilder.OptionalRow(items, optionalType, table, id, mapping);
         var allNull = SqlSemanticBuilder.OptionalRow(items, optionalType, null, null, mapping);
         var options = new NestedOptions(4096, 16, 8);
-        var collect = SqlSemanticBuilder.NestedCollection(sorted, items, mapping, options.Budget, true);
-        var multiset = SqlSemanticBuilder.NestedCollection(input, items, mapping, options.Budget, false);
+        var collect = SqlSemanticBuilder.NestedCollection(sorted, mapping, options.Budget, true);
+        var multiset = SqlSemanticBuilder.NestedCollection(input, mapping, options.Budget, false);
 
         Check(required.Shape, NestedPresencePolicy.Required);
         Check(keyed.Shape, NestedPresencePolicy.Key);
@@ -36,12 +36,12 @@ internal static class NestedPortableRecipeCases
         Check(collect.Shape, NestedPresencePolicy.Required);
         Check(multiset.Shape, NestedPresencePolicy.Required);
         Require(keyed.Shape.Id != allNull.Shape.Id && collect.Shape.Budget == options.Budget &&
-            collect.Shape.Id != SqlSemanticBuilder.NestedCollection(sorted, items, mapping, null, true).Shape.Id &&
+            collect.Shape.Id != SqlSemanticBuilder.NestedCollection(sorted, mapping, null, true).Shape.Id &&
             collect is { Ordered: true, Order.Length: 1 } && multiset is { Ordered: false, Order.Length: 0 },
             "Nested portable structural policies and budgets.");
         Reject("KORM-NESTED-001", () => SqlSemanticBuilder.OptionalRow(items, optionalType, table,
             id with { Relation = new(-72) }, mapping));
-        Reject("KORM-NESTED-004", () => SqlSemanticBuilder.NestedCollection(input, items, mapping, null, true));
+        Reject("KORM-NESTED-004", () => SqlSemanticBuilder.NestedCollection(input, mapping, null, true));
 
         foreach (var family in Enum.GetValues<DatabaseFamily>())
         {
