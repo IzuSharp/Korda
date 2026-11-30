@@ -151,6 +151,7 @@ if (suite is "all" or "semantics")
             [{ OccurrenceOrdinal: 0, SourceKind: TokenSourceKind.CaptureSlot, SourceId: 0, ElementIndex: -1 }],
             "Captured SQL/parameter provenance changed on " + profile.Name);
     }
+    SchemaCases.Run(compilation.RemoveAllSyntaxTrees());
     Check(ClrIdentityBuilder.FromSymbol(first.Type!, compilation) == ClrTypeIdentity.FromRuntime(typeof(int)), "Portable Int32 identity differs.");
 }
 

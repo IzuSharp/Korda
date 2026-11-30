@@ -3,6 +3,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="../../Schema/Archive.korda-schema.json" Link="Archive.korda-schema.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../../../src/Orm/Compiler/Korda.Orm.Compiler.csproj" />
     <ProjectReference Include="../../../../src/Orm/Execution/Korda.Orm.Execution.csproj" />
     <Reference Include="Microsoft.CodeAnalysis" HintPath="$(MSBuildToolsPath)/Roslyn/bincore/Microsoft.CodeAnalysis.dll" />
