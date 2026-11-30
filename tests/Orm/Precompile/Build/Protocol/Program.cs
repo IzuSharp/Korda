@@ -1,0 +1,132 @@
+using System.Collections.Immutable;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text.Json.Nodes;
+using Korda.Orm.Precompile.Build;
+using Korda.Orm.Precompile.Protocol;
+
+if (args.Length != 0) return await Child(args);
+var root = Directory.CreateTempSubdirectory("orm protocol ").FullName;
+try { await Run(root); }
+finally { Directory.Delete(root, recursive: true); }
+return 0;
+
+static async Task Run(string root)
+{
+    var input = Path.Combine(root, "Source.cs");
+    File.WriteAllText(input, "// protocol input");
+    var hash = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(input)));
+    var doc = new ContentFile(input, "consumer/Source.cs", hash);
+    var map = ImmutableDictionary<string, string>.Empty;
+    var tool = new VersionedTool("tool", "1", hash);
+    var sample = new CompilerRequest(1, "0.4.0", "0.3.0", hash,
+        new("Project", root, "Release", "net11.0", null, "Exe", "completed", false),
+        new(tool, tool, tool, tool, tool, tool, tool, []), "Auto", 32, 4_194_304,
+        new("15.0", ["A", "B"], "enable", false, true, "Release", null, [], [], null, [], map),
+        [new(doc, "utf-8", map)], [], [], new([], [], []), [],
+        new(Path.Combine(root, "profiles.json"), "profiles.json", false, false, null),
+        new(root, Guid.NewGuid().ToString("N"), Path.Combine(root, "result.json"), "", []));
+    var first = CompilerProtocol.Fingerprint(sample);
+    Check(first == CompilerProtocol.Fingerprint(sample with { Output = sample.Output with { InvocationId = "other" } }), "Invocation leaked into semantic hash");
+    Check(first != CompilerProtocol.Fingerprint(sample with { Mode = "Require" }), "Mode omitted from semantic hash");
+    var reordered = new CSharpInput("15.0", ["B", "A"], "enable", false, true, "Release", null, [], [], null, [], map);
+    Check(first != CompilerProtocol.Fingerprint(sample with { CSharp = reordered }), "Ordered defines omitted");
+    var path = Path.Combine(root, "request.json");
+    foreach (var (mode, code) in new (string, string?)[]
+        { ("completed", null), ("rejected", "ORMPC002"), ("failed", "ORMPC025"), ("invalid-cli", "ORMPC019"),
+          ("wrong-exit", "ORMPC019"), ("completed-error", "ORMPC019"), ("missing", "ORMPC019"), ("corrupt", "ORMPC019"),
+          ("wrong-hash", "ORMPC018"), ("wrong-id", "ORMPC018"), ("cancelled", "ORMPC019"), ("unknown-field", "ORMPC019"),
+          ("duplicate-field", "ORMPC019"), ("unknown-enum", "ORMPC019"), ("edited-input", "ORMPC018") })
+    {
+        var (request, task, engine) = SetUp(mode);
+        Check(task.Execute() == (code is null), $"Wrong success status for {mode}");
+        if (code is not null)
+            Check(engine.Errors.Any(e => e.Code == code), $"Wrong diagnostic for {mode}: {string.Join(", ", engine.Errors.Select(e => e.Code + " " + e.Message))}");
+        if (mode == "rejected")
+            Check(engine.Errors.Single() is { LineNumber: 3, ColumnNumber: 5, EndColumnNumber: 9, File: "consumer/Source.cs" },
+                "Original rejection span was lost");
+        File.Delete(request.Output.ResultManifestPath);
+        File.WriteAllText(input, "// protocol input");
+    }
+    foreach (var mode in new[] { "cooperate", "ignore", "race" })
+    {
+        var (_, task, engine) = SetUp(mode);
+        var running = Task.Run(task.Execute);
+        var ready = Path.Combine(root, mode + ".ready");
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        while (!File.Exists(ready)) await Task.Delay(30, deadline.Token);
+        task.Cancel();
+        Check(!await running.WaitAsync(deadline.Token) && engine.Errors.Any(e => e.Code == "ORMPC019"), "Cancellation accepted " + mode);
+        Check(File.Exists(Path.Combine(root, mode + ".ack")), "Child did not receive the exact cancellation line " + mode);
+        File.Delete(sample.Output.ResultManifestPath);
+    }
+    Console.WriteLine("Private compiler argument, result, fingerprint, stale-input and cancellation checks passed.");
+
+    (CompilerRequest, PrecompileTask, Engine) SetUp(string mode)
+    {
+        var request = sample with { Project = sample.Project with { AssemblyName = mode } };
+        request = request with { Output = request.Output with { InputHash = CompilerProtocol.Fingerprint(request) } };
+        CompilerProtocol.WriteRequest(path, request);
+        Check(CompilerProtocol.ReadRequest(path).Output.InputHash == request.Output.InputHash, "Request did not roundtrip");
+        var engine = new Engine();
+        return (request, new PrecompileTask { DotNetHostPath = Path.Combine(Environment.GetEnvironmentVariable("DOTNET_ROOT")!, "dotnet"),
+            CompilerPath = Assembly.GetExecutingAssembly().Location, RequestPath = path, ResultPath = sample.Output.ResultManifestPath, BuildEngine = engine }, engine);
+    }
+}
+
+static async Task<int> Child(string[] args)
+{
+    if (args is not ["--request", var requestFile, "--result", var resultFile] ||
+        !Path.IsPathFullyQualified(requestFile) || !Path.IsPathFullyQualified(resultFile)) return 64;
+    var r = CompilerProtocol.ReadRequest(requestFile);
+    var mode = r.Project.AssemblyName;
+    var result = new CompilerResult(1, "0.4.0", CompilerOutcome.Completed, r.Output.InvocationId, r.Output.InputHash,
+        [], [], [], [], [], [], [], []);
+    var code = 0;
+    CompilerDiagnostic Error(string id) => new(id, ProtocolSeverity.Error, "Fixture diagnostic",
+        new("consumer/Source.cs", 10, 4, 3, 5, 3, 9), null, null);
+    switch (mode)
+    {
+        case "completed":
+            var text = new string('x', 1_100_000);
+            Console.Out.Write(text);
+            Console.Error.Write(text);
+            break;
+        case "failed": result = WithDiagnostics(CompilerOutcome.Failed, Error("ORMPC025")); code = 2; break;
+        case "rejected": result = WithDiagnostics(CompilerOutcome.Rejected, Error("ORMPC002")); code = 1; break;
+        case "cancelled": result = WithDiagnostics(CompilerOutcome.Cancelled, Error("ORMPC019")); code = 130; break;
+        case "completed-error": result = WithDiagnostics(CompilerOutcome.Completed, Error("ORMPC002")); break;
+        case "wrong-exit": code = 2; break;
+        case "invalid-cli": return 64;
+        case "missing": return 0;
+        case "corrupt": File.WriteAllText(resultFile, "{"); return 0;
+        case "wrong-id": result = result with { InvocationId = Guid.NewGuid().ToString("N") }; break;
+        case "wrong-hash": result = result with { InputHash = new string('0', 64) }; break;
+        case "edited-input": File.AppendAllText(r.Sources[0].File.FullPath, " edit"); break;
+        case "cooperate" or "ignore" or "race":
+            File.WriteAllText(Path.Combine(r.Output.IntermediateRoot, mode + ".ready"), "");
+            Check(await Console.In.ReadLineAsync() == "cancel", "Unexpected control line");
+            File.WriteAllText(Path.Combine(r.Output.IntermediateRoot, mode + ".ack"), "");
+            if (mode == "ignore") await Task.Delay(Timeout.Infinite);
+            if (mode == "cooperate") return 130;
+            break;
+    }
+    CompilerProtocol.WriteResult(resultFile, result);
+    if (mode == "unknown-field" || mode == "unknown-enum")
+    {
+        var json = JsonNode.Parse(File.ReadAllBytes(resultFile))!.AsObject();
+        json[mode == "unknown-field" ? "unrecognised" : "outcome"] = "unknown";
+        File.WriteAllText(resultFile, json.ToJsonString());
+    }
+    if (mode == "duplicate-field")
+        File.WriteAllText(resultFile, File.ReadAllText(resultFile).Replace("{", "{\"schemaVersion\":1,", StringComparison.Ordinal));
+    return code;
+
+    CompilerResult WithDiagnostics(CompilerOutcome outcome, CompilerDiagnostic diagnostic) =>
+        new(1, "0.4.0", outcome, r.Output.InvocationId, r.Output.InputHash, [], [], [], [], [diagnostic], [], [], []);
+}
+
+static void Check(bool ok, string detail)
+{
+    if (!ok) throw new Exception(detail);
+}
