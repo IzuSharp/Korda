@@ -29,6 +29,28 @@ internal static class CteDeclarationCases
                 methods.Add(("Sql.Name(\"cte\").Fields(new string[]{" + string.Join(",", Enumerable.Range(1,degree).Select(i => $"\"c{i}\"")) + "})." + method + "(" + query + ")", mode));
             }
         }
+        for (int degree = 1; degree <= 22; degree++)
+        {
+            string fields = string.Join(", ", Enumerable.Range(1, degree).Select(i => $"Sql.Literal({i})"));
+            string query = "Sql.Select(" + fields + ")";
+            for (int form = 0; form < 4; form++)
+            {
+                var (mode, expected) = modes[form % modes.Length];
+                string factory = form >= 2 ? "WithRecursive" : "With";
+                bool names = (form % 2) == 1;
+                string table = names ? "Sql.Name(\"cte\")" : "\"cte\"";
+                var columns = Enumerable.Range(1, degree).Select(i => names ? $"Sql.Name(\"name{i}\")" : $"\"name{i}\"");
+                methods.Add(($"Sql.{factory}({table}, {string.Join(", ", columns)}).{mode}({query}).Definition", expected));
+            }
+        }
+        foreach (string factory in new[] { "With", "WithRecursive" })
+        {
+            foreach (string names in new[] { "\"t\"", "Sql.Name(\"t\")", "\"t\", new[]{\"col\"}", "Sql.Name(\"t\"), new[]{Sql.Name(\"col\")}",
+                     "\"t\", (System.Collections.Generic.IEnumerable<string>)new[]{\"col\"}",
+                     "Sql.Name(\"t\"), (System.Collections.Generic.IEnumerable<SqlName>)new[]{Sql.Name(\"col\")}" })
+                foreach (var (mode, expected) in modes)
+                    methods.Add(($"Sql.{factory}({names}).{mode}(Sql.Select(Sql.Literal(23))).Definition", expected));
+        }
         var source = methods.Select((x,i) => $"object Q{i}(OrmSession s) => Sql.Select(Sql.Literal((int){x.Source}.GetMaterialized())).Single(s);");
         const string checks = """
             object Count(OrmSession s) => Sql.Select(Sql.Literal(Sql.Name("test").Fields(new[]{Sql.Name("a"),Sql.Name("b")}).GetColumnNames().Length)).Single(s);

@@ -23,7 +23,13 @@ internal static partial class NameInspectionLiteral
             return names[index];
         }
         if (method is null || matcher.Match(method).Binding is not { } binding) return null;
-        if (binding.ResultRuleId == "metadata.cte-declaration" && call is not null)
+        if (binding.ResultRuleId == "metadata.cte-definition" && property?.Instance is { } clause)
+        {
+            if (Declaration(clause, matcher, bindings) is not WithClause<DynamicRecord> prefix) throw new UnprovenOperand();
+            bindings.Add(binding);
+            return prefix.Definition;
+        }
+        if (binding.ResultRuleId is "metadata.cte-declaration" or "metadata.cte-prefix" && call is not null)
             return CteDeclaration(call, binding, matcher, bindings);
         if (binding.ResultRuleId != "metadata.named-declaration") return null;
         var args = call?.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray() ?? [];

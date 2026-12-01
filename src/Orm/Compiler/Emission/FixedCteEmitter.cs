@@ -22,12 +22,16 @@ internal static class FixedCteEmitter
             CteMaterialization.NotMaterialized => "AsNotMaterialized",
             _ => "As"
         };
+        string select = Orm + "Sql.Select(" + string.Join(", ", fields) + ")";
+        string name = Orm + "Sql.Name(" + Quote(cte.Node.Name) + ")";
+        string definition = cte.Node.HasDeclaredColumnNames
+            ? Orm + "NameOperations.Fields(" + name + ", new string[] { " + string.Join(", ", aliases) + " })." + method + "(" + select + ")"
+            : Orm + "NameOperations." + method + "(" + name + ", " + select + ")";
         return $$"""
                 internal readonly struct Args { }
                 private static {{Orm}}Query<int> Replay()
                 {
-                    var names = {{Orm}}NameOperations.Fields({{Orm}}Sql.Name({{Quote(cte.Node.Name)}}), new string[] { {{string.Join(", ",aliases)}} });
-                    var body = names.{{method}}({{Orm}}Sql.Select({{string.Join(", ",fields)}}));
+                    var body = {{definition}};
                     var table = {{Orm}}RelationalOperations.As(body, {{Quote(proof.Alias)}});
                     var output = {{Orm}}Sql.Select(table.Column({{Quote(proof.Column)}}, {{Orm}}SqlTypes.Int32));
                     return {{Orm}}RelationalOperations.With({{Orm}}QueryOperations.From(output, table), body);

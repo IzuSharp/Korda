@@ -19,7 +19,7 @@ internal sealed record FixedCteProjection(IInvocationOperation With, LocalDeclar
             block.Statements.IndexOf(consume) < 2 ||
             block.Statements[block.Statements.IndexOf(consume)-2] is not LocalDeclarationStatementSyntax definition ||
             block.Statements[block.Statements.IndexOf(consume)-1] is not LocalDeclarationStatementSyntax reference ||
-            !Direct(definition, out var defVar, out var defCall) || !Direct(reference, out var refVar, out var refCall) ||
+            !Direct(definition, out var defVar, out var defCall) || !Direct(reference, out var refVar, out var refInit) || refInit is not IInvocationOperation refCall ||
             consume.ContainsDirectives || consume.DescendantNodes().Any(n => n is AnonymousFunctionExpressionSyntax) ||
             block.DescendantNodes().Any(n => n is GotoStatementSyntax or LabeledStatementSyntax))
             return null;
@@ -65,13 +65,13 @@ internal sealed record FixedCteProjection(IInvocationOperation With, LocalDeclar
         }
         int Uses(ILocalSymbol symbol) => block.DescendantNodes().OfType<IdentifierNameSyntax>().Count(n =>
             n.Identifier.ValueText==symbol.Name && SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(n,token).Symbol,symbol));
-        bool Direct(LocalDeclarationStatementSyntax statement,out ILocalSymbol variable,out IInvocationOperation source)
+        bool Direct(LocalDeclarationStatementSyntax statement,out ILocalSymbol variable,out IOperation source)
         {
             variable=null!;source=null!;
             if (statement.Modifiers.Count != 0 || statement.UsingKeyword.RawKind != 0 || statement.ContainsDirectives ||
-                statement.Declaration.Variables is not [var name] || name.Initializer?.Value is not InvocationExpressionSyntax initializer ||
+                statement.Declaration.Variables is not [var name] || name.Initializer?.Value is not { } initializer ||
                 model.GetDeclaredSymbol(name,token) is not ILocalSymbol local || local.RefKind != RefKind.None ||
-                model.GetOperation(initializer,token) is not IInvocationOperation invocation) return false;
+                model.GetOperation(initializer,token) is not { } invocation) return false;
             variable=local;source=invocation;return true;
         }
     }

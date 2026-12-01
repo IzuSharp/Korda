@@ -31,6 +31,14 @@ internal static class FixedCteProjectionCases
                 sample++;
             }
         }
+        foreach (string factory in new[] { "With", "WithRecursive" })
+        {
+            string declarations = $"var t = Sql.{factory}(\"named\",\"a\",\"b\").As(Sql.Select(Sql.Literal(9),Sql.Literal(16))).Definition; var r = t.As(\"row\");";
+            string query = "Sql.Select(r.Column(\"b\", SqlTypes.Int32)).From(r).With(t)";
+            methods.Add($"public static Query<int> Ordinary{sample}() {{ {declarations} return {query}; }}");
+            methods.Add($"public static int Execute{sample}(OrmSession s) {{ {declarations} return {query}.Single(s); }}");
+            sample++;
+        }
         const string negative = """
             public static int Escapes(OrmSession s) {
                 var t = Sql.Name("q").Fields("n").As(Sql.Select(Sql.Literal(3)));

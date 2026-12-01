@@ -27,7 +27,35 @@ internal static partial class NameInspectionLiteral
     {
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
         object result;
-        if (call.TargetMethod.Name == nameof(NameOperations.Fields))
+        if (binding.ResultRuleId == "metadata.cte-prefix")
+        {
+            if (call.Instance is null)
+            {
+                bool recursive = call.TargetMethod.Name == nameof(Sql.WithRecursive);
+                var relation = args[0].Value.Type?.SpecialType == SpecialType.System_String
+                    ? Sql.Name(Text(args[0].Value)) : Name(args[0].Value, matcher, bindings) ?? throw new UnprovenOperand();
+                var aliases = args.Skip(1).SelectMany(a => a.Parameter!.Type is IArrayTypeSymbol array
+                    ? Elements(a.Value, array.ElementType.ToDisplayString())
+                    : a.Parameter.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T } sequence
+                        ? Elements(a.Value, sequence.TypeArguments[0].ToDisplayString()) : [a.Value]);
+                SqlName[] names = [.. aliases.Select(x => x.Type?.SpecialType == SpecialType.System_String
+                    ? Sql.Name(Text(x)) : Name(x, matcher, bindings) ?? throw new UnprovenOperand())];
+                result = recursive ? Sql.WithRecursive(relation, names) : Sql.With(relation, names);
+            }
+            else
+            {
+                if (Declaration(call.Instance, matcher, bindings) is not WithAsStep pending) throw new UnprovenOperand();
+                var body = Projection(args[0].Value);
+                result = call.TargetMethod.Name switch
+                {
+                    nameof(WithAsStep.As) => pending.As(body),
+                    nameof(WithAsStep.AsMaterialized) => pending.AsMaterialized(body),
+                    nameof(WithAsStep.AsNotMaterialized) => pending.AsNotMaterialized(body),
+                    _ => throw new UnprovenOperand()
+                };
+            }
+        }
+        else if (call.TargetMethod.Name == nameof(NameOperations.Fields))
         {
             var relation = Name(args[0].Value, matcher, bindings) ?? throw new UnprovenOperand();
             var aliases = args.Skip(1).SelectMany(a => a.Parameter!.Type is IArrayTypeSymbol array
