@@ -70,6 +70,20 @@ internal static class BooleanPredicateCases
         cases.Add(("Sql.Value(0L).IsFalse()", Sql.Value(0L).IsFalse()));
         cases.Add(("Sql.Value((short?)null).IsTrue()", Sql.Value((short?)null).IsTrue()));
         cases.Add(("Sql.Value(\"yes\").IsTrue()", Sql.Value("yes").IsTrue()));
+        const string nested = "Sql.Select(Sql.Value(23)).Where(Sql.Condition((bool?)true))";
+        var filtered = Sql.Select(Sql.Value(23)).Where(Sql.Condition((bool?)true));
+        cases.Add(($"Sql.Exists({nested})", Sql.Exists(filtered)));
+        cases.Add(($"Sql.NotExists({nested})", Sql.NotExists(filtered)));
+        cases.Add(($"Sql.Unique({nested})", Sql.Unique(filtered)));
+        cases.Add(($"Sql.NotUnique({nested})", Sql.NotUnique(filtered)));
+        cases.Add(($"Sql.Unknown().AndExists({nested})", unknown.AndExists(filtered)));
+        cases.Add(($"Sql.Unknown().AndNotExists({nested})", unknown.AndNotExists(filtered)));
+        cases.Add(($"Sql.Unknown().OrExists({nested})", unknown.OrExists(filtered)));
+        cases.Add(($"Sql.Unknown().OrNotExists({nested})", unknown.OrNotExists(filtered)));
+        cases.Add(($"Sql.Unknown().XorExists({nested})", unknown.XorExists(filtered)));
+        cases.Add(($"Sql.Unknown().XorNotExists({nested})", unknown.XorNotExists(filtered)));
+        cases.Add(("Sql.Exists(Sql.Select(Sql.Value((uint?)null)).Where(Sql.False()))",
+            Sql.Exists(Sql.Select(Sql.Value((uint?)null)).Where(Sql.False()))));
         var methods = cases.Select((c,i) => $"object Q{i}(OrmSession s) => Sql.Select(Sql.Field({c.Source})).First(s);");
         const string dynamicSites = """
             object Dynamic(OrmSession s, Condition[] list) => Sql.Select(Sql.Field(Sql.And(list))).First(s);
@@ -78,6 +92,7 @@ internal static class BooleanPredicateCases
                 Sql.Select(Sql.Field(Sql.Condition(ConditionOperator.And, list))).First(s);
             object WrongSource(OrmSession s) => Sql.Select(Sql.Field(Sql.True().WithBooleanField(Sql.Value(false)))).First(s);
             object NotMissing(OrmSession s) => Sql.Select(Sql.Field(Sql.True().GetNotCondition())).First(s);
+            object Escaped(OrmSession s, Query<int> q) => Sql.Select(Sql.Field(Sql.Exists(q))).First(s);
             object InvalidOperator(OrmSession s) => Sql.Select(Sql.Field(Sql.Condition((ConditionOperator)77))).First(s);
             """;
         var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" + string.Join("\n", methods) + dynamicSites + "}",
@@ -89,9 +104,9 @@ internal static class BooleanPredicateCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Skip(cases.Count).Select(result => result.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008"]))
+        if (!sites.Skip(cases.Count).Select(result => result.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC008"]))
             throw new InvalidOperationException("Dynamic condition arrays and unproved connectives must retain their own diagnostics.");
-        if (sites.Length != cases.Count + 6) throw new InvalidOperationException("Boolean projection sites changed.");
+        if (sites.Length != cases.Count + 7) throw new InvalidOperationException("Boolean projection sites changed.");
         foreach (var (site, expected) in sites.Zip(cases))
         {
             var plan = site.Plan ?? throw new InvalidOperationException(expected.Source + ": " + site.Diagnostic?.Message);

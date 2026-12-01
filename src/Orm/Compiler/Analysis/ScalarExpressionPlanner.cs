@@ -54,6 +54,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             (call.TargetMethod.TypeArguments is not [var operand] || ScalarValueType.Find(operand)?.Descriptor.Id.Value
                 is not ("boolean" or "int16" or "int32" or "int64" or "float64" or "decimal" or "text")))
             return Reject(call, "ORMPC012", "This truth test requires a proved Boolean, numeric or text operand.");
+        if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
+            return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
         if (BooleanRecipe.IsFold(binding)) return Fold(call, binding, parentGroup);
         if (BooleanRecipe.Arity(id) is int arity)
             return Composite(call, binding, null, arity, false, parentGroup);

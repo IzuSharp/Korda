@@ -22,41 +22,10 @@ internal static class TemplateCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
-        IField ProjectedField(ScalarExpressionPlan operand, ScalarValueType type, string? alias)
-        {
-            IField Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField)
-            {
-                var field = makeField(operand);
-                return alias is null ? field : field.As(alias);
-            }
-            return type.Member switch
-            {
-                nameof(SqlTypes.Int8) => Project<sbyte>(e => fields.Leaf(e, SqlTypes.Int8)),
-                nameof(SqlTypes.NullableInt8) => Project<sbyte?>(e => fields.Leaf(e, SqlTypes.NullableInt8)),
-                nameof(SqlTypes.UInt8) => Project<byte>(e => fields.Leaf(e, SqlTypes.UInt8)),
-                nameof(SqlTypes.DecimalInteger) => Project<System.Numerics.BigInteger>(e => fields.Leaf(e, SqlTypes.DecimalInteger)),
-                nameof(SqlTypes.NullableDecimalInteger) => Project<System.Numerics.BigInteger?>(e => fields.Leaf(e, SqlTypes.NullableDecimalInteger)),
-                nameof(SqlTypes.NullableUInt8) => Project<byte?>(e => fields.Leaf(e, SqlTypes.NullableUInt8)),
-                nameof(SqlTypes.Int16) => Project<short>(e => fields.Leaf(e, SqlTypes.Int16)),
-                nameof(SqlTypes.NullableInt16) => Project<short?>(e => fields.Leaf(e, SqlTypes.NullableInt16)),
-                nameof(SqlTypes.UInt16) => Project<ushort>(e => fields.Leaf(e, SqlTypes.UInt16)),
-                nameof(SqlTypes.NullableUInt16) => Project<ushort?>(e => fields.Leaf(e, SqlTypes.NullableUInt16)),
-                nameof(SqlTypes.UInt32) => Project<uint>(e => fields.Leaf(e, SqlTypes.UInt32)),
-                nameof(SqlTypes.NullableUInt32) => Project<uint?>(e => fields.Leaf(e, SqlTypes.NullableUInt32)),
-                nameof(SqlTypes.Int32) => Project(fields.Int32),
-                nameof(SqlTypes.Int64) => Project(fields.Int64),
-                nameof(SqlTypes.Boolean) => Project(fields.Boolean),
-                nameof(SqlTypes.NullableBoolean) => Project(fields.NullableBoolean),
-                nameof(SqlTypes.Text) => Project(fields.Text),
-                nameof(SqlTypes.Float64) => Project<double>(e => fields.Leaf(e, SqlTypes.Float64)),
-                nameof(SqlTypes.Decimal) => Project<decimal>(e => fields.Leaf(e, SqlTypes.Decimal)),
-                _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
-            };
-        }
         IStatementPart part = dto is null
-            ? fields.Query(expression, e => ProjectedField(e, ScalarValueType.Find(rowType)!, null))
+            ? fields.Query(expression, e => fields.ProjectedField(e, ScalarValueType.Find(rowType)!, null))
             : Sql.Select(Sql.Project<object>([.. dto.Columns.Zip(expression.Operands,
-                (column, operand) => ProjectedField(operand, column.Type, column.Alias))]));
+                (column, operand) => fields.ProjectedField(operand, column.Type, column.Alias))]));
         var known = SessionProfileFacts.ExactProfile(terminal, model, token);
         foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
             p => SqlRenderer.Compile(part, p, null), rejected, token))

@@ -8,8 +8,16 @@ internal static class BooleanRecipe
         binding.OperationId is "atom.a04.and" or "atom.a04.or" or "atom.a04.xor" or "atom.a04.condition" or "model.a04.conditionoperations.addconditions" &&
         binding.ParameterRoles[^1].Role == ArgumentRole.SqlChildList;
 
+    internal static bool HasSubquery(string? operation) => operation is
+        "atom.a04.andExists" or "atom.a04.andNotExists" or "atom.a04.orExists" or "atom.a04.orNotExists" or
+        "atom.a04.xorExists" or "atom.a04.xorNotExists" or "atom.a05.exists" or "atom.a05.notExists" or
+        "atom.a05.unique" or "atom.a05.notUnique";
+
     internal static int? Arity(string? operation) => operation switch
     {
+        "atom.a04.andExists" or "atom.a04.andNotExists" or "atom.a04.orExists" or "atom.a04.orNotExists" or
+        "atom.a04.xorExists" or "atom.a04.xorNotExists" => 2,
+        "atom.a05.exists" or "atom.a05.notExists" or "atom.a05.unique" or "atom.a05.notUnique" => 1,
         "model.a04.conditionoperations.getcondition" or "model.a04.conditionoperations.getnotcondition" => 1,
         "model.a04.conditionoperations.withcondition" or "model.a04.conditionoperations.withbooleanfield" or
         "model.a04.conditionoperations.withnotcondition" or "model.a04.conditionoperations.withnotfield" => 2,

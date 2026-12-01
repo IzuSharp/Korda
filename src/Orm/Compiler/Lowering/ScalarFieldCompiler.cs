@@ -87,6 +87,38 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         return SqlSemanticBuilder.ScalarFunction(function, nodes, [.. types], result);
     }
 
+    internal IField ProjectedField(ScalarExpressionPlan operand, ScalarValueType type, string? alias)
+    {
+        IField Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField)
+        {
+            var field = makeField(operand);
+            return alias is null ? field : field.As(alias);
+        }
+        return type.Member switch
+        {
+            nameof(SqlTypes.Int8) => Project<sbyte>(e => Leaf(e, SqlTypes.Int8)),
+            nameof(SqlTypes.NullableInt8) => Project<sbyte?>(e => Leaf(e, SqlTypes.NullableInt8)),
+            nameof(SqlTypes.UInt8) => Project<byte>(e => Leaf(e, SqlTypes.UInt8)),
+            nameof(SqlTypes.DecimalInteger) => Project<System.Numerics.BigInteger>(e => Leaf(e, SqlTypes.DecimalInteger)),
+            nameof(SqlTypes.NullableDecimalInteger) => Project<System.Numerics.BigInteger?>(e => Leaf(e, SqlTypes.NullableDecimalInteger)),
+            nameof(SqlTypes.NullableUInt8) => Project<byte?>(e => Leaf(e, SqlTypes.NullableUInt8)),
+            nameof(SqlTypes.Int16) => Project<short>(e => Leaf(e, SqlTypes.Int16)),
+            nameof(SqlTypes.NullableInt16) => Project<short?>(e => Leaf(e, SqlTypes.NullableInt16)),
+            nameof(SqlTypes.UInt16) => Project<ushort>(e => Leaf(e, SqlTypes.UInt16)),
+            nameof(SqlTypes.NullableUInt16) => Project<ushort?>(e => Leaf(e, SqlTypes.NullableUInt16)),
+            nameof(SqlTypes.UInt32) => Project<uint>(e => Leaf(e, SqlTypes.UInt32)),
+            nameof(SqlTypes.NullableUInt32) => Project<uint?>(e => Leaf(e, SqlTypes.NullableUInt32)),
+            nameof(SqlTypes.Int32) => Project(Int32),
+            nameof(SqlTypes.Int64) => Project(Int64),
+            nameof(SqlTypes.Boolean) => Project(Boolean),
+            nameof(SqlTypes.NullableBoolean) => Project(NullableBoolean),
+            nameof(SqlTypes.Text) => Project(Text),
+            nameof(SqlTypes.Float64) => Project<double>(e => Leaf(e, SqlTypes.Float64)),
+            nameof(SqlTypes.Decimal) => Project<decimal>(e => Leaf(e, SqlTypes.Decimal)),
+            _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
+        };
+    }
+
     internal Query<object> Query(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, IField> field) => expression.Binding.OperationId switch
     {
         "select.where" => Query(expression.Operands[0], field).Where(Predicate(expression.Operands[1])),
@@ -133,6 +165,9 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         };
     }
 
+    private Query<object> Subquery(ScalarExpressionPlan operand) =>
+        Query(operand, field => ProjectedField(field, FieldCarrier(field)!, null));
+
     private Condition Predicate(ScalarExpressionPlan expression)
     {
         var operands = expression.Operands;
@@ -162,6 +197,16 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();
+            case "atom.a04.andExists": return ConditionOperand(operands[0]).AndExists(Subquery(operands[1]));
+            case "atom.a04.andNotExists": return ConditionOperand(operands[0]).AndNotExists(Subquery(operands[1]));
+            case "atom.a04.orExists": return ConditionOperand(operands[0]).OrExists(Subquery(operands[1]));
+            case "atom.a04.orNotExists": return ConditionOperand(operands[0]).OrNotExists(Subquery(operands[1]));
+            case "atom.a04.xorExists": return ConditionOperand(operands[0]).XorExists(Subquery(operands[1]));
+            case "atom.a04.xorNotExists": return ConditionOperand(operands[0]).XorNotExists(Subquery(operands[1]));
+            case "atom.a05.exists": return Sql.Exists(Subquery(operands[0]));
+            case "atom.a05.notExists": return Sql.NotExists(Subquery(operands[0]));
+            case "atom.a05.unique": return Sql.Unique(Subquery(operands[0]));
+            case "atom.a05.notUnique": return Sql.NotUnique(Subquery(operands[0]));
             case "atom.a04.noCondition": return Sql.NoCondition();
             case "atom.a04.and": return ConditionOperand(operands[0]).And(ConditionOperand(operands[1]));
             case "atom.a04.or": return ConditionOperand(operands[0]).Or(ConditionOperand(operands[1]));

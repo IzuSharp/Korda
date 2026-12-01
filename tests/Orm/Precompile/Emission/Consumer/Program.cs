@@ -707,6 +707,26 @@ internal static partial class Program
             throw new Exception("An immutable condition append changed its receiver, source ordering or SQL fold.");
     }
 
+    private static void CheckSubqueryPredicates(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var empty = Sql.Select(Sql.Field(ConditionOperations.OrNotExists(
+            query: Sql.Select(Sql.Value(Read(17, "project"))).Where(Sql.Condition(Read((bool?)false, "filter"))),
+            left: Sql.Condition(Read((bool?)null, "left")))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var present = Sql.Select(Sql.Field(Sql.Exists(Sql.Select(Sql.Value(Read("payload", "text"))))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var unique = Sql.Select(Sql.Field(Sql.Unique(Sql.Select(Sql.Value(Read((int)7, "unique"))))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var duplicates = Sql.Select(Sql.Field(Sql.NotUnique(Sql.Select(Sql.Literal((uint?)null)))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (empty != true || present != true || unique != true || duplicates != false ||
+            slots != (limit == 32766 ? 0 : 5) || string.Join(",", Events) != "project,filter,left,text,unique")
+            throw new Exception("Subquery predicates must preserve SQL cardinality, nullable truth and C# capture order.");
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -736,6 +756,7 @@ internal static partial class Program
             CheckBooleanRows(connection, services, limit);
             CheckConditionFold(connection, services, limit);
             CheckConditionModel(connection, services, limit);
+            CheckSubqueryPredicates(connection, services, limit);
             CheckAppendedConditions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);
