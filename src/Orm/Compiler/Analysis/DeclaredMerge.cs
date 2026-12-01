@@ -58,14 +58,7 @@ internal static partial class NameInspectionLiteral
         Assignment[] Assignments(IOperation value) => [.. Elements(value, "Korda.Orm.Assignment")
             .Select(v => Declaration(v, matcher, bindings) as Assignment ?? throw new UnprovenOperand())];
         Assignment Assignment(IOperation left, IOperation right) =>
-            (ClosedField(left, matcher, bindings), ClosedField(right, matcher, bindings)) switch
-            {
-                (Field<int> column, Field<int> input) => Sql.Set(column, input),
-                (Field<long> column, Field<long> input) => Sql.Set(column, input),
-                (Field<string> column, Field<string> input) => Sql.Set(column, input),
-                (Field<bool> column, Field<bool> input) => Sql.Set(column, input),
-                _ => throw new UnprovenOperand()
-            };
+            Sql.AssignField(ClosedField(left, matcher, bindings), ClosedField(right, matcher, bindings));
         TableLike Relation(IOperation value) => Declaration(value, matcher, bindings) as TableLike ?? throw new UnprovenOperand();
         Condition? Optional(IOperation value) => value.ConstantValue is { HasValue: true, Value: null } ? null : Condition(value);
         Condition Condition(IOperation value) => ClosedCondition(value, matcher, bindings);

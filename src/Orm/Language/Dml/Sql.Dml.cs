@@ -54,12 +54,15 @@ public static partial class Sql
     }
 
     /// <summary>Assigns a typed field expression to a physical column.</summary>
-    public static Assignment Set<T>(Field<T> column, Field<T> value)
+    public static Assignment Set<T>(Field<T> column, Field<T> value) => AssignField(column, value);
+
+    internal static Assignment AssignField(IField column, IField value)
     {
         var target = DmlValidator.Column(column, nameof(Set));
         ArgumentNullException.ThrowIfNull(value);
-        var assignment = SqlSemanticBuilder.AssignColumn(target, value.Node, value.TypeDescriptor);
-        return new(assignment, value.Captured);
+        var input = QueryProjection.Payload(value);
+        var assignment = SqlSemanticBuilder.AssignColumn(target, input.Node, value.TypeDescriptor);
+        return new(assignment, input.Captured);
     }
 
     /// <summary>Assigns a typed parameter to a physical column.</summary>
