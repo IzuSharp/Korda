@@ -55,12 +55,14 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (constant.Value is int flag && type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Contracts")
             {
                 if (type.Name == nameof(JoinKind) && Enum.IsDefined((JoinKind)flag)) return (JoinKind)flag;
+                if (type.Name == nameof(NullOrder) && Enum.IsDefined((NullOrder)flag)) return (NullOrder)flag;
                 if (type.Name == nameof(JoinHint) && Enum.IsDefined((JoinHint)flag)) return (JoinHint)flag;
             }
             if (type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Language" && constant.Value is int number)
             {
                 return type.ToDisplayString() switch
                 {
+                    "Korda.Orm.ConditionOperator" when Enum.IsDefined((ConditionOperator)number) => (ConditionOperator)number,
                     "Korda.Orm.SqlPrivilege" when Enum.IsDefined((SqlPrivilege)number) => (SqlPrivilege)number,
                     "Korda.Orm.SqlDependencyMode" when Enum.IsDefined((SqlDependencyMode)number) => (SqlDependencyMode)number,
                     "Korda.Orm.SqlTableData" when Enum.IsDefined((SqlTableData)number) => (SqlTableData)number,
@@ -226,6 +228,8 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             "Korda.Orm.SqlName" => Materialize<SqlName>(),
             "Korda.Orm.Table" => Materialize<Table>(),
             "Korda.Orm.IField" => Materialize<IField>(),
+            "Korda.Orm.SortField" => Materialize<SortField>(),
+            "Korda.Orm.ISelectFieldOrAsterisk" => Materialize<ISelectFieldOrAsterisk>(),
             "Korda.Orm.Condition" => Materialize<Condition>(),
             "Korda.Orm.SqlTableElement" => Materialize<SqlTableElement>(),
             "Korda.Orm.SqlIndex" => Materialize<SqlIndex>(),

@@ -438965,6 +438965,5274 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.MutationModel.WithWhenNotMatchedBySource",
       "AvailabilityId": "merge.model-merge-with-when-not-matched-by-source"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryOperations.Distinct``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.QueryOperations",
+      "MethodName": "Distinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.distinct-all-fields",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryOperations.Distinct",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.QueryOperations.Distinct",
+      "AvailabilityId": "select.distinct-all-fields"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryOperations.DistinctOn``1(Korda.Orm.Query{``0},Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.QueryOperations",
+      "MethodName": "DistinctOn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.distinct-on",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryOperations.DistinctOn",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.QueryOperations.DistinctOn",
+      "AvailabilityId": "query.distinct-on"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryOperations.Having``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.QueryOperations",
+      "MethodName": "Having",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryOperations.Having",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.QueryOperations.Having",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryOperations.Qualify``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.QueryOperations",
+      "MethodName": "Qualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryOperations.Qualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.QueryOperations.Qualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddConditions``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddConditions",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddConditions",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddConditions",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddConditions``1(Korda.Orm.Query{``0},Korda.Orm.ConditionOperator,Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddConditions",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ConditionOperator",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddConditions",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddConditions",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddConditions``1(Korda.Orm.Query{``0},Korda.Orm.ConditionOperator,Korda.Orm.Condition[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddConditions",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ConditionOperator",
+        "Korda.Orm.Condition[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddConditions",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddConditions",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddConditions``1(Korda.Orm.Query{``0},Korda.Orm.ConditionOperator,System.Collections.Generic.IEnumerable{Korda.Orm.Condition})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddConditions",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ConditionOperator",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddConditions",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddConditions",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddConditions``1(Korda.Orm.Query{``0},Korda.Orm.Condition[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddConditions",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddConditions",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddConditions",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddConditions``1(Korda.Orm.Query{``0},System.Collections.Generic.IEnumerable{Korda.Orm.Condition})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddConditions",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddConditions",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddConditions",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddHaving``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddHaving``1(Korda.Orm.Query{``0},Korda.Orm.ConditionOperator,Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ConditionOperator",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddHaving``1(Korda.Orm.Query{``0},Korda.Orm.ConditionOperator,Korda.Orm.Condition[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ConditionOperator",
+        "Korda.Orm.Condition[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddHaving``1(Korda.Orm.Query{``0},Korda.Orm.ConditionOperator,System.Collections.Generic.IEnumerable{Korda.Orm.Condition})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ConditionOperator",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddHaving``1(Korda.Orm.Query{``0},Korda.Orm.Condition[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddHaving``1(Korda.Orm.Query{``0},System.Collections.Generic.IEnumerable{Korda.Orm.Condition})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddQualify``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddQualify``1(Korda.Orm.Query{``0},Korda.Orm.ConditionOperator,Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ConditionOperator",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddQualify``1(Korda.Orm.Query{``0},Korda.Orm.ConditionOperator,Korda.Orm.Condition[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ConditionOperator",
+        "Korda.Orm.Condition[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddQualify``1(Korda.Orm.Query{``0},Korda.Orm.ConditionOperator,System.Collections.Generic.IEnumerable{Korda.Orm.Condition})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ConditionOperator",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddQualify``1(Korda.Orm.Query{``0},Korda.Orm.Condition[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AddQualify``1(Korda.Orm.Query{``0},System.Collections.Generic.IEnumerable{Korda.Orm.Condition})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AddQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AddQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AddQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndHaving``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndHaving``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndHaving``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndHaving``1(Korda.Orm.Query{``0},Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndHaving``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndHaving``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndHavingExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndHavingExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndHavingExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndHavingExists",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndHavingNot``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndHavingNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndHavingNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndHavingNot",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndHavingNot``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndHavingNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndHavingNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndHavingNot",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndHavingNot``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndHavingNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndHavingNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndHavingNot",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndHavingNotExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndHavingNotExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndHavingNotExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndHavingNotExists",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndQualify``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndQualify``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndQualify``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndQualify``1(Korda.Orm.Query{``0},Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndQualify``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndQualify``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndQualifyExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndQualifyExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndQualifyExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndQualifyExists",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndQualifyNot``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndQualifyNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndQualifyNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndQualifyNot",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndQualifyNot``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndQualifyNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndQualifyNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndQualifyNot",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndQualifyNot``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndQualifyNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndQualifyNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndQualifyNot",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndQualifyNotExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndQualifyNotExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndQualifyNotExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndQualifyNotExists",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndWhere``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndWhere",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndWhere``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndWhere",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndWhere``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndWhere",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndWhere``1(Korda.Orm.Query{``0},Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndWhere",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndWhere``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndWhere",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndWhere``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndWhere",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndWhereExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndWhereExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndWhereExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndWhereExists",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndWhereNot``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndWhereNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndWhereNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndWhereNot",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndWhereNot``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndWhereNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndWhereNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndWhereNot",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndWhereNot``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndWhereNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndWhereNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndWhereNot",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.AndWhereNotExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "AndWhereNotExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.AndWhereNotExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.AndWhereNotExists",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.GetHaving``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "GetHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "select.inspect-having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.GetHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.GetHaving",
+      "AvailabilityId": "select.inspect-having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.GetQualify``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "GetQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "select.inspect-qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.GetQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.GetQualify",
+      "AvailabilityId": "select.inspect-qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.GetWhere``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "GetWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "select.inspect-where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.GetWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.GetWhere",
+      "AvailabilityId": "select.inspect-where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Having``1(Korda.Orm.Query{``0},Korda.Orm.Condition[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Having",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Having",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Having",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Having``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Having",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Having",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Having",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Having``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Having",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Having",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Having",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Having``1(Korda.Orm.Query{``0},Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Having",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Having",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Having",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Having``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Having",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Having",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Having",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Having``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Having",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Having",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Having",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Having``1(Korda.Orm.Query{``0},System.Collections.Generic.IEnumerable{Korda.Orm.Condition})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Having",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Having",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Having",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrHaving``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrHaving``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrHaving``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrHaving``1(Korda.Orm.Query{``0},Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrHaving``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrHaving``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrHaving",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrHavingExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrHavingExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrHavingExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrHavingExists",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrHavingNot``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrHavingNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrHavingNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrHavingNot",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrHavingNot``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrHavingNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrHavingNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrHavingNot",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrHavingNot``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrHavingNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrHavingNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrHavingNot",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrHavingNotExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrHavingNotExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.having",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrHavingNotExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrHavingNotExists",
+      "AvailabilityId": "select.having"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrQualify``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrQualify``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrQualify``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrQualify``1(Korda.Orm.Query{``0},Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrQualify``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrQualify``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrQualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrQualifyExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrQualifyExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrQualifyExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrQualifyExists",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrQualifyNot``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrQualifyNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrQualifyNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrQualifyNot",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrQualifyNot``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrQualifyNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrQualifyNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrQualifyNot",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrQualifyNot``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrQualifyNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrQualifyNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrQualifyNot",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrQualifyNotExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrQualifyNotExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrQualifyNotExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrQualifyNotExists",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrWhere``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrWhere",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrWhere``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrWhere",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrWhere``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrWhere",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrWhere``1(Korda.Orm.Query{``0},Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrWhere",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrWhere``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrWhere",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrWhere``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrWhere",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrWhereExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrWhereExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrWhereExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrWhereExists",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrWhereNot``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrWhereNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrWhereNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrWhereNot",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrWhereNot``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrWhereNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrWhereNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrWhereNot",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrWhereNot``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrWhereNot",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrWhereNot",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrWhereNot",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.OrWhereNotExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "OrWhereNotExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.OrWhereNotExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.OrWhereNotExists",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Qualify``1(Korda.Orm.Query{``0},Korda.Orm.Condition[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Qualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Qualify``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Qualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Qualify``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Qualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Qualify``1(Korda.Orm.Query{``0},Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Qualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Qualify``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Qualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Qualify``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Qualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Qualify``1(Korda.Orm.Query{``0},System.Collections.Generic.IEnumerable{Korda.Orm.Condition})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Qualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.qualify",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Qualify",
+      "AvailabilityId": "query.qualify"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Where``1(Korda.Orm.Query{``0},Korda.Orm.Condition[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Where",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Where",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Where",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Where``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Where",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Where",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Where",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Where``1(Korda.Orm.Query{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Where",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Where",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Where",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Where``1(Korda.Orm.Query{``0},Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Where",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Where",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Where",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Where``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Where",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Where",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Where",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Where``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Where",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Where",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Where",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.Where``1(Korda.Orm.Query{``0},System.Collections.Generic.IEnumerable{Korda.Orm.Condition})",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "Where",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.Where",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.Where",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.WhereExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "WhereExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.WhereExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.WhereExists",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.WhereNotExists``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "WhereNotExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.where",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.WhereNotExists",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.WhereNotExists",
+      "AvailabilityId": "select.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.WithHaving``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "WithHaving",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.filter-model",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.WithHaving",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.WithHaving",
+      "AvailabilityId": "select.filter-model"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.WithQualify``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "WithQualify",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.filter-model",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.WithQualify",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.WithQualify",
+      "AvailabilityId": "select.filter-model"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectFilters.WithWhere``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.SelectFilters",
+      "MethodName": "WithWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.filter-model",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectFilters.WithWhere",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectFilters.WithWhere",
+      "AvailabilityId": "select.filter-model"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectListOperations.AddDistinctOn``1(Korda.Orm.Query{``0},Korda.Orm.ISelectFieldOrAsterisk[])",
+      "DeclaringType": "Korda.Orm.SelectListOperations",
+      "MethodName": "AddDistinctOn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.ISelectFieldOrAsterisk[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.distinct-on",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectListOperations.AddDistinctOn",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectListOperations.AddDistinctOn",
+      "AvailabilityId": "query.distinct-on"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectListOperations.AddDistinctOn``1(Korda.Orm.Query{``0},System.Collections.Generic.IEnumerable{Korda.Orm.ISelectFieldOrAsterisk})",
+      "DeclaringType": "Korda.Orm.SelectListOperations",
+      "MethodName": "AddDistinctOn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.ISelectFieldOrAsterisk>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.distinct-on",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectListOperations.AddDistinctOn",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectListOperations.AddDistinctOn",
+      "AvailabilityId": "query.distinct-on"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectListOperations.GetDistinct``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.SelectListOperations",
+      "MethodName": "GetDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Boolean",
+      "OperationId": "select.inspect-distinct",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectListOperations.GetDistinct",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectListOperations.GetDistinct",
+      "AvailabilityId": "select.inspect-distinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectListOperations.GetDistinctOn``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.SelectListOperations",
+      "MethodName": "GetDistinctOn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>",
+      "OperationId": "query.distinct-on",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectListOperations.GetDistinctOn",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectListOperations.GetDistinctOn",
+      "AvailabilityId": "query.distinct-on"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectListOperations.WithDistinct``1(Korda.Orm.Query{``0},System.Boolean)",
+      "DeclaringType": "Korda.Orm.SelectListOperations",
+      "MethodName": "WithDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Boolean"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.plain-distinct",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "select.structural-input"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectListOperations.WithDistinct",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectListOperations.WithDistinct",
+      "AvailabilityId": "select.plain-distinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SelectListOperations.WithDistinctOn``1(Korda.Orm.Query{``0},System.Collections.Generic.IEnumerable{Korda.Orm.ISelectFieldOrAsterisk})",
+      "DeclaringType": "Korda.Orm.SelectListOperations",
+      "MethodName": "WithDistinctOn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.ISelectFieldOrAsterisk>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.distinct-on",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SelectListOperations.WithDistinctOn",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.SelectListOperations.WithDistinctOn",
+      "AvailabilityId": "query.distinct-on"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryOperations.GroupBy``1(Korda.Orm.Query{``0},Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.QueryOperations",
+      "MethodName": "GroupBy",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "grouping.apply",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryOperations.GroupBy",
+      "ResultRuleId": "query.closed-filter",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.QueryOperations.GroupBy",
+      "AvailabilityId": "grouping.apply"
     }
   ]
 }

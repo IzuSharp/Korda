@@ -8,7 +8,7 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class StructuralSqlOperand
 {
-    internal bool IncludesJoin { get; private set; }
+    internal bool IncludesStructuralQuery { get; private set; }
 
     private bool TryReadRelational(IInvocationOperation call, out object? result)
     {
@@ -60,13 +60,28 @@ internal sealed partial class StructuralSqlOperand
         else if (binding.OperationId == "declared.fragment" && id == "Korda.Orm.Sql.Fragment" &&
             ReadArguments() is [SqlProfile profile, string text, SqlTemplatePart[] children])
             result = Sql.Fragment(profile, text, children);
+        else if (binding.ResultRuleId == "query.closed-filter" && id == binding.SemanticRecipeId &&
+            id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
+        {
+            result = StructuralSelectOperations.Apply(method.ContainingType.Name, method.Name, ReadArguments());
+            IncludesStructuralQuery = true;
+            recipes.Add(id);
+            return true;
+        }
+        else if (binding.OperationId == "query.order" && id == "Korda.Orm.QueryOperations.OrderBy" &&
+            ReadArguments() is [Query<object> sorted, SortField[] order])
+            result = QueryOperations.OrderBy(sorted, order);
+        else if (binding.OperationId == "order.key" && method.ContainingType.Name == nameof(FieldOperations) &&
+            id == "Korda.Orm.FieldOperations." + method.Name && method.Name is nameof(FieldOperations.Asc) or nameof(FieldOperations.Desc) &&
+            ReadArguments() is [IField operand, NullOrder nulls])
+            result = StructuralSelectOperations.Order(operand, nulls, method.Name == nameof(FieldOperations.Desc));
         else if (binding.ResultRuleId == "relation.closed-join" && id == binding.SemanticRecipeId &&
             id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
         {
             if (method.ContainingType.Name == nameof(JoinModel))
             {
                 result = StructuralJoinOperations.Model(method.Name, ReadArguments());
-                IncludesJoin = true;
+                IncludesStructuralQuery = true;
                 recipes.Add(id);
                 return true;
             }
@@ -90,7 +105,7 @@ internal sealed partial class StructuralSqlOperand
                 result = StructuralJoinOperations.ApplyQuery(method.ContainingType.Name, method.Name, ReadArguments());
             else result = StructuralJoinOperations.Apply(method.Name, ReadArguments());
             if (result is null) throw new Unproved(call, "ORMPC004", "The join requires compatible structural operands.");
-            IncludesJoin = true;
+            IncludesStructuralQuery = true;
         }
         if (result is null) return false;
         recipes.Add(id!);

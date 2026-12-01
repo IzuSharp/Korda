@@ -25,7 +25,7 @@ internal sealed partial class StructuralSqlOperand
             if (member.ReplayRecipeId == "Korda.Orm.JoinPath.get_Endpoint" &&
                 member.ResultRuleId == "relation.closed-join" && Read(owner, owner.Type!) is JoinPath path)
             {
-                IncludesJoin = true;
+                IncludesStructuralQuery = true;
                 result = path.Endpoint;
             }
             else if (member.ReplayRecipeId == "Korda.Orm.SqlKeyword.get_Text" &&

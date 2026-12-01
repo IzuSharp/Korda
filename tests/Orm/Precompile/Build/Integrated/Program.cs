@@ -271,6 +271,12 @@ internal static class Program
             .From(JoinOperations.InnerJoin(left, right).Using(
                 Sql.JoinColumns(left.Column("id", SqlTypes.Int32), right.Column("id", SqlTypes.Int32)))).Single(session);
         if (usingColumns != 1) throw new Exception("Joined table inspection lost its USING column.");
+        int qualified = SelectFilters.Qualify(Sql.Select(left.Column("value", SqlTypes.Int32)).From(left),
+            Sql.Literal(true)).OrderBy(left.Column("value", SqlTypes.Int32).Desc()).First(session);
+        int distinct = QueryOperations.DistinctOn(Sql.Select(left.Column("value", SqlTypes.Int32)).From(left),
+            left.Column("id", SqlTypes.Int32)).OrderBy(left.Column("id", SqlTypes.Int32).Asc()).First(session);
+        if ((qualified, distinct) != (31, 17))
+            throw new Exception("QUALIFY or DISTINCT ON changed which ordered row was returned.");
     }
 
     private static void CheckDdl(SqliteConnection db, OrmSession session)

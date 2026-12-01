@@ -134,6 +134,8 @@ if (suite is "all" or "evaluation")
 }
 if (suite is "all" or "semantics" or "joins")
     StructuralJoinCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "filters")
+    StructuralJoinCases.VerifyFilters(compilation.RemoveAllSyntaxTrees(), profiles);
 
 if (suite is "all" or "semantics")
 {

@@ -61,14 +61,14 @@ internal static class CompiledSiteEmitter
             return false;
         var expression = plan.ScalarExpression;
         var choice = plan.Conditional;
-        bool wholeQuery = plan.Join is not null || plan.FixedCte is not null || plan.DtoProjection is not null || plan.IsNonQuery || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
+        bool wholeQuery = plan.StructuralQuery is not null || plan.FixedCte is not null || plan.DtoProjection is not null || plan.IsNonQuery || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
         if (plan.FixedCte is { } cte)
         {
             if (cte.With.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(cte.Recipes)) return false;
         }
-        else if (plan.Join is { } join)
+        else if (plan.StructuralQuery is { } structural)
         {
-            if (join.Call.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(join.Recipes)) return false;
+            if (structural.Call.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(structural.Recipes)) return false;
         }
         else if (plan.ClosedMutationCommand is { } keyed)
         {
@@ -174,9 +174,9 @@ internal static class CompiledSiteEmitter
             (edits, helpers) = StructuralReplayEmitter.Build(structuralDdl.RelationCount, structuralDdl.TableReads, query, qualified, "global::Korda.Orm.DdlCommand");
             replayQuery = "field.Replay()";
         }
-        else if (plan.Join is { } joined)
+        else if (plan.StructuralQuery is { } closedQuery)
         {
-            (edits, helpers) = StructuralReplayEmitter.Build(joined.RelationCount, joined.TableReads, query, qualified, $"global::Korda.Orm.Query<{resultType}>");
+            (edits, helpers) = StructuralReplayEmitter.Build(closedQuery.RelationCount, closedQuery.TableReads, query, qualified, $"global::Korda.Orm.Query<{resultType}>");
             replayQuery = "field.Replay()";
         }
         else if (plan.SchemaReturning is { } rowMutation)
