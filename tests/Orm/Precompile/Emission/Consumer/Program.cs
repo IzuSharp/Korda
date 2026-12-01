@@ -249,6 +249,74 @@ internal static partial class Program
         catch (InvalidOperationException) { }
     }
 
+    private static void Between(ref long input, bool fail)
+    {
+        Events.Add("between");
+        input++;
+        if (fail) throw new FormatException("between");
+    }
+
+    private static int LocalCapture(SqliteConnection db, SqliteServices services, int limit, long input, bool fail)
+    {
+        var @event = Sql.Select(
+            field: Sql.Value(checked((int)Read(input, "capture")))
+        );
+        Between(ref input, fail);
+        return QueryExecutionExtensions.First(session: OrmSession.Borrow(db,
+            SqliteProfile.Create(Read(limit, "profile")), services), query: @event);
+    }
+
+    private static Task<long> FilteredLocal(SqliteConnection db, SqliteServices services, int limit, long input)
+    {
+        Query<
+            long> query = Sql.Select(Sql.Two().Add(checked((int)Read(input, "capture")))).Where(Sql.True());
+        Between(ref input, false);
+        return query.SingleAsync(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+    }
+
+    private static string LocalText(SqliteConnection db, SqliteServices services, int limit, string input)
+    {
+        Query<string> query = Sql.Select(Sql.Upper(Sql.Value(Read(input, "capture"))));
+        input = Read("later", "changed");
+        return query.First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+    }
+
+    private static void CheckLocalQueries(SqliteConnection db, SqliteServices services, int limit, bool original)
+    {
+        int Call(long input, bool fail) => original ? OriginalLocalCapture(db, services, limit, input, fail) :
+            LocalCapture(db, services, limit, input, fail);
+        long slots = !original && limit == 32766 ? 0 : 1;
+        Events.Clear();
+        long start = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        if (Call(13, false) != 13 || string.Join(",", Events) != "capture,between,profile" ||
+            Sql.Param("probe", SqlTypes.Int32).Id.Value - start - 1 != slots)
+            throw new Exception("A named terminal moved the local capture past a mutation or selected the wrong route.");
+        Events.Clear();
+        start = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        if ((original ? OriginalFilteredLocal(db, services, limit, 13) : FilteredLocal(db, services, limit, 13))
+            .GetAwaiter().GetResult() != 15 || string.Join(",", Events) != "capture,between,profile" ||
+            Sql.Param("probe", SqlTypes.Int32).Id.Value - start - 1 != slots)
+            throw new Exception("A filtered explicit query local lost its capture or result.");
+        string Text(string value) => original ? OriginalLocalText(db, services, limit, value) : LocalText(db, services, limit, value);
+        Events.Clear();
+        start = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        if (Text("abc") != "ABC" || string.Join(",", Events) != "capture,changed,profile" ||
+            Sql.Param("probe", SqlTypes.Int32).Id.Value - start - 1 != slots)
+            throw new Exception("A typed local lost its definition-time text value.");
+        Events.Clear();
+        try { Text(null!); throw new Exception("Missing non-null capture guard."); }
+        catch (KordaOrmException e) when (e.Code == "KORM-BIND-004") { }
+        if (string.Join(",", Events) != "capture") throw new Exception("A local non-null guard moved past the definition.");
+        Events.Clear();
+        try { Call(13, true); throw new Exception("Expected an intervening exception."); }
+        catch (FormatException e) when (e.Message == "between") { }
+        if (string.Join(",", Events) != "capture,between") throw new Exception("The terminal evaluated after an intervening exception.");
+        Events.Clear();
+        try { Call(long.MaxValue, false); throw new Exception("Expected capture overflow."); }
+        catch (OverflowException) { }
+        if (string.Join(",", Events) != "capture") throw new Exception("The definition did not throw before later statements.");
+    }
+
     private static void CheckTextFunctions(SqliteConnection db, SqliteServices services, int limit)
     {
         (string Value, string Trace)[] expected = [
@@ -343,6 +411,8 @@ internal static partial class Program
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             CheckBinding(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
+            CheckLocalQueries(connection, services, limit, original: true);
+            CheckLocalQueries(connection, services, limit, original: false);
             CheckTypedValues(connection, services, limit);
             CheckTextFunctions(connection, services, limit);
             CheckExpressions(connection, services, limit);

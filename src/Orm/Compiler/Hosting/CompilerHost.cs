@@ -96,8 +96,10 @@ internal static class CompilerHost
                 var templateEvidence = plan?.Variants.SelectMany(v => v.Templates.OrderBy(p => p.Key, StringComparer.Ordinal)
                     .Select(pair => new TemplateEvidence(v.VariantIndex, Identity(pair.Value.Profile), pair.Value.TemplateId.Value)));
                 var replay = plan?.CaptureReplayPlan;
+                var sourceOperations = site.Root.DescendantsAndSelf();
+                if (site.QueryLocal is { } local) sourceOperations = local.Initializer.DescendantsAndSelf().Concat(sourceOperations);
                 evidence.Add(new(site.SiteId, span, classification,
-                    [.. site.Root.DescendantsAndSelf().OfType<IInvocationOperation>().Select(call => matcher.Match(call.TargetMethod).Binding?.OperationId)
+                    [.. sourceOperations.OfType<IInvocationOperation>().Select(call => matcher.Match(call.TargetMethod).Binding?.OperationId)
                         .OfType<string>().Distinct(StringComparer.Ordinal)], [.. profileEvidence ?? []], [.. templateEvidence ?? []],
                     replay is null ? null : new(replay.MethodIdentity, replay.ReplayRecipeIds,
                         JsonSerializer.Serialize(replay.RetainedEvaluationSteps), replay.ResultMappingId),

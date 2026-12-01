@@ -6,6 +6,8 @@ using Korda.Orm.Compiler.Emission;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 
 internal static class SessionLocalCases
 {
@@ -14,6 +16,40 @@ internal static class SessionLocalCases
         const string makeProfile = "var profile = SqliteProfile.Create(); ";
         const string makeSession = "var session = OrmSession.Borrow(connection, profile, services); ";
         const string terminal = "return Sql.Select(Sql.One()).First(session);";
+        CheckPriorRead("var previous = Sql.Select(Sql.One()).Single(session);", true);
+        CheckPriorRead("Sql.Select(Sql.One()).FirstOrDefault(session);", true);
+        CheckPriorRead("var pending = Sql.Select(Sql.One()).SingleAsync(session);", false);
+        CheckPriorRead("Observe(session);", false);
+        CheckPriorRead("var previous = Other.First(session);", false);
+
+        void CheckPriorRead(string earlier, bool expected)
+        {
+            string code = $$"""
+                using Korda.Orm;
+                using Korda.Orm.Execution;
+                using System.Data.Common;
+                static class Other { public static int First(OrmSession session) => 1; }
+                static class Proof {
+                    static void Observe(OrmSession value) { }
+                    static int Run(DbConnection connection, ProviderServices services) {
+                        {{makeProfile}} {{makeSession}} {{earlier}}
+                        {{terminal}}
+                    }
+                }
+                """;
+            var tree = CSharpSyntaxTree.ParseText(code);
+            var compilation = original.RemoveAllSyntaxTrees().AddSyntaxTrees(tree)
+                .WithOptions(original.Options.WithOutputKind(OutputKind.DynamicallyLinkedLibrary));
+            if (compilation.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error) is { } error)
+                throw new Exception(error.ToString());
+            var model = compilation.GetSemanticModel(tree);
+            var argument = tree.GetRoot().DescendantNodes().OfType<ArgumentSyntax>().Last();
+            var local = (ILocalReferenceOperation)model.GetOperation(argument.Expression)!;
+            var execution = local.Type!.ContainingAssembly;
+            if (SessionLocalProof.TryResolve(local, model, execution, out var name) != expected || expected && name != "profile")
+                throw new Exception("Incorrect local session provenance after: " + earlier);
+        }
+
         string[] bodies =
         [
             makeProfile + makeSession + "profile = other; " + terminal,
