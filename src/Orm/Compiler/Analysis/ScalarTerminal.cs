@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -8,7 +9,7 @@ namespace Korda.Orm.Compiler.Analysis;
 // and row mapping use T in both cases. Keep these identities separate through emit.
 internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, bool IsAsync)
 {
-    internal bool HasIntegerRow => RowType.SpecialType is SpecialType.System_Int32 or SpecialType.System_Int64;
+    internal bool HasSupportedRow => ScalarValueType.Find(RowType.SpecialType) is not null;
 
     internal static bool TryResolve(IInvocationOperation call, Microsoft.CodeAnalysis.Compilation compilation,
         [NotNullWhen(true)] out ScalarTerminal? terminal)

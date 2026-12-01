@@ -6,7 +6,7 @@ namespace Korda.Orm.Compiler.Emission;
 
 internal static class ParameterFactoryEmitter
 {
-    internal static string Write(int index, RenderedPlan plan, BoundaryLayout layout, int captureCount)
+    internal static string Write(int index, RenderedPlan plan, BoundaryLayout layout, System.Collections.Immutable.ImmutableArray<CaptureSlot> captures)
     {
         string exec = "global::Korda.Orm.Execution.";
         string name = "Factory" + index;
@@ -19,13 +19,14 @@ internal static class ParameterFactoryEmitter
         foreach (var occurrence in plan.Parameters)
         {
             var token = layout.OccurrenceTokenMap[occurrence.Ordinal];
-            if (occurrence.Type != SqlTypes.Int32.Descriptor || token.SourceKind != TokenSourceKind.CaptureSlot ||
-                (uint)token.SourceId >= (uint)captureCount || token.LogicalSlot != token.SourceId ||
+            if (token.SourceKind != TokenSourceKind.CaptureSlot ||
+                (uint)token.SourceId >= (uint)captures.Length || occurrence.Type != captures[token.SourceId].Descriptor || token.LogicalSlot != token.SourceId ||
                 occurrence.Slot.Value != token.LogicalSlot + 1L || token.ResultTokenOrdinal != 0 || token.ElementIndex != -1 || occurrence.ElementIndex != -1)
-                throw RewriteVerifier.Invalid("The physical parameter does not identify the captured Int32.");
+                throw RewriteVerifier.Invalid("The physical parameter does not identify the typed capture.");
+            string keyword = ScalarValueType.Of(occurrence.Type).Keyword;
             int i = occurrence.Ordinal;
             string parameter = $"Template{index}.Parameters[{i}]";
-            fields.AppendLine($"        private readonly {exec}PreparedParameterWriter<int> Writer{i} = services.PrepareWriter(global::Korda.Orm.SqlTypes.Define<int>({parameter}.Type));");
+            fields.AppendLine($"        private readonly {exec}PreparedParameterWriter<{keyword}> Writer{i} = services.PrepareWriter(global::Korda.Orm.SqlTypes.Define<{keyword}>({parameter}.Type));");
             pure.AppendLine($"        global::Korda.Orm.ParameterCapture.Validate(in args.C{token.SourceId}, {parameter});");
             validate.AppendLine($"            Writer{i}.Validate(in args.C{token.SourceId}, {parameter});");
             add.AppendLine($"            Writer{i}.Add(in target, in args.C{token.SourceId}, {parameter});");

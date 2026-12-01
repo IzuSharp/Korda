@@ -29,7 +29,7 @@ internal static class CompiledSiteEmitter
             variant.VariantIndex != 0 || !variant.SelectorPath.IsEmpty || !plan.ExplicitInputs.IsEmpty ||
             !plan.RuntimeValidations.IsEmpty || plan.CaptureReplayPlan is not { ExplicitInputs.IsEmpty: true, ListShapes.IsEmpty: true } replay ||
             plan.BindingBoundaries is not [{ Kind: BindingBoundaryKind.TerminalInternalBind, RequiresValidationMarker: false } boundary] ||
-            !ScalarTerminal.TryResolve(call, compilation, out var terminal) || !terminal.HasIntegerRow ||
+            !ScalarTerminal.TryResolve(call, compilation, out var terminal) || !terminal.HasSupportedRow ||
             boundary.Operation.BindingId != terminal.OperationId)
             return false;
 
@@ -75,7 +75,7 @@ internal static class CompiledSiteEmitter
         }
         var scalar = ScalarExpressionEmitter.Build(expression, plan, variant, replay, qualified);
         var replacement = QueryExpressionRewriter.Replace(original, qualified, query, scalar.Edits, operand.Rewrite, staticCall, filtered);
-        string resultType = terminal.RowType.SpecialType == SpecialType.System_Int32 ? "int" : "long";
+        string resultType = ScalarValueType.Find(terminal.RowType.SpecialType)!.Keyword;
         var source = EmitClass(className, plan, variant, boundary, operand, scalar, resultType, call.TargetMethod.Name, terminal.IsAsync);
         output = new(original, replacement, className + ".g.cs", source);
         missReason = null;
@@ -87,7 +87,8 @@ internal static class CompiledSiteEmitter
     {
         var fields = new StringBuilder();
         var dispatch = new StringBuilder();
-        string returnType = isAsync ? $"global::System.Threading.Tasks.Task<{resultType}>" : resultType;
+        string returnRow = resultType == "string" && terminal.Contains("OrDefault", StringComparison.Ordinal) ? "string?" : resultType;
+        string returnType = isAsync ? $"global::System.Threading.Tasks.Task<{returnRow}>" : returnRow;
         string tokenParameter = isAsync ? ", global::System.Threading.CancellationToken cancellationToken = default" : "";
         string tokenArgument = isAsync ? ", cancellationToken" : "";
         bool guarded = operand.Rewrite is null;
@@ -103,7 +104,7 @@ internal static class CompiledSiteEmitter
             fields.AppendLine($"    private static readonly {Orm}SqlProfile {profile} = {StaticTemplateEmitter.Profile(template.Profile, guarded)};");
             fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {StaticTemplateEmitter.Scalar(template, profile, resultType)};");
             fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
-            fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures.Length));
+            fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures));
             string matches = guarded ? $"{Exec}OrmSession.MatchesCompiledProfile(session, {profile})" : $"session.Profile == {profile}";
             dispatch.AppendLine($"        if ({matches}) return Plan{index}.{terminal}({actual}, field{tokenArgument});");
             index++;
