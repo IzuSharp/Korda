@@ -60,7 +60,7 @@ internal static class StaticDdlCompiler
     {
         var (binding, diagnostic) = matcher.Match(call.TargetMethod);
         problem = new(call, diagnostic ?? "ORMPC003", "The DDL builder needs a proved structural recipe.");
-        if (diagnostic is not null || binding is not { ResultRuleId: "ddl.builder" } ||
+        if (diagnostic is not null || binding is not { ResultRuleId: "ddl.builder" or "ddl.typed-builder" } ||
             binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != call.TargetMethod.ContainingType.ToDisplayString() + "." + call.TargetMethod.Name) return null;
         bool entry = binding.ReceiverRole == ReceiverRole.None;
@@ -114,11 +114,18 @@ internal static class StaticDdlCompiler
                 problem = new(call, "ORMPC008", "The selected DDL action cannot apply this operation.");
                 return null;
             }
-            var result = entry ? StructuralDdlBuilder.Start(operation, values) : parent!.Apply(operation, values);
+            var result = binding.ResultRuleId == "ddl.typed-builder"
+                ? StructuralDdlBuilder.Typed(call, parent?.Receiver, values) as StructuralDdlBuilder
+                : entry ? StructuralDdlBuilder.Start(operation, values) : parent!.Apply(operation, values);
             if (result is null) { problem = new(call, "ORMPC026", "The bound DDL operation has no matching builder recipe."); return null; }
             recipes.Add(binding.ReplayRecipeId);
             problem = null;
             return result;
+        }
+        catch (StructuralSqlOperand.Unproved failure)
+        {
+            problem = failure.Problem;
+            return null;
         }
         catch (Exception error) when (error is ArgumentException or KordaOrmException)
         {

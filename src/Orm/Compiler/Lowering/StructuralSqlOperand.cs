@@ -75,7 +75,10 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (input.ConstantValue is { HasValue: true } constant)
         {
             if (constant.Value is null) return null;
-            if (type.SpecialType is SpecialType.System_String or SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_Boolean or SpecialType.System_Double or SpecialType.System_Single or SpecialType.System_Decimal)
+            if (type.SpecialType is SpecialType.System_String or SpecialType.System_Boolean or
+                SpecialType.System_SByte or SpecialType.System_Byte or SpecialType.System_Int16 or SpecialType.System_UInt16 or
+                SpecialType.System_Int32 or SpecialType.System_UInt32 or SpecialType.System_Int64 or SpecialType.System_UInt64 or
+                SpecialType.System_Double or SpecialType.System_Single or SpecialType.System_Decimal)
                 return constant.Value;
             if (constant.Value is int flag && type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Contracts")
             {
@@ -243,15 +246,17 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             };
         }
         if (input is IInvocationOperation call && matcher.Match(call.TargetMethod).Binding is { } binding &&
-            (binding.ResultRuleId is "ddl.declaration" or "metadata.named-declaration" or "metadata.column-declaration" ||
+            (binding.ResultRuleId is "ddl.typed-declaration" or "ddl.declaration" or "metadata.named-declaration" or "metadata.column-declaration" ||
              binding.ResultRuleId == "ddl.foreign-key" && call.TargetMethod.Name == nameof(Sql.Constraint) ||
              binding.ResultRuleId == "ddl.constraint-model" && call.TargetMethod.Name == nameof(Sql.Check)) &&
             binding.ReplayRecipeId == binding.SemanticRecipeId &&
             binding.ReplayRecipeId == call.TargetMethod.ContainingType.ToDisplayString() + "." + call.TargetMethod.Name)
         {
-            var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal)
-                .Select(a => Read(a.Value, a.Parameter!.Type)).ToArray();
-            var result = Declaration(binding, args);
+            var args = new object?[call.Arguments.Length];
+            foreach (var argument in call.Arguments)
+                args[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
+            var result = binding.ResultRuleId == "ddl.typed-declaration"
+                ? StructuralDdlBuilder.Typed(call, null, args) : Declaration(binding, args);
             if (result is not null)
             {
                 recipes.Add(binding.ReplayRecipeId);

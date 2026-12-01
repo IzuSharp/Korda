@@ -530167,6 +530167,1167 @@
       "EvaluationRecipeId": "retain.fixed-list-tokens",
       "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.NotIn",
       "AvailabilityId": "atom.a05.notIn"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.Add``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},Korda.Orm.Field{``0},Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "Add",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table.add",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.Add",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.Add",
+      "AvailabilityId": "d01.alter-table.add"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.AddColumn``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},Korda.Orm.Field{``0},Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "AddColumn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table.add-column",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.AddColumn",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.AddColumn",
+      "AvailabilityId": "d01.alter-table.add-column"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.AddColumnIfNotExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},Korda.Orm.Field{``0},Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "AddColumnIfNotExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table.add-column-if-not-exists",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.AddColumnIfNotExists",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.AddColumnIfNotExists",
+      "AvailabilityId": "d01.alter-table.add-column-if-not-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.AddIfNotExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},Korda.Orm.Field{``0},Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "AddIfNotExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table.add-if-not-exists",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.AddIfNotExists",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.AddIfNotExists",
+      "AvailabilityId": "d01.alter-table.add-if-not-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.As``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "As",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+      "OperationId": "d03.create-domain-as.as",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.As",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.As",
+      "AvailabilityId": "d03.create-domain-as.as"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.As``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "As",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+      "OperationId": "d06.create-sequence-as.as",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.As",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.As",
+      "AvailabilityId": "d06.create-sequence-as.as"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.Change``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},Korda.Orm.IField,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "Change",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "Korda.Orm.IField",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table.change",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.Change",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.Change",
+      "AvailabilityId": "d01.alter-table.change"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.ChangeColumn``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},Korda.Orm.IField,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "ChangeColumn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "Korda.Orm.IField",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table.change-column",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.ChangeColumn",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.ChangeColumn",
+      "AvailabilityId": "d01.alter-table.change-column"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.ChangeColumnIfExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},Korda.Orm.IField,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "ChangeColumnIfExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "Korda.Orm.IField",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table.change-column-if-exists",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.ChangeColumnIfExists",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.ChangeColumnIfExists",
+      "AvailabilityId": "d01.alter-table.change-column-if-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.ChangeIfExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},Korda.Orm.IField,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "ChangeIfExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "Korda.Orm.IField",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table.change-if-exists",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.ChangeIfExists",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.ChangeIfExists",
+      "AvailabilityId": "d01.alter-table.change-if-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.Column``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table},Korda.Orm.Field{``0},Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "Column",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.create-table-element-list.column",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.Column",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.Column",
+      "AvailabilityId": "d01.create-table-element-list.column"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.Default``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},``0)",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "Default",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table-alter.default",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.Default",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.Default",
+      "AvailabilityId": "d01.alter-table-alter.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.Default``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},``0,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "Default",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "!!0",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table-alter.default",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.Default",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.Default",
+      "AvailabilityId": "d01.alter-table-alter.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.Default``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain},``0)",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "Default",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+      "OperationId": "d03.create-domain-default.default",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.Default",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.Default",
+      "AvailabilityId": "d03.create-domain-default.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.Default``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain},``0,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "Default",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+        "!!0",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Domain>",
+      "OperationId": "d03.create-domain-default.default",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.Default",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.Default",
+      "AvailabilityId": "d03.create-domain-default.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.Default``1(Korda.Orm.SqlColumnDefinition,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "Default",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlColumnDefinition",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlColumnDefinition",
+      "OperationId": "public.d01.column.default",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.Default",
+      "ResultRuleId": "ddl.typed-declaration",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.Default",
+      "AvailabilityId": "public.d01.column.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.DefaultValue``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},``0)",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "DefaultValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table-alter.default-value",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.DefaultValue",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.DefaultValue",
+      "AvailabilityId": "d01.alter-table-alter.default-value"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.DefaultValue``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},``0,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "DefaultValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "!!0",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table-alter.default-value",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.DefaultValue",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.DefaultValue",
+      "AvailabilityId": "d01.alter-table-alter.default-value"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.GeneratedStored``1(Korda.Orm.SqlColumnDefinition,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "GeneratedStored",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlColumnDefinition",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlColumnDefinition",
+      "OperationId": "public.d01.column.generated-stored",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.GeneratedStored",
+      "ResultRuleId": "ddl.typed-declaration",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.GeneratedStored",
+      "AvailabilityId": "public.d01.column.generated-stored"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.GeneratedVirtual``1(Korda.Orm.SqlColumnDefinition,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "GeneratedVirtual",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlColumnDefinition",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlColumnDefinition",
+      "OperationId": "public.d01.column.generated-virtual",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.GeneratedVirtual",
+      "ResultRuleId": "ddl.typed-declaration",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.GeneratedVirtual",
+      "AvailabilityId": "public.d01.column.generated-virtual"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.SetDefault``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain},``0)",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "SetDefault",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+      "OperationId": "d03.alter-domain.set-default",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.SetDefault",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.SetDefault",
+      "AvailabilityId": "d03.alter-domain.set-default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.SetDefault``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},``0)",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "SetDefault",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table-alter.set-default",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.SetDefault",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.SetDefault",
+      "AvailabilityId": "d01.alter-table-alter.set-default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.SetDefault``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},``0,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "SetDefault",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "!!0",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table-alter.set-default",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.SetDefault",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.SetDefault",
+      "AvailabilityId": "d01.alter-table-alter.set-default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.SetGeneratedAlwaysAs``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},``0)",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "SetGeneratedAlwaysAs",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table-alter.set-generated-always-as",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.SetGeneratedAlwaysAs",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.SetGeneratedAlwaysAs",
+      "AvailabilityId": "d01.alter-table-alter.set-generated-always-as"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.SetGeneratedAlwaysAs``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table},``0,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "SetGeneratedAlwaysAs",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+        "!!0",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.alter-table-alter.set-generated-always-as",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.SetGeneratedAlwaysAs",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.SetGeneratedAlwaysAs",
+      "AvailabilityId": "d01.alter-table-alter.set-generated-always-as"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.AlterDomain``1(Korda.Orm.SqlName,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "AlterDomain",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+      "OperationId": "d03.entry.alter-domain",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.AlterDomain",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.AlterDomain",
+      "AvailabilityId": "d03.entry.alter-domain"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.AlterDomainIfExists``1(Korda.Orm.SqlName,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "AlterDomainIfExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Domain>",
+      "OperationId": "d03.entry.alter-domain-if-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.AlterDomainIfExists",
+      "ResultRuleId": "ddl.typed-builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.AlterDomainIfExists",
+      "AvailabilityId": "d03.entry.alter-domain-if-exists"
     }
   ]
 }
