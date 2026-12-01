@@ -216,6 +216,12 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             try { return plannedRow with { ConstantValue = fields.Row(plannedRow.Operands.Single()).Types.Length }; }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
+        if (DocumentScalar.ModelRead(id) || DocumentScalar.ModelReplace(id))
+        {
+            if (call.TargetMethod.TypeArguments.Any(t => (ScalarValueType.Find(t) ?? DocumentScalar.Find(t)) is null))
+                return Reject(call, "ORMPC012", "The document accessor requires statically typed operands.");
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+        }
         if (DocumentOption.Matches(id))
         {
             if (call.TargetMethod.TypeArguments.FirstOrDefault() is not { } carrierType ||
@@ -632,11 +638,20 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
     private ScalarExpressionPlan? Witness(IInvocationOperation call, MethodBinding binding, int? parentGroup)
     {
         var descriptor = call.Arguments.SingleOrDefault();
-        if (call.Instance is not { Syntax: ExpressionSyntax source } instance ||
-            binding.OperationId == "model.a00.field-operand.typed" && (descriptor is null ||
-            call.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } type ||
-            !KnownDescriptor(model, descriptor.Value, type.Member)))
-            return Reject(call, "ORMPC012", "The operand requires a proved source and its exact built-in SQL type.");
+        if (call.Instance is not { Syntax: ExpressionSyntax source } instance)
+            return Reject(call, "ORMPC012", "The operand requires a proved source.");
+        MethodBinding? closedDocument = null;
+        if (binding.OperationId == "model.a00.field-operand.typed")
+        {
+            if (descriptor is null || call.TargetMethod.TypeArguments is not [var carrier])
+                return Reject(call, "ORMPC012", "The operand requires an exact SQL type.");
+            if (DocumentScalar.Find(carrier) is { } document && descriptor.Value is IInvocationOperation witness &&
+                witness.TargetMethod.TypeArguments is [var actual] && DocumentScalar.Find(actual) == document &&
+                matcher.Match(witness.TargetMethod).Binding is { OperationId: "metadata.a01.type.closed", ReplayRecipeId: not null } proved)
+                closedDocument = proved;
+            else if (ScalarValueType.Find(carrier) is not { } type || !KnownDescriptor(model, descriptor.Value, type.Member))
+                return Reject(call, "ORMPC012", "The operand requires a proved source and its exact built-in SQL type.");
+        }
         int id = nextGroup++, group = nextGroup, start = Steps.Count;
         var operand = Build(instance, id);
         if (operand is null) return null;
@@ -649,7 +664,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             instance, source.Span, model.GetConversion(source, token), -1, null, nested ? group : null, null));
         if (descriptor is not null) inputs.Add(Input(descriptor, operation, 1, EvaluationInputKind.Barrier, [], null));
         FinishGroup(call, binding, operation, inputs, id, parentGroup);
-        return new(binding, call, null, null, [operand], []);
+        return new ScalarExpressionPlan(binding, call, null, null, [operand], []) { ConstantBindings = closedDocument is null ? [] : [closedDocument] };
     }
 
     private ScalarExpressionPlan? Fold(IInvocationOperation call, MethodBinding binding, int? parentGroup)

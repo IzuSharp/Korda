@@ -85,11 +85,32 @@ internal static class DocumentFieldCases
         Add(asNumber + ".DefaultOnError(Sql.Value((int?)8))", number.DefaultOnError(Sql.Value((int?)8)));
         Add(asNumber + ".DefaultOnError(Sql.Value((int?)8)).NullOnError()", number.DefaultOnError(Sql.Value((int?)8)).NullOnError());
 
+        const string length = "Sql.JsonArrayLength(Sql.Value(j))";
+        const string keyCheck = "Sql.JsonKeyExists(Sql.Value(j), Sql.Value(key, SqlTypes.Text))";
+        var hasKey = Sql.JsonKeyExists(j, text);
+        Add(length + ".GetJsonArrayLengthField().AsField(Sql.GetDataType<JsonText>())",
+            Sql.JsonArrayLength(j).GetJsonArrayLengthField().AsField(Sql.GetDataType<JsonText>()));
+        Add(length + ".WithJsonArrayLengthField(Sql.Value(j))", Sql.JsonArrayLength(j).WithJsonArrayLengthField(j));
+        Add(keyCheck + ".GetJsonKeyExistsJson().AsField(Sql.GetDataType<JsonText>())",
+            hasKey.GetJsonKeyExistsJson().AsField(Sql.GetDataType<JsonText>()));
+        Add(keyCheck + ".GetJsonKeyExistsKey().AsField(SqlTypes.Text)", hasKey.GetJsonKeyExistsKey().AsField(SqlTypes.Text));
+        Add("Sql.Field(" + keyCheck + ".WithJsonKeyExistsJson(Sql.Value(j)))", Sql.Field(hasKey.WithJsonKeyExistsJson(j)));
+        Add("Sql.Field(" + keyCheck + ".WithJsonKeyExistsKey(Sql.Value(key, SqlTypes.Text)))", Sql.Field(hasKey.WithJsonKeyExistsKey(text)));
+        Add(path + ".GetJsonValueJson().AsField(Sql.GetDataType<JsonText>())", value.GetJsonValueJson().AsField(Sql.GetDataType<JsonText>()));
+        Add(path + ".GetJsonValuePath().AsField(SqlTypes.Text)", value.GetJsonValuePath().AsField(SqlTypes.Text));
+        Add(path + ".WithJsonValueJson(Sql.Value(j))", value.WithJsonValueJson(j));
+        Add(path + ".WithJsonValuePath(Sql.Value(key, SqlTypes.Text))", value.WithJsonValuePath(text));
+
         var methods = cases.Select((c, i) => $"object S{i}(OrmSession s, JsonText j, JsonText? n, JsonbText b, JsonbText? nb, string key) => Sql.Select({c.Source}).Single(s);");
         const string rejected = """
             object DynamicallyTyped(OrmSession s, JsonText j, SqlType<int?> result) =>
                 Sql.Select(Sql.JsonValue(Sql.Value(j), "$.x").Returning(result)).Single(s);
             object WrongOutcome(OrmSession s) => Sql.Select(Sql.Value((int?)5).ErrorOnEmpty()).Single(s);
+            object WrongNode(OrmSession s) => Sql.Select(Sql.True().GetJsonKeyExistsKey().AsField(SqlTypes.Text)).Single(s);
+            object WrongOperand(OrmSession s, JsonText j) =>
+                Sql.Select(Sql.JsonArrayLength(Sql.Value(j)).WithJsonArrayLengthField(Sql.Value("[]",SqlTypes.Text))).Single(s);
+            object UnprovedWitness(OrmSession s, JsonText j, SqlType<JsonText> type) =>
+                Sql.Select(Sql.JsonArrayLength(Sql.Value(j)).GetJsonArrayLengthField().AsField(type)).Single(s);
             object WrongReturning(OrmSession s) => Sql.Select(Sql.Value(3).Returning(SqlTypes.NullableInt32)).Single(s);
             """;
         var textSource = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class Doc {" + string.Join("\n", methods) + rejected + "}",
@@ -102,9 +123,9 @@ internal static class DocumentFieldCases
         var selected = profiles.Select(p => p with { Opportunistic = true }).ToImmutableArray();
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(textSource.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, selected, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008"]))
+        if (!sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC012", "ORMPC008"]))
             throw new InvalidOperationException("SQL/JSON options lost their unknown-descriptor or wrong-node diagnostics.");
-        if (sites.Length != cases.Count + 3) throw new InvalidOperationException("The compiler lost a document overload.");
+        if (sites.Length != cases.Count + 6) throw new InvalidOperationException("The compiler lost a document overload.");
         var edits = new List<SiteReplacement>();
         foreach (var (site, example) in sites.Zip(cases))
         {

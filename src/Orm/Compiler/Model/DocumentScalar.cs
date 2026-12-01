@@ -36,6 +36,14 @@ internal static class DocumentScalar
         _ => null
     };
 
+    internal static bool ModelRead(string? operation) => operation is
+        "model.e13.jsonarraylength.read-field" or "model.e13.jsonkeyexists.read-json" or "model.e13.jsonkeyexists.read-key" or
+        "model.e13.jsonvalue.read-json" or "model.e13.jsonvalue.read-path";
+
+    internal static bool ModelReplace(string? operation) => operation is
+        "model.e13.jsonarraylength.replace-field" or "model.e13.jsonkeyexists.replace-json" or "model.e13.jsonkeyexists.replace-key" or
+        "model.e13.jsonvalue.replace-json" or "model.e13.jsonvalue.replace-path";
+
     internal static bool IsDocument(ScalarValueType type) => type.Descriptor.Id.Value is "json" or "pg.jsonb";
 
     internal static ScalarValueType? Field(ITypeSymbol? type) =>

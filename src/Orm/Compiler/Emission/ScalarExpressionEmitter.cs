@@ -32,7 +32,8 @@ internal sealed partial class ScalarExpressionEmitter
     internal string Replay { get; private set; } = "";
 
     internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is ScopedTableRowQuery || node.Declaration is not null || node.RangePredicate is not null || node.ConstantValue is RecordPredicate or ScalarFieldModel or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
-        DocumentScalar.Function(node.Binding.OperationId).HasValue || DocumentOption.Matches(node.Binding.OperationId) || TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
+        DocumentScalar.Function(node.Binding.OperationId).HasValue || DocumentOption.Matches(node.Binding.OperationId) ||
+        DocumentScalar.ModelRead(node.Binding.OperationId) || DocumentScalar.ModelReplace(node.Binding.OperationId) || TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
         ScalarModelSlot.Replacement(node.Binding) is not null || ScalarModelSlot.Operand(node.Binding) is not null ||
         node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("nested.multiset" or "nested.collect" or "query.order" or "query.seek" or "order.key" or "model.n01.multisetsource.read-query" or "model.n01.multiset.read-table" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "metadata.a01.row.field" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "metadata.a01.field.as" or "select.projection-shape" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
@@ -564,7 +565,7 @@ internal sealed partial class ScalarExpressionEmitter
             }
             else if (child < children.Length) AddChild(name);
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
-                TypeArguments: [var carrier] } && ScalarValueType.Find(carrier) is { } declared)
+                TypeArguments: [var carrier] } && (ScalarValueType.Find(carrier) ?? (witness ? DocumentScalar.Find(carrier) : null)) is { } declared)
             {
                 parameters.Add(Orm + "SqlType<" + declared.SourceKeyword(carrier) + "> " + name);
                 if (node.ConstantValue is ScalarConversion conversion)
@@ -578,13 +579,22 @@ internal sealed partial class ScalarExpressionEmitter
                 }
                 else if (node.ConstantValue is DocumentOption option) replayOperands.Add(Orm + "SqlTypes." + option.TargetMember);
                 else if (node.ConstantValue is ScalarCastModel cast) replayOperands.Add(Orm + "SqlTypes." + cast.TargetMember);
-                else if (witness) replayOperands.Add(Orm + "SqlTypes." + declared.Member);
+                else if (witness) replayOperands.Add(DocumentScalar.IsDocument(declared)
+                    ? Orm + "Sql.GetDataType<" + declared.Keyword + ">()" : Orm + "SqlTypes." + declared.Member);
             }
             else throw RewriteVerifier.Invalid("Unsupported scalar helper parameter.");
         }
 
         string? keywordLiteral = null;
-        if (!node.ConstantBindings.IsEmpty)
+        if (witness && node.ConstantBindings is [var documentType])
+        {
+            var descriptor = call.Arguments.Single().Value as IInvocationOperation;
+            if (descriptor?.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != documentType.DocumentationId ||
+                documentType.OperationId != "metadata.a01.type.closed" || documentType.ReplayRecipeId is null)
+                throw RewriteVerifier.Invalid("The document operand lost its closed descriptor.");
+            recipes.Add(documentType.ReplayRecipeId);
+        }
+        else if (!node.ConstantBindings.IsEmpty)
         {
             var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
             // Repeated calls share one declaration while every occurrence remains in the replay proof below.
