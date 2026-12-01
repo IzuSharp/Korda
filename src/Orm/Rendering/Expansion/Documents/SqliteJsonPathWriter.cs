@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Text;
+using System.Text.Json;
 
 namespace Korda.Orm;
 
@@ -16,8 +18,8 @@ internal static class SqliteJsonPathWriter
         if (!text && node.ResultType != Sql.NullableJsonType.Descriptor)
             throw Reject("returning", "JSON_QUERY requires nullable JsonText. JSON_VALUE accepts nullable JsonText or text.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
-            || pathNode.Type != SqlTypes.Text.Descriptor || !SingleTarget(path.Value))
-            throw Reject("path", "A fixed root, simple member or nonnegative array index is required.");
+            || pathNode.Type != SqlTypes.Text.Descriptor || SingleTarget(path.Value) is not { } sqlitePath)
+            throw Reject("path", "A fixed root, member or nonnegative array index is required.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
@@ -51,7 +53,7 @@ internal static class SqliteJsonPathWriter
         // OFFSET prevents flattening: the document and extracted item each evaluate once.
         // The derived-table aliases aren't in scope inside their input SELECTs.
         writer.Write(" FROM (SELECT d -> ");
-        writer.Visit(pathNode, 0);
+        writer.Visit(pathNode with { Value = new TypedLiteral.TextValue(sqlitePath) }, 0);
         writer.Write(" AS j LIMIT 1 OFFSET 0)) END FROM (SELECT ");
         writer.Visit(document, 0);
         writer.Write(" AS d LIMIT 1 OFFSET 0)), coalesce(");
@@ -98,31 +100,59 @@ internal static class SqliteJsonPathWriter
         _ => false
     };
 
-    private static bool SingleTarget(string path)
+    private static string? SingleTarget(string path)
     {
-        if (path.Length == 0 || path[0] != '$') return false;
+        if (path.Length == 0 || path[0] != '$') return null;
+        StringBuilder? normalized = null;
+        int copied = 0;
         int i = 1;
         while (i < path.Length)
         {
             if (path[i] == '.')
             {
                 i++;
-                if (i == path.Length || !(char.IsAsciiLetter(path[i]) || path[i] == '_')) return false;
+                if (i < path.Length && path[i] == '"')
+                {
+                    int start = i++;
+                    while (i < path.Length && path[i] != '"')
+                    {
+                        if (path[i] == '\\') i++;
+                        i++;
+                    }
+                    if (i >= path.Length) return null;
+                    i++;
+                    try
+                    {
+                        using var member = JsonDocument.Parse(path.AsMemory(start, i - start));
+                        // SQLite 3.45 closes a quoted path member at an escaped double
+                        // quote. Encode that character as a Unicode escape before lookup.
+                        normalized ??= new StringBuilder(path.Length);
+                        normalized.Append(path, copied, start - copied).Append('"')
+                            .Append(JsonEncodedText.Encode(member.RootElement.GetString()!).ToString()).Append('"');
+                    }
+                    catch (Exception error) when (error is JsonException or InvalidOperationException or ArgumentException)
+                    {
+                        return null;
+                    }
+                    copied = i;
+                    continue;
+                }
+                if (i == path.Length || !(char.IsAsciiLetter(path[i]) || path[i] == '_')) return null;
                 i++;
                 while (i < path.Length && (char.IsAsciiLetterOrDigit(path[i]) || path[i] == '_')) i++;
             }
             else
             {
-                if (path[i] != '[') return false;
+                if (path[i] != '[') return null;
                 int start = ++i;
                 while (i < path.Length && char.IsAsciiDigit(path[i])) i++;
                 if (i == start || i == path.Length || path[i] != ']' ||
                     (i - start > 1 && path[start] == '0') ||
                     !int.TryParse(path.AsSpan(start, i - start), NumberStyles.None, CultureInfo.InvariantCulture, out _))
-                    return false;
+                    return null;
                 i++;
             }
         }
-        return true;
+        return normalized is null ? path : normalized.Append(path, copied, path.Length - copied).ToString();
     }
 }
