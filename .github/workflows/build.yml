@@ -68,6 +68,9 @@ jobs:
           fetch-depth: 0
           path: artifacts/scope-design
           persist-credentials: false
+      - name: Prepare the NuGet package cache
+        if: contains(fromJSON(inputs.resources), 'dotnet') && inputs.scope != 'orm-packaging-tests'
+        run: mkdir -p "$NUGET_PACKAGES"
       - if: contains(fromJSON(inputs.resources), 'dotnet')
         uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
         with:
