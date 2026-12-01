@@ -52,6 +52,12 @@ internal static class DeclaredCommandCases
                             SqlTemplatePart.From(Sql.Value(price)), SqlTemplatePart.From(Sql.Value(active))).Execute(s);
                     int Raw(OrmSession s) => Sql.Raw(text: "UPDATE counters SET y='{9}?' WHERE x=0", profile: {{factory}}).AsCommand().Execute(s);
                     int Allowed(OrmSession s) => Sql.Raw({{factory}}, "DELETE FROM counters").AsCommand(allowAllRows: true).Execute(s);
+                    int Composed(OrmSession s, int a) => Sql.Fragment(text: "UPDATE counters SET y={0}",
+                        children: SqlTemplatePart.From(Sql.Value(a)), profile: {{factory}}).AsCommand(allowAllRows: true).Execute(s);
+                    int ConditionPart(OrmSession s, int a, int b) => Sql.Command({{factory}}, "DELETE FROM counters WHERE {0}",
+                        SqlTemplatePart.From(predicate: Sql.Value(a).Eq(Sql.Value(b)))).Execute(s);
+                    int ComposedCondition(OrmSession s, int a, int b) => Sql.Fragment({{factory}}, "UPDATE counters SET y={1} WHERE {0}",
+                        SqlTemplatePart.From(predicate: Sql.Value(a).Lt(Sql.Value(b))), SqlTemplatePart.From(Sql.Value(a))).AsCommand().Execute(s);
                     int Dynamic(OrmSession s, string sql, int a) => Sql.Command({{factory}}, sql, Sql.Value(a)).Execute(s);
                     int Invalid(OrmSession s, int a) => Sql.Command({{factory}}, "DELETE FROM counters", Sql.Value(a)).Execute(s);
                     int Opaque(OrmSession s, DeclaredSqlCommand command) => command.Execute(s);
@@ -76,7 +82,7 @@ internal static class DeclaredCommandCases
             var catalog = MethodBindingCatalog.Core;
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 SqlPrecompilePolicy.Require, [profile], catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 23 || !sites.Skip(11).Select(s => s.Diagnostic?.Code)
+            if (sites.Length != 26 || !sites.Skip(14).Select(s => s.Diagnostic?.Code)
                 .SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC003", "ORMPC004", "ORMPC003", "ORMPC003",
                     "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC003", "ORMPC003"]))
                 throw new Exception("Declared command classifications: " + string.Join(", ", sites.Select(s => s.Diagnostic?.ToString() ?? "compiled")));
@@ -95,7 +101,11 @@ internal static class DeclaredCommandCases
                 (Sql.Command(profile.Profile, "UPDATE counters SET x={1} WHERE y={0}",
                     SqlTemplatePart.From(Sql.Value(1.5m)), SqlTemplatePart.From(Sql.Value(true))), [1, 0]),
                 (Sql.Raw(profile.Profile, "UPDATE counters SET y='{9}?' WHERE x=0").AsCommand(), []),
-                (Sql.Raw(profile.Profile, "DELETE FROM counters").AsCommand(allowAllRows: true), [])];
+                (Sql.Raw(profile.Profile, "DELETE FROM counters").AsCommand(allowAllRows: true), []),
+                (Sql.Fragment(profile.Profile, "UPDATE counters SET y={0}", SqlTemplatePart.From(first)).AsCommand(allowAllRows: true), [0]),
+                (Sql.Command(profile.Profile, "DELETE FROM counters WHERE {0}", SqlTemplatePart.From(first.Eq(second))), [0, 1]),
+                (Sql.Fragment(profile.Profile, "UPDATE counters SET y={1} WHERE {0}", SqlTemplatePart.From(first.Lt(second)),
+                    SqlTemplatePart.From(Sql.Value(11))).AsCommand(), [2, 0, 1])];
             foreach (var (site, e) in sites.Zip(expected))
             {
                 var plan = site.Plan ?? throw new Exception(site.Diagnostic?.Message);

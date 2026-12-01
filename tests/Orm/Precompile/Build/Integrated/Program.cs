@@ -208,6 +208,15 @@ internal static class Program
         if (updated != 1 || slots != (compiled ? 0 : 2) || (string?)control.ExecuteScalar() != "29,7,29,1" ||
             string.Join(',', Events) != "key,target,session")
             throw new Exception("SQL template witnesses changed a repeated value, capture order or execution route.");
+        Events.Clear();
+        before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        int changed = Sql.Fragment(SqliteProfile.Create(), "UPDATE counters SET z={1} WHERE {0}",
+            SqlTemplatePart.From(predicate: Sql.Value(Read(5, "left")).Lt(Sql.Value(Read(9, "right")))),
+            SqlTemplatePart.From(Sql.Value(Read(-10, "target")))).AsCommand().Execute(session);
+        slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (changed != 1 || slots != (compiled ? 0 : 3) || (string?)control.ExecuteScalar() != "29,7,-10,1" ||
+            string.Join(',', Events) != "left,right,target")
+            throw new Exception("Declared fragment changed predicate semantics, physical inputs or evaluation order.");
         int removed = Sql.Command(text: "DELETE FROM counters WHERE y=7", profile: SqliteProfile.Create()).Execute(session);
         control.CommandText = "SELECT count(*) FROM counters";
         if (removed != 1 || (long)control.ExecuteScalar()! != 0L) throw new Exception("Zero-hole declared command lost its effect.");

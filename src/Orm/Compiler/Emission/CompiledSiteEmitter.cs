@@ -69,7 +69,7 @@ internal static class CompiledSiteEmitter
         else if (plan.DeclaredCommand is { } declared)
         {
             if (declared.Constructor.Syntax != query || plan.ResultShape is not null ||
-                declared.Operands.Any(o => !ScalarExpressionEmitter.Supports(o.Field))) return false;
+                declared.Operands.Any(o => !ScalarExpressionEmitter.Supports(o.Expression))) return false;
         }
         else if (plan.Ddl is { } ddl)
         {

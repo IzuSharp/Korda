@@ -126,7 +126,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         _ => Sql.Select(field(expression))
     };
 
-    private Condition Predicate(ScalarExpressionPlan expression)
+    internal Condition Predicate(ScalarExpressionPlan expression)
     {
         var operands = expression.Operands;
         switch (expression.Binding.OperationId)
