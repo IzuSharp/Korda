@@ -164,6 +164,15 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
             if remaining:
                 partial[key] = remaining
             continue
+        if row["DeclaringType"] == "Korda.Orm.ControlStatementModel" and row["MethodName"] in ("GetName", "WithName"):
+            suffix = ".name.replace" if row["MethodName"] == "WithName" else ".name"
+            routes = [(kind, f"r02.model.{kind}{suffix}") for kind in ("releasesavepoint", "savepoint", "setcommand")]
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
+            if (row["OperationId"] is not None or row["AvailabilityId"] is not None or row["ReceiverRole"] != "Statement" or
+                    row.get("ReceiverOperations") != arms or operations.get(key) != {op for _, op in routes} or
+                    any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError(f"ORMPC026 invalid control statement name receivers {row['DocumentationId']}")
+            continue
         set_column = row["DocumentationId"] == set_id
         rename = row["DocumentationId"] in rename_ids
         if set_column or rename:

@@ -29,6 +29,7 @@ internal sealed partial class StructuralDdlArgument
     private bool TryReadControl(IOperation input, out object? result)
     {
         result = null;
+        if (input is IInvocationOperation session && TryReadSessionControl(session, out result)) return true;
         if (input is IPropertyReferenceOperation { Instance: { } source, Property.GetMethod: { } getter } &&
             getter.ContainingType.ToDisplayString() == "Korda.Orm.SqlBlock" &&
             matcher.Match(getter).Binding is { OperationId: "r03.block.statements", ReplayRecipeId: "Korda.Orm.SqlBlock.get_Statements" } inspect)

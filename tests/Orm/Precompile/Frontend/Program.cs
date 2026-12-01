@@ -158,6 +158,7 @@ if (suite is "all" or "semantics")
     ScalarExpressionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     StaticDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     StaticBlockCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    SessionControlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     DeclaredCommandCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     TextMeasureCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     VariableRowCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

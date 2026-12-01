@@ -46,7 +46,9 @@ public static class ControlStatementModel
     }
 
     /// <summary>Replaces a setting's value with a typed parameter expression or inline literal.</summary>
-    public static SqlStatement WithValue<T>(this SqlStatement statement, Field<T> value)
+    public static SqlStatement WithValue<T>(this SqlStatement statement, Field<T> value) => WithFieldValue(statement, value);
+
+    internal static SqlStatement WithFieldValue(SqlStatement statement, IFieldPayload value)
     {
         var command = Setting(statement);
         return new(new ControlStatementNode(command.Operation, command.Name, value.Node), value.Captured);
