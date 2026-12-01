@@ -46,6 +46,8 @@ internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSl
     CaptureReplayPlan? CaptureReplayPlan, string GeneratedEntrypoint)
 {
     internal SchemaReturning? SchemaReturning { get; init; }
+    internal StaticDdl? Ddl { get; init; }
+    internal bool IsNonQuery => SchemaCommand is not null || Ddl is not null;
     internal SchemaCommand? SchemaCommand { get; init; }
     internal ExplicitScalarBinding? ExplicitScalar { get; init; }
     internal ConditionalProjection? Conditional { get; init; }

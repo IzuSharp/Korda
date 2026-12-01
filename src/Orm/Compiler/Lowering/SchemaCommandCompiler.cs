@@ -95,28 +95,8 @@ internal static class SchemaCommandCompiler
             _ => null
         };
         if (mutation is null) return null;
-        var captures = planner.Captures.ToImmutable();
-        var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
-        var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
-        var known = SessionProfileFacts.ExactProfile(terminal, model, token);
-        var accepted = ProfileLowering.Render(profiles, known, p => SqlRenderer.Render(mutation, p), rejected, token);
-        foreach (var (profile, t) in accepted)
-        {
-            templates.Add(profile.Name, new(t.Id, t.Sql, t.Profile, t.Parameters, t.ListParameters, null)
-                { AppliedRuleIds = t.AppliedRuleIds, SessionRequirement = t.SessionRequirement, RequiresZeroRowsets = t.RequiresZeroRowsets });
-            layouts.Add(new(0, profile.Name), CaptureLayout(captures, t.Parameters));
-        }
-        var steps = planner.Steps;
-        int bind = steps.Count;
-        var preceding = steps.Select(s => s.Ordinal).ToImmutableArray();
-        steps.Add(new(bind, EvaluationStepKind.Binding, terminal.Syntax.Span, preceding, null));
-        var boundary = new BindingBoundaryPlan(0, BindingBoundaryKind.TerminalInternalBind,
-            RuntimeValuePlanner.Describe(terminal, endpoint, model, token), terminal.Syntax.Span, preceding, bind, null, -1,
-            [], layouts.ToImmutable(), 0, site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
-        const string result = "nonquery";
-        var replay = new CaptureReplayPlan(site.TerminalSymbolId, command.Recipes, [.. captures.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. preceding, bind], [], result);
-        return new(site, captures, steps.ToImmutable(), planner.Groups, [], [boundary], [new([], 0, mutation.Node, [.. captures.Select(c => c.Ordinal)], templates.ToImmutable())],
-            "Args_" + site.SiteId, null, result, [], [.. accepted.Select(p => p.Candidate)], replay, "Entry_" + site.SiteId) { SchemaCommand = command };
+        return CompileNonQuery(model, site, terminal, endpoint, planner, mutation.Node, command.Recipes,
+            profile => SqlRenderer.Render(mutation, profile), profiles, rejected, token) with { SchemaCommand = command };
 
         DeleteBuilder Compare<T>(Field<T> column)
         {
@@ -131,6 +111,35 @@ internal static class SchemaCommandCompiler
             };
             return Sql.DeleteFrom(table).Where(predicate);
         }
+    }
+
+    internal static CompiledSitePlan CompileNonQuery(SemanticModel model, QuerySite site, IInvocationOperation terminal,
+        MethodBinding endpoint, ScalarExpressionPlanner planner, SqlNode root, ImmutableArray<string> recipes,
+        Func<SqlProfile, RenderedMutationTemplate> render, ImmutableArray<ProfileCandidate> profiles,
+        ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
+    {
+        var captures = planner.Captures.ToImmutable();
+        var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
+        var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
+        var known = SessionProfileFacts.ExactProfile(terminal, model, token);
+        var accepted = ProfileLowering.Render(profiles, known, render, rejected, token);
+        foreach (var (profile, t) in accepted)
+        {
+            templates.Add(profile.Name, new(t.Id, t.Sql, t.Profile, t.Parameters, t.ListParameters, null)
+                { AppliedRuleIds = t.AppliedRuleIds, SessionRequirement = t.SessionRequirement, RequiresZeroRowsets = t.RequiresZeroRowsets });
+            layouts.Add(new(0, profile.Name), CaptureLayout(captures, t.Parameters));
+        }
+        var steps = planner.Steps;
+        int bind = steps.Count;
+        var preceding = steps.Select(s => s.Ordinal).ToImmutableArray();
+        steps.Add(new(bind, EvaluationStepKind.Binding, terminal.Syntax.Span, preceding, null));
+        var boundary = new BindingBoundaryPlan(0, BindingBoundaryKind.TerminalInternalBind,
+            RuntimeValuePlanner.Describe(terminal, endpoint, model, token), terminal.Syntax.Span, preceding, bind, null, -1,
+            [], layouts.ToImmutable(), 0, site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
+        const string result = "nonquery";
+        var replay = new CaptureReplayPlan(site.TerminalSymbolId, recipes, [.. captures.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. preceding, bind], [], result);
+        return new(site, captures, steps.ToImmutable(), planner.Groups, [], [boundary], [new([], 0, root, [.. captures.Select(c => c.Ordinal)], templates.ToImmutable())],
+            "Args_" + site.SiteId, null, result, [], [.. accepted.Select(p => p.Candidate)], replay, "Entry_" + site.SiteId);
     }
 
     internal static void Evaluate(SchemaCommand command, ScalarExpressionPlanner planner)

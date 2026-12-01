@@ -137,6 +137,11 @@ def verify(root):
         manifest = json.loads((folder / "manifest.json").read_bytes())
         assert manifest["outcome"] == "Completed" and manifest["inputHash"] == pointer["inputHash"]
         compiled = [site for site in manifest["sites"] if site["classification"] == "Compiled"]
+        ddl = [site for site in compiled if "public.d01.complete-command" in site["bindingIds"]]
+        assert len(ddl) == 3 and all(site["templates"] and site["replay"] for site in ddl)
+        assert {operation for site in ddl for operation in site["bindingIds"] if operation.startswith("execution.")} == {
+            "execution.execute", "execution.execute-async"}
+        compiled = [site for site in compiled if site not in ddl]
         assert len(compiled) == 10, [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
         assert any({"scalar.substring", "scalar.lower", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
         assert any({"scalar.abs", "atom.a02.value", "execution.single"} <= set(site["bindingIds"]) for site in compiled)

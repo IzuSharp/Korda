@@ -104,11 +104,18 @@ internal static class FluentFrontend
             return binding is null ? Reject(site, terminal, "ORMPC003", "The bound command and its single-use origin could not be proved.") :
                 Lower(rejected => ExplicitScalarCompiler.Compile(model, site, terminal, binding, profiles, rejected, token));
         }
-        if (SchemaCommandCompiler.IsTerminal(terminal, endpoint.OperationId))
+        bool ddlTerminal = StaticDdlCompiler.IsTerminal(terminal, endpoint.OperationId);
+        if (ddlTerminal || SchemaCommandCompiler.IsTerminal(terminal, endpoint.OperationId))
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            if (ddlTerminal)
+            {
+                var ddl = StaticDdlCompiler.Prove(terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value, matcher, out var problem);
+                return ddl is null ? Reject(site, problem!.Origin, problem.Code, problem.Reason) :
+                    Lower(rejected => StaticDdlCompiler.Compile(model, site, terminal, endpoint, ddl, matcher, profiles, rejected, token));
+            }
             var command = SchemaCommandCompiler.Prove(terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value, matcher, schemas, out var reason);
             return command is null ? Reject(site, terminal, reason, "This command needs a verified schema target and mutation recipe.") :
                 Lower(rejected => SchemaCommandCompiler.Compile(model, site, terminal, endpoint, command, matcher, profiles, rejected, token), command.Target);
