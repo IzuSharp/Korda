@@ -32,6 +32,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (expression.ConstantValue is ScalarFieldModel) return (Field<T>)ReadConditionalModel(expression);
         if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<T>(expression, slot);
         if (AggregateFieldRecipes.Function(expression.Binding) is { } aggregate) return Aggregate(expression, aggregate, type);
         if (TemporalFieldRecipes.Function(expression.Binding) is { } temporal)
@@ -127,7 +128,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     }
 
     internal static SqlType<string> TextType(ScalarExpressionPlan expression) =>
-        ScalarModelSlot.Replacement(expression.Binding) is not null ? TextType(expression.Operands[0]) :
+        expression.ConstantValue is ScalarFieldModel || ScalarModelSlot.Replacement(expression.Binding) is not null ? TextType(expression.Operands[0]) :
         expression.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) } or ScalarConditional { ResultMember: nameof(SqlTypes.NullableText) } or ScalarCaseStage { Result.Nullability: SqlNullability.Nullable } ||
         expression.Binding.ResultRuleId == "scalar.nullable-text" ||
         ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
@@ -147,7 +148,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             try { return Sql.Escape(Text(expression.Operands[0]), ((ScalarPattern)expression.ConstantValue!).Escape!.Value).Node; }
             catch (KordaOrmException error) { throw new ScalarValidationException(expression.Invocation, error); }
         }
-        if (expression.ConstantValue is ScalarConversion or ScalarCastModel or ScalarConditional or ScalarCaseStage) return Leaf(expression, TextType(expression)).Node;
+        if (expression.ConstantValue is ScalarConversion or ScalarCastModel or ScalarConditional or ScalarCaseStage or ScalarFieldModel) return Leaf(expression, TextType(expression)).Node;
         if (expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Text).Node;
         if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<string>(expression).Node;
@@ -232,13 +233,12 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         return SqlSemanticBuilder.ScalarFunction(function, nodes, [.. types], result);
     }
 
-    internal IField ProjectedField(ScalarExpressionPlan operand, ScalarValueType type, string? alias)
+    internal IField ProjectedField(ScalarExpressionPlan operand, ScalarValueType type, string? alias) =>
+        VisitField<IField>(operand, type, new ProjectedAlias(alias));
+
+    private TResult VisitField<TResult>(ScalarExpressionPlan operand, ScalarValueType type, IFieldReader<TResult> reader)
     {
-        IField Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField)
-        {
-            var field = makeField(operand);
-            return alias is null ? field : field.As(alias);
-        }
+        TResult Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField) => reader.Read(makeField(operand));
         return type.Member switch
         {
             nameof(AdvancedTypeCatalog.Cidr) => Project<System.Net.IPNetwork>(e => Declared(e, AdvancedTypeCatalog.Cidr)),
@@ -352,6 +352,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             }
             return expression.Binding.OperationId switch
             {
+                _ when expression.ConstantValue is ScalarFieldModel => (SqlFieldOperand)ReadConditionalModel(expression),
                 "model.a06.patternmodel.getpattern" => Predicate(operand).GetPattern(),
                 "model.a06.patternmodel.getpatternvalue" => Predicate(operand).GetPatternValue(),
                 "model.a03.castmodel.getcastfield" => new SqlFieldOperand(global::Korda.Orm.CastModel.Source(
@@ -429,6 +430,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             return ModelPredicate(expression);
         switch (expression.Binding.OperationId)
         {
+            case "model.a07.casemodel.getifcondition": return (Condition)ReadConditionalModel(expression);
             case "model.a04.operatormetadata.identity.connective": return ((ConditionOperator)expression.ConstantValue!).Identity();
             case "declared.condition": return Fragment(operands[0]).AsCondition();
             case "model.a04.conditionoperations.and.text": return ConditionOperand(operands[0]).And(Fragment(expression));
@@ -617,7 +619,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     {
         if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<int>(expression, slot).Node;
         if (TemporalFieldRecipes.Function(expression.Binding) is { } temporal) return TemporalNode(expression, temporal, int32);
-        if (expression.ConstantValue is ScalarConversion or ScalarCastModel or ScalarConditional or ScalarCaseStage || expression.Binding.OperationId == "model.a00.field-operand.typed")
+        if (expression.ConstantValue is ScalarConversion or ScalarCastModel or ScalarConditional or ScalarCaseStage or ScalarFieldModel || expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Int32).Node;
         if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<int>(expression).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, int32);

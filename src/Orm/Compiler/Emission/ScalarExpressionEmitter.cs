@@ -31,7 +31,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (node.Declaration is not null || node.RangePredicate is not null || node.ConstantValue is RecordPredicate or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (node.Declaration is not null || node.RangePredicate is not null || node.ConstantValue is RecordPredicate or ScalarFieldModel or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
         ScalarModelSlot.Replacement(node.Binding) is not null || ScalarModelSlot.Operand(node.Binding) is not null ||
         node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
@@ -428,6 +428,12 @@ internal sealed class ScalarExpressionEmitter
                     throw RewriteVerifier.Invalid("The row comparison token differs from its bound constant.");
                 parameters.Add(Orm + "ComparisonKind " + name);
                 replayOperands.Add(Orm + "ComparisonKind." + comparator);
+            }
+            else if (node.Binding.OperationId == "model.a07.casemodel.withcaseelse" && i == 1 &&
+                call.Arguments.Single(a => a.Parameter?.Ordinal == i).Value.ConstantValue is { HasValue: true, Value: null })
+            {
+                parameters.Add(Orm + "IField? " + name);
+                replayOperands.Add("null");
             }
             else if (child < children.Length) AddChild(name);
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",

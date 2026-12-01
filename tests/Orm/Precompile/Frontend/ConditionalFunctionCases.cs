@@ -4,6 +4,8 @@ using System.Runtime.CompilerServices;
 using Korda.Orm;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Emission;
+using Korda.Orm.Compiler.Rewrite;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -19,6 +21,16 @@ internal static class ConditionalFunctionCases
             var rendered = SqlRenderer.Render(Sql.Select(field), profile);
             return (rendered.Sql, rendered.Id.ToString(), rendered.Parameters.Select(p => p.Type).ToArray());
         }));
+        Add(Sql.Nvl(Sql.Value(1), Sql.Value(2)).WithNvlDefault(Sql.Value(3)).GetNvlDefault().AsField(SqlTypes.Int32));
+        Add(Sql.Nvl(Sql.Value(1), Sql.Value(2)).WithNullFunctionValue(Sql.Value(3)).GetNullFunctionValue().AsField(SqlTypes.Int32));
+        Add(Sql.One().NullIf(Sql.Two()).WithNullIfOther(Sql.Value(3)).GetNullIfOther().AsField(SqlTypes.Int32));
+        Add(Sql.Iif(Sql.Unknown(), Sql.Value(1), Sql.Value(2)).WithIfTrue(Sql.Value(3)).GetIfTrue().AsField(SqlTypes.Int32));
+        Add(Sql.Iif(Sql.Unknown(), Sql.Value(1), Sql.Value(2)).WithIfFalse(Sql.Value(3)).GetIfFalse().AsField(SqlTypes.Int32));
+        Add(Sql.Field(Sql.Iif(Sql.False(), Sql.One(), Sql.Two()).WithIfCondition(Sql.True()).GetIfCondition()));
+        Add(Sql.Nvl2(Sql.One(), Sql.Two(), Sql.One()).WithNvl2Value(Sql.Two()).GetNvl2Value().AsField(SqlTypes.Int32));
+        Add(Sql.Case(Sql.One()).When<int>(Sql.One(), Sql.Two()).Else(Sql.One()).WithCaseValue(Sql.Two()).GetCaseValue().AsField(SqlTypes.Int32));
+        Add(Sql.Iif(Sql.False(), Sql.One(), Sql.Two()).WithCaseElse(Sql.Value(8)).GetCaseElse()!.AsField(SqlTypes.Int32));
+        Add(Sql.Iif(Sql.False(), Sql.Value((int?)1), Sql.Value((int?)2)).WithCaseElse(null));
         Add(Sql.If<int>(Sql.Unknown(), 3, 3, SqlTypes.Int32));
         Add(Sql.If<int>(Sql.Unknown(), 3, Sql.Value(3)));
         Add(Sql.If<int>(Sql.Unknown(), Sql.Value(3), 3));
@@ -71,22 +83,32 @@ internal static class ConditionalFunctionCases
         var methods = cases.Select((test,i) => $"object Q{i}(OrmSession s) => Sql.Select({test.Source}).First(s);");
         const string negatives = """
             object Mismatched(OrmSession s) => Sql.Select(Sql.If(Sql.Unknown(), Sql.Value("v", SqlTypes.Text), Sql.Value<string?>("b"))).First(s);
+            object WrongNullModel(OrmSession s) => Sql.Select(Sql.Nvl(Sql.One(), Sql.Two()).GetNullIfOther().AsField(SqlTypes.Int32)).First(s);
+            object WrongCaseModel(OrmSession s) => Sql.Select(Sql.One().WithIfTrue(Sql.Two())).First(s);
             object UnknownType(OrmSession s, SqlType<int> type) => Sql.Select(Sql.Iif(Sql.True(), 1, 2, type)).First(s);
             """;
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
             string.Join("\n", methods) + negatives + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
-        var tree = CSharpSyntaxTree.ParseText(source, path: "ConditionalFunctions.cs");
+        var tree = CSharpSyntaxTree.ParseText(source, path: Path.GetFullPath("ConditionalFunctions.cs"));
         var compilation = basis.AddSyntaxTrees(tree);
         if (compilation.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error) is { } error)
             throw new InvalidOperationException(error.ToString());
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 2 || sites[^2].Diagnostic?.Code != "ORMPC008" || sites[^1].Diagnostic?.Code != "ORMPC004")
+        if (sites.Length != cases.Count + 4 || !sites.Skip(cases.Count).Select(site => site.Diagnostic?.Code)
+            .SequenceEqual(["ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004"]))
             throw new InvalidOperationException("Unexpected conditional diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
+        var replacements = new List<SiteReplacement>();
         foreach (var (site, test) in sites.Zip(cases))
         {
             var plan = site.Plan ?? throw new InvalidOperationException(test.Source + ": " + site.Diagnostic?.Message);
+            if (test.Source.Contains(".Get", StringComparison.Ordinal) || test.Source.Contains(".WithCaseElse(null)", StringComparison.Ordinal))
+            {
+                if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var errorText) || replacement is null)
+                    throw new InvalidOperationException(test.Source + ": " + errorText);
+                replacements.Add(replacement);
+            }
             foreach (var profile in profiles)
             {
                 var templates = plan.Variants.Single().Templates;
@@ -104,5 +126,6 @@ internal static class ConditionalFunctionCases
                 }
             }
         }
+        _ = RewriteVerifier.Apply(compilation, replacements);
     }
 }

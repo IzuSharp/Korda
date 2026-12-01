@@ -160,7 +160,8 @@ internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, 
             };
         }
         if (input is IInvocationOperation call && matcher.Match(call.TargetMethod).Binding is { } binding &&
-            binding.ResultRuleId is "ddl.declaration" or "metadata.named-declaration" or "metadata.column-declaration" &&
+            (binding.ResultRuleId is "ddl.declaration" or "metadata.named-declaration" or "metadata.column-declaration" ||
+             binding.ResultRuleId == "ddl.foreign-key" && call.TargetMethod.Name == nameof(Sql.Constraint)) &&
             binding.ReplayRecipeId == binding.SemanticRecipeId &&
             binding.ReplayRecipeId == call.TargetMethod.ContainingType.ToDisplayString() + "." + call.TargetMethod.Name)
         {
