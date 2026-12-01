@@ -23,6 +23,22 @@ internal static partial class Program
         VerifyScalarTarget(SqlTypes.NullableUuid, "\"10181dde-5190-4a13-a7b5-afab7aa942fb\"", guid, "\"not-a-uuid\"", Guid.Empty);
         VerifyScalarTarget(SqlTypes.NullableDate, "\"2024-02-29\"", new DateOnly(2024, 2, 29), "\"2023-02-29\"", new DateOnly(2023, 3, 1));
         VerifyScalarTarget(SqlTypes.NullableFloat32, "1.0000001192092896", float.BitIncrement(1f), "1e100", -float.MaxValue);
+        int[] roundedMicros = [0, 100000, 120000, 123000, 123500, 123460, 123456];
+        for (int precision = 0; precision < roundedMicros.Length; precision++)
+        {
+            var clock = new TimeOnly(12, 23, 34).Add(TimeSpan.FromMicroseconds(roundedMicros[precision]));
+            var local = new DateOnly(2024, 2, 29).ToDateTime(clock, DateTimeKind.Unspecified);
+            var instant = new DateTimeOffset(local, TimeSpan.FromHours(2)).ToUniversalTime();
+            SqlType<T?> Fraction<T>(SqlType<T?> type) where T : struct =>
+                SqlTypes.Define(type.Descriptor with { Facets = new(Precision: precision) }, type);
+            VerifyScalarTarget(Fraction(SqlTypes.NullableTime), "\"12:23:34.123456\"", clock, "\"invalid clock\"", TimeOnly.MinValue);
+            VerifyScalarTarget(Fraction(SqlTypes.NullableTimestamp), "\"2024-02-29T12:23:34.123456\"", local,
+                "\"invalid timestamp\"", local.AddDays(-1));
+            VerifyScalarTarget(Fraction(SqlTypes.NullableTimestampTz), "\"2024-02-29T12:23:34.123456+02:00\"", instant,
+                "\"invalid timestamp\"", instant.AddDays(-1));
+            VerifyScalarTarget(Fraction(SqlTypes.NullableOffsetTime), "\"12:23:34.123456+01:02:03\"",
+                new SqlOffsetTime(clock.Ticks * 100, 3723), "\"invalid clock\"", new SqlOffsetTime(86_400_000_000_000, -3599));
+        }
         try
         {
             _ = SqlRenderer.Render(Sql.Select(Sql.JsonQuery(document, "$.absent").Returning(SqlTypes.NullableDate)), PostgreSqlProfile.Create());
