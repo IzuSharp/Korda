@@ -15,10 +15,9 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
 
     internal static PostgresDeclarationRecipe? Domain(SqlName name, ScalarValueType? store)
     {
-        if (store?.Member is not (nameof(SqlTypes.Boolean) or nameof(SqlTypes.Int16) or nameof(SqlTypes.Int32) or nameof(SqlTypes.Int64) or
-            nameof(SqlTypes.Float32) or nameof(SqlTypes.Float64) or nameof(SqlTypes.Decimal) or nameof(SqlTypes.Text) or nameof(SqlTypes.Binary) or
-            nameof(SqlTypes.Uuid) or nameof(SqlTypes.Date) or nameof(SqlTypes.Time) or nameof(SqlTypes.Timestamp) or nameof(SqlTypes.TimestampTz) or
-            nameof(SqlTypes.DayToSecond) or nameof(SqlTypes.NullableInt32) or nameof(SqlTypes.NullableInt64))) return null;
+        if (store?.Descriptor.Id.Value is not ("int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64" or
+            "decimal-integer" or "boolean" or "float32" or "float64" or "decimal" or "text" or "binary" or "uuid" or
+            "date" or "time" or "timetz" or "timestamp" or "timestamptz" or "interval-day-second")) return null;
         SqlTypeId id;
         try { id = SqlSemanticBuilder.QualifiedTypeId("pg.domain", name); }
         catch (KordaOrmException error) when (error.Code == "KORM-TYPE-001") { return null; }
