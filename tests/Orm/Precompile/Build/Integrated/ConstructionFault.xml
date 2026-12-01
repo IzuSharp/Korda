@@ -1,0 +1,7 @@
+<linker>
+  <assembly fullname="Korda.Orm.Language">
+    <type fullname="Korda.Orm.Sql">
+      <method signature="Korda.Orm.Field`1&lt;System.String&gt; Upper(Korda.Orm.Field`1&lt;System.String&gt;)" body="remove" />
+    </type>
+  </assembly>
+</linker>
