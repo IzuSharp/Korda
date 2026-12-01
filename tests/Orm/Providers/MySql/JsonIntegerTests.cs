@@ -35,6 +35,16 @@ internal static class JsonIntegerTests
             if (family == DatabaseFamily.MariaDb)
             {
                 var missing = Sql.JsonValue(Sql.Value(JsonText.Parse("{}")), path).Returning(type);
+                // Both outer aliases would collide with successive private JSON_TABLE aliases.
+                var source = Sql.Cte("json_fallbacks", Sql.Select(low.As("n"), high.As("sig")));
+                var first = source.As("k");
+                var second = source.As("q0s");
+                async Task<T?> SelectFallback(Field<T?> field)
+                    => await Sql.Select(field.DefaultOnEmpty(first.Column("n", type))
+                        .DefaultOnError(second.Column("sig", type))).From(first).CrossJoin(second).With(source).SingleAsync(session);
+                if (await SelectFallback(missing) != minimum || await SelectFallback(Value(overflow)) != maximum ||
+                    await SelectFallback(Value("null")) is not null || await SelectFallback(Value("1")) != T.One)
+                    throw new Exception("MariaDB JSON_VALUE shadowed a correlated integer default for " + type.Descriptor.Id);
                 var onEmpty = Sql.Value<T?>(minimum, type);
                 var onError = Sql.Value<T?>(maximum, type);
                 if (await Sql.Select(missing.DefaultOnEmpty(onEmpty).DefaultOnError(onError)).SingleAsync(session) != minimum ||

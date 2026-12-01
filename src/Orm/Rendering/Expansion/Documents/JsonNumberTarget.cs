@@ -19,6 +19,8 @@ internal readonly record struct JsonNumberTarget(string Store, string Minimum, s
 
     internal static JsonNumberTarget? ForMariaDb(SqlTypeDescriptor type)
     {
+        if (type == SqlTypes.NullableFloat64.Descriptor) return new("DOUBLE", "-1.7976931348623157e308", "1.7976931348623157e308");
+        if (type == SqlTypes.NullableFloat32.Descriptor) return new("DOUBLE", "-3.4028234663852886e38", "3.4028234663852886e38");
         if (type == SqlTypes.NullableInt64.Descriptor) return new("SIGNED", "-9223372036854775808", "9223372036854775807");
         if (type == SqlTypes.NullableUInt64.Descriptor) return new("UNSIGNED", "0", "18446744073709551615");
         if (type.Id.Value != "decimal") return NarrowInteger(type);
@@ -35,6 +37,10 @@ internal readonly record struct JsonNumberTarget(string Store, string Minimum, s
     {
         ("SIGNED", LiteralNode { Value: TypedLiteral.IntegerValue integer }) => integer.Value.ToString(CultureInfo.InvariantCulture),
         ("UNSIGNED", LiteralNode { Value: TypedLiteral.UnsignedValue integer }) => integer.Value.ToString(CultureInfo.InvariantCulture),
+        ("DOUBLE", LiteralNode { Value: TypedLiteral.DoubleValue value }) when double.IsFinite(value.Value) =>
+            value.Value.ToString("R", CultureInfo.InvariantCulture),
+        ("DOUBLE", LiteralNode { Value: TypedLiteral.FloatValue value }) when float.IsFinite(value.Value) =>
+            ((double)value.Value).ToString("R", CultureInfo.InvariantCulture),
         (_, LiteralNode { Value: TypedLiteral.DecimalValue number }) when store.StartsWith("DECIMAL(", StringComparison.Ordinal) =>
             number.Value.ToString(CultureInfo.InvariantCulture),
         _ => null

@@ -15,6 +15,13 @@ internal static class JsonDecimalTests
         var from = cte.As("j");
         if (await Sql.Select(from.Column("n", amount)).From(from).With(cte).SingleAsync(session) != highest)
             throw new Exception("The MariaDB CTE lost the precision of its decimal JSON result.");
+        var projected = Sql.Cte("amount_defaults", Sql.Select(upper.As("n"), Sql.Literal<decimal?>(null, amount).As("fallback")));
+        var amounts = projected.As("j");
+        var emptyColumn = Read("{}").DefaultOnEmpty(amounts.Column("n", amount)).ErrorOnError();
+        var nullColumn = Read("{\"n\":[]}").ErrorOnEmpty().DefaultOnError(amounts.Column("fallback", amount));
+        if (await Sql.Select(emptyColumn).From(amounts).With(projected).SingleAsync(session) != highest ||
+            await Sql.Select(nullColumn).From(amounts).With(projected).SingleAsync(session) is not null)
+            throw new Exception("MariaDB changed the correlated decimal fallback, precision or active outcome.");
         var missing = Read("{}").DefaultOnEmpty(Sql.Value((decimal?)-highest, amount));
         var overflow = Read("{\"n\":999999999999999999999999.99995}");
         if (await Sql.Select(missing).SingleAsync(session) != -highest ||

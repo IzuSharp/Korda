@@ -105,10 +105,35 @@ internal static class MySqlDocumentPathCases
                 Emit("missing-error", text.ErrorOnEmpty());
                 Reject(text.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)), "document.json-table-path.default");
                 if (family == DatabaseFamily.MariaDb)
-                    Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "document.maria.json-value.conversion-warning");
+                    Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Float64), "document.maria.json-value.conversion-warning");
             }
             if (family == DatabaseFamily.MariaDb)
             {
+                var single = Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32);
+                Emit("single", single.DefaultOnEmpty(Sql.Literal((float?)-1.5f, SqlTypes.NullableFloat32))
+                    .DefaultOnError(Sql.Literal((float?)-7.25f, SqlTypes.NullableFloat32)));
+                Emit("single-null", single);
+                Emit("single-error", single.ErrorOnError().ErrorOnEmpty());
+                foreach (string operation in new[] { "document.json-value", "document.returning", "document.null-on-empty",
+                    "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
+                {
+                    var row = caps.Require(operation, "maria.json-value.singular-path.float32");
+                    if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.SequenceEqual(["values.float32.exact"]))
+                        throw new Exception("Missing checked MariaDB FLOAT result " + operation);
+                }
+                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Float32), "document.maria.json-value.conversion-warning");
+                var wideFloat = Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64);
+                Emit("double", wideFloat.DefaultOnEmpty(Sql.Literal((double?)-1.5, SqlTypes.NullableFloat64))
+                    .DefaultOnError(Sql.Literal((double?)-7.25, SqlTypes.NullableFloat64)));
+                Emit("double-error", wideFloat.ErrorOnError());
+                Emit("double-null", wideFloat);
+                foreach (string operation in new[] { "document.json-value", "document.returning", "document.null-on-empty",
+                    "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
+                {
+                    var row = caps.Require(operation, "maria.json-value.singular-path.float64");
+                    if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.IsEmpty)
+                        throw new Exception("Missing exact MariaDB DOUBLE result " + operation);
+                }
                 var money = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 28, Scale: 4) });
                 var fractional = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 2, Scale: 2) });
                 var whole = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 3, Scale: 0) });
@@ -134,9 +159,15 @@ internal static class MySqlDocumentPathCases
                 Integer(SqlTypes.NullableUInt32, 7u, 11u);
                 Integer(SqlTypes.NullableInt64, 7L, 11L);
                 Integer(SqlTypes.NullableUInt64, 7UL, 11UL);
+                foreach (string operation in new[] { "document.json-value", "document.default-on-empty", "document.default-on-error" })
+                    foreach (string target in new[] { "int8", "uint8", "int16", "uint16", "int32", "uint32", "int64", "uint64", "decimal-facets", "float32", "float64" })
+                        if (caps.Require(operation, "maria.json-value.singular-path." + target + ".outer-column-default").State != SqlCapabilityState.Emulated)
+                            throw new Exception("Missing MariaDB outer-column default " + operation + "/" + target);
                 var number = Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32);
                 var outsideColumn = Table.Define(Sql.Name("j")).Column("other", SqlTypes.NullableInt32);
                 Reject(number.DefaultOnEmpty(Sql.Value((int?)7, SqlTypes.NullableInt32)).DefaultOnError(outsideColumn),
+                    "document.maria.json-value.integer-default");
+                Reject(number.DefaultOnEmpty(Sql.Value((int?)7, SqlTypes.NullableInt32)).DefaultOnError(Sql.Coalesce(outsideColumn, outsideColumn)),
                     "document.maria.json-value.integer-default");
                 Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
                     "document.json-table-path.path-parameter");

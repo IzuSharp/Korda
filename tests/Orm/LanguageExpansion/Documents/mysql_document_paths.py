@@ -97,6 +97,46 @@ def verify(client, family, directory, env=None):
         assert actual.returncode == 0 and actual.stdout.rstrip("\n") == expected, (case, actual.stdout[:200], actual.stderr)
 
     if not mysql:
+        # The wider native conversion distinguishes Single overflow before the server rounds to FLOAT.
+        for doc, expected in [(None, "NULL"), ({}, "-1.5"), ({"n": None}, "NULL"), ({"n": True}, "1"), ({"n": False}, "0"),
+                              ({"n": "16777217"}, "16777216"), ({"n": "1.00000011920928955078125"}, "1.0000001192092896"),
+                              ({"n": "3.4028234663852886e38"}, "3.4028234663852886e38"), ({"n": "-3.4028236e38"}, "-7.25"),
+                              ({"n": "1e309"}, "-7.25"), ({"n": "1.401298464324817e-45"}, "1.401298464324817e-45"),
+                              ({"n": "7.006492321624086e-46"}, "0"), ({"n": "  +.125  "}, "0.125"),
+                              ({"n": "0." + "0" * 3000 + "7e3001"}, "7"), ({"n": "Inf"}, "-7.25"),
+                              ({"n": "1_000"}, "-7.25"), ({"n": "123x"}, "-7.25"), ({"n": "7\0x"}, "-7.25"),
+                              ({"n": []}, "-7.25"), ({"n": {}}, "-7.25")]:
+            result = execute("single", doc)
+            assert result.returncode == 0 and result.stdout.strip() == expected, (doc, result.stdout, result.stderr)
+        for doc in ({}, {"n": []}, {"n": "1e309"}, {"n": "abc"}):
+            neutral = execute("single-null", doc)
+            error = execute("single-error", doc)
+            assert neutral.returncode == 0 and neutral.stdout.strip() == "NULL", (doc, neutral.stdout, neutral.stderr)
+            assert error.returncode and "1242 (21000)" in error.stderr, (doc, error.stderr)
+        # A warning can accompany the same native Double.MaxValue as a valid rounded result.
+        largest_double = (2**53 - 1) * 2**971
+        overflow_midpoint = (2**54 - 1) * 2**970
+        max_text = "1.7976931348623157e308"
+        for doc, expected in [(None, "NULL"), ({}, "-1.5"), ({"n": None}, "NULL"), ({"n": True}, "1"),
+                              ({"n": "1.0000000000000002"}, "1.0000000000000002"),
+                              ({"n": str(largest_double + 1)}, max_text), ({"n": str(overflow_midpoint - 1)}, max_text),
+                              ({"n": str(overflow_midpoint - 1) + ".9999"}, max_text), ({"n": str(overflow_midpoint)}, "-7.25"),
+                              ({"n": str(overflow_midpoint + 1)}, "-7.25"), ({"n": str(-overflow_midpoint)}, "-7.25"),
+                              ({"n": str(-overflow_midpoint + 1)}, "-" + max_text), ({"n": "1.7976931348623158e308"}, max_text),
+                              ({"n": "1.7976931348623159e308"}, "-7.25"), ({"n": "1e309"}, "-7.25"),
+                              ({"n": "4.9406564584124654e-324"}, "5e-324"), ({"n": "2.4703282292062327e-324"}, "0"),
+                              ({"n": "0e9999999999999"}, "0"), ({"n": "1_2"}, "-7.25"), ({"n": [7]}, "-7.25"),
+                              ({"n": str(largest_double) + "0" * 2500 + "e-2500"}, max_text),
+                              ({"n": str(overflow_midpoint) + "0" * 2500 + "e-2500"}, "-7.25")]:
+            result = execute("double", doc)
+            assert result.returncode == 0 and result.stdout.strip() == expected, (doc, result.stdout, result.stderr)
+        for value, expected in ((overflow_midpoint - 1, max_text), (overflow_midpoint, "-7.25")):
+            result = execute("double", '{"n":' + str(value) + '}', raw=True)
+            assert result.returncode == 0 and result.stdout.strip() == expected, (value, result.stdout, result.stderr)
+        rejected = execute("double-error", {"n": str(overflow_midpoint)})
+        assert rejected.returncode and "1242 (21000)" in rejected.stderr, rejected.stderr
+        neutral = execute("double-null", {"n": "1e309"})
+        assert neutral.returncode == 0 and neutral.stdout.strip() == "NULL", (neutral.stdout, neutral.stderr)
         largest = "9" * 24 + ".9999"
         for name, document, expected in [
                 ("28-4", None, "NULL"), ("28-4", {}, "7.1250"), ("28-4", {"n": None}, "NULL"),
@@ -169,7 +209,7 @@ def verify(client, family, directory, env=None):
         actual = execute(case, doc)
         assert actual.returncode != 0 and code in actual.stderr, (case, actual.stdout, actual.stderr)
 
-    types = {"query": "json", "scalar": "json", "text":"longtext", "unsigned": "bigint unsigned", "double": "double", "decimal": "decimal(28,4)"} if mysql else {"query": "longtext", "scalar":"longtext", "text": "longtext"}
+    types = {"query": "json", "scalar": "json", "text":"longtext", "unsigned": "bigint unsigned", "double": "double", "decimal": "decimal(28,4)"} if mysql else {"query": "longtext", "scalar":"longtext", "text": "longtext", "single": "double", "double": "double"}
     for case, expected in types.items():
         result = execute(case, {"n": 1}, metadata=True)
         assert result.returncode == 0, result.stderr
@@ -253,11 +293,12 @@ def verify_packet(client, family, directory, env=None):
                 assert actual.returncode == 0 and json.loads(actual.stdout) == [1000] * n, (family, n, document, actual.stderr)
     if family == "mariadb":
         # The coefficient fits one packet. Its shortened scientific form must stay bounded too.
-        selected = (directory / "MariaDb-path-integer-default-int64.sql").read_text()
-        script = ("SET @d=CONCAT('{\"n\":\"7',REPEAT('0',3000),'e-3000\"}'); "
-                  "SET @s=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4); "
-                  "PREPARE p FROM @s; EXECUTE p USING @d;")
-        actual = run(script)
-        checked += 1
-        assert actual.returncode == 0 and actual.stdout.strip() == "7", (actual.stdout, actual.stderr)
+        for case in ("integer-default-int64", "single", "double"):
+            selected = (directory / ("MariaDb-path-" + case + ".sql")).read_text()
+            script = ("SET @d=CONCAT('{\"n\":\"7',REPEAT('0',3000),'e-3000\"}'); "
+                      "SET @s=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4); "
+                      "PREPARE p FROM @s; EXECUTE p USING @d;")
+            actual = run(script)
+            checked += 1
+            assert actual.returncode == 0 and actual.stdout.strip() == "7", (actual.stdout, actual.stderr)
     print(f"{prefix} verified {checked} packet-boundary rows through direct SELECT, derived SELECT and CTAS.")
