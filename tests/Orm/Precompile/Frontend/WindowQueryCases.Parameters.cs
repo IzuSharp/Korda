@@ -15,7 +15,7 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static partial class WindowQueryCases
 {
-    private sealed record ExplicitCase(string Expression, Func<SqlProfile, (Expected Template, string[] Inputs)> Ordinary, bool Combined);
+    private sealed record ExplicitCase(string Expression, Func<SqlProfile, (Expected Template, string[] Inputs)> Ordinary, bool Combined, string? Declarations = null, int? CaptureCount = null);
 
     private static ExplicitCase Explicit<T>(Func<Param<int>, Param<int?>, Param<string>, Param<long>, Query<T>> query, bool combined = false,
         [CallerArgumentExpression(nameof(query))] string source = "") =>
@@ -78,22 +78,28 @@ internal static partial class WindowQueryCases
     ];
 
     private static void VerifyExplicitWindows(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+        => VerifyExplicitCases(basis, profiles, ParameterFixtures(), ["window.parameter", "window.mixed"]);
+
+    private static void VerifyExplicitCases(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, ExplicitCase[] fixtures, string[] rules)
     {
+        const string windowHandles = """
+            var o = Sql.Param("offset", SqlTypes.Int32);
+            var n = Sql.Param("nullable", SqlTypes.NullableInt32);
+            var s = Sql.Param("text", SqlTypes.Text);
+            var l = Sql.Param("frame", SqlTypes.Int64);
+            """;
         var catalogue = MethodBindingCatalog.Core;
-        var uncovered = catalogue.Bindings.Where(b => b.ResultRuleId is "window.parameter" or "window.mixed").Select(b => b.DocumentationId).ToHashSet();
+        var uncovered = catalogue.Bindings.Where(b => rules.Contains(b.ResultRuleId)).Select(b => b.DocumentationId).ToHashSet();
         foreach (var candidate in profiles)
         {
             string factory = candidate.Profile.Family switch {
                 DatabaseFamily.PostgreSql => "PostgreSqlProfile.Create()", DatabaseFamily.Sqlite => "SqliteProfile.Create()",
                 DatabaseFamily.MySql => "MySqlProfile.Create(0)", _ => "MariaDbProfile.Create(0)" };
-            foreach (var batch in ParameterFixtures().Chunk(18))
+            foreach (var batch in fixtures.Chunk(18))
             {
                 var methods = batch.Select((f, i) => $$"""
                     object? Site{{i}}(OrmSession session) {
-                        var o = Sql.Param("offset", SqlTypes.Int32);
-                        var n = Sql.Param("nullable", SqlTypes.NullableInt32);
-                        var s = Sql.Param("text", SqlTypes.Text);
-                        var l = Sql.Param("frame", SqlTypes.Int64);
+                        {{f.Declarations ?? windowHandles}}
                         return {{(f.Combined ? $"SqlRenderer.RenderAndBind({f.Expression}, {factory}, ParameterValues.Empty)" :
                             $"SqlRenderer.Render({f.Expression}, {factory}).Bind(ParameterValues.Empty)")}}.FirstOrDefault(session);
                     }
@@ -127,7 +133,7 @@ internal static partial class WindowQueryCases
                         !t.Parameters.Select(p => (p.Name, p.Type, p.Constraint)).SequenceEqual(expected.Template.Parameters.Select(p => (p.Name, p.Type, p.Constraint))))
                         throw new InvalidDataException($"{candidate.Name} {fixture.Expression}: {site.Diagnostic}");
                     var layout = plan.BindingBoundaries.Single().Layouts.Single().Value;
-                    if (plan.Captures.Length != (fixture.Combined ? 1 : 0) || plan.BindingBoundaries.Single().Kind !=
+                    if (plan.Captures.Length != (fixture.CaptureCount ?? (fixture.Combined ? 1 : 0)) || plan.BindingBoundaries.Single().Kind !=
                         (fixture.Combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind))
                         throw new InvalidDataException("The window lost its capture or explicit binding boundary.");
                     if (!layout.OccurrenceTokenMap.Select(p => p.SourceKind == TokenSourceKind.CaptureSlot ? "raw" :

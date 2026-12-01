@@ -144,11 +144,29 @@ var controlNames = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new Js
 getControlName["ReceiverOperations"]![0]!["OperationId"] = "r02.model.savepoint.name";
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(controlNames.ToJsonString())), "release and savepoint control receiver mix-up");
 
+var ddlFlag = rows.Single(row => (string?)row!["DocumentationId"] ==
+    "M:Korda.Orm.DdlModel.WithIfExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Drop,``0},System.Boolean)")!.DeepClone();
+var ddlFlagRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(ddlFlag) };
+ddlFlag["ReceiverOperations"]![0]!["OperationId"] = ddlFlag["ReceiverOperations"]![1]!["OperationId"]!.DeepClone();
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(ddlFlagRows.ToJsonString())), "a DROP model cannot claim another DDL object's operation");
+ddlFlag.AsObject().Remove("ReceiverOperations");
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(ddlFlagRows.ToJsonString())), "a generic DDL model requires all reviewed receivers");
+
 var aggregateOrder = rows.First(row => (string?)row!["DeclaringType"] == "Korda.Orm.AggregateModifierOperations" &&
     (string?)row["MethodName"] == "OrderBy")!.DeepClone();
 var orderRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(aggregateOrder) };
 aggregateOrder["ReceiverOperations"]![2]!["AvailabilityId"] = "aggregate.modifier.orderBy";
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(orderRows.ToJsonString())), "the ordered aggregate requires the combined-aggregate availability");
+
+var sequenceOptionsRow = rows.Single(row => (string?)row!["DeclaringType"] == "Korda.Orm.SqlSequence`1" && (string?)row["MethodName"] == "WithOptions")!.DeepClone();
+var optionRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(sequenceOptionsRow) };
+sequenceOptionsRow["ReceiverOperations"]![0]!["OperationId"] = sequenceOptionsRow["ReceiverOperations"]![1]!["OperationId"]!.DeepClone();
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(optionRows.ToJsonString())), "a sequence DDL target cannot claim a metadata use");
+
+var qualifierRow = rows.Single(row => (string?)row!["DocumentationId"] == "M:Korda.Orm.SqlCompositePath.get_Qualifier")!.DeepClone();
+var qualifierRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(qualifierRow) };
+qualifierRow["ReceiverOperations"]![0]!["OperationId"] = qualifierRow["ReceiverOperations"]![1]!["OperationId"]!.DeepClone();
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(qualifierRows.ToJsonString())), "composite member qualifier cannot claim the table field");
 
 var xmlDocument = rows.Single(row => (string?)row!["MethodName"] == "GetXmlDocumentField")!.DeepClone();
 var xmlRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(xmlDocument) };

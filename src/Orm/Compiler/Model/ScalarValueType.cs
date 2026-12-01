@@ -21,6 +21,8 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         new(SpecialType.System_UInt16, "ushort?", nameof(SqlTypes.NullableUInt16), SqlTypes.NullableUInt16.Descriptor),
         new(SpecialType.System_UInt32, "uint", nameof(SqlTypes.UInt32), SqlTypes.UInt32.Descriptor),
         new(SpecialType.System_UInt32, "uint?", nameof(SqlTypes.NullableUInt32), SqlTypes.NullableUInt32.Descriptor),
+        new(SpecialType.System_UInt64, "ulong", nameof(SqlTypes.UInt64), SqlTypes.UInt64.Descriptor),
+        new(SpecialType.System_UInt64, "ulong?", nameof(SqlTypes.NullableUInt64), SqlTypes.NullableUInt64.Descriptor),
         new(SpecialType.None, "global::System.Numerics.BigInteger", nameof(SqlTypes.DecimalInteger), SqlTypes.DecimalInteger.Descriptor),
         new(SpecialType.None, "global::System.Numerics.BigInteger?", nameof(SqlTypes.NullableDecimalInteger), SqlTypes.NullableDecimalInteger.Descriptor),
         new(SpecialType.System_Int32, "int", nameof(SqlTypes.Int32), SqlTypes.Int32.Descriptor),
@@ -73,7 +75,10 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     internal static bool UsesInferredText(MethodBinding binding, IMethodSymbol method) =>
         method.TypeArguments is [{ SpecialType: SpecialType.System_String }] && UsesInferredReference(binding, method);
 
-    internal static string CaptureKeyword(CaptureSlot slot) => ArrayCaptureCarrier.Keyword(slot.Descriptor) is not null
+    internal static bool IsNamedEnum(ITypeSymbol type, SqlTypeDescriptor descriptor) =>
+        type.TypeKind == TypeKind.Enum && descriptor.Id.Value.StartsWith("pg.enum|", StringComparison.Ordinal);
+
+    internal static string CaptureKeyword(CaptureSlot slot) => ArrayCaptureCarrier.Keyword(slot.Descriptor) is not null || IsNamedEnum(slot.ValueType, slot.Descriptor)
         ? slot.ValueType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat
             .WithMiscellaneousOptions(SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier))
         : Of(slot.Descriptor).SourceKeyword(slot.ValueType);

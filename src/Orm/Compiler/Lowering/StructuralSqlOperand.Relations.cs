@@ -116,7 +116,7 @@ internal sealed partial class StructuralSqlOperand
         else if (binding.OperationId == "order.key" && method.ContainingType.Name == nameof(FieldOperations) &&
             id == "Korda.Orm.FieldOperations." + method.Name && method.Name is nameof(FieldOperations.Asc) or nameof(FieldOperations.Desc) &&
             ReadArguments() is [IField operand, NullOrder nulls])
-            result = StructuralSelectOperations.Order(operand, nulls, method.Name == nameof(FieldOperations.Desc));
+            result = FieldOperations.Order(operand, method.Name == nameof(FieldOperations.Desc) ? SortDirection.Descending : SortDirection.Ascending, nulls);
         else if (binding.ResultRuleId == "relation.closed-join" && id == binding.SemanticRecipeId &&
             id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
         {

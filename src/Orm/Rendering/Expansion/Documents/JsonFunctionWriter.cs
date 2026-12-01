@@ -12,6 +12,23 @@ internal static class JsonFunctionWriter
         _ => throw new KordaOrmException("KORM-DIALECT-001", "json.returning.type", "The SQL/JSON RETURNING type has no implemented profile spelling.")
     };
 
+    private static string ValueReturningType(SqlTypeDescriptor type)
+    {
+        if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor) return "real";
+        if (type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor) return "date";
+        if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor) return "uuid";
+        if (type.Facets.Precision is int precision and >= 0 and <= 6)
+        {
+            var full = type with { Facets = type.Facets with { Precision = 6 } };
+            string digits = precision.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            if (full == SqlTypes.Time.Descriptor || full == SqlTypes.NullableTime.Descriptor) return $"time({digits})";
+            if (full == SqlTypes.OffsetTime.Descriptor || full == SqlTypes.NullableOffsetTime.Descriptor) return $"time({digits}) with time zone";
+            if (full == SqlTypes.Timestamp.Descriptor || full == SqlTypes.NullableTimestamp.Descriptor) return $"timestamp({digits})";
+            if (full == SqlTypes.TimestampTz.Descriptor || full == SqlTypes.NullableTimestampTz.Descriptor) return $"timestamp({digits}) with time zone";
+        }
+        return ReturningType(type);
+    }
+
     internal static void Write(JsonConstructionNode node, ISqlWriter writer)
     {
         var family = writer.Profile.Family;
@@ -232,7 +249,13 @@ internal static class JsonFunctionWriter
                     // A bare parameter or column is rejected. Keep a single visit and its SQL NULL.
                     var (open, close) = pathResult.Id.Value switch
                     {
-                        "int16" or "int32" or "int64" or "float64" => ("(+(", "))"),
+                        "int16" or "int32" or "int64" or "float32" or "float64" => ("(+(", "))"),
+                        "uuid" => ("pg_catalog.uuid_in(pg_catalog.uuid_out(", "))"),
+                        "date" => ("pg_catalog.date_in(pg_catalog.date_out(", "))"),
+                        // Adding a zero interval would fold the valid timetz endpoint 24:00 to 00:00.
+                        "time" => ("pg_catalog.time_in(pg_catalog.time_out(", "), 0::pg_catalog.oid, 6)"),
+                        "timetz" => ("pg_catalog.timetz_in(pg_catalog.timetz_out(", "), 0::pg_catalog.oid, 6)"),
+                        "timestamp" or "timestamptz" => ("((", ") OPERATOR(pg_catalog.+) INTERVAL '0')"),
                         "boolean" => ("((", ") = TRUE)"),
                         "text" => ("((", ") || ''::text)"),
                         "json" => ("pg_catalog.json_in(pg_catalog.json_out(", "))"),
@@ -248,7 +271,11 @@ internal static class JsonFunctionWriter
                 DocumentOnOutcome.EmptyArray => " EMPTY ARRAY", DocumentOnOutcome.EmptyObject => " EMPTY OBJECT", _ => throw Unsupported("json.outcome") });
             writer.Write(role);
         }
-        void ReturnType(SqlTypeDescriptor type) => writer.Write(" RETURNING " + ReturningType(type));
+        void ReturnType(SqlTypeDescriptor type)
+        {
+            string name = op is FunctionId.JsonValue or FunctionId.JsonbValue ? ValueReturningType(type) : ReturningType(type);
+            writer.Write(" RETURNING " + name);
+        }
         KordaOrmException Unsupported(string reason) => new("KORM-DIALECT-001", reason,
             "This profile has no implemented SQL/JSON form for the requested operation and options.") { Profile = writer.Profile };
     }

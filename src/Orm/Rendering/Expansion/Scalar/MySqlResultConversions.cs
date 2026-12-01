@@ -69,10 +69,16 @@ internal static class MySqlResultConversions
                     when typeId == parameterType && typeId is "int16" or "int32" or "int64":
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
                     when typeId == literalType && typeId is "int16" or "int32":
+                case FunctionNode { Function: FunctionId.Extract } when typeId == "int16":
+                // These aggregate writers explicitly CAST signed, widening narrow integral results on the wire.
+                case AggregateCallNode { Operation: AggregateId.Mode or AggregateId.MinBy or AggregateId.MaxBy or
+                    AggregateId.BitAndAgg or AggregateId.BitNandAgg or AggregateId.BitNorAgg or AggregateId.BitOrAgg or
+                    AggregateId.BitXNorAgg or AggregateId.BitXorAgg, ResultType.Id.Value: var resultType }
+                    when typeId == resultType && typeId is "int16" or "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
                 case JsonConstructionNode { Operation: FunctionId.JsonArrayLength } when typeId == "int32" && family == DatabaseFamily.MySql:
                 // MariaDB reports a signed LONG or LONGLONG according to the promoted expression's value range.
-                case FunctionNode { Function: FunctionId.ExtractLarge } when typeId == "int64":
+                case FunctionNode { Function: FunctionId.Extract or FunctionId.ExtractLarge } when typeId == "int64":
                 case ArithmeticNode { ResultType.Id.Value: "int64" } when typeId == "int64":
                 case CastNode { ValuesParameterType: false, ResultType.Id.Value: "int64",
                     Value: LiteralNode { Value: TypedLiteral.IntegerValue } } when typeId == "int64":
@@ -81,6 +87,7 @@ internal static class MySqlResultConversions
                         target == SqlTypes.NullableInt16.Descriptor || target == SqlTypes.NullableInt32.Descriptor):
                 case LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.TimestampValue { Value.Kind: DateTimeKind.Utc } }
                     when typeId == "timestamptz":
+                case FunctionNode { Function: FunctionId.Instant, Arguments: [ParameterNode] } when typeId == "timestamptz":
                 case FunctionNode { Function: FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime }
                     when typeId == "timestamptz":
                 case CastNode { ValuesParameterType: true, ResultType.Id.Value: var id } when id == typeId && id is "float32" or "uuid" or "timestamptz":

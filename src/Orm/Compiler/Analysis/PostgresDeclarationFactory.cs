@@ -1,0 +1,96 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Analysis;
+
+internal static class PostgresDeclarationFactory
+{
+    internal static PostgresDeclarationRecipe? Resolve(IOperation? source, KnownMethodMatcher matcher,
+        Microsoft.CodeAnalysis.Compilation compilation, out ImmutableArray<MethodBinding> proof)
+    {
+        proof = [];
+        if (PostgresDeclarationRecipe.FromReceiver(source, compilation) is { } known) return known;
+        if (source is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } factory) return null;
+        if (factory.ResultRuleId == "postgres.named-domain") return DeclaredDomain(call, matcher, factory, out proof);
+        if (factory is not { OperationId: "pg-type.declaration", ResultRuleId: "postgres.closed-declaration" }) return null;
+        var args = call.Arguments.ToDictionary(argument => argument.Parameter!.Name, argument => argument.Value);
+        if (args["codecId"].ConstantValue is not { HasValue: true, Value: string codec } ||
+            args["nullability"].ConstantValue is not { HasValue: true, Value: int nullability } ||
+            NameInspectionLiteral.TryReadName(args["name"], matcher, out var names, out _) is not { Segments.Length: 2 } name) return null;
+        if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "enum.labels" &&
+            nullability == (int)SqlNullability.NonNull && args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Enum } &&
+            args["facets"].ConstantValue is { HasValue: true, Value: null })
+        {
+            proof = names.Add(factory);
+            return PostgresDeclarationRecipe.Enum(name, call.TargetMethod.TypeArguments[0], compilation);
+        }
+        if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "domain.base" &&
+            args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Domain } &&
+            args["facets"].ConstantValue is { HasValue: true, Value: null })
+        {
+            proof = names.Add(factory);
+            var store = ScalarValueType.Find(call.TargetMethod.TypeArguments[0]);
+            if (store is null) return null;
+            var descriptor = nullability == (int)SqlNullability.Nullable ? store.InferredDescriptor : store.Descriptor;
+            if ((int)descriptor.Nullability != nullability) return null;
+            // PostgresType uses empty facets when the caller omits them, even for a TIME store with precision six.
+            return PostgresDeclarationRecipe.Domain(name, store with { Descriptor = descriptor with { Facets = new() } });
+        }
+        if (nullability != (int)SqlNullability.NonNull) return null;
+        var recipe = PostgresDeclarationRecipe.Closed.FirstOrDefault(item => item.CodecId == codec &&
+            name.Segments.SequenceEqual(item.AvailabilityId.Split('.'), StringComparer.Ordinal));
+        var catalog = compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog");
+        if (recipe is null || catalog?.ContainingAssembly.Name != "Korda.Orm.AdvancedTypes" ||
+            catalog.GetMembers(recipe.Member) is not [IPropertySymbol { Type: INamedTypeSymbol { TypeArguments: [var carrier] } }] ||
+            !SymbolEqualityComparer.Default.Equals(carrier, call.TargetMethod.TypeArguments[0])) return null;
+        var methods = names.ToBuilder();
+        if (call.TargetMethod.Name == nameof(Sql.PostgresRange))
+        {
+            var expected = recipe.Member switch
+            {
+                nameof(AdvancedTypeCatalog.Int4Range) => SqlTypes.Int32.Descriptor,
+                nameof(AdvancedTypeCatalog.Int8Range) => SqlTypes.Int64.Descriptor,
+                _ => null
+            };
+            if (expected is null || TypeInspectionLiteral.Descriptor(args["element"], matcher, methods, out _) != expected) return null;
+        }
+        else if (call.TargetMethod.Name != nameof(Sql.PostgresType) || args["family"].ConstantValue is not { HasValue: true, Value: int family } ||
+            args["facets"].ConstantValue is not { HasValue: true, Value: null } ||
+            !Enum.TryParse<PostgresTypeFamily>(recipe.Member, out var expectedFamily) || family != (int)expectedFamily) return null;
+        // The generated call still evaluates the original receiver and freezes through its own descriptor.
+        // The host only needs the SQL identity and never invokes an application's snapshot delegate.
+        methods.Add(factory);
+        proof = methods.ToImmutable();
+        return recipe;
+    }
+
+    internal static ScalarValueType? EnumProjection(IOperation field, ITypeSymbol row, KnownMethodMatcher matcher,
+        Microsoft.CodeAnalysis.Compilation compilation) =>
+        row.TypeKind == TypeKind.Enum && field is IInvocationOperation call &&
+        matcher.Match(call.TargetMethod).Binding is { ReceiverRole: ReceiverRole.Descriptor, ResultRuleId: "declaration.descriptor" } &&
+        call.Type is INamedTypeSymbol { TypeArguments: [var projected] } && SymbolEqualityComparer.Default.Equals(projected, row) &&
+        Resolve(call.Instance, matcher, compilation, out _) is { EnumName: not null } declaration ? declaration.ValueType : null;
+
+    private static PostgresDeclarationRecipe? DeclaredDomain(IInvocationOperation call, KnownMethodMatcher matcher,
+        MethodBinding factory, out ImmutableArray<MethodBinding> proof)
+    {
+        proof = [];
+        var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+        if (args is not [{ Value: IInvocationOperation domain }, { Value.ConstantValue: { HasValue: true, Value: "domain.base" } }] ||
+            matcher.Match(domain.TargetMethod).Binding is not { OperationId: "metadata.dsl.domain" } declaration) return null;
+        var fields = domain.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+        if (fields is not [var identifier, var store] ||
+            NameInspectionLiteral.TryReadName(identifier.Value, matcher, out var names, out _) is not { Segments.Length: 2 } name) return null;
+        var bindings = names.ToBuilder();
+        var scalar = ScalarValueType.Find(call.TargetMethod.TypeArguments[0]);
+        if (scalar is null || TypeInspectionLiteral.Descriptor(store.Value, matcher, bindings, out _) is not { } descriptor) return null;
+        var expected = descriptor.Nullability == SqlNullability.Nullable ? scalar.InferredDescriptor : scalar.Descriptor;
+        if (descriptor != expected with { Facets = descriptor.Facets }) return null;
+        bindings.Add(declaration);
+        bindings.Add(factory);
+        proof = bindings.ToImmutable();
+        return PostgresDeclarationRecipe.Domain(name, scalar with { Descriptor = descriptor });
+    }
+}

@@ -184,6 +184,11 @@ internal static class FluentRenderCases
         foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
             var profile = RenderProfiles.For(family);
+            foreach (var (value, token) in new[] { (1.0000000000000002, "1.0000000000000002E0"), (1d, "1E0"), (-0d, "-0E0"), (1e20, "1E+20") })
+            {
+                var rendered = SqlRenderer.Render(Sql.Select(Sql.Literal(value).As("n")), profile);
+                Require(rendered.Sql == $"SELECT {token} AS `n`", rendered.Sql);
+            }
             var param = Sql.Param("n", SqlTypes.NullableInt32);
             var n = Sql.Value(param);
             var order = SqlRenderer.Render(Sql.Select(n.As("n")).OrderBy(n.Desc().NullsFirst()), profile);

@@ -26,7 +26,13 @@ def verify(client, family, directory, env=None):
             selected = "CREATE TEMPORARY TABLE korda_document_path_type AS " + selected + " AS extracted"
         values = """SET @e='{"empty":true}', @r='["error"]'; """
         if fallbacks is not None:
-            missing, invalid = ("NULL" if v is None else str(v) for v in fallbacks)
+            def sql_value(value):
+                if value is None:
+                    return "NULL"
+                if isinstance(value, str):
+                    return "CONVERT(0x" + value.encode().hex() + " USING utf8mb4)"
+                return str(value)
+            missing, invalid = map(sql_value, fallbacks)
             values = f"SET @e={missing}, @r={invalid}; "
         arguments = "@e,@r,@doc" if fallbacks is not None or case == "scalar-default" else "@doc"
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
@@ -201,6 +207,48 @@ def verify(client, family, directory, env=None):
             assert result.returncode == 0, result.stderr
             wire, nullable = result.stdout.rstrip("\n").split("\t")[1:3]
             assert wire.split("(")[0].split()[0] == "bigint" and wire.endswith("unsigned") == target.startswith("u") and nullable == "YES", (target, wire, nullable)
+
+    if not mysql:
+        samples = {
+            "date": ("date", "2001-02-03", "2004-05-06", {
+                "2024-02-29": "2024-02-29", "240229": "2024-02-29", "2024/2/29": "2024-02-29",
+                "2024-02-29T12:03:04": "2024-02-29", "9999-12-31": "9999-12-31",
+                "2023-02-29": None, "2024-02-29junk": None, "2024-02-29 70:01:01": None,
+                "0000-01-01": None, "0999-12-31": None, "2024-00-15": None, "20240229236001": None, 20240229: None}),
+            "time6": ("time(6)", "01:02:03.444555", "20:15:30.111222", {
+                "00:00:00.000001": "00:00:00.000001", "070809": "07:08:09.000000",
+                "7:08": "07:08:00.000000", "23:59:59.999999": "23:59:59.999999",
+                "2024-02-29T07:08:09": "07:08:09.000000", "07:08:09.1234568": "07:08:09.123456",
+                "-00:00:00.000001": None, "24:00:00": None, "07:60:00": None, "07:01:61": None,
+                "2023-02-29T07:08:09": None, "2024-02-29TT07:08:09": None, "9900": None, "139": "00:01:39.000000",
+                "07:08:09junk": None, 70809: None}),
+            "datetime6": ("datetime(6)", "2001-02-03 01:02:03.444555", "2004-05-06 20:15:30.111222", {
+                "1000-01-01": "1000-01-01 00:00:00.000000", "20240229123456": "2024-02-29 12:34:56.000000",
+                "2024-02-29T07:08:09.123456": "2024-02-29 07:08:09.123456",
+                "9999-12-31 23:59:59.499999": "9999-12-31 23:59:59.499999",
+                "9999-12-31 23:59:59.500000": None, "2024-02-29 00:00:00+02:00": None,
+                "2024-02-29 00:00:00Z": None, "2024-02-29 12:13:14tail": None, "2023-02-29": None,
+                "2024-02-29TT07:08:09": None, "20240229235561": None})
+        }
+        for name, (wire, missing, invalid, vectors) in samples.items():
+            fixed = "temporal-default-" + name
+            for document, expected in [(None, "NULL"), ({}, missing), ({"n": None}, "NULL"), ({"n": False}, invalid),
+                    ({"n": []}, invalid), ({"n": {}}, invalid),
+                    *(({"n": token}, value or invalid) for token, value in vectors.items())]:
+                result = execute(fixed, document)
+                assert result.returncode == 0 and result.stdout.strip() == expected, (name, document, result.stdout, result.stderr)
+            for document, expected in [({}, missing), ({"n": "junk"}, invalid), ({"n": None}, "NULL")]:
+                result = execute("temporal-bound-" + name, document, fallbacks=(missing, invalid))
+                assert result.returncode == 0 and result.stdout.strip() == expected, (name, document, result.stdout, result.stderr)
+            for document in ({}, {"n": "junk"}):
+                result = execute("temporal-error-" + name, document)
+                assert result.returncode != 0 and "1242 (21000)" in result.stderr, (name, document, result.stderr)
+            null_policy = execute("temporal-null-" + name, {"n": "junk"})
+            assert null_policy.returncode == 0 and null_policy.stdout.strip() == "NULL", (name, null_policy.stderr)
+            info = execute(fixed, {}, metadata=True)
+            assert info.returncode == 0 and info.stdout.rstrip("\n").split("\t")[1:3] == [wire, "YES"], (name, info.stdout, info.stderr)
+            outer = execute(fixed, {"n": "junk"}, correlated=True)
+            assert outer.returncode == 0 and outer.stdout.strip() == invalid, (name, outer.stderr)
 
     errors = [("query-error", {}, "3665" if mysql else "4176"), ("scalar-error", {"n":{}}, "3666" if mysql else "4178")]
     if not mysql:

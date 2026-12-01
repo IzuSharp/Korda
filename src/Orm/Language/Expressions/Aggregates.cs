@@ -157,7 +157,7 @@ public static partial class Sql
         return new(result, SqlSemanticBuilder.Function(kind, [payload.Node], result.Descriptor, conversion, false), payload.Captured);
     }
 
-    private static Field<TResult> OrderedAggregate<T, TResult>(Field<T> value, SqlType<TResult> result, FunctionId kind)
+    internal static Field<TResult> OrderedAggregate<T, TResult>(Field<T> value, SqlType<TResult> result, FunctionId kind)
     {
         SqlSemanticBuilder.RequireOrderable(value.TypeDescriptor);
         return Aggregate(value, result, kind, SqlSemanticBuilder.EffectiveConversion(value.Node), false);

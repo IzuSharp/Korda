@@ -18,7 +18,7 @@ internal static partial class ExplicitScalarEmitter
     internal static SiteReplacement Write(CSharpCompilation compilation, CompiledSitePlan plan, ExplicitScalarBinding binding)
     {
         bool setting = binding.Setting.HasValue;
-        bool combined = binding.Window?.Raw is not null;
+        bool combined = binding.Combined;
         if (plan.Site.Root.Syntax is not InvocationExpressionSyntax original || !compilation.ContainsSyntaxTree(original.SyntaxTree) ||
             original.ContainsDirectives || plan.Site.Policy == SqlPrecompilePolicy.Off ||
             plan.Site.SiteId.Length != 64 || plan.Site.SiteId.Any(c => !char.IsAsciiHexDigitLower(c)) ||
@@ -27,7 +27,7 @@ internal static partial class ExplicitScalarEmitter
             plan.ExplicitInputs.Length != (binding.Window?.Parameters.Length ?? 1) ||
             plan.BindingBoundaries is not [{ OwnershipProof: OwnershipProof.SingleUseRegion } boundary] ||
             boundary.Kind != (combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind) ||
-            boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != (combined ? 1 : 0) ||
+            boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != (binding.Window?.Raw is null ? 0 : 1) ||
             plan.CaptureReplayPlan?.MethodIdentity != plan.Site.TerminalSymbolId || plan.ProfileCandidates.IsEmpty ||
             !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal))
             throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");
@@ -108,7 +108,8 @@ internal static partial class ExplicitScalarEmitter
                 profile.Profile != template.Profile || template.ListParameters.Length != 0 || template.Parameters.IsEmpty)
                 throw RewriteVerifier.Invalid("Invalid explicit scalar profile or layout.");
             fields.AppendLine($"    private static readonly {Orm}SqlProfile Profile{i} = {StaticTemplateEmitter.Profile(template.Profile, providerOwned: false)};");
-            string construction = setting ? StaticTemplateEmitter.Command(template, "Profile" + i) : StaticTemplateEmitter.Flat(template, "Profile" + i, row, row);
+            string construction = setting ? StaticTemplateEmitter.Command(template, "Profile" + i) : StaticTemplateEmitter.Flat(template, "Profile" + i, row, row,
+                binding.Declaration is { EnumName: not null } declared ? declared : null);
             fields.AppendLine($"    private static readonly {templateType} Template{i} = {construction};");
             fields.AppendLine($"    private static readonly {planType} Plan{i} = new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs));
@@ -128,7 +129,7 @@ internal static partial class ExplicitScalarEmitter
         if (binding.Declaration is { } declaration)
         {
             if (binding.Receiver is null || binding.Handles.Length != 1) throw RewriteVerifier.Invalid("Invalid declared parameter receiver.");
-            replay = Orm + "AdvancedTypeCatalog." + declaration.Member + ".Value(query)";
+            replay = StaticTemplateEmitter.DeclarationReference(declaration) + ".Value(query)";
             receiverParameter = Orm + "PostgresTypeDeclaration<" + row + "> declaration, ";
         }
         string replayQuery = $"{Orm}Sql.Select({replay})";

@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -22,13 +23,24 @@ internal sealed partial class StructuralSqlOperand
         Field<double?> f => Select(f, second),
         Field<decimal> f => Select(f, second),
         Field<decimal?> f => Select(f, second),
+        Field<DateOnly> f => Select(f, second),
+        Field<DateOnly?> f => Select(f, second),
+        Field<TimeOnly?> f => Select(f, second),
+        Field<DateTime> f => Select(f, second),
+        Field<DateTime?> f => Select(f, second),
+        Field<DateTimeOffset?> f => Select(f, second),
+        Field<SqlOffsetTime> f => Select(f, second),
+        Field<SqlOffsetTime?> f => Select(f, second),
         Field<SqlXml> f => Select(f, second),
         Field<JsonText> f => Select(f, second),
         Field<JsonText?> f => Select(f, second),
         Field<JsonbText> f => Select(f, second),
         Field<JsonbText?> f => Select(f, second),
         Field<long> f => Select(f, second),
+        Field<System.Numerics.BigInteger> f => Select(f, second),
+        Field<System.Numerics.BigInteger?> f => Select(f, second),
         Field<bool> f => Select(f, second),
+        Field<bool?> f => Select(f, second),
         Field<string> f => Select(f, second),
         _ => null
     };
@@ -47,20 +59,44 @@ internal sealed partial class StructuralSqlOperand
     private IField? ReadField(IInvocationOperation call)
     {
         var method = call.TargetMethod;
+        if (windowHandles is not null && method.ContainingType.Name == nameof(NumericFields) &&
+            matcher.Match(method).Binding is { ResultRuleId: "arithmetic.parameter", ReplayRecipeId: { } recipe } bindingRow &&
+            recipe == bindingRow.SemanticRecipeId && recipe == $"Korda.Orm.NumericFields.{method.Name}" &&
+            ArithmeticRecipe.Kind(bindingRow) is { } kind && method.ReturnType is INamedTypeSymbol { TypeArguments: [var carrier] } &&
+            ScalarValueType.Find(carrier) is { } output)
+        {
+            var operands = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+            if (operands.Length != 2 || Read(operands[0].Value, operands[0].Parameter!.Type) is not IField left ||
+                Read(operands[1].Value, operands[1].Parameter!.Type) is not IField right)
+                throw new Unproved(call, "ORMPC004", "Declared arithmetic requires two known typed operands.");
+            var leftOperand = SqlFieldOperand.From(left);
+            var rightOperand = SqlFieldOperand.From(right);
+            var node = SqlSemanticBuilder.PromotedArithmetic(kind, leftOperand.Node, leftOperand.Type, rightOperand.Node, rightOperand.Type, output.Descriptor);
+            recipes.Add(recipe);
+            IncludesStructuralQuery = true;
+            return StructuralArrayModel.RecoverField(new SqlFieldOperand(node,
+                ParameterValues.MergeCaptured(leftOperand.Captured, rightOperand.Captured), output.Descriptor), output.Descriptor, call);
+        }
         if (method.ContainingType.Name == nameof(Table) && method.ContainingAssembly.Name == "Korda.Orm.Contracts" &&
             method.OriginalDefinition.GetDocumentationCommentId() ==
                 "M:Korda.Orm.Table.Column``1(System.String,Korda.Orm.SqlType{``0})" &&
             call.Instance is { } receiver && Read(receiver, receiver.Type!) is Table table)
         {
             var arguments = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+            if (arguments[0].Value.ConstantValue is { HasValue: true, Value: string memberName } &&
+                TryReadCompositeColumnType(arguments[1].Value, out var composite))
+                return composite!.Column(table, memberName);
             if (arguments[0].Value.ConstantValue is not { HasValue: true, Value: string column } ||
                 Read(arguments[1].Value, arguments[1].Parameter!.Type) is not SqlTypeDescriptor descriptor)
                 throw new Unproved(call, "ORMPC004", "A DDL column requires a closed name and type.");
             return descriptor.Id.Value switch
             {
                 "int16" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int16)),
+                "int16" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt16)),
                 "int32" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int32)),
+                "int32" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt32)),
                 "int64" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int64)),
+                "int64" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt64)),
                 "text" => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Text)),
                 _ => throw new Unproved(call, "ORMPC004", "The physical column has no closed DDL field recipe.")
             };

@@ -15,35 +15,43 @@ internal static partial class NameInspectionLiteral
         catch (UnprovenOperand) { return null; }
     }
 
-    private static object? RetainedLocal(ILocalReferenceOperation local, KnownMethodMatcher matcher,
-        ImmutableArray<MethodBinding>.Builder bindings, bool physicalDefinitionOnly = false)
+    internal static IOperation? UnchangedLocalInitializer(ILocalReferenceOperation local)
     {
         if (local.SemanticModel is not { } model || local.Local.RefKind != RefKind.None ||
             local.Local.DeclaringSyntaxReferences is not [var reference] || reference.SyntaxTree != local.Syntax.SyntaxTree ||
             reference.GetSyntax() is not VariableDeclaratorSyntax { Initializer: { } initializer, Parent.Parent.Parent: BlockSyntax block } ||
-            initializer.Span.End > local.Syntax.SpanStart || !block.Span.Contains(local.Syntax.Span)) throw new UnprovenOperand();
+            initializer.Span.End > local.Syntax.SpanStart || !block.Span.Contains(local.Syntax.Span)) return null;
         foreach (var name in block.DescendantNodes().OfType<IdentifierNameSyntax>())
         {
             if (name.Identifier.ValueText != local.Local.Name || !SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(name).Symbol, local.Local))
                 continue;
             if (name.Ancestors().TakeWhile(n => n != block).Any(n => n is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax) ||
-                model.GetOperation(name) is not ILocalReferenceOperation use) throw new UnprovenOperand();
+                model.GetOperation(name) is not ILocalReferenceOperation use) return null;
             IOperation read = use;
             while (read.Parent is IConversionOperation { IsImplicit: true, OperatorMethod: null, Conversion.IsReference: true } conversion) read = conversion;
             if (read.Parent is IArgumentOperation { Parameter.RefKind: RefKind.None } ||
                 read.Parent is IInvocationOperation { Instance: { } receiver } && receiver == read ||
                 read.Parent is IPropertyReferenceOperation { Instance: { } owner } && owner == read ||
                 read.Parent is IArrayInitializerOperation or ICollectionExpressionOperation) continue;
-            throw new UnprovenOperand();
+            return null;
         }
-        var value = model.GetOperation(initializer.Value) ?? throw new UnprovenOperand();
+        return model.GetOperation(initializer.Value);
+    }
+
+    private static object? RetainedLocal(ILocalReferenceOperation local, KnownMethodMatcher matcher,
+        ImmutableArray<MethodBinding>.Builder bindings, bool physicalDefinitionOnly = false)
+    {
+        var value = UnchangedLocalInitializer(local) ?? throw new UnprovenOperand();
+        var model = local.SemanticModel!;
+        var reference = local.Local.DeclaringSyntaxReferences[0];
         if (value is IInvocationOperation factory && factory.TargetMethod is { Name: nameof(Table.Define), IsStatic: true, ContainingAssembly.Name: "Korda.Orm.Contracts" } &&
             SymbolEqualityComparer.Default.Equals(factory.TargetMethod.ContainingType, model.Compilation.GetTypeByMetadataName("Korda.Orm.Table")) &&
-            factory.Arguments is [var argument] && Name(argument.Value, matcher, bindings) is { } identifier)
+            factory.Arguments.Length is 1 or 2 && Name(factory.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value, matcher, bindings) is { } identifier)
         {
             // This local initializer stays in the caller. Its declaration position identifies the same
             // relation on every host-side read without allocating or predicting an application ID.
-            return new Table(new RelationId(-1L - reference.Span.Start), identifier, null, []);
+            var keys = factory.Arguments.Length == 1 ? [] : ReadDeclaredKeys(factory.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value, model.Compilation);
+            return new Table(new RelationId(-1L - reference.Span.Start), identifier, null, keys);
         }
         if (physicalDefinitionOnly) throw new UnprovenOperand();
         if (value.Type is INamedTypeSymbol { Name: "Field" }) return ClosedField(value, matcher, bindings);

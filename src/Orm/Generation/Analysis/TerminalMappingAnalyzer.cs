@@ -15,6 +15,10 @@ internal static class TerminalMappingAnalyzer
             return new(null, null, Diagnostic.Create(OrmGeneratorDiagnostics.RuntimeType, location,
                 "Use DynamicRecord for dynamic columns or specify a statically known result DTO."));
         if (!PortableTypeIdentity.Closed(type)) return null;
+        // Execution supplies ScalarCompiledMapping<T> for enums and nullable enums. The
+        // provider still validates the named SQL type and selects its registered codec.
+        if (type.TypeKind == TypeKind.Enum || type is INamedTypeSymbol nullable &&
+            nullable.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T && nullable.TypeArguments[0].TypeKind == TypeKind.Enum) return null;
         if (type is INamedTypeSymbol row)
             return ResultUsageDiscovery.IsScalar(row) ? null : ResultUsageDiscovery.Demand(row, compilation, location, true);
         if (type is IArrayTypeSymbol { IsSZArray: true, ElementType.SpecialType: SpecialType.System_Byte })

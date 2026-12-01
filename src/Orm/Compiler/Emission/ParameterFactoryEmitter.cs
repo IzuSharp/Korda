@@ -34,7 +34,8 @@ internal static class ParameterFactoryEmitter
                 occurrence.Slot.Value != token.LogicalSlot + 1L || token.ResultTokenOrdinal != resultOrdinal || token.ElementIndex != -1 || occurrence.ElementIndex != -1)
                 throw RewriteVerifier.Invalid("The physical parameter does not identify the typed capture.");
             string keyword = token.SourceKind == TokenSourceKind.CaptureSlot
-                ? ScalarValueType.CaptureKeyword(captures[token.SourceId]) : ScalarValueType.Of(occurrence.Type).Keyword;
+                ? ScalarValueType.CaptureKeyword(captures[token.SourceId]) : ScalarValueType.IsNamedEnum(explicitInputs[token.SourceId].ValueType, occurrence.Type)
+                    ? explicitInputs[token.SourceId].ValueType.ToDisplayString(Microsoft.CodeAnalysis.SymbolDisplayFormat.FullyQualifiedFormat) : ScalarValueType.Of(occurrence.Type).Keyword;
             int i = occurrence.Ordinal;
             string parameter = $"Template{index}.Parameters[{i}]";
             fields.AppendLine($"        private readonly {exec}PreparedParameterWriter<{keyword}> Writer{i} = services.PrepareWriter(global::Korda.Orm.SqlTypes.Define<{keyword}>({parameter}.Type));");

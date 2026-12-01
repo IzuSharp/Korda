@@ -159,11 +159,23 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                                        ("Hstore", "hstore", "public"), ("Inet", "inet", "pg_catalog"),
                                        ("Int4Range", "range", "pg_catalog"), ("Int8Range", "range", "pg_catalog"), ("Ltree", "ltree", "public"))
     ]
+    declared_receivers.append({"ReceiverKind": "Domain", "OperationId": "pg-type.domain", "AvailabilityId": "registered.domain.base"})
+    declared_receivers.append({"ReceiverKind": "Enum", "OperationId": "pg-type.enum", "AvailabilityId": "registered.enum.labels"})
     partial = {}
     builder = "Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table}"
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"
     rename_ids = {f"M:Korda.Orm.DdlOperations.To({builder},{value})" for value in ("Korda.Orm.SqlName", "System.String")}
     for key, row in registered.items():
+        if row["ResultRuleId"] == "document.table" and len(operations.get(key, set())) == 2:
+            ids = sorted(operations[key])
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": "default" if op == "nested." + kind else op}
+                    for kind, op in zip(("json-table", "xml-table"), ids)]
+            if (row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row.get("ReceiverOperations") != arms or not ids[0].startswith("nested.json-table") or
+                    ids[1] != ids[0].replace("nested.json-table", "nested.xml-table") or
+                    any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
+                raise ValueError(f"ORMPC026 invalid document table column routes {row['DocumentationId']}")
+            continue
         if row["DeclaringType"] == "Korda.Orm.Sql" and row["MethodName"] in {"WithoutWrapper", "WithConditionalWrapper", "WithUnconditionalWrapper"}:
             arms = [{"ReceiverKind": kind, "OperationId": f"document.{kind}-query", "AvailabilityId": f"document.{kind}-query"}
                     for kind in ("json", "jsonb")]
@@ -177,6 +189,26 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                 any((row["OperationId"], row["AvailabilityId"]) not in cells for cells in profile_cells.values())):
             raise ValueError(f"ORMPC026 unavailable SQL/XML or aggregate binding for {row['DocumentationId']}")
         shared = (row["DeclaringType"], row["MethodName"])
+        if shared == ("Korda.Orm.SqlSequence`1", "WithOptions"):
+            routes = [("ddl", "public.d06.sequence.options", "public.d06.sequence.options"),
+                      ("metadata", "metadata.sequence.replace-options", "metadata.sequence.replace-options"),
+                      ("sequence", "sequence.declaration", "default")]
+            expected = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": cell} for kind, op, cell in routes]
+            if (row.get("ReceiverOperations") != expected or row["ReceiverRole"] != "Descriptor" or row["ResultRuleId"] != "sequence.closed-options" or
+                    row["OperationId"] is not None or row["AvailabilityId"] is not None or operations.get(key) != {op for _, op, _ in routes} or
+                    any((op, cell) not in cells for cells in profile_cells.values() for _, op, cell in routes)):
+                raise ValueError("ORMPC026 invalid declared sequence option routes")
+            continue
+        if shared == ("Korda.Orm.SqlCompositePath", "get_Qualifier"):
+            routes = [("path-field", "model.n04.udtpathfield.read-getqualifier"),
+                      ("table-field", "model.n04.udtpathtablefield.read-getqualifier")]
+            expected = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
+            if (row.get("ReceiverOperations") != expected or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Descriptor" or row["ResultRuleId"] != "composite.closed-path" or
+                    operations.get(key) != {op for _, op in routes} or
+                    any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError("ORMPC026 invalid composite qualifier routing")
+            continue
         if shared in {("Korda.Orm.SqlData", "get_Data"), ("Korda.Orm.AggregateModifierOperations", "OrderBy")}:
             data = shared[1] == "get_Data"
             routes = ([("serialized", "value.serialized-data"), ("xml", "document.xml-lexical")] if data else [
@@ -261,6 +293,16 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     row.get("ReceiverOperations") != arms or operations.get(key) != {op for _, op in routes} or
                     any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
                 raise ValueError(f"ORMPC026 invalid control statement name receivers {row['DocumentationId']}")
+            continue
+        if (row["DeclaringType"] == "Korda.Orm.DdlModel" and row["GenericArity"] == 1 and
+                row["MethodName"] in {verb + member for verb in ("Get", "With") for member in
+                                      ("IfExists", "IfNotExists", "Database", "Schema", "Domain", "Index", "View", "Materialized")}):
+            model_ops = sorted(operations.get(key, ()))
+            arms = [{"ReceiverKind": op.split(".")[2], "OperationId": op, "AvailabilityId": op} for op in model_ops]
+            if (not model_ops or any(not op.startswith("model.d") for op in model_ops) or
+                    row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "DdlBuilder" or any((op, op) not in cells for cells in profile_cells.values() for op in model_ops)):
+                raise ValueError(f"ORMPC026 incorrect DDL model receiver table {row['DocumentationId']}")
             continue
         set_column = row["DocumentationId"] == set_id
         rename = row["DocumentationId"] in rename_ids

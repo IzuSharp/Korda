@@ -42,6 +42,9 @@ internal static class TemporalExtractWriter
         }
         else if (!pg && node.ResultType.Id.Value is "int16" or "int32" or "uint64")
         {
+            // The two MariaDB CASE arms unify as DECIMAL even though both successful values are UNSIGNED.
+            bool declareUnsigned = family == DatabaseFamily.MariaDb && node.ResultType.Id.Value == "uint64";
+            if (declareUnsigned) writer.Write("CAST(");
             string bounds = node.ResultType.Id.Value switch
             {
                 "int16" => "-32768 AND 32767", "int32" => "-2147483648 AND 2147483647", _ => "0 AND 18446744073709551615"
@@ -50,6 +53,7 @@ internal static class TemporalExtractWriter
             writer.Write(" ELSE (SELECT invalid_n FROM (SELECT CAST(NULL AS " + sqlType + ") AS invalid_n UNION ALL SELECT NULL) bad) END ");
             writer.Write("FROM (SELECT " + rounded + " AS n FROM (SELECT "); writer.Visit(value, 0);
             writer.Write(" AS v) exv LIMIT 1) exn)");
+            if (declareUnsigned) writer.Write(" AS UNSIGNED)");
         }
         else
         {

@@ -2,6 +2,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using Microsoft.CodeAnalysis.Operations;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
@@ -41,7 +42,10 @@ internal static class StructuralInputEmitter
             {
                 declarations.Add(declaredType + " declaration");
                 callArguments.Add("declaration: " + source);
-                if (input.Method.ResultRuleId == "array.captured") names[ordinal] = state + ".Declaration";
+                if (input.Method.ResultRuleId == "comparison.captured-array")
+                    names[ordinal] = $"{Orm}Sql.ArrayType({state}.Declaration)";
+                else if (input.Method.ResultRuleId is "array.captured" or "comparison.captured")
+                    names[ordinal] = state + ".Declaration";
             }
             else if (StructuralInputQuery.IsRaw(input.Method.ParameterRoles[ordinal].Role))
             {
@@ -54,6 +58,14 @@ internal static class StructuralInputEmitter
                 }
                 string name = "raw" + ordinal;
                 declarations.Add(argument.Parameter.Type.ToDisplayString(TypeName) + " " + name);
+                if (input.Method.ResultRuleId == "comparison.captured-array" && argument.ArgumentKind == ArgumentKind.ParamArray)
+                {
+                    // The original params call creates one typed array before its SQL body reads it.
+                    // Preserve each source argument, including its enclosing checked conversion.
+                    var array = (IArrayTypeSymbol)argument.Parameter.Type;
+                    var elements = original.ArgumentList.Arguments.Skip(1).Select(a => a.Expression.ToString());
+                    source = $"new {array.ElementType.ToDisplayString(TypeName)}[] {{ {string.Join(", ", elements)} }}";
+                }
                 callArguments.Add(name + ": " + source);
                 string Field(StructuralInputSlot slot) => $"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.C{slot.Ordinal})";
                 if (sequence)
@@ -65,9 +77,20 @@ internal static class StructuralInputEmitter
                     names[ordinal] = slot.ElementIndex is null ? Field(slot) : $"{Orm}Sql.Array({Orm}Sql.ArrayType({Orm}SqlTypes.Int32), {Field(slot)})";
                 else throw RewriteVerifier.Invalid("The scalar array input has an unexpected number of snapshots.");
             }
+            else if (input.Method.ResultRuleId == "comparison.captured")
+            {
+                string type = argument.Parameter!.Type.ToDisplayString(TypeName);
+                string local = "argument" + ordinal;
+                string member = "A" + ordinal;
+                declarations.Add(type + " " + local);
+                callArguments.Add(local + ": " + source);
+                fields.Add($"internal readonly {type} {member};");
+                assignments.Add(member + " = " + local + ";");
+                names[ordinal] = state + "." + member;
+            }
             else names[ordinal] = source;
         }
-        if (declaredType is not null && input.Method.ResultRuleId == "array.captured")
+        if (declaredType is not null && input.Method.ResultRuleId is "array.captured" or "comparison.captured" or "comparison.captured-array")
         {
             fields.Add($"internal readonly {declaredType} Declaration;");
             assignments.Add("Declaration = declaration;");
@@ -76,11 +99,14 @@ internal static class StructuralInputEmitter
             assignments.Add($"using var elements = raw{sequenceInput.Parameter!.Ordinal}.GetEnumerator();");
         foreach (var slot in input.Slots)
         {
-            string sqlType = slot.TypeSource switch
+            string? sqlType = slot.TypeSource switch
             {
+                StructuralInputType.Temporal => null,
                 StructuralInputType.ArrayType => "declaration.Type",
                 StructuralInputType.ElementType => "declaration.Element",
                 StructuralInputType.DeclaredType => "declaration",
+                StructuralInputType.QuantifiedArray => Orm + "Sql.ArrayType(declaration).Type",
+                StructuralInputType.FieldType => "declaration.Type",
                 StructuralInputType.Int32 => Orm + "SqlTypes.Int32",
                 StructuralInputType.Text => Orm + "SqlTypes.Text",
                 StructuralInputType.Xml => Orm + "SqlXml.Type",
@@ -94,7 +120,9 @@ internal static class StructuralInputEmitter
             string carrier = ScalarValueType.CaptureKeyword(capture);
             fields.Add($"internal readonly {Orm}CapturedParameter<{carrier}> C{slot.Ordinal};");
             string raw = "raw" + slot.Argument.Parameter!.Ordinal;
-            if (slot.ElementIndex is not null)
+            if (slot.TypeSource == StructuralInputType.QuantifiedArray)
+                raw = $"{carrier}.Create(declaration, {raw})";
+            else if (slot.ElementIndex is not null)
             {
                 if (slot.Argument.Parameter.Type is IArrayTypeSymbol) raw += "![" + slot.ElementIndex + "]";
                 else
@@ -105,7 +133,10 @@ internal static class StructuralInputEmitter
             }
             else if (slot.TypeSource == StructuralInputType.Text && slot.Argument.Parameter.IsOptional)
                 raw += "!"; // The fixed marker branch proves a non-null string constant.
-            assignments.Add($"C{slot.Ordinal} = {Orm}ParameterCapture.Capture({sqlType}, {raw});");
+            string frozen = slot.TypeSource == StructuralInputType.Temporal
+                ? TemporalSnapshot(input.Call.TargetMethod.Name, raw)
+                : $"{Orm}ParameterCapture.Capture({sqlType}, {raw})";
+            assignments.Add($"C{slot.Ordinal} = {frozen};");
         }
 
         // The field overload may name its predicate or mapper differently. Rebuild its
@@ -116,6 +147,15 @@ internal static class StructuralInputEmitter
             replayArguments.Add(SyntaxFactory.Argument(SyntaxFactory.ParseExpression(names[key])));
         }
         var target = original.Expression;
+        if (input.Method.ResultRuleId == "temporal.captured" && input.Call.TargetMethod.Name is
+            (nameof(Sql.Date) or nameof(Sql.LocalDate) or nameof(Sql.Time) or nameof(Sql.LocalTime) or
+             nameof(Sql.Timestamp) or nameof(Sql.LocalDateTime) or nameof(Sql.Instant) or nameof(Sql.OffsetDateTime)))
+        {
+            var name = SyntaxFactory.IdentifierName(input.Call.TargetMethod.Name + "Nullable");
+            target = target is MemberAccessExpressionSyntax member ? member.WithName(name) : name.WithTriviaFrom(target);
+        }
+        if (input.Method.ResultRuleId == "comparison.captured-array")
+            target = SyntaxFactory.ParseExpression(Orm + "Sql." + input.Call.TargetMethod.Name);
         if (input.Method.ResultRuleId == "xml.captured-value")
         {
             if (input.Call.TargetMethod.ContainingType.Name == nameof(XmlQueryPassingStep))
@@ -126,15 +166,52 @@ internal static class StructuralInputEmitter
                 target = member.WithName(SyntaxFactory.IdentifierName(nameof(XmlExistsPassingStep.PassingByRef)));
         }
         var replayCall = original.WithExpression(target).WithArgumentList(SyntaxFactory.ArgumentList(SyntaxFactory.SeparatedList(replayArguments)));
+        if (input.Method.ResultRuleId == "comparison.captured" && input.Call.TargetMethod.IsExtensionMethod)
+        {
+            string name = original.Expression switch
+            {
+                MemberAccessExpressionSyntax member => member.Name.ToString(),
+                SimpleNameSyntax simple => simple.ToString(),
+                _ => throw RewriteVerifier.Invalid("The original extension method cannot be named for field replay.")
+            };
+            string containing = input.Call.TargetMethod.ContainingType.ToDisplayString(TypeName);
+            replayCall = replayCall.WithExpression(SyntaxFactory.ParseExpression(containing + "." + name));
+        }
         var body = query.ReplaceNode(original, replayCall);
         string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
         declarations.Add(callback + " replay");
         callArguments.Add($"replay: static {state} => {body}");
         fields.Add($"private readonly {callback} replay;");
         assignments.Add("this.replay = replay;");
-        fields.Add($"internal {Orm}Query<{row}> Replay() => replay(this);");
+        if (input.RelationCount != 0)
+        {
+            const string capture = "global::Korda.Orm.Execution.CompiledRelationCapture";
+            fields.Add($"private readonly {capture} ids;");
+            assignments.Add($"ids = new {capture}({input.RelationCount});");
+            fields.Add($"internal {Orm}Query<{row}> Replay() => ids.Replay(this, replay);");
+        }
+        else fields.Add($"internal {Orm}Query<{row}> Replay() => replay(this);");
         string helpers = "internal readonly struct Args {\n" + string.Join("\n", fields) + "\ninternal Args(" +
             string.Join(", ", declarations) + ") {\n" + string.Join("\n", assignments) + "\n}\n}";
         return ([new(query.Span, $"new {owner}.Args({string.Join(", ", callArguments)})")], helpers, "field.Replay()");
     }
+    private static string TemporalSnapshot(string method, string value)
+    {
+        string freeze = method switch
+        {
+            nameof(Sql.Date) or nameof(Sql.LocalDate) => $"Date({value})",
+            nameof(Sql.Time) => $"Time({value}, legacy: true)",
+            nameof(Sql.LocalTime) => $"Time({value}, legacy: false)",
+            nameof(Sql.Timestamp) => $"Timestamp({value}, legacy: true)",
+            nameof(Sql.LocalDateTime) => $"Timestamp({value}, legacy: false)",
+            nameof(Sql.Instant) => $"Zoned({value}, instant: true)",
+            nameof(Sql.OffsetDateTime) => $"Zoned({value}, instant: false)",
+            nameof(Sql.OffsetTime) => $"OffsetTime({value})",
+            nameof(Sql.OffsetTimeNullable) => $"NullableOffsetTime({value})",
+            nameof(Sql.CurrentTimestamp) or nameof(Sql.CurrentLocalDateTime) => $"Precision({value})",
+            _ => throw RewriteVerifier.Invalid("Unknown temporal capture operation.")
+        };
+        return Orm + "Compilation.CompiledTemporalValues." + freeze;
+    }
+
 }

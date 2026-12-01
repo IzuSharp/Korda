@@ -9,7 +9,7 @@ internal sealed partial class StructuralSqlOperand
 {
     internal ImmutableDictionary<TextSpan, string>.Builder ReceiverOperations { get; } = ImmutableDictionary.CreateBuilder<TextSpan, string>();
 
-    private void RecordReceiverOperation(MethodBinding binding, IOperation call, string receiverKind)
+    internal void RecordReceiverOperation(MethodBinding binding, IOperation call, string receiverKind)
     {
         var selected = binding.ReceiverOperations.SingleOrDefault(route => route.ReceiverKind == receiverKind)
             ?? throw new Unproved(call, "ORMPC004", "No registered SQL operation matches the actual model receiver.");

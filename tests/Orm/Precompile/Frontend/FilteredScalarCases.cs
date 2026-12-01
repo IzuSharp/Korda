@@ -45,8 +45,10 @@ internal static class FilteredScalarCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 16 || sites[14].Diagnostic?.Code != "ORMPC003" || sites[15].Diagnostic?.Code != "ORMPC002")
-            throw new InvalidOperationException("A supplied predicate or Param<T> overload lost its distinct ownership or binding diagnostic.");
+        if (sites.Length != 16 || sites[14].Diagnostic?.Code != "ORMPC003" ||
+            sites[15].Diagnostic?.Code != "ORMPC012" || sites[15].Plan is not null)
+            throw new InvalidOperationException("An escaped predicate or an external parameter without an explicit binding boundary changed classification: " +
+                string.Join(", ", sites.Skip(14).Select(site => site.Diagnostic?.Code)));
         for (int i = 0; i < 14; i++)
         {
             var plan = sites[i].Plan ?? throw new InvalidOperationException(sites[i].Diagnostic?.Message);
