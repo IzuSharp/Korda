@@ -680,6 +680,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 }
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier,
                     [.. Enumerable.Range(firstStep, Steps.Count - firstStep)], null));
+                continue;
+            }
             if (binding.OperationId == "model.a07.casemodel.withcaseelse" && parameter.Ordinal == 1 &&
                 argument.Value.ConstantValue is { HasValue: true, Value: null })
             {
