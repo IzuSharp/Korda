@@ -21,6 +21,23 @@ internal static class RowComparisonConsumer
                     throw new Exception($"Row comparison changed capture order, template dispatch or truth value: {row}/{slots}.");
             }
 
+            (int A, string? First, int B, string? Second, int Equal, int NotEqual)[] nullCases =
+            [
+                (1, null, 1, null, 0, 0), (1, null, 1, "x", 0, 0), (1, null, 2, null, 0, 1),
+                (1, "x", 1, "x", 1, 0), (1, "x", 1, "y", 0, 1)
+            ];
+            foreach (var (a, first, b, second, equalRow, unequalRow) in nullCases)
+            {
+                long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int positive = original ? OriginalRows.NullableEqual(a, first, b, second, session) :
+                    CompiledRows.NullableEqual(a, first, b, second, session);
+                int negative = original ? OriginalRows.NullableNotEqual(a, first, b, second, session) :
+                    CompiledRows.NullableNotEqual(a, first, b, second, session);
+                long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+                if (positive != equalRow || negative != unequalRow || slots != (!original && hit ? 0 : 8))
+                    throw new Exception($"Row comparison changed SQL UNKNOWN or template dispatch: {positive}/{negative}/{slots}.");
+            }
+
             foreach (var (left, right, expected) in new[] { (2, 1, 1), (2, 2, 0), (1, 2, 0) })
             {
                 long before = Sql.Param("before", SqlTypes.Int32).Id.Value;

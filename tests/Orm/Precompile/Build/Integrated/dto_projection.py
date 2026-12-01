@@ -30,7 +30,7 @@ def verify(root, config, version, env, run):
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
-    assert len(rows) == 2 and all("row.constructor" in s["bindingIds"] for s in rows)
+    assert len(rows) == 4 and all("row.constructor" in s["bindingIds"] for s in rows)
     sites = [s for s in sites if s not in rows]
     assert len(sites) == 7 and len({s["replay"]["resultMappingId"] for s in sites}) == 7
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)

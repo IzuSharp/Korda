@@ -8,6 +8,14 @@ internal static class CompiledRows
             right: Sql.Row(f2: Sql.Value(text("right text")), f1: Sql.Value(number("right number"))),
             left: Sql.Row(f2: Sql.Value(text("left text")), f1: Sql.Value(number("left number"))))).SingleOrDefault(session());
 
+    internal static int NullableEqual(int a, string? first, int b, string? second, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(a), Sql.Value<string>(first!))
+            .Eq(Sql.Row(Sql.Value(b), Sql.Value<string>(second!)))).SingleOrDefault(session);
+
+    internal static int NullableNotEqual(int a, string? first, int b, string? second, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(a), Sql.Value<string>(first!))
+            .Ne(Sql.Row(Sql.Value(b), Sql.Value<string>(second!)))).SingleOrDefault(session);
+
     internal static int Wide(int left, int right, OrmSession session) =>
         Sql.Select(Sql.One()).Where(Sql.Row(
             Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(),
