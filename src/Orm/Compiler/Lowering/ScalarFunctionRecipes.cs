@@ -1,4 +1,5 @@
 using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Compiler.Lowering;
 
@@ -11,6 +12,7 @@ internal static class ScalarFunctionRecipes
         ["scalar.acosh"] = FunctionId.Acosh,
         ["scalar.acot"] = FunctionId.Acot,
         ["scalar.acoth"] = FunctionId.Acoth,
+        ["scalar.ascii"] = FunctionId.Ascii,
         ["scalar.asin"] = FunctionId.Asin,
         ["scalar.asinh"] = FunctionId.Asinh,
         ["scalar.atan"] = FunctionId.Atan,
@@ -18,6 +20,7 @@ internal static class ScalarFunctionRecipes
         ["scalar.atanh"] = FunctionId.Atanh,
         ["scalar.bitAnd"] = FunctionId.BitAnd,
         ["scalar.bitCount"] = FunctionId.BitCount,
+        ["scalar.bitLength"] = FunctionId.BitLength,
         ["scalar.bitNand"] = FunctionId.BitNand,
         ["scalar.bitNor"] = FunctionId.BitNor,
         ["scalar.bitNot"] = FunctionId.BitNot,
@@ -26,6 +29,9 @@ internal static class ScalarFunctionRecipes
         ["scalar.bitXor"] = FunctionId.BitXor,
         ["scalar.cbrt"] = FunctionId.Cbrt,
         ["scalar.ceil"] = FunctionId.Ceil,
+        ["scalar.charLength"] = FunctionId.CharLength,
+        ["scalar.chr"] = FunctionId.Chr,
+        ["scalar.concat"] = FunctionId.Concat,
         ["scalar.cos"] = FunctionId.Cos,
         ["scalar.cosh"] = FunctionId.Cosh,
         ["scalar.cot"] = FunctionId.Cot,
@@ -38,24 +44,32 @@ internal static class ScalarFunctionRecipes
         ["scalar.ln"] = FunctionId.Ln,
         ["scalar.log"] = FunctionId.Log,
         ["scalar.log10"] = FunctionId.Log10,
+        ["scalar.lower"] = FunctionId.Lower,
         ["scalar.lpad"] = FunctionId.Lpad,
+        ["scalar.ltrim"] = FunctionId.Ltrim,
         ["scalar.md5"] = FunctionId.Md5,
         ["scalar.mid"] = FunctionId.Mid,
         ["scalar.minus"] = FunctionId.Minus,
         ["scalar.neg"] = FunctionId.Neg,
+        ["scalar.octetLength"] = FunctionId.OctetLength,
         ["scalar.overlay"] = FunctionId.Overlay,
+        ["scalar.position"] = FunctionId.Position,
         ["scalar.power"] = FunctionId.Power,
         ["scalar.rad"] = FunctionId.Rad,
         ["scalar.regexpReplaceAll"] = FunctionId.RegexpReplaceAll,
         ["scalar.regexpReplaceFirst"] = FunctionId.RegexpReplaceFirst,
         ["scalar.repeat"] = FunctionId.Repeat,
+        ["scalar.replace"] = FunctionId.Replace,
+        ["scalar.reverse"] = FunctionId.Reverse,
         ["scalar.right"] = FunctionId.Right,
         ["scalar.root"] = FunctionId.Root,
         ["scalar.round"] = FunctionId.Round,
         ["scalar.rpad"] = FunctionId.Rpad,
+        ["scalar.rtrim"] = FunctionId.Rtrim,
         ["scalar.sign"] = FunctionId.Sign,
         ["scalar.sin"] = FunctionId.Sin,
         ["scalar.sinh"] = FunctionId.Sinh,
+        ["scalar.space"] = FunctionId.Space,
         ["scalar.splitPart"] = FunctionId.SplitPart,
         ["scalar.sqrt"] = FunctionId.Sqrt,
         ["scalar.square"] = FunctionId.Square,
@@ -65,14 +79,24 @@ internal static class ScalarFunctionRecipes
         ["scalar.tanh"] = FunctionId.Tanh,
         ["scalar.toHex"] = FunctionId.ToHex,
         ["scalar.translate"] = FunctionId.Translate,
+        ["scalar.trim"] = FunctionId.Trim,
         ["scalar.trunc"] = FunctionId.Trunc,
+        ["scalar.upper"] = FunctionId.Upper,
         ["scalar.widthBucket"] = FunctionId.WidthBucket,
     };
+
+    internal static bool HasNullableTextInput(MethodBinding binding, IParameterSymbol parameter) =>
+        parameter.Type.SpecialType == SpecialType.System_String && parameter.NullableAnnotation == NullableAnnotation.Annotated &&
+        TryGet(binding, out _);
+
+    internal static ScalarType Input(ScalarFunctionSignature signature, int ordinal) =>
+        signature.Inputs[signature.Variadic ? 0 : ordinal];
 
     internal static bool TryGet(MethodBinding binding, out FunctionId function)
     {
         if (!Functions.TryGetValue(binding.OperationId ?? "", out function)) return false;
-        var recipe = "Korda.Orm.Sql." + function;
+        var recipe = function == FunctionId.CharLength && binding.SemanticRecipeId is
+            "Korda.Orm.Sql.Length" or "Korda.Orm.Sql.LengthNullable" ? "Korda.Orm.Sql.Length" : "Korda.Orm.Sql." + function;
         return (binding.SemanticRecipeId == recipe || binding.SemanticRecipeId == recipe + "Nullable") &&
             binding.ReplayRecipeId == binding.SemanticRecipeId;
     }

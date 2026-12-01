@@ -24,6 +24,7 @@ internal static class ScalarFunctionCases
             return Sql.Value(parameter);
         }).ToArray();
         var texts = Fields(SqlTypes.Text);
+        var nullableTexts = Fields(SqlTypes.NullableText);
         var integers = Fields(SqlTypes.Int32);
         var doubles = Fields(SqlTypes.Float64);
         var liftedIntegers = Fields(SqlTypes.NullableInt32);
@@ -123,6 +124,69 @@ internal static class ScalarFunctionCases
             new("BitXNorNullable", "II", Sql.BitXNorNullable(liftedIntegers[0], liftedIntegers[1])),
             new("BitCount", "i", Sql.BitCount(integers[0])),
             new("BitCountNullable", "I", Sql.BitCountNullable(liftedIntegers[0])),
+            new("Ascii", "s", Sql.Ascii(texts[0])),
+            new("AsciiNullable", "S", Sql.AsciiNullable(nullableTexts[0])),
+            new("BitLength", "s", Sql.BitLength(texts[0])),
+            new("BitLengthNullable", "S", Sql.BitLengthNullable(nullableTexts[0])),
+            new("CharLength", "s", Sql.CharLength(texts[0])),
+            new("CharLengthNullable", "S", Sql.CharLengthNullable(nullableTexts[0])),
+            new("Chr", "i", Sql.Chr(integers[0])),
+            new("ChrNullable", "I", Sql.ChrNullable(liftedIntegers[0])),
+            new("Concat", "ss", Sql.Concat(texts[0], texts[1])),
+            new("ConcatNullable", "SS", Sql.ConcatNullable(nullableTexts[0], nullableTexts[1])),
+            new("DigitsNullable", "I", Sql.DigitsNullable(liftedIntegers[0])),
+            new("LeftNullable", "SI", Sql.LeftNullable(nullableTexts[0], liftedIntegers[1])),
+            new("Length", "s", Sql.Length(texts[0])),
+            new("LengthNullable", "S", Sql.LengthNullable(nullableTexts[0])),
+            new("Lower", "s", Sql.Lower(texts[0])),
+            new("LowerNullable", "S", Sql.LowerNullable(nullableTexts[0])),
+            new("LpadNullable", "SI", Sql.LpadNullable(nullableTexts[0], liftedIntegers[1])),
+            new("LpadNullable", "SIS", Sql.LpadNullable(nullableTexts[0], liftedIntegers[1], nullableTexts[2])),
+            new("Ltrim", "s", Sql.Ltrim(texts[0])),
+            new("Ltrim", "ss", Sql.Ltrim(texts[0], texts[1])),
+            new("LtrimNullable", "S", Sql.LtrimNullable(nullableTexts[0])),
+            new("LtrimNullable", "SS", Sql.LtrimNullable(nullableTexts[0], nullableTexts[1])),
+            new("Md5Nullable", "S", Sql.Md5Nullable(nullableTexts[0])),
+            new("MidNullable", "SI", Sql.MidNullable(nullableTexts[0], liftedIntegers[1])),
+            new("MidNullable", "SII", Sql.MidNullable(nullableTexts[0], liftedIntegers[1], liftedIntegers[2])),
+            new("OctetLength", "s", Sql.OctetLength(texts[0])),
+            new("OctetLengthNullable", "S", Sql.OctetLengthNullable(nullableTexts[0])),
+            new("OverlayNullable", "SSI", Sql.OverlayNullable(nullableTexts[0], nullableTexts[1], liftedIntegers[2])),
+            new("OverlayNullable", "SSII", Sql.OverlayNullable(nullableTexts[0], nullableTexts[1], liftedIntegers[2], liftedIntegers[3])),
+            new("Position", "ss", Sql.Position(texts[0], texts[1])),
+            new("Position", "ssi", Sql.Position(texts[0], texts[1], integers[2])),
+            new("PositionNullable", "SS", Sql.PositionNullable(nullableTexts[0], nullableTexts[1])),
+            new("PositionNullable", "SSI", Sql.PositionNullable(nullableTexts[0], nullableTexts[1], liftedIntegers[2])),
+            new("RegexpReplaceAllNullable", "SSS", Sql.RegexpReplaceAllNullable(nullableTexts[0], nullableTexts[1], nullableTexts[2])),
+            new("RegexpReplaceFirstNullable", "SSS", Sql.RegexpReplaceFirstNullable(nullableTexts[0], nullableTexts[1], nullableTexts[2])),
+            new("RepeatNullable", "SI", Sql.RepeatNullable(nullableTexts[0], liftedIntegers[1])),
+            new("Replace", "ss", Sql.Replace(texts[0], texts[1])),
+            new("Replace", "sss", Sql.Replace(texts[0], texts[1], texts[2])),
+            new("ReplaceNullable", "SS", Sql.ReplaceNullable(nullableTexts[0], nullableTexts[1])),
+            new("ReplaceNullable", "SSS", Sql.ReplaceNullable(nullableTexts[0], nullableTexts[1], nullableTexts[2])),
+            new("Reverse", "s", Sql.Reverse(texts[0])),
+            new("ReverseNullable", "S", Sql.ReverseNullable(nullableTexts[0])),
+            new("RightNullable", "SI", Sql.RightNullable(nullableTexts[0], liftedIntegers[1])),
+            new("RpadNullable", "SI", Sql.RpadNullable(nullableTexts[0], liftedIntegers[1])),
+            new("RpadNullable", "SIS", Sql.RpadNullable(nullableTexts[0], liftedIntegers[1], nullableTexts[2])),
+            new("Rtrim", "s", Sql.Rtrim(texts[0])),
+            new("Rtrim", "ss", Sql.Rtrim(texts[0], texts[1])),
+            new("RtrimNullable", "S", Sql.RtrimNullable(nullableTexts[0])),
+            new("RtrimNullable", "SS", Sql.RtrimNullable(nullableTexts[0], nullableTexts[1])),
+            new("Space", "i", Sql.Space(integers[0])),
+            new("SpaceNullable", "I", Sql.SpaceNullable(liftedIntegers[0])),
+            new("SplitPartNullable", "SSI", Sql.SplitPartNullable(nullableTexts[0], nullableTexts[1], liftedIntegers[2])),
+            new("SubstringIndexNullable", "SSI", Sql.SubstringIndexNullable(nullableTexts[0], nullableTexts[1], liftedIntegers[2])),
+            new("SubstringNullable", "SI", Sql.SubstringNullable(nullableTexts[0], liftedIntegers[1])),
+            new("SubstringNullable", "SII", Sql.SubstringNullable(nullableTexts[0], liftedIntegers[1], liftedIntegers[2])),
+            new("ToHexNullable", "I", Sql.ToHexNullable(liftedIntegers[0])),
+            new("TranslateNullable", "SSS", Sql.TranslateNullable(nullableTexts[0], nullableTexts[1], nullableTexts[2])),
+            new("Trim", "s", Sql.Trim(texts[0])),
+            new("Trim", "ss", Sql.Trim(texts[0], texts[1])),
+            new("TrimNullable", "S", Sql.TrimNullable(nullableTexts[0])),
+            new("TrimNullable", "SS", Sql.TrimNullable(nullableTexts[0], nullableTexts[1])),
+            new("Upper", "s", Sql.Upper(texts[0])),
+            new("UpperNullable", "S", Sql.UpperNullable(nullableTexts[0])),
             new("Digits", "i", Sql.Digits(integers[0])),
             new("Left", "si", Sql.Left(texts[0], integers[1])),
             new("Lpad", "si", Sql.Lpad(texts[0], integers[1])),
@@ -147,19 +211,20 @@ internal static class ScalarFunctionCases
         ];
         var calls = shapes.SelectMany(shape => Enumerable.Range(0, 1 << shape.Arguments.Length)
             .Select(mask => (Shape: shape, Mask: mask))).ToArray();
-        string Keyword(char kind) => kind switch { 's' => "string", 'i' => "int", 'I' => "int?", 'd' => "double", 'D' => "double?", _ => throw new InvalidOperationException() };
+        string Keyword(char kind) => kind switch { 's' => "string", 'S' => "string?", 'i' => "int", 'I' => "int?", 'd' => "double", 'D' => "double?", _ => throw new InvalidOperationException() };
         var methods = calls.Select((call, index) =>
         {
             var parameters = call.Shape.Arguments.Select((kind, i) => Keyword(kind) + " p" + i);
-            var arguments = call.Shape.Arguments.Select((_, i) => (call.Mask & (1 << i)) == 0 ? $"Sql.Value(p{i})" : $"p{i}");
+            var arguments = call.Shape.Arguments.Select((_, i) => (call.Mask & (1 << i)) != 0 ? $"p{i}" :
+                call.Shape.Arguments[i] == 'S' ? $"Sql.Value<string?>(p{i})" : $"Sql.Value(p{i})");
             string result = call.Shape.Field switch
             {
                 Field<int> => "int", Field<int?> => "int?", Field<double> => "double",
-                Field<double?> => "double?", Field<string> => "string", _ => throw new InvalidOperationException()
+                Field<double?> => "double?", Field<string> => call.Shape.Field.TypeDescriptor.Nullability == SqlNullability.Nullable ? "string?" : "string", _ => throw new InvalidOperationException()
             };
             return $"{result} Q{index}({string.Join(", ", parameters)}, System.Data.Common.DbConnection db, ProviderServices services, int limit) => Sql.Select(Sql.{call.Shape.Name}({string.Join(", ", arguments)})).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));";
         });
-        var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class Cases {" + string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var text = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class Cases {" + string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("ScalarFunctions.cs"));
         var compilation = basis.AddSyntaxTrees(tree);
         var catalog = MethodBindingCatalog.Core;
@@ -209,5 +274,34 @@ internal static class ScalarFunctionCases
             else if (site.Diagnostic?.Code != "ORMPC009") throw new Exception($"Unexpected scalar miss for {call.Shape.Name}: {site.Diagnostic?.Message}");
         }
         RewriteVerifier.Apply(compilation, replacements);
+        VerifyTextDescriptorMismatch(basis, profiles);
+    }
+
+    private static void VerifyTextDescriptorMismatch(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        // A C# reference annotation permits passing a required text field to this overload.
+        // The shared SQL type rule rejects its declared nullable result for that actual input.
+        try
+        {
+            Sql.LowerNullable(Sql.Value<string?>("required", SqlTypes.Text!));
+            throw new Exception("Ordinary SQL accepted the mismatched nullable text result.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002") { }
+
+        var source = SourceText.From("""
+            #nullable enable
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            class Cases {
+                string? Query(OrmSession s) => Sql.Select(Sql.LowerNullable(Sql.Value("required"))).Single(s);
+            }
+            """, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(source, path: "NullableTextMismatch.cs");
+        var catalog = MethodBindingCatalog.Core;
+        var site = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
+            Convert.ToHexStringLower(source.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, profiles,
+            catalog.Bindings, catalog.Matches, default).Single();
+        if (site.Plan is not null || site.Diagnostic?.Code != "ORMPC008")
+            throw new Exception("The invalid SQL text descriptor lost its semantic diagnostic.");
     }
 }
