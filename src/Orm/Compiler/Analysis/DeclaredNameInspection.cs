@@ -14,8 +14,18 @@ internal static partial class NameInspectionLiteral
         var call = operand as IInvocationOperation;
         var property = operand as IPropertyReferenceOperation;
         var method = call?.TargetMethod ?? property?.Property.GetMethod;
-        if (method is null || matcher.Match(method).Binding is not { ResultRuleId: "metadata.named-declaration" } binding)
-            return null;
+        if (property?.Instance is not null && property.Property.ContainingType.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
+            property.Property.Name is "Length" or "this[]" && Declaration(property.Instance, matcher, bindings) is ImmutableArray<SqlName> names)
+        {
+            if (property.Property.Name == "Length") return names.Length;
+            if (property.Arguments.Single().Value.ConstantValue is not { HasValue: true, Value: int index } || (uint)index >= (uint)names.Length)
+                throw new UnprovenOperand();
+            return names[index];
+        }
+        if (method is null || matcher.Match(method).Binding is not { } binding) return null;
+        if (binding.ResultRuleId == "metadata.cte-declaration" && call is not null)
+            return CteDeclaration(call, binding, matcher, bindings);
+        if (binding.ResultRuleId != "metadata.named-declaration") return null;
         var args = call?.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray() ?? [];
         var receiver = call?.Instance ?? property?.Instance;
         object? result;

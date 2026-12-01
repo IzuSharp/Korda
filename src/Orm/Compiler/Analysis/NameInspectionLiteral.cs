@@ -13,13 +13,13 @@ internal static partial class NameInspectionLiteral
     {
         diagnostic = null;
         if (operand is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
-            Operand: IInvocationOperation quoted } && quoted.TargetMethod.Name == nameof(NameOperations.Quoted))
+            Operand: IInvocationOperation quoted } && quoted.TargetMethod.Name is nameof(NameOperations.Quoted) or nameof(CteModel.GetMaterialized))
             operand = quoted;
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
         try
         {
-            if (Declaration(operand, matcher, bindings) is string declaredText)
-                return new(declaredText, bindings.ToImmutable());
+            var declared = Declaration(operand, matcher, bindings);
+            if (declared is string or int) return new(declared, bindings.ToImmutable());
             if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.identifier-inspection" } read)
                 return null;
             var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();

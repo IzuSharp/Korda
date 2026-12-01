@@ -1,0 +1,68 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Analysis;
+
+internal static partial class NameInspectionLiteral
+{
+    private static object CteDeclaration(IInvocationOperation call, MethodBinding binding,
+        KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
+    {
+        var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+        object result;
+        if (call.TargetMethod.Name == nameof(NameOperations.Fields))
+        {
+            var relation = Name(args[0].Value, matcher, bindings) ?? throw new UnprovenOperand();
+            var aliases = args.Skip(1).SelectMany(a => a.Parameter!.Type is IArrayTypeSymbol array
+                ? Elements(a.Value, array.ElementType.ToDisplayString()) : [a.Value]);
+            result = new DerivedColumnList(relation, aliases.Select(a => a.Type?.SpecialType == SpecialType.System_String
+                ? Text(a) : NameOperations.Segment(Name(a, matcher, bindings) ?? throw new UnprovenOperand())));
+        }
+        else if (call.Instance is { } instance)
+        {
+            if (Declaration(instance, matcher, bindings) is not DerivedColumnList columns) throw new UnprovenOperand();
+            result = call.TargetMethod.Name switch
+            {
+                nameof(DerivedColumnList.GetTableName) => columns.GetTableName(),
+                nameof(DerivedColumnList.GetColumnNames) => columns.GetColumnNames(),
+                nameof(DerivedColumnList.As) => columns.Bind(Projection(args[0].Value), CteMaterialization.Default),
+                nameof(DerivedColumnList.AsMaterialized) => columns.Bind(Projection(args[0].Value), CteMaterialization.Materialized),
+                nameof(DerivedColumnList.AsNotMaterialized) => columns.Bind(Projection(args[0].Value), CteMaterialization.NotMaterialized),
+                _ => throw new UnprovenOperand()
+            };
+        }
+        else if (Declaration(args[0].Value, matcher, bindings) is Cte cte)
+        {
+            result = call.TargetMethod.Name switch
+            {
+                nameof(CteModel.GetDerivedColumnList) => cte.GetDerivedColumnList(),
+                nameof(CteModel.GetMaterialized) => (int)cte.GetMaterialized(),
+                _ => throw new UnprovenOperand()
+            };
+        }
+        else throw new UnprovenOperand();
+        bindings.Add(binding);
+        return result;
+
+        Query<DynamicRecord> Projection(IOperation input)
+        {
+            if (input is not IInvocationOperation fields || fields.TargetMethod.Name != nameof(Sql.Select) ||
+                fields.TargetMethod.ContainingType.Name != nameof(Sql) || matcher.Match(fields.TargetMethod).Binding is not { } select ||
+                fields.Arguments.Length is < 1 or > 22) throw new UnprovenOperand();
+            var values = fields.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => Field(a.Value)).ToArray();
+            bindings.Add(select);
+            return Sql.SelectDynamic(values);
+        }
+
+        IField Field(IOperation input)
+        {
+            if (input is not IInvocationOperation value || matcher.Match(value.TargetMethod).Binding is not { OperationId: "atom.a02.literal" } literal ||
+                value.Arguments is not [{ Parameter.Type.SpecialType: SpecialType.System_Int32, Value.ConstantValue: { HasValue: true, Value: int number } }])
+                throw new UnprovenOperand();
+            bindings.Add(literal);
+            return Sql.Literal(number);
+        }
+    }
+}
