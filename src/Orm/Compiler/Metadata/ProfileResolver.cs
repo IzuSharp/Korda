@@ -39,9 +39,10 @@ internal static partial class ProfileResolver
             _ => null
         };
         if (profile is null || observed < profile.MinimumVersion || observed >= profile.MaximumExclusive ||
-            profile.Settings.Count != settings.Count || profile.Settings.Any(p => settings.GetValueOrDefault(p.Key) != p.Value))
+            profile.Settings.Any(p => settings.GetValueOrDefault(p.Key) != p.Value) ||
+            settings.Any(pair => !profile.Settings.ContainsKey(pair.Key) && !RoutineProfileSettings.IsSetting(pair.Key, pair.Value)))
             return null;
-        return profile;
+        return profile with { Settings = settings };
 
         int Integer(string key) => int.TryParse(settings.GetValueOrDefault(key), NumberStyles.None,
             CultureInfo.InvariantCulture, out var value) ? value : -1;
