@@ -34,8 +34,22 @@ internal static partial class WindowQueryCases
             RegisterComparison($"Sql.Literal((short)17).{method}(low, Sql.Literal((short)29))",
                 method == "Between" ? field.Between(low, Sql.Literal((short)29)) : field.NotBetween(low, Sql.Literal((short)29)));
         }
-        VerifyExplicitCases(basis, profiles, [.. cases, .. cases.Select(fixture => fixture with { Combined = true, CaptureCount = 0 })],
-            ["arithmetic.parameter", "comparison.parameter"]);
+        var mixed = new List<ExplicitCase>();
+        foreach (string method in new[] { "Between", "NotBetween" })
+        {
+            Mixed($"Sql.Literal((short)17).{method}(upper: high, lower: (short)4)",
+                method == "Between" ? field.Between((short)4, high) : field.NotBetween((short)4, high));
+            Mixed($"Sql.Literal((short)17).{method}(upper: (short)29, lower: low)",
+                method == "Between" ? field.Between(low, (short)29) : field.NotBetween(low, (short)29));
+        }
+        VerifyExplicitCases(basis, profiles, [.. cases, .. cases.Select(fixture => fixture with { Combined = true, CaptureCount = 0 }),
+            .. mixed, .. mixed.Select(fixture => fixture with { Combined = true })],
+            ["arithmetic.parameter", "comparison.parameter", "comparison.mixed"]);
+
+        void Mixed(string expression, Condition predicate) =>
+            mixed.Add(new($"Sql.Select(Sql.One()).Where({expression})", profile =>
+                Inspect(Sql.Select(Sql.One()).Where(predicate), profile, names, containsRaw: true), false,
+                "var low = Sql.Param(\"low\", SqlTypes.Int16); var high = Sql.Param(\"high\", SqlTypes.Int16);", 1));
 
         void RegisterComparison(string expression, Condition predicate) =>
             cases.Add(new($"Sql.Select(Sql.One()).Where({expression})", profile =>
@@ -74,11 +88,11 @@ internal static partial class WindowQueryCases
                 }
             }
         }
-        static (Expected, string[]) Inspect<T>(Query<T> source, SqlProfile profile, Dictionary<SlotId, string> slots)
+        static (Expected, string[]) Inspect<T>(Query<T> source, SqlProfile profile, Dictionary<SlotId, string> slots, bool containsRaw = false)
         {
             var template = SqlRenderer.Render(source, profile);
             return (new(template.Id, template.Sql, template.Result, template.AppliedRuleIds, template.Parameters),
-                template.Parameters.Select(p => slots[p.Slot]).ToArray());
+                template.Parameters.Select(p => containsRaw ? slots.GetValueOrDefault(p.Slot, "raw") : slots[p.Slot]).ToArray());
         }
     }
 }

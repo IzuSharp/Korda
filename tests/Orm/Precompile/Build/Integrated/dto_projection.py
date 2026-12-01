@@ -57,6 +57,7 @@ def verify_published(app, env):
         "NumericFields.Add(right: right, left: Sql.Value(left))": "arithmetic.add",
         "NumericFields.Divide(Sql.Value(left), right)": "arithmetic.divide",
         ".Between(upper: high, lower: low)": "atom.a05.between",
+        ".Between(upper: high, lower: read())": "atom.a05.between",
     }
     for expression, operation in declared_operations.items():
         matches = [site for site in sites if site["source"]["logicalPath"] == "CompiledRows.cs" and

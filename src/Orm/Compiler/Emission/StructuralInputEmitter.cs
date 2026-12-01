@@ -2,6 +2,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using Microsoft.CodeAnalysis.Operations;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
@@ -41,7 +42,10 @@ internal static class StructuralInputEmitter
             {
                 declarations.Add(declaredType + " declaration");
                 callArguments.Add("declaration: " + source);
-                if (input.Method.ResultRuleId is "array.captured" or "comparison.captured") names[ordinal] = state + ".Declaration";
+                if (input.Method.ResultRuleId == "comparison.captured-array")
+                    names[ordinal] = $"{Orm}Sql.ArrayType({state}.Declaration)";
+                else if (input.Method.ResultRuleId is "array.captured" or "comparison.captured")
+                    names[ordinal] = state + ".Declaration";
             }
             else if (StructuralInputQuery.IsRaw(input.Method.ParameterRoles[ordinal].Role))
             {
@@ -54,6 +58,14 @@ internal static class StructuralInputEmitter
                 }
                 string name = "raw" + ordinal;
                 declarations.Add(argument.Parameter.Type.ToDisplayString(TypeName) + " " + name);
+                if (input.Method.ResultRuleId == "comparison.captured-array" && argument.ArgumentKind == ArgumentKind.ParamArray)
+                {
+                    // The original params call creates one typed array before its SQL body reads it.
+                    // Preserve each source argument, including its enclosing checked conversion.
+                    var array = (IArrayTypeSymbol)argument.Parameter.Type;
+                    var elements = original.ArgumentList.Arguments.Skip(1).Select(a => a.Expression.ToString());
+                    source = $"new {array.ElementType.ToDisplayString(TypeName)}[] {{ {string.Join(", ", elements)} }}";
+                }
                 callArguments.Add(name + ": " + source);
                 string Field(StructuralInputSlot slot) => $"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.C{slot.Ordinal})";
                 if (sequence)
@@ -78,7 +90,7 @@ internal static class StructuralInputEmitter
             }
             else names[ordinal] = source;
         }
-        if (declaredType is not null && input.Method.ResultRuleId is "array.captured" or "comparison.captured")
+        if (declaredType is not null && input.Method.ResultRuleId is "array.captured" or "comparison.captured" or "comparison.captured-array")
         {
             fields.Add($"internal readonly {declaredType} Declaration;");
             assignments.Add("Declaration = declaration;");
@@ -93,6 +105,7 @@ internal static class StructuralInputEmitter
                 StructuralInputType.ArrayType => "declaration.Type",
                 StructuralInputType.ElementType => "declaration.Element",
                 StructuralInputType.DeclaredType => "declaration",
+                StructuralInputType.QuantifiedArray => Orm + "Sql.ArrayType(declaration).Type",
                 StructuralInputType.FieldType => "declaration.Type",
                 StructuralInputType.Int32 => Orm + "SqlTypes.Int32",
                 StructuralInputType.Text => Orm + "SqlTypes.Text",
@@ -107,7 +120,9 @@ internal static class StructuralInputEmitter
             string carrier = ScalarValueType.CaptureKeyword(capture);
             fields.Add($"internal readonly {Orm}CapturedParameter<{carrier}> C{slot.Ordinal};");
             string raw = "raw" + slot.Argument.Parameter!.Ordinal;
-            if (slot.ElementIndex is not null)
+            if (slot.TypeSource == StructuralInputType.QuantifiedArray)
+                raw = $"{carrier}.Create(declaration, {raw})";
+            else if (slot.ElementIndex is not null)
             {
                 if (slot.Argument.Parameter.Type is IArrayTypeSymbol) raw += "![" + slot.ElementIndex + "]";
                 else
@@ -139,6 +154,8 @@ internal static class StructuralInputEmitter
             var name = SyntaxFactory.IdentifierName(input.Call.TargetMethod.Name + "Nullable");
             target = target is MemberAccessExpressionSyntax member ? member.WithName(name) : name.WithTriviaFrom(target);
         }
+        if (input.Method.ResultRuleId == "comparison.captured-array")
+            target = SyntaxFactory.ParseExpression(Orm + "Sql." + input.Call.TargetMethod.Name);
         if (input.Method.ResultRuleId == "xml.captured-value")
         {
             if (input.Call.TargetMethod.ContainingType.Name == nameof(XmlQueryPassingStep))
