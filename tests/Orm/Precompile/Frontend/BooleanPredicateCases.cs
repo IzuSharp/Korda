@@ -75,7 +75,7 @@ internal static class BooleanPredicateCases
         cases.Add(("Sql.Value((short?)null).IsTrue()", Sql.Value((short?)null).IsTrue()));
         cases.Add(("Sql.Value(\"yes\").IsTrue()", Sql.Value("yes").IsTrue()));
         cases.Add(("Sql.Value(\"{}\",SqlTypes.Text).IsJson()", Sql.Value("{}", SqlTypes.Text).IsJson()));
-        cases.Add(("Sql.Value((string?)null).IsNotJson()", Sql.Value((string?)null).IsNotJson()));
+        cases.Add(("Sql.Value<string?>((string?)null).IsNotJson()", Sql.Value<string?>((string?)null).IsNotJson()));
         cases.Add(("Sql.Value(\"{}\",SqlTypes.Text).IsNotJson().WithIsJsonField(Sql.Value(\"bad\",SqlTypes.Text))",
             Sql.Value("{}", SqlTypes.Text).IsNotJson().WithIsJsonField(Sql.Value("bad", SqlTypes.Text))));
         cases.Add(("Sql.Value(\"[1]\",SqlTypes.Text).IsNotJson().GetIsJsonField().AsField(SqlTypes.Text).IsJson()",
