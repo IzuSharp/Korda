@@ -241,8 +241,10 @@ internal static class ScalarTests
     {
         foreach (double? number in new double?[] { -31.0, -1.25, null })
         {
-            Check(await Sql.Select(Sql.AvgDistinct(Sql.Value(number))).SingleAsync(session) == number);
-            Check(await Sql.Select(Sql.Sum(Sql.Value((float?)number))).SingleAsync(session) == number);
+            double? average = await Sql.Select(Sql.AvgDistinct(Sql.Value(number))).SingleAsync(session);
+            double? sum = await Sql.Select(Sql.Sum(Sql.Value((float?)number))).SingleAsync(session);
+            if (average != number || sum != number)
+                throw new InvalidOperationException($"Floating AVG DISTINCT or SUM changed the value {number}: {average}, {sum}.");
         }
         double adjacent = Math.BitIncrement(1d);
         (Field<double> Field, double Expected)[] cases = [
