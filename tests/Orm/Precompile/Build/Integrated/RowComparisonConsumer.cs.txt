@@ -289,6 +289,10 @@ internal static class RowComparisonConsumer
                 throw new Exception("The JSON model lost its replacement entry, field count or declared alias.");
 #if !KORDA_ORM_SQLITE_FIXTURE
             bool postgresJson = db.GetType().Namespace == "Npgsql";
+            bool sqliteJson = db is Microsoft.Data.Sqlite.SqliteConnection;
+            string binaryDocumentRejection = sqliteJson ? "Sqlite.Type" :
+                db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? "mariadb.type" : "mysql.type";
+            string binaryAccessRejection = sqliteJson ? "Sqlite.Type" : "jsonb.type";
             try
             {
                 var binary = original ? OriginalRows.ClosedBinaryJson(session) : CompiledRows.ClosedBinaryJson(session);
@@ -296,7 +300,7 @@ internal static class RowComparisonConsumer
                 if (!postgresJson || result.RootElement.GetProperty("n").GetInt32() != 2)
                     throw new Exception("The JSONB scalar subquery member lost its value or accepted another profile.");
             }
-            catch (KordaOrmException error) when (!postgresJson && error.Code == "KORM-DIALECT-001" && error.Operation == "jsonb.type") { }
+            catch (KordaOrmException error) when (!postgresJson && error.Code == "KORM-DIALECT-001" && error.Operation == binaryDocumentRejection) { }
 #endif
             string? jsonAccessKey = original ? OriginalRows.ClosedJsonAccessKey(session) : CompiledRows.ClosedJsonAccessKey(session);
             string? nestedJson = original ? OriginalRows.ClosedJsonAccessNested(session) : CompiledRows.ClosedJsonAccessNested(session);
@@ -309,9 +313,9 @@ internal static class RowComparisonConsumer
             try
             {
                 string? binaryText = original ? OriginalRows.ClosedJsonBinaryText(session) : CompiledRows.ClosedJsonBinaryText(session);
-                if (db.GetType().Namespace != "Npgsql" || binaryText != "binary") throw new Exception("JSONB text extraction changed.");
+                if (!postgresJson || binaryText != "binary") throw new Exception("JSONB text extraction changed.");
             }
-            catch (KordaOrmException error) when (db.GetType().Namespace != "Npgsql" && error.Code == "KORM-DIALECT-001" && error.Operation == "jsonb.type") { }
+            catch (KordaOrmException error) when (!postgresJson && error.Code == "KORM-DIALECT-001" && error.Operation == binaryAccessRejection) { }
 #endif
             int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
             int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
