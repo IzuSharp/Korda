@@ -157,7 +157,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             }
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                (binding.OperationId == "row.constructor" ||
+                (binding.OperationId is "row.constructor" or "row.compare" ||
                  (signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
                  allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == expected))
             {
@@ -177,16 +177,20 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             inputs.Add(Input(argument, operation, inputs.Count, kind,
                 [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
         }
-        // The raw overload snapshots with left.Type; inferred SQL text can accept NULL.
-        SqlTypeDescriptor? receiverType = null;
-        if (childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId) &&
-            inputs.Any(i => i.Kind == EvaluationInputKind.RawValue))
+        // Ordinary scalar and row comparisons use the left field descriptors to snapshot raw operands.
+        ImmutableArray<SqlTypeDescriptor> receiverTypes = default;
+        if (inputs.Any(i => i.Kind == EvaluationInputKind.RawValue) &&
+            (binding.OperationId == "row.compare" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
         {
             var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
-            try { receiverType = fields.Text(children[0]!).TypeDescriptor; }
+            try
+            {
+                receiverTypes = binding.OperationId == "row.compare" ? fields.Row(children[0]!).Types :
+                    [fields.Text(children[0]!).TypeDescriptor];
+            }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
-        var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, receiverType);
+        var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, receiverTypes);
         return new(binding, call, rowComparator, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures);
     }
 
@@ -244,13 +248,14 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
     private ImmutableArray<RawOperandCapture> FinishGroup(IInvocationOperation call, MethodBinding binding,
         BoundOperation operation, ImmutableArray<EvaluationGroupInput>.Builder inputs, int group, int? parentGroup,
-        SqlTypeDescriptor? receiverType = null)
+        ImmutableArray<SqlTypeDescriptor> receiverTypes = default)
     {
         // All operands have been evaluated in C# source order. The registered Fluent body
         // snapshots its raw arguments in declared parameter order, even for named calls.
         var result = ImmutableArray.CreateBuilder<GroupResultSlot>();
         var steps = ImmutableArray.CreateBuilder<int>();
         var raw = ImmutableArray.CreateBuilder<RawOperandCapture>();
+        var inferredType = ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null;
         foreach (var value in inputs.Where(i => i.Kind == EvaluationInputKind.RawValue).OrderBy(i => i.ParameterOrdinal))
         {
             int ordinal = Captures.Count, step = Steps.Count;
@@ -260,7 +265,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                 [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
             var descriptor = Metadata(value.ParameterType, model.Compilation,
-                receiverType ?? (ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null));
+                receiverTypes.IsDefault ? inferredType : receiverTypes[result.Count]);
             Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
                 capture, null, step, result.Count));
             result.Add(new(result.Count, ordinal, value.ParameterType, descriptor));

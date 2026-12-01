@@ -98,6 +98,36 @@ internal static class RowComparisonConsumer
             if (!rawReads.SequenceEqual(["left text", "left number"]))
                 throw new Exception("The raw row did not evaluate all arguments before capturing its required text.");
 
+            var componentReads = new List<string>();
+            string? rawRight = null;
+            string? ComponentText(string name) { componentReads.Add(name); return name == "raw text" ? rawRight : null; }
+            int ComponentNumber(string name) { componentReads.Add(name); return 3; }
+            OrmSession ComponentSession() { componentReads.Add("session"); return session; }
+            foreach (string? rhs in new string?[] { null, "different" })
+            {
+                rawRight = rhs;
+                componentReads.Clear();
+                long start = Sql.Param("start", SqlTypes.Int32).Id.Value;
+                int row = original ? OriginalRows.RawComponents(ComponentText, ComponentNumber, ComponentSession) :
+                    CompiledRows.RawComponents(ComponentText, ComponentNumber, ComponentSession);
+                long slots = Sql.Param("end", SqlTypes.Int32).Id.Value - start - 1;
+                if (row != (rhs is null ? 1 : 0) || slots != (!original && hit ? 0 : 4) ||
+                    !componentReads.SequenceEqual(["raw text", "left text", "left number", "raw number", "session"]))
+                    throw new Exception("Raw comparison components lost the receiver descriptors or named evaluation order.");
+            }
+            componentReads.Clear();
+            try
+            {
+                _ = original ? OriginalRows.TokenRawComponents(null, ComponentSession) : CompiledRows.TokenRawComponents(null, ComponentSession);
+                throw new Exception("A required raw comparison component accepted NULL.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004") { }
+            if (componentReads.Count != 0) throw new Exception("A rejected raw comparison evaluated the session.");
+            int tokenRaw = original ? OriginalRows.TokenRawComponents("required", ComponentSession) :
+                CompiledRows.TokenRawComponents("required", ComponentSession);
+            if (tokenRaw != 1 || !componentReads.SequenceEqual(["session"]))
+                throw new Exception("A constant-comparator raw row lost its required result.");
+
             var tokenReads = new List<string>();
             int ReadToken(string name) { tokenReads.Add(name); return name == "right" ? 2 : 1; }
             OrmSession TokenSession() { tokenReads.Add("session"); return session; }

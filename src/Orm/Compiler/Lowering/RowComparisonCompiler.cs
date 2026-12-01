@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 
@@ -23,8 +24,8 @@ internal static class FixedRowComparison
             return method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters.Length >= 3 &&
                 method.Parameters[1].Type is INamedTypeSymbol { Name: nameof(ComparisonKind), TypeKind: TypeKind.Enum } &&
                 (method.Parameters.Length == 3 && SymbolEqualityComparer.Default.Equals(row, method.Parameters[2].Type) ||
-                 FieldArguments(method));
-        if (binding.OperationId == "row.compare" && FieldArguments(method))
+                 FieldArguments(method) || RawArguments(method));
+        if (binding.OperationId == "row.compare" && (FieldArguments(method) || RawArguments(method)))
             return method.ContainingType.Name == nameof(ExtendedRowOperations) &&
                 method.Name is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge" or "IsDistinctFrom" or "IsNotDistinctFrom";
         if (!method.Parameters.All(p => SymbolEqualityComparer.Default.Equals(row, p.Type))) return false;
@@ -46,6 +47,13 @@ internal static class FixedRowComparison
                 method.Name is "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric",
             _ => false
         };
+    }
+
+    private static bool RawArguments(IMethodSymbol method)
+    {
+        int start = method.Name == nameof(ExtendedRowOperations.Compare) ? 2 : 1;
+        return method.Parameters.Length == method.Arity + start && method.Parameters.Skip(start).Select(p => p.Type)
+            .SequenceEqual(method.TypeArguments, SymbolEqualityComparer.Default);
     }
 
     internal static bool FieldArguments(IMethodSymbol method)
@@ -80,8 +88,16 @@ internal sealed partial class ScalarFieldCompiler
                 return name == "NotIn" ? Sql.True() : Sql.False();
             if (expression.Binding.OperationId == "row.null-test")
                 return RowSemantics.NullTest(left, empty, name == "IsNotNull");
-            var right = FixedRowComparison.FieldArguments(expression.Invocation.TargetMethod)
-                ? RowSemantics.Row([.. operands.Skip(1).Select(Field)]) : Row(operands[1]);
+            RowValueNode right;
+            if (!expression.RawOperands.IsEmpty)
+            {
+                var items = expression.RawOperands.Select((raw, index) =>
+                    (SqlNode)Captured(raw.CaptureOrdinal, left.Types[index])).ToImmutableArray();
+                right = SqlSemanticBuilder.RowValue(items, left.Types, [.. items.Select(SqlSemanticBuilder.EffectiveConversion)]);
+            }
+            else
+                right = FixedRowComparison.FieldArguments(expression.Invocation.TargetMethod)
+                    ? RowSemantics.Row([.. operands.Skip(1).Select(Field)]) : Row(operands[1]);
             if (expression.Binding.OperationId == "row.range")
                 return ExtendedRowOperations.RowRange(left, empty, right, empty, Row(operands[2]), empty,
                     name is "BetweenSymmetric" or "NotBetweenSymmetric", name is "NotBetween" or "NotBetweenSymmetric");
@@ -101,7 +117,7 @@ internal sealed partial class ScalarFieldCompiler
         }
     }
 
-    private RowValueNode Row(ScalarExpressionPlan expression) => RowSemantics.Row(RowFields(expression));
+    internal RowValueNode Row(ScalarExpressionPlan expression) => RowSemantics.Row(RowFields(expression));
 
     private Field<T> Component<T>(ScalarExpressionPlan expression)
     {
