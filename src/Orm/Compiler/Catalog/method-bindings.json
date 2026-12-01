@@ -217262,6 +217262,45 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlRowRecord`1.get_ValuesRow",
       "AvailabilityId": "model.n01.record.read-valuesrow"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Record(Korda.Orm.RowExpressionN,Korda.Orm.DynamicRecord)",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Record",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "Korda.Orm.DynamicRecord"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlRowRecord`1<Korda.Orm.RowExpressionN>",
+      "OperationId": "row.record",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Record",
+      "ResultRuleId": "row.record",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Record",
+      "AvailabilityId": "default"
     }
   ]
 }
