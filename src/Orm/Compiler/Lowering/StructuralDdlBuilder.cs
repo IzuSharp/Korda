@@ -10,7 +10,7 @@ internal sealed partial record StructuralDdlBuilder(object Receiver, Func<DdlCom
         new(builder, builder.ToCommand, builder.Node, (method, values) => Model(builder, method, values));
 
     internal string ModelKind => Node.Verb.ToString().ToLowerInvariant() +
-        (Node.Object == DdlObject.MaterializedView ? "view" : Node.Object.ToString().ToLowerInvariant());
+        (Node.Object switch { DdlObject.MaterializedView => "view", DdlObject.PrivilegeTarget => "", _ => Node.Object.ToString().ToLowerInvariant() });
 
     internal static StructuralDdlBuilder? Start(string operation, object?[] args) =>
         (operation, args) switch
