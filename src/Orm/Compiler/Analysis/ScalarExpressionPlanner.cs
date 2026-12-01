@@ -55,8 +55,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, 1, false, parentGroup);
         if (id == "model.n01.multisetsource.read-query" && NestedQueryProof.Recovery(call.TargetMethod))
         {
-            if (NestedQueryProof.OriginalQuery(call, matcher) is null || call.Arguments is not [{ Value: IInvocationOperation shape }] ||
-                matcher.Match(shape.TargetMethod).Binding?.OperationId != "select.projection-shape")
+            if (NestedQueryProof.OriginalQuery(call, matcher) is null || call.Arguments is not [{ Value: IInvocationOperation suppliedProjection }] ||
+                matcher.Match(suppliedProjection.TargetMethod).Binding?.OperationId != "select.projection-shape")
                 return Reject(call, "ORMPC003", "Recovering a multiset requires its original query and an explicit projection.");
             return Composite(call, binding, null, 1, false, parentGroup);
         }
