@@ -300164,45 +300164,6 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Select``1(Korda.Orm.KeyedMergeColumns{``0},Korda.Orm.Query{``0})",
-      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
-      "MethodName": "Select",
-      "GenericArity": 1,
-      "ParameterTypes": [
-        "Korda.Orm.KeyedMergeColumns`1<!!0>",
-        "Korda.Orm.Query`1<!!0>"
-      ],
-      "RefKinds": [
-        "none",
-        "none"
-      ],
-      "ReturnType": "Korda.Orm.KeyedMerge",
-      "OperationId": "keyed-merge.select",
-      "ReceiverRole": "None",
-      "ParameterRoles": [
-        {
-          "ParameterOrdinal": 0,
-          "Role": "SqlChild",
-          "Minimum": 1,
-          "Maximum": 1,
-          "StaticDomain": null
-        },
-        {
-          "ParameterOrdinal": 1,
-          "Role": "SqlChild",
-          "Minimum": 1,
-          "Maximum": 1,
-          "StaticDomain": null
-        }
-      ],
-      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Select",
-      "ResultRuleId": "metadata.cte-mutation",
-      "EvaluationRecipeId": "evaluate-child",
-      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Select",
-      "AvailabilityId": "keyed-merge.pg18"
-    },
-    {
-      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Select``2(Korda.Orm.KeyedMergeColumns{``0,``1},Korda.Orm.Query{Korda.Orm.Row{``0,``1}})",
       "DeclaringType": "Korda.Orm.KeyedMergeOperations",
       "MethodName": "Select",

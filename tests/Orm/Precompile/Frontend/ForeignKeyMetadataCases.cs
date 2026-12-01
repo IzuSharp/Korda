@@ -38,7 +38,15 @@ internal static class ForeignKeyMetadataCases
             var childInfo = childRow.Describe(new[]{key, Sql.Unique(fk)});
             var schema = Sql.Schema("s").WithContents(tables: new[]{childInfo,parentInfo});
             """;
+        const string composite = """
+            var parent = Table.Define(Sql.Name("parent")); var child = Table.Define(Sql.Name("child"));
+            var pk = parent.Column("id",SqlTypes.Int64); var fk = child.Column("id",SqlTypes.Int64);
+            var code = parent.Column("code",SqlTypes.Text); var link = child.Column("link",SqlTypes.Text);
+            var pr = Sql.TableRow(parent,Sql.SelectDynamic(pk,code).Projection);
+            var cr = Sql.TableRow(child,Sql.SelectDynamic(fk,link).Projection);
+            """;
         positive.AddRange([
+            (composite, "cr.Describe(new[]{Sql.ForeignKey(fk,link).References(parent,pk,code)}).GetReferences()[0].GetKeyFieldsArray(pr.Describe(new[]{Sql.Unique(pk,code)})).Length", 2),
             (common, "schema.GetForeignKeys().Length", 1),
             (common, "(int)schema.GetForeignKeys()[0].GetUpdateRule()!.Value", (int)ReferentialAction.Cascade),
             (common, "(int)schema.GetForeignKeys()[0].GetDeleteRule()!.Value", (int)ReferentialAction.SetNull),
@@ -57,6 +65,7 @@ internal static class ForeignKeyMetadataCases
             (common, "key.Inverse().GetForeignKeyFieldsArray().Length", 1)
         ]);
         ClosedMetadataCases.Verify(basis, profiles, "DeclaredForeignKeys", positive,
+            ($"static int Swapped(OrmSession s) {{ {composite} return Sql.Select(Sql.Literal(cr.Describe(new[]{{Sql.ForeignKey((System.Collections.Generic.IEnumerable<IField>)new IField[]{{fk,link}}).References(parent,(System.Collections.Generic.IEnumerable<IField>)new IField[]{{code,pk}})}}).GetReferences().Length)).Single(s); }}", "ORMPC008"),
             ($"static int WrongTarget(OrmSession s) {{ {common} return Sql.Select(Sql.Literal(childRow.Describe(new[]{{Sql.ForeignKey(fk).References(parent, fk)}}).GetReferences().Length)).Single(s); }}", "ORMPC008"),
             ("""
             static int Open(OrmSession s, System.Collections.Generic.IEnumerable<IField> fields)

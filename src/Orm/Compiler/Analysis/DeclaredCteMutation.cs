@@ -36,7 +36,7 @@ internal static partial class NameInspectionLiteral
             {
                 nameof(KeyedMergeOperations.Key) => state.Key(Fields(1)),
                 nameof(KeyedMergeOperations.Values) => state.Values(Fields(1)),
-                nameof(KeyedMergeOperations.Select) => state.Select(ClosedProjection(args[1], matcher, bindings, allowSourceAlias: true)),
+                nameof(KeyedMergeOperations.Select) => state.Select(ClosedProjection(args[1], matcher, bindings, allowSourceAlias: true, allowScalarFields: true)),
                 _ => throw new UnprovenOperand()
             };
         }
