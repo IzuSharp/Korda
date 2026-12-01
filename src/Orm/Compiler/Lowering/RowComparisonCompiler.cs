@@ -9,7 +9,7 @@ internal static class FixedRowComparison
 
     internal static bool Supports(MethodBinding binding, IMethodSymbol method)
     {
-        if (method.TypeArguments.IsEmpty || method.TypeArguments.Any(t => ScalarValueType.Find(t.SpecialType) is null)) return false;
+        if (method.TypeArguments.IsEmpty || method.TypeArguments.Any(t => t.SpecialType == SpecialType.None || ScalarValueType.Find(t) is null)) return false;
         if (binding.OperationId == "row.constructor")
             return method.Parameters.Length == method.Arity && method.Parameters.All(p =>
                 p.Type is INamedTypeSymbol { MetadataName: "Field`1", ContainingNamespace.Name: "Orm" });
