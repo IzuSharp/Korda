@@ -932,6 +932,27 @@ internal static partial class Program
             throw new Exception("Conditional or null-function capture changed the branch value, null result or source ordering.");
     }
 
+    private static void CheckQuantifiedPatterns(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var any = Sql.Select(Sql.Field(Sql.Value(Read("abc", "value"), SqlTypes.Text).Like(
+            Sql.Any(Sql.Select(Sql.Value(Read("a%", "query"), SqlTypes.Text))))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var empty = Sql.Select(Sql.Field(Sql.Value(Read("abc", "left"), SqlTypes.Text).NotLike(
+            Sql.All(Sql.Select(Sql.Value(Read("a%", "empty"), SqlTypes.Text)).Where(Sql.False())))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var replaced = Sql.Select(Sql.Field(Sql.Value(Read("a_b", "subject"), SqlTypes.Text).Like(Read("wrong", "discarded"))
+            .WithPattern(Sql.Escape(Sql.Value(Read("a_b", "exact"), SqlTypes.Text), '!')).WithPatternEscape('!')))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var literal = Sql.Select(Sql.Literal(Sql.Escape("a_b%!", '!'), SqlTypes.Text))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (any != true || empty != true || replaced != true || literal != "a!_b!%!!" || slots != (limit == 32766 ? 0 : 7) ||
+            string.Join(",", Events) != "value,query,left,empty,subject,discarded,exact")
+            throw new Exception("Quantified pattern, erased field, structural escaping or source capture changed.");
+    }
+
     private static void CheckTextPatterns(SqliteConnection db, SqliteServices services, int limit)
     {
         Events.Clear();
@@ -1025,6 +1046,7 @@ internal static partial class Program
             CheckConversionOperands(connection, services, limit);
             CheckStagedCases(connection, services, limit);
             CheckConditionalFunctions(connection, services, limit);
+            CheckQuantifiedPatterns(connection, services, limit);
             CheckTextPatterns(connection, services, limit);
             CheckCastModel(connection, services, limit);
             CheckConvertedRecord(connection, services, limit);
