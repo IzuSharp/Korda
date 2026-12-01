@@ -37,6 +37,22 @@ internal static class MySqlDocumentPathCases
             }
             Emit("query", query.WithoutWrapper().NullOnEmpty().ErrorOnError());
             Emit("quoted-member", Sql.JsonQuery(input, Sql.Literal("$.\"o'clock.🍑\"", SqlTypes.Text)).NullOnEmpty());
+            var escaped = Sql.Literal("$.\"a\\\"b\".\"slash\\\\key\"[1]", SqlTypes.Text);
+            Emit("escaped-members", Sql.JsonQuery(input, escaped).NullOnEmpty());
+            var sqlEscapes = profile with { Settings = profile.Settings.Remove("NO_BACKSLASH_ESCAPES") };
+            try
+            {
+                new TestWriter(sqlEscapes, _ => throw new Exception("A rejected escaped path consumed its document.")).Render(
+                    Sql.JsonQuery(input, escaped).NullOnEmpty().Node);
+                throw new Exception("An escaped JSON member entered a profile with unverified SQL string spelling.");
+            }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.json-table-path.path-spelling") { }
+            var encoded = Sql.Literal("$.\"\\ud83d\\ude42\\u002fkey\"", SqlTypes.Text);
+            Emit("unicode-member", Sql.JsonValue(input, encoded).Returning(SqlTypes.NullableText).NullOnEmpty());
+            var control = Sql.Literal("$.\"cut\\u0000\\tkey\"", SqlTypes.Text);
+            Emit("control-member", Sql.JsonQuery(input, control).NullOnEmpty());
+            foreach (var invalidPath in new[] { "$.\"bad\\q\"", "$.\"\\ud800\"", "$.\"a\\\"b\"[*]" })
+                Reject(Sql.JsonQuery(input, Sql.Literal(invalidPath, SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-cardinality");
             Emit("composed", Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty()));
             Emit("nested", Sql.JsonArray(Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty())));
             var sub = Sql.Select(query.WithoutWrapper().As("payload"));
