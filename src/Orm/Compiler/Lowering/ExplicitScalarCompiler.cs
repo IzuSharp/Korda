@@ -28,27 +28,16 @@ internal static class ExplicitScalarCompiler
         var column = SqlSemanticBuilder.ProjectColumn(expression, descriptor, 0, ordinalAliases: false);
         var shape = ResultShape.Flat([column]);
         var node = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
-        switch (source.ValueType.Member)
+        var statement = new CompiledStatement(node, shape);
+        foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
+            p => SqlRenderer.Compile(statement, p, null), rejected, token, knownSource: "render"))
         {
-            case nameof(SqlTypes.Int8): Render(SqlTypes.Int8); break;
-            case nameof(SqlTypes.NullableInt8): Render(SqlTypes.NullableInt8); break;
-            case nameof(SqlTypes.UInt8): Render(SqlTypes.UInt8); break;
-            case nameof(SqlTypes.DecimalInteger): Render(SqlTypes.DecimalInteger); break;
-            case nameof(SqlTypes.NullableDecimalInteger): Render(SqlTypes.NullableDecimalInteger); break;
-            case nameof(SqlTypes.NullableUInt8): Render(SqlTypes.NullableUInt8); break;
-            case nameof(SqlTypes.Int16): Render(SqlTypes.Int16); break;
-            case nameof(SqlTypes.NullableInt16): Render(SqlTypes.NullableInt16); break;
-            case nameof(SqlTypes.UInt16): Render(SqlTypes.UInt16); break;
-            case nameof(SqlTypes.NullableUInt16): Render(SqlTypes.NullableUInt16); break;
-            case nameof(SqlTypes.UInt32): Render(SqlTypes.UInt32); break;
-            case nameof(SqlTypes.NullableUInt32): Render(SqlTypes.NullableUInt32); break;
-            case nameof(SqlTypes.Int32): Render(SqlTypes.Int32); break;
-            case nameof(SqlTypes.Int64): Render(SqlTypes.Int64); break;
-            case nameof(SqlTypes.Text): Render(SqlTypes.Text); break;
-            case nameof(SqlTypes.Boolean): Render(SqlTypes.Boolean); break;
-            case nameof(SqlTypes.Decimal): Render(SqlTypes.Decimal); break;
-            case nameof(SqlTypes.Float64): Render(SqlTypes.Float64); break;
-            default: throw new InvalidOperationException("Unsupported explicit parameter type.");
+            if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot != slot || p.Type != descriptor || p.ElementIndex != -1))
+                throw new InvalidOperationException("Unexpected explicit scalar occurrence.");
+            templates.Add(profile.Name, new(template.Id, template.Sql, profile.Profile, template.Parameters,
+                template.Lists, template.Result) { AppliedRuleIds = template.AppliedRules });
+            layouts.Add(new(0, profile.Name), new([], [.. template.Parameters.Select(p =>
+                new OccurrenceTokenBinding(p.Ordinal, 0, -1, TokenSourceKind.ExplicitParameterInput, 0, 0))]));
         }
 
         var steps = ImmutableArray.CreateBuilder<EvaluationStep>();
@@ -78,21 +67,5 @@ internal static class ExplicitScalarCompiler
             "Args_" + site.SiteId, shape, identity.CanonicalName, [], [.. profiles.Where(p => templates.ContainsKey(p.Name))], replay, "Entry_" + site.SiteId)
             { ExplicitScalar = source };
 
-        void Render<T>(SqlType<T> type)
-        {
-            // Supply the renderer its actual built-in CLR result type. The complete SQL node
-            // and declared layout above are built independently of this typed result carrier.
-            var field = new Field<T>(type, expression, ParameterValues.Empty);
-            var query = new Query<T>(new Projection<T>(shape, [field]), node, ParameterValues.Empty);
-            foreach (var (profile, template) in ProfileLowering.Render(profiles, known, p => SqlRenderer.Render(query, p), rejected, token, knownSource: "render"))
-            {
-                if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot != slot || p.Type != descriptor || p.ElementIndex != -1))
-                    throw new InvalidOperationException("Unexpected explicit scalar occurrence.");
-                templates.Add(profile.Name, new(template.Id, template.Sql, template.Profile, template.Parameters,
-                    template.ListParameters, template.Result) { AppliedRuleIds = template.AppliedRuleIds });
-                layouts.Add(new(0, profile.Name), new([], [.. template.Parameters.Select(p =>
-                    new OccurrenceTokenBinding(p.Ordinal, 0, -1, TokenSourceKind.ExplicitParameterInput, 0, 0))]));
-            }
-        }
     }
 }

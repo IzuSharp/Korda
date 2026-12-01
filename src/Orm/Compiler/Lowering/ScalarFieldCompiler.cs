@@ -7,6 +7,54 @@ namespace Korda.Orm.Compiler.Lowering;
 // Scalar functions consume immutable nodes. Typed handles connect their results to projection and predicate builders.
 internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, SqlTypeDescriptor int32, SqlTypeDescriptor text)
 {
+    internal sealed record Builders(Func<ScalarExpressionPlan, IField> Field, Func<ScalarExpressionPlan, IStatementPart> Query);
+
+    internal Builders For(ScalarValueType type)
+    {
+        return type.Member switch
+        {
+            nameof(SqlTypes.Int8) => Typed<sbyte>(e => Leaf(e, SqlTypes.Int8)),
+            nameof(SqlTypes.NullableInt8) => Typed<sbyte?>(e => Leaf(e, SqlTypes.NullableInt8)),
+            nameof(SqlTypes.UInt8) => Typed<byte>(e => Leaf(e, SqlTypes.UInt8)),
+            nameof(SqlTypes.DecimalInteger) => Typed<System.Numerics.BigInteger>(e => Leaf(e, SqlTypes.DecimalInteger)),
+            nameof(SqlTypes.NullableDecimalInteger) => Typed<System.Numerics.BigInteger?>(e => Leaf(e, SqlTypes.NullableDecimalInteger)),
+            nameof(SqlTypes.NullableUInt8) => Typed<byte?>(e => Leaf(e, SqlTypes.NullableUInt8)),
+            nameof(SqlTypes.Int16) => Typed<short>(e => Leaf(e, SqlTypes.Int16)),
+            nameof(SqlTypes.NullableInt16) => Typed<short?>(e => Leaf(e, SqlTypes.NullableInt16)),
+            nameof(SqlTypes.UInt16) => Typed<ushort>(e => Leaf(e, SqlTypes.UInt16)),
+            nameof(SqlTypes.NullableUInt16) => Typed<ushort?>(e => Leaf(e, SqlTypes.NullableUInt16)),
+            nameof(SqlTypes.UInt32) => Typed<uint>(e => Leaf(e, SqlTypes.UInt32)),
+            nameof(SqlTypes.NullableUInt32) => Typed<uint?>(e => Leaf(e, SqlTypes.NullableUInt32)),
+            nameof(SqlTypes.Int32) => Typed(Int32),
+            nameof(SqlTypes.NullableInt32) => Typed<int?>(e => Leaf(e, SqlTypes.NullableInt32)),
+            nameof(SqlTypes.Binary) => Typed(Binary),
+            nameof(SqlTypes.Int64) => Typed(Int64),
+            nameof(SqlTypes.NullableInt64) => Typed<long?>(e => Leaf(e, SqlTypes.NullableInt64)),
+            nameof(SqlTypes.Float32) => Typed<float>(e => Leaf(e, SqlTypes.Float32)),
+            nameof(SqlTypes.NullableFloat32) => Typed<float?>(e => Leaf(e, SqlTypes.NullableFloat32)),
+            nameof(SqlTypes.Boolean) => Typed<bool>(e => Leaf(e, SqlTypes.Boolean)),
+            nameof(SqlTypes.Text) => Typed(Text),
+            nameof(SqlTypes.Date) => Typed<System.DateOnly>(e => Leaf(e, SqlTypes.Date)),
+            nameof(SqlTypes.NullableDate) => Typed<System.DateOnly?>(e => Leaf(e, SqlTypes.NullableDate)),
+            nameof(SqlTypes.Time) => Typed<System.TimeOnly>(e => Leaf(e, SqlTypes.Time)),
+            nameof(SqlTypes.NullableTime) => Typed<System.TimeOnly?>(e => Leaf(e, SqlTypes.NullableTime)),
+            nameof(SqlTypes.Timestamp) => Typed<System.DateTime>(e => Leaf(e, SqlTypes.Timestamp)),
+            nameof(SqlTypes.NullableTimestamp) => Typed<System.DateTime?>(e => Leaf(e, SqlTypes.NullableTimestamp)),
+            nameof(SqlTypes.TimestampTz) => Typed<System.DateTimeOffset>(e => Leaf(e, SqlTypes.TimestampTz)),
+            nameof(SqlTypes.NullableTimestampTz) => Typed<System.DateTimeOffset?>(e => Leaf(e, SqlTypes.NullableTimestampTz)),
+            nameof(SqlTypes.Uuid) => Typed<System.Guid>(e => Leaf(e, SqlTypes.Uuid)),
+            nameof(SqlTypes.NullableUuid) => Typed<System.Guid?>(e => Leaf(e, SqlTypes.NullableUuid)),
+            nameof(SqlTypes.Float64) => Typed<double>(e => Leaf(e, SqlTypes.Float64)),
+            nameof(SqlTypes.NullableFloat64) => Typed<double?>(e => Leaf(e, SqlTypes.NullableFloat64)),
+            nameof(SqlTypes.Decimal) => Typed<decimal>(e => Leaf(e, SqlTypes.Decimal)),
+            nameof(SqlTypes.NullableDecimal) => Typed<decimal?>(e => Leaf(e, SqlTypes.NullableDecimal)),
+            _ => throw new InvalidOperationException("Unknown scalar field carrier.")
+        };
+
+        Builders Typed<T>(Func<ScalarExpressionPlan, Field<T>> field) =>
+            new(field, expression => Query(expression, field));
+    }
+
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
         if (ArithmeticRecipe.Kind(expression.Binding) is { } kind)
@@ -128,7 +176,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         _ => Sql.Select(field(expression))
     };
 
-    private Condition Predicate(ScalarExpressionPlan expression)
+    internal Condition Predicate(ScalarExpressionPlan expression)
     {
         var operands = expression.Operands;
         switch (expression.Binding.OperationId)

@@ -618,6 +618,12 @@ internal static partial class Program
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckScalarComparisons(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
+            foreach (double? value in new double?[] { Math.BitIncrement(1d), null })
+            {
+                Events.Clear();
+                if (ExplicitNullableDouble(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit, value) != value ||
+                    string.Join(",", Events) != "profile,snapshot,session") throw new Exception("Explicit nullable double lost its value or binding order.");
+            }
             CheckLiftedNumbers(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckTemporalScalars(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckBinarySnapshots(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
@@ -774,6 +780,13 @@ internal static partial class Program
     private static double ExplicitFloat64(OrmSession session, int limit, double input)
     {
         var handle = Sql.Param("input", SqlTypes.Float64);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(handle)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(ParameterValues.Empty.With(handle, Read(input, "snapshot"))).First(Read(session, "session"));
+    }
+
+    private static double? ExplicitNullableDouble(OrmSession session, int limit, double? input)
+    {
+        var handle = Sql.Param("input", SqlTypes.NullableFloat64);
         return SqlRenderer.Render(Sql.Select(Sql.Value(handle)), SqliteProfile.Create(Read(limit, "profile")))
             .Bind(ParameterValues.Empty.With(handle, Read(input, "snapshot"))).First(Read(session, "session"));
     }

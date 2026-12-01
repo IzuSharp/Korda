@@ -87,26 +87,40 @@ internal static class ScalarTests
             throw new InvalidOperationException("An ordinary Int32 column acquired a literal conversion.");
     }
 
-    internal static async Task PromotedIntegerResults(OrmSession session, MySqlConnection connection, MySqlServices services)
+    internal static async Task PromotedIntegerResults(OrmSession session, SqlProfile profile, MySqlConnection connection, MySqlServices services)
     {
+        string? signed = profile.Family == DatabaseFamily.MariaDb ? "mariadb.signed.int64" : null;
+        var narrow = Sql.Select(Sql.Literal(3).Cast(SqlTypes.Int64));
+        var wide = Sql.Select(Sql.Literal(long.MaxValue).Cast(SqlTypes.Int64));
+        var derived = Sql.Select(Sql.Literal(-7).Cast(SqlTypes.Int64).As("n")).AsTable("casts");
+        var nested = Sql.Select(derived.Column("n", SqlTypes.Int64)).From(derived);
+        if (SqlRenderer.Render(narrow, profile).Result.Columns[0].ConversionId != signed ||
+            SqlRenderer.Render(wide, profile).Result.Columns[0].ConversionId != signed ||
+            SqlRenderer.Render(nested, profile).Result.Columns[0].ConversionId != signed ||
+            await narrow.SingleAsync(session) != 3L || await wide.SingleAsync(session) != long.MaxValue ||
+            await nested.SingleAsync(session) != -7L)
+            throw new InvalidOperationException("The signed integer literal CAST lost its value, width or derived projection origin.");
+        var physical = Table.Define(Sql.Name("physical"));
+        if (SqlRenderer.Render(Sql.Select(physical.Column("n", SqlTypes.Int64)).From(physical), profile).Result.Columns[0].ConversionId is not null)
+            throw new InvalidOperationException("An ordinary BIGINT column acquired a signed expression conversion.");
         foreach (var (value, divisor, quotient, remainder) in new (long?, long, long?, long?)[]
             { (-17, 5, -3, -2), (long.MaxValue, 1, long.MaxValue, 0), (long.MinValue, 1, long.MinValue, 0), (null, 3, null, null) })
         {
             var quotientQuery = Sql.Select(Sql.Value(value).IntegerDivide(divisor));
             var remainderQuery = Sql.Select(Sql.Value(value).Modulo(divisor));
-            string? expectedCodec = session.Profile.Family == DatabaseFamily.MariaDb ? "mariadb.arithmetic.int64" : null;
-            if (SqlRenderer.Render(quotientQuery, session.Profile).Result.Columns[0].ConversionId != expectedCodec ||
+            string? expectedCodec = profile.Family == DatabaseFamily.MariaDb ? "mariadb.signed.int64" : null;
+            if (SqlRenderer.Render(quotientQuery, profile).Result.Columns[0].ConversionId != expectedCodec ||
                 await quotientQuery.SingleAsync(session) != quotient || await remainderQuery.SingleAsync(session) != remainder)
                 throw new Exception("Promoted Int64 arithmetic did not retain its signed result.");
         }
 
-        if (session.Profile.Family == DatabaseFamily.MariaDb)
+        if (profile.Family == DatabaseFamily.MariaDb)
         {
             await using var command = connection.CreateCommand();
             command.CommandText = "SELECT CAST(17 AS DECIMAL(8,0)) AS total";
             await using var reader = await command.ExecuteReaderAsync();
             if (!await reader.ReadAsync()) throw new Exception("Expected the decimal control row.");
-            var declared = new ResultColumn(0, "total", SqlTypes.Int64.Descriptor, "mariadb.arithmetic.int64");
+            var declared = new ResultColumn(0, "total", SqlTypes.Int64.Descriptor, "mariadb.signed.int64");
             Reject("KORM-MAP-002", () => services.ValidateReaderColumn(reader, 0, declared, new(0, "total", typeof(long), false)));
         }
     }
@@ -121,6 +135,31 @@ internal static class ScalarTests
         }
         if (await Sql.Select(Sql.SubstringNullable(Sql.Literal<string?>(null), 1, 1)).SingleAsync(session) is not null)
             throw new Exception("SUBSTRING of a typed NULL text literal returned a value.");
+    }
+
+    internal static async Task ScalarMeasures(OrmSession session, SqlProfile profile)
+    {
+        foreach (bool missing in new[] { false, true })
+        {
+            byte[]? bytes = missing ? null : [0, 255, 32];
+            string? text = missing ? null : "abç";
+            (Field<int?> Field, int Expected)[] cases =
+            [
+                (Sql.AsciiNullable(text), 97), (Sql.SignNullable(missing ? null : (double?)-1.5), -1),
+                (Sql.CharLengthNullable(text), 3), (Sql.OctetLengthNullable(text), 4), (Sql.BitLengthNullable(text), 32),
+                (Sql.PositionNullable(text, "ç"), 3), (Sql.BinaryLengthNullable(bytes), 3),
+                (Sql.BinaryOctetLengthNullable(Sql.BinarySubstringNullable(bytes, 1, 2)), 2),
+                (Sql.BinaryBitLengthNullable(bytes), 24), (Sql.BinaryPositionNullable(bytes, new byte[] { 255 }), 2),
+                (Sql.VendorUncompressedLengthNullable(Sql.VendorCompressNullable(bytes)), 3)
+            ];
+            foreach (var (field, expected) in cases)
+            {
+                var query = Sql.Select(field);
+                if (SqlRenderer.Render(query, profile).Result.Columns[0].ConversionId != "cast.int32.checked" ||
+                    await query.SingleAsync(session) != (missing ? (int?)null : expected))
+                    throw new Exception("The signed scalar measurement lost its declared Int32 or SQL NULL.");
+            }
+        }
     }
 
     internal static async Task WidthBuckets(OrmSession session)

@@ -91,6 +91,7 @@ internal static class ExplicitBindingCases
         Check(SqlTypes.Boolean, "ExplicitBoolean");
         Check(SqlTypes.Decimal, "ExplicitDecimal");
         Check(SqlTypes.Float64, "ExplicitFloat64");
+        Check(SqlTypes.NullableFloat64, "ExplicitNullableDouble");
 
         void Check<T>(SqlType<T> type, string method)
         {
