@@ -5,6 +5,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import sys
+import time
 from xml.etree import ElementTree as XML
 
 import capability_selection
@@ -21,6 +23,7 @@ def verify():
             assert result.returncode and failure in result.stdout, result.stdout
         elif result.returncode:
             raise RuntimeError(result.stdout)
+        return result.stdout
 
     for project in ["Compiler", "Precompile.Build", "Generation"]:
         run("dotnet", "build", ORM / project, "-c", "Release", "-m:1", "-p:RestoreLockedMode=true")
@@ -79,10 +82,25 @@ public class App {
         XML.SubElement(items, "ProjectReference", Include=str(ORM / "Dialects/Sqlite/Korda.Orm.Dialects.Sqlite.csproj"))
         XML.SubElement(items, "ProjectReference", Include=str(ORM / "Schema/Korda.Orm.SchemaModel.csproj"))
         XML.SubElement(items, "Analyzer", Include=str(ORM / "Generation/bin/Release/netstandard2.0/Korda.Orm.Generators.dll"))
+        gate = XML.SubElement(project, "Target", Name="HoldPhysicalSchemaInputs", AfterTargets="KordaOrmPrepareCompilation",
+                              Condition="'$(HoldPhysicalSchemaInputs)' == 'true' and '$(DesignTimeBuild)' != 'true'")
+        XML.SubElement(gate, "WriteLinesToFile", File="$(IntermediateOutputPath)physical-inputs.txt", Overwrite="true",
+                       Lines="@(Compile->'%(FullPath)')")
+        XML.SubElement(gate, "Exec", Command='"' + sys.executable + '" "$(MSBuildProjectDirectory)/wait_for_ide.py"')
+        (app / "wait_for_ide.py").write_text("""from pathlib import Path
+import time
+root = Path(__file__).parent
+(root / "physical-ready").touch()
+deadline = time.monotonic() + 180
+while not (root / "resume-physical").exists():
+    if time.monotonic() >= deadline:
+        raise RuntimeError("Timed out waiting for the overlapping IDE analysis")
+    time.sleep(0.1)
+""")
         path = app / "App.csproj"
         XML.ElementTree(project).write(path, encoding="utf-8")
         def build(*args, **kw):
-            run("dotnet", "build", path, "-c", "Release", "-m:1", *args, **kw)
+            return run("dotnet", "build", path, "-c", "Release", "-m:1", *args, **kw)
         build()
         obj = app / "obj/Release/net11.0"
         store = obj / "KordaOrm"
@@ -111,16 +129,41 @@ public class App {
         stamp = obj / "KordaOrmCompileState.cache"
         inventory = store / "retained-generations.json"
         normal_files = [store / "current.json", inventory, stamp, private_config]
-        normal_state = [(f.read_bytes(), f.stat().st_mtime_ns) for f in normal_files]
-        run("dotnet", "msbuild", path, "-t:Compile", "-p:DesignTimeBuild=true", "-p:Configuration=Release",
-            "-p:SkipCompilerExecution=true", "-p:ProvideCommandLineArgs=true")
-        ide_result = json.loads((obj / "ide-result.json").read_bytes())
-        assert ide_result["outcome"] == "Completed" and ide_result["analyzedSchemas"] == [evidence]
-        assert not ide_result["replacements"] and not ide_result["generatedFiles"]
-        ide_inputs = (obj / "ide-inputs.txt").read_text().splitlines()
-        assert "Public.cs" in ide_inputs and "Archive.korda-schema.json=Generate" in ide_inputs
-        assert not any("KordaOrm/generations/" in f for f in ide_inputs)
-        assert normal_state == [(f.read_bytes(), f.stat().st_mtime_ns) for f in normal_files]
+        with (root / "physical-build.log").open("w+") as log:
+            physical_build = subprocess.Popen(["dotnet", "build", path, "--no-restore", "-c", "Release", "-m:1",
+                "-p:HoldPhysicalSchemaInputs=true", "-p:BuildProjectReferences=false"], cwd=app, stdout=log, stderr=subprocess.STDOUT)
+            try:
+                deadline = time.monotonic() + 180
+                while not (app / "physical-ready").exists():
+                    if physical_build.poll() is not None or time.monotonic() >= deadline:
+                        log.seek(0)
+                        raise RuntimeError("Normal build did not reach the schema gate. " + log.read())
+                    time.sleep(0.1)
+                normal_state = [(f.read_bytes(), f.stat().st_mtime_ns) for f in normal_files]
+                schema_files = [obj / f["ownedRelativePath"] for f in manifest["generatedFiles"] if f["kind"] == "Schema"]
+                physical_inputs = (obj / "physical-inputs.txt").read_text(encoding="utf-8-sig").splitlines()
+                assert schema_files and len(set(schema_files)) == len(schema_files)
+                assert all(physical_inputs.count(str(path)) == 1 for path in schema_files)
+                run("dotnet", "msbuild", path, "-t:Compile", "-p:DesignTimeBuild=true", "-p:Configuration=Release",
+                    "-p:SkipCompilerExecution=true", "-p:ProvideCommandLineArgs=true")
+                ide_result = json.loads((obj / "ide-result.json").read_bytes())
+                assert ide_result["outcome"] == "Completed" and ide_result["analyzedSchemas"] == [evidence]
+                assert not ide_result["replacements"] and not ide_result["generatedFiles"]
+                ide_inputs = (obj / "ide-inputs.txt").read_text().splitlines()
+                assert "Public.cs" in ide_inputs and "Archive.korda-schema.json=Generate" in ide_inputs
+                assert not any("KordaOrm/generations/" in f for f in ide_inputs)
+                assert normal_state == [(f.read_bytes(), f.stat().st_mtime_ns) for f in normal_files]
+                assert physical_build.poll() is None
+            finally:
+                (app / "resume-physical").touch()
+                try:
+                    physical_build.wait(timeout=180)
+                except subprocess.TimeoutExpired:
+                    physical_build.kill()
+                    physical_build.wait()
+            if physical_build.returncode:
+                log.seek(0)
+                raise RuntimeError(log.read())
         assert not list((store / "requests").iterdir())
         build("--no-restore", "-p:KordaOrmPrecompileMode=Off")
         assert key + b"Generate" in generator_config.read_bytes() and (store / "current.json").read_bytes() == pointer
@@ -229,6 +272,9 @@ public class App {
         explicit.write_bytes(accepted)
         build("--no-restore")
         assert (store / "current.json").read_bytes() == pointer
+        from site_profiles import verify as verify_site_profiles
+        verify_site_profiles(app, profile, approved["sites"][0], build)
+        pointer = (store / "current.json").read_bytes()
         schema.write_bytes(b"{}")
         build("--no-restore", failure="ORMPC007")
         assert (store / "current.json").read_bytes() == pointer

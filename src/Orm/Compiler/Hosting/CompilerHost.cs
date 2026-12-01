@@ -73,13 +73,18 @@ internal static class CompilerHost
                 var plan = candidate.Plan;
                 if (plan != null)
                 {
-                    var templates = plan.Variants.SelectMany(v => v.Templates.Values).ToArray();
+                    long sqlBytes = plan.Variants.SelectMany(v => v.Templates.Values).Sum(t => (long)Encoding.UTF8.GetByteCount(t.Sql));
                     string? reason = null;
                     string missCode = "ORMPC012";
-                    if (templates.Length > request.MaxVariants || templates.Sum(t => (long)Encoding.UTF8.GetByteCount(t.Sql)) > request.MaxSqlBytes)
+                    if (plan.Variants.Length > request.MaxVariants)
                     {
                         missCode = "ORMPC010";
-                        reason = "Static profile/variant plans exceed the configured budget.";
+                        reason = $"The site requires {plan.Variants.Length} variants, exceeding KordaOrmMaxVariants={request.MaxVariants}.";
+                    }
+                    else if (sqlBytes > request.MaxSqlBytes)
+                    {
+                        missCode = "ORMPC010";
+                        reason = $"The site's candidate SQL templates require {sqlBytes} UTF-8 bytes, exceeding KordaOrmMaxSqlBytes={request.MaxSqlBytes}.";
                     }
                     else if (CompiledSiteEmitter.TryEmit(schema.Compilation, plan, out var replacement, out reason))
                         replacements.Add(replacement);
