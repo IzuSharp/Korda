@@ -356,7 +356,9 @@ internal static class RowComparisonConsumer
             if (actual != 1 || !trace.SequenceEqual(["left", "lower", "upper", "session"]))
                 throw new Exception("The variable range lost its lower or upper stage.");
             actual = original ? OriginalRows.SingleColumnMember(3, equal ? 3 : 4, session) : CompiledRows.SingleColumnMember(3, equal ? 3 : 4, session);
-            if (actual != (equal ? 1 : 0)) throw new Exception("The single-column typed projection changed row membership.");
+            if (actual != (equal ? 1 : 0)) throw new Exception("The single-column scalar projection changed row membership.");
+            actual = original ? OriginalRows.SingleRecordEqual(3, equal ? 3 : 4, session) : CompiledRows.SingleRecordEqual(3, equal ? 3 : 4, session);
+            if (actual != (equal ? 1 : 0)) throw new Exception("The single-column typed record projection changed comparison.");
         }
     }
 

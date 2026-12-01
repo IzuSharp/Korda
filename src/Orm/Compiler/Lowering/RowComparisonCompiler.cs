@@ -192,7 +192,7 @@ internal static class FixedRowComparison
 
     internal static string? RowSubqueryKind(ITypeSymbol type) => type is INamedTypeSymbol
         { Name: "Query" or "QuantifiedQuery", TypeArguments: [INamedTypeSymbol result] } query &&
-        (IsRecord(result) && result.Arity >= 1 && result.TypeArguments.All(t => ScalarValueType.Find(t) is not null) ||
+        (ScalarValueType.Find(result) is not null || IsRecord(result) && result.Arity >= 1 && result.TypeArguments.All(t => ScalarValueType.Find(t) is not null) ||
          result is { Name: nameof(DynamicRecord), Arity: 0, ContainingAssembly.Name: "Korda.Orm.Contracts" })
         ? query.Name : null;
 
@@ -288,6 +288,12 @@ internal sealed partial class ScalarFieldCompiler
     {
         if (expression.Binding.OperationId == "select.where")
             return Subquery(expression.Operands[0]).Where(Predicate(expression.Operands[1]));
+        if (expression.Binding.OperationId is "select.projection" or "select.distinct-projection" &&
+            expression.Binding.ResultRuleId == "projection.scalar" && expression.Operands is [var field])
+        {
+            var scalar = Sql.Select(QueryProjection.Create<DynamicRecord>([Field(field)], ordinalAliases: false));
+            return expression.Binding.OperationId == "select.distinct-projection" ? scalar.Distinct() : scalar;
+        }
         if (expression.Binding.OperationId == "select.projection" && expression.Invocation.TargetMethod.Name == nameof(Sql.SelectDynamic))
             return Sql.SelectDynamic([.. expression.Operands.Select(Field)]);
         if (expression.Binding.OperationId == "select.projection" && expression.Operands is [var shape] &&

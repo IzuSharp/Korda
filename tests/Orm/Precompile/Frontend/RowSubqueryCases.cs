@@ -20,7 +20,9 @@ internal static class RowSubqueryCases
             var sourceQuery = degree == 1 ? $"Sql.Select(Sql.Project<Row<int>>({fields}))" : $"Sql.Select({fields})";
             var query = sourceQuery + ".Where(Sql.True())";
             var distinct = degree == 1 ? sourceQuery : $"Sql.SelectDistinct({fields})";
-            var conditions = new List<string> { $"{receiver}.In({query})", $"{receiver}.NotIn({distinct})" };
+            var membership = degree == 1 ? $"Sql.Select({fields}).Where(Sql.True())" : query;
+            var distinctMembership = degree == 1 ? $"Sql.SelectDistinct({fields})" : distinct;
+            var conditions = new List<string> { $"{receiver}.In({membership})", $"{receiver}.NotIn({distinctMembership})" };
             foreach (var comparison in comparisons)
             {
                 conditions.Add($"{receiver}.{comparison}({query})");

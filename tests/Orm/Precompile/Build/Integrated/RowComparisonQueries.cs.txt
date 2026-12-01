@@ -80,7 +80,11 @@ internal static class CompiledRows
             .And(new IField[] { Sql.Value(read("upper")) })).FirstOrDefault(session());
 
     internal static int SingleColumnMember(int left, int right, OrmSession session) =>
-        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(left)).In(Sql.Select(Sql.Project<Row<int>>(Sql.Value(right))).Where(Sql.True())))
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(left)).In(Sql.Select(Sql.Value(right)).Where(Sql.True())))
+            .FirstOrDefault(session);
+
+    internal static int SingleRecordEqual(int left, int right, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(left)).Eq(Sql.Select(Sql.Project<Row<int>>(Sql.Value(right)))))
             .FirstOrDefault(session);
 
     internal static int CheckedSqlMembers(int value, Func<OrmSession> session) =>

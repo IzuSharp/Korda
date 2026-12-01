@@ -186746,13 +186746,13 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-      "DocumentationId": "M:Korda.Orm.RowOperations.In``1(Korda.Orm.RowExpression{``0},Korda.Orm.Query{Korda.Orm.Row{``0}})",
+      "DocumentationId": "M:Korda.Orm.RowOperations.In``1(Korda.Orm.RowExpression{``0},Korda.Orm.Query{``0})",
       "DeclaringType": "Korda.Orm.RowOperations",
       "MethodName": "In",
       "GenericArity": 1,
       "ParameterTypes": [
         "Korda.Orm.RowExpression`1<!!0>",
-        "Korda.Orm.Query`1<Korda.Orm.Row`1<!!0>>"
+        "Korda.Orm.Query`1<!!0>"
       ],
       "RefKinds": [
         "none",
@@ -186785,13 +186785,13 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-      "DocumentationId": "M:Korda.Orm.RowOperations.NotIn``1(Korda.Orm.RowExpression{``0},Korda.Orm.Query{Korda.Orm.Row{``0}})",
+      "DocumentationId": "M:Korda.Orm.RowOperations.NotIn``1(Korda.Orm.RowExpression{``0},Korda.Orm.Query{``0})",
       "DeclaringType": "Korda.Orm.RowOperations",
       "MethodName": "NotIn",
       "GenericArity": 1,
       "ParameterTypes": [
         "Korda.Orm.RowExpression`1<!!0>",
-        "Korda.Orm.Query`1<Korda.Orm.Row`1<!!0>>"
+        "Korda.Orm.Query`1<!!0>"
       ],
       "RefKinds": [
         "none",

@@ -37,7 +37,7 @@ def verify(root, config, version, env, run):
     memberships = [s for s in sites if "row.membership" in s["bindingIds"]]
     assert len(memberships) == 10
     subqueries = [s for s in sites if "row.subquery-compare" in s["bindingIds"] or "row.quantified" in s["bindingIds"]]
-    assert len(subqueries) == 3
+    assert len(subqueries) == 4
     components = [s for s in sites if "row.components" in s["bindingIds"]]
     record_fields = [s for s in sites if "model.n01.record.read-field" in s["bindingIds"]]
     assert len(record_fields) == 1 and "row.record" in record_fields[0]["bindingIds"]
