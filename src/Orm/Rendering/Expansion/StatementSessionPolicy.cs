@@ -12,10 +12,16 @@ internal static class StatementSessionPolicy
             var requirement = StatementSessionRequirement.None;
             foreach (var statement in block.Statements)
             {
-                // The present anonymous-block lowering proves a native nested control or no-op.
-                // Other statement variants need an independent transaction-effect rule.
-                var child = statement is ControlStatementNode or StatementBlockNode
-                    ? Classify(statement, profile) : StatementSessionRequirement.DriverOnly;
+                var child = statement switch
+                {
+                    ControlStatementNode or StatementBlockNode => Classify(statement, profile),
+                    // PostgreSQL CTAS, CREATE VIEW and non-returning INSERT SELECT participate in the caller's transaction.
+                    DdlCommandNode { Verb: DdlVerb.Create, Object: DdlObject.Table, Actions: [DefineTable { As: not null }] }
+                        or DdlCommandNode { Verb: DdlVerb.Create, Object: DdlObject.View, Actions: [DefineView { As: not null }] }
+                        or InsertNode { Source: QuerySource, Returning: null }
+                        when HasKnownEffects(statement) => StatementSessionRequirement.None,
+                    _ => StatementSessionRequirement.DriverOnly
+                };
                 if (child > requirement) requirement = child;
             }
             return requirement;
@@ -37,6 +43,10 @@ internal static class StatementSessionPolicy
             _ => StatementSessionRequirement.DriverOnly
         };
     }
+
+    private static bool HasKnownEffects(SqlNode node) =>
+        node is not (SqlFragmentNode or NamedFunctionNode or TableFunctionNode { Operation: TableFunctionKind.Named }) &&
+            QueryExpressions.Children(node).All(HasKnownEffects);
 
     internal static void WriteFingerprintSuffix(BinaryWriter writer, StatementSessionRequirement requirement)
     {
