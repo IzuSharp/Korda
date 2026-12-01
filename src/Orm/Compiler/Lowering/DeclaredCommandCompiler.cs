@@ -25,13 +25,30 @@ internal static class DeclaredCommandCompiler
             throw new ProfileLoweringException("ORMPC003", "The declared command has no proved construction.");
         var (binding, error) = matcher.Match(constructor.TargetMethod);
         if (error is not null) throw new ProfileLoweringException(error, "The declared command needs an exact binding.");
-        bool templateParts = constructor.TargetMethod.Parameters is [_, _, { Name: "parts", IsParams: true }];
-        if (binding!.OperationId != "declared.command" || binding.ReplayRecipeId != "Korda.Orm.Sql.Command" ||
-            !templateParts && constructor.TargetMethod.Parameters is not [_, _, { Name: "firstBinding" }, { IsParams: true }]) return null;
-        var profileOperand = constructor.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
+        var source = constructor;
+        RawCommandSource? raw = null;
+        if (binding!.ReplayRecipeId == "Korda.Orm.SqlFragment.AsCommand" &&
+            binding.DocumentationId == "M:Korda.Orm.SqlFragment.AsCommand(System.Boolean)")
+        {
+            if (constructor.Instance is not IInvocationOperation fragment)
+                throw new ProfileLoweringException("ORMPC003", "The declared command has no proved fragment source.");
+            var (origin, problem) = matcher.Match(fragment.TargetMethod);
+            if (problem is not null) throw new ProfileLoweringException(problem, "The fragment source needs an exact binding.");
+            if (origin is not { OperationId: "declared.raw", ReplayRecipeId: "Korda.Orm.Sql.Raw",
+                    DocumentationId: "M:Korda.Orm.Sql.Raw(Korda.Orm.SqlProfile,System.String)" })
+                throw new ProfileLoweringException("ORMPC012", "The fragment source has no declared command recipe.");
+            if (constructor.Arguments is not [var policy] || policy.Value.ConstantValue is not { HasValue: true, Value: bool allow })
+                throw new ProfileLoweringException("ORMPC004", "The all-row permission must be a structural constant.");
+            raw = new(fragment, origin, allow);
+            source = fragment;
+        }
+        bool templateParts = source.TargetMethod.Parameters is [_, _, { Name: "parts", IsParams: true }];
+        if (raw is null && (binding.OperationId != "declared.command" || binding.ReplayRecipeId != "Korda.Orm.Sql.Command" ||
+            !templateParts && source.TargetMethod.Parameters is not [_, _, { Name: "firstBinding" }, { IsParams: true }])) return null;
+        var profileOperand = source.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
         var profile = SessionProfileFacts.ExactFactoryProfile(profileOperand, model, token) ??
             throw new ProfileLoweringException("ORMPC004", "The declared SQL needs an exact provider profile.");
-        var textOperand = constructor.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value;
+        var textOperand = source.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value;
         if (!textOperand.ConstantValue.HasValue) throw new ProfileLoweringException("ORMPC004", "The SQL text must be a structural constant.");
         if (textOperand.ConstantValue.Value is not string text || string.IsNullOrWhiteSpace(text))
             throw new ScalarValidationException(constructor, new ArgumentException("The SQL text must have a value."));
@@ -42,7 +59,7 @@ internal static class DeclaredCommandCompiler
         {
             if (argument.Parameter!.Ordinal == 0)
             {
-                foreach (var child in constructor.Arguments)
+                foreach (var child in source.Arguments)
                 {
                     switch (child.Parameter!.Ordinal)
                     {
@@ -65,6 +82,8 @@ internal static class DeclaredCommandCompiler
                             throw new ProfileLoweringException("ORMPC003", "The declared SQL field list must have a proved expansion.");
                     }
                 }
+                if (raw is not null && constructor.Arguments[0] is { ArgumentKind: not ArgumentKind.DefaultValue } policy)
+                    planner.Steps.Add(new(planner.Steps.Count, EvaluationStepKind.Value, policy.Value.Syntax.Span, [], policy.Value.Type));
             }
             else if (argument.ArgumentKind != ArgumentKind.DefaultValue) planner.TerminalArgument(argument);
         }
@@ -73,15 +92,17 @@ internal static class DeclaredCommandCompiler
         DeclaredSqlCommand command;
         try
         {
-            command = templateParts ? Sql.Command(profile, text, [.. children.Select(SqlTemplatePart.From)]) :
+            command = raw is not null ? Sql.Raw(profile, text).AsCommand(raw.AllowAllRows) :
+                templateParts ? Sql.Command(profile, text, [.. children.Select(SqlTemplatePart.From)]) :
                 Sql.Command(profile, text, children[0], children[1..]);
         }
         catch (KordaOrmException invalid) when (invalid.Code is "KORM-MODEL-001" or "KORM-QUERY-002" or "KORM-QUERY-003" or "KORM-SCOPE-001")
         { throw new ScalarValidationException(constructor, invalid); }
-        var recipes = operands.SelectMany(o => o.ReplayRecipes()).Append(binding.ReplayRecipeId).ToImmutableArray();
+        ImmutableArray<string> recipes = raw is not null ? [raw.Binding.ReplayRecipeId!, binding.ReplayRecipeId!] :
+            [.. operands.SelectMany(o => o.ReplayRecipes()), binding.ReplayRecipeId!];
         return SchemaCommandCompiler.CompileNonQuery(model, site, terminal, endpoint, planner, command.Node, recipes,
             target => SqlRenderer.Render(command, target), profiles, rejected, token) with
-            { DeclaredCommand = new(constructor, binding, text, operands.ToImmutable()) };
+            { DeclaredCommand = new(constructor, binding, text, operands.ToImmutable()) { Raw = raw } };
 
         void AddTemplatePart(IOperation item)
         {
