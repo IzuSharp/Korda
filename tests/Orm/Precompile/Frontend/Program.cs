@@ -164,6 +164,7 @@ if (suite is "all" or "semantics")
     PromotedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarValueCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     DtoProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    NestedProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ConditionalProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarLiteralCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     SchemaCases.Run(compilation.RemoveAllSyntaxTrees(), profiles);

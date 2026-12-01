@@ -195896,6 +195896,5484 @@
       "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.SqlRows.ToRowList",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`1<!!0>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`2<!!0,!!1>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``3(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 3,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`3<!!0,!!1,!!2>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``4(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`4<!!0,!!1,!!2,!!3>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``5(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`5<!!0,!!1,!!2,!!3,!!4>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``6(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`6<!!0,!!1,!!2,!!3,!!4,!!5>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``7(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``8(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 8,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``9(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``10(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 10,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``11(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 11,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``12(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 12,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``13(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 13,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``14(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 14,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``15(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 15,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``16(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 16,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``17(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 17,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``18(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 18,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``19(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 19,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``20(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18},Korda.Orm.Field{``19})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 20,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>",
+        "Korda.Orm.Field`1<!!19>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``21(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18},Korda.Orm.Field{``19},Korda.Orm.Field{``20})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 21,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>",
+        "Korda.Orm.Field`1<!!19>",
+        "Korda.Orm.Field`1<!!20>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAgg``22(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18},Korda.Orm.Field{``19},Korda.Orm.Field{``20},Korda.Orm.Field{``21})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAgg",
+      "GenericArity": 22,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>",
+        "Korda.Orm.Field`1<!!19>",
+        "Korda.Orm.Field`1<!!20>",
+        "Korda.Orm.Field`1<!!21>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>>",
+      "OperationId": "nested.multiset-agg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 21,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAgg",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`1<!!0>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`2<!!0,!!1>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``3(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 3,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`3<!!0,!!1,!!2>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``4(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`4<!!0,!!1,!!2,!!3>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``5(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`5<!!0,!!1,!!2,!!3,!!4>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``6(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`6<!!0,!!1,!!2,!!3,!!4,!!5>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``7(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``8(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 8,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``9(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``10(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 10,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``11(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 11,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``12(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 12,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``13(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 13,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``14(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 14,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``15(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 15,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``16(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 16,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``17(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 17,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``18(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 18,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``19(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 19,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``20(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18},Korda.Orm.Field{``19})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 20,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>",
+        "Korda.Orm.Field`1<!!19>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``21(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18},Korda.Orm.Field{``19},Korda.Orm.Field{``20})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 21,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>",
+        "Korda.Orm.Field`1<!!19>",
+        "Korda.Orm.Field`1<!!20>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MultisetAggDistinct``22(Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18},Korda.Orm.Field{``19},Korda.Orm.Field{``20},Korda.Orm.Field{``21})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MultisetAggDistinct",
+      "GenericArity": 22,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>",
+        "Korda.Orm.Field`1<!!19>",
+        "Korda.Orm.Field`1<!!20>",
+        "Korda.Orm.Field`1<!!21>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>>",
+      "OperationId": "nested.multiset-agg-distinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 21,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "ResultRuleId": "nested.collection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MultisetAggDistinct",
+      "AvailabilityId": "default"
     }
   ]
 }

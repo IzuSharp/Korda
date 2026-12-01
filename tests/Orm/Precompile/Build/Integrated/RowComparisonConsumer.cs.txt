@@ -1,8 +1,15 @@
+using System.Collections.Immutable;
 using Korda.Orm;
 using Korda.Orm.Execution;
 
 [DbRow]
 internal sealed record MappedSample(int Id, string Label);
+
+[DbRow]
+internal sealed record AggregatedSample([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Row<int, string>> Items);
+
+[DbRow]
+internal sealed record AggregatedPair([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Row<int, int>> Items);
 
 internal static class RowComparisonConsumer
 {
@@ -53,6 +60,7 @@ internal static class RowComparisonConsumer
             CheckCollectors(session, original, hit);
             CheckOrderedPredicates(session, original, hit);
             CheckMappedFields(session, original, hit);
+            CheckAggregatedFields(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -334,6 +342,26 @@ internal static class RowComparisonConsumer
         unused = null;
         try { _ = Run(); throw new Exception("The unused record value bypassed its required descriptor."); }
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["values", "schema"])) { }
+    }
+
+    private static void CheckAggregatedFields(OrmSession session, bool original, bool hit)
+    {
+        var events = new List<string>();
+        int Number() { events.Add("number"); return 41; }
+        string Text() { events.Add("text"); return "nested"; }
+        OrmSession Session() { events.Add("session"); return session; }
+        long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        var row = original ? OriginalRows.AggregateFields(Number, Text, Session) : CompiledRows.AggregateFields(Number, Text, Session);
+        long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1;
+        if (row.Items is not [{ Value1: 41, Value2: "nested" }] || slots != (!original && hit ? 0 : 2) ||
+            !events.SequenceEqual(["text", "number", "session"]))
+            throw new Exception($"Nested DTO mapping changed positional values, named-argument order or static dispatch ({slots}).");
+        events.Clear();
+        start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        var pair = original ? OriginalRows.DistinctFields(Number, Session) : CompiledRows.DistinctFields(Number, Session);
+        slots = Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1;
+        if (pair.Items is not [{ Value1: 1, Value2: 41 }] || slots != (!original && hit ? 0 : 1) ||
+            !events.SequenceEqual(["number", "session"])) throw new Exception($"A distinct positional collection changed its generated mapping ({slots}).");
     }
 
     private static void CheckMappedFields(OrmSession session, bool original, bool hit)

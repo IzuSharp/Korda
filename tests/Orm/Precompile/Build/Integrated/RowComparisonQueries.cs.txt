@@ -62,6 +62,14 @@ internal static class CompiledRows
                 Sql.Row(Sql.Value(3), Sql.Value<string>(read("first"))), Sql.Row(Sql.Value(3), Sql.Value<string>(read("second"))) },
             left: Sql.Row(Sql.Value(3), Sql.Value<string>(read("left"))))).FirstOrDefault(session());
 
+    internal static AggregatedSample AggregateFields(Func<int> number, Func<string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.Project<AggregatedSample>(Sql.MultisetAgg(
+            f2: Sql.Value(text(), SqlTypes.Text), f1: Sql.Value(number())).As("Items"))).Single(session());
+
+    internal static AggregatedPair DistinctFields(Func<int> number, Func<OrmSession> session) =>
+        Sql.Select(Sql.Project<AggregatedPair>(Sql.MultisetAggDistinct(
+            f2: Sql.Value(number()), f1: Sql.One()).As("Items"))).Single(session());
+
     internal static MappedSample MappedFields(Func<string> text, Func<int> number, Func<OrmSession> session) =>
         Sql.Select(Sql.Project<MappedSample>(new IField[] {
             Sql.Value(text(), SqlTypes.Text).As("Label"), Sql.Value(number()).As("Id") })).Single(session());

@@ -6,7 +6,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Korda.Orm.Compiler.Emission;
 
-internal static class StaticTemplateEmitter
+internal static partial class StaticTemplateEmitter
 {
     private const string Orm = "global::Korda.Orm.";
     private static string Literal(string? value) => value is null ? "null" : SymbolDisplay.FormatLiteral(value, quote: true);
@@ -36,6 +36,11 @@ internal static class StaticTemplateEmitter
     {
         if (ScalarValueType.Of(descriptor).Keyword != type)
             throw RewriteVerifier.Invalid("The scalar template requires a different CLR carrier.");
+        return WriteDescriptor(descriptor, type);
+    }
+
+    private static string WriteDescriptor(SqlTypeDescriptor descriptor, string type)
+    {
         var facets = descriptor.Facets;
         string element = facets.ElementType is { } elementType ? $"new {Orm}SqlTypeId({Literal(elementType.Value)})" : "null";
         return $"new {Orm}SqlTypeDescriptor(new {Orm}SqlTypeId({Literal(descriptor.Id.Value)}), typeof({type}), " +
@@ -77,8 +82,13 @@ internal static class StaticTemplateEmitter
             members.Add($"new {Orm}ResultMember({Literal(member.Name)}, {i}, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, type)})");
         }
         string shape = $"new {Orm}ResultShape([{string.Join(", ", columns)}], [{string.Join(", ", members)}])";
+        return QueryTemplate(template, profileField, resultType, shape);
+    }
+
+    private static string QueryTemplate(RenderedPlan template, string profileField, string resultType, string shape)
+    {
         string rules = string.Join(", ", template.AppliedRuleIds.Select(Literal));
-        return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(id)}), {Literal(template.Sql)}, " +
+        return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(template.TemplateId.Value)}), {Literal(template.Sql)}, " +
             $"{profileField}, [{Parameters(template)}], [], {shape}, \"0.4.0\", [{rules}])";
     }
 }

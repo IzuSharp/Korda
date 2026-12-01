@@ -22,7 +22,8 @@ internal static class TemplateCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
-        var (root, shape) = (dto?.ColumnType ?? ScalarValueType.Find(rowType))?.Member switch
+        var (root, shape) = dto?.WholeProject is not null ? RenderPart(fields.MappedDto(expression, dto, model.Compilation)) :
+            (dto?.ColumnType ?? ScalarValueType.Find(rowType))?.Member switch
         {
             nameof(SqlTypes.Int8) => Render<sbyte>(e => fields.Leaf(e, SqlTypes.Int8)),
             nameof(SqlTypes.NullableInt8) => Render<sbyte?>(e => fields.Leaf(e, SqlTypes.NullableInt8)),
@@ -66,12 +67,7 @@ internal static class TemplateCompiler
         (SqlNode, ResultShape) Render<T>(Func<ScalarExpressionPlan, Field<T>> buildField)
         {
             IStatementPart part;
-            if (dto?.WholeProject is not null)
-            {
-                var projected = expression.Operands.Single();
-                part = Sql.Select(QueryProjection.Create<DynamicRecord>([.. projected.Operands.Select(fields.Field)], ordinalAliases: false));
-            }
-            else if (dto is null) part = fields.Query(expression, buildField);
+            if (dto is null) part = fields.Query(expression, buildField);
             else
             {
                 var field = buildField(expression);
@@ -81,6 +77,11 @@ internal static class TemplateCompiler
                 var query = SqlSemanticBuilder.SelectProjection([new(SqlSemanticBuilder.Unalias(alias), column.Alias, type)]);
                 part = new CompiledStatement(query, ResultShape.Flat([column]));
             }
+            return RenderPart(part);
+        }
+
+        (SqlNode, ResultShape) RenderPart(IStatementPart part)
+        {
             var known = SessionProfileFacts.ExactProfile(terminal, model, token);
             foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
                 p => SqlRenderer.Compile(part, p, null), rejected, token))

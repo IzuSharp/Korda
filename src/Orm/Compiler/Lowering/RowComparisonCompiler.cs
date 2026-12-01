@@ -9,6 +9,11 @@ internal static class FixedRowComparison
 {
     internal static bool IsOperation(string? id) => id is "row.constructor" or "row.overlaps" or "model.operator-converse" or "row.compare" or "row.null-test" or "row.range" or "row.membership" or "row.components" or "row.record" or "model.n01.record.read-field" or "row.subquery-compare" or "row.quantified" or "comparison.quantified";
 
+    internal static bool PositionalAggregate(IMethodSymbol method) => method.ContainingType.Name == nameof(Sql) &&
+        method.Name is nameof(Sql.MultisetAgg) or nameof(Sql.MultisetAggDistinct) &&
+        method.Arity is >= 1 and <= 22 && method.Parameters.Length == method.Arity &&
+        method.Parameters.All(parameter => parameter.Type is INamedTypeSymbol { Name: "Field", Arity: 1 });
+
     internal static bool IsComponent(string? id) => id is "row.components" or "model.n01.record.read-field";
 
     internal static bool IsInstanceRangeEnd(IMethodSymbol method) => !method.IsStatic &&

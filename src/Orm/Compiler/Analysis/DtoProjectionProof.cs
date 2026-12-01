@@ -36,19 +36,27 @@ internal static class DtoProjectionProof
             if (aliasError is not null) { reason = aliasError; return null; }
             if (aliasBinding!.OperationId != "metadata.a01.field.as" ||
                 alias.Arguments.SingleOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is not IInvocationOperation field ||
-                alias.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } type)
+                alias.TargetMethod.TypeArguments is not [var carrier])
                 return null;
             if (alias.Arguments.Single(a => a.Parameter?.Ordinal == 1).Value.ConstantValue is not { HasValue: true, Value: string name })
             { reason = "ORMPC004"; return null; }
             var member = mapping.Members.SingleOrDefault(candidate => candidate.Alias == name);
             if (member is null || !names.Add(name) || member.ClrIdentity != PortableTypeIdentity.FromSymbol(carrier))
             { reason = "ORMPC014"; return null; }
-            if (member.Nested is not null || member.ConversionId is not null) return null;
+            var type = ScalarValueType.Find(carrier);
+            if (member.ConversionId is not null) return null;
+            if (member.Nested is { } nested)
+            {
+                if (nested.Kind != "Collection" || carrier is not INamedTypeSymbol { Name: "ImmutableArray", TypeArguments: [var element] }
+                    || nested.ElementIdentity != PortableTypeIdentity.FromSymbol(element) || !FixedRowComparison.PositionalAggregate(field.TargetMethod))
+                    return null;
+            }
+            else if (type is null) return null;
             columns.Add(new(field, name, type, member, aliasBinding));
         }
         if (columns.Count != mapping.Members.Length) { reason = "ORMPC014"; return null; }
         var first = columns[0];
-        bool whole = columns.Count > 1 || first.Member.Nullable || values.ArgumentKind != ArgumentKind.ParamArray;
+        bool whole = columns.Count > 1 || first.Member.Nested is not null || first.Member.Nullable || values.ArgumentKind != ArgumentKind.ParamArray;
         return new(select, first.Field, first.Alias, first.Scalar, mapping.TypeName, named.IsReferenceType,
             first.AliasBinding, projectBinding)
         {

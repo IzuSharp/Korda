@@ -1,4 +1,4 @@
-"""Run one-column DTO queries through the installed precompiler, mapper and SQLite."""
+"""Verify mapped DTOs and row queries through the installed precompiler, generated mapper and SQLite."""
 import json
 from pathlib import Path
 import shutil
@@ -44,7 +44,9 @@ def verify(root, config, version, env, run):
     assert len(components) == 4
     overlaps = [s for s in sites if "row.overlaps" in s["bindingIds"]]
     assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
-    sites = [s for s in sites if s not in overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
+    nested = [s for s in sites if "nested.multiset-agg" in s["bindingIds"] or "nested.multiset-agg-distinct" in s["bindingIds"]]
+    assert len(nested) == 2 and len({s["replay"]["resultMappingId"] for s in nested}) == 2
+    sites = [s for s in sites if s not in nested + overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
     assert len(sites) == 8 and len({s["replay"]["resultMappingId"] for s in sites}) == 8
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])
