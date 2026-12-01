@@ -234,10 +234,8 @@ public static class PatternPredicates
 
     internal static Condition Pattern<T>(Field<T> left, Field<T> right, PredicateOperation op)
     {
-        SqlSemanticBuilder.RequireMatch(left.TypeDescriptor, right.TypeDescriptor, "Pattern.Right", allowNullablePair: true);
-        AtomSemantics.RequirePatternType(left.TypeDescriptor, op);
-        return new(new PredicateNode(op, [left.Node, right.Node], PatternQuantifier.One, null),
-            ParameterValues.MergeCaptured(left.Captured, right.Captured));
+        var node = SqlSemanticBuilder.ScalarPattern(left.Node, left.TypeDescriptor, right.Node, right.TypeDescriptor, op);
+        return new(node, ParameterValues.MergeCaptured(left.Captured, right.Captured));
     }
 
     internal static Condition Quantified<T>(Field<T> left, QuantifiedQuery<T> right, PredicateOperation op)
@@ -251,6 +249,17 @@ public static class PatternPredicates
         return new(new PredicateNode(op, [left.Node, right.Query.Node],
             right.Quantifier == Quantifier.Any ? PatternQuantifier.Any : PatternQuantifier.All, null),
             ParameterValues.MergeCaptured(left.Captured, right.Query.Captured));
+    }
+}
+
+internal static partial class SqlSemanticBuilder
+{
+    internal static PredicateNode ScalarPattern(SqlNode left, SqlTypeDescriptor leftType, SqlNode right,
+        SqlTypeDescriptor rightType, PredicateOperation operation)
+    {
+        RequireMatch(leftType, rightType, "Pattern.Right", allowNullablePair: true);
+        AtomSemantics.RequirePatternType(leftType, operation);
+        return new(operation, [left, right], PatternQuantifier.One, null);
     }
 }
 

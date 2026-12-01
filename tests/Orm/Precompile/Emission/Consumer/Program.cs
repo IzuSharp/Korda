@@ -881,6 +881,22 @@ internal static partial class Program
         }
     }
 
+    private static void CheckTextPatterns(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var escaped = Sql.Select(Sql.Field(TextFields.Like(escape: '!', right: Read("A!_%", "pattern"),
+            value: Sql.Value(Read("A_bc", "text"), SqlTypes.Text)))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var negated = Sql.Select(Sql.Field(Sql.Value(Read("abc", "left"), SqlTypes.Text).NotContains(
+            Sql.Value(Read("bc", "right"), SqlTypes.Text)))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var unknown = Sql.Select(Sql.Field(TextFields.LikeNullable(Sql.Value<string?>(Read<string?>(null, "null")),
+            Read("%", "any"), '!'))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (escaped != true || negated != false || unknown is not null || slots != (limit == 32766 ? 0 : 6) ||
+            string.Join(",", Events) != "pattern,text,left,right,null,any")
+            throw new Exception("Pattern evaluation changed the escape, null result, source evaluation or raw capture.");
+    }
+
     private static void CheckCastModel(SqliteConnection db, SqliteServices services, int limit)
     {
         Events.Clear();
@@ -955,6 +971,7 @@ internal static partial class Program
             CheckRecordPredicate(connection, services, limit);
             CheckScalarConversions(connection, services, limit);
             CheckConversionOperands(connection, services, limit);
+            CheckTextPatterns(connection, services, limit);
             CheckCastModel(connection, services, limit);
             CheckConvertedRecord(connection, services, limit);
             CheckAppendedConditions(connection, services, limit);

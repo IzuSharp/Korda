@@ -30,7 +30,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is RecordPredicate or ScalarConversion or ScalarCastModel || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is RecordPredicate or ScalarConversion or ScalarCastModel or ScalarPattern || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -254,6 +254,13 @@ internal sealed class ScalarExpressionEmitter
                 parameters.Add((profile ? Orm + "SqlProfile" : "string") + " " + name);
                 replayOperands.Add(profile ? fragment.Factory : LiteralOperand(fragment.Text));
             }
+            else if (node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant && node.ConstantValue is ScalarPattern { Escape: char escape })
+            {
+                if (call.Arguments.Single(a => a.Parameter!.Ordinal == i).Value.ConstantValue.Value is not char value || value != escape)
+                    throw RewriteVerifier.Invalid("The structural pattern escape changed.");
+                parameters.Add("char " + name);
+                replayOperands.Add(Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(escape, true));
+            }
             else if (node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant && node.ConstantValue is ConditionOperator connective)
             {
                 if (call.Arguments.Single(a => a.Parameter!.Ordinal == i).Value.ConstantValue.Value is not int value ||
@@ -264,12 +271,12 @@ internal sealed class ScalarExpressionEmitter
             }
             else if (ScalarValueType.Find(parameter.Type) is { } scalar)
             {
-                parameters.Add(scalar.Keyword + " " + name);
+                parameters.Add(ParameterType(parameter.Type, scalar) + " " + name);
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
                 if (capture is int ordinal)
                 {
                     bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method) ||
-                        node.ConstantValue is ScalarConversion { RawMember: nameof(SqlTypes.NullableText) };
+                        node.ConstantValue is ScalarConversion { RawMember: nameof(SqlTypes.NullableText) } or ScalarPattern { RawTypeMember: nameof(SqlTypes.NullableText) };
                     var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
                     if ((uint)ordinal >= (uint)site.Captures.Length || site.Captures[ordinal] is not { CaptureGuard: null } slot ||
                         slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != scalar ||
@@ -279,7 +286,7 @@ internal sealed class ScalarExpressionEmitter
                         throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
                     string descriptor = node.ConstantValue is ScalarConversion { RawMember: { } sourceMember } ? Orm + "SqlTypes." + sourceMember :
                         method.Parameters.Any(p => p.Name == "type") ? "@type" :
-                        inferredText ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalar.Member;
+                        inferredText ? Orm + "Sql.GetDataType<" + ParameterType(parameter.Type, scalar) + ">()" : Orm + "SqlTypes." + scalar.Member;
                     sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
@@ -438,10 +445,13 @@ internal sealed class ScalarExpressionEmitter
         return new(type, ordinals, replay);
     }
 
+    private static string ParameterType(ITypeSymbol type, ScalarValueType scalar) =>
+        type.SpecialType == SpecialType.System_String && type.NullableAnnotation == NullableAnnotation.Annotated ? "string?" : scalar.Keyword;
+
     private void AppendGroup(string type, string function, ImmutableArray<int> ordinals,
         IEnumerable<string> parameters, IEnumerable<string> values)
     {
-        string Token(int i) => Orm + "CapturedParameter<" + ScalarValueType.Of(site.Captures[i].Descriptor).Keyword + ">";
+        string Token(int i) => Orm + "CapturedParameter<" + ParameterType(site.Captures[i].ValueType, ScalarValueType.Of(site.Captures[i].Descriptor)) + ">";
         string fields = string.Join(" ", ordinals.Select(i => $"internal readonly {Token(i)} C{i} = c{i};"));
         string constructor = ordinals.IsEmpty ? "" : "(" + string.Join(", ", ordinals.Select(i => $"{Token(i)} c{i}")) + ")";
         helpers.AppendLine($"    internal readonly struct {type}{constructor} {{ {fields} }}");

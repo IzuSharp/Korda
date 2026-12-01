@@ -84,7 +84,7 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         return SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1L), descriptor);
     }
 
-    private static SqlType<string> TextType(ScalarExpressionPlan expression) =>
+    internal static SqlType<string> TextType(ScalarExpressionPlan expression) =>
         expression.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) } ||
         ScalarValueType.UsesInferredText(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
@@ -272,6 +272,7 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
     private Condition Predicate(ScalarExpressionPlan expression)
     {
         var operands = expression.Operands;
+        if (expression.ConstantValue is ScalarPattern pattern) return Pattern(expression, pattern);
         if (expression.ConstantValue is ConditionMap or RecordPredicate)
         {
             var condition = Sql.NoCondition();
@@ -357,6 +358,53 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
             "atom.a05.ge" => left.Ge(right),
             _ => throw new InvalidOperationException("Unknown scalar predicate recipe.")
         };
+    }
+
+    private Condition Pattern(ScalarExpressionPlan expression, ScalarPattern pattern)
+    {
+        var operands = expression.Operands;
+        try
+        {
+            if (expression.Binding.OperationId == "atom.a06.escape")
+                return Predicate(operands[0]).Escape(pattern.Escape!.Value);
+            var left = Text(operands[0]);
+            var right = expression.RawOperands is [{ CaptureOrdinal: var slot }]
+                ? new Field<string>(left.Type, Captured(slot, left.TypeDescriptor), ParameterValues.Empty)
+                : Text(operands[1]);
+            if (expression.Invocation.TargetMethod.ContainingType.Name == nameof(TextFields))
+            {
+                var node = SqlSemanticBuilder.Pattern(left.Node, left.TypeDescriptor, right.Node, right.TypeDescriptor,
+                    pattern.Escape!.Value, expression.Binding.OperationId == "atom.a06.notLike",
+                    expression.Invocation.TargetMethod.Name.EndsWith("Nullable", StringComparison.Ordinal));
+                return new(node, ParameterValues.Empty);
+            }
+            var (operation, negated) = expression.Binding.OperationId switch
+            {
+                "atom.a06.contains" => (PredicateOperation.Contains, false),
+                "atom.a06.containsIgnoreCase" => (PredicateOperation.ContainsIgnoreCase, false),
+                "atom.a06.endsWith" => (PredicateOperation.EndsWith, false),
+                "atom.a06.endsWithIgnoreCase" => (PredicateOperation.EndsWithIgnoreCase, false),
+                "atom.a06.equalIgnoreCase" => (PredicateOperation.EqualIgnoreCase, false),
+                "atom.a06.like" => (PredicateOperation.Like, false),
+                "atom.a06.likeIgnoreCase" => (PredicateOperation.LikeIgnoreCase, false),
+                "atom.a06.likeRegex" => (PredicateOperation.Regex, false),
+                "atom.a06.notContains" => (PredicateOperation.Contains, true),
+                "atom.a06.notContainsIgnoreCase" => (PredicateOperation.ContainsIgnoreCase, true),
+                "atom.a06.notEqualIgnoreCase" => (PredicateOperation.EqualIgnoreCase, true),
+                "atom.a06.notLike" => (PredicateOperation.NotLike, false),
+                "atom.a06.notLikeIgnoreCase" => (PredicateOperation.LikeIgnoreCase, true),
+                "atom.a06.notLikeRegex" => (PredicateOperation.Regex, true),
+                "atom.a06.notSimilarTo" => (PredicateOperation.Similar, true),
+                "atom.a06.similarTo" => (PredicateOperation.Similar, false),
+                "atom.a06.startsWith" => (PredicateOperation.StartsWith, false),
+                "atom.a06.startsWithIgnoreCase" => (PredicateOperation.StartsWithIgnoreCase, false),
+                _ => throw new InvalidOperationException("Unknown scalar pattern recipe.")
+            };
+            var scalar = SqlSemanticBuilder.ScalarPattern(left.Node, left.TypeDescriptor, right.Node, right.TypeDescriptor, operation);
+            var result = new Condition(negated ? SqlSemanticBuilder.Not(scalar) : scalar, ParameterValues.Empty);
+            return pattern.Escape is char escape ? result.Escape(escape) : result;
+        }
+        catch (KordaOrmException error) { throw new ScalarValidationException(expression.Invocation, error); }
     }
 
     private Condition ModelPredicate(ScalarExpressionPlan expression)

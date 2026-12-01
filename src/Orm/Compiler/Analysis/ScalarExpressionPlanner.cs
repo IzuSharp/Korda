@@ -71,6 +71,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
             return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
         if (id?.StartsWith("model.a03.castmodel.", StringComparison.Ordinal) == true) return CastModel(call, binding, parentGroup);
+        if (ScalarPattern.Matches(binding)) return Pattern(call, binding, parentGroup);
         if (ScalarConversion.IsOperation(id)) return Conversion(call, binding, parentGroup);
         if (id == "model.a04.sql.condition") return Record(call, binding, parentGroup);
         if (BooleanRecipe.IsMap(binding)) return Map(call, binding, parentGroup);
@@ -117,6 +118,41 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (IntegerFieldRecipe.TryGet(binding, out var recipe))
             return Composite(call, binding, field, recipe.Arity, allowRawRight: false, parentGroup);
         return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
+    }
+
+    private ScalarExpressionPlan? Pattern(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        int id = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        var children = new ScalarExpressionPlan?[call.Arguments.Length];
+        char? escape = null;
+        foreach (var argument in call.Arguments)
+        {
+            int ordinal = argument.Parameter!.Ordinal, start = Steps.Count, nested = nextGroup;
+            var kind = EvaluationInputKind.Barrier;
+            switch (binding.ParameterRoles[ordinal].Role)
+            {
+                case ArgumentRole.RuntimeValue:
+                    kind = EvaluationInputKind.RawValue;
+                    break;
+                case ArgumentRole.StructuralConstant:
+                    if (argument.Value.ConstantValue is not { HasValue: true, Value: char character })
+                        return Reject(argument.Value, "ORMPC004", "The pattern escape must be a constant character.");
+                    escape = character;
+                    break;
+                default:
+                    if ((children[ordinal] = Build(argument.Value, id)) is null) return null;
+                    if (nextGroup != nested) kind = EvaluationInputKind.NestedResult;
+                    break;
+            }
+            inputs.Add(Input(argument, operation, inputs.Count, kind, [.. Enumerable.Range(start, Steps.Count - start)],
+                kind == EvaluationInputKind.NestedResult ? nested : null));
+        }
+        var rawType = inputs.Any(i => i.Kind == EvaluationInputKind.RawValue) ? ScalarFieldCompiler.TextType(children[0]!) : null;
+        var raw = FinishGroup(call, binding, operation, inputs, id, parentGroup, scalarType: rawType?.Descriptor);
+        var member = rawType is null ? null : rawType.Descriptor == SqlTypes.Text.Descriptor ? nameof(SqlTypes.Text) : nameof(SqlTypes.NullableText);
+        return new(binding, call, new ScalarPattern(escape, member), null, [.. children.OfType<ScalarExpressionPlan>()], raw);
     }
 
     private ScalarExpressionPlan? CastModel(IInvocationOperation call, MethodBinding binding, int? parentGroup)

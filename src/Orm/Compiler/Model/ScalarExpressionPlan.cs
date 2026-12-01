@@ -27,6 +27,13 @@ internal sealed record ScalarConversion(ScalarValueType Source, string TargetMem
         "model.a03.field.nullable" or "model.a03.field.nullablereference";
 }
 
+internal sealed record ScalarPattern(char? Escape, string? RawTypeMember)
+{
+    internal static bool Matches(MethodBinding binding) => binding.OperationId?.StartsWith("atom.a06.", StringComparison.Ordinal) == true &&
+        binding.ReplayRecipeId is { } recipe && (recipe.StartsWith("Korda.Orm.PatternPredicates.", StringComparison.Ordinal) ||
+            recipe.StartsWith("Korda.Orm.TextFields.", StringComparison.Ordinal));
+}
+
 internal sealed record ScalarCastModel(ScalarValueType Receiver, string TargetMember, ScalarValueType? Replacement = null);
 
 internal sealed record RecordPredicateField(ScalarValueType Type, string? ConversionId);
