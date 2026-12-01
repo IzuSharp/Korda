@@ -368,5 +368,38 @@
       "ReturnType": "Korda.Orm.CapturedParameter`1<!!0>"
     },
     "Reason": "Validates the declared record-cell conversion and freezes its value in a compiled parameter for replay."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "RequireRowRecord",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "record",
+          "Type": "Korda.Orm.DynamicRecord",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "types",
+          "Type": "System.ReadOnlySpan`1<Korda.Orm.SqlTypeDescriptor>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "conversions",
+          "Type": "System.ReadOnlySpan`1<System.String>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.DynamicRecord"
+    },
+    "Reason": "Validates the physical cell types and conversion identities of a captured record before generated C# reads the first cell. Returns the same record for capture."
   }
 ]
