@@ -27,6 +27,7 @@ internal static class StaticDdlCompiler
             completion.Arguments is not [{ Value: IInvocationOperation builder }]) return null;
 
         var recipes = ImmutableArray.CreateBuilder<string>();
+        using var relations = new RelationId.AllocationScope();
         var operands = new StructuralDdlArgument(matcher, recipes);
         var result = Builder(builder, matcher, recipes, operands, out problem);
         if (result is null) return null;
@@ -34,7 +35,7 @@ internal static class StaticDdlCompiler
         {
             var command = result.Complete();
             recipes.Add(finish.ReplayRecipeId);
-            return new(completion, command, recipes.ToImmutable(), [.. operands.Tables.OrderBy(table => table.Syntax.SpanStart)]);
+            return new(completion, command, recipes.ToImmutable(), relations.Used);
         }
         catch (KordaOrmException error)
         {

@@ -8,8 +8,6 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed class StructuralDdlArgument(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes)
 {
-    internal List<IInvocationOperation> Tables { get; } = [];
-
     private sealed class Unproved(IOperation input, string code, string detail) : Exception(detail)
     {
         internal ScalarProblem Problem { get; } = new(input, code, detail);
@@ -127,7 +125,6 @@ internal sealed class StructuralDdlArgument(KnownMethodMatcher matcher, Immutabl
             var result = Declaration(binding, args);
             if (result is not null)
             {
-                if (result is Table) Tables.Add(call);
                 recipes.Add(binding.ReplayRecipeId);
                 return result;
             }
