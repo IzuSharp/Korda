@@ -12,6 +12,7 @@ internal static partial class ArrayQueryCases
     internal static void VerifyDocumentConstructors(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         ConstructorBoundaries(basis, profiles);
+        DocumentReceiverKinds(basis, profiles);
         VerifyCases(basis, profiles, DocumentConstructors(), ["document.closed-constructor"], "JsonConstructors");
     }
 
@@ -56,8 +57,49 @@ internal static partial class ArrayQueryCases
         }
     }
 
+    private static void DocumentReceiverKinds(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        var sources = new (string Query, string Kind, bool Base)[]
+        {
+            ("Sql.JsonArray(Sql.One())", "jsonarray", true),
+            ("Sql.JsonArray(Sql.Select(Sql.One()))", "jsonarrayquery", true),
+            ("Sql.JsonObject(Sql.Literal(\"k\"), Sql.One())", "jsonobject", true),
+            ("Sql.JsonArrayAgg(Sql.One())", "jsonarrayagg", false),
+            ("Sql.JsonObjectAgg(Sql.Literal(\"k\"), Sql.One())", "jsonobjectagg", false)
+        };
+        var expected = new List<string[]>();
+        var bodies = new List<string>();
+        foreach (var (document, kind, hasBase) in sources)
+        {
+            bodies.Add($"object N{bodies.Count}(OrmSession s) => Sql.Select(Sql.Literal((int){document}.WithJsonNullOption(JsonNullOption.Null).GetJsonNullOption())).First(s);");
+            expected.Add([$"model.e13.{kind}.replace-onnull", $"model.e13.{kind}.read-onnull"]);
+            if (!hasBase) continue;
+            bodies.Add($"object B{bodies.Count}(OrmSession s) => Sql.Select(Sql.Literal({document}.WithJsonBaseType(Sql.GetDataType<JsonText>()).GetJsonBaseType().Id.Value)).First(s);");
+            expected.Add([$"model.e13.{kind}.replace-type", $"model.e13.{kind}.read-type"]);
+        }
+        var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" + string.Join("\n", bodies) + "}",
+            Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(source, path: Path.GetFullPath("JsonModelReceivers.cs"));
+        var catalog = MethodBindingCatalog.Core;
+        var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
+            Convert.ToHexStringLower(source.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, profiles,
+            catalog.Bindings, catalog.Matches, default);
+        if (sites.Length != expected.Count) throw new InvalidDataException("A JSON model receiver site disappeared.");
+        foreach (var (site, operations) in sites.Zip(expected))
+            if (site.Plan?.StructuralQuery?.ReceiverOperations.Values.ToHashSet().SetEquals(operations) != true)
+                throw new InvalidDataException($"Unresolved JSON model receiver {string.Join(", ", operations)}: {site.Diagnostic}");
+    }
+
     private static IEnumerable<ArrayCase> DocumentConstructors() =>
     [
+        Case(() => Sql.Select(Sql.Literal((int)Sql.JsonArray(Sql.One()).WithJsonNullOption(JsonNullOption.Absent).GetJsonNullOption()))),
+        Case(() => Sql.Select(Sql.Literal(Sql.JsonArray(Sql.One()).WithJsonBaseType(Sql.GetDataType<JsonText>()).GetJsonBaseType().Id.Value))),
+        Case(() => Sql.Select(Sql.Literal((int)Sql.JsonArray(Sql.Select(Sql.One())).WithJsonNullOption(JsonNullOption.Absent).GetJsonNullOption()))),
+        Case(() => Sql.Select(Sql.Literal(Sql.JsonArray(Sql.Select(Sql.One())).WithJsonBaseType(Sql.GetDataType<JsonText>()).GetJsonBaseType().Id.Value))),
+        Case(() => Sql.Select(Sql.Literal((int)Sql.JsonObject(Sql.Literal("k"), Sql.One()).WithJsonNullOption(JsonNullOption.Absent).GetJsonNullOption()))),
+        Case(() => Sql.Select(Sql.Literal(Sql.JsonObject(Sql.Literal("k"), Sql.One()).WithJsonBaseType(Sql.GetDataType<JsonText>()).GetJsonBaseType().Id.Value))),
+        Case(() => Sql.Select(Sql.Literal((int)Sql.JsonArrayAgg(Sql.One()).WithJsonNullOption(JsonNullOption.Absent).GetJsonNullOption()))),
+        Case(() => Sql.Select(Sql.Literal((int)Sql.JsonObjectAgg(Sql.Literal("k"), Sql.One()).WithJsonNullOption(JsonNullOption.Absent).GetJsonNullOption()))),
         Case(() => Sql.Select(Sql.JsonArray(Sql.One(), Sql.Two()))),
         Case(() => Sql.Select(Sql.JsonArray((IEnumerable<IField>)[Sql.One(), Sql.Two()]))),
         Case(() => Sql.Select(Sql.JsonArray(Sql.Select(Sql.Two())))),
