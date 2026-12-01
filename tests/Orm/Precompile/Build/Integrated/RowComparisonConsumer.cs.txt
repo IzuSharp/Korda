@@ -403,18 +403,10 @@ internal static class RowComparisonConsumer
             string? list = original ? OriginalRows.AggregateText(session) : CompiledRows.AggregateText(session);
             if (distinctColumn != 2 || smallest != 1 || largest != "b" || truth != true || list != "cedar")
                 throw new Exception($"Set aggregates changed the duplicate, NULL, or input values: {distinctColumn}, {smallest}, {largest}, {truth}, {list}.");
-            try
-            {
-                int? bits = original ? OriginalRows.AggregateBits(session) : CompiledRows.AggregateBits(session);
-                if (sqliteSet || bits != 3) throw new Exception($"Unexpected aggregate bits: {bits}.");
-            }
-            catch (KordaOrmException error) when (sqliteSet && error.Code == "KORM-DIALECT-001" && error.Operation == "aggregate.grammar") { }
-            try
-            {
-                int? modal = original ? OriginalRows.ModalAggregate(session) : CompiledRows.ModalAggregate(session);
-                if (!postgresSet || modal != 19) throw new Exception($"Unexpected ordered mode: {modal}.");
-            }
-            catch (KordaOrmException error) when (!postgresSet && error.Code == "KORM-DIALECT-001" && error.Operation == "ordered-set") { }
+            int? bits = original ? OriginalRows.AggregateBits(session) : CompiledRows.AggregateBits(session);
+            int? modal = original ? OriginalRows.ModalAggregate(session) : CompiledRows.ModalAggregate(session);
+            if (bits != 3 || modal != 19)
+                throw new Exception($"Bitwise OR or mode changed across aggregate implementations: {bits}, {modal}.");
 #endif
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }
