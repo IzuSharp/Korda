@@ -207,9 +207,9 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 
     private SqlNode Arithmetic(ScalarExpressionPlan expression, ArithmeticKind kind, SqlTypeDescriptor result)
     {
-        var carrier = ArithmeticRecipe.Input(expression.Invocation.TargetMethod);
+        var carrier = ArithmeticRecipe.Input(expression.Invocation.TargetMethod)!;
         var input = ScalarValueType.Find(carrier)!.Descriptor;
-        SqlNode Child(ScalarExpressionPlan operand) => carrier switch
+        SqlNode Child(ScalarExpressionPlan operand) => carrier.SpecialType switch
         {
             SpecialType.System_Int32 => Int32Node(operand),
             SpecialType.System_Int64 => Int64(operand).Node,
