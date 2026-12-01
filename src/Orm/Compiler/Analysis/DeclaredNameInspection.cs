@@ -86,6 +86,8 @@ internal static partial class NameInspectionLiteral
                 nameof(Sql.Domain) when IsInt32() => Sql.Domain<int>(Identifier(args[0])),
                 nameof(Sql.Sequence) when method.Arity == 0 => Sql.Sequence(Identifier(args[0])),
                 nameof(Sql.Sequence) when IsInt32() => Sql.Sequence<int>(Identifier(args[0])),
+                nameof(Sql.Type) when args.Length == 1 => Sql.Type(Identifier(args[0])),
+                nameof(Sql.Type) => NamedType(Identifier(args[0]), ClosedDescriptor(args[1], matcher, bindings)),
                 nameof(Sql.Collation) => Sql.Collation(Identifier(args[0])),
                 _ => throw new UnprovenOperand()
             };
@@ -121,6 +123,8 @@ internal static partial class NameInspectionLiteral
                 (SqlDomain domain, "get_BaseType") => (object?)domain.BaseType ?? MissingMetadataMember.Value,
                 (SqlDomain<int> domain, "get_Type") => domain.Type,
                 (SqlDomain domain, nameof(SqlDomain.GetChecks)) => domain.GetChecks(),
+                (SqlNamedType named, "get_Name") => named.Name,
+                (SqlNamedType named, "get_DataType") => (object?)named.DataType ?? MissingMetadataMember.Value,
                 (SqlSchema schema, nameof(SqlSchema.GetDomains)) => schema.GetDomains(),
                 (SqlSchema schema, nameof(SqlSchema.DomainStream)) => schema.DomainStream(),
                 (SqlSchema schema, nameof(SqlSchema.GetSequences)) => schema.GetSequences(),
@@ -139,6 +143,14 @@ internal static partial class NameInspectionLiteral
         if (result is null) throw new UnprovenOperand();
         bindings.Add(binding);
         return result;
+
+        static SqlNamedType NamedType(SqlName name, SqlTypeDescriptor descriptor)
+        {
+            if (descriptor.ClrType == typeof(int)) return Sql.Type(name, SqlTypes.Define(descriptor, SqlTypes.Int32));
+            if (descriptor.ClrType == typeof(string)) return Sql.Type(name, SqlTypes.Define(descriptor, SqlTypes.Text));
+            if (descriptor.ClrType == typeof(decimal)) return Sql.Type(name, SqlTypes.Define(descriptor, SqlTypes.Decimal));
+            throw new UnprovenOperand();
+        }
 
         bool IsInt32() => method.TypeArguments is [{ SpecialType: SpecialType.System_Int32 }] &&
             (args.Length == 1 || args[1].SemanticModel is { } model && ScalarExpressionPlanner.KnownDescriptor(model, args[1], nameof(SqlTypes.Int32)));

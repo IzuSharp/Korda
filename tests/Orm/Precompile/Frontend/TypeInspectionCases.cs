@@ -80,6 +80,10 @@ internal static class TypeInspectionCases
         Add(Sql.Literal(SqlTypes.NullableText.AsNotNullReference().Nullable()));
         Add(Sql.Literal(SqlTypes.Int32.WithNullable(true, SqlTypes.NullableInt32).Nullable()));
         Add(Sql.Literal(SqlTypes.NullableInt32.WithNullability(SqlNullability.NonNull, SqlTypes.Int32).Nullable()));
+        Add(Sql.Literal(Sql.Type("address").DataType is null));
+        Add(Sql.Literal(Sql.Type(Sql.Name("tenant", "address")).Name.First(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Type("address", SqlTypes.Int32).DataType!.Id.Value, SqlTypes.Text));
+        Add(Sql.Literal(Sql.Type(Sql.Name("tenant", "balance"), SqlTypes.Decimal.Precision(7, 2)).Name.Last(), SqlTypes.Text));
         Add(Sql.Literal(SqlTypes.Text.HasLength()));
         Add(Sql.Literal(SqlTypes.Int32.HasLength()));
         Add(Sql.Literal(SqlTypes.Time.HasPrecision()));
