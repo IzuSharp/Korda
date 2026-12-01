@@ -471033,6 +471033,630 @@
       "EvaluationRecipeId": "parameter.reference",
       "ReplayRecipeId": "Korda.Orm.Sql.RatioToReport",
       "AvailabilityId": "window.ratioToReport"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Lag``1(Korda.Orm.Field{``0},Korda.Orm.Param{System.Int32},``0)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Lag",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Param`1<System.Int32>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "window.lag.windowArgs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Lag",
+      "ResultRuleId": "window.mixed",
+      "EvaluationRecipeId": "capture-after-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.Lag",
+      "AvailabilityId": "window.lag.windowArgs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Lag``1(Korda.Orm.Field{``0},System.Int32,Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Lag",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Int32",
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "window.lag.windowArgs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Lag",
+      "ResultRuleId": "window.mixed",
+      "EvaluationRecipeId": "capture-after-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.Lag",
+      "AvailabilityId": "window.lag.windowArgs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Lag``1(Korda.Orm.Field{System.Nullable{``0}},Korda.Orm.Param{System.Int32},System.Nullable{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Lag",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+        "Korda.Orm.Param`1<System.Int32>",
+        "System.Nullable`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "window.lag.windowArgs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Lag",
+      "ResultRuleId": "window.mixed",
+      "EvaluationRecipeId": "capture-after-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.Lag",
+      "AvailabilityId": "window.lag.windowArgs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Lag``1(Korda.Orm.Field{System.Nullable{``0}},System.Int32,Korda.Orm.Param{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Lag",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+        "System.Int32",
+        "Korda.Orm.Param`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "window.lag.windowArgs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Lag",
+      "ResultRuleId": "window.mixed",
+      "EvaluationRecipeId": "capture-after-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.Lag",
+      "AvailabilityId": "window.lag.windowArgs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.LagReference``1(Korda.Orm.Field{``0},Korda.Orm.Param{System.Int32},``0)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "LagReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Param`1<System.Int32>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "window.lag.windowArgs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.LagReference",
+      "ResultRuleId": "window.mixed",
+      "EvaluationRecipeId": "capture-after-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.LagReference",
+      "AvailabilityId": "window.lag.windowArgs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.LagReference``1(Korda.Orm.Field{``0},System.Int32,Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "LagReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Int32",
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "window.lag.windowArgs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.LagReference",
+      "ResultRuleId": "window.mixed",
+      "EvaluationRecipeId": "capture-after-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.LagReference",
+      "AvailabilityId": "window.lag.windowArgs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Lead``1(Korda.Orm.Field{``0},Korda.Orm.Param{System.Int32},``0)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Lead",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Param`1<System.Int32>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "window.lead.windowArgs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Lead",
+      "ResultRuleId": "window.mixed",
+      "EvaluationRecipeId": "capture-after-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.Lead",
+      "AvailabilityId": "window.lead.windowArgs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Lead``1(Korda.Orm.Field{``0},System.Int32,Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Lead",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Int32",
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "window.lead.windowArgs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Lead",
+      "ResultRuleId": "window.mixed",
+      "EvaluationRecipeId": "capture-after-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.Lead",
+      "AvailabilityId": "window.lead.windowArgs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Lead``1(Korda.Orm.Field{System.Nullable{``0}},Korda.Orm.Param{System.Int32},System.Nullable{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Lead",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+        "Korda.Orm.Param`1<System.Int32>",
+        "System.Nullable`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "window.lead.windowArgs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Lead",
+      "ResultRuleId": "window.mixed",
+      "EvaluationRecipeId": "capture-after-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.Lead",
+      "AvailabilityId": "window.lead.windowArgs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Lead``1(Korda.Orm.Field{System.Nullable{``0}},System.Int32,Korda.Orm.Param{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Lead",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+        "System.Int32",
+        "Korda.Orm.Param`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "window.lead.windowArgs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Lead",
+      "ResultRuleId": "window.mixed",
+      "EvaluationRecipeId": "capture-after-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.Lead",
+      "AvailabilityId": "window.lead.windowArgs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.LeadReference``1(Korda.Orm.Field{``0},Korda.Orm.Param{System.Int32},``0)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "LeadReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Param`1<System.Int32>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "window.lead.windowArgs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.LeadReference",
+      "ResultRuleId": "window.mixed",
+      "EvaluationRecipeId": "capture-after-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.LeadReference",
+      "AvailabilityId": "window.lead.windowArgs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.LeadReference``1(Korda.Orm.Field{``0},System.Int32,Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "LeadReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Int32",
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "window.lead.windowArgs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.LeadReference",
+      "ResultRuleId": "window.mixed",
+      "EvaluationRecipeId": "capture-after-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.LeadReference",
+      "AvailabilityId": "window.lead.windowArgs"
+    },
+    {
+      "Assembly": "Korda.Orm.Rendering, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRenderer.RenderAndBind``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,Korda.Orm.ParameterValues)",
+      "DeclaringType": "Korda.Orm.SqlRenderer",
+      "MethodName": "RenderAndBind",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.SqlProfile",
+        "Korda.Orm.ParameterValues"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.BoundCommand`1<!!0>",
+      "OperationId": "execution.render-and-bind",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRenderer.RenderAndBind",
+      "ResultRuleId": "binding.bound-command",
+      "EvaluationRecipeId": "bind.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.SqlRenderer.RenderAndBind",
+      "AvailabilityId": "execution.render-and-bind"
     }
   ]
 }

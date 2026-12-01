@@ -102,7 +102,7 @@ internal static class FluentFrontend
             var binding = ExplicitBindingProof.Recognize(terminal, model, matcher, token, out var problem);
             if (problem != null) return Reject(site, problem.Origin, problem.Code, problem.Reason);
             return binding is null ? Reject(site, terminal, "ORMPC003", "The bound command and its single-use origin could not be proved.") :
-                Lower(rejected => ExplicitScalarCompiler.Compile(model, site, terminal, binding, profiles, rejected, token));
+                Lower(rejected => ExplicitScalarCompiler.Compile(model, site, terminal, binding, matcher, profiles, rejected, token));
         }
         bool ddlTerminal = StaticDdlCompiler.IsTerminal(terminal, endpoint.OperationId);
         bool declaredTerminal = DeclaredCommandCompiler.IsTerminal(terminal, endpoint.OperationId);

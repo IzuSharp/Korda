@@ -1,5 +1,6 @@
 using System.Text;
 using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -16,14 +17,16 @@ internal static partial class ExplicitScalarEmitter
 
     internal static SiteReplacement Write(CSharpCompilation compilation, CompiledSitePlan plan, ExplicitScalarBinding binding)
     {
+        bool combined = binding.Window?.Raw is not null;
         if (plan.Site.Root.Syntax is not InvocationExpressionSyntax original || !compilation.ContainsSyntaxTree(original.SyntaxTree) ||
             original.ContainsDirectives || plan.Site.Policy == SqlPrecompilePolicy.Off ||
             plan.Site.SiteId.Length != 64 || plan.Site.SiteId.Any(c => !char.IsAsciiHexDigitLower(c)) ||
             plan.Site.SourceSpan != original.Span || plan.ExplicitInputs.IsEmpty ||
             plan.ExplicitInputs.Where((input, ordinal) => input.SourceKind != ExplicitInputKind.Scalar || input.InputId != ordinal).Any() ||
             plan.ExplicitInputs.Length != (binding.Window?.Parameters.Length ?? 1) ||
-            plan.BindingBoundaries is not [{ Kind: BindingBoundaryKind.ExplicitBind, OwnershipProof: OwnershipProof.SingleUseRegion } boundary] ||
-            boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != 0 ||
+            plan.BindingBoundaries is not [{ OwnershipProof: OwnershipProof.SingleUseRegion } boundary] ||
+            boundary.Kind != (combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind) ||
+            boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != (combined ? 1 : 0) ||
             plan.CaptureReplayPlan?.MethodIdentity != plan.Site.TerminalSymbolId || plan.ProfileCandidates.IsEmpty ||
             !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal))
             throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");
@@ -51,8 +54,17 @@ internal static partial class ExplicitScalarEmitter
         // read in source order. The profile, values and session remain the caller's C#.
         string handles = string.Join(", ", binding.Handles.Select(h => h.Syntax.ToString()));
         if (binding.Receiver is { } receiver) handles = receiver.Syntax + ", " + handles;
-        if (binding.Window is { } captured) handles += ", " + WindowReplay(compilation, query, binding, captured);
-        var changes = new[] { Edit(render.Expression.Span, owner + ".Render"), Edit(query.Span, owner + ".Handles(" + handles + ")") };
+        if (binding.Window is { } captured)
+        {
+            if (captured.Raw is { } raw)
+            {
+                var args = binding.Handles.Select(handle => (handle.Syntax.SpanStart, Text: handle.Syntax.ToString()))
+                    .Append((raw.Argument.Value.Syntax.SpanStart, Text: RuntimeValuePlanner.SourceExpression(raw.Argument).ToString()));
+                handles = string.Join(", ", args.OrderBy(a => a.SpanStart).Select(a => a.Text));
+            }
+            handles += ", " + WindowReplay(compilation, query, binding, captured);
+        }
+        var changes = new[] { Edit(render.Expression.Span, owner + (combined ? ".RenderAndBind" : ".Render")), Edit(query.Span, owner + ".Handles(" + handles + ")") };
         var replacement = (InvocationExpressionSyntax)SyntaxFactory.ParseExpression(originalText.WithChanges(changes).ToString(),
             options: (CSharpParseOptions)original.SyntaxTree.Options);
         var fields = new StringBuilder();
@@ -68,7 +80,7 @@ internal static partial class ExplicitScalarEmitter
         {
             origin = "WindowSource";
             fetchArguments = "";
-            (snapshots, windowSource) = WindowTypes(definition, row);
+            (snapshots, windowSource) = WindowTypes(binding, definition, row);
         }
         int i = 0;
         foreach (var profile in plan.ProfileCandidates.OrderBy(p => p.Name, StringComparer.Ordinal))
@@ -80,11 +92,13 @@ internal static partial class ExplicitScalarEmitter
             fields.AppendLine($"    private static readonly {Orm}SqlProfile Profile{i} = {StaticTemplateEmitter.Profile(template.Profile, providerOwned: false)};");
             fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{row}> Template{i} = {StaticTemplateEmitter.Flat(template, "Profile" + i, row, row)};");
             fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{row}> Plan{i} = new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
-            fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, [], plan.ExplicitInputs));
-            profiles.AppendLine($"        if (profile == Profile{i}) return new(query, {i}, null);");
+            fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs));
+            profiles.AppendLine(combined
+                ? $"        if (profile == Profile{i}) return new(Plan{i}, BindWindow{i}(query, values ?? {Orm}ParameterValues.Empty), null);"
+                : $"        if (profile == Profile{i}) return new(query, {i}, null);");
             if (binding.Window is not null)
             {
-                fields.AppendLine(BindWindow(i, template, layout, plan.ExplicitInputs.Length));
+                fields.AppendLine(BindWindow(i, template, layout, plan.ExplicitInputs.Length + plan.Captures.Length));
                 bind.AppendLine($"            case {i}: return new(Plan{i}, BindWindow{i}(handle, values), null);");
             }
             else bind.AppendLine($"            case {i}: Validate{i}(in args); return new(Plan{i}, args, null);");
@@ -103,14 +117,13 @@ internal static partial class ExplicitScalarEmitter
         string extra = string.Concat(Enumerable.Range(1, binding.Handles.Length - 1).Select(index => $", {Orm}Param<{row}> arg{index}"));
         string makeOrigin = binding.Window is null ? $"internal static {queryType} Handles({receiverParameter}{queryType} first{extra}) => first;" : windowSource;
         if (binding.Window is not null) replayQuery = "query.Replay(query.Handles)";
-        string generated = $$"""
-            #nullable enable
-            namespace Korda.Orm.Generated;
-            internal static class {{name}}
-            {
-            {{fields}}
-                {{snapshots}}
-                {{makeOrigin}}
+        string renderBody = combined ? $$"""
+                internal static Invocation RenderAndBind({{origin}} query, {{Orm}}SqlProfile profile, {{Orm}}ParameterValues? values)
+                {
+            {{profiles}}
+                    return new(null, default, {{Orm}}SqlRenderer.RenderAndBind({{replayQuery}}, profile, values));
+                }
+            """ : $$"""
                 internal static Rendered Render({{origin}} query, {{Orm}}SqlProfile profile)
                 {
             {{profiles}}
@@ -130,6 +143,16 @@ internal static partial class ExplicitScalarEmitter
                         }
                     }
                 }
+            """;
+        string generated = $$"""
+            #nullable enable
+            namespace Korda.Orm.Generated;
+            internal static class {{name}}
+            {
+            {{fields}}
+                {{snapshots}}
+                {{makeOrigin}}
+                {{renderBody}}
                 internal readonly struct Invocation({{Exec}}CompiledQuery<Args,{{row}}>? plan, Args args, {{Orm}}BoundCommand<{{row}}>? fallback)
                 {
                     internal {{returnType}} {{terminal}}({{Exec}}OrmSession session{{tokenParameter}}) =>

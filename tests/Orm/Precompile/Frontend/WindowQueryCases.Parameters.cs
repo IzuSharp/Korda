@@ -15,9 +15,9 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static partial class WindowQueryCases
 {
-    private sealed record ExplicitCase(string Expression, Func<SqlProfile, (Expected Template, string[] Inputs)> Ordinary);
+    private sealed record ExplicitCase(string Expression, Func<SqlProfile, (Expected Template, string[] Inputs)> Ordinary, bool Combined);
 
-    private static ExplicitCase Explicit<T>(Func<Param<int>, Param<int?>, Param<string>, Param<long>, Query<T>> query,
+    private static ExplicitCase Explicit<T>(Func<Param<int>, Param<int?>, Param<string>, Param<long>, Query<T>> query, bool combined = false,
         [CallerArgumentExpression(nameof(query))] string source = "") =>
         new(source[(source.IndexOf("=>", StringComparison.Ordinal) + 2)..].Trim(), profile =>
         {
@@ -27,8 +27,8 @@ internal static partial class WindowQueryCases
             var l = Sql.Param("frame", SqlTypes.Int64);
             var names = new Dictionary<SlotId, string> { [o.Id] = "o", [n.Id] = "n", [s.Id] = "s", [l.Id] = "l" };
             var t = SqlRenderer.Render(query(o, n, s, l), profile);
-            return (new(t.Id, t.Sql, t.Result, t.AppliedRuleIds, t.Parameters), t.Parameters.Select(p => names[p.Slot]).ToArray());
-        });
+            return (new(t.Id, t.Sql, t.Result, t.AppliedRuleIds, t.Parameters), t.Parameters.Select(p => names.GetValueOrDefault(p.Slot, "raw")).ToArray());
+        }, combined);
 
     private static ExplicitCase[] ParameterFixtures() =>
     [
@@ -63,12 +63,24 @@ internal static partial class WindowQueryCases
         Explicit((o, n, s, l) => Sql.Select(Sql.NthValueReference(Sql.Literal("s"), o).Over(Sql.Window().OrderBy(Sql.One().Asc())))),
         Explicit((o, n, s, l) => Sql.Select(Sql.Ntile(o).Over(Sql.Window().OrderBy(Sql.One().Asc())))),
         Explicit((o, n, s, l) => Sql.Select(Sql.RatioToReport(o).Over(Sql.Window().OrderBy(Sql.One().Asc())))),
+        Explicit((o, n, s, l) => Sql.Select(Sql.Lag(fallback: 27, value: Sql.One(), offset: o).Over(Sql.Window().OrderBy(Sql.One().Asc()))), combined: true),
+        Explicit((o, n, s, l) => Sql.Select(Sql.Lag(fallback: o, value: Sql.One(), offset: 1).Over(Sql.Window().OrderBy(Sql.One().Asc()))), combined: true),
+        Explicit((o, n, s, l) => Sql.Select(Sql.Lag(fallback: (int?)null, value: Sql.Literal((int?)3), offset: o).Over(Sql.Window().OrderBy(Sql.One().Asc()))), combined: true),
+        Explicit((o, n, s, l) => Sql.Select(Sql.Lag(fallback: n, value: Sql.Literal((int?)3), offset: 1).Over(Sql.Window().OrderBy(Sql.One().Asc()))), combined: true),
+        Explicit((o, n, s, l) => Sql.Select(Sql.LagReference(fallback: "replay", value: Sql.Literal("text"), offset: o).Over(Sql.Window().OrderBy(Sql.One().Asc()))), combined: true),
+        Explicit((o, n, s, l) => Sql.Select(Sql.LagReference(fallback: s, value: Sql.Literal("text"), offset: 1).Over(Sql.Window().OrderBy(Sql.One().Asc()))), combined: true),
+        Explicit((o, n, s, l) => Sql.Select(Sql.Lead(fallback: 27, value: Sql.One(), offset: o).Over(Sql.Window().OrderBy(Sql.One().Asc()))), combined: true),
+        Explicit((o, n, s, l) => Sql.Select(Sql.Lead(fallback: o, value: Sql.One(), offset: 1).Over(Sql.Window().OrderBy(Sql.One().Asc()))), combined: true),
+        Explicit((o, n, s, l) => Sql.Select(Sql.Lead(fallback: (int?)null, value: Sql.Literal((int?)3), offset: o).Over(Sql.Window().OrderBy(Sql.One().Asc()))), combined: true),
+        Explicit((o, n, s, l) => Sql.Select(Sql.Lead(fallback: n, value: Sql.Literal((int?)3), offset: 1).Over(Sql.Window().OrderBy(Sql.One().Asc()))), combined: true),
+        Explicit((o, n, s, l) => Sql.Select(Sql.LeadReference(fallback: "replay", value: Sql.Literal("text"), offset: o).Over(Sql.Window().OrderBy(Sql.One().Asc()))), combined: true),
+        Explicit((o, n, s, l) => Sql.Select(Sql.LeadReference(fallback: s, value: Sql.Literal("text"), offset: 1).Over(Sql.Window().OrderBy(Sql.One().Asc()))), combined: true),
     ];
 
     private static void VerifyExplicitWindows(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         var catalogue = MethodBindingCatalog.Core;
-        var uncovered = catalogue.Bindings.Where(b => b.ResultRuleId == "window.parameter").Select(b => b.DocumentationId).ToHashSet();
+        var uncovered = catalogue.Bindings.Where(b => b.ResultRuleId is "window.parameter" or "window.mixed").Select(b => b.DocumentationId).ToHashSet();
         foreach (var candidate in profiles)
         {
             string factory = candidate.Profile.Family switch {
@@ -82,7 +94,8 @@ internal static partial class WindowQueryCases
                         var n = Sql.Param("nullable", SqlTypes.NullableInt32);
                         var s = Sql.Param("text", SqlTypes.Text);
                         var l = Sql.Param("frame", SqlTypes.Int64);
-                        return SqlRenderer.Render({{f.Expression}}, {{factory}}).Bind(ParameterValues.Empty).FirstOrDefault(session);
+                        return {{(f.Combined ? $"SqlRenderer.RenderAndBind({f.Expression}, {factory}, ParameterValues.Empty)" :
+                            $"SqlRenderer.Render({f.Expression}, {factory}).Bind(ParameterValues.Empty)")}}.FirstOrDefault(session);
                     }
                     """);
                 var source = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class ExplicitWindows {" +
@@ -114,7 +127,11 @@ internal static partial class WindowQueryCases
                         !t.Parameters.Select(p => (p.Name, p.Type, p.Constraint)).SequenceEqual(expected.Template.Parameters.Select(p => (p.Name, p.Type, p.Constraint))))
                         throw new InvalidDataException($"{candidate.Name} {fixture.Expression}: {site.Diagnostic}");
                     var layout = plan.BindingBoundaries.Single().Layouts.Single().Value;
-                    if (!layout.OccurrenceTokenMap.Select(p => ((ILocalReferenceOperation)plan.ExplicitInputs[p.SourceId].HandleOperation).Local.Name)
+                    if (plan.Captures.Length != (fixture.Combined ? 1 : 0) || plan.BindingBoundaries.Single().Kind !=
+                        (fixture.Combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind))
+                        throw new InvalidDataException("The window lost its capture or explicit binding boundary.");
+                    if (!layout.OccurrenceTokenMap.Select(p => p.SourceKind == TokenSourceKind.CaptureSlot ? "raw" :
+                        ((ILocalReferenceOperation)plan.ExplicitInputs[p.SourceId].HandleOperation).Local.Name)
                         .SequenceEqual(expected.Inputs)) throw new InvalidDataException("Window physical occurrences lost their explicit inputs.");
                     foreach (var syntax in plan.Site.Root.Syntax.DescendantNodes().OfType<InvocationExpressionSyntax>())
                         if (model.GetSymbolInfo(syntax).Symbol is IMethodSymbol method)

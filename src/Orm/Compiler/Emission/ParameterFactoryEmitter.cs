@@ -28,7 +28,9 @@ internal static class ParameterFactoryEmitter
                     (explicitInputs[token.SourceId].Descriptor, explicitInputs[token.SourceId].ResultTokenOrdinal),
                 _ => (null, null)
             };
-            if (descriptor != occurrence.Type || token.LogicalSlot != token.SourceId ||
+            int logical = token.SourceKind == TokenSourceKind.ExplicitParameterInput && !explicitInputs.IsDefault && (uint)token.SourceId < (uint)explicitInputs.Length ?
+                explicitInputs[token.SourceId].LogicalSlot : token.SourceId;
+            if (descriptor != occurrence.Type || token.LogicalSlot != logical ||
                 occurrence.Slot.Value != token.LogicalSlot + 1L || token.ResultTokenOrdinal != resultOrdinal || token.ElementIndex != -1 || occurrence.ElementIndex != -1)
                 throw RewriteVerifier.Invalid("The physical parameter does not identify the typed capture.");
             string keyword = token.SourceKind == TokenSourceKind.CaptureSlot
@@ -36,9 +38,9 @@ internal static class ParameterFactoryEmitter
             int i = occurrence.Ordinal;
             string parameter = $"Template{index}.Parameters[{i}]";
             fields.AppendLine($"        private readonly {exec}PreparedParameterWriter<{keyword}> Writer{i} = services.PrepareWriter(global::Korda.Orm.SqlTypes.Define<{keyword}>({parameter}.Type));");
-            pure.AppendLine($"        global::Korda.Orm.ParameterCapture.Validate(in args.C{token.SourceId}, {parameter});");
-            validate.AppendLine($"            Writer{i}.Validate(in args.C{token.SourceId}, {parameter});");
-            add.AppendLine($"            Writer{i}.Add(in target, in args.C{token.SourceId}, {parameter});");
+            pure.AppendLine($"        global::Korda.Orm.ParameterCapture.Validate(in args.C{token.LogicalSlot}, {parameter});");
+            validate.AppendLine($"            Writer{i}.Validate(in args.C{token.LogicalSlot}, {parameter});");
+            add.AppendLine($"            Writer{i}.Add(in target, in args.C{token.LogicalSlot}, {parameter});");
         }
         return $$"""
                 private sealed class {{name}}({{exec}}ProviderServices services) : {{exec}}CompiledArgumentFactory<Args>(services)

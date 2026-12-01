@@ -7,7 +7,7 @@ using Microsoft.CodeAnalysis.Operations;
 namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes,
-    IReadOnlyDictionary<ILocalSymbol, WindowHandle>? windowHandles = null)
+    IReadOnlyDictionary<ILocalSymbol, WindowHandle>? windowHandles = null, (IOperation Source, IField Field)? windowInput = null)
 {
     internal List<ILocalReferenceOperation> TableReads { get; } = [];
 
@@ -37,6 +37,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
 
     internal object? Read(IOperation input, ITypeSymbol type)
     {
+        if (windowInput is { } captured && ReferenceEquals(captured.Source, input)) return captured.Field;
         if (windowHandles is not null && input is ILocalReferenceOperation handle && windowHandles.TryGetValue(handle.Local, out var parameter) &&
             type is INamedTypeSymbol { Name: "Param", TypeArguments: [var carrier] } && SymbolEqualityComparer.Default.Equals(parameter.Carrier, carrier))
             return parameter.Field;

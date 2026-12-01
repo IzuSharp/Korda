@@ -10,7 +10,7 @@ namespace Korda.Orm.Compiler.Lowering;
 internal static class ExplicitScalarCompiler
 {
     internal static CompiledSitePlan Compile(SemanticModel model, QuerySite site, IInvocationOperation terminal,
-        ExplicitScalarBinding source, ImmutableArray<ProfileCandidate> profiles,
+        ExplicitScalarBinding source, KnownMethodMatcher matcher, ImmutableArray<ProfileCandidate> profiles,
         ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
         var row = terminal.TargetMethod.TypeArguments.Single();
@@ -41,6 +41,9 @@ internal static class ExplicitScalarCompiler
         }
         var statement = new CompiledStatement(node, shape);
         ImmutableArray<SqlTypeDescriptor> descriptors = source.Window is { } declared ? [.. declared.Parameters.Select(p => p.Descriptor)] : [descriptor];
+        var raw = source.Window?.Raw;
+        int capturesCount = raw is null ? 0 : 1;
+        if (raw is not null) descriptors = descriptors.Insert(0, raw.Descriptor);
         foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
             p =>
             {
@@ -55,10 +58,24 @@ internal static class ExplicitScalarCompiler
             templates.Add(profile.Name, new(template.Id, template.Sql, profile.Profile, template.Parameters,
                 template.Lists, template.Result) { AppliedRuleIds = template.AppliedRules });
             layouts.Add(new(0, profile.Name), new([], [.. template.Parameters.Select(p =>
-                new OccurrenceTokenBinding(p.Ordinal, (int)p.Slot.Value - 1, -1, TokenSourceKind.ExplicitParameterInput, (int)p.Slot.Value - 1, (int)p.Slot.Value - 1))]));
+            {
+                int slot = (int)p.Slot.Value - 1;
+                return slot < capturesCount ? new OccurrenceTokenBinding(p.Ordinal, slot, -1, TokenSourceKind.CaptureSlot, slot, slot) :
+                    new OccurrenceTokenBinding(p.Ordinal, slot, -1, TokenSourceKind.ExplicitParameterInput, slot - capturesCount, slot);
+            })]));
         }
 
         var steps = ImmutableArray.CreateBuilder<EvaluationStep>();
+        var frozen = ImmutableArray<CaptureSlot>.Empty;
+        var groups = ImmutableArray<EvaluationGroup>.Empty;
+        if (raw is not null)
+        {
+            var planner = new ScalarExpressionPlanner(model, site, matcher, token);
+            planner.FreezeWindowArgument(raw);
+            frozen = planner.Captures.ToImmutable();
+            groups = planner.Groups;
+            steps.AddRange(planner.Steps);
+        }
         int Step(EvaluationStepKind kind, IOperation operation, params int[] dependencies)
         {
             int index = steps.Count;
@@ -66,29 +83,39 @@ internal static class ExplicitScalarCompiler
             return index;
         }
         int[] receiverSteps = source.Receiver is { } receiver ? [Step(EvaluationStepKind.Value, receiver)] : [];
-        var handleSteps = source.Handles.Select(h => Step(EvaluationStepKind.Value, h, receiverSteps)).ToArray();
-        int profileStep = Step(EvaluationStepKind.Value, source.Profile);
-        int renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. handleSteps, profileStep]);
-        int valuesStep = Step(EvaluationStepKind.Value, source.Values, renderStep);
+        var handleSteps = source.Handles.Select(h => raw is null ? Step(EvaluationStepKind.Value, h, receiverSteps) :
+            groups.Single().Inputs.Single(input => input.SourceSpan.Contains(h.Syntax.Span)).EvaluationStepOrdinal).ToArray();
+        int profileStep = Step(EvaluationStepKind.Value, source.Profile, [.. frozen.Select(c => c.EvaluationStepOrdinal)]);
+        int renderStep, valuesStep;
+        if (raw is null)
+        {
+            renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. handleSteps, profileStep]);
+            valuesStep = Step(EvaluationStepKind.Value, source.Values, renderStep);
+        }
+        else
+        {
+            valuesStep = Step(EvaluationStepKind.Value, source.Values, profileStep);
+            renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. handleSteps, valuesStep]);
+        }
         int bindStep = Step(EvaluationStepKind.Binding, source.Bind, renderStep, valuesStep);
         int previous = bindStep;
         foreach (var argument in terminal.Arguments.Where(a => a.Parameter?.Ordinal != 0 && a.ArgumentKind != ArgumentKind.DefaultValue))
             previous = Step(EvaluationStepKind.TerminalArgument, argument.Value, previous);
         var inputs = ImmutableArray.CreateBuilder<ExplicitParameterInput>();
-        for (int i = 0; i < descriptors.Length; i++)
+        for (int i = 0; i < descriptors.Length - capturesCount; i++)
         {
             int read = source.Window?.Inputs.IndexOf(i) ?? 0;
             var handle = source.Handles[read];
-            inputs.Add(new(i, 0, ExplicitInputKind.Scalar, i, source.Window?.Parameters[i].Carrier ?? row, descriptors[i], handle,
-                handle.Syntax.Span, handleSteps[read], source.Values, source.Values.Syntax.Span, valuesStep, -1, null, i));
+            inputs.Add(new(i, 0, ExplicitInputKind.Scalar, i + capturesCount, source.Window?.Parameters[i].Carrier ?? row, descriptors[i + capturesCount], handle,
+                handle.Syntax.Span, handleSteps[read], source.Values, source.Values.Syntax.Span, valuesStep, -1, null, i + capturesCount));
         }
-        var boundary = new BindingBoundaryPlan(0, BindingBoundaryKind.ExplicitBind,
+        var boundary = new BindingBoundaryPlan(0, raw is null ? BindingBoundaryKind.ExplicitBind : BindingBoundaryKind.ExplicitRenderAndBind,
             RuntimeValuePlanner.Describe(source.Bind, source.BindMethod, model, token), source.Bind.Syntax.Span,
             [renderStep, valuesStep], bindStep, profileStep, valuesStep, [.. inputs.Select(i => i.InputId)], layouts.ToImmutable(), 0, site.SourceSpan,
             site.SiteId, OwnershipProof.SingleUseRegion, false);
-        var replay = new CaptureReplayPlan(site.TerminalSymbolId, source.Recipes, [], [.. inputs.Select(i => new ReplayBinding(i.InputId, i.InputId, null, null))], [],
+        var replay = new CaptureReplayPlan(site.TerminalSymbolId, source.Recipes, [.. frozen.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [.. inputs.Select(i => new ReplayBinding(i.InputId, i.LogicalSlot, null, null))], [],
             [boundary], [.. steps.Select(step => step.Ordinal)], [renderStep], identity.CanonicalName);
-        return new(site, [], steps.ToImmutable(), [], inputs.ToImmutable(), [boundary], [new([], 0, node, [], templates.ToImmutable())],
+        return new(site, frozen, steps.ToImmutable(), groups, inputs.ToImmutable(), [boundary], [new([], 0, node, [.. frozen.Select(c => c.Ordinal)], templates.ToImmutable())],
             "Args_" + site.SiteId, shape, identity.CanonicalName, [], [.. profiles.Where(p => templates.ContainsKey(p.Name))], replay, "Entry_" + site.SiteId)
             { ExplicitScalar = source };
 

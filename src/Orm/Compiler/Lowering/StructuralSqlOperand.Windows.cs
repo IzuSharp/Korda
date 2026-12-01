@@ -15,7 +15,7 @@ internal sealed partial class StructuralSqlOperand
             _ => null
         };
         if (method is null || matcher.Match(method).Binding is not { } binding ||
-            !(binding.ResultRuleId == "window.closed" || windowHandles is not null && binding.ResultRuleId == "window.parameter") ||
+            !(binding.ResultRuleId == "window.closed" || windowHandles is not null && binding.ResultRuleId == "window.parameter" || windowInput is not null && binding.ResultRuleId == "window.mixed") ||
             binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != $"Korda.Orm.{method.ContainingType.Name}.{method.Name}") return false;
 

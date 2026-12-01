@@ -142,6 +142,42 @@ internal static class RowComparisonConsumer
             if (!windowTrace.SequenceEqual(["fallback", "value", "offset"])) throw new Exception("Window evaluation crossed the thrown offset.");
             if (hit)
             {
+                var combinedTrace = new List<string>();
+                int CombinedValue() { combinedTrace.Add("capture"); return 83; }
+                ParameterValues CombinedBinding(Param<int> offset) { combinedTrace.Add("bind"); return ParameterValues.Empty.With(offset, 1); }
+                OrmSession CombinedSession() { combinedTrace.Add("session"); return session; }
+                int Combined(Func<int> read, Func<Param<int>, ParameterValues> bind) =>
+                    db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.CombinedWindowPostgres(read, bind, CombinedSession) : CompiledRows.CombinedWindowPostgres(read, bind, CombinedSession)) :
+                    db is Microsoft.Data.Sqlite.SqliteConnection ? (original ? OriginalRows.CombinedWindowSqlite(read, bind, CombinedSession) : CompiledRows.CombinedWindowSqlite(read, bind, CombinedSession)) :
+                    db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? (original ? OriginalRows.CombinedWindowMaria(read, bind, CombinedSession) : CompiledRows.CombinedWindowMaria(read, bind, CombinedSession)) :
+                    (original ? OriginalRows.CombinedWindowMySql(read, bind, CombinedSession) : CompiledRows.CombinedWindowMySql(read, bind, CombinedSession));
+                try
+                {
+                    if (Combined(CombinedValue, CombinedBinding) != 83 || !windowDefault)
+                        throw new Exception("The combined parameter/capture window returned the wrong fallback.");
+                }
+                catch (KordaOrmException e) when (!windowDefault && e.Operation == "window.default") { }
+                if (!combinedTrace.SequenceEqual(windowDefault ? new[] { "capture", "bind", "session" } : new[] { "capture", "bind" }))
+                    throw new Exception("RenderAndBind did not retain source and explicit-values evaluation before rendering.");
+                combinedTrace.Clear();
+                try
+                {
+                    Combined(() => { combinedTrace.Add("capture"); throw new FormatException("window source"); }, CombinedBinding);
+                    throw new Exception("The combined window lost the original source exception.");
+                }
+                catch (FormatException e) when (e.Message == "window source") { }
+                if (!combinedTrace.SequenceEqual(["capture"])) throw new Exception("A failed window capture advanced to explicit values.");
+                if (windowDefault)
+                {
+                    combinedTrace.Clear();
+                    try
+                    {
+                        Combined(CombinedValue, _ => { combinedTrace.Add("bind"); return ParameterValues.Empty; });
+                        throw new Exception("A missing window offset was accepted after a raw fallback.");
+                    }
+                    catch (KordaOrmException e) when (e.Code == "KORM-BIND-001") { }
+                    if (!combinedTrace.SequenceEqual(["capture", "bind"])) throw new Exception("Missing explicit values advanced to the session.");
+                }
                 int bindCalls = 0, openCalls = 0;
                 ParameterValues BindWindow(Param<int> amount, Param<int> offset)
                 {

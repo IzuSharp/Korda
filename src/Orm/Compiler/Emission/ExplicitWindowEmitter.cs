@@ -24,26 +24,45 @@ internal static partial class ExplicitScalarEmitter
                 throw RewriteVerifier.Invalid("The window replay references a different parameter declaration.");
             return new TextChange(new(handle.Syntax.SpanStart - query.SpanStart, handle.Syntax.Span.Length), input + ".H" + slot);
         });
-        return "static " + input + " => " + source.WithChanges(edits);
+        if (window.Raw is { } raw)
+        {
+            var span = raw.Argument.Value.Syntax.Span;
+            edits = edits.Append(new(new(span.Start - query.SpanStart, span.Length),
+                $"global::Korda.Orm.Compilation.CompiledSqlValues.FromCaptured({input}.Raw)"));
+        }
+        return "static " + input + " => " + source.WithChanges(edits.OrderBy(edit => edit.Span.Start));
     }
 
-    private static (string Snapshots, string Origin) WindowTypes(BoundWindow window, string row)
+    private static (string Snapshots, string Origin) WindowTypes(ExplicitScalarBinding binding, BoundWindow window, string row)
     {
         var types = window.Parameters.Select(p => p.Type.SourceKeyword(p.Carrier)).ToArray();
+        var raw = window.Raw;
+        var rawKeyword = raw?.Carrier.SourceKeyword(raw.Argument.Parameter!.Type);
+        string[] tokens = raw is null ? types : [rawKeyword!, .. types];
         var snapshots = new StringBuilder("internal readonly struct Args(");
-        snapshots.AppendJoin(", ", types.Select((type, i) => $"{Orm}CapturedParameter<{type}> c{i}"));
+        snapshots.AppendJoin(", ", tokens.Select((type, i) => $"{Orm}CapturedParameter<{type}> c{i}"));
         snapshots.AppendLine(") {");
-        foreach (var (type, i) in types.Select((t, i) => (t, i)))
+        foreach (var (type, i) in tokens.Select((t, i) => (t, i)))
             snapshots.AppendLine($"        internal readonly {Orm}CapturedParameter<{type}> C{i} = c{i};");
         snapshots.AppendLine("    }");
         string callback = $"global::System.Func<WindowHandles, {Orm}Query<{row}>>";
-        string handles = string.Join(", ", types.Select((type, i) => $"{Orm}Param<{type}> H{i}"));
-        string reads = string.Join(", ", window.Inputs.Select((slot, i) => $"{Orm}Param<{types[slot]}> handle{i}"));
-        string firstReads = string.Join(", ", types.Select((_, i) => "handle" + window.Inputs.IndexOf(i)));
+        var handles = types.Select((type, i) => $"{Orm}Param<{type}> H{i}").ToList();
+        var reads = window.Inputs.Select((slot, i) => (Start: binding.Handles[i].Syntax.SpanStart, Text: $"{Orm}Param<{types[slot]}> handle{i}")).ToList();
+        var firstReads = types.Select((_, i) => "handle" + window.Inputs.IndexOf(i)).ToList();
+        if (raw is not null)
+        {
+            handles.Add($"{Orm}CapturedParameter<{rawKeyword}> Raw");
+            reads.Add((raw.Argument.Value.Syntax.SpanStart, rawKeyword + " raw"));
+            string member = raw.Descriptor == SqlTypes.NullableText.Descriptor ? nameof(SqlTypes.NullableText) : raw.Carrier.Member;
+            firstReads.Add($"{Orm}ParameterCapture.Capture({Orm}SqlTypes.{member}, raw)");
+        }
+        string inputFields = string.Join(", ", handles);
+        string originalArguments = string.Join(", ", reads.OrderBy(read => read.Start).Select(read => read.Text));
+        string retained = string.Join(", ", firstReads);
         return (snapshots.ToString(), $$"""
-            internal readonly record struct WindowHandles({{handles}});
+            internal readonly record struct WindowHandles({{inputFields}});
             internal readonly record struct WindowSource(WindowHandles Handles, {{callback}} Replay);
-            internal static WindowSource Handles({{reads}}, {{callback}} replay) => new(new({{firstReads}}), replay);
+            internal static WindowSource Handles({{originalArguments}}, {{callback}} replay) => new(new({{retained}}), replay);
             """);
     }
 
@@ -55,8 +74,11 @@ internal static partial class ExplicitScalarEmitter
         var seen = new HashSet<int>();
         foreach (var occurrence in template.Parameters)
         {
-            int input = layout.OccurrenceTokenMap[occurrence.Ordinal].SourceId;
-            if (seen.Add(input)) source.AppendLine($"        var c{input} = values.GetCaptured(source.Handles.H{input});");
+            var token = layout.OccurrenceTokenMap[occurrence.Ordinal];
+            int input = token.LogicalSlot;
+            if (seen.Add(input)) source.AppendLine(token.SourceKind == TokenSourceKind.CaptureSlot
+                ? $"        var c{input} = source.Handles.Raw;"
+                : $"        var c{input} = values.GetCaptured(source.Handles.H{token.SourceId});");
             source.AppendLine($"        {Orm}ParameterCapture.Validate(in c{input}, Template{profile}.Parameters[{occurrence.Ordinal}]);");
         }
         if (seen.Count != inputs) throw RewriteVerifier.Invalid("An explicit window handle has no physical occurrence.");

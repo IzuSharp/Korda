@@ -21,6 +21,13 @@ internal static class ExplicitBindingProof
 
         ExplicitScalarBinding? Find()
         {
+            if (ScalarTerminal.TryResolve(terminal, model.Compilation, out var combinedEndpoint) &&
+                combinedEndpoint.ValueType is { } combinedResult && Receiver(terminal, out var combined) &&
+                Match(combined, "execution.render-and-bind", out var combinedMethod) && Positional(terminal) &&
+                combined.Arguments is [{ Value: IInvocationOperation mixedQuery }, { Value: IInvocationOperation selected }, { }] &&
+                Positional(combined) && ProviderProfileFactory.IsTrusted(selected) &&
+                mixedQuery.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.mixed"))
+                return ExplicitWindowProof.Read(terminal, combined, combined, mixedQuery, selected, combinedMethod!, combinedMethod!, combinedResult, model, matcher, token);
             if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var endpoint) ||
                 endpoint.ValueType is not { } valueType ||
                 !Receiver(terminal, out var bind) || !Match(bind, "execution.bind", out var bindMethod) ||

@@ -99,6 +99,16 @@ internal sealed partial class ScalarExpressionPlanner
         }
     }
 
+    internal void FreezeWindowArgument(WindowRawInput raw)
+    {
+        var operation = RuntimeValuePlanner.Describe(raw.Call, raw.Method, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        foreach (var argument in raw.Call.Arguments)
+            inputs.Add(Input(argument, operation, inputs.Count, argument.Parameter!.Ordinal == raw.Argument.Parameter!.Ordinal
+                ? EvaluationInputKind.RawValue : EvaluationInputKind.Barrier, [], null));
+        FinishGroup(raw.Call, raw.Method, operation, inputs, nextGroup++, null, scalarType: raw.Descriptor);
+    }
+
     private static bool SupportsWindowCarrier(ScalarValueType? type) => type?.Carrier is
         SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_Single or
         SpecialType.System_Double or SpecialType.System_Decimal or SpecialType.System_String;
