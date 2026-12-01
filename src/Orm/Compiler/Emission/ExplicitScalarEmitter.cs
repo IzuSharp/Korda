@@ -18,7 +18,7 @@ internal static partial class ExplicitScalarEmitter
     internal static SiteReplacement Write(CSharpCompilation compilation, CompiledSitePlan plan, ExplicitScalarBinding binding)
     {
         bool setting = binding.Setting.HasValue;
-        bool combined = binding.Window?.Raw is not null;
+        bool combined = binding.Combined;
         if (plan.Site.Root.Syntax is not InvocationExpressionSyntax original || !compilation.ContainsSyntaxTree(original.SyntaxTree) ||
             original.ContainsDirectives || plan.Site.Policy == SqlPrecompilePolicy.Off ||
             plan.Site.SiteId.Length != 64 || plan.Site.SiteId.Any(c => !char.IsAsciiHexDigitLower(c)) ||
@@ -27,7 +27,7 @@ internal static partial class ExplicitScalarEmitter
             plan.ExplicitInputs.Length != (binding.Window?.Parameters.Length ?? 1) ||
             plan.BindingBoundaries is not [{ OwnershipProof: OwnershipProof.SingleUseRegion } boundary] ||
             boundary.Kind != (combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind) ||
-            boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != (combined ? 1 : 0) ||
+            boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != (binding.Window?.Raw is null ? 0 : 1) ||
             plan.CaptureReplayPlan?.MethodIdentity != plan.Site.TerminalSymbolId || plan.ProfileCandidates.IsEmpty ||
             !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal))
             throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");

@@ -30,7 +30,7 @@ internal sealed partial class StructuralSqlOperand
         else if (owner == nameof(Sql) && binding.OperationId is "atom.a05.exists" or "atom.a05.unique" &&
             call.Arguments is [var sourceArgument] && Read(sourceArgument.Value, sourceArgument.Parameter!.Type) is Query<object> predicateQuery)
             result = method.Name == nameof(Sql.Exists) ? Sql.Exists(predicateQuery) : Sql.Unique(predicateQuery);
-        else if (binding.ResultRuleId == "comparison.closed")
+        else if (binding.ResultRuleId == "comparison.closed" || windowHandles is not null && binding.ResultRuleId == "comparison.parameter")
         {
             object? receiver = call.Instance is { } instance ? Read(instance, instance.Type!) : null;
             var args = new object?[method.Parameters.Length];
@@ -108,7 +108,8 @@ internal sealed partial class StructuralSqlOperand
                     nameof(ExtendedRowOperations.NotBetweenSymmetric) => field.NotBetweenSymmetric(low, high),
                     _ => throw ComparisonFailure(At)
                 };
-            if (Arguments is [_, Field<T> bound])
+            if (Arguments is [_, Field<T> bound] && Name is nameof(ExtendedRowOperations.Between) or
+                nameof(ExtendedRowOperations.NotBetween) or nameof(ExtendedRowOperations.BetweenSymmetric) or nameof(ExtendedRowOperations.NotBetweenSymmetric))
                 return Name switch
                 {
                     nameof(ExtendedRowOperations.Between) => field.Between(bound),
@@ -146,6 +147,7 @@ internal sealed partial class StructuralSqlOperand
             }
             return Arguments switch
             {
+                [_, Field<T> right] => field.Compare(Operator(), right),
                 [_, ComparisonKind comparison, Field<T> right] => field.Compare(comparison, right),
                 [_, SqlComparator comparator, Field<T> right] => field.CompareWith(comparator, right),
                 _ => throw ComparisonFailure(At)

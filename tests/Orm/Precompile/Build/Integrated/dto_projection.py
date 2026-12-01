@@ -41,6 +41,18 @@ def verify_published(app, env):
     options = [site for site in sites if "metadata.sequence.replace-options" in site["bindingIds"]]
     assert len(options) == 1 and len(options[0]["templates"]) == 1
     sites = [site for site in sites if site not in options]
+    rows_source = (app / "CompiledRows.cs").read_text().splitlines()
+    declared_operations = {
+        "NumericFields.Add(right: right, left: Sql.Value(left))": "arithmetic.add",
+        "NumericFields.Divide(Sql.Value(left), right)": "arithmetic.divide",
+        ".Between(upper: high, lower: low)": "atom.a05.between",
+    }
+    for expression, operation in declared_operations.items():
+        matches = [site for site in sites if site["source"]["logicalPath"] == "CompiledRows.cs" and
+            expression in "\n".join(rows_source[site["source"]["startLine"] - 1:site["source"]["endLine"]])]
+        assert len(matches) == 1 and operation in matches[0]["bindingIds"] and len(matches[0]["templates"]) == 1, expression
+        assert {"execution.render", "execution.render-and-bind"}.intersection(matches[0]["bindingIds"])
+        sites.remove(matches[0])
     enum_indices = [site for site in sites if "enum.index" in site["bindingIds"]]
     assert len(enum_indices) == 2 and all(len(site["templates"]) == 1 for site in enum_indices)
     sites = [site for site in sites if site not in enum_indices]
@@ -73,7 +85,6 @@ def verify_published(app, env):
     value_types = [s for s in sites if "model.e13.jsonvalue.read-type" in s["bindingIds"]]
     assert len(value_types) == 2 and all("model.e13.jsonvalue.replace-type" in s["bindingIds"] for s in value_types)
     sites = [s for s in sites if s not in value_types]
-    rows_source = (app / "CompiledRows.cs").read_text().splitlines()
     for call, operation in (("FieldOperations.Between(upper:", "atom.a05.between"), ('Sql.Literal("oak").CompareWith', "atom.a05.compare")):
         matching = [site for site in sites if site["source"]["logicalPath"] == "CompiledRows.cs" and
                     call in "\n".join(rows_source[site["source"]["startLine"] - 1:site["source"]["endLine"]])]

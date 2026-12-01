@@ -225,6 +225,59 @@ internal static class RowComparisonConsumer
             string jsonValueType = original ? OriginalRows.ReadJsonValueBaseType(session) : CompiledRows.ReadJsonValueBaseType(session);
             string jsonbValueType = original ? OriginalRows.ReadBinaryValueBaseType(session) : CompiledRows.ReadBinaryValueBaseType(session);
             if (jsonValueType != "json" || jsonbValueType != "pg.jsonb") throw new Exception("JSON_VALUE models lost their declared document types.");
+            if (hit)
+            {
+                var arithmeticTrace = new List<string>();
+                OrmSession OpenArithmetic() { arithmeticTrace.Add("session"); return session; }
+                long? ShortSum(Func<Param<short>, Param<short?>, ParameterValues> bind) =>
+                    db is Microsoft.Data.Sqlite.SqliteConnection ? (original ? OriginalRows.DeclaredShortSumSqlite(bind, OpenArithmetic) : CompiledRows.DeclaredShortSumSqlite(bind, OpenArithmetic)) :
+#if !KORDA_ORM_SQLITE_FIXTURE
+                    db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.DeclaredShortSumPostgres(bind, OpenArithmetic) : CompiledRows.DeclaredShortSumPostgres(bind, OpenArithmetic)) :
+                    db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? (original ? OriginalRows.DeclaredShortSumMaria(bind, OpenArithmetic) : CompiledRows.DeclaredShortSumMaria(bind, OpenArithmetic)) :
+                    (original ? OriginalRows.DeclaredShortSumMySql(bind, OpenArithmetic) : CompiledRows.DeclaredShortSumMySql(bind, OpenArithmetic));
+#else
+                    throw new InvalidOperationException("The SDK fixture has only a SQLite provider.");
+#endif
+                double? DoubleQuotient(Func<Param<double?>, Param<double>, ParameterValues> bind) =>
+                    db is Microsoft.Data.Sqlite.SqliteConnection ? (original ? OriginalRows.DeclaredDoubleQuotientSqlite(bind, OpenArithmetic) : CompiledRows.DeclaredDoubleQuotientSqlite(bind, OpenArithmetic)) :
+#if !KORDA_ORM_SQLITE_FIXTURE
+                    db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.DeclaredDoubleQuotientPostgres(bind, OpenArithmetic) : CompiledRows.DeclaredDoubleQuotientPostgres(bind, OpenArithmetic)) :
+                    db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? (original ? OriginalRows.DeclaredDoubleQuotientMaria(bind, OpenArithmetic) : CompiledRows.DeclaredDoubleQuotientMaria(bind, OpenArithmetic)) :
+                    (original ? OriginalRows.DeclaredDoubleQuotientMySql(bind, OpenArithmetic) : CompiledRows.DeclaredDoubleQuotientMySql(bind, OpenArithmetic));
+#else
+                    throw new InvalidOperationException("The SDK fixture has only a SQLite provider.");
+#endif
+                int ShortRange(Func<Param<short?>, Param<short?>, ParameterValues> bind) =>
+                    db is Microsoft.Data.Sqlite.SqliteConnection ? (original ? OriginalRows.DeclaredShortRangeSqlite(bind, OpenArithmetic) : CompiledRows.DeclaredShortRangeSqlite(bind, OpenArithmetic)) :
+#if !KORDA_ORM_SQLITE_FIXTURE
+                    db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.DeclaredShortRangePostgres(bind, OpenArithmetic) : CompiledRows.DeclaredShortRangePostgres(bind, OpenArithmetic)) :
+                    db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? (original ? OriginalRows.DeclaredShortRangeMaria(bind, OpenArithmetic) : CompiledRows.DeclaredShortRangeMaria(bind, OpenArithmetic)) :
+                    (original ? OriginalRows.DeclaredShortRangeMySql(bind, OpenArithmetic) : CompiledRows.DeclaredShortRangeMySql(bind, OpenArithmetic));
+#else
+                    throw new InvalidOperationException("The SDK fixture has only a SQLite provider.");
+#endif
+
+                ParameterValues AddInputs(Param<short> left, Param<short?> right)
+                {
+                    arithmeticTrace.Add("bind");
+                    return ParameterValues.Empty.With(right, (short?)31000).With(left, (short)-30000);
+                }
+                if (ShortSum(AddInputs) != 1000L || !arithmeticTrace.SequenceEqual(["bind", "session"]))
+                    throw new Exception("Declared arithmetic lost its promoted result or its binding boundary.");
+                if (ShortSum((left, right) => ParameterValues.Empty.With(left, (short)2).With(right, (short?)null)) is not null ||
+                    DoubleQuotient((left, right) => ParameterValues.Empty.With(left, (double?)-8.5).With(right, 2d)) != -4.25 ||
+                    ShortRange((low, high) => ParameterValues.Empty.With(high, (short?)9).With(low, (short?)4)) != 1 ||
+                    ShortRange((low, high) => ParameterValues.Empty.With(low, (short?)null).With(high, (short?)9)) != 0)
+                    throw new Exception("Declared numeric or comparison operands lost SQL NULL, signed division or handle identity.");
+                arithmeticTrace.Clear();
+                try
+                {
+                    _ = ShortRange((low, _) => { arithmeticTrace.Add("bind"); return ParameterValues.Empty.With(low, (short?)4); });
+                    throw new Exception("A missing declared range bound was accepted.");
+                }
+                catch (KordaOrmException e) when (e.Code == "KORM-BIND-001") { }
+                if (!arithmeticTrace.SequenceEqual(["bind"])) throw new Exception("A missing bound advanced to the session.");
+            }
             var boundTrace = new List<string>();
             short UpperBound() { boundTrace.Add("upper"); return 7; }
             short LowerBound() { boundTrace.Add("lower"); return 1; }
