@@ -22,7 +22,7 @@ internal static class FluentFrontend
         string logicalPath, string sourceChecksum, SqlPrecompilePolicy policy, ImmutableArray<ProfileCandidate> profiles,
         IEnumerable<MethodBinding> bindings, Func<IMethodSymbol, MethodBinding, bool> signatureMatches, CancellationToken token,
         ImmutableArray<string>? defaultProfiles = null, ImmutableArray<Diagnostic> missingInputs = default,
-        ImmutableArray<CompiledSchemaModel> schemas = default, int maxVariants = 32)
+        ImmutableArray<CompiledSchemaModel> schemas = default, int maxVariants = 32, int maxSqlBytes = QuerySite.DefaultMaxSqlBytes)
     {
         var model = compilation.GetSemanticModel(tree);
         var matcher = new KnownMethodMatcher(bindings, signatureMatches);
@@ -34,7 +34,7 @@ internal static class FluentFrontend
             var id = KnownMethodMatcher.Definition(terminal.TargetMethod).GetDocumentationCommentId()!;
             string key = FormattableString.Invariant($"{logicalPath}\0{sourceChecksum}\0{terminal.Syntax.SpanStart}\0{terminal.Syntax.Span.Length}\0{id}");
             var site = new QuerySite(Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(key))),
-                logicalPath, sourceChecksum, terminal.Syntax.Span, id, terminal.Type!, policy, terminal);
+                logicalPath, sourceChecksum, terminal.Syntax.Span, id, terminal.Type!, policy, terminal) { MaxSqlBytes = maxSqlBytes };
             var scope = SitePolicy.Resolve(model, terminal.Syntax, policy, profiles, token, defaultProfiles);
             site = site with { Policy = scope.Policy };
             // The normal compiler runs third-party generators. Only defer name-binding errors
