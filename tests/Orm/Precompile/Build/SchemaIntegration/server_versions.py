@@ -1,6 +1,7 @@
 """Compare SDK schema inference with the actual application's runtime dialect and renderer."""
 import json
 from pathlib import Path
+import shutil
 from xml.etree import ElementTree as XML
 
 
@@ -13,7 +14,7 @@ VERSIONS = {
 }
 
 
-def verify(path, consumer, catalog, templates, runtime_profile, run):
+def verify(path, consumer, catalog, templates, runtime_profile, contracts, run):
     family = catalog.get("KordaOrmProviderFamily")
     schema_id, supported, unavailable = VERSIONS[family]
     domain = json.loads(Path(catalog.get("Include")).read_bytes())["ProfileDomain"]
@@ -46,9 +47,12 @@ public static class RuntimeProfile {{
         schema.write_text(json.dumps(snapshot))
         run("dotnet", "build", path, "-c", "Release", "-m:1", "--no-restore", *args, **kwargs)
 
-    def site_and_schema():
+    def result():
         generation = store / "generations" / json.loads(current.read_bytes())["inputHash"]
-        manifest = json.loads((generation / "manifest.json").read_bytes())
+        return json.loads((generation / "manifest.json").read_bytes())
+
+    def site_and_schema():
+        manifest = result()
         site, = (s for s in manifest["sites"] if s["source"]["logicalPath"] == "Public.cs")
         evidence, = manifest["analyzedSchemas"]
         return site, evidence
@@ -70,7 +74,44 @@ public static class RuntimeProfile {{
     accepted = current.read_bytes()
     build(unavailable[-1], "-p:KordaOrmPrecompileMode=Require", failure="ORMPC027")
     assert current.read_bytes() == accepted
-    build("", failure="ORMPC007")
-    assert current.read_bytes() == accepted
+    if family == "PostgreSql":
+        # The schema generator reports invalid source; invalid emitted assembly
+        # metadata has a separate compiler diagnostic under the same build policy.
+        build("", failure="ORMGEN007")
+        assert current.read_bytes() == accepted
+        build(supported[-1])
+        verify_reference(path, project, store, result(), expected, contracts, run)
     oracle.unlink()
     schema.unlink()
+
+
+def verify_reference(path, project, store, manifest, expected, contracts, run):
+    folder = path.parent.parent / "compiled-model"
+    folder.mkdir()
+    model = folder / "Model.csproj"
+    model.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework>
+</PropertyGroup><ItemGroup><ProjectReference Include="{contracts}" /></ItemGroup></Project>''')
+    schema, = manifest["analyzedSchemas"]
+    checksum = schema["canonicalHash"]
+    sources = []
+    for output in manifest["generatedFiles"]:
+        if output["kind"] == "Schema":
+            emitted = store.parent / output["ownedRelativePath"]
+            sources.append(shutil.copy(emitted, folder / emitted.name))
+    metadata, = (Path(file) for file in sources if checksum in Path(file).read_text())
+    items = project.find("ItemGroup")
+    items.remove(items.find("AdditionalFiles"))
+    XML.SubElement(items, "ProjectReference", Include=str(model))
+    XML.ElementTree(project).write(path, encoding="utf-8")
+    run("dotnet", "build", path, "-c", "Release", "-m:1", "-p:KordaOrmPrecompileMode=Require")
+    pointer = (store / "current.json").read_bytes()
+    accepted = store / "generations" / json.loads(pointer)["inputHash"] / "manifest.json"
+    imported = json.loads(accepted.read_bytes())
+    ref, = imported["analyzedSchemas"]
+    assert ref["referenceHash"] != "source" and ref["canonicalHash"] == checksum
+    site, = (s for s in imported["sites"] if s["source"]["logicalPath"] == "Public.cs")
+    assert site["templates"] == [expected]
+    contents = metadata.read_bytes()
+    metadata.write_bytes(contents.replace(checksum.encode(), b"0" * 64))
+    run("dotnet", "build", path, "-c", "Release", "-m:1", "--no-restore", failure="ORMPC007")
+    assert (store / "current.json").read_bytes() == pointer
