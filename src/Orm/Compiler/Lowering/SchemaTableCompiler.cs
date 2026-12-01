@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Korda.Orm.Compiler.Metadata;
+using Korda.Orm.Compiler.Model;
 using Korda.Orm.Generation.Model;
 using Korda.Orm.Schema;
 using Microsoft.CodeAnalysis;
@@ -26,6 +27,38 @@ internal static class SchemaTableCompiler
             !SymbolEqualityComparer.Default.Equals(owner.Property, tableOwner.Property) ||
             !relation.Model.Members.TryGetValue(field.Property, out var columnId)) return null;
         return relation.Table.Columns.SingleOrDefault(c => c.Column.Id == columnId);
+    }
+
+    internal static ImmutableArray<SchemaProjectionField> ResolveFields(IInvocationOperation call, int firstOrdinal,
+        IPropertyReferenceOperation table, (CompiledSchemaModel Model, SchemaTablePlan Table) relation)
+    {
+        var fields = ImmutableArray.CreateBuilder<SchemaProjectionField>();
+        foreach (var argument in call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Skip(firstOrdinal))
+        {
+            if (argument.Value is not IPropertyReferenceOperation getter ||
+                ResolveColumn(relation, table, getter) is not { } column) return [];
+            fields.Add(new(getter, column));
+        }
+        return fields.ToImmutable();
+    }
+
+    internal static (Table Table, ImmutableArray<ProjectionItem> Items, ResultShape Shape)? Project(
+        SchemaTablePlan relation, ImmutableArray<SchemaProjectionField> fields, ImmutableArray<ITypeSymbol> carriers)
+    {
+        if (fields.IsEmpty || fields.Length != carriers.Length || fields.Any(field => field.Column.Column.Nullable) ||
+            Declare(relation, null, out _) is not { } table) return null;
+        var declared = table.Node.DeclaredColumns.ToDictionary(c => c.Name.Segments[0], StringComparer.Ordinal);
+        var result = ImmutableArray.CreateBuilder<ResultColumn>(fields.Length);
+        var items = ImmutableArray.CreateBuilder<ProjectionItem>(fields.Length);
+        for (int i = 0; i < fields.Length; i++)
+        {
+            var node = declared[fields[i].Column.Column.Name];
+            if (ScalarValueType.Find(carriers[i])?.Descriptor.ClrIdentity != node.Type.ClrIdentity) return null;
+            var column = SqlSemanticBuilder.ProjectColumn(node, node.Type, i, ordinalAliases: fields.Length > 1);
+            result.Add(column);
+            items.Add(new(node, column.Alias, node.Type));
+        }
+        return (table, items.MoveToImmutable(), ResultShape.Flat(result.MoveToImmutable()));
     }
 
     internal static Table? Declare(SchemaTablePlan definition, SchemaColumnPlan? resultColumn, out IField? selected)
