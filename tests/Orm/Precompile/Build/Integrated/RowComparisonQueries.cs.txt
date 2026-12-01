@@ -70,6 +70,16 @@ internal static class CompiledRows
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(read("l1")), Sql.Value(read("l2")))
             .Gt(read("r1"), read("r2")).Converse()).FirstOrDefault(session());
 
+    internal static int VariableCollector(Func<int, int> item, Func<int, int> number, Func<int, string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(new IField[] { Sql.Value(3), Sql.Value("row", SqlTypes.Text) }).In(
+            SqlRows.ToRowArray<int>(new[] { item(3), item(7) }, entry => Sql.Value(number(entry)),
+                entry => Sql.Value(text(entry), SqlTypes.Text)))).FirstOrDefault(session());
+
+    internal static int VariableSelectorList(Func<int, int> item, Func<int, int> number, Func<int, string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(new IField[] { Sql.Value(3), Sql.Value("row", SqlTypes.Text) }).In(
+            SqlRows.ToRowList<int>(selectors: new Func<int, IField>[] { entry => Sql.Value(number(entry)),
+                entry => Sql.Value(text(entry), SqlTypes.Text) }, source: new[] { item(3), item(7) }))).FirstOrDefault(session());
+
     internal static int OrderedCollector(Func<int, int> item, Func<int, int> number, Func<int, string> text, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value("row", SqlTypes.Text)).In(SqlRows.ToRowArray(
             new[] { item(3), item(7) }, entry => Sql.Value(number(entry)), entry => Sql.Value(text(entry), SqlTypes.Text))))

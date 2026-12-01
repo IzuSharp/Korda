@@ -20,22 +20,34 @@ internal sealed partial class ScalarExpressionPlanner
     {
         var method = call.TargetMethod;
         if (method.ContainingType.Name != nameof(SqlRows) || method.Name is not ("ToRowArray" or "ToRowList") ||
-            method.Arity < 2 || method.Parameters.Length != method.Arity ||
+            method.Arity < 1 || method.Parameters.Length != (method.Arity == 1 ? 2 : method.Arity) ||
             !ClosedItemType(method.TypeArguments[0]) || !model.Compilation.IsSymbolAccessibleWithin(method.TypeArguments[0], model.Compilation.Assembly))
             return Reject(call, "ORMPC004", "The collector needs a fixed tuple of typed field selectors.");
         var source = call.Arguments.Single(argument => argument.Parameter!.Ordinal == 0);
         if (FixedRowComparison.SequenceElements(source.Value) is not { } elements)
             return Reject(source.Value, "ORMPC004", "The collector source must prove its enumeration length.");
 
-        var selectors = ImmutableArray.CreateBuilder<CollectorSelector>();
-        foreach (var argument in call.Arguments.OrderBy(argument => argument.Parameter!.Ordinal).Skip(1))
+        bool variable = method.Arity == 1;
+        var fieldArguments = call.Arguments.OrderBy(argument => argument.Parameter!.Ordinal).Skip(1).ToArray();
+        var inputsToSelect = variable ? FixedRowComparison.SequenceElements(fieldArguments.Single().Value)
+            : fieldArguments.Select(argument => argument.Value).ToImmutableArray();
+        if (inputsToSelect is null)
+            return Reject(fieldArguments[0].Value, "ORMPC004", "The collector requires a finite array of field selectors.");
+        if (inputsToSelect.Value.IsEmpty)
         {
-            if (argument.Value is not IDelegateCreationOperation { Target: IAnonymousFunctionOperation lambda } ||
-                lambda.Body.Operations is not [IReturnOperation { ReturnedValue: IInvocationOperation value }] ||
+            try { SqlRows.ToRowArray(Array.Empty<int>(), Array.Empty<Func<int, IField>>()); }
+            catch (KordaOrmException error) { return Reject(fieldArguments[0].Value, "ORMPC008", error.Message); }
+        }
+        var selectors = ImmutableArray.CreateBuilder<CollectorSelector>();
+        foreach (var selector in inputsToSelect.Value)
+        {
+            if (selector is not IDelegateCreationOperation { Target: IAnonymousFunctionOperation lambda } ||
+                lambda.Body.Operations is not [IReturnOperation { ReturnedValue: { } body }] ||
+                FixedRowComparison.UnwrapField(body) is not IInvocationOperation value ||
                 value.TargetMethod.ContainingType.Name != nameof(Sql) || value.TargetMethod.Name != nameof(Sql.Value) ||
                 value.TargetMethod.ReturnType is not INamedTypeSymbol { Name: "Field", TypeArguments: [var result] } ||
                 ScalarValueType.Find(result) is not { } scalar)
-                return Reject(argument.Value, "ORMPC004", "The collector selector must create a typed SQL value directly.");
+                return Reject(selector, "ORMPC004", "The collector selector must create a typed SQL value directly.");
             var (capture, error) = matcher.Match(value.TargetMethod);
             if (error is not null || capture?.OperationId != "atom.a02.value" || capture.ReplayRecipeId is null)
                 return Reject(value, error ?? "ORMPC012", "The selector has no typed capture recipe.");
@@ -65,10 +77,11 @@ internal sealed partial class ScalarExpressionPlanner
                 var expression = selector.Value.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
                 Steps.Add(new(step, EvaluationStepKind.Capture, expression.Syntax.Span,
                     [.. inputs.Select(input => input.EvaluationStepOrdinal), .. steps.TakeLast(1)], type));
-                Captures.Add(new(ordinal, type, selector.Descriptor, expression, bound, column + 1,
+                int parameter = variable ? 1 : column + 1;
+                Captures.Add(new(ordinal, type, selector.Descriptor, expression, bound, parameter,
                     freeze.Construct(type), "row.selector", step, slots.Count));
                 slots.Add(new(slots.Count, ordinal, type, selector.Descriptor));
-                captures.Add(new(column + 1, ordinal));
+                captures.Add(new(parameter, ordinal));
                 steps.Add(step);
             }
         groups.Add(new(group, bound, call.Syntax.Span, parentGroup, inputs.ToImmutable(), binding.EvaluationRecipeId,

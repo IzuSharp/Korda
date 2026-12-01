@@ -363,13 +363,17 @@ internal static class RowComparisonConsumer
         int Number(int value) { events.Add("number" + value); return value; }
         string Text(int value) { events.Add("text" + value); return fail && value == 3 ? null! : "row"; }
         OrmSession Session() { events.Add("session"); return session; }
-        foreach (bool list in new[] { false, true })
+        for (int variant = 0; variant < 4; variant++)
         {
-            int Query() => (list, original) switch {
-                (true, true) => OriginalRows.NamedCollector(Item, Number, Text, Session),
-                (true, false) => CompiledRows.NamedCollector(Item, Number, Text, Session),
-                (false, true) => OriginalRows.OrderedCollector(Item, Number, Text, Session),
-                _ => CompiledRows.OrderedCollector(Item, Number, Text, Session) };
+            int Query() => (variant, original) switch {
+                (0, true) => OriginalRows.NamedCollector(Item, Number, Text, Session),
+                (0, false) => CompiledRows.NamedCollector(Item, Number, Text, Session),
+                (1, true) => OriginalRows.OrderedCollector(Item, Number, Text, Session),
+                (1, false) => CompiledRows.OrderedCollector(Item, Number, Text, Session),
+                (2, true) => OriginalRows.VariableCollector(Item, Number, Text, Session),
+                (2, false) => CompiledRows.VariableCollector(Item, Number, Text, Session),
+                (_, true) => OriginalRows.VariableSelectorList(Item, Number, Text, Session),
+                _ => CompiledRows.VariableSelectorList(Item, Number, Text, Session) };
             events.Clear();
             fail = false;
             long before = Sql.Param("before", SqlTypes.Int32).Id.Value;

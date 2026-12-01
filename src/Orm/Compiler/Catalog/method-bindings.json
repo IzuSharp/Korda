@@ -195818,6 +195818,84 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Overlaps",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRows.ToRowArray``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,Korda.Orm.IField}[])",
+      "DeclaringType": "Korda.Orm.SqlRows",
+      "MethodName": "ToRowArray",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<!!0>",
+        "System.Func`2<!!0,Korda.Orm.IField>[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RowExpressionN[]",
+      "OperationId": "row.collector",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRows.ToRowArray",
+      "ResultRuleId": "row.collection",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.SqlRows.ToRowArray",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRows.ToRowList``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,Korda.Orm.IField}[])",
+      "DeclaringType": "Korda.Orm.SqlRows",
+      "MethodName": "ToRowList",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<!!0>",
+        "System.Func`2<!!0,Korda.Orm.IField>[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpressionN>",
+      "OperationId": "row.collector",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRows.ToRowList",
+      "ResultRuleId": "row.collection",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.SqlRows.ToRowList",
+      "AvailabilityId": "default"
     }
   ]
 }

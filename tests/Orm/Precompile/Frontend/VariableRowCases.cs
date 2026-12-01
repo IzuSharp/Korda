@@ -77,6 +77,13 @@ internal static class VariableRowCases
             if (degree == 1) collectors.Add($"{row}.NotIn(SqlRows.ToRowArray(new int[] {{ }}, {selectors}))");
             RowSubqueryCases.VerifyCases(basis, profiles, $"RowCollector{degree}", Math.Max(2, degree), collectors);
         }
+        const string variableRow = "Sql.Row(new IField[] { Sql.Value(values[0]), Sql.Value(values[1]) })";
+        const string selectorSource = "new[] { values[0], values[1] }";
+        const string selectorsArray = "new System.Func<int, IField>[] { e => Sql.Value(e), e => Sql.Value(e + 1) }";
+        RowSubqueryCases.VerifyCases(basis, profiles, "VariableCollector", 2,
+            [$"{variableRow}.In(SqlRows.ToRowArray<int>({selectorSource}, e => Sql.Value(e), e => Sql.Value(e + 1)))",
+             $"{variableRow}.NotIn(SqlRows.ToRowList<int>(selectors: {selectorsArray}, source: {selectorSource}))",
+             $"{variableRow}.In(SqlRows.ToRowArray<int>({selectorSource}, new System.Func<int, IField>[] {{ }}))"]);
         const string span = "Sql.Row(Sql.Value(values[0]), Sql.Value(values[1]))";
         RowSubqueryCases.VerifyCases(basis, profiles, "RowOverlapConverse", 4,
             [$"{span}.Overlaps(Sql.Row(Sql.Value(values[2]), Sql.Value(values[3])))",

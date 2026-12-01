@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
@@ -13,7 +14,8 @@ internal sealed partial class ScalarExpressionEmitter
     {
         var method = node.Invocation.TargetMethod;
         int degree = collector.Selectors.Length;
-        if (method.Parameters.Length != degree + 1 || node.RawOperands.Length != collector.Count * degree)
+        bool variable = method.Arity == 1;
+        if (method.Parameters.Length != (variable ? 2 : degree + 1) || node.RawOperands.Length != collector.Count * degree)
             throw RewriteVerifier.Invalid("The collector's source count and selector captures disagree.");
         edits.Add(new(syntax.Expression.Span, owner + "." + function));
         string item = method.TypeArguments[0].ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
@@ -21,6 +23,8 @@ internal sealed partial class ScalarExpressionEmitter
         var parameters = new List<string> { $"global::System.Collections.Generic.IEnumerable<{item}> {source}" };
         var captures = new SortedDictionary<int, string>();
         var rows = new List<string>();
+        var delegateTypes = new List<string>();
+        string vector = function + "_Selectors";
         for (int column = 0; column < degree; column++)
         {
             var selector = collector.Selectors[column];
@@ -31,8 +35,9 @@ internal sealed partial class ScalarExpressionEmitter
             edits.Add(new(captureCall.Expression.Span, owner + "." + capture));
             string carrier = selector.Carrier.Keyword;
             string token = Orm + "CapturedParameter<" + carrier + ">";
-            string name = "@" + method.Parameters[column + 1].Name;
-            parameters.Add($"global::System.Func<{item}, {token}> {name}");
+            string selectorType = $"global::System.Func<{item}, {token}>";
+            delegateTypes.Add(selectorType);
+            if (!variable) parameters.Add(selectorType + " @" + method.Parameters[column + 1].Name);
             bool declared = value.TargetMethod.Parameters.Length == 2;
             string arguments = carrier + " @" + value.TargetMethod.Parameters[0].Name +
                 (declared ? ", " + Orm + "SqlType<" + carrier + "> @" + value.TargetMethod.Parameters[1].Name : "");
@@ -40,26 +45,39 @@ internal sealed partial class ScalarExpressionEmitter
             helpers.AppendLine($"    internal static {token} {capture}({arguments}) => {Orm}ParameterCapture.Capture({declaration}, @{value.TargetMethod.Parameters[0].Name});");
             recipes.Add(selector.Binding.ReplayRecipeId!);
         }
+        if (variable)
+        {
+            var argument = node.Invocation.Arguments.Single(arg => arg.Parameter!.Ordinal == 1);
+            var selectorExpressions = FixedRowComparison.SequenceElements(argument.Value) ??
+                throw RewriteVerifier.Invalid("The variable collector selectors lost their finite source.");
+            string construction = string.Join(", ", delegateTypes.Select((entry, i) => entry + " s" + i));
+            string fields = string.Join(" ", delegateTypes.Select((entry, i) => $"internal readonly {entry} S{i} = s{i};"));
+            helpers.AppendLine($"    internal readonly struct {vector}({construction}) {{ {fields} }}");
+            helpers.AppendLine($"    internal static {vector} Make{vector}({construction}) => new({string.Join(", ", delegateTypes.Select((_, i) => "s" + i))});");
+            RewriteRowList(argument, selectorExpressions, owner + ".Make" + vector);
+            parameters.Add(vector + " @" + method.Parameters[1].Name);
+        }
         for (int row = 0; row < collector.Count; row++)
         {
             var fields = new List<string>();
             for (int column = 0; column < degree; column++)
             {
                 var slot = site.Captures[node.RawOperands[row * degree + column].CaptureOrdinal];
-                if (slot.ParameterOrdinal != column + 1 || slot.Descriptor != collector.Selectors[column].Descriptor ||
+                if (slot.ParameterOrdinal != (variable ? 1 : column + 1) || slot.Descriptor != collector.Selectors[column].Descriptor ||
                     slot.CaptureGuard != "row.selector" || slot.ResultOrdinal != row * degree + column)
                     throw RewriteVerifier.Invalid("The finite collector changed its row or selector order.");
-                string select = "@" + method.Parameters[column + 1].Name;
+                string select = variable ? "@" + method.Parameters[1].Name + ".S" + column : "@" + method.Parameters[column + 1].Name;
                 captures.Add(slot.Ordinal, $"{select}((({item}[]){source})[{row}])");
                 fields.Add($"global::{Frozen}(in field.C{slot.Ordinal})");
             }
-            rows.Add(Orm + "Sql.Row(" + string.Join(", ", fields) + ")");
+            rows.Add(Orm + "Sql.Row(" + (variable ? "new " + Orm + "IField[] { " + string.Join(", ", fields) + " }" :
+                string.Join(", ", fields)) + ")");
         }
         recipes.Add(node.Binding.ReplayRecipeId!);
         EmitHelper(type, function, parameters, captures);
         string fieldsType = string.Join(", ", method.TypeArguments.Skip(1).Select(argument =>
             argument.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)));
-        string rowType = Orm + "RowExpression<" + fieldsType + ">";
+        string rowType = variable ? Orm + "RowExpressionN" : Orm + "RowExpression<" + fieldsType + ">";
         return new(type, [.. captures.Keys], "new " + rowType + "[] { " + string.Join(", ", rows) + " }");
     }
 }

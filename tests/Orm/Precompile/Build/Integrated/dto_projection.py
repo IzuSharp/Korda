@@ -35,7 +35,7 @@ def verify(root, config, version, env, run):
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
     assert len(ranges) == 10 and len(nulls) == 2
     memberships = [s for s in sites if "row.membership" in s["bindingIds"]]
-    assert len(memberships) == 13
+    assert len(memberships) == 15
     subqueries = [s for s in sites if "row.subquery-compare" in s["bindingIds"] or "row.quantified" in s["bindingIds"]]
     assert len(subqueries) == 4
     components = [s for s in sites if "row.components" in s["bindingIds"]]
