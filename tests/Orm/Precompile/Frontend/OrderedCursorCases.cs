@@ -45,6 +45,7 @@ internal static class OrderedCursorCases
             ("int", "2", "Int32", "Sort"), ("int?", "null", "NullableInt32", "Sort"), ("string", "\"high\"", "Text", "SortReference") })
             preferences.Add($"{left}.OrderBy({ranked}.{method}(new System.Collections.Generic.KeyValuePair<int,{type}>[] {{ new(1, {value}) }}, SqlTypes.{descriptor}))");
         preferences.Add($"{left}.OrderBy({ranked}.SortAsc())");
+        preferences.Add($"{left}.OrderBy({ranked}.SortAsc(3, 5, 3).NullsFirst()).SeekAfter(Sql.Literal((int?)1))");
         RowSubqueryCases.VerifyCases(basis, profiles, "PreferenceOrderKeys", 2, preferences, directQuery: true);
 
         var pages = new List<string>();

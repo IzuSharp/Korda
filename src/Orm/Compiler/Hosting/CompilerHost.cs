@@ -112,6 +112,7 @@ internal static class CompilerHost
                             IInvocationOperation call when candidate.Plan?.SchemaReturning is { } returning && call.Syntax == returning.Call.Syntax => returning.Selected?.OperationId,
                             IInvocationOperation call => matcher.Match(call.TargetMethod).Binding?.OperationId,
                             IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.OperationId,
+                            IConversionOperation { OperatorMethod: { } conversion } => matcher.Match(conversion).Binding?.OperationId,
                             _ => null
                         })
                         .OfType<string>().Distinct(StringComparer.Ordinal)], [.. profileEvidence], [.. templateEvidence ?? []],

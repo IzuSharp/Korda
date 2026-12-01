@@ -92,26 +92,26 @@ internal static class RowComparisonConsumer
             if (db is Microsoft.Data.Sqlite.SqliteConnection && hit) CheckExplicitPages(session, original);
             foreach (int key in new[] { 3, 5, 7 })
             {
-                var trace = new List<string>();
-                int Read() { trace.Add("key"); return key; }
-                OrmSession Open() { trace.Add("session"); return session; }
+                var rankTrace = new List<string>();
+                int Read() { rankTrace.Add("key"); return key; }
+                OrmSession Open() { rankTrace.Add("session"); return session; }
                 long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
                 int ranked = original ? OriginalRows.RankedSeek(Read, Open) : CompiledRows.RankedSeek(Read, Open);
                 int text = original ? OriginalRows.NamedRankSeek(Read, Open) : CompiledRows.NamedRankSeek(Read, Open);
-                if (ranked != (key == 3 ? 1 : 0) || text != ranked || !trace.SequenceEqual(["key", "session", "key", "session"]) ||
+                if (ranked != (key == 3 ? 1 : 0) || text != ranked || !rankTrace.SequenceEqual(["key", "session", "key", "session"]) ||
                     Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 10))
                     throw new Exception("Duplicate or absent preference keys changed their SQL rank, captures, or evaluation order.");
             }
             foreach (int point in new[] { 0, 1, 2 })
             {
-                var trace = new List<string>();
-                int Read() { trace.Add("point"); return point; }
-                OrmSession Open() { trace.Add("session"); return session; }
+                var cursorTrace = new List<string>();
+                int Read() { cursorTrace.Add("point"); return point; }
+                OrmSession Open() { cursorTrace.Add("session"); return session; }
                 long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
                 int before = original ? OriginalRows.ErasedBefore(Read, Open) : CompiledRows.ErasedBefore(Read, Open);
                 int after = original ? OriginalRows.ErasedAfter(Read, Open) : CompiledRows.ErasedAfter(Read, Open);
                 if (before != (point > 1 ? 1 : 0) || after != (point < 1 ? 1 : 0) ||
-                    !trace.SequenceEqual(["point", "session", "point", "session"]) ||
+                    !cursorTrace.SequenceEqual(["point", "session", "point", "session"]) ||
                     Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 2))
                     throw new Exception("The projected witness, direction or captured cursor point changed.");
             }

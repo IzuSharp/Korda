@@ -79,7 +79,7 @@ internal sealed partial class ScalarFieldCompiler
         }
         if (FixedRowComparison.FieldSequence(method.Parameters[^1].Type) is not null)
         {
-            IField[] fields = [.. expression.Operands.Skip(1).Select(Field)];
+            IField[] fields = [.. expression.Operands.Skip(1).Select(CursorField)];
             return method.Name switch
             {
                 nameof(SeekOperations.AddSeekAfter) => source.AddSeekAfter(fields),
@@ -93,10 +93,13 @@ internal sealed partial class ScalarFieldCompiler
         {
             int? slot = expression.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i + 1)?.CaptureOrdinal;
             values[i] = slot is int ordinal ? RawRowField(captures[ordinal].ValueType.SpecialType, ordinal, captures[ordinal].Descriptor)
-                : Field(expression.Operands[child++]);
+                : CursorField(expression.Operands[child++]);
         }
         return SeekOperations.BindKnownCursorFields(source, before ? SeekDirection.Before : SeekDirection.After, values);
     }
+
+    private IField CursorField(ScalarExpressionPlan input) =>
+        ProjectedField(input, FieldCarrier(input)!, null);
 
     private SortField SortKey(ScalarExpressionPlan expression)
     {
