@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
@@ -74,10 +75,11 @@ internal sealed partial class ScalarExpressionEmitter
                 string.Join(", ", fields)) + ")");
         }
         recipes.Add(node.Binding.ReplayRecipeId!);
-        EmitHelper(type, function, parameters, captures);
+        var ordinals = captures.Keys.ToImmutableArray();
+        AppendGroup(type, function, ordinals, parameters, captures.Values);
         string fieldsType = string.Join(", ", method.TypeArguments.Skip(1).Select(argument =>
             argument.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)));
         string rowType = variable ? Orm + "RowExpressionN" : Orm + "RowExpression<" + fieldsType + ">";
-        return new(type, [.. captures.Keys], "new " + rowType + "[] { " + string.Join(", ", rows) + " }");
+        return new(type, ordinals, "new " + rowType + "[] { " + string.Join(", ", rows) + " }");
     }
 }

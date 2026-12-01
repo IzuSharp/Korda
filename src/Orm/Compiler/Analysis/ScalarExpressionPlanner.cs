@@ -181,8 +181,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         {
             if (!FixedRowComparison.Supports(binding, call.TargetMethod))
                 return Reject(call, "ORMPC012", "The row operation requires fixed SQL fields with typed scalar recipes.");
-            int arity = call.TargetMethod.Parameters.Length;
-            var plannedRow = Composite(call, binding, null, arity, false, parentGroup);
+            var plannedRow = Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
             if (plannedRow is null || !FixedRowComparison.DegreeAccessor(call.TargetMethod)) return plannedRow;
             var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
             try { return plannedRow with { ConstantValue = fields.Row(plannedRow.Operands.Single()).Types.Length }; }
@@ -836,7 +835,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 }
                 else if (ScalarValueType.Find(call.TargetMethod.TypeArguments.Single()) is not { } declared || !KnownDescriptor(model, argument.Value, declared.Member))
                     return Reject(argument.Value, "ORMPC004", "The SQL type of the requested row field must be known.");
-                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null, receiverInputs: 1));
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
             if (binding.OperationId == "row.static-mapping" && parameter.Ordinal == 1)
@@ -969,11 +968,11 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             int group = nextGroup;
             var value = argument.Value;
             if ((binding.OperationId is "model.a00.field-operand.capture" or "declared.template-child" || ScalarFieldModel.Matches(binding)) &&
-                value is IConversionOperation { IsImplicit: true, Conversion.IsReference: true, OperatorMethod: null } converted && converted.Operand.Type is
+                value is IConversionOperation { IsImplicit: true, Conversion.IsReference: true, OperatorMethod: null } fieldConversion && fieldConversion.Operand.Type is
                     INamedTypeSymbol { TypeArguments: [var witnessed] } valueType &&
                 SymbolEqualityComparer.Default.Equals(valueType.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1")) &&
                 ScalarValueType.Find(witnessed) is not null)
-                value = converted.Operand;
+                value = fieldConversion.Operand;
             MethodBinding? recordRowProperty = null;
             if (binding.OperationId == "row.components" && parameter.Ordinal == 0 && value is IPropertyReferenceOperation
                 { Property.GetMethod: { } getter, Instance: IInvocationOperation record })
