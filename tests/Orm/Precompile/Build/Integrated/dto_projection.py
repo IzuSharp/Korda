@@ -52,6 +52,9 @@ def verify_published(app, env):
     assert len(composites) == 2 and all(len(site["templates"]) == 1 for site in composites)
     assert sum("composite.hierarchy" in site["bindingIds"] for site in composites) == 1
     sites = [site for site in sites if site not in decimal_float and site not in composites]
+    ordered_json = [site for site in sites if "document.aggregate-order" in site["bindingIds"]]
+    assert len(ordered_json) == 3 and all(len(site["templates"]) == 1 for site in ordered_json)
+    sites = [site for site in sites if site not in ordered_json]
     serialized = [site for site in sites if "document.xml-lexical" in site["bindingIds"] or "value.serialized-data" in site["bindingIds"]]
     assert len(serialized) == 3 and all(len(site["templates"]) == 1 for site in serialized)
     assert sum("value.serialized-data" in site["bindingIds"] for site in serialized) == 1

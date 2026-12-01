@@ -134,17 +134,4 @@ internal static class StructuralSelectOperations
             (nameof(QueryOperations), nameof(QueryOperations.GroupBy), [Query<object> query, IField[] fields]) => QueryOperations.GroupBy(query, fields),
             _ => throw new ArgumentException("Invalid operands for a structural SELECT clause.")
         };
-
-    internal static SortField? Order(IField field, NullOrder nulls, bool descending) => field switch
-    {
-        Field<short> value => Sort(value, nulls, descending),
-        Field<int> value => Sort(value, nulls, descending),
-        Field<long> value => Sort(value, nulls, descending),
-        Field<bool> value => Sort(value, nulls, descending),
-        Field<string> value => Sort(value, nulls, descending),
-        _ => null
-    };
-
-    private static SortField Sort<T>(Field<T> field, NullOrder nulls, bool descending) =>
-        descending ? field.Desc(nulls) : field.Asc(nulls);
 }

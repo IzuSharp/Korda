@@ -432,7 +432,37 @@ internal static class CompiledRows
 
     internal static int XmlProcessHash(OrmSession session) => Sql.Select(Sql.Value(SqlXml.ValueOf("<process/>").GetHashCode())).First(session);
 
+    internal static JsonText? OrderedNullableJsonArray(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_json_order"));
+        return Sql.Select(Sql.JsonArrayAgg(data.Column("v", SqlTypes.NullableInt32))
+            .OrderBy((IEnumerable<SortField>)[data.Column("g", SqlTypes.NullableInt16).Asc(NullOrder.Last), data.Column("r", SqlTypes.NullableInt64).Desc()]))
+            .From(data).Single(session);
+    }
+
+    internal static JsonText? DistinctOrderedJsonArray(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_json_order"));
+        return Sql.Select(Sql.JsonArrayAggDistinct(data.Column("v", SqlTypes.NullableInt32))
+            .OrderBy(data.Column("v", SqlTypes.NullableInt32).Desc(NullOrder.Last))).From(data).Single(session);
+    }
+
+    internal static JsonText? EmptyOrderedJsonArray(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_json_order"));
+        return Sql.Select(Sql.JsonArrayAgg(data.Column("v", SqlTypes.NullableInt32))
+            .OrderBy(data.Column("r", SqlTypes.NullableInt64).Asc())).From(data).Where(Sql.False()).Single(session);
+    }
+
 #if !KORDA_ORM_SQLITE_FIXTURE
+    internal static JsonbText? OrderedJsonBinaryArray(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_json_order"));
+        return Sql.Select(Sql.JsonbArrayAgg(data.Column("v", SqlTypes.NullableInt32))
+            .OrderBy((IEnumerable<SortField>)[data.Column("g", SqlTypes.NullableInt16).Desc(NullOrder.First), data.Column("r", SqlTypes.NullableInt64).Asc()]))
+            .From(data).Single(session);
+    }
+
     internal static long OrderedRank(OrmSession session)
     {
         var data = Table.Define(Sql.Name("orm_row_bag_data"));
