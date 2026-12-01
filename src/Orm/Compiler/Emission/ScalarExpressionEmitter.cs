@@ -334,7 +334,8 @@ internal sealed class ScalarExpressionEmitter
         if (!node.ConstantBindings.IsEmpty)
         {
             var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
-            var matcher = new KnownMethodMatcher(node.ConstantBindings, MethodBindingCatalog.Core.Matches);
+            // Repeated calls share one declaration while every occurrence remains in the replay proof below.
+            var matcher = new KnownMethodMatcher(node.ConstantBindings.Distinct(), MethodBindingCatalog.Core.Matches);
             var spelling = ConnectiveText.Read(argument.Value, matcher, out _);
             var inspection = spelling is null ? TypeInspectionLiteral.Read(argument.Value, matcher, out _) : null;
             var value = spelling?.Text ?? inspection?.Value;
