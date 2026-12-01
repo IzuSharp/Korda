@@ -195668,7 +195668,7 @@
       ],
       "ReturnType": "Korda.Orm.Condition",
       "OperationId": "model.operator-converse",
-      "ReceiverRole": "Condition",
+      "ReceiverRole": "None",
       "ParameterRoles": [
         {
           "ParameterOrdinal": 0,
