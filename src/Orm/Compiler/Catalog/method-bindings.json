@@ -1611,6 +1611,123 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Concat(Korda.Orm.Field{System.String},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Concat",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Concat",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Concat(System.String,Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Concat",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Concat",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Concat(System.String,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Concat",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Concat",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.Sql.CubridDecr(Korda.Orm.Field{System.Int32})",
       "DeclaringType": "Korda.Orm.Sql",
       "MethodName": "CubridDecr",
@@ -1968,6 +2085,36 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Lower(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Lower",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.lower",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Lower",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Lower",
+      "AvailabilityId": "scalar.lower"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.Sql.Ltrim(Korda.Orm.Field{System.String})",
       "DeclaringType": "Korda.Orm.Sql",
       "MethodName": "Ltrim",
@@ -1993,6 +2140,36 @@
       "SemanticRecipeId": "Korda.Orm.Sql.Ltrim",
       "ResultRuleId": "scalar.text",
       "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Ltrim",
+      "AvailabilityId": "scalar.ltrim"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Ltrim(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Ltrim",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.ltrim",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Ltrim",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.Sql.Ltrim",
       "AvailabilityId": "scalar.ltrim"
     },
@@ -2032,6 +2209,123 @@
       "SemanticRecipeId": "Korda.Orm.Sql.Ltrim",
       "ResultRuleId": "scalar.text",
       "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Ltrim",
+      "AvailabilityId": "scalar.ltrim"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Ltrim(Korda.Orm.Field{System.String},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Ltrim",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.ltrim",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Ltrim",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Ltrim",
+      "AvailabilityId": "scalar.ltrim"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Ltrim(System.String,Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Ltrim",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.ltrim",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Ltrim",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Ltrim",
+      "AvailabilityId": "scalar.ltrim"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Ltrim(System.String,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Ltrim",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.ltrim",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Ltrim",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.Sql.Ltrim",
       "AvailabilityId": "scalar.ltrim"
     },
@@ -2133,6 +2427,123 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Replace(Korda.Orm.Field{System.String},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Replace",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.replace",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Replace",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Replace",
+      "AvailabilityId": "scalar.replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Replace(System.String,Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Replace",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.replace",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Replace",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Replace",
+      "AvailabilityId": "scalar.replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Replace(System.String,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Replace",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.replace",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Replace",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Replace",
+      "AvailabilityId": "scalar.replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.Sql.Replace(Korda.Orm.Field{System.String},Korda.Orm.Field{System.String},Korda.Orm.Field{System.String})",
       "DeclaringType": "Korda.Orm.Sql",
       "MethodName": "Replace",
@@ -2181,6 +2592,342 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Replace(Korda.Orm.Field{System.String},Korda.Orm.Field{System.String},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Replace",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Field`1<System.String>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.replace",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Replace",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Replace",
+      "AvailabilityId": "scalar.replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Replace(Korda.Orm.Field{System.String},System.String,Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Replace",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.String",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.replace",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Replace",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Replace",
+      "AvailabilityId": "scalar.replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Replace(Korda.Orm.Field{System.String},System.String,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Replace",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.replace",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Replace",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Replace",
+      "AvailabilityId": "scalar.replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Replace(System.String,Korda.Orm.Field{System.String},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Replace",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.replace",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Replace",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Replace",
+      "AvailabilityId": "scalar.replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Replace(System.String,Korda.Orm.Field{System.String},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Replace",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.Field`1<System.String>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.replace",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Replace",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Replace",
+      "AvailabilityId": "scalar.replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Replace(System.String,System.String,Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Replace",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.replace",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Replace",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Replace",
+      "AvailabilityId": "scalar.replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Replace(System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Replace",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.replace",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Replace",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Replace",
+      "AvailabilityId": "scalar.replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.Sql.Reverse(Korda.Orm.Field{System.String})",
       "DeclaringType": "Korda.Orm.Sql",
       "MethodName": "Reverse",
@@ -2211,6 +2958,36 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Reverse(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Reverse",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.reverse",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Reverse",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Reverse",
+      "AvailabilityId": "scalar.reverse"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.Sql.Rtrim(Korda.Orm.Field{System.String})",
       "DeclaringType": "Korda.Orm.Sql",
       "MethodName": "Rtrim",
@@ -2236,6 +3013,36 @@
       "SemanticRecipeId": "Korda.Orm.Sql.Rtrim",
       "ResultRuleId": "scalar.text",
       "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Rtrim",
+      "AvailabilityId": "scalar.rtrim"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Rtrim(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Rtrim",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.rtrim",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Rtrim",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.Sql.Rtrim",
       "AvailabilityId": "scalar.rtrim"
     },
@@ -2275,6 +3082,123 @@
       "SemanticRecipeId": "Korda.Orm.Sql.Rtrim",
       "ResultRuleId": "scalar.text",
       "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Rtrim",
+      "AvailabilityId": "scalar.rtrim"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Rtrim(Korda.Orm.Field{System.String},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Rtrim",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.rtrim",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Rtrim",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Rtrim",
+      "AvailabilityId": "scalar.rtrim"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Rtrim(System.String,Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Rtrim",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.rtrim",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Rtrim",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Rtrim",
+      "AvailabilityId": "scalar.rtrim"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Rtrim(System.String,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Rtrim",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.rtrim",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Rtrim",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.Sql.Rtrim",
       "AvailabilityId": "scalar.rtrim"
     },
@@ -2418,6 +3342,36 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Trim(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Trim",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.trim",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Trim",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Trim",
+      "AvailabilityId": "scalar.trim"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.Sql.Trim(Korda.Orm.Field{System.String},Korda.Orm.Field{System.String})",
       "DeclaringType": "Korda.Orm.Sql",
       "MethodName": "Trim",
@@ -2452,6 +3406,123 @@
       "SemanticRecipeId": "Korda.Orm.Sql.Trim",
       "ResultRuleId": "scalar.text",
       "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Trim",
+      "AvailabilityId": "scalar.trim"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Trim(Korda.Orm.Field{System.String},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Trim",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.trim",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Trim",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Trim",
+      "AvailabilityId": "scalar.trim"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Trim(System.String,Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Trim",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.trim",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Trim",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Trim",
+      "AvailabilityId": "scalar.trim"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Trim(System.String,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Trim",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.trim",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Trim",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.Sql.Trim",
       "AvailabilityId": "scalar.trim"
     },
@@ -2536,6 +3607,36 @@
       "SemanticRecipeId": "Korda.Orm.Sql.Upper",
       "ResultRuleId": "scalar.text",
       "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Upper",
+      "AvailabilityId": "scalar.upper"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Upper(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Upper",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.upper",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Upper",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.Sql.Upper",
       "AvailabilityId": "scalar.upper"
     },

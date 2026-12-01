@@ -32,9 +32,21 @@ internal static class TemplateCompiler
             SpecialType.System_Decimal => RenderLeaf(SqlTypes.Decimal),
             _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
         };
-        Field<string> TextField(ScalarExpressionPlan e) => e.CaptureOrdinal.HasValue || e.ConstantValue is not null
-            ? LeafField(e, SqlTypes.Text)
-            : TextFieldRecipes.Construct(e.Binding, [.. e.Operands.Select(TextField)]);
+        Field<string> TextField(ScalarExpressionPlan expression)
+        {
+            if (expression.CaptureOrdinal.HasValue || expression.ConstantValue is not null)
+                return LeafField(expression, SqlTypes.Text);
+            var fields = new Field<string>[expression.Binding.ParameterRoles.Length];
+            int child = 0;
+            for (int i = 0; i < fields.Length; i++)
+            {
+                var raw = expression.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i);
+                fields[i] = raw is null ? TextField(expression.Operands[child++]) : new(SqlTypes.Text,
+                    SqlSemanticBuilder.Parameter(new SlotId(raw.CaptureOrdinal + 1L), captures[raw.CaptureOrdinal].Descriptor),
+                    ParameterValues.Empty);
+            }
+            return TextFieldRecipes.Construct(expression.Binding, fields);
+        }
         (SqlNode, ResultShape) RenderLeaf<T>(SqlType<T> type) =>
             Render(ScalarQuery(expression, (e, _) => LeafField(e, type), planner.Int32Descriptor));
         Field<T> LeafField<T>(ScalarExpressionPlan e, SqlType<T> type)
@@ -76,7 +88,7 @@ internal static class TemplateCompiler
                     if (source < 0 || source >= captures.Length || occurrence.ElementIndex != -1)
                         throw new InvalidOperationException("The shared renderer returned an unknown scalar value origin.");
                     int ordinal = (int)source;
-                    occurrences.Add(new(occurrence.Ordinal, ordinal, -1, TokenSourceKind.CaptureSlot, ordinal, 0));
+                    occurrences.Add(new(occurrence.Ordinal, ordinal, -1, TokenSourceKind.CaptureSlot, ordinal, captures[ordinal].ResultOrdinal));
                 }
                 layouts.Add(new(0, profile.Name), new([], occurrences.ToImmutable()));
             }
@@ -105,7 +117,7 @@ internal static class TemplateCompiler
             case "atom.a04.not": return Predicate(operands[0], descriptor).Not();
         }
         var left = IntField(operands[0], descriptor);
-        var right = expression.RawOperandCaptureOrdinal is { } capture ? Parameter(capture, descriptor) : IntField(operands[1], descriptor);
+        var right = expression.RawOperands is [{ CaptureOrdinal: var capture }] ? Parameter(capture, descriptor) : IntField(operands[1], descriptor);
         return expression.Binding.OperationId switch
         {
             "atom.a05.eq" => left.Eq(right),
@@ -144,7 +156,7 @@ internal static class TemplateCompiler
     private static Field<long> WideField(ScalarExpressionPlan expression, SqlTypeDescriptor descriptor)
     {
         var left = IntField(expression.Operands[0], descriptor);
-        var right = expression.RawOperandCaptureOrdinal is { } capture ? Parameter(capture, descriptor) : IntField(expression.Operands[1], descriptor);
+        var right = expression.RawOperands is [{ CaptureOrdinal: var capture }] ? Parameter(capture, descriptor) : IntField(expression.Operands[1], descriptor);
         return expression.Binding.OperationId switch
         {
             "arithmetic.add" => left.Add(right),

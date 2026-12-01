@@ -46,7 +46,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
         string id = binding.OperationId;
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" && call.Arguments.IsEmpty)
-            return new(binding, call, null, null, [], null);
+            return new(binding, call, null, null, [], []);
         if (id is "select.projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
         if (id is "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge")
@@ -66,7 +66,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (carrier.SpecialType != (numeric ? SpecialType.System_Int64 : SpecialType.System_Int32))
             return Reject(call, "ORMPC012", "This scalar carrier has no typed result recipe.");
         if (id is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && call.Arguments.IsEmpty)
-            return new(binding, call, id == "atom.a02.zero" ? 0 : id == "atom.a02.one" ? 1 : 2, null, [], null);
+            return new(binding, call, id == "atom.a02.zero" ? 0 : id == "atom.a02.one" ? 1 : 2, null, [], []);
         if (numeric) return Composite(call, binding, field, 2, allowRawRight: true, parentGroup);
         if (IntegerFieldRecipe.TryGet(binding, out var recipe))
             return Composite(call, binding, field, recipe.Arity, allowRawRight: false, parentGroup);
@@ -95,11 +95,11 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 return Reject(value.Value, "ORMPC004", "A structural SQL literal requires a C# constant.");
             if (value.Value.ConstantValue.Value is not { } constant)
                 return Reject(value.Value, "ORMPC008", "NULL cannot be a structural literal of a required SQL type.");
-            return new(binding, call, constant, null, [], null);
+            return new(binding, call, constant, null, [], []);
         }
         int id = nextGroup++;
-        int captured = Capture(call, binding, operation, inputs, id, parentGroup, 0);
-        return new(binding, call, null, captured, [], null);
+        int captured = FinishGroup(call, binding, operation, inputs, id, parentGroup).Single().CaptureOrdinal;
+        return new(binding, call, null, captured, [], []);
     }
 
     private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol? field,
@@ -111,13 +111,13 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
         var children = new ScalarExpressionPlan?[arity];
-        bool raw = false;
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
-            if (allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_Int32)
+            if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
+                (childCarrier == SpecialType.System_String && parameter.Type.SpecialType == childCarrier ||
+                 allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_Int32))
             {
-                raw = true;
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
@@ -134,13 +134,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             inputs.Add(Input(argument, operation, inputs.Count, kind,
                 [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
         }
-        int? rawCapture = null;
-        if (raw)
-            rawCapture = Capture(call, binding, operation, inputs, id, parentGroup, 1);
-        else
-            groups.Add(new(id, operation, call.Syntax.Span, parentGroup, inputs.ToImmutable(), binding.EvaluationRecipeId, [],
-                new(id, GroupName(id), [])));
-        return new(binding, call, null, null, [.. children.OfType<ScalarExpressionPlan>()], rawCapture);
+        var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup);
+        return new(binding, call, null, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures);
     }
 
     private EvaluationGroupInput Input(IArgumentOperation argument, BoundOperation operation, int index,
@@ -154,22 +149,34 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             parameter.Ordinal, null, nestedGroup, null);
     }
 
-    private int Capture(IInvocationOperation call, MethodBinding binding, BoundOperation operation,
-        ImmutableArray<EvaluationGroupInput>.Builder inputs, int group, int? parentGroup, int parameterOrdinal)
+    private ImmutableArray<RawOperandCapture> FinishGroup(IInvocationOperation call, MethodBinding binding,
+        BoundOperation operation, ImmutableArray<EvaluationGroupInput>.Builder inputs, int group, int? parentGroup)
     {
-        int ordinal = Captures.Count, step = Steps.Count;
-        var value = inputs.Single(i => i.ParameterOrdinal == parameterOrdinal);
-        var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
-        var capture = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers("Capture").OfType<IMethodSymbol>().Single().Construct(value.ParameterType);
-        Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
-            [.. inputs.Select(i => i.EvaluationStepOrdinal)], value.ParameterType));
-        var type = ScalarValueType.Find(value.ParameterType.SpecialType)!.Descriptor;
-        var identity = ClrIdentityBuilder.FromSymbol(value.ParameterType, model.Compilation);
-        var descriptor = SqlTypeDescriptor.FromMetadata(type.Id, identity, type.Nullability, type.Facets);
-        Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, parameterOrdinal, capture, null, step));
+        // All operands have been evaluated in C# source order. The registered Fluent body
+        // snapshots its raw arguments in declared parameter order, even for named calls.
+        var result = ImmutableArray.CreateBuilder<GroupResultSlot>();
+        var steps = ImmutableArray.CreateBuilder<int>();
+        var raw = ImmutableArray.CreateBuilder<RawOperandCapture>();
+        foreach (var value in inputs.Where(i => i.Kind == EvaluationInputKind.RawValue).OrderBy(i => i.ParameterOrdinal))
+        {
+            int ordinal = Captures.Count, step = Steps.Count;
+            var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
+            var capture = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers("Capture").OfType<IMethodSymbol>()
+                .Single().Construct(value.ParameterType);
+            Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
+                [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
+            var type = ScalarValueType.Find(value.ParameterType.SpecialType)!.Descriptor;
+            var identity = ClrIdentityBuilder.FromSymbol(value.ParameterType, model.Compilation);
+            var descriptor = SqlTypeDescriptor.FromMetadata(type.Id, identity, type.Nullability, type.Facets);
+            Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
+                capture, null, step, result.Count));
+            result.Add(new(result.Count, ordinal, value.ParameterType, descriptor));
+            steps.Add(step);
+            raw.Add(new(value.ParameterOrdinal, ordinal));
+        }
         groups.Add(new(group, operation, call.Syntax.Span, parentGroup, inputs.ToImmutable(), binding.EvaluationRecipeId,
-            [step], new(group, GroupName(group), [new(0, ordinal, value.ParameterType, descriptor)])));
-        return ordinal;
+            steps.ToImmutable(), new(group, GroupName(group), result.ToImmutable())));
+        return raw.ToImmutable();
     }
 
     internal static bool KnownDescriptor(SemanticModel model, IOperation input, string member) =>

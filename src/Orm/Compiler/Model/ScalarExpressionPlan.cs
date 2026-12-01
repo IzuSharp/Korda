@@ -3,9 +3,11 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Model;
 
+internal sealed record RawOperandCapture(int ParameterOrdinal, int CaptureOrdinal);
+
 // Operands follow parameter order. The evaluation groups retain source order independently.
 internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOperation Invocation,
-    object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, int? RawOperandCaptureOrdinal)
+    object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
     internal IEnumerable<string> ReplayRecipes()
     {
