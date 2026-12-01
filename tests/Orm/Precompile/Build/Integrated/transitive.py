@@ -146,11 +146,15 @@ def check_profiles(intermediate, selected, assets):
     store = intermediate / "KordaOrm"
     pointer = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / pointer["inputHash"] / "manifest.json").read_bytes())
-    site, = (s for s in manifest["sites"] if s["classification"] == "Compiled")
-    assert Counter(c["provenance"] for c in site["candidates"]) == counts, site
-    identities = [c["profileIdentity"] for c in site["candidates"]]
-    assert len(identities) == len(set(identities)) and all(c["rejectionReason"] is None for c in site["candidates"])
-    assert sorted(t["profileIdentity"] for t in site["templates"]) == sorted(identities)
+    sites = [site for site in manifest["sites"] if site["classification"] == "Compiled"]
+    assert len(sites) == 2
+    assert {name for site in sites for name in site["bindingIds"] if name.startswith("execution.")} == {
+        "execution.first", "execution.single-async"}
+    for site in sites:
+        assert Counter(c["provenance"] for c in site["candidates"]) == counts, site
+        identities = [c["profileIdentity"] for c in site["candidates"]]
+        assert len(identities) == len(set(identities)) and all(c["rejectionReason"] is None for c in site["candidates"])
+        assert sorted(t["profileIdentity"] for t in site["templates"]) == sorted(identities)
 
 
 def check_analyzer(intermediate, cache):

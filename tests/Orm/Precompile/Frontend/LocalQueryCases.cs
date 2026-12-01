@@ -16,6 +16,7 @@ internal static class LocalQueryCases
             using Korda.Orm;
             using Korda.Orm.Execution;
             using System;
+            using System.Threading.Tasks;
             class Test
             {
                 static void Observe(Query<int> q) {}
@@ -47,6 +48,15 @@ internal static class LocalQueryCases
                     if (again) goto restart; return result;
                 }
                 int Overlap(OrmSession s) { var q = Sql.Select(Sql.One()); int a = Sql.Select(Sql.One()).First(s); return q.First(s); }
+                async Task<int> AwaitTerminal(int n, OrmSession s) {
+                    var q = Sql.Select(Sql.Value(n)); n++; return await (q.SingleAsync(s));
+                }
+                async Task<int> AwaitGap(OrmSession s) {
+                    var q = Sql.Select(Sql.One()); await Task.Yield(); return await q.SingleAsync(s);
+                }
+                async Task<int> AwaitArgument(Task<OrmSession> open) {
+                    var q = Sql.Select(Sql.One()); return await q.SingleAsync(await open);
+                }
             }
             """;
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -57,7 +67,7 @@ internal static class LocalQueryCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 16) throw new Exception("Query-local terminal discovery changed.");
+        if (sites.Length != 19) throw new Exception("Query-local terminal discovery changed.");
         foreach (var profile in profiles)
         {
             ScalarExpressionCases.Compare(sites[0].Plan ?? throw new Exception(sites[0].Diagnostic?.Message), profile, Sql.Select(Sql.Value(7)));
@@ -74,7 +84,11 @@ internal static class LocalQueryCases
                 throw new Exception("A local capture moved past the original definition.");
         }
         if (sites.Skip(2).Take(12).Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC003") ||
-            sites.Skip(14).Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC020"))
+            sites.Skip(14).Take(2).Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC020"))
             throw new Exception("An escaping, branching or overlapping query-local region received an executable plan.");
+        var awaited = sites[16].Plan ?? throw new Exception("An immediate awaited query local was rejected: " + sites[16].Diagnostic?.Code);
+        foreach (var profile in profiles) ScalarExpressionCases.Compare(awaited, profile, Sql.Select(Sql.Value(7)));
+        if (awaited.Site.QueryLocal is null || sites.Skip(17).Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC003"))
+            throw new Exception("A local query was moved across another await.");
     }
 }
