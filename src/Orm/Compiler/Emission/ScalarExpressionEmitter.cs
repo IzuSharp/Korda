@@ -28,7 +28,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Replay { get; private set; } = "";
 
     internal static bool Supports(ScalarExpressionPlan node) => (ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
-        TemporalFieldRecipes.Function(node.Binding).HasValue ||
+        TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
         ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -223,7 +223,8 @@ internal sealed class ScalarExpressionEmitter
                 ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
             "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
-            _ when (replayOperands.Count > 0 || method.Parameters.IsEmpty && ScalarFunctionRecipes.TryGet(node.Binding, out _)) &&
+            _ when (replayOperands.Count > 0 || method.Parameters.IsEmpty &&
+                (ScalarFunctionRecipes.TryGet(node.Binding, out _) || AggregateFieldRecipes.Function(node.Binding).HasValue)) &&
                 recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")

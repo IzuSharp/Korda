@@ -61,6 +61,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (AggregateFieldRecipes.Function(expression.Binding) is { } aggregate) return Aggregate(expression, aggregate, type);
         if (TemporalFieldRecipes.Function(expression.Binding) is { } temporal)
             return new(type, TemporalNode(expression, temporal, type.Descriptor), ParameterValues.Empty);
         if (ArithmeticRecipe.Kind(expression.Binding) is { } kind)

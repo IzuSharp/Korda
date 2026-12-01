@@ -625,6 +625,7 @@ internal static partial class Program
                     string.Join(",", Events) != "profile,snapshot,session") throw new Exception("Explicit nullable double lost its value or binding order.");
             }
             CheckLiftedNumbers(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
+            CheckNumericAggregates(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckTemporalScalars(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckBinarySnapshots(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckBoundRows(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
@@ -1036,6 +1037,28 @@ internal static partial class Program
                 throw new Exception("The byte array was frozen at the wrong expression.");
             if (string.Join(",", Events) != "right,left,session" || slots != (original || !matched ? 2 : 0))
                 throw new Exception("The binary query changed its capture or evaluation order.");
+        }
+    }
+
+    private static long CountPresent(OrmSession session, int? value) =>
+        Sql.Select(Sql.CountDistinct(Sql.Value(Read(value, "input")))).Single(Read(session, "count"));
+
+    private static double? DistinctMean(OrmSession session, double? value) =>
+        Sql.Select(Sql.AvgDistinct(Sql.Value(Read(value, "input")))).Single(Read(session, "avg"));
+
+    private static void CheckNumericAggregates(OrmSession session, bool matched)
+    {
+        foreach (bool ordinary in new[] { true, false })
+        foreach (int? value in new int?[] { -17, null })
+        {
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            long count = ordinary ? OriginalCountPresent(session, value) : CountPresent(session, value);
+            double? mean = ordinary ? OriginalDistinctMean(session, value) : DistinctMean(session, value);
+            long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (count != (value.HasValue ? 1 : 0) || mean != value || slots != (ordinary || !matched ? 2 : 0) ||
+                string.Join(",", Events) != "input,count,input,avg")
+                throw new Exception($"Distinct aggregates changed their row, NULL, or evaluation trace: {count}, {mean}, {slots} slots.");
         }
     }
 

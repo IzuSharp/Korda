@@ -50,7 +50,133 @@ internal static class ScalarFunctionCases
         var nullableUuids = Fields(SqlTypes.NullableUuid);
         var offsets = Fields(SqlTypes.OffsetTime);
         var nullableOffsets = Fields(SqlTypes.NullableOffsetTime);
+        var shorts = Fields(SqlTypes.Int16);
+        var nullableShorts = Fields(SqlTypes.NullableInt16);
+        var longs = Fields(SqlTypes.Int64);
+        var nullableLongs = Fields(SqlTypes.NullableInt64);
+        var singles = Fields(SqlTypes.Float32);
+        var nullableSingles = Fields(SqlTypes.NullableFloat32);
+        var decimals = Fields(SqlTypes.Decimal);
+        var nullableDecimals = Fields(SqlTypes.NullableDecimal);
         Shape[] shapes = [
+            new("ApproxCountDistinct", "i", Sql.ApproxCountDistinct(integers[0]), FieldOnlyOperands: 1),
+            new("ApproxCountLargeDistinct", "i", Sql.ApproxCountLargeDistinct(integers[0]), FieldOnlyOperands: 1),
+            new("Avg", "D", Sql.Avg(liftedDoubles[0]), FieldOnlyOperands: 1),
+            new("Avg", "E", Sql.Avg(nullableDecimals[0]), FieldOnlyOperands: 1),
+            new("Avg", "F", Sql.Avg(nullableSingles[0]), FieldOnlyOperands: 1),
+            new("Avg", "I", Sql.Avg(liftedIntegers[0]), FieldOnlyOperands: 1),
+            new("Avg", "K", Sql.Avg(nullableShorts[0]), FieldOnlyOperands: 1),
+            new("Avg", "L", Sql.Avg(nullableLongs[0]), FieldOnlyOperands: 1),
+            new("Avg", "d", Sql.Avg(doubles[0]), FieldOnlyOperands: 1),
+            new("Avg", "e", Sql.Avg(decimals[0]), FieldOnlyOperands: 1),
+            new("Avg", "f", Sql.Avg(singles[0]), FieldOnlyOperands: 1),
+            new("Avg", "i", Sql.Avg(integers[0]), FieldOnlyOperands: 1),
+            new("Avg", "k", Sql.Avg(shorts[0]), FieldOnlyOperands: 1),
+            new("Avg", "l", Sql.Avg(longs[0]), FieldOnlyOperands: 1),
+            new("AvgDistinct", "D", Sql.AvgDistinct(liftedDoubles[0]), FieldOnlyOperands: 1),
+            new("AvgDistinct", "E", Sql.AvgDistinct(nullableDecimals[0]), FieldOnlyOperands: 1),
+            new("AvgDistinct", "F", Sql.AvgDistinct(nullableSingles[0]), FieldOnlyOperands: 1),
+            new("AvgDistinct", "I", Sql.AvgDistinct(liftedIntegers[0]), FieldOnlyOperands: 1),
+            new("AvgDistinct", "K", Sql.AvgDistinct(nullableShorts[0]), FieldOnlyOperands: 1),
+            new("AvgDistinct", "L", Sql.AvgDistinct(nullableLongs[0]), FieldOnlyOperands: 1),
+            new("AvgDistinct", "d", Sql.AvgDistinct(doubles[0]), FieldOnlyOperands: 1),
+            new("AvgDistinct", "e", Sql.AvgDistinct(decimals[0]), FieldOnlyOperands: 1),
+            new("AvgDistinct", "f", Sql.AvgDistinct(singles[0]), FieldOnlyOperands: 1),
+            new("AvgDistinct", "i", Sql.AvgDistinct(integers[0]), FieldOnlyOperands: 1),
+            new("AvgDistinct", "k", Sql.AvgDistinct(shorts[0]), FieldOnlyOperands: 1),
+            new("AvgDistinct", "l", Sql.AvgDistinct(longs[0]), FieldOnlyOperands: 1),
+            new("Corr", "ID", Sql.Corr(liftedIntegers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("Corr", "Id", Sql.Corr(liftedIntegers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("Corr", "iD", Sql.Corr(integers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("Corr", "id", Sql.Corr(integers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("Count", "", Sql.Count(), FieldOnlyOperands: 0),
+            new("Count", "i", Sql.Count(integers[0]), FieldOnlyOperands: 1),
+            new("CountDistinct", "i", Sql.CountDistinct(integers[0]), FieldOnlyOperands: 1),
+            new("CountLarge", "", Sql.CountLarge(), FieldOnlyOperands: 0),
+            new("CountLarge", "i", Sql.CountLarge(integers[0]), FieldOnlyOperands: 1),
+            new("CountLargeDistinct", "i", Sql.CountLargeDistinct(integers[0]), FieldOnlyOperands: 1),
+            new("CovarPop", "ID", Sql.CovarPop(liftedIntegers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("CovarPop", "Id", Sql.CovarPop(liftedIntegers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("CovarPop", "iD", Sql.CovarPop(integers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("CovarPop", "id", Sql.CovarPop(integers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("CovarSamp", "ID", Sql.CovarSamp(liftedIntegers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("CovarSamp", "Id", Sql.CovarSamp(liftedIntegers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("CovarSamp", "iD", Sql.CovarSamp(integers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("CovarSamp", "id", Sql.CovarSamp(integers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("Median", "I", Sql.Median(liftedIntegers[0]), FieldOnlyOperands: 1),
+            new("Median", "i", Sql.Median(integers[0]), FieldOnlyOperands: 1),
+            new("Product", "I", Sql.Product(liftedIntegers[0]), FieldOnlyOperands: 1),
+            new("Product", "i", Sql.Product(integers[0]), FieldOnlyOperands: 1),
+            new("ProductDistinct", "I", Sql.ProductDistinct(liftedIntegers[0]), FieldOnlyOperands: 1),
+            new("ProductDistinct", "i", Sql.ProductDistinct(integers[0]), FieldOnlyOperands: 1),
+            new("RegrAvgX", "ID", Sql.RegrAvgX(liftedIntegers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrAvgX", "Id", Sql.RegrAvgX(liftedIntegers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrAvgX", "iD", Sql.RegrAvgX(integers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrAvgX", "id", Sql.RegrAvgX(integers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrAvgY", "ID", Sql.RegrAvgY(liftedIntegers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrAvgY", "Id", Sql.RegrAvgY(liftedIntegers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrAvgY", "iD", Sql.RegrAvgY(integers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrAvgY", "id", Sql.RegrAvgY(integers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrCount", "ID", Sql.RegrCount(liftedIntegers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrCount", "Id", Sql.RegrCount(liftedIntegers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrCount", "iD", Sql.RegrCount(integers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrCount", "id", Sql.RegrCount(integers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrIntercept", "ID", Sql.RegrIntercept(liftedIntegers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrIntercept", "Id", Sql.RegrIntercept(liftedIntegers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrIntercept", "iD", Sql.RegrIntercept(integers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrIntercept", "id", Sql.RegrIntercept(integers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrR2", "ID", Sql.RegrR2(liftedIntegers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrR2", "Id", Sql.RegrR2(liftedIntegers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrR2", "iD", Sql.RegrR2(integers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrR2", "id", Sql.RegrR2(integers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrSXX", "ID", Sql.RegrSXX(liftedIntegers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrSXX", "Id", Sql.RegrSXX(liftedIntegers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrSXX", "iD", Sql.RegrSXX(integers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrSXX", "id", Sql.RegrSXX(integers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrSXY", "ID", Sql.RegrSXY(liftedIntegers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrSXY", "Id", Sql.RegrSXY(liftedIntegers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrSXY", "iD", Sql.RegrSXY(integers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrSXY", "id", Sql.RegrSXY(integers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrSYY", "ID", Sql.RegrSYY(liftedIntegers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrSYY", "Id", Sql.RegrSYY(liftedIntegers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrSYY", "iD", Sql.RegrSYY(integers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrSYY", "id", Sql.RegrSYY(integers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrSlope", "ID", Sql.RegrSlope(liftedIntegers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrSlope", "Id", Sql.RegrSlope(liftedIntegers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("RegrSlope", "iD", Sql.RegrSlope(integers[0], liftedDoubles[1]), FieldOnlyOperands: 3),
+            new("RegrSlope", "id", Sql.RegrSlope(integers[0], doubles[1]), FieldOnlyOperands: 3),
+            new("StddevPop", "I", Sql.StddevPop(liftedIntegers[0]), FieldOnlyOperands: 1),
+            new("StddevPop", "i", Sql.StddevPop(integers[0]), FieldOnlyOperands: 1),
+            new("StddevSamp", "I", Sql.StddevSamp(liftedIntegers[0]), FieldOnlyOperands: 1),
+            new("StddevSamp", "i", Sql.StddevSamp(integers[0]), FieldOnlyOperands: 1),
+            new("Sum", "D", Sql.Sum(liftedDoubles[0]), FieldOnlyOperands: 1),
+            new("Sum", "E", Sql.Sum(nullableDecimals[0]), FieldOnlyOperands: 1),
+            new("Sum", "F", Sql.Sum(nullableSingles[0]), FieldOnlyOperands: 1),
+            new("Sum", "I", Sql.Sum(liftedIntegers[0]), FieldOnlyOperands: 1),
+            new("Sum", "K", Sql.Sum(nullableShorts[0]), FieldOnlyOperands: 1),
+            new("Sum", "L", Sql.Sum(nullableLongs[0]), FieldOnlyOperands: 1),
+            new("Sum", "d", Sql.Sum(doubles[0]), FieldOnlyOperands: 1),
+            new("Sum", "e", Sql.Sum(decimals[0]), FieldOnlyOperands: 1),
+            new("Sum", "f", Sql.Sum(singles[0]), FieldOnlyOperands: 1),
+            new("Sum", "i", Sql.Sum(integers[0]), FieldOnlyOperands: 1),
+            new("Sum", "k", Sql.Sum(shorts[0]), FieldOnlyOperands: 1),
+            new("Sum", "l", Sql.Sum(longs[0]), FieldOnlyOperands: 1),
+            new("SumDistinct", "D", Sql.SumDistinct(liftedDoubles[0]), FieldOnlyOperands: 1),
+            new("SumDistinct", "E", Sql.SumDistinct(nullableDecimals[0]), FieldOnlyOperands: 1),
+            new("SumDistinct", "F", Sql.SumDistinct(nullableSingles[0]), FieldOnlyOperands: 1),
+            new("SumDistinct", "I", Sql.SumDistinct(liftedIntegers[0]), FieldOnlyOperands: 1),
+            new("SumDistinct", "K", Sql.SumDistinct(nullableShorts[0]), FieldOnlyOperands: 1),
+            new("SumDistinct", "L", Sql.SumDistinct(nullableLongs[0]), FieldOnlyOperands: 1),
+            new("SumDistinct", "d", Sql.SumDistinct(doubles[0]), FieldOnlyOperands: 1),
+            new("SumDistinct", "e", Sql.SumDistinct(decimals[0]), FieldOnlyOperands: 1),
+            new("SumDistinct", "f", Sql.SumDistinct(singles[0]), FieldOnlyOperands: 1),
+            new("SumDistinct", "i", Sql.SumDistinct(integers[0]), FieldOnlyOperands: 1),
+            new("SumDistinct", "k", Sql.SumDistinct(shorts[0]), FieldOnlyOperands: 1),
+            new("SumDistinct", "l", Sql.SumDistinct(longs[0]), FieldOnlyOperands: 1),
+            new("VarPop", "I", Sql.VarPop(liftedIntegers[0]), FieldOnlyOperands: 1),
+            new("VarPop", "i", Sql.VarPop(integers[0]), FieldOnlyOperands: 1),
+            new("VarSamp", "I", Sql.VarSamp(liftedIntegers[0]), FieldOnlyOperands: 1),
+            new("VarSamp", "i", Sql.VarSamp(integers[0]), FieldOnlyOperands: 1),
             new("CurrentOffsetTime", "", Sql.CurrentOffsetTime()),
             new("Extract", "oh", Sql.Extract(offsets[0], SqlDatePart.Hour)),
             new("ExtractLarge", "oh", Sql.ExtractLarge(offsets[0], SqlDatePart.Hour)),
@@ -474,7 +600,7 @@ internal static class ScalarFunctionCases
         {
             string carrier = char.ToLowerInvariant(kind) switch
             {
-                'o' => "SqlOffsetTime", 'a' => "DateOnly", 't' => "TimeOnly", 'c' => "DateTime", 'z' => "DateTimeOffset", 'g' => "Guid",
+                'k' => "short", 'f' => "float", 'e' => "decimal", 'o' => "SqlOffsetTime", 'a' => "DateOnly", 't' => "TimeOnly", 'c' => "DateTime", 'z' => "DateTimeOffset", 'g' => "Guid",
                 'b' => "byte[]", 's' => "string", 'i' => "int", 'd' => "double", 'l' => "long",
                 _ => throw new InvalidOperationException("Unexpected scalar fixture type.")
             };
@@ -488,6 +614,7 @@ internal static class ScalarFunctionCases
                 call.Shape.Arguments[i] == 'B' ? $"Sql.Value<byte[]?>(p{i})" : call.Shape.Arguments[i] == 'S' ? $"Sql.Value<string?>(p{i})" : $"Sql.Value(p{i})");
             string result = call.Shape.Field switch
             {
+                Field<decimal?> => "decimal?",
                 Field<TimeSpan> => "TimeSpan", Field<TimeSpan?> => "TimeSpan?",
                 Field<SqlOffsetTime> => "SqlOffsetTime", Field<SqlOffsetTime?> => "SqlOffsetTime?",
                 Field<DateOnly> => "DateOnly", Field<DateOnly?> => "DateOnly?",
@@ -524,6 +651,7 @@ internal static class ScalarFunctionCases
                         case Field<double?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<SqlOffsetTime> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<SqlOffsetTime?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<decimal?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<TimeSpan> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<TimeSpan?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<DateOnly> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
@@ -543,7 +671,8 @@ internal static class ScalarFunctionCases
                         default: throw new InvalidOperationException();
                     }
                 }
-                catch (KordaOrmException error) when (error.Code.StartsWith("KORM-DIALECT-", StringComparison.Ordinal))
+                catch (KordaOrmException error) when (error.Code.StartsWith("KORM-DIALECT-", StringComparison.Ordinal) ||
+                    error is { Code: "KORM-TYPE-004", Operation: "Sqlite.Decimal" })
                 {
                     if (!site.RejectedProfiles.Any(r => r.Candidate.Name == profile.Name && r.Reason == error.Operation))
                         throw new Exception($"Missing profile rejection for {call.Shape.Name}/{call.Mask}: {profile.Name}.", error);

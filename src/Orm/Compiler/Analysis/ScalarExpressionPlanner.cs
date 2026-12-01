@@ -62,8 +62,9 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
-        if (TemporalFieldRecipes.Function(binding).HasValue && ScalarValueType.Find(carrier) is not null)
-            return Composite(call, binding, field, call.TargetMethod.Parameters.Length, false, parentGroup, temporal: true);
+        if ((TemporalFieldRecipes.Function(binding).HasValue || AggregateFieldRecipes.Function(binding).HasValue) &&
+            ScalarValueType.Find(carrier) is not null)
+            return Composite(call, binding, field, call.TargetMethod.Parameters.Length, false, parentGroup, scalarOperands: true);
         if (ScalarFunctionRecipes.TryGet(binding, out var function) && ScalarFunctionRecipes.Signature(function, call.TargetMethod) is { } signature)
         {
             if (call.Arguments.Length < signature.MinimumArguments || (!signature.Variadic && call.Arguments.Length > signature.Inputs.Length) ||
@@ -139,7 +140,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
     private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol? field,
         int arity, bool allowRawRight, int? parentGroup, SpecialType childCarrier = SpecialType.System_Int32,
-        ScalarFunctionSignature? signature = null, bool liftedArithmetic = false, bool temporal = false)
+        ScalarFunctionSignature? signature = null, bool liftedArithmetic = false, bool scalarOperands = false)
     {
         if (call.Arguments.Length != arity || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
             return Reject(call, "ORMPC012", "Unexpected scalar operation inputs.");
@@ -151,7 +152,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
-            if (temporal && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
+            if (scalarOperands && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
             {
                 if (!SymbolEqualityComparer.Default.Equals(parameter.Type, model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlDatePart")) ||
                     argument.Value.ConstantValue is not { HasValue: true, Value: int number })
@@ -161,12 +162,12 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 continue;
             }
             bool MatchesCarrier(ITypeSymbol value) =>
-                temporal ? ScalarValueType.Find(value) is not null :
+                scalarOperands ? ScalarValueType.Find(value) is not null :
                 signature is not null ? MatchesScalarType(value, ScalarFunctionRecipes.Input(signature, parameter.Ordinal)) :
                 liftedArithmetic ? ScalarValueType.Find(value)?.Carrier == childCarrier : value.SpecialType == childCarrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
                 MatchesCarrier(parameter.Type) &&
-                (temporal || signature is not null || childCarrier == SpecialType.System_String || allowRawRight && parameter.Ordinal == 1))
+                (scalarOperands || signature is not null || childCarrier == SpecialType.System_String || allowRawRight && parameter.Ordinal == 1))
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
