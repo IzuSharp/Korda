@@ -22,19 +22,26 @@ internal static class TemplateCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
-        var (root, shape) = (dto?.ColumnType.Carrier ?? rowType.SpecialType) switch
+        var (root, shape) = (dto?.ColumnType ?? ScalarValueType.Find(rowType))?.Member switch
         {
-            SpecialType.System_SByte => Render<sbyte>(e => fields.Leaf(e, SqlTypes.Int8)),
-            SpecialType.System_Byte => Render<byte>(e => fields.Leaf(e, SqlTypes.UInt8)),
-            SpecialType.System_Int16 => Render<short>(e => fields.Leaf(e, SqlTypes.Int16)),
-            SpecialType.System_UInt16 => Render<ushort>(e => fields.Leaf(e, SqlTypes.UInt16)),
-            SpecialType.System_UInt32 => Render<uint>(e => fields.Leaf(e, SqlTypes.UInt32)),
-            SpecialType.System_Int32 => Render(fields.Int32),
-            SpecialType.System_Int64 => Render(fields.Int64),
-            SpecialType.System_Boolean => Render<bool>(e => fields.Leaf(e, SqlTypes.Boolean)),
-            SpecialType.System_String => Render(fields.Text),
-            SpecialType.System_Double => Render<double>(e => fields.Leaf(e, SqlTypes.Float64)),
-            SpecialType.System_Decimal => Render<decimal>(e => fields.Leaf(e, SqlTypes.Decimal)),
+            nameof(SqlTypes.Int8) => Render<sbyte>(e => fields.Leaf(e, SqlTypes.Int8)),
+            nameof(SqlTypes.NullableInt8) => Render<sbyte?>(e => fields.Leaf(e, SqlTypes.NullableInt8)),
+            nameof(SqlTypes.UInt8) => Render<byte>(e => fields.Leaf(e, SqlTypes.UInt8)),
+            nameof(SqlTypes.DecimalInteger) => Render<System.Numerics.BigInteger>(e => fields.Leaf(e, SqlTypes.DecimalInteger)),
+            nameof(SqlTypes.NullableDecimalInteger) => Render<System.Numerics.BigInteger?>(e => fields.Leaf(e, SqlTypes.NullableDecimalInteger)),
+            nameof(SqlTypes.NullableUInt8) => Render<byte?>(e => fields.Leaf(e, SqlTypes.NullableUInt8)),
+            nameof(SqlTypes.Int16) => Render<short>(e => fields.Leaf(e, SqlTypes.Int16)),
+            nameof(SqlTypes.NullableInt16) => Render<short?>(e => fields.Leaf(e, SqlTypes.NullableInt16)),
+            nameof(SqlTypes.UInt16) => Render<ushort>(e => fields.Leaf(e, SqlTypes.UInt16)),
+            nameof(SqlTypes.NullableUInt16) => Render<ushort?>(e => fields.Leaf(e, SqlTypes.NullableUInt16)),
+            nameof(SqlTypes.UInt32) => Render<uint>(e => fields.Leaf(e, SqlTypes.UInt32)),
+            nameof(SqlTypes.NullableUInt32) => Render<uint?>(e => fields.Leaf(e, SqlTypes.NullableUInt32)),
+            nameof(SqlTypes.Int32) => Render(fields.Int32),
+            nameof(SqlTypes.Int64) => Render(fields.Int64),
+            nameof(SqlTypes.Boolean) => Render<bool>(e => fields.Leaf(e, SqlTypes.Boolean)),
+            nameof(SqlTypes.Text) => Render(fields.Text),
+            nameof(SqlTypes.Float64) => Render<double>(e => fields.Leaf(e, SqlTypes.Float64)),
+            nameof(SqlTypes.Decimal) => Render<decimal>(e => fields.Leaf(e, SqlTypes.Decimal)),
             _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
         };
         var steps = planner.Steps;
