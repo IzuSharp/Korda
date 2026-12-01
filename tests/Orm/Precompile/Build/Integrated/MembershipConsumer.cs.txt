@@ -1,9 +1,19 @@
+using System.Data.Common;
 using Korda.Orm;
 using Korda.Orm.Execution;
 
 internal static class MembershipConsumer
 {
-    internal static void Verify(OrmSession session, bool exactProfile)
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE membership_records (n INTEGER NOT NULL)";
+        command.ExecuteNonQuery();
+        command.CommandText = "INSERT INTO membership_records VALUES (1)";
+        command.ExecuteNonQuery();
+    }
+
+    internal static void Verify(OrmSession session, bool exactProfile, SqlProfile profile)
     {
         foreach (bool compiled in new[] { true, false })
         {
@@ -33,6 +43,51 @@ internal static class MembershipConsumer
             bool? upper = compiled ? CompiledMembershipQueries.Staged(() => Read("upper", 3), Open) :
                 OrdinaryMembershipQueries.Staged(() => Read("upper", 3), Open);
             if (upper != true || string.Join(",", trace) != "upper,session") throw new Exception("The staged bound changed.");
+            trace.Clear();
+            ParameterValues Bind(ListParam<int> list)
+            {
+                trace.Add("bind");
+                return ParameterValues.Empty.WithList(list, [2, 1]);
+            }
+            bool? declared = compiled ? CompiledMembershipQueries.Declared(profile, Bind, Open) :
+                OrdinaryMembershipQueries.Declared(profile, Bind, Open);
+            if (declared != true || string.Join(",", trace) != "bind,session")
+                throw new Exception("Declared list membership changed its binding boundary.");
+            trace.Clear();
+            bool? combined = compiled ? CompiledMembershipQueries.Combined(profile, () => Read("a", 2), () => Read("b", 4), Open) :
+                OrdinaryMembershipQueries.Combined(profile, () => Read("a", 2), () => Read("b", 4), Open);
+            if (combined != true || string.Join(",", trace) != "a,b,session")
+                throw new Exception("RenderAndBind changed its element order.");
+            trace.Clear();
+            bool? emptyList = compiled ? CompiledMembershipQueries.DeclaredEmpty(profile, l => ParameterValues.Empty.WithList(l, Array.Empty<int>()), Open) :
+                OrdinaryMembershipQueries.DeclaredEmpty(profile, l => ParameterValues.Empty.WithList(l, Array.Empty<int>()), Open);
+            if (emptyList != true || string.Join(",", trace) != "session") throw new Exception("A present empty list failed.");
+            foreach (bool absent in new[] { false, true })
+            {
+                trace.Clear();
+                ParameterValues Invalid(ListParam<int> list)
+                {
+                    trace.Add("bind");
+                    return absent ? ParameterValues.Empty : ParameterValues.Empty.WithList(list, [1]);
+                }
+                try
+                {
+                    if (compiled) CompiledMembershipQueries.DeclaredEmpty(profile, Invalid, Open);
+                    else OrdinaryMembershipQueries.DeclaredEmpty(profile, Invalid, Open);
+                    throw new Exception("A missing list or invalid arity was accepted.");
+                }
+                catch (KordaOrmException e) when (e.Code == (absent ? "KORM-BIND-001" : "KORM-BIND-003") && string.Join(",", trace) == "bind") { }
+            }
+            if ((compiled ? CompiledMembershipQueries.PhysicalRecord(session) : OrdinaryMembershipQueries.PhysicalRecord(session)) != true ||
+                (compiled ? CompiledMembershipQueries.NoRecords(session) : OrdinaryMembershipQueries.NoRecords(session)) != true)
+                throw new Exception("Physical or empty record membership failed.");
+            bool checkedRead = profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+            try
+            {
+                bool? result = compiled ? CompiledMembershipQueries.LiteralRecord(session) : OrdinaryMembershipQueries.LiteralRecord(session);
+                if (checkedRead || result != true) throw new Exception("The materialized record did not retain its read conversion.");
+            }
+            catch (KordaOrmException e) when (checkedRead && e.Code == "KORM-TYPE-003" && e.ExpressionPath == "In.RecordConversion") { }
             bool? nullableMiss = compiled ? CompiledMembershipQueries.Nullable(1, session) : OrdinaryMembershipQueries.Nullable(1, session);
             bool? nullableHit = compiled ? CompiledMembershipQueries.Nullable(2, session) : OrdinaryMembershipQueries.Nullable(2, session);
             bool? empty = compiled ? CompiledMembershipQueries.Empty(session) : OrdinaryMembershipQueries.Empty(session);

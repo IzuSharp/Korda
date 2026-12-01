@@ -532579,6 +532579,162 @@
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.PhysicalRowLocators.WithSqliteRowId",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.In``1(Korda.Orm.Field{``0},Korda.Orm.ListParam{``0})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "In",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.ListParam`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.in",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.In",
+      "ResultRuleId": "comparison.declared-list",
+      "EvaluationRecipeId": "retain.list-reference",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.In",
+      "AvailabilityId": "atom.a05.in"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.NotIn``1(Korda.Orm.Field{``0},Korda.Orm.ListParam{``0})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "NotIn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.ListParam`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.notIn",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.NotIn",
+      "ResultRuleId": "comparison.declared-list",
+      "EvaluationRecipeId": "retain.list-reference",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.NotIn",
+      "AvailabilityId": "atom.a05.notIn"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.In``1(Korda.Orm.Field{``0},System.Collections.Generic.IEnumerable{Korda.Orm.DynamicRecord})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "In",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.DynamicRecord>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a05.fieldoperations.in",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.In",
+      "ResultRuleId": "comparison.fixed-records",
+      "EvaluationRecipeId": "capture.membership-cells",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.MembershipRecords",
+      "AvailabilityId": "model.a05.fieldoperations.in"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.NotIn``1(Korda.Orm.Field{``0},System.Collections.Generic.IEnumerable{Korda.Orm.DynamicRecord})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "NotIn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.DynamicRecord>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a05.fieldoperations.notin",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.NotIn",
+      "ResultRuleId": "comparison.fixed-records",
+      "EvaluationRecipeId": "capture.membership-cells",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.MembershipRecords",
+      "AvailabilityId": "model.a05.fieldoperations.notin"
     }
   ]
 }

@@ -15,7 +15,8 @@ internal static class ParameterFactoryEmitter
         var pure = new StringBuilder();
         var validate = new StringBuilder();
         var add = new StringBuilder();
-        if (layout.OccurrenceTokenMap.Length != plan.Parameters.Length || !layout.ListShapeInputIds.IsEmpty)
+        if (layout.OccurrenceTokenMap.Length != plan.Parameters.Length || layout.ListShapeInputIds.Any(id =>
+                explicitInputs.IsDefault || (uint)id >= (uint)explicitInputs.Length || explicitInputs[id].SourceKind != ExplicitInputKind.ListShape))
             throw RewriteVerifier.Invalid("Inconsistent direct capture layout.");
         foreach (var occurrence in plan.Parameters)
         {
@@ -39,7 +40,8 @@ internal static class ParameterFactoryEmitter
             string keyword = token.SourceKind == TokenSourceKind.CaptureSlot
                 ? ScalarValueType.CaptureKeyword(captures[token.SourceId]) : ScalarValueType.IsNamedEnum(explicitInputs[token.SourceId].ValueType, occurrence.Type)
                     ? explicitInputs[token.SourceId].ValueType.ToDisplayString(Microsoft.CodeAnalysis.SymbolDisplayFormat.FullyQualifiedFormat) : ScalarValueType.Of(occurrence.Type).Keyword;
-            int field = token.SourceKind == TokenSourceKind.CaptureSlot ? token.SourceId : token.LogicalSlot;
+            int field = token.SourceKind == TokenSourceKind.CaptureSlot ? token.SourceId :
+                explicitInputs[token.SourceId].SourceKind == ExplicitInputKind.ListElement ? token.ResultTokenOrdinal : token.LogicalSlot;
             int i = occurrence.Ordinal;
             string parameter = $"Template{index}.Parameters[{i}]";
             fields.AppendLine($"        private readonly {exec}PreparedParameterWriter<{keyword}> Writer{i} = services.PrepareWriter(global::Korda.Orm.SqlTypes.Define<{keyword}>({parameter}.Type));");

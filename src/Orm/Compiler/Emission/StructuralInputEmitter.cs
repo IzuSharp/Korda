@@ -18,7 +18,7 @@ internal static class StructuralInputEmitter
     internal static (IReadOnlyList<TextChange>, string, string) Build(StructuralInputQuery input, CompiledSitePlan site, string owner, string row)
     {
         if (!input.RoutineValues.IsEmpty) return RoutineValueEmitter.Build(input, site, owner, row);
-        if (input.MembershipList is not null) return FixedMembershipEmitter.Build(input, site, owner, row);
+        if (input.MembershipList is not null || input.Method.ResultRuleId == "comparison.fixed-records") return FixedMembershipEmitter.Build(input, site, owner, row);
         if (input.Call.Syntax is not InvocationExpressionSyntax original || input.Root.Syntax is not ExpressionSyntax query ||
             !query.Span.Contains(original.Span) || input.Slots.Length != site.Captures.Length)
             throw RewriteVerifier.Invalid("The captured SQL operands do not belong to the proved query.");

@@ -14,6 +14,8 @@ internal static partial class ExplicitBindingProof
     internal static ExplicitScalarBinding? Recognize(IInvocationOperation terminal, SemanticModel model, KnownMethodMatcher matcher,
         CancellationToken token, out ScalarProblem? problem)
     {
+        var membership = RecognizeMembership(terminal, model, matcher, token, out var listProblem);
+        if (membership is not null || listProblem is not null) { problem = listProblem; return membership; }
         ScalarProblem? missing = null;
         var binding = terminal.TargetMethod.ContainingType.Name == "MutationExecutionExtensions"
             ? RecognizeSetting(terminal, model, matcher, token, out missing) : Find();
