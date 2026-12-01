@@ -42,7 +42,7 @@ internal static class CompiledSiteEmitter
         ScalarTerminal? terminal = null;
         if (!plan.IsNonQuery)
         {
-            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && plan.DtoProjection is null && plan.SchemaReturning is null) ||
+            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && plan.DtoProjection is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
         else if (!(plan.Ddl is null ? SchemaCommandCompiler.IsTerminal(call, boundary.Operation.BindingId) : StaticDdlCompiler.IsTerminal(call, boundary.Operation.BindingId)))
@@ -125,7 +125,7 @@ internal static class CompiledSiteEmitter
             missReason = "The query is not a direct terminal operand.";
             return false;
         }
-        string resultType = plan.SchemaReturning is { Fields.Length: > 1 } ? terminal!.RowType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) :
+        string resultType = plan.ResultShape is { Columns.Length: > 1 } ? terminal!.RowType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) :
             plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarValueType.Find(terminal!.RowType.SpecialType)!.Keyword);
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
@@ -141,7 +141,7 @@ internal static class CompiledSiteEmitter
         else if (plan.SchemaReturning is { } rowMutation)
             (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(rowMutation.Command, plan, replay, qualified);
         else if (plan.SchemaProjection is { } projection)
-            (edits, helpers, replayQuery) = SchemaProjectionEmitter.Build(projection, replay, qualified, resultType);
+            (edits, helpers, replayQuery) = SchemaProjectionEmitter.Build(projection, replay, qualified, plan.ResultShape!);
         else
         {
             var scalar = choice is null ? ScalarExpressionEmitter.Build(expression!, plan, plan.Variants[0], replay, qualified) :
@@ -191,7 +191,7 @@ internal static class CompiledSiteEmitter
                 }
                 else
                 {
-                    string? columnType = plan.SchemaReturning is { Fields.Length: > 1 } ? null : plan.DtoProjection?.ColumnType.Keyword ?? resultType;
+                    string? columnType = plan.ResultShape is { Columns.Length: > 1 } ? null : plan.DtoProjection?.ColumnType.Keyword ?? resultType;
                     string initializer = StaticTemplateEmitter.Flat(template, profile, resultType, columnType);
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
