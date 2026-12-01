@@ -72,7 +72,7 @@ internal static class RowSubqueryCases
                     long firstSlot = Sql.Param("first", SqlTypes.Int32).Id.Value + 1;
                     Query<int> result;
                     try { result = ordinary.GetMethod("Make" + i)!.CreateDelegate<Func<int[], Query<int>>>()(values); }
-                    catch (KordaOrmException error)
+                    catch (Exception error) when (error is KordaOrmException || error is ArgumentException && error.Data["KordaCode"] is string)
                     {
                         if (sites[i].Plan is not null || sites[i].Diagnostic is not { Code: "ORMPC008" } diagnostic ||
                             diagnostic.Message != error.Message)
