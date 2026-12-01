@@ -16,12 +16,19 @@ internal static partial class NameInspectionLiteral
             {
                 OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
                 Operand: IInvocationOperation quoted
-            } && quoted.TargetMethod.Name is nameof(NameOperations.Quoted) or nameof(CteModel.GetMaterialized))
+            } && quoted.TargetMethod.Name is nameof(NameOperations.Quoted) or nameof(CteModel.GetMaterialized) or
+                nameof(SortFieldModel.GetSortOrder) or nameof(SortFieldModel.GetNullOrdering))
             operand = quoted;
+        if (operand is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
+                Operand: IPropertyReferenceOperation { Property.GetMethod: { } getter } member } &&
+            matcher.Match(getter).Binding?.OperationId is "order.operand.direction" or "order.operand.nulls")
+            operand = member;
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
         try
         {
             var declared = Declaration(operand, matcher, bindings);
+            if (declared is SortDirection direction) return new((int)direction, bindings.ToImmutable());
+            if (declared is NullOrder nulls) return new((int)nulls, bindings.ToImmutable());
             if (declared is string or int or bool) return new(declared, bindings.ToImmutable());
             if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.identifier-inspection" } read)
                 return null;

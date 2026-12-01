@@ -15,8 +15,11 @@ internal static partial class NameInspectionLiteral
             return RetainedLocal(local, matcher, bindings) as IField ?? throw new UnprovenOperand();
         if (source is IInvocationOperation { TargetMethod.ContainingType.Name: nameof(Table), TargetMethod.Name: nameof(Table.Column) } column)
             return PhysicalColumn(column, matcher, bindings);
+        if (source is IPropertyReferenceOperation { Property.GetMethod: { } getter } && matcher.Match(getter).Binding is { OperationId: "order.directed.field" } read)
+            return (IField)OrderMetadata(source, read, matcher, bindings);
         if (source is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding)
             throw new UnprovenOperand();
+        if (binding.OperationId == "order.key.get-field") return (IField)OrderMetadata(call, binding, matcher, bindings);
         if (binding.ResultRuleId is "field.alias" or "metadata.closed-field")
             return InspectField(call, binding, matcher, bindings) as IField ?? throw new UnprovenOperand();
         if (binding.OperationId != "atom.a02.literal") throw new UnprovenOperand();

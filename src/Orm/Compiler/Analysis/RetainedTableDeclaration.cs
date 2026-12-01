@@ -92,7 +92,8 @@ internal static partial class NameInspectionLiteral
                             .Select(a => ClosedField(a.Value, matcher, bindings))],
                     _ => throw new UnprovenOperand()
                 };
-                var projection = Sql.SelectDynamic(fields).Projection;
+                var projection = select.TargetMethod.Name == nameof(Sql.Select) && select.TargetMethod.Arity > 1
+                    ? QueryProjection.Create<DynamicRecord>(fields, ordinalAliases: true) : Sql.SelectDynamic(fields).Projection;
                 bindings.Add(selectBinding);
                 result = Sql.TableRow(owner, projection);
             }

@@ -28,8 +28,19 @@ internal sealed record ScalarList([property: DbNested(ResultMemberKind.Collectio
 
 internal static class RowComparisonConsumer
 {
-    internal static void Verify(OrmSession session, bool hit)
+    internal static void Verify(OrmSession session, bool hit, System.Data.Common.DbConnection db)
     {
+        using (var setup = db.CreateCommand())
+        {
+            foreach (string sql in new[] {
+                "CREATE TEMPORARY TABLE IF NOT EXISTS orm_row_bag_data (id INTEGER NOT NULL, label VARCHAR(32) NOT NULL, check_id INTEGER NOT NULL)",
+                "DELETE FROM orm_row_bag_data",
+                "INSERT INTO orm_row_bag_data (id, label, check_id) VALUES (21, 'tea', 21), (43, 'rye', 42)" })
+            {
+                setup.CommandText = sql;
+                setup.ExecuteNonQuery();
+            }
+        }
         foreach (bool original in new[] { true, false })
         {
             foreach (bool equal in new[] { true, false })
@@ -75,6 +86,12 @@ internal static class RowComparisonConsumer
             CheckCollectors(session, original, hit);
             CheckOrderedPredicates(session, original, hit);
             CheckMappedFields(session, original, hit);
+            CheckTableBags(session, original);
+            long tableStart = Table.Define(Sql.Name("scope_id_probe")).Id.Value;
+            int equalId = original ? OriginalRows.TableEqual(session) : CompiledRows.TableEqual(session);
+            int unequalId = original ? OriginalRows.TableUnequal(session) : CompiledRows.TableUnequal(session);
+            if (equalId != 21 || unequalId != 43 || Table.Define(Sql.Name("scope_id_probe")).Id.Value - tableStart - 1 != 2)
+                throw new Exception("The table record predicate changed the projected physical column, equality, or relation identity.");
             CheckAggregatedFields(session, original, hit);
             CheckDeclaredNested(session, original, hit);
             CheckModelOperands(session, original, hit);
@@ -459,6 +476,7 @@ internal static class RowComparisonConsumer
         string Text() { events.Add("text"); return "bag"; }
         OrmSession Open() { events.Add("session"); return session; }
         long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        var namedByIdentifier = original ? OriginalRows.IdentifierBag(Number, Open) : CompiledRows.IdentifierBag(Number, Open);
         var scalar = original ? OriginalRows.ScalarBag(Number, Open) : CompiledRows.ScalarBag(Number, Open);
         var empty = original ? OriginalRows.EmptyBag(Number, Open) : CompiledRows.EmptyBag(Number, Open);
         var namedByField = original ? OriginalRows.FieldBag(Number, Open) : CompiledRows.FieldBag(Number, Open);
@@ -472,9 +490,43 @@ internal static class RowComparisonConsumer
         var min = original ? OriginalRows.CompoundFirst(Cell, Open) : CompiledRows.CompoundFirst(Cell, Open);
         var pair = original ? OriginalRows.NamedBag(Number, Text, Open) : CompiledRows.NamedBag(Number, Text, Open);
         long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
-        if (scalar.Items is not [19] || !empty.Items.IsEmpty || namedByField.Items is not [19] || recovered.Items is not [1] || ordered.Items is not [3] || sorted.Items is not [3] || set.Items is not [-3, 8] || min != -5 || pair.Items is not [{ Value1: 19, Value2: "bag" }] ||
-            slots != (!original && hit ? 0 : 20) || !events.SequenceEqual(["number", "session", "number", "session", "number", "number", "session", "number", "session", "item", "second", "first", "session", "item", "discarded", "replacement", "second", "session", "right", "left", "session", "last", "first", "count", "session", "text", "number", "session"]))
+        if (namedByIdentifier.Items is not [19] || scalar.Items is not [19] || !empty.Items.IsEmpty || namedByField.Items is not [19] || recovered.Items is not [1] || ordered.Items is not [3] || sorted.Items is not [3] || set.Items is not [-3, 8] || min != -5 || pair.Items is not [{ Value1: 19, Value2: "bag" }] ||
+            slots != (!original && hit ? 0 : 21) || !events.SequenceEqual(["number", "session", "number", "session", "number", "session", "number", "number", "session", "number", "session", "item", "second", "first", "session", "item", "discarded", "replacement", "second", "session", "right", "left", "session", "last", "first", "count", "session", "text", "number", "session"]))
             throw new Exception($"A nested query changed its empty bag, mapped values, evaluation order or hot slot count ({slots}).");
+        int limit = 1;
+        int Page32(string label) { events.Add(label); return label == "limit" ? limit : label == "offset" ? 0 : 3; }
+        long Page64(string label) { events.Add(label); return label == "limit" ? limit : 0; }
+        int Narrow() => original ? OriginalRows.CountPage32(Page32, Open) : CompiledRows.CountPage32(Page32, Open);
+        int Wide() => original ? OriginalRows.CountPage64(Page64, Open) : CompiledRows.CountPage64(Page64, Open);
+        events.Clear();
+        long pageStart = Sql.Param("before_page", SqlTypes.Int32).Id.Value;
+        if (Narrow() != 3 || Wide() != 1 || !events.SequenceEqual(["limit", "item", "offset", "session", "limit", "offset", "session"]) ||
+            Sql.Param("after_page", SqlTypes.Int32).Id.Value - pageStart - 1 != (!original && hit ? 0 : 5))
+            throw new Exception("A captured page count changed its result, argument order or hot slots.");
+        limit = -1;
+        events.Clear();
+        try { _ = Narrow(); throw new Exception("The source Int32 pagination guard was lost."); }
+        catch (ArgumentOutOfRangeException error) when (error.ParamName == "count" && Equals(error.Data["KordaCode"], "KORM-QUERY-001")) { }
+        if (!events.SequenceEqual(["limit", "item"])) throw new Exception("The Int32 count guard crossed the parent call or the session.");
+        if (!(original ? OriginalRows.QueryPagePolicy(session) : CompiledRows.QueryPagePolicy(session)))
+            throw new Exception("The structural query lost its FETCH WITH TIES policy.");
+        string spelling = original ? OriginalRows.SortSpelling(session) : CompiledRows.SortSpelling(session);
+        if (spelling != "desc") throw new Exception("The directed sort term changed its structural SQL spelling.");
+    }
+
+    private static void CheckTableBags(OrmSession session, bool original)
+    {
+        long before = Table.Define(Sql.Name("bag_id_probe")).Id.Value;
+        var primitive = original ? OriginalRows.TableBag(session) : CompiledRows.TableBag(session);
+        var members = original ? OriginalRows.TableMemberBag(session) : CompiledRows.TableMemberBag(session);
+        var named = original ? OriginalRows.TableStringBag(session) : CompiledRows.TableStringBag(session);
+        var identified = original ? OriginalRows.TableIdentifierBag(session) : CompiledRows.TableIdentifierBag(session);
+        var field = original ? OriginalRows.TableFieldBag(session) : CompiledRows.TableFieldBag(session);
+        long count = Table.Define(Sql.Name("bag_id_probe")).Id.Value - before - 1;
+        if (count != 5 || new[] { primitive, named, field }.Any(bag => !bag.Items.Order().SequenceEqual([21, 43])) ||
+            new[] { members, identified }.Any(bag => !bag.Items.OrderBy(row => row.Value1).Select(row => (row.Value1, row.Value2))
+                .SequenceEqual([(21, "tea"), (43, "rye")])))
+            throw new Exception($"A retained table collection changed the physical rows, ordinal mapping or relation count {count}.");
     }
 
     private static void CheckMappedFields(OrmSession session, bool original, bool hit)
@@ -581,7 +633,27 @@ internal static class RowComparisonConsumer
                 string.Join(",", events) != expected[i] + ",session")
                 throw new Exception($"A record predicate changed its value, slots or C# order: {i}/{result}/{slots}.");
         }
+        events.Clear();
+        long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        int BoundValueRow() => original ? OriginalRows.PhysicalValueRow(Read, Text, Session) : CompiledRows.PhysicalValueRow(Read, Text, Session);
+        if (BoundValueRow() != 1 || Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 2) ||
+            !events.SequenceEqual(["record", "text", "session"]))
+            throw new Exception("The dynamic record row lost its captured value, schema, or evaluation order.");
+        events.Clear();
+        int FromTable() => original ? OriginalRows.TableRecordValue(Read, Text, Session) : CompiledRows.TableRecordValue(Read, Text, Session);
+        long tableStart = Sql.Param("before_table_record", SqlTypes.Int32).Id.Value;
+        if (FromTable() != 1 || !events.SequenceEqual(["record", "text", "session"]) ||
+            Sql.Param("after_table_record", SqlTypes.Int32).Id.Value - tableStart - 1 != (!original && hit ? 0 : 2))
+            throw new Exception("Capturing the qualified table record changed its value, arguments or runtime slots.");
         record = invalid;
+        events.Clear();
+        try { _ = FromTable(); throw new Exception("The table record accepted the wrong physical width."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002" && error.Operation == "Membership") { }
+        if (!events.SequenceEqual(["record"])) throw new Exception("The second operand ran after table-record validation failed.");
+        events.Clear();
+        try { _ = BoundValueRow(); throw new Exception("An incompatible dynamic record reached the database."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002" && error.Operation == "Membership") { }
+        if (!events.SequenceEqual(["record", "text"])) throw new Exception("The record layout failure crossed the session evaluation.");
         for (int i = 0; i < expected.Length; i++)
         {
             events.Clear();

@@ -11,7 +11,7 @@ internal static class NestedQueryProof
         ContainingAssembly.Name: "Korda.Orm.Language", Parameters: [{ Type: INamedTypeSymbol { Name: "Query", Arity: 1 } }, ..] } &&
         (QueryOrderProof.Collection(method) || method.Name == nameof(Sql.AsMultiset) &&
             (method.Parameters.Length == 1 || method.Parameters is [_, { Type.SpecialType: SpecialType.System_String }] or
-                [_, { Type.Name: nameof(IField), Type.ContainingAssembly.Name: "Korda.Orm.Contracts" }]));
+                [_, { Type.Name: nameof(IField) or nameof(SqlName), Type.ContainingAssembly.Name: "Korda.Orm.Contracts" }]));
 
     internal static bool Recovery(IMethodSymbol method) => !method.IsStatic &&
         method.ContainingType is { Name: nameof(SqlMultisetSource<int>), ContainingAssembly.Name: "Korda.Orm.Language" } &&

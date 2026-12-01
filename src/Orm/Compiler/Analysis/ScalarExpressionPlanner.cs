@@ -48,6 +48,15 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
 
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
         string? id = binding.OperationId;
+        if (id is "select.from" or "select.where" && NameInspectionLiteral.IsScopedRowQuery(call))
+        {
+            string reason = "ORMPC003";
+            if (parentGroup is not null || NameInspectionLiteral.ReadScopedQuery(call, matcher, out reason) is not { } physical)
+                return Reject(call, reason, "The physical columns and row comparison must belong to the same retained relation.");
+            foreach (var read in physical.Reads.OrderBy(r => r.Syntax.SpanStart))
+                Steps.Add(new(Steps.Count, EvaluationStepKind.SchemaBarrier, read.Syntax.Span, [], read.Type));
+            return new(binding, call, physical, null, [], []) { ConstantBindings = physical.Methods.RemoveAt(physical.Methods.Length - 1) };
+        }
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or "atom.a04.noCondition" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
         if (id is "atom.a04.isTrue" or "atom.a04.isFalse" &&
@@ -109,6 +118,18 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             if (declaration.Member is not (nameof(AdvancedTypeCatalog.Int4Range) or nameof(AdvancedTypeCatalog.Int8Range)))
                 return Reject(call, "ORMPC008", SqlSemanticBuilder.TypeMismatch("RangeContains").Message);
             return Composite(call, binding, null, 3, false, parentGroup, rangeDeclaration: declaration);
+        }
+        if (id == "row.record" && call.TargetMethod.ContainingType is { Name: "SqlTableRow", Arity: 1 } &&
+            call.TargetMethod.Name == nameof(SqlTableRow<int>.Record))
+            return BuildTableRecord(call, binding, parentGroup);
+        if (id == "nested.multiset" && NameInspectionLiteral.TableCollection(call.TargetMethod))
+        {
+            if (dto?.OutputFields is not [{ Field: var member }] || member.Syntax != call.Syntax)
+                return Reject(call, "ORMPC003", "A retained table collection requires its mapped source projection.");
+            if (NameInspectionLiteral.ReadTableBag(call, matcher, out var diagnostic) is not { } bag)
+                return Reject(call, diagnostic, "The nested collection needs a closed, unchanged table row declaration.");
+            Steps.Add(new(Steps.Count, EvaluationStepKind.SchemaBarrier, bag.Source.Syntax.Span, [], bag.Source.Type!));
+            return new(binding, call, bag, null, [], []);
         }
         if (id == "select.projection" && call.TargetMethod.Name == nameof(Sql.SelectDynamic) &&
             call.TargetMethod.Parameters is [var dynamicFields] && FixedRowComparison.FieldSequence(dynamicFields.Type) is not null)
@@ -870,6 +891,16 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
+            if (binding.OperationId == "nested.multiset" && parameter.Ordinal == 1 &&
+                SymbolEqualityComparer.Default.Equals(parameter.Type, model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlName")))
+            {
+                var name = NameInspectionLiteral.TryReadName(argument.Value, matcher, out var bindings, out var diagnostic);
+                if (name is null) return Reject(argument.Value, diagnostic!, "A multiset alias requires a closed SQL identifier.");
+                try { structural = new MultisetAlias(Sql.ColumnSegment(name), bindings); }
+                catch (KordaOrmException invalid) { return Reject(argument.Value, "ORMPC008", invalid.Message); }
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             if ((binding.OperationId == "metadata.a01.field.as" || binding.OperationId == "nested.multiset" && call.TargetMethod.Name == nameof(Sql.AsMultiset)) && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_String)
             {
                 if (argument.Value.ConstantValue is not { HasValue: true } constant)
@@ -952,7 +983,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 signature is not null ? MatchesScalarType(value, ScalarFunctionRecipes.Input(signature, parameter.Ordinal)) :
                 liftedArithmetic ? ScalarValueType.Find(value)?.Carrier == childCarrier : value.SpecialType == childCarrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                (binding.OperationId == "query.seek" && QueryOrderProof.ScalarCursorInput(parameter.Type) ||
+                (QueryOrderProof.RawCount(call.TargetMethod, parameter) ||
+                 binding.OperationId == "query.seek" && QueryOrderProof.ScalarCursorInput(parameter.Type) ||
                  binding.OperationId is "row.constructor" or "row.compare" or "row.overlaps" or "row.range" or "row.record" ||
                  binding.OperationId == "atom.a04.condition" && ScalarValueType.Find(parameter.Type)?.Member == nameof(SqlTypes.NullableBoolean) ||
                  MatchesCarrier(parameter.Type) &&
@@ -973,11 +1005,21 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 SymbolEqualityComparer.Default.Equals(valueType.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1")) &&
                 ScalarValueType.Find(witnessed) is not null)
                 value = fieldConversion.Operand;
-            MethodBinding? recordRowProperty = null;
-            if (binding.OperationId == "row.components" && parameter.Ordinal == 0 && value is IPropertyReferenceOperation
-                { Property.GetMethod: { } getter, Instance: IInvocationOperation record })
+            MethodBinding? recordRowProperty = null, tableRecordRow = null;
+            if (parameter.Ordinal == 0 && (binding.OperationId == "row.components" ||
+                FixedRowComparison.IsVariableRow(parameter.Type)) && value is IPropertyReferenceOperation
+                { Property.GetMethod: { } getter, Instance: { } owner })
             {
                 recordRowProperty = matcher.Match(getter).Binding;
+                if (owner is IPropertyReferenceOperation { Property.GetMethod: { ContainingType.Name: "SqlTableRecord" } rowGetter,
+                        Instance: IInvocationOperation tableRecord } && matcher.Match(rowGetter).Binding is { OperationId: "row.record" } rowBinding)
+                {
+                    if (recordRowProperty?.OperationId != "model.n01.record.read-valuesrow")
+                        return Reject(value, "ORMPC003", "Reading the table's physical fields requires their declaring SQL scope.");
+                    tableRecordRow = rowBinding;
+                    owner = tableRecord;
+                }
+                if (owner is not IInvocationOperation record) return Reject(value, "ORMPC003", "The record must have a proved construction.");
                 if (recordRowProperty?.OperationId is not ("model.n01.record.read-fieldsrow" or "model.n01.record.read-valuesrow") ||
                     matcher.Match(record.TargetMethod).Binding?.OperationId != "row.record")
                     return Reject(value, "ORMPC003", "The requested record row requires a closed record construction.");
@@ -987,7 +1029,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 binding.OperationId == "nested.multiset" && parameter.Type.Name == nameof(IField)
                 ? ProjectedField(value, id) : Build(value, id);
             if (child is null) return null;
-            if (recordRowProperty is not null) child = child with { RecordRowProperty = recordRowProperty };
+            if (recordRowProperty is not null) child = child with { RecordRowProperty = recordRowProperty, TableRecordRow = tableRecordRow };
             children[parameter.Ordinal + receiverCount] = child;
             bool nested = nextGroup != group;
             var kind = nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier;
@@ -1148,7 +1190,10 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 int index = offset % components.Length;
                 var component = components[index];
                 int ordinal = Captures.Count, step = Steps.Count;
-                var capture = captureMethod.Construct(component);
+                var parameter = call.TargetMethod.Parameters[value.ParameterOrdinal];
+                var capture = QueryOrderProof.RawCount(call.TargetMethod, parameter) && parameter.Type.SpecialType == SpecialType.System_Int32
+                    ? captureMethod.ContainingType.GetMembers(nameof(ParameterCapture.NonNegativeInt32)).OfType<IMethodSymbol>().Single()
+                    : captureMethod.Construct(component);
                 Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                     [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], component));
                 var descriptor = Metadata(component, model.Compilation,

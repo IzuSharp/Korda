@@ -115,6 +115,74 @@ internal static class CompiledRows
     internal static ScalarList FieldBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
         Sql.AsMultiset(alias: Sql.Value(number()).As("bag_name"), query: Sql.Select(Sql.Value(number()))).As("Items"))).Single(open());
 
+    internal static ScalarList IdentifierBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
+        Sql.AsMultiset(alias: Sql.Name("bag name").QuotedName(), query: Sql.Select(Sql.Value(number()))).As("Items"))).Single(open());
+
+    internal static int CountPage32(Func<string,int> read, Func<OrmSession> open) =>
+        QueryOperations.Offset(query: QueryOperations.Limit(count: read("limit"), query: Sql.Select(Sql.Value(read("item")))),
+            count: read("offset")).FirstOrDefault(open());
+
+    internal static int CountPage64(Func<string,long> read, Func<OrmSession> open) =>
+        FetchOperations.Limit(count: read("limit"), query: FetchOperations.Offset(Sql.Select(Sql.One()), read("offset"))).FirstOrDefault(open());
+
+    internal static bool QueryPagePolicy(OrmSession session) => Sql.Select(Sql.Literal(
+        Sql.Select(Sql.Literal(1)).OrderBy(1).LimitLiteral(2).WithTies().GetLimitWithTies())).Single(session);
+
+    internal static string SortSpelling(OrmSession session) => Sql.Select(Sql.Literal(
+        Sql.Literal(3).Order(SortDirection.Descending).Term.GetSortOrder().ToKeyword().Text, SqlTypes.Text)).Single(session);
+
+    internal static int TableEqual(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var first = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+        var second = Sql.TableRow(table, Sql.Select(table.Column("check_id", SqlTypes.Int32)).Projection);
+        return first.Query().Where(first.Eq(second)).Single(session);
+    }
+
+    internal static int TableUnequal(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var first = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+        var second = Sql.TableRow(table, Sql.Select(table.Column("check_id", SqlTypes.Int32)).Projection);
+        return Sql.Select(first.AsField().Field.GetRow().Field(0, SqlTypes.Int32))
+            .From(second.AsField().Table).Where(first.Ne(second)).Single(session);
+    }
+
+    internal static ScalarList TableBag(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+        return Sql.Select(Sql.Project<ScalarList>(Sql.Multiset(row).As("Items"))).Single(session);
+    }
+
+    internal static AggregatedSample TableMemberBag(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32), table.Column("label", SqlTypes.Text)).Projection);
+        return Sql.Select(Sql.Project<AggregatedSample>(row.AsMultiset().As("Items"))).Single(session);
+    }
+
+    internal static ScalarList TableStringBag(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+        return Sql.Select(Sql.Project<ScalarList>(row.AsMultiset("source").As("Items"))).Single(session);
+    }
+
+    internal static AggregatedSample TableIdentifierBag(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32), table.Column("label", SqlTypes.Text)).Projection);
+        return Sql.Select(Sql.Project<AggregatedSample>(row.AsMultiset(Sql.Name("source name")).As("Items"))).Single(session);
+    }
+
+    internal static ScalarList TableFieldBag(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+        return Sql.Select(Sql.Project<ScalarList>(row.AsMultiset(Sql.Literal(1).As("source_field")).As("Items"))).Single(session);
+    }
+
     internal static ScalarList RecoveredBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
         Sql.Multiset(Sql.Multiset(Sql.Select(Sql.One()).Where(Sql.Value(number()).Eq(19)))
             .GetMultisetSource().AsQuery(Sql.Project<int>(Sql.One()))).As("Items"))).Single(open());
@@ -176,6 +244,19 @@ internal static class CompiledRows
     internal static int PhysicalRecord(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(right: read("record"), op: ComparisonKind.Eq,
             left: Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) }))).FirstOrDefault(session());
+
+    internal static int TableRecordValue(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> open)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var row = Sql.TableRow(table, Sql.Select(table.Column("label", SqlTypes.Text)).Projection);
+        return Sql.Select(Sql.One()).Where(row.Record(read("record")).Row.ValuesRow.Eq(Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) })))
+            .FirstOrDefault(open());
+    }
+
+    internal static int PhysicalValueRow(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.Record(values: read("record"),
+            columns: Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) })).ValuesRow
+            .Eq(Sql.Row(new IField[] { Sql.Literal("row", SqlTypes.Text) }))).FirstOrDefault(session());
 
     internal static int PhysicalBounds(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) })

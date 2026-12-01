@@ -19,7 +19,9 @@ internal sealed partial class ScalarFieldCompiler
                     return source.SetLimitPercent(expression.ConstantValue is not false);
                 if (expression.Binding.OperationId == "query.fetch-ties")
                     return source.SetLimitWithTies(expression.ConstantValue is not false);
-                var count = expression.Operands.Length == 1 ? null : Field(expression.Operands[1]);
+                var count = expression.RawOperands is [var capture]
+                    ? RawRowField(captures[capture.CaptureOrdinal].ValueType.SpecialType, capture.CaptureOrdinal, captures[capture.CaptureOrdinal].Descriptor)
+                    : expression.Operands.Length == 1 ? null : Field(expression.Operands[1]);
                 return expression.Binding.OperationId == "query.limit" ? source.WithLimit(count) : source.WithOffset(count);
             }
             if (QueryOrderProof.Set(expression.Binding.OperationId))

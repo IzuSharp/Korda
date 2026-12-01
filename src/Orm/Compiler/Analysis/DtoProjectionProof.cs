@@ -55,7 +55,16 @@ internal static class DtoProjectionProof
                     ? itemType : carrier;
                 if (nested.Kind is not ("Collection" or "RequiredRow") || nested.ElementIdentity != PortableTypeIdentity.FromSymbol(element))
                     return null;
-                if (NestedQueryProof.Collection(field.TargetMethod))
+                if (NameInspectionLiteral.TableCollection(field.TargetMethod))
+                {
+                    if (!collection || elements.Length != 1 || mapping.Members.Length != 1 ||
+                        NameInspectionLiteral.ReadTableBag(field, matcher, out reason) is not { } bag) return null;
+                    if (select.Descendants().OfType<IParameterReferenceOperation>().Any() ||
+                        select.Descendants().OfType<ILocalReferenceOperation>().Any(read => read.Syntax.Span != bag.Source.Syntax.Span ||
+                            !SymbolEqualityComparer.Default.Equals(read.Local, bag.Source.Local)))
+                    { reason = "ORMPC004"; return null; }
+                }
+                else if (NestedQueryProof.Collection(field.TargetMethod))
                 {
                     if (!NestedQueryProof.Source(field, nested, matcher, out reason)) return null;
                 }

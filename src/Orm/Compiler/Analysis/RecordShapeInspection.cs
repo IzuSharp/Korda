@@ -43,7 +43,16 @@ internal static partial class NameInspectionLiteral
         if (property.Property.Name == nameof(SqlType<int>.Descriptor) && property.Property.ContainingAssembly.Name == "Korda.Orm.Contracts" &&
             Declaration(owner, matcher, bindings) is SqlTypeDescriptor derived) return derived;
         if (property.Property is { Name: "Text", ContainingType.Name: nameof(SqlKeyword) } &&
-            Declaration(owner, matcher, bindings) is SqlKeyword keyword) return keyword.Text;
+            Declaration(owner, matcher, bindings) is SqlKeyword keyword)
+        {
+            if (owner is IInvocationOperation sort && matcher.Match(sort.TargetMethod).Binding?.OperationId == "order.key.to-keyword")
+            {
+                if (property.Property.GetMethod is not { } getter || matcher.Match(getter).Binding is not { OperationId: "model.a04.keyword.text" } text)
+                    throw new UnprovenOperand();
+                bindings.Add(text);
+            }
+            return keyword.Text;
+        }
         if (property.Property.Name == nameof(Array.Length) && owner.Type is IArrayTypeSymbol &&
             Declaration(owner, matcher, bindings) is Array items) return items.Length;
         if (property.Property.Name is nameof(RowExpressionN.Degree) or nameof(RowExpressionN.Types) &&

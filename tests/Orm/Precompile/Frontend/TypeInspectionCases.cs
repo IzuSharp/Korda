@@ -19,6 +19,25 @@ internal static class TypeInspectionCases
             var rendered = SqlRenderer.Render(Sql.Select(field), profile);
             return (rendered.Sql, rendered.Id.ToString(), rendered.Parameters.Select(p => p.Type).ToArray());
         }));
+        Add(Sql.Literal(Sql.Select(Sql.Literal(1)).GetLimit() is null));
+        Add(Sql.Literal(Sql.Select(Sql.Literal(1)).WithOffset(Sql.Literal(2L)).GetOffset() is not null));
+        Add(Sql.Literal(Sql.Select(Sql.Literal(1)).LimitLiteral(10).Percent().GetLimitPercent()));
+        Add(Sql.Literal(Sql.Select(Sql.Literal(1)).OrderBy(1).LimitLiteral(3).WithTies().GetLimitWithTies()));
+        Add(Sql.Literal(Sql.Select(Sql.Literal(1)).OrderBy(Sql.Literal(1).Asc()).GetOrderBy().Length));
+        Add(Sql.Literal((int)Sql.Select(Sql.Literal(1)).OrderBy(Sql.Literal(1).Desc()).GetOrderBy()[0].Direction));
+        Add(Sql.Literal((int)Sql.Select(Sql.Literal(1)).OrderBy(Sql.Literal(1).NullsFirst()).GetOrderBy()[0].Nulls));
+        Add(Sql.Literal(Sql.Select(Sql.Literal(1)).OrderBy(Sql.Literal(1).Asc()).GetOrderBy()[0].Field is not null));
+        Add(Sql.Literal((int)Sql.Select(Sql.Literal("x")).OrderBy(Sql.Literal("y").Desc()).GetOrderBy()[0]
+            .AsSort(SqlTypes.Text).GetSortOrder()));
+        Add(Sql.Literal(SortDirection.Descending.ToSql(), SqlTypes.Text));
+        Add(Sql.Literal(SortDirection.Default.ToKeyword().Text, SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal(3).As("ordered").Asc(NullOrder.Last).GetName(), SqlTypes.Text));
+        Add(Sql.Literal((int)Sql.Literal(3).Desc().WithSortOrder(SortDirection.Ascending).GetSortOrder()));
+        Add(Sql.Literal((int)Sql.Literal(3).Asc().NullsLast().GetNullOrdering()));
+        Add(Sql.Literal(Sql.Literal(3).Desc().WithField(Sql.Literal(4).As("changed")).GetName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal(3).Order(SortDirection.Descending).Term.GetSortOrder().ToKeyword().Text, SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal(3).As("typed").Order(SortDirection.Ascending).Field.GetName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.RecordType(Sql.Literal(2).Asc().GetField()).Fields.Length));
         Add(Sql.Literal(SqlTypes.Int32.HasFixedLength()));
         Add(Sql.Literal(SqlTypes.Int32.IsNString()));
         Add(Sql.Literal(SqlTypes.Int32.IsLob()));
@@ -195,6 +214,12 @@ internal static class TypeInspectionCases
             object ApplicationRender(OrmSession s, System.Func<Query<int>,string> render) => Sql.Select(Sql.Literal(SqlTableOptions.View(Sql.Select(Sql.Literal(4)), render).Source!, SqlTypes.Text)).First(s);
             object InvalidCommit(OrmSession s) => Sql.Select(Sql.Literal(SqlTableOptions.GlobalTemporaryTable((SqlTableCommitAction)9999).OnCommit.HasValue)).First(s);
             object DynamicFacet(OrmSession s, int size) => Sql.Select(Sql.Literal(SqlTypes.Text.Length(size).Length())).First(s);
+            object InvalidSort(OrmSession s) => Sql.Select(Sql.Literal(Sql.Literal(1).Asc().GetName(), SqlTypes.Text)).First(s);
+            object DynamicSort(OrmSession s, SortDirection direction) => Sql.Select(Sql.Literal(direction.ToKeyword().Text, SqlTypes.Text)).First(s);
+            object InvalidSortDirection(OrmSession s) => Sql.Select(Sql.Literal(((SortDirection)99).ToSql(), SqlTypes.Text)).First(s);
+            object BadOrderWitness(OrmSession s) => Sql.Select(Sql.Literal((int)Sql.Select(Sql.Literal(1)).OrderBy(Sql.Literal(1).Asc())
+                .GetOrderBy()[0].AsSort(SqlTypes.Text).GetNullOrdering())).First(s);
+            object UnknownOrderQuery(OrmSession s, Query<int> input) => Sql.Select(Sql.Literal(input.GetOffset() is null)).First(s);
             """;
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
             string.Join("\n", methods) + negatives + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -205,7 +230,7 @@ internal static class TypeInspectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 13 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004"]))
+        if (sites.Length != cases.Count + 18 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004"]))
             throw new InvalidOperationException("Unexpected type inspection diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         foreach (var (site, test) in sites.Zip(cases))
         {

@@ -48,6 +48,7 @@ internal static partial class NameInspectionLiteral
                 ImmutableArray<SqlTableMetadata> tables => ItemOrLength(tables),
                 ImmutableArray<SqlConstraintMetadata> keys => ItemOrLength(keys),
                 ImmutableArray<SqlFieldOperand> operands => ItemOrLength(operands),
+                ImmutableArray<SqlSortOperand> keys => ItemOrLength(keys),
                 ImmutableArray<ISqlSequenceDeclaration> sequences => ItemOrLength(sequences),
                 ImmutableArray<SqlConstraint> constraints => ItemOrLength(constraints),
                 ImmutableArray<SqlKeyColumn> keyColumns => ItemOrLength(keyColumns),
@@ -60,6 +61,8 @@ internal static partial class NameInspectionLiteral
             };
         }
         if (method is null || matcher.Match(method).Binding is not { } binding) return null;
+        if (binding.ResultRuleId == "metadata.query-order") return QueryOrderMetadata(operand, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.sort-inspection") return OrderMetadata(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.star")
             return Star(operand, matcher, bindings, binding);
         if (binding.ResultRuleId == "metadata.identifier-array" && call is not null)

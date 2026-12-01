@@ -193,7 +193,8 @@ internal static class FluentFrontend
                 Lower(rejected => SchemaReturningCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
                     returning, matcher, profiles, rejected, token), select);
         }
-        if (projection!.OperationId == "select.from")
+        bool scopedRow = NameInspectionLiteral.IsScopedRowQuery(select);
+        if (projection!.OperationId == "select.from" && !scopedRow)
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
@@ -211,7 +212,7 @@ internal static class FluentFrontend
             if (dto is null) return Reject(site, select, reason, "The DTO requires exact mapped field types and constant aliases.");
             expressionRoot = dto.ExpressionRoot;
         }
-        else if (ScalarExpressionPlan.IsQueryLayer(projection.OperationId) || projection.OperationId == "select.where" || projection.OperationId == "select.distinct-projection" && select.Arguments.Length == 1) expressionRoot = select;
+        else if (scopedRow || ScalarExpressionPlan.IsQueryLayer(projection.OperationId) || projection.OperationId == "select.where" || projection.OperationId == "select.distinct-projection" && select.Arguments.Length == 1) expressionRoot = select;
         else if (projection.OperationId == "select.projection" && select.Arguments is [{ Value: var field }] && field is IInvocationOperation or IConditionalOperation)
             expressionRoot = field;
         else return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");

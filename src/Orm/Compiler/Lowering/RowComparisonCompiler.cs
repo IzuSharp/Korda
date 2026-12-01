@@ -99,6 +99,8 @@ internal static class FixedRowComparison
             return subquery == "Query" ? binding.OperationId is "row.membership" or "row.subquery-compare" : binding.OperationId == "row.quantified";
         return binding.OperationId switch
         {
+            "row.record" => method.Name == nameof(ExtendedRowOperations.Record) &&
+                method.Parameters is [var columns, var values] && IsVariableRow(columns.Type) && IsDynamicRecord(values.Type),
             "row.components" => FieldAccessor(method) || DegreeAccessor(method),
             "row.null-test" => method.Parameters.Length == 1 && method.Name is "IsNull" or "IsNotNull",
             "row.membership" => method.Name is "In" or "NotIn" && (method.Parameters.Length == 1 ||
@@ -400,21 +402,23 @@ internal sealed partial class ScalarFieldCompiler
     {
         if (OperandRead(expression.Invocation.TargetMethod)) return ReadOperandField<T>(expression);
         var receiver = expression.Operands.Single();
-        var fields = RowFields(receiver.Binding.OperationId == "row.record" ? receiver.Operands.Single() : receiver);
+        var fields = RowFields(receiver);
         // Construct every component before selecting one, just as the public row constructor does.
         _ = RowSemantics.Row(fields);
         int index = FixedRowComparison.ComponentOrdinal(expression.Invocation.TargetMethod)
             ?? throw new InvalidOperationException("A typed row accessor must return its declared component.");
-        if (receiver.RecordRowProperty?.OperationId == "model.n01.record.read-valuesrow")
-        {
-            var capture = receiver.RawOperands[index];
-            return RawRowField<T>(capture.CaptureOrdinal, fields[index].TypeDescriptor);
-        }
         return (Field<T>)fields[index];
     }
 
     private IField[] RowFields(ScalarExpressionPlan expression)
     {
+        if (expression.Binding.OperationId == "row.record")
+        {
+            var schema = expression.ConstantValue is RetainedRecordSource retained ? retained.Columns.ToArray() : RowFields(expression.Operands.Single());
+            if (expression.RecordRowProperty?.OperationId != "model.n01.record.read-valuesrow") return schema;
+            return [.. expression.RawOperands.Select((cell, index) => QueryProjection.Payload(schema[index])
+                .WithExpression(Captured(cell.CaptureOrdinal, schema[index].TypeDescriptor), ParameterValues.Empty))];
+        }
         if (expression.Binding.OperationId != "row.constructor")
             throw new InvalidOperationException("A fixed row requires a proved constructor.");
         if (expression.Operands is [var fields] && FixedRowComparison.FieldAccessor(fields.Invocation.TargetMethod))

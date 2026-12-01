@@ -29,14 +29,20 @@ internal sealed partial class ScalarFieldCompiler
                 bool row = source.Binding.OperationId is "nested.row" or "row.static-mapping";
                 descriptor = SqlTypeDescriptor.FromMetadata(new(row ? "nested.row" : "nested.collection"), ClrIdentityBuilder.FromSymbol(carrier, compilation),
                     SqlNullability.NonNull, new());
-                if (NestedQueryProof.Collection(source.Invocation.TargetMethod))
+                if (source.ConstantValue is RetainedTableBag tableBag)
+                {
+                    field = SqlSemanticBuilder.NestedCollection(tableBag.Query.Node, member.Member.Nested.ElementIdentity, null, ordered: false);
+                    if (tableBag.Alias is { } retainedAlias) field = SqlSemanticBuilder.Alias(field, retainedAlias);
+                }
+                else if (NestedQueryProof.Collection(source.Invocation.TargetMethod))
                 {
                     var query = Subquery(source.Operands[0]);
                     try
                     {
                         field = SqlSemanticBuilder.NestedCollection(query.Node, member.Member.Nested.ElementIdentity, null,
                             ordered: source.Binding.OperationId == "nested.collect");
-                        string? innerAlias = source.Operands.Length == 2 ? Sql.ColumnName(Field(source.Operands[1])) : source.ConstantValue as string;
+                        string? innerAlias = source.Operands.Length == 2 ? Sql.ColumnName(Field(source.Operands[1])) :
+                            source.ConstantValue is MultisetAlias declared ? declared.Segment : source.ConstantValue as string;
                         if (innerAlias is not null) field = SqlSemanticBuilder.Alias(field, innerAlias);
                     }
                     catch (KordaOrmException failure) { throw new ScalarValidationException(source.Invocation, failure); }

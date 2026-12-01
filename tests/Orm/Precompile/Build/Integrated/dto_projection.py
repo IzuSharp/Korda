@@ -35,8 +35,11 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    table_rows = [s for s in sites if {"select.from", "row.compare"} <= set(s["bindingIds"])]
+    assert len(table_rows) == 2 and sum("model.n01.tableasfield.read-table" in s["bindingIds"] for s in table_rows) == 1
+    sites = [s for s in sites if s not in table_rows]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
-    assert len(rows) == 19 and all("row.constructor" in s["bindingIds"] for s in rows)
+    assert len(rows) == 21 and all("row.constructor" in s["bindingIds"] for s in rows)
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
     assert len(ranges) == 10 and len(nulls) == 3
@@ -63,7 +66,13 @@ def verify_published(app, env):
     overlaps = [s for s in sites if "row.overlaps" in s["bindingIds"]]
     assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
     nested = [s for s in sites if s not in operands and any(op in s["bindingIds"] for op in ("nested.collect", "nested.multiset", "nested.row", "row.static-mapping", "nested.multiset-agg", "nested.multiset-agg-distinct"))]
-    assert len(nested) == 15 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
+    assert len(nested) == 21 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
+    raw_pages = [s for s in sites if {"query.limit", "query.offset"} <= set(s["bindingIds"]) and "set.unionall" not in s["bindingIds"]]
+    assert len(raw_pages) == 2
+    page_metadata = [s for s in sites if "query.fetch-ties.get-limit-with-ties" in s["bindingIds"]]
+    assert len(page_metadata) == 1 and {"query.order", "query.limit", "query.fetch-ties"} <= set(page_metadata[0]["bindingIds"])
+    sort_metadata = [s for s in sites if "order.directed.term" in s["bindingIds"]]
+    assert len(sort_metadata) == 1 and {"order.key.get-sort-order", "order.key.to-keyword", "model.a04.keyword.text"} <= set(sort_metadata[0]["bindingIds"])
     direct_sets = [s for s in sites if "set.unionall" in s["bindingIds"] and s not in nested]
     assert len(direct_sets) == 1 and "query.order" in direct_sets[0]["bindingIds"]
     integers, = [site for site in sites if site["source"]["logicalPath"] == "MixedIntegerProjection.cs"]
@@ -71,7 +80,7 @@ def verify_published(app, env):
     assert integer_replay.count("Korda.Orm.FieldOperations.As") == 15
     assert integer_replay.count("Korda.Orm.Compilation.CompiledSqlValues.FromCaptured") == 5
     assert integer_replay.count("Korda.Orm.Sql.Literal") == 10 and integer_replay[-2:] == ["Korda.Orm.Sql.Project", "Korda.Orm.Sql.Select"]
-    sites = [s for s in sites if s is not integers and s not in direct_sets + nested + overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
+    sites = [s for s in sites if s is not integers and s not in raw_pages + page_metadata + sort_metadata + direct_sets + nested + overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
     assert len(sites) == 8 and len({s["replay"]["resultMappingId"] for s in sites}) == 8
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])
