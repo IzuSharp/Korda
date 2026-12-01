@@ -12,7 +12,7 @@ internal static class MySqlJsonValueWriter
         // A JSON null or SQL NULL can return SQL NULL even with ERROR on both exceptional outcomes.
         var type = node.Returning;
         bool single = type == SqlTypes.NullableFloat32.Descriptor;
-        var narrow = NarrowInteger(type);
+        var narrow = JsonNumberTarget.NarrowInteger(type);
         string result = narrow?.Store ?? (type == SqlTypes.NullableInt64.Descriptor ? "SIGNED" :
             type == SqlTypes.NullableUInt64.Descriptor ? "UNSIGNED" :
             single || type == SqlTypes.NullableFloat64.Descriptor ? "DOUBLE" :
@@ -72,26 +72,9 @@ internal static class MySqlJsonValueWriter
         if (single || narrow.HasValue) writer.Write(" AS v LIMIT 1) AS j)");
     }
 
-    // The native SIGNED/UNSIGNED targets cover 64 bits. Keep their conversion rules
-    // while applying the requested CLR width before the caller's ON ERROR boundary.
-    private static (string Store, string Minimum, string Maximum)? NarrowInteger(SqlTypeDescriptor? type) =>
-        type?.Id.Value switch
-        {
-            "int8" when type == SqlTypes.NullableInt8.Descriptor => ("SIGNED", "-128", "127"),
-            "uint8" when type == SqlTypes.NullableUInt8.Descriptor => ("UNSIGNED", "0", "255"),
-            "int16" when type == SqlTypes.NullableInt16.Descriptor => ("SIGNED", "-32768", "32767"),
-            "uint16" when type == SqlTypes.NullableUInt16.Descriptor => ("UNSIGNED", "0", "65535"),
-            "int32" when type == SqlTypes.NullableInt32.Descriptor => ("SIGNED", "-2147483648", "2147483647"),
-            "uint32" when type == SqlTypes.NullableUInt32.Descriptor => ("UNSIGNED", "0", "4294967295"),
-            _ => null
-        };
-
-    private static string IntegerDefault(DocumentOutcome outcome, string store) => (store, outcome.DefaultValue) switch
-    {
-        ("SIGNED", LiteralNode { Value: TypedLiteral.IntegerValue integer }) => integer.Value.ToString(CultureInfo.InvariantCulture),
-        ("UNSIGNED", LiteralNode { Value: TypedLiteral.UnsignedValue integer }) => integer.Value.ToString(CultureInfo.InvariantCulture),
-        _ => throw Unsupported("document.mysql.json-value.default", "The integer outcome requires a fixed literal of its declared type.")
-    };
+    private static string IntegerDefault(DocumentOutcome outcome, string store) =>
+        JsonNumberTarget.FixedValue(outcome, store) ??
+        throw Unsupported("document.mysql.json-value.default", "The integer outcome requires a fixed literal of its declared type.");
 
     private static string Outcome(DocumentOutcome outcome, string result, SqlTypeDescriptor type) => outcome.Policy switch
     {

@@ -5,7 +5,7 @@ using Korda.Orm.Execution;
 
 internal static class JsonIntegerTests
 {
-    internal static async Task Run(OrmSession session)
+    internal static async Task Run(OrmSession session, DatabaseFamily family)
     {
         await Check(SqlTypes.NullableInt8, sbyte.MinValue, sbyte.MaxValue);
         await Check(SqlTypes.NullableUInt8, byte.MinValue, byte.MaxValue);
@@ -13,6 +13,8 @@ internal static class JsonIntegerTests
         await Check(SqlTypes.NullableUInt16, ushort.MinValue, ushort.MaxValue);
         await Check(SqlTypes.NullableInt32, int.MinValue, int.MaxValue);
         await Check(SqlTypes.NullableUInt32, uint.MinValue, uint.MaxValue);
+        await Check(SqlTypes.NullableInt64, long.MinValue, long.MaxValue);
+        await Check(SqlTypes.NullableUInt64, ulong.MinValue, ulong.MaxValue);
 
         async Task Check<T>(SqlType<T?> type, T minimum, T maximum) where T : struct, IBinaryInteger<T>
         {
@@ -30,6 +32,16 @@ internal static class JsonIntegerTests
             var choice = Value(overflow).DefaultOnError(Sql.Literal<T?>(T.One, type));
             if (await Sql.Select(choice).SingleAsync(session) != T.One || await Sql.Select(Value(overflow)).SingleAsync(session) is not null)
                 throw new Exception("Unchecked JSON_VALUE overflow for " + type.Descriptor.Id);
+            if (family == DatabaseFamily.MariaDb)
+            {
+                var missing = Sql.JsonValue(Sql.Value(JsonText.Parse("{}")), path).Returning(type);
+                var onEmpty = Sql.Value<T?>(minimum, type);
+                var onError = Sql.Value<T?>(maximum, type);
+                if (await Sql.Select(missing.DefaultOnEmpty(onEmpty).DefaultOnError(onError)).SingleAsync(session) != minimum ||
+                    await Sql.Select(Value(overflow).DefaultOnEmpty(onEmpty).DefaultOnError(onError)).SingleAsync(session) != maximum ||
+                    await Sql.Select(Value(overflow).DefaultOnError(Sql.Value<T?>(null, type))).SingleAsync(session) is not null)
+                    throw new Exception("MariaDB integer JSON fallback lost its bound value or width " + type.Descriptor.Id);
+            }
         }
     }
 }
