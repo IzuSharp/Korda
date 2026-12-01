@@ -8,11 +8,20 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal sealed partial class ScalarExpressionPlanner
 {
+    private static bool ClosedItemType(ITypeSymbol type) => type switch
+    {
+        IArrayTypeSymbol array => ClosedItemType(array.ElementType),
+        INamedTypeSymbol named => !named.IsAnonymousType && !named.IsRefLikeType && named.TypeArguments.All(ClosedItemType) &&
+            (named.ContainingType is null || ClosedItemType(named.ContainingType)),
+        _ => false
+    };
+
     private ScalarExpressionPlan? Collector(IInvocationOperation call, MethodBinding binding, int? parentGroup)
     {
         var method = call.TargetMethod;
         if (method.ContainingType.Name != nameof(SqlRows) || method.Name is not ("ToRowArray" or "ToRowList") ||
-            method.Arity < 2 || method.Parameters.Length != method.Arity || method.TypeArguments[0].IsAnonymousType)
+            method.Arity < 2 || method.Parameters.Length != method.Arity ||
+            !ClosedItemType(method.TypeArguments[0]) || !model.Compilation.IsSymbolAccessibleWithin(method.TypeArguments[0], model.Compilation.Assembly))
             return Reject(call, "ORMPC004", "The collector needs a fixed tuple of typed field selectors.");
         var source = call.Arguments.Single(argument => argument.Parameter!.Ordinal == 0);
         if (FixedRowComparison.SequenceElements(source.Value) is not { } elements)

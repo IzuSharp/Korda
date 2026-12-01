@@ -72,9 +72,10 @@ internal static class VariableRowCases
             string selectors = string.Join(", ", Enumerable.Range(0, degree).Select(i => $"entry => Sql.Value(entry + values[{i}])"));
             string items = string.Join(", ", Enumerable.Range(0, degree).Select(i => $"Sql.Value(values[{i}])"));
             string row = $"Sql.Row({items})";
-            RowSubqueryCases.VerifyCases(basis, profiles, $"RowCollector{degree}", Math.Max(2, degree),
-                [$"{row}.In(SqlRows.ToRowArray({source}, {selectors}))",
-                 $"{row}.NotIn(SqlRows.ToRowList({source}, {selectors}))"]);
+            var collectors = new List<string> { $"{row}.In(SqlRows.ToRowArray({source}, {selectors}))",
+                $"{row}.NotIn(SqlRows.ToRowList({source}, {selectors}))" };
+            if (degree == 1) collectors.Add($"{row}.NotIn(SqlRows.ToRowArray(new int[] {{ }}, {selectors}))");
+            RowSubqueryCases.VerifyCases(basis, profiles, $"RowCollector{degree}", Math.Max(2, degree), collectors);
         }
         const string record = "Input(values)";
         var recordCases = new List<string>();
