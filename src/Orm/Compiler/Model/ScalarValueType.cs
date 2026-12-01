@@ -32,6 +32,11 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         new(SpecialType.System_Decimal, "decimal", nameof(SqlTypes.Decimal), SqlTypes.Decimal.Descriptor)
     ];
 
+    internal string SourceKeyword(ITypeSymbol type) =>
+        Carrier == SpecialType.System_String && type.NullableAnnotation == NullableAnnotation.Annotated ? "string?" : Keyword;
+
+    internal static string CaptureKeyword(CaptureSlot slot) => Of(slot.Descriptor).SourceKeyword(slot.ValueType);
+
     internal static bool UsesInferredText(MethodBinding binding, IMethodSymbol method) =>
         binding.OperationId is "atom.a02.value" or "atom.a02.literal" &&
         method is { Parameters.Length: 1, TypeArguments: [{ SpecialType: SpecialType.System_String }] };

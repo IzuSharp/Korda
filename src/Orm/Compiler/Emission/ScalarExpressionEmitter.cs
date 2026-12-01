@@ -271,7 +271,7 @@ internal sealed class ScalarExpressionEmitter
             }
             else if (ScalarValueType.Find(parameter.Type) is { } scalar)
             {
-                parameters.Add(ParameterType(parameter.Type, scalar) + " " + name);
+                parameters.Add(scalar.SourceKeyword(parameter.Type) + " " + name);
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
                 if (capture is int ordinal)
                 {
@@ -286,7 +286,7 @@ internal sealed class ScalarExpressionEmitter
                         throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
                     string descriptor = node.ConstantValue is ScalarConversion { RawMember: { } sourceMember } ? Orm + "SqlTypes." + sourceMember :
                         method.Parameters.Any(p => p.Name == "type") ? "@type" :
-                        inferredText ? Orm + "Sql.GetDataType<" + ParameterType(parameter.Type, scalar) + ">()" : Orm + "SqlTypes." + scalar.Member;
+                        inferredText ? Orm + "Sql.GetDataType<" + scalar.SourceKeyword(parameter.Type) + ">()" : Orm + "SqlTypes." + scalar.Member;
                     sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
@@ -445,13 +445,10 @@ internal sealed class ScalarExpressionEmitter
         return new(type, ordinals, replay);
     }
 
-    private static string ParameterType(ITypeSymbol type, ScalarValueType scalar) =>
-        type.SpecialType == SpecialType.System_String && type.NullableAnnotation == NullableAnnotation.Annotated ? "string?" : scalar.Keyword;
-
     private void AppendGroup(string type, string function, ImmutableArray<int> ordinals,
         IEnumerable<string> parameters, IEnumerable<string> values)
     {
-        string Token(int i) => Orm + "CapturedParameter<" + ParameterType(site.Captures[i].ValueType, ScalarValueType.Of(site.Captures[i].Descriptor)) + ">";
+        string Token(int i) => Orm + "CapturedParameter<" + ScalarValueType.CaptureKeyword(site.Captures[i]) + ">";
         string fields = string.Join(" ", ordinals.Select(i => $"internal readonly {Token(i)} C{i} = c{i};"));
         string constructor = ordinals.IsEmpty ? "" : "(" + string.Join(", ", ordinals.Select(i => $"{Token(i)} c{i}")) + ")";
         helpers.AppendLine($"    internal readonly struct {type}{constructor} {{ {fields} }}");
