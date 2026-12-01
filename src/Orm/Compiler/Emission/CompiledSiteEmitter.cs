@@ -113,7 +113,7 @@ internal static class CompiledSiteEmitter
             missReason = "The query is not a direct terminal operand.";
             return false;
         }
-        string resultType = command is null ? ScalarValueType.Find(terminal!.RowType.SpecialType)!.Keyword : "int";
+        string resultType = command is null ? ScalarValueType.Find(terminal!.RowType)!.Keyword : "int";
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (command is not null)

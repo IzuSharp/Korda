@@ -39,7 +39,7 @@ internal static class SchemaReturningCompiler
         var command = proof.Command;
         var table = SchemaTableCompiler.Declare(command.Relation, proof.Column, out var column);
         if (table == null || column is not IFieldPayload { Node: ColumnNode node } ||
-            ScalarValueType.Find(result.RowType.SpecialType)?.Descriptor.ClrIdentity != node.Type.ClrIdentity) return null;
+            ScalarValueType.Find(result.RowType)?.Descriptor.ClrIdentity != node.Type.ClrIdentity) return null;
         DmlNode mutation = command.PredicateRecipe switch
         {
             null => SqlSemanticBuilder.InsertDefaults(SqlSemanticBuilder.Insert(table.Node, [], null, null, null, [])),
