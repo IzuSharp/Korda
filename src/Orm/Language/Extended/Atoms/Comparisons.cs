@@ -159,7 +159,7 @@ public static partial class ExtendedRowOperations
             ParameterValues.MergeCaptured(left.Captured, right.Array.Captured));
     }
 
-    private static Condition RowRange(RowValueNode value, ParameterValues captures, RowValueNode lower, ParameterValues first,
+    internal static Condition RowRange(RowValueNode value, ParameterValues captures, RowValueNode lower, ParameterValues first,
         RowValueNode upper, ParameterValues last, bool symmetric, bool negated)
     {
         SqlSemanticBuilder.CheckedRowComparison(ComparisonKind.Le, value, lower);

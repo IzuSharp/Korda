@@ -32,7 +32,7 @@ internal sealed class ScalarExpressionEmitter
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
         "atom.a04.and" or "atom.a04.or" or "atom.a04.not") ||
-        IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
+        FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
 
     internal static ScalarExpressionEmitter Build(ScalarExpressionPlan root, CompiledSitePlan site,
         VariantPlan variant, CaptureReplayPlan replay, string owner)
@@ -145,7 +145,8 @@ internal sealed class ScalarExpressionEmitter
         int number = nextGroup++;
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
-        if (method.IsExtensionMethod && syntax.ArgumentList.Arguments.Count + 1 == method.Parameters.Length &&
+        bool instanceRangeEnd = FixedRowComparison.IsInstanceRangeEnd(method);
+        if ((instanceRangeEnd || method.IsExtensionMethod && syntax.ArgumentList.Arguments.Count + 1 == method.Parameters.Length) &&
             syntax.Expression is MemberAccessExpressionSyntax access)
         {
             edits.Add(new(new TextSpan(access.Expression.SpanStart, 0), owner + "." + function + "("));
@@ -159,6 +160,14 @@ internal sealed class ScalarExpressionEmitter
         var parameters = new List<string>();
         var replayOperands = new List<string>();
         int child = 0;
+        void AddChild(string name)
+        {
+            var nested = children[child++];
+            parameters.Add(nested.Type + " " + name);
+            foreach (int slot in nested.Ordinals) sources.Add(slot, name + ".C" + slot);
+            replayOperands.Add(nested.Replay);
+        }
+        if (instanceRangeEnd) AddChild("@step");
         for (int i = 0; i < method.Parameters.Length; i++)
         {
             var parameter = method.Parameters[i];
@@ -173,7 +182,8 @@ internal sealed class ScalarExpressionEmitter
                         throw RewriteVerifier.Invalid("The expression references an unavailable capture.");
                     var slot = site.Captures[ordinal];
                     bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method) ||
-                        ScalarComparisonRecipe.Matches(node.Binding.OperationId) && scalar.Carrier == SpecialType.System_String &&
+                        (node.Binding.OperationId is "row.compare" or "row.range" || ScalarComparisonRecipe.Matches(node.Binding.OperationId)) &&
+                        scalar.Carrier == SpecialType.System_String &&
                         slot.Descriptor == SqlTypes.NullableText.Descriptor;
                     var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
                     if (slot.CaptureGuard is not null ||
@@ -188,13 +198,43 @@ internal sealed class ScalarExpressionEmitter
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
             }
-            else if (child < children.Length)
+            else if (parameter.Type is INamedTypeSymbol record && FixedRowComparison.IsRecord(record))
             {
-                var nested = children[child++];
-                parameters.Add(nested.Type + " " + name);
-                foreach (int slot in nested.Ordinals) sources.Add(slot, name + ".C" + slot);
-                replayOperands.Add(nested.Replay);
+                var captures = node.RawOperands.Where(r => r.ParameterOrdinal == i).ToArray();
+                if (captures.Length != record.Arity)
+                    throw RewriteVerifier.Invalid("The fixed row record has incomplete capture slots.");
+                parameters.Add(record.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " " + name);
+                var replayFields = new List<string>();
+                for (int component = 0; component < captures.Length; component++)
+                {
+                    int ordinal = captures[component].CaptureOrdinal;
+                    var scalarType = ScalarValueType.Find(record.TypeArguments[component]);
+                    if ((uint)ordinal >= (uint)site.Captures.Length || scalarType is null)
+                        throw RewriteVerifier.Invalid("The fixed row record has an unknown component.");
+                    var slot = site.Captures[ordinal];
+                    bool inferredText = scalarType.Carrier == SpecialType.System_String && slot.Descriptor == SqlTypes.NullableText.Descriptor;
+                    if (slot.Ordinal != ordinal || slot.ParameterOrdinal != i || slot.CaptureGuard is not null ||
+                        slot.Operation.SourceSpan != syntax.Span || ScalarValueType.Find(slot.ValueType) != scalarType ||
+                        (!inferredText && slot.Descriptor != scalarType.Descriptor) ||
+                        !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span &&
+                            g.Result.Slots.Any(s => s.CaptureOrdinal == ordinal && s.ResultOrdinal == slot.ResultOrdinal)))
+                        throw RewriteVerifier.Invalid("The fixed row record does not own its typed capture.");
+                    string descriptor = inferredText ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalarType.Member;
+                    sources.Add(ordinal, $"{Orm}ParameterCapture.Capture({descriptor}, {name}.Value{component + 1})");
+                    replayFields.Add($"global::{Frozen}(in field.C{ordinal})");
+                }
+                replayOperands.Add(Orm + "Sql.Row(" + string.Join(", ", replayFields) + ")");
             }
+            else if (node.ConstantValue is ComparisonKind comparator && node.Binding.OperationId == "row.compare" &&
+                node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant)
+            {
+                if (call.Arguments.Single(a => a.Parameter?.Ordinal == i).Value.ConstantValue.Value is not int value ||
+                    value != (int)comparator || !Enum.IsDefined(comparator))
+                    throw RewriteVerifier.Invalid("The row comparison token differs from its bound constant.");
+                parameters.Add(Orm + "ComparisonKind " + name);
+                replayOperands.Add(Orm + "ComparisonKind." + comparator);
+            }
+            else if (child < children.Length) AddChild(name);
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
                 TypeArguments: [var carrier] } && ScalarValueType.Find(carrier) is { } declared)
                 parameters.Add(Orm + "SqlType<" + declared.Keyword + "> " + name);
@@ -213,6 +253,14 @@ internal sealed class ScalarExpressionEmitter
                 ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
             "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
+            // A record field reads the schema row. Construct the frozen values row too, with ordinary slot allocation and validation.
+            "row.record" when recipe == "Korda.Orm.ExtendedRowOperations.Record" && replayOperands.Count == 2 =>
+                "(" + replayOperands[0] + ", " + replayOperands[1] + ").Item1",
+            "row.range" when replayOperands.Count == 2 && (instanceRangeEnd && recipe == "Korda.Orm.RowBetweenAnd.And" ||
+                recipe == "Korda.Orm.ExtendedRowOperations.And" && FixedRowComparison.IsRecord(method.Parameters[1].Type)) =>
+                replayOperands[0] + ".And(" + replayOperands[1] + ")",
+            "row.constructor" when method.Name == nameof(Sql.RowValues) && recipe == "Korda.Orm.Sql.Row" &&
+                node.RawOperands.Length == method.Arity => Orm + "Sql.Row(" + string.Join(", ", replayOperands) + ")",
             _ when replayOperands.Count > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
