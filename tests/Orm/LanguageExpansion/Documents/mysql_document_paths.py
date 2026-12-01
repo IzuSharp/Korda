@@ -13,17 +13,25 @@ def verify(client, family, directory, env=None):
         return verify_packet(client, family, directory, env)
     executed = 0
 
-    def execute(case, document, *, metadata=False):
+    def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None):
         nonlocal executed
         selected = (directory / (prefix + "-path-" + case + ".sql")).read_text()
-        payload = ("NULL" if document is None else
-                   "CONVERT(0x" + json.dumps(document, ensure_ascii=False).encode().hex() + " USING utf8mb4)")
+        representation = document if raw else json.dumps(document, ensure_ascii=False)
+        payload = "NULL" if document is None else "CONVERT(0x" + representation.encode().hex() + " USING utf8mb4)"
+        if correlated:
+            marker = "FROM JSON_TABLE(?,"
+            assert selected.count(marker) == 1
+            selected = "SELECT (" + selected.replace(marker, "FROM JSON_TABLE(j.doc,", 1) + ") FROM (SELECT ? AS doc) AS j"
         if metadata:
             selected = "CREATE TEMPORARY TABLE korda_document_path_type AS " + selected + " AS extracted"
+        values = """SET @e='{"empty":true}', @r='["error"]'; """
+        if fallbacks is not None:
+            missing, invalid = ("NULL" if v is None else str(v) for v in fallbacks)
+            values = f"SET @e={missing}, @r={invalid}; "
+        arguments = "@e,@r,@doc" if fallbacks is not None or case == "scalar-default" else "@doc"
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
-                  "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload +
-                  "; SET @e='{\"empty\":true}', @r='[\"error\"]'; PREPARE j FROM @stmt; EXECUTE j USING " +
-                  ("@e,@r,@doc" if case == "scalar-default" else "@doc") + "; DEALLOCATE PREPARE j;")
+                  "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
+                  values + "PREPARE j FROM @stmt; EXECUTE j USING " + arguments + "; DEALLOCATE PREPARE j;")
         if metadata:
             script += " SHOW COLUMNS FROM korda_document_path_type;"
         executed += 1
@@ -87,6 +95,72 @@ def verify(client, family, directory, env=None):
     for case, doc, expected in cases:
         actual = execute(case, doc)
         assert actual.returncode == 0 and actual.stdout.rstrip("\n") == expected, (case, actual.stdout[:200], actual.stderr)
+
+    if not mysql:
+        largest = "9" * 24 + ".9999"
+        for name, document, expected in [
+                ("28-4", None, "NULL"), ("28-4", {}, "7.1250"), ("28-4", {"n": None}, "NULL"),
+                ("28-4", {"n": "x"}, "11.8750"), ("28-4", {"n": largest}, largest),
+                ("28-4", {"n": largest + "49"}, largest), ("28-4", {"n": largest + "5"}, "11.8750"),
+                ("28-4", {"n": "-" + largest}, "-" + largest), ("28-4", {"n": "-" + largest + "5"}, "11.8750"),
+                ("28-4", {"n": "12345678901234567890123.1256"}, "12345678901234567890123.1256"),
+                ("28-4", {"n": "-0.00005"}, "-0.0001"), ("28-4", {"n": "0.00004999"}, "0.0000"),
+                ("28-4", {"n": "7" + "0" * 100 + "e-100"}, "7.0000"),
+                ("2-2", {"n": "0.994"}, "0.99"), ("2-2", {"n": "-0.995"}, "NULL"),
+                ("2-2", {"n": "0.005"}, "0.01"), ("2-2", {"n": "1.00"}, "NULL"),
+                ("3-0", {"n": "999.499"}, "999"), ("3-0", {"n": "999.5"}, "NULL")]:
+            result = execute("decimal-" + name, document)
+            assert result.returncode == 0 and result.stdout.strip() == expected, (name, document, result.stdout, result.stderr)
+        failed = execute("decimal-28-4-error", {"n": largest + "5"})
+        assert failed.returncode and "1242 (21000)" in failed.stderr, failed.stderr
+        for name, shape in (("28-4", "decimal(28,4)"), ("2-2", "decimal(2,2)"), ("3-0", "decimal(3,0)")):
+            result = execute("decimal-" + name, {"n": 0}, metadata=True)
+            assert result.returncode == 0 and result.stdout.strip().split("\t")[1:3] == [shape, "YES"], (shape, result.stdout, result.stderr)
+        for target, coefficient, expected in [
+                ("int32", "7" + "0" * 100 + "e-100", "7"),
+                ("int32", "0." + "0" * 100 + "5e101", "5"),
+                ("int64", "9223372036854775807" + "0" * 100 + "e-100", str(2**63 - 1)),
+                ("uint64", "18446744073709551615" + "0" * 100 + "e-100", str(2**64 - 1)),
+                ("uint64", "0e" + "9" * 30, "0"), ("uint64", "1e-" + "9" * 30, "0"),
+                ("int64", "1e" + "9" * 30, "11"), ("int64", "1e" + "0" * 100 + "2", "100")]:
+            for token in (coefficient, json.dumps(coefficient)):
+                result = execute("integer-default-" + target, '{"n":' + token + '}', raw=True)
+                assert result.returncode == 0 and result.stdout.strip() == expected, (target, token, result.stdout, result.stderr)
+        forwarded = execute("integer-default-int32", {"n": 235}, correlated=True)
+        assert forwarded.returncode == 0 and forwarded.stdout.strip() == "235", (forwarded.stdout, forwarded.stderr)
+        for target, minimum, maximum in [
+                ("int8", -128, 127), ("uint8", 0, 255), ("int16", -32768, 32767),
+                ("uint16", 0, 65535), ("int32", -(2**31), 2**31 - 1), ("uint32", 0, 2**32 - 1),
+                ("int64", -(2**63), 2**63 - 1), ("uint64", 0, 2**64 - 1)]:
+            for policy, doc, expected in [
+                    ("default", {"n": minimum}, str(minimum)), ("default", {"n": maximum}, str(maximum)),
+                    ("default", {"n": minimum - 1}, "11"), ("default", {"n": maximum + 1}, "11"),
+                    ("default", {"n": "1.5"}, "2"), ("default", {"n": False}, "0"),
+                    ("default", {"n": str(minimum) + ".49"}, str(minimum)),
+                    ("default", {"n": str(minimum) + ".5"}, "11" if minimum < 0 else "1"),
+                    ("default", {"n": str(maximum) + ".49"}, str(maximum)), ("default", {"n": str(maximum) + ".5"}, "11"),
+                    ("default", {"n": "1e-999"}, "0"),
+                    ("default", {"n": "3tail"}, "11"), ("default", {"n": "1e200"}, "11"),
+                    ("default", {"n": []}, "11"), ("default", {"n": {}}, "11"),
+                    ("default", {}, "7"), ("default", None, "NULL"), ("default", {"n": None}, "NULL"),
+                    ("null", {"n": maximum + 1}, "NULL"), ("error", {"n": None}, "NULL"),
+                    ("error", {}, None), ("error", {"n": maximum + 1}, None), ("error", {"n": "1x"}, None)]:
+                result = execute("integer-" + policy + "-" + target, doc)
+                if expected is None:
+                    assert result.returncode and "1242 (21000)" in result.stderr, (target, doc, result.stdout, result.stderr)
+                else:
+                    assert result.returncode == 0 and result.stdout.strip() == expected, (target, doc, result.stdout, result.stderr)
+
+            for doc, values, expected in [
+                    ({}, (minimum, maximum), str(minimum)), ({"n": maximum + 1}, (minimum, maximum), str(maximum)),
+                    ({"n": 32}, (None, None), "32"), ({"n": None}, (minimum, maximum), "NULL"),
+                    ({}, (None, maximum), "NULL"), ({"n": "bad"}, (minimum, None), "NULL")]:
+                result = execute("integer-bound-" + target, doc, fallbacks=values)
+                assert result.returncode == 0 and result.stdout.strip() == expected, (target, doc, result.stdout, result.stderr)
+            result = execute("integer-default-" + target, {"n": 1}, metadata=True)
+            assert result.returncode == 0, result.stderr
+            wire, nullable = result.stdout.rstrip("\n").split("\t")[1:3]
+            assert wire.split("(")[0].split()[0] == "bigint" and wire.endswith("unsigned") == target.startswith("u") and nullable == "YES", (target, wire, nullable)
 
     errors = [("query-error", {}, "3665" if mysql else "4176"), ("scalar-error", {"n":{}}, "3666" if mysql else "4178")]
     if not mysql:
@@ -177,4 +251,13 @@ def verify_packet(client, family, directory, env=None):
                 assert actual.returncode and ("1242" in actual.stderr or "1301" in actual.stderr), (family, n, document, actual.stderr)
             else:
                 assert actual.returncode == 0 and json.loads(actual.stdout) == [1000] * n, (family, n, document, actual.stderr)
+    if family == "mariadb":
+        # The coefficient fits one packet. Its shortened scientific form must stay bounded too.
+        selected = (directory / "MariaDb-path-integer-default-int64.sql").read_text()
+        script = ("SET @d=CONCAT('{\"n\":\"7',REPEAT('0',3000),'e-3000\"}'); "
+                  "SET @s=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4); "
+                  "PREPARE p FROM @s; EXECUTE p USING @d;")
+        actual = run(script)
+        checked += 1
+        assert actual.returncode == 0 and actual.stdout.strip() == "7", (actual.stdout, actual.stderr)
     print(f"{prefix} verified {checked} packet-boundary rows through direct SELECT, derived SELECT and CTAS.")
