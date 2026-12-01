@@ -162,11 +162,11 @@ internal static class CompiledRows
             .SeekAfter(Sql.Literal<string>("a")).FirstOrDefault(open());
 
     internal static int ErasedBefore(Func<int> read, Func<OrmSession> open) =>
-        Sql.Select(Sql.Literal(2)).OrderBy(key1: Sql.Literal(2)).SeekValues(true, read()).FirstOrDefault(open());
+        Sql.Select(Sql.Literal(1)).OrderBy(key1: Sql.Literal(1)).SeekValues(true, read()).FirstOrDefault(open());
 
     internal static int ErasedAfter(Func<int> read, Func<OrmSession> open) =>
         SeekOperations.SeekValues(values: new object?[] { read() }, before: false,
-            query: Sql.Select(Sql.Literal(2)).OrderBy(key1: Sql.Literal(2))).FirstOrDefault(open());
+            query: Sql.Select(Sql.Literal(1)).OrderBy(key1: Sql.Literal(1))).FirstOrDefault(open());
 
     internal static int ConvertedPage(Func<string,long> read, Func<OrmSession> open) =>
         QueryOrderModel.Limit(count: read("limit"), query: Sql.Select(Sql.One()), offset: checked((int)read("offset"))).FirstOrDefault(open());

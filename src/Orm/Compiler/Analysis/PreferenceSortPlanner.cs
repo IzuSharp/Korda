@@ -41,12 +41,15 @@ internal sealed partial class ScalarExpressionPlanner
                     return Reject(list.Value, "ORMPC004", "The mapped preferences require a fixed sequence of key/rank pairs.");
                 foreach (var item in items)
                 {
-                    if (item is not IObjectCreationOperation { Type: INamedTypeSymbol pair, Arguments.Length: 2 } creation ||
+                    // Target-typed new has an implicit object-creation conversion even when the CLR types agree.
+                    var pairValue = item is IConversionOperation { IsImplicit: true, OperatorMethod: null } conversion &&
+                        SymbolEqualityComparer.Default.Equals(conversion.Type, conversion.Operand.Type) ? conversion.Operand : item;
+                    if (pairValue is not IObjectCreationOperation { Type: INamedTypeSymbol pair, Arguments.Length: 2 } creation ||
                         !SymbolEqualityComparer.Default.Equals(pair.OriginalDefinition, model.Compilation.GetTypeByMetadataName("System.Collections.Generic.KeyValuePair`2")) ||
                         creation.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value.ConstantValue is not { HasValue: true, Value: int key })
                         return Reject(item, "ORMPC004", "The preference key and rank require a known standard key/value pair.");
                     var value = creation.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value;
-                    while (value is IConversionOperation { OperatorMethod: null } conversion && !value.ConstantValue.HasValue) value = conversion.Operand;
+                    while (value is IConversionOperation { OperatorMethod: null } rankConversion && !value.ConstantValue.HasValue) value = rankConversion.Operand;
                     if (!value.ConstantValue.HasValue || !(rank.Member switch
                     {
                         nameof(SqlTypes.Int32) => value.ConstantValue.Value is int,

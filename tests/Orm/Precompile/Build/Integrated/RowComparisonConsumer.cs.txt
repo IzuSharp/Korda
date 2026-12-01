@@ -102,7 +102,7 @@ internal static class RowComparisonConsumer
                     Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 10))
                     throw new Exception("Duplicate or absent preference keys changed their SQL rank, captures, or evaluation order.");
             }
-            foreach (int point in new[] { 1, 2, 3 })
+            foreach (int point in new[] { 0, 1, 2 })
             {
                 var trace = new List<string>();
                 int Read() { trace.Add("point"); return point; }
@@ -110,7 +110,7 @@ internal static class RowComparisonConsumer
                 long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
                 int before = original ? OriginalRows.ErasedBefore(Read, Open) : CompiledRows.ErasedBefore(Read, Open);
                 int after = original ? OriginalRows.ErasedAfter(Read, Open) : CompiledRows.ErasedAfter(Read, Open);
-                if (before != (point > 2 ? 2 : 0) || after != (point < 2 ? 2 : 0) ||
+                if (before != (point > 1 ? 1 : 0) || after != (point < 1 ? 1 : 0) ||
                     !trace.SequenceEqual(["point", "session", "point", "session"]) ||
                     Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 2))
                     throw new Exception("The projected witness, direction or captured cursor point changed.");
@@ -576,7 +576,7 @@ internal static class RowComparisonConsumer
             _ = original ? OriginalRows.BoundOffsetInt64(-1L, Open) : CompiledRows.BoundOffsetInt64(-1L, Open);
             throw new Exception("A negative explicitly bound offset was accepted.");
         }
-        catch (ArgumentOutOfRangeException) when (sessions == 4) { }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-005" && error.Operation == "Bind" && sessions == 4) { }
     }
 
     private static void CheckConvertedPages(OrmSession session, bool original, bool hit)
