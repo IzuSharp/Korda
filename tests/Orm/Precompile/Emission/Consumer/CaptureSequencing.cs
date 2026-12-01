@@ -62,6 +62,43 @@ internal static partial class Program
         }
     }
 
+    private static void CheckScalarComparisons(OrmSession session, bool matched)
+    {
+        foreach (bool original in new[] { true, false })
+        {
+            void Check(Func<string?> query, string? expected, string order)
+            {
+                Events.Clear();
+                long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+                string? result = query();
+                long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+                if (result != expected || string.Join(",", Events) != order || slots != (original || !matched ? 2 : 0))
+                    throw new Exception($"Scalar comparison returned '{result}', slots={slots}, reads={string.Join(",", Events)}.");
+            }
+
+            Check(() => original ? OriginalWideScalarComparison(session, long.MinValue, long.MaxValue) :
+                WideScalarComparison(session, long.MinValue, long.MaxValue), "row", "B,A,session");
+            Check(() => original ? OriginalWideScalarComparison(session, long.MaxValue, long.MinValue) :
+                WideScalarComparison(session, long.MaxValue, long.MinValue), null, "B,A,session");
+            Check(() => original ? OriginalNullableRawComparison(session, null, null) :
+                NullableRawComparison(session, null, null), "row", "B,A,session");
+            Check(() => original ? OriginalNullableRawComparison(session, null, "other") :
+                NullableRawComparison(session, null, "other"), null, "B,A,session");
+            Check(() => original ? OriginalNullableFieldComparison(session, null, "other") :
+                NullableFieldComparison(session, null, "other"), "row", "A,B,session");
+
+            Events.Clear();
+            try
+            {
+                _ = original ? OriginalRequiredRawComparison(session, "required", null) :
+                    RequiredRawComparison(session, "required", null);
+                throw new Exception("A required SQL text comparison accepted a null operand.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004") { }
+            if (string.Join(",", Events) != "B,A") throw new Exception("A rejected comparison evaluated the session.");
+        }
+    }
+
     private static void CheckCaptureSequencing(OrmSession session, int limit)
     {
         foreach (bool original in new[] { true, false })
