@@ -39,6 +39,8 @@ def verify():
         (pkg / "Inputs").mkdir()
         shutil.copy(ORM / "Precompile.Build/Inputs/Korda.Orm.Request.targets", pkg / "Inputs")
         run("python3", ROOT / "eng/orm/catalog/verify.py", "--package-output", host / "catalog")
+        from physical_mappings import verify as verify_physical_mappings
+        verify_physical_mappings(root, ORM, ROOT / "tests/Orm/Schema/Archive.korda-schema.json", run)
         app = root / "app"
         app.mkdir()
         schema = app / "Archive.korda-schema.json"
@@ -64,6 +66,9 @@ public class App {
 <Import Project="../cohort/buildTransitive/Korda.Orm.Precompile.props"/>
 <ItemGroup><AdditionalFiles Include="Archive.korda-schema.json" KordaOrmGeneration="Generate" /></ItemGroup>
 <Import Project="../cohort/buildTransitive/Korda.Orm.Precompile.targets"/>
+<Target Name="ObserveProfilesPath" AfterTargets="KordaOrmCaptureCompilerRequest" Condition="'$(DesignTimeBuild)' != 'true'">
+  <Copy SourceFiles="$(_KordaOrmRequestPath)" DestinationFiles="$(IntermediateOutputPath)observed-profiles-request.json" />
+</Target>
 <Target Name="ObserveSchemaPolicyCollection" AfterTargets="GenerateMSBuildEditorConfigFileShouldRun"
         BeforeTargets="GenerateMSBuildEditorConfigFileCore" Condition="'$(DesignTimeBuild)' != 'true'">
   <ItemGroup><_PolicyMetadata Include="@(CompilerVisibleItemMetadata->WithMetadataValue('MetadataName', 'KordaOrmGeneration'))" /></ItemGroup>
@@ -197,6 +202,8 @@ while not (root / "resume-physical").exists():
         ref_site, = ref_result["sites"]
         assert ref_site["classification"] == "Compiled" and ref_site["candidates"] == [candidate]
         assert ref_site["templates"] == site["templates"]
+        from profile_files import verify as verify_profile_files
+        verify_profile_files(((path, False), (consumer_path, True)), settings, run)
 
         # All four versioned, package-owned provider inputs are validated. A verified schema
         # still supplies the more specific candidate, independent of the order of those assets.
