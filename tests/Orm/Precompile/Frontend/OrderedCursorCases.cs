@@ -34,6 +34,19 @@ internal static class OrderedCursorCases
             $"{witnessed}.SeekValues(false, values[0], values[1])"
         ], directQuery: true);
 
+        var preferences = new List<string>();
+        string ranked = "Sql.Value(values[0])";
+        foreach (string name in new[] { "SortAsc", "SortDesc" })
+        {
+            preferences.Add($"{left}.OrderBy({ranked}.{name}(1, 7, 1))");
+            preferences.Add($"{left}.OrderBy({ranked}.{name}((System.Collections.Generic.IEnumerable<int>)new int[] {{ 1, 7, 1 }}))");
+        }
+        foreach (var (type, value, descriptor, method) in new[] {
+            ("int", "2", "Int32", "Sort"), ("int?", "null", "NullableInt32", "Sort"), ("string", "\"high\"", "Text", "SortReference") })
+            preferences.Add($"{left}.OrderBy({ranked}.{method}(new System.Collections.Generic.KeyValuePair<int,{type}>[] {{ new(1, {value}) }}, SqlTypes.{descriptor}))");
+        preferences.Add($"{left}.OrderBy({ranked}.SortAsc())");
+        RowSubqueryCases.VerifyCases(basis, profiles, "PreferenceOrderKeys", 2, preferences, directQuery: true);
+
         var pages = new List<string>();
         foreach (string name in new[] { "Limit", "Offset" })
         {

@@ -100,6 +100,7 @@ internal sealed partial class ScalarFieldCompiler
 
     private SortField SortKey(ScalarExpressionPlan expression)
     {
+        if (expression.ConstantValue is ConstantPreference preference) return PreferenceKey(expression, preference);
         if (expression.Binding.OperationId != "order.key")
             return new(Field(expression), SortDirection.Default, NullOrder.Unspecified);
         var source = SortKey(expression.Operands[0]);

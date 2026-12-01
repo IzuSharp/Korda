@@ -170,6 +170,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(call, "ORMPC012", "The cursor needs a statically typed SQL field or scalar.");
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         }
+        if (id == "order.preference") return BuildPreference(call, binding, parentGroup);
         if (id == "order.key" || id == "query.order" && QueryOrderProof.Supported(call.TargetMethod))
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "nested.multiset" or "nested.collect" && NestedQueryProof.Collection(call.TargetMethod))

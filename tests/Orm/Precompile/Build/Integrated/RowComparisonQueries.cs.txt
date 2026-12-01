@@ -118,6 +118,15 @@ internal static class CompiledRows
     internal static ScalarList IdentifierBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
         Sql.AsMultiset(alias: Sql.Name("bag name").QuotedName(), query: Sql.Select(Sql.Value(number()))).As("Items"))).Single(open());
 
+    internal static int RankedSeek(Func<int> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).OrderBy(Sql.Value(read()).SortAsc(3, 5, 3).NullsFirst())
+            .SeekAfter(Sql.Literal((int?)1)).FirstOrDefault(open());
+
+    internal static int NamedRankSeek(Func<int> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).OrderBy(Sql.Value(read()).SortReference(
+            new KeyValuePair<int,string>[] { new(3, "b"), new(5, "a") }, SqlTypes.Text).NullsFirst())
+            .SeekAfter(Sql.Literal<string>("a")).FirstOrDefault(open());
+
     internal static int ErasedBefore(Func<int> read, Func<OrmSession> open) =>
         Sql.Select(Sql.Literal(2)).OrderBy(key1: Sql.Literal(2)).SeekValues(true, read()).FirstOrDefault(open());
 
