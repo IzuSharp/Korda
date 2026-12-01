@@ -12,6 +12,7 @@ internal static class MySqlResultConversions
         FunctionId.Position or FunctionId.BinaryLength or FunctionId.BinaryBitLength or FunctionId.BinaryOctetLength or
         FunctionId.BinaryPosition or FunctionId.VendorUncompressedLength or FunctionId.WidthBucket or FunctionId.BitSet or
         FunctionId.Hour or FunctionId.Minute or FunctionId.Second or FunctionId.Year or FunctionId.Month or FunctionId.Day or
+        FunctionId.Extract or FunctionId.DateDiff or FunctionId.LocalDateDiff or FunctionId.TimestampDiff or FunctionId.LocalDateTimeDiff or
         FunctionId.BitXNor or FunctionId.BitXor or FunctionId.Shl or FunctionId.Shr;
 
     internal static ResultShape Apply(SqlNode root, ImmutableArray<ProjectionItem> items, ResultShape shape, DatabaseFamily family)
@@ -50,6 +51,7 @@ internal static class MySqlResultConversions
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: "int32" } when typeId == "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
                 // MariaDB reports a signed LONG or LONGLONG according to the promoted expression's value range.
+                case FunctionNode { Function: FunctionId.ExtractLarge } when typeId == "int64":
                 case ArithmeticNode { ResultType.Id.Value: "int64" } when typeId == "int64":
                 case CastNode { ValuesParameterType: false, ResultType.Id.Value: "int64",
                     Value: LiteralNode { Value: TypedLiteral.IntegerValue } } when typeId == "int64":

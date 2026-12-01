@@ -156,7 +156,10 @@ internal static class ScalarTests
                 await Sql.Select(Sql.SecondNullable(time)).SingleAsync(session) != time?.Second ||
                 await Sql.Select(Sql.YearNullable(date)).SingleAsync(session) != date?.Year ||
                 await Sql.Select(Sql.MonthNullable(date)).SingleAsync(session) != date?.Month ||
-                await Sql.Select(Sql.DayNullable(date)).SingleAsync(session) != date?.Day)
+                await Sql.Select(Sql.DayNullable(date)).SingleAsync(session) != date?.Day ||
+                await Sql.Select(Sql.ExtractNullable(date, SqlDatePart.Day)).SingleAsync(session) != date?.Day ||
+                await Sql.Select(Sql.ExtractLargeNullable(date, SqlDatePart.Day)).SingleAsync(session) != date?.Day ||
+                await Sql.Select(Sql.DateDiffNullable(SqlDatePart.Day, date, date)).SingleAsync(session) != (date.HasValue ? 0 : (int?)null))
                 throw new Exception("Date arithmetic or a date/time part lost its value or SQL NULL.");
         }
     }
