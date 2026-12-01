@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Security.Cryptography;
+using Korda.Orm;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Generation.Emission;
@@ -42,9 +43,11 @@ internal static class SchemaCases
         ProfileCases.Verify(source, fromReference);
         SchemaProjectionCases.Verify(producer, [], [original], profiles);
         SchemaCommandCases.Verify(producer, [], [original], profiles);
+        SchemaComparisonCases.Verify(producer, [], [original], profiles, "long", SqlTypes.Int64, 17L);
         SchemaProjectionCases.Carriers(basis, snapshot, original, profiles);
         SchemaProjectionCases.Verify(consumer, [first.Input, second.Input], [], profiles);
         SchemaCommandCases.Verify(consumer, [first.Input, second.Input], [], profiles);
+        SchemaComparisonCases.Verify(consumer, [first.Input, second.Input], [], profiles, "long", SqlTypes.Int64, 17L);
 
         Reject(Replaced("public global::Korda.Orm.Field<global::System.Int64> Id { get; }",
             "public global::Korda.Orm.Field<global::System.Int64> Id { get; set; }"));

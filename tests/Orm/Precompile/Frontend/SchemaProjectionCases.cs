@@ -90,8 +90,12 @@ internal static class SchemaProjectionCases
                 """;
             var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
             var tree = CSharpSyntaxTree.ParseText(text, path: "Carriers.cs");
-            var compilation = basis.AddSyntaxTrees(projected.Select(s => CSharpSyntaxTree.ParseText(s.Text, path: s.HintName))).AddSyntaxTrees(tree);
-            var schemas = CompiledSchemaReader.Read(compilation, [], [original with { Fingerprint = SchemaSnapshotCodec.Fingerprint(updated) }], default);
+            var generatedModel = basis.AddSyntaxTrees(projected.Select(s => CSharpSyntaxTree.ParseText(s.Text, path: s.HintName)));
+            SchemaInput input = original with { Fingerprint = SchemaSnapshotCodec.Fingerprint(updated) };
+            if (member == nameof(SqlTypes.Int32))
+                SchemaComparisonCases.Verify(generatedModel, [], [input], profiles, "int", SqlTypes.Int32, 17);
+            var compilation = generatedModel.AddSyntaxTrees(tree);
+            var schemas = CompiledSchemaReader.Read(compilation, [], [input], default);
             var catalog = MethodBindingCatalog.Core;
             var site = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default, schemas: schemas).Single();

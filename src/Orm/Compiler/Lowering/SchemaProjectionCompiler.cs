@@ -33,11 +33,8 @@ internal static class SchemaProjectionCompiler
             reason = "ORMPC012";
             return null;
         }
-        if (SchemaTableCompiler.Resolve(table, schemas) is { } resolved && resolved.Model.Members.TryGetValue(field.Property, out var columnId))
-        {
-            var column = resolved.Table.Columns.SingleOrDefault(c => c.Column.Id == columnId);
-            if (column is not null) return new(from, binding, select, projection, field, table, resolved.Table, column);
-        }
+        if (SchemaTableCompiler.Resolve(table, schemas) is { } resolved && SchemaTableCompiler.ResolveColumn(resolved, table, field) is { } column)
+            return new(from, binding, select, projection, field, table, resolved.Table, column);
         return null;
     }
 
