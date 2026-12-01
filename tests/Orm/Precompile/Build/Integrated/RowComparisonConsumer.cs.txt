@@ -439,6 +439,62 @@ internal static class RowComparisonConsumer
             if (!quantifiedTrace.SequenceEqual([0, 1])) throw new Exception("A failed ALL element opened the session.");
 #endif
 
+#if !KORDA_ORM_SQLITE_FIXTURE
+            using (var setData = db.CreateCommand())
+            {
+                foreach (string text in new[] {
+                    "CREATE TEMPORARY TABLE IF NOT EXISTS orm_aggregate_set (n INTEGER NOT NULL, s VARCHAR(20))",
+                    "DELETE FROM orm_aggregate_set",
+                    "INSERT INTO orm_aggregate_set VALUES (1,'a'),(1,'a'),(2,NULL),(2,'b')",
+                    "CREATE TEMPORARY TABLE IF NOT EXISTS orm_aggregate_keyed (id INTEGER PRIMARY KEY, value INTEGER)",
+                    "DELETE FROM orm_aggregate_keyed",
+                    "INSERT INTO orm_aggregate_keyed VALUES (1,4),(2,NULL),(3,4)" })
+                {
+                    setData.CommandText = text;
+                    setData.ExecuteNonQuery();
+                }
+            }
+            bool postgresSet = db.GetType().Namespace == "Npgsql";
+            bool sqliteSet = db is Microsoft.Data.Sqlite.SqliteConnection;
+            try
+            {
+                long pairs = original ? OriginalRows.DistinctAggregatePairs(session) : CompiledRows.DistinctAggregatePairs(session);
+                if (sqliteSet || pairs != (postgresSet ? 3 : 2)) throw new Exception($"Unexpected count of distinct tuples: {pairs}.");
+            }
+            catch (KordaOrmException error) when (sqliteSet && error.Code == "KORM-DIALECT-001" && error.Operation == "count.distinct-tuple") { }
+            long distinctColumn = original ? OriginalRows.DistinctAggregateColumn(session) : CompiledRows.DistinctAggregateColumn(session);
+            int? smallest = original ? OriginalRows.SmallestAggregate(session) : CompiledRows.SmallestAggregate(session);
+            string? largest = original ? OriginalRows.LargestDistinctText(session) : CompiledRows.LargestDistinctText(session);
+            bool? truth = original ? OriginalRows.AggregateTruth(session) : CompiledRows.AggregateTruth(session);
+            string? list = original ? OriginalRows.AggregateText(session) : CompiledRows.AggregateText(session);
+            if (distinctColumn != 2 || smallest != 1 || largest != "b" || truth != true || list != "cedar")
+                throw new Exception($"Set aggregates changed the duplicate, NULL, or input values: {distinctColumn}, {smallest}, {largest}, {truth}, {list}.");
+            int? bits = original ? OriginalRows.AggregateBits(session) : CompiledRows.AggregateBits(session);
+            int? modal = original ? OriginalRows.ModalAggregate(session) : CompiledRows.ModalAggregate(session);
+            if (bits != 3 || modal != 19)
+                throw new Exception($"Bitwise OR or mode changed across aggregate implementations: {bits}, {modal}.");
+            long countKey = original ? OriginalRows.DeclaredKeyRows(session) : CompiledRows.DeclaredKeyRows(session);
+            long distinctKey = original ? OriginalRows.DistinctDeclaredKeys(session) : CompiledRows.DistinctDeclaredKeys(session);
+            long allRows = original ? OriginalRows.UnqualifiedStarCount(session) : CompiledRows.UnqualifiedStarCount(session);
+            if (countKey != 3 || distinctKey != 3 || allRows != 3)
+                throw new Exception($"Key or star count changed for duplicate and NULL payloads: {countKey}, {distinctKey}, {allRows}.");
+            try
+            {
+                long distinct = original ? OriginalRows.DistinctQualifiedStars(session) : CompiledRows.DistinctQualifiedStars(session);
+                if (!postgresSet || distinct != 3) throw new Exception($"Unexpected qualified distinct star count {distinct}.");
+            }
+            catch (KordaOrmException error) when (!postgresSet && error.Code == "KORM-DIALECT-001" && error.Operation == "aggregate.qualified-asterisk") { }
+            try
+            {
+                long distinct = original ? OriginalRows.UndeclaredKeyRows(session) : CompiledRows.UndeclaredKeyRows(session);
+                if (!postgresSet || distinct != 3) throw new Exception($"Unexpected whole-row distinct count {distinct}.");
+            }
+            catch (KordaOrmException error) when (!postgresSet && error.Code == "KORM-DIALECT-001" && error.Operation == "count.table.nonnull-key") { }
+            short? smallMode = original ? OriginalRows.SmallModalAggregate(session) : CompiledRows.SmallModalAggregate(session);
+            short? emptyBits = original ? OriginalRows.EmptySmallBitAggregate(session) : CompiledRows.EmptySmallBitAggregate(session);
+            if (smallMode != -7 || emptyBits is not null)
+                throw new Exception($"Narrow signed aggregate mapping changed its negative or empty-group result: {smallMode}, {emptyBits}.");
+#endif
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }
             string MemberKey() { memberTrace.Add("key"); return "a.b"; }

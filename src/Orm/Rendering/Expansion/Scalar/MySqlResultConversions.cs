@@ -70,6 +70,11 @@ internal static class MySqlResultConversions
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
                     when typeId == literalType && typeId is "int16" or "int32":
                 case FunctionNode { Function: FunctionId.Extract } when typeId == "int16":
+                // These aggregate writers explicitly CAST signed, widening narrow integral results on the wire.
+                case AggregateCallNode { Operation: AggregateId.Mode or AggregateId.MinBy or AggregateId.MaxBy or
+                    AggregateId.BitAndAgg or AggregateId.BitNandAgg or AggregateId.BitNorAgg or AggregateId.BitOrAgg or
+                    AggregateId.BitXNorAgg or AggregateId.BitXorAgg, ResultType.Id.Value: var resultType }
+                    when typeId == resultType && typeId is "int16" or "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
                 case JsonConstructionNode { Operation: FunctionId.JsonArrayLength } when typeId == "int32" && family == DatabaseFamily.MySql:
                 // MariaDB reports a signed LONG or LONGLONG according to the promoted expression's value range.

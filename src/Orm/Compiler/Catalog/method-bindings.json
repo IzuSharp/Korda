@@ -522917,6 +522917,3336 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.Out",
       "AvailabilityId": "r01.entry.out"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.AnyValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "AnyValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.anyValue",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.AnyValue",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.AnyValue",
+      "AvailabilityId": "aggregate.anyValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.AnyValue``1(Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "AnyValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.anyValue",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.AnyValue",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.AnyValue",
+      "AvailabilityId": "aggregate.anyValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.AnyValueReference``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "AnyValueReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.anyValue",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.AnyValueReference",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.AnyValueReference",
+      "AvailabilityId": "aggregate.anyValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BitAndAgg``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BitAndAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.bitAndAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BitAndAgg",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BitAndAgg",
+      "AvailabilityId": "aggregate.bitAndAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BitAndAgg``1(Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BitAndAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.bitAndAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BitAndAgg",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BitAndAgg",
+      "AvailabilityId": "aggregate.bitAndAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BitNandAgg``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BitNandAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.bitNandAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BitNandAgg",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BitNandAgg",
+      "AvailabilityId": "aggregate.bitNandAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BitNandAgg``1(Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BitNandAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.bitNandAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BitNandAgg",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BitNandAgg",
+      "AvailabilityId": "aggregate.bitNandAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BitNorAgg``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BitNorAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.bitNorAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BitNorAgg",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BitNorAgg",
+      "AvailabilityId": "aggregate.bitNorAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BitNorAgg``1(Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BitNorAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.bitNorAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BitNorAgg",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BitNorAgg",
+      "AvailabilityId": "aggregate.bitNorAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BitOrAgg``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BitOrAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.bitOrAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BitOrAgg",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BitOrAgg",
+      "AvailabilityId": "aggregate.bitOrAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BitOrAgg``1(Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BitOrAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.bitOrAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BitOrAgg",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BitOrAgg",
+      "AvailabilityId": "aggregate.bitOrAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BitXNorAgg``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BitXNorAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.bitXNorAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BitXNorAgg",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BitXNorAgg",
+      "AvailabilityId": "aggregate.bitXNorAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BitXNorAgg``1(Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BitXNorAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.bitXNorAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BitXNorAgg",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BitXNorAgg",
+      "AvailabilityId": "aggregate.bitXNorAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BitXorAgg``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BitXorAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.bitXorAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BitXorAgg",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BitXorAgg",
+      "AvailabilityId": "aggregate.bitXorAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BitXorAgg``1(Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BitXorAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.bitXorAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BitXorAgg",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BitXorAgg",
+      "AvailabilityId": "aggregate.bitXorAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BoolAnd(Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BoolAnd",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+      "OperationId": "aggregate.boolAnd",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BoolAnd",
+      "ResultRuleId": "aggregate.boolean-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BoolAnd",
+      "AvailabilityId": "aggregate.boolAnd"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BoolAnd(Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BoolAnd",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+      "OperationId": "aggregate.boolAnd",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BoolAnd",
+      "ResultRuleId": "aggregate.boolean-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BoolAnd",
+      "AvailabilityId": "aggregate.boolAnd"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BoolAnd(Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BoolAnd",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+      "OperationId": "aggregate.boolAnd",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BoolAnd",
+      "ResultRuleId": "aggregate.boolean-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BoolAnd",
+      "AvailabilityId": "aggregate.boolAnd"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BoolOr(Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BoolOr",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+      "OperationId": "aggregate.boolOr",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BoolOr",
+      "ResultRuleId": "aggregate.boolean-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BoolOr",
+      "AvailabilityId": "aggregate.boolOr"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BoolOr(Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BoolOr",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+      "OperationId": "aggregate.boolOr",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BoolOr",
+      "ResultRuleId": "aggregate.boolean-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BoolOr",
+      "AvailabilityId": "aggregate.boolOr"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.BoolOr(Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "BoolOr",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+      "OperationId": "aggregate.boolOr",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.BoolOr",
+      "ResultRuleId": "aggregate.boolean-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.BoolOr",
+      "AvailabilityId": "aggregate.boolOr"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct(Korda.Orm.RowExpressionN)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``1(Korda.Orm.RowExpression{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``2(Korda.Orm.RowExpression{``0,``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`2<!!0,!!1>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``3(Korda.Orm.RowExpression{``0,``1,``2})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 3,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`3<!!0,!!1,!!2>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``4(Korda.Orm.RowExpression{``0,``1,``2,``3})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``5(Korda.Orm.RowExpression{``0,``1,``2,``3,``4})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``6(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``7(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``8(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 8,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``9(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``10(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 10,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``11(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 11,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``12(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 12,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``13(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 13,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``14(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 14,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``15(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 15,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``16(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 16,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``17(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 17,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``18(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 18,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``19(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17,``18})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 19,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``20(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17,``18,``19})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 20,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``21(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17,``18,``19,``20})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 21,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct``22(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17,``18,``19,``20,``21})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 22,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct(Korda.Orm.RowExpressionN)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``1(Korda.Orm.RowExpression{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``2(Korda.Orm.RowExpression{``0,``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`2<!!0,!!1>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``3(Korda.Orm.RowExpression{``0,``1,``2})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 3,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`3<!!0,!!1,!!2>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``4(Korda.Orm.RowExpression{``0,``1,``2,``3})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``5(Korda.Orm.RowExpression{``0,``1,``2,``3,``4})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``6(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``7(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``8(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 8,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``9(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``10(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 10,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``11(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 11,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``12(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 12,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``13(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 13,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``14(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 14,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``15(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 15,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``16(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 16,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``17(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 17,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``18(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 18,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``19(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17,``18})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 19,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``20(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17,``18,``19})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 20,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``21(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17,``18,``19,``20})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 21,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct``22(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17,``18,``19,``20,``21})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 22,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.row",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.row-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.row"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Every(Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Every",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+      "OperationId": "aggregate.every",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Every",
+      "ResultRuleId": "aggregate.boolean-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Every",
+      "AvailabilityId": "aggregate.every"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Every(Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Every",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+      "OperationId": "aggregate.every",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Every",
+      "ResultRuleId": "aggregate.boolean-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Every",
+      "AvailabilityId": "aggregate.every"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Every(Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Every",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+      "OperationId": "aggregate.every",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Every",
+      "ResultRuleId": "aggregate.boolean-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Every",
+      "AvailabilityId": "aggregate.every"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ListAgg``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ListAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "aggregate.listAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ListAgg",
+      "ResultRuleId": "aggregate.text-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.ListAgg",
+      "AvailabilityId": "aggregate.listAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ListAgg``1(Korda.Orm.Field{``0},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ListAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "aggregate.listAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ListAgg",
+      "ResultRuleId": "aggregate.text-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.ListAgg",
+      "AvailabilityId": "aggregate.listAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ListAggDistinct``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ListAggDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "aggregate.listAggDistinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ListAggDistinct",
+      "ResultRuleId": "aggregate.text-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.ListAggDistinct",
+      "AvailabilityId": "aggregate.listAggDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ListAggDistinct``1(Korda.Orm.Field{``0},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ListAggDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "aggregate.listAggDistinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ListAggDistinct",
+      "ResultRuleId": "aggregate.text-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.ListAggDistinct",
+      "AvailabilityId": "aggregate.listAggDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Max``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Max",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.max",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Max",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Max",
+      "AvailabilityId": "aggregate.max"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Max``1(Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Max",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.max",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Max",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Max",
+      "AvailabilityId": "aggregate.max"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MaxBy``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MaxBy",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.maxBy",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MaxBy",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MaxBy",
+      "AvailabilityId": "aggregate.maxBy"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MaxBy``2(Korda.Orm.Field{System.Nullable{``0}},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MaxBy",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.maxBy",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MaxBy",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MaxBy",
+      "AvailabilityId": "aggregate.maxBy"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MaxByReference``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MaxByReference",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.maxBy",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MaxByReference",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MaxByReference",
+      "AvailabilityId": "aggregate.maxBy"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MaxDistinct``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MaxDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.maxDistinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MaxDistinct",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MaxDistinct",
+      "AvailabilityId": "aggregate.maxDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MaxDistinct``1(Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MaxDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.maxDistinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MaxDistinct",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MaxDistinct",
+      "AvailabilityId": "aggregate.maxDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MaxDistinctReference``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MaxDistinctReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.maxDistinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MaxDistinctReference",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MaxDistinctReference",
+      "AvailabilityId": "aggregate.maxDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MaxReference``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MaxReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.max",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MaxReference",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MaxReference",
+      "AvailabilityId": "aggregate.max"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Min``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Min",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.min",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Min",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Min",
+      "AvailabilityId": "aggregate.min"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Min``1(Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Min",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.min",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Min",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Min",
+      "AvailabilityId": "aggregate.min"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MinBy``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MinBy",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.minBy",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MinBy",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MinBy",
+      "AvailabilityId": "aggregate.minBy"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MinBy``2(Korda.Orm.Field{System.Nullable{``0}},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MinBy",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.minBy",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MinBy",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MinBy",
+      "AvailabilityId": "aggregate.minBy"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MinByReference``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MinByReference",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.minBy",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MinByReference",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MinByReference",
+      "AvailabilityId": "aggregate.minBy"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MinDistinct``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MinDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.minDistinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MinDistinct",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MinDistinct",
+      "AvailabilityId": "aggregate.minDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MinDistinct``1(Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MinDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.minDistinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MinDistinct",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MinDistinct",
+      "AvailabilityId": "aggregate.minDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MinDistinctReference``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MinDistinctReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.minDistinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MinDistinctReference",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MinDistinctReference",
+      "AvailabilityId": "aggregate.minDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MinReference``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MinReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.min",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MinReference",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MinReference",
+      "AvailabilityId": "aggregate.min"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Mode``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Mode",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.mode",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Mode",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Mode",
+      "AvailabilityId": "aggregate.mode"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Mode``1(Korda.Orm.Field{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Mode",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.mode",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Mode",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Mode",
+      "AvailabilityId": "aggregate.mode"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ModeReference``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ModeReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.mode",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ModeReference",
+      "ResultRuleId": "aggregate.stored-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.ModeReference",
+      "AvailabilityId": "aggregate.mode"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.StringAgg``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "StringAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "aggregate.stringAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.StringAgg",
+      "ResultRuleId": "aggregate.text-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.StringAgg",
+      "AvailabilityId": "aggregate.stringAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.StringAgg``1(Korda.Orm.Field{``0},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "StringAgg",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "aggregate.stringAgg",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.StringAgg",
+      "ResultRuleId": "aggregate.text-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.StringAgg",
+      "AvailabilityId": "aggregate.stringAgg"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.StringAggDistinct``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "StringAggDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "aggregate.stringAggDistinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.StringAggDistinct",
+      "ResultRuleId": "aggregate.text-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.StringAggDistinct",
+      "AvailabilityId": "aggregate.stringAggDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.StringAggDistinct``1(Korda.Orm.Field{``0},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "StringAggDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "aggregate.stringAggDistinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.StringAggDistinct",
+      "ResultRuleId": "aggregate.text-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.StringAggDistinct",
+      "AvailabilityId": "aggregate.stringAggDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.GetCountTable``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "GetCountTable",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Table",
+      "OperationId": "model.e07.getCountTable",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.GetCountTable",
+      "ResultRuleId": "aggregate.table-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.GetCountTable",
+      "AvailabilityId": "model.e07.getCountTable"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Count(Korda.Orm.Asterisk)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Count",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Asterisk"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.count.asterisk",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Count",
+      "ResultRuleId": "aggregate.table-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Count",
+      "AvailabilityId": "aggregate.count.asterisk"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Count(Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Count",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.count.table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Count",
+      "ResultRuleId": "aggregate.table-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Count",
+      "AvailabilityId": "aggregate.count.table"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct(Korda.Orm.Asterisk)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Asterisk"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.asterisk",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.table-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.asterisk"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountDistinct(Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountDistinct",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countDistinct.table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "ResultRuleId": "aggregate.table-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountDistinct",
+      "AvailabilityId": "aggregate.countDistinct.table"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLarge(Korda.Orm.Asterisk)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLarge",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Asterisk"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLarge.asterisk",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLarge",
+      "ResultRuleId": "aggregate.table-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLarge",
+      "AvailabilityId": "aggregate.countLarge.asterisk"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLarge(Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLarge",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLarge.table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLarge",
+      "ResultRuleId": "aggregate.table-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLarge",
+      "AvailabilityId": "aggregate.countLarge.table"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct(Korda.Orm.Asterisk)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Asterisk"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.asterisk",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.table-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.asterisk"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CountLargeDistinct(Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CountLargeDistinct",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "aggregate.countLargeDistinct.table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "ResultRuleId": "aggregate.table-count",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
+      "AvailabilityId": "aggregate.countLargeDistinct.table"
     }
   ]
 }

@@ -198,6 +198,7 @@ if (suite is "all" or "semantics")
     ArrayQueryCases.VerifyDocumentConstructors(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentTables(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyScalarComparisons(compilation.RemoveAllSyntaxTrees(), profiles);
+    ArrayQueryCases.VerifySetAggregates(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentAccess(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyXml(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyComposite(compilation.RemoveAllSyntaxTrees(), profiles);

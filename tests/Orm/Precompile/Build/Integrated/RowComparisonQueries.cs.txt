@@ -422,6 +422,87 @@ internal static class CompiledRows
 
     internal static bool? CapturedArrayAll(Func<int, long> values, Func<OrmSession> open) =>
         Sql.Select(Sql.Field(Sql.Two().Gt(Sql.All<int>(SqlTypes.Int32, checked((int)values(0)), checked((int)values(1)))))).Single(open());
+    internal static long DistinctAggregatePairs(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.CountDistinct(Sql.Row(table.Column("n", SqlTypes.Int32), table.Column("s", SqlTypes.NullableText))))
+            .From(table).Single(session);
+    }
+
+    internal static long DistinctAggregateColumn(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.CountLargeDistinct(Sql.Row(table.Column("n", SqlTypes.Int32)))).From(table).Single(session);
+    }
+
+    internal static int? SmallestAggregate(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.Min(table.Column("n", SqlTypes.Int32))).From(table).Single(session);
+    }
+
+    internal static string? LargestDistinctText(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.MaxDistinctReference(table.Column("s", SqlTypes.NullableText))).From(table).Single(session);
+    }
+
+    internal static bool? AggregateTruth(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.Every(table.Column("n", SqlTypes.Int32).Gt(Sql.Zero()))).From(table).Single(session);
+    }
+
+    internal static int? AggregateBits(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.BitOrAgg(table.Column("n", SqlTypes.Int32))).From(table).Single(session);
+    }
+
+    internal static string? AggregateText(OrmSession session) =>
+        Sql.Select(Sql.StringAgg(Sql.Literal("cedar"), Sql.Literal(","))).Single(session);
+
+    internal static int? ModalAggregate(OrmSession session) =>
+        Sql.Select(Sql.Mode(Sql.Literal((int?)19))).Single(session);
+
+    internal static long DeclaredKeyRows(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_keyed"), [new TableKeyDefinition(["id"], true, true)]);
+        return Sql.Select(Sql.CountLarge(Sql.Count(table).GetCountTable())).From(table).Single(session);
+    }
+
+    internal static long DistinctDeclaredKeys(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_keyed"), [new TableKeyDefinition(["id"], true, true)]);
+        return Sql.Select(Sql.CountLargeDistinct(table)).From(table).Single(session);
+    }
+
+    internal static long UnqualifiedStarCount(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_keyed"));
+        return Sql.Select(Sql.Count(Sql.Asterisk())).From(table).Single(session);
+    }
+
+    internal static long DistinctQualifiedStars(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.CountLargeDistinct(table.Asterisk())).From(table).Single(session);
+    }
+
+    internal static long UndeclaredKeyRows(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.CountDistinct(table)).From(table).Single(session);
+    }
+
+    internal static short? SmallModalAggregate(OrmSession session) =>
+        Sql.Select(Sql.Mode(Sql.Literal((short?)-7))).Single(session);
+
+    internal static short? EmptySmallBitAggregate(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.BitOrAgg(Sql.Literal((short)-3))).From(table).Where(Sql.False()).Single(session);
+    }
 #endif
 
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
