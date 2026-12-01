@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Runtime.Loader;
 using System.Text;
 using Korda.Orm;
 using Korda.Orm.Compiler.Analysis;
@@ -8,6 +9,7 @@ using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
 internal static class PostgresDomainStoreCases
@@ -74,6 +76,7 @@ internal static class PostgresDomainStoreCases
             catalog.Bindings, catalog.Matches, default);
         if (sites.Length != declarations.Count) throw new InvalidOperationException("Missing domain source site.");
         var edits = new List<SiteReplacement>();
+        var replayChecks = new List<string>();
         for (int i = 0; i < declarations.Count; i++)
         {
             var (name, _, _, type) = declarations[i];
@@ -88,9 +91,32 @@ internal static class PostgresDomainStoreCases
                 throw new InvalidOperationException(name + " lost its domain or base identity.");
             if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var miss)) throw new InvalidOperationException(name + " " + miss);
             edits.Add(edit);
+            if (name is "Price" or "Token" or "Clock" or "NullableText" or "NullableBinary")
+            {
+                var replay = CSharpSyntaxTree.ParseText(edit.GeneratedSource).GetRoot().DescendantNodes()
+                    .OfType<InvocationExpressionSyntax>().Single(invocation =>
+                        invocation.Expression is MemberAccessExpressionSyntax { Name.Identifier.ValueText: "FromCaptured" } &&
+                        invocation.ArgumentList.Arguments.Count == 2);
+                var receiver = replay.ArgumentList.Arguments[0].Expression;
+                replayChecks.Add($"if (({receiver}).Type.Descriptor != ({declarations[i].Source}).Type.Descriptor) return \"{name}\";");
+            }
         }
         var rewritten = RewriteVerifier.Apply(compilation, edits);
         var nullableErrors = rewritten.GetDiagnostics().Where(d => d.Id == "CS8620").ToArray();
         if (nullableErrors.Length != 0) throw new InvalidOperationException(string.Join("\n", nullableErrors.AsEnumerable()));
+        var witness = CSharpSyntaxTree.ParseText("using System; using Korda.Orm; public class DomainReplay { public static string Check() { " +
+            string.Join("\n", replayChecks) + " return string.Empty; } }");
+        using var image = new MemoryStream();
+        var emit = basis.WithAssemblyName("DomainReplayWitness").AddSyntaxTrees(witness).Emit(image);
+        if (!emit.Success) throw new InvalidOperationException(string.Join("\n", emit.Diagnostics));
+        image.Position = 0;
+        var context = new AssemblyLoadContext("DomainReplayWitness", isCollectible: true);
+        try
+        {
+            var type = context.LoadFromStream(image).GetType("DomainReplay", throwOnError: true)!;
+            var failure = type.GetMethod("Check")!.CreateDelegate<Func<string>>()();
+            if (failure.Length != 0) throw new InvalidOperationException(failure + " changed its original descriptor on replay.");
+        }
+        finally { context.Unload(); }
     }
 }
