@@ -417,6 +417,44 @@ internal static partial class Program
         if (string.Join(",", Events) != "null,search") throw new Exception("An outer null guard ran before all its operands.");
     }
 
+    private static long MeasureText(SqliteConnection db, SqliteServices services, int limit, int kind, string value, string search) => kind switch
+    {
+        0 => Sql.Select(Sql.CharLength(Read(value, "value"))).First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+        1 => Sql.Select(Sql.Length(Sql.Upper(Read(value, "value")))).First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+        2 => Sql.Select(Sql.OctetLength(Sql.Value(Read(value, "value")))).First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+        3 => Sql.Select(Sql.BitLength(Read(value, "value"))).First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+        4 => Sql.Select(Sql.Ascii(Read(value, "value"))).First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+        5 => Sql.Select(Sql.Position(search: Read(search, "search"), source: Sql.Value(Read(value, "value"))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+        _ => Sql.Select(Sql.CharLength(Read(value, "value")).Add(Sql.One())).Where(Sql.BitLength(Sql.Literal("A")).Eq(Sql.Literal(8)))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services))
+    };
+
+    private static void CheckTextMeasures(SqliteConnection db, SqliteServices services, int limit, bool original)
+    {
+        long Measure(int kind, string value, string search) => original ? OriginalMeasureText(db, services, limit, kind, value, search) :
+            MeasureText(db, services, limit, kind, value, search);
+        (int Kind, string Value, string Search, long Expected)[] cases = [
+            (0, "Aλ", "", 2), (1, "aλ", "", 2), (2, "Aλ", "", 3), (3, "Aλ", "", 24), (4, "abc", "", 97),
+            (5, "aλb", "λ", 2), (5, "aλb", "?", 0), (6, "Aλ", "", 3)
+        ];
+        foreach (var sample in cases)
+        {
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            long result = Measure(sample.Kind, sample.Value, sample.Search);
+            long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            long expectedSlots = !original && limit == 32766 ? 0 : sample.Kind == 5 ? 2 : 1;
+            if (result != sample.Expected || slots != expectedSlots ||
+                string.Join(",", Events) != (sample.Kind == 5 ? "search,value,profile" : "value,profile"))
+                throw new Exception($"Wrong text measure, evaluation order or route: {sample.Kind}/{result}.");
+        }
+        Events.Clear();
+        try { Measure(5, null!, "x"); throw new Exception("A required text capture accepted null."); }
+        catch (KordaOrmException e) when (e.Code == "KORM-BIND-004") { }
+        if (string.Join(",", Events) != "search,value") throw new Exception("Session ran despite a failed text capture.");
+    }
+
     private static void CheckTextFunctions(SqliteConnection db, SqliteServices services, int limit)
     {
         (string Value, string Trace)[] expected = [
@@ -516,6 +554,8 @@ internal static partial class Program
             CheckLocalQueries(connection, services, limit, original: false);
             CheckTypedValues(connection, services, limit);
             CheckTextFunctions(connection, services, limit);
+            CheckTextMeasures(connection, services, limit, original: true);
+            CheckTextMeasures(connection, services, limit, original: false);
             CheckRawText(connection, services, limit, original: true);
             CheckRawText(connection, services, limit, original: false);
             CheckConditional(connection, services, limit, original: true);

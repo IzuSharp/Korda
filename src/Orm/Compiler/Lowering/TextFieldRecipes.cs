@@ -21,6 +21,19 @@ internal static class TextFieldRecipes
         [("Korda.Orm.Sql.Upper", 1)] = fields => Sql.Upper(fields[0]),
     };
 
+    private static readonly Dictionary<(string Method, int Arity), Func<Field<string>[], Field<int>>> Measures = new()
+    {
+        [("Korda.Orm.Sql.Ascii", 1)] = fields => Sql.Ascii(fields[0]),
+        [("Korda.Orm.Sql.BitLength", 1)] = fields => Sql.BitLength(fields[0]),
+        [("Korda.Orm.Sql.CharLength", 1)] = fields => Sql.CharLength(fields[0]),
+        [("Korda.Orm.Sql.Length", 1)] = fields => Sql.Length(fields[0]),
+        [("Korda.Orm.Sql.OctetLength", 1)] = fields => Sql.OctetLength(fields[0]),
+        [("Korda.Orm.Sql.Position", 2)] = fields => Sql.Position(fields[0], fields[1]),
+    };
+
+    internal static bool IsMeasure(MethodBinding binding) => Measures.ContainsKey((binding.SemanticRecipeId, binding.ParameterRoles.Length));
+    internal static Field<int> Measure(MethodBinding binding, Field<string>[] fields) =>
+        Measures[(binding.SemanticRecipeId, fields.Length)](fields);
     internal static bool Has(MethodBinding binding) => Functions.ContainsKey((binding.SemanticRecipeId, binding.ParameterRoles.Length));
     internal static Field<string> Construct(MethodBinding binding, Field<string>[] fields) =>
         Functions[(binding.SemanticRecipeId, fields.Length)](fields);

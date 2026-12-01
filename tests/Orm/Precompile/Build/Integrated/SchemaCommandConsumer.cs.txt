@@ -1,0 +1,45 @@
+using Example.Archive;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+internal static class SchemaCommands
+{
+    private static int Insert(SqliteConnection db, SqliteServices services, int limit) =>
+        Sql.InsertInto(Tables.Archive.Table).DefaultValues().Execute(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+
+    private static Task<int> InsertAsync(SqliteConnection db, SqliteServices services, int limit, CancellationToken token) =>
+        MutationExecutionExtensions.ExecuteAsync(cancellationToken: token, session: OrmSession.Borrow(db, SqliteProfile.Create(limit), services),
+            mutation: DmlOperations.DefaultValues(command: Sql.InsertInto(target: Tables.Archive.Table)));
+
+    private static Task<int> Delete(SqliteConnection db, SqliteServices services, int limit) =>
+        Sql.DeleteFrom(Tables.Archive.Table).Where(Sql.True()).ExecuteAsync(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+
+    private static int Keep(SqliteConnection db, SqliteServices services, int limit) =>
+        DmlOperations.Where(predicate: Sql.False(), command: Sql.DeleteFrom(Tables.Archive.Table)).Execute(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+
+    internal static void Verify(SqliteConnection db)
+    {
+        long Count(string predicate)
+        {
+            using var query = db.CreateCommand();
+            query.CommandText = "SELECT COUNT(*) FROM Archive " + predicate;
+            return (long)query.ExecuteScalar()!;
+        }
+        foreach (int limit in new[] { 32766, 41 })
+        {
+            var profile = SqliteProfile.Create(limit);
+            var services = new SqliteServices(profile, SqliteServices.DefaultCodecs);
+            long before = Count("");
+            long defaults = Count("WHERE Id = 19");
+            var canceled = new CancellationToken(canceled: true);
+            try { _ = InsertAsync(db, services, limit, canceled); throw new Exception("The original nonquery cancels before returning its Task."); }
+            catch (OperationCanceledException error) when (error.CancellationToken == canceled) { }
+            if (Count("") != before || Insert(db, services, limit) != 1 || InsertAsync(db, services, limit, default).GetAwaiter().GetResult() != 1 ||
+                Count("WHERE Id = 19") != defaults + 2 || Keep(db, services, limit) != 0 || Count("") != before + 2 ||
+                Delete(db, services, limit).GetAwaiter().GetResult() != before + 2 || Count("") != 0)
+                throw new Exception("A nonquery changed the affected-row count, selected SQL target, or database contents.");
+        }
+    }
+}
