@@ -20,16 +20,24 @@ internal static class ExplicitScalarCompiler
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var known = SessionProfileFacts.ExactFactoryProfile(source.Profile, model, token);
-        var (node, shape) = source.ValueType.Carrier switch
+        var slot = new SlotId(1);
+        var parameter = SqlSemanticBuilder.Parameter(slot, descriptor) with { DeclaredName = "explicit" };
+        SqlNode expression = source.Handles.Length == 2
+            ? SqlSemanticBuilder.ScalarFunction(FunctionId.BitXor, [parameter, parameter], [descriptor, descriptor], descriptor)
+            : parameter;
+        var column = SqlSemanticBuilder.ProjectColumn(expression, descriptor, 0, ordinalAliases: false);
+        var shape = ResultShape.Flat([column]);
+        var node = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
+        switch (source.ValueType.Carrier)
         {
-            SpecialType.System_Int32 => Render(SqlTypes.Int32, source.Handles.Length == 2 ? static f => Sql.BitXor(f, f) : null),
-            SpecialType.System_Int64 => Render(SqlTypes.Int64),
-            SpecialType.System_String => Render(SqlTypes.Text),
-            SpecialType.System_Boolean => Render(SqlTypes.Boolean),
-            SpecialType.System_Decimal => Render(SqlTypes.Decimal),
-            SpecialType.System_Double => Render(SqlTypes.Float64),
-            _ => throw new InvalidOperationException("Unsupported explicit parameter type.")
-        };
+            case SpecialType.System_Int32: Render(SqlTypes.Int32); break;
+            case SpecialType.System_Int64: Render(SqlTypes.Int64); break;
+            case SpecialType.System_String: Render(SqlTypes.Text); break;
+            case SpecialType.System_Boolean: Render(SqlTypes.Boolean); break;
+            case SpecialType.System_Decimal: Render(SqlTypes.Decimal); break;
+            case SpecialType.System_Double: Render(SqlTypes.Float64); break;
+            default: throw new InvalidOperationException("Unsupported explicit parameter type.");
+        }
 
         var steps = ImmutableArray.CreateBuilder<EvaluationStep>();
         int Step(EvaluationStepKind kind, IOperation operation, params int[] dependencies)
@@ -56,23 +64,21 @@ internal static class ExplicitScalarCompiler
             "Args_" + site.SiteId, shape, identity.CanonicalName, [], [.. profiles.Where(p => templates.ContainsKey(p.Name))], replay, "Entry_" + site.SiteId)
             { ExplicitScalar = source };
 
-        (QueryNode Node, ResultShape Shape) Render<T>(SqlType<T> type, Func<Field<T>, Field<T>>? repeat = null)
+        void Render<T>(SqlType<T> type)
         {
-            // The original declaration validates and names the real handle. The host uses one
-            // stable slot for all occurrences of that same local in this proved region.
-            var handle = new Param<T>(new SlotId(1), "explicit", type);
-            var field = Sql.Value(handle);
-            var query = Sql.Select(repeat is null ? field : repeat(field));
+            // Supply the renderer its actual built-in CLR result type. The complete SQL node
+            // and declared layout above are built independently of this typed result carrier.
+            var field = new Field<T>(type, expression, ParameterValues.Empty);
+            var query = new Query<T>(new Projection<T>(shape, [field]), node, ParameterValues.Empty);
             foreach (var (profile, template) in ProfileLowering.Render(profiles, known, p => SqlRenderer.Render(query, p), rejected, token, knownSource: "render"))
             {
-                if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot != handle.Id || p.Type != descriptor || p.ElementIndex != -1))
+                if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot != slot || p.Type != descriptor || p.ElementIndex != -1))
                     throw new InvalidOperationException("Unexpected explicit scalar occurrence.");
                 templates.Add(profile.Name, new(template.Id, template.Sql, template.Profile, template.Parameters,
                     template.ListParameters, template.Result) { AppliedRuleIds = template.AppliedRuleIds });
                 layouts.Add(new(0, profile.Name), new([], [.. template.Parameters.Select(p =>
                     new OccurrenceTokenBinding(p.Ordinal, 0, -1, TokenSourceKind.ExplicitParameterInput, 0, 0))]));
             }
-            return (query.Node, query.Projection.Shape);
         }
     }
 }
