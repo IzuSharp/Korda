@@ -199,7 +199,7 @@ internal static class CompiledSiteEmitter
                 }
                 else
                 {
-                    string? columnType = plan.ResultShape is { Columns.Length: > 1 } ? null : plan.DtoProjection?.ColumnType.Keyword ?? (resultType == "string?" ? "string" : resultType);
+                    string? columnType = plan.ResultShape is { Columns.Length: > 1 } ? null : plan.DtoProjection?.ColumnType.Keyword ?? (resultType is "string?" or "byte[]?" ? resultType[..^1] : resultType);
                     string initializer = StaticTemplateEmitter.Flat(template, profile, resultType, columnType);
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");

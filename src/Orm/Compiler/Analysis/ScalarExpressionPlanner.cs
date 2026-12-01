@@ -62,7 +62,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
-        if (ScalarFunctionRecipes.TryGet(binding, out var function) && ScalarFunctions.Signature(function) is { } signature)
+        if (ScalarFunctionRecipes.TryGet(binding, out var function) && ScalarFunctionRecipes.Signature(function, call.TargetMethod) is { } signature)
         {
             if (call.Arguments.Length < signature.MinimumArguments || (!signature.Variadic && call.Arguments.Length > signature.Inputs.Length) ||
                 !MatchesScalarType(carrier, signature.Result))
@@ -122,7 +122,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             if (!constant.HasValue)
                 return Reject(value.Value, "ORMPC004", "A structural SQL literal requires a C# constant.");
             if (constant.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable &&
-                !ScalarValueType.UsesInferredText(binding, call.TargetMethod))
+                !ScalarValueType.UsesInferredReference(binding, call.TargetMethod))
                 return Reject(value.Value, "ORMPC008", "NULL cannot be a structural literal of a required SQL type.");
             return new(binding, call, constant.Value, null, [], []);
         }
@@ -254,9 +254,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                 [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
             var descriptor = Metadata(value.ParameterType, model.Compilation,
-                receiverType ?? (ScalarValueType.UsesInferredText(binding, call.TargetMethod) ||
-                    ScalarFunctionRecipes.HasNullableTextInput(binding, call.TargetMethod.Parameters[value.ParameterOrdinal])
-                    ? SqlTypes.NullableText.Descriptor : null));
+                receiverType ?? ScalarFunctionRecipes.ReferenceCapture(binding, call.TargetMethod, call.TargetMethod.Parameters[value.ParameterOrdinal]));
             Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
                 capture, null, step, result.Count));
             result.Add(new(result.Count, ordinal, value.ParameterType, descriptor));

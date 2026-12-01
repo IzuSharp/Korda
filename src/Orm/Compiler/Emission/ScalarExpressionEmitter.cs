@@ -174,11 +174,10 @@ internal sealed class ScalarExpressionEmitter
                     if ((uint)ordinal >= (uint)site.Captures.Length)
                         throw RewriteVerifier.Invalid("The expression references an unavailable capture.");
                     var slot = site.Captures[ordinal];
-                    bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method) ||
-                        ScalarFunctionRecipes.HasNullableTextInput(node.Binding, parameter) ||
-                        ScalarComparisonRecipe.Matches(node.Binding.OperationId) && scalar.Carrier == SpecialType.System_String &&
-                        slot.Descriptor == SqlTypes.NullableText.Descriptor;
-                    var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
+                    var referenceType = ScalarFunctionRecipes.ReferenceCapture(node.Binding, method, parameter);
+                    if (ScalarComparisonRecipe.Matches(node.Binding.OperationId) && scalar.Carrier == SpecialType.System_String &&
+                        slot.Descriptor == SqlTypes.NullableText.Descriptor) referenceType = slot.Descriptor;
+                    var expectedDescriptor = referenceType ?? scalar.Descriptor;
                     if (slot.CaptureGuard is not null ||
                         slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != scalar ||
                         slot.Descriptor != expectedDescriptor || slot.Operation.SourceSpan != syntax.Span || slot.Ordinal != ordinal ||
@@ -186,7 +185,7 @@ internal sealed class ScalarExpressionEmitter
                             s.CaptureOrdinal == ordinal && s.ResultOrdinal == slot.ResultOrdinal)))
                         throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
                     string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" :
-                        inferredText ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
+                        referenceType is not null ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
                     sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
@@ -207,9 +206,10 @@ internal sealed class ScalarExpressionEmitter
         string replay = node.Binding.OperationId switch
         {
             "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
-            "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredText(node.Binding, method) &&
+            "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredReference(node.Binding, method) &&
                 call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>
-                Orm + "Sql.Literal<string>(" + (node.ConstantValue is null ? "null!" : LiteralOperand(node.ConstantValue)) + ")",
+                Orm + "Sql.Literal<" + ScalarValueType.Find(method.TypeArguments[0])!.Keyword + ">(" +
+                (node.ConstantValue is null ? "null!" : LiteralOperand(node.ConstantValue)) + ")",
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" &&
                 ScalarLiteralConstant.Read(call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value, site.Site.MaxSqlBytes, out _) is { HasValue: true } constant &&
                 Equals(constant.Value, node.ConstantValue) =>

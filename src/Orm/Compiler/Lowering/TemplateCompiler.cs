@@ -44,6 +44,7 @@ internal static class TemplateCompiler
             nameof(SqlTypes.NullableFloat32) => Render<float?>(e => fields.Leaf(e, SqlTypes.NullableFloat32)),
             nameof(SqlTypes.NullableDecimal) => Render<decimal?>(e => fields.Leaf(e, SqlTypes.NullableDecimal)),
             nameof(SqlTypes.Boolean) => Render<bool>(e => fields.Leaf(e, SqlTypes.Boolean)),
+            nameof(SqlTypes.Binary) => Render(fields.Binary),
             nameof(SqlTypes.Text) => Render(fields.Text),
             nameof(SqlTypes.Float64) => Render<double>(e => fields.Leaf(e, SqlTypes.Float64)),
             nameof(SqlTypes.NullableFloat64) => Render<double?>(e => fields.Leaf(e, SqlTypes.NullableFloat64)),
