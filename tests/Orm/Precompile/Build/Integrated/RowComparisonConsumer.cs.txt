@@ -40,6 +40,19 @@ internal static class RowComparisonConsumer
 
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
+            foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
+            {
+                var reads = new List<string>();
+                string? Text(string name) { reads.Add(name); return name == "left text" ? left : right; }
+                int Number(string name) { reads.Add(name); return 42; }
+                OrmSession Session() { reads.Add("session"); return session; }
+                long before = Sql.Param("start", SqlTypes.Int32).Id.Value;
+                int actual = original ? OriginalRows.EqualFields(Text, Number, Session) : CompiledRows.EqualFields(Text, Number, Session);
+                long slots = Sql.Param("end", SqlTypes.Int32).Id.Value - before - 1;
+                if (actual != expected || slots != (!original && hit ? 0 : 4) ||
+                    string.Join(",", reads) != "left number,left text,right text,right number,session")
+                    throw new Exception("Comparing separate row fields lost named argument order or SQL UNKNOWN.");
+            }
             foreach (string? expected in new[] { "chosen", null })
             {
                 var reads = new List<string>();

@@ -14,7 +14,11 @@ internal static class FixedRowComparison
             return method.Parameters.Length == method.Arity && method.Parameters.All(p =>
                 p.Type is INamedTypeSymbol { MetadataName: "Field`1", ContainingNamespace.Name: "Orm" });
         if (method.Parameters[0].Type is not INamedTypeSymbol { Name: "RowExpression" } row ||
-            row.Arity != method.Arity || !method.Parameters.All(p => SymbolEqualityComparer.Default.Equals(row, p.Type))) return false;
+            row.Arity != method.Arity) return false;
+        if (binding.OperationId == "row.compare" && FieldArguments(method))
+            return method.ContainingType.Name == nameof(ExtendedRowOperations) &&
+                method.Name is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge" or "IsDistinctFrom" or "IsNotDistinctFrom";
+        if (!method.Parameters.All(p => SymbolEqualityComparer.Default.Equals(row, p.Type))) return false;
         return binding.OperationId switch
         {
             "row.compare" when method.Parameters.Length == 2 => method.ContainingType.Name switch
@@ -34,6 +38,19 @@ internal static class FixedRowComparison
             _ => false
         };
     }
+
+    internal static bool FieldArguments(IMethodSymbol method)
+    {
+        if (method.Parameters.Length != method.Arity + 1) return false;
+        for (int i = 0; i < method.Arity; i++)
+        {
+            if (method.Parameters[i + 1].Type is not INamedTypeSymbol
+                { MetadataName: "Field`1", TypeArguments: [var carrier], ContainingNamespace.Name: "Orm" } ||
+                !SymbolEqualityComparer.Default.Equals(carrier, method.TypeArguments[i])) return false;
+        }
+        return true;
+    }
+
     internal static int? ComponentOrdinal(IMethodSymbol method) => method.OriginalDefinition.ReturnType is
         INamedTypeSymbol { Name: "Field", TypeArguments: [ITypeParameterSymbol { TypeParameterKind: TypeParameterKind.Method } component] }
         ? component.Ordinal : null;
@@ -53,7 +70,8 @@ internal sealed partial class ScalarFieldCompiler
                 return name == "NotIn" ? Sql.True() : Sql.False();
             if (expression.Binding.OperationId == "row.null-test")
                 return RowSemantics.NullTest(left, empty, name == "IsNotNull");
-            var right = Row(operands[1]);
+            var right = FixedRowComparison.FieldArguments(expression.Invocation.TargetMethod)
+                ? RowSemantics.Row([.. operands.Skip(1).Select(Field)]) : Row(operands[1]);
             if (expression.Binding.OperationId == "row.range")
                 return ExtendedRowOperations.RowRange(left, empty, right, empty, Row(operands[2]), empty,
                     name is "BetweenSymmetric" or "NotBetweenSymmetric", name is "NotBetween" or "NotBetweenSymmetric");
@@ -90,25 +108,25 @@ internal sealed partial class ScalarFieldCompiler
         if (expression.Binding.OperationId != "row.constructor")
             throw new InvalidOperationException("A fixed row requires a proved constructor.");
         return [.. expression.Operands.Select(Field)];
-
-        IField Field(ScalarExpressionPlan child) => child.Invocation.TargetMethod.ReturnType switch
-        {
-            INamedTypeSymbol { TypeArguments: [{ SpecialType: var carrier }] } => carrier switch
-            {
-                SpecialType.System_SByte => Leaf(child, SqlTypes.Int8),
-                SpecialType.System_Byte => Leaf(child, SqlTypes.UInt8),
-                SpecialType.System_Int16 => Leaf(child, SqlTypes.Int16),
-                SpecialType.System_UInt16 => Leaf(child, SqlTypes.UInt16),
-                SpecialType.System_UInt32 => Leaf(child, SqlTypes.UInt32),
-                SpecialType.System_Int32 => Int32(child),
-                SpecialType.System_Int64 => Int64(child),
-                SpecialType.System_String => Text(child),
-                SpecialType.System_Boolean => Leaf(child, SqlTypes.Boolean),
-                SpecialType.System_Double => Leaf(child, SqlTypes.Float64),
-                SpecialType.System_Decimal => Leaf(child, SqlTypes.Decimal),
-                _ => throw new InvalidOperationException("Unknown scalar row component.")
-            },
-            _ => throw new InvalidOperationException("Expected a typed row field.")
-        };
     }
+
+    private IField Field(ScalarExpressionPlan child) => child.Invocation.TargetMethod.ReturnType switch
+    {
+        INamedTypeSymbol { TypeArguments: [{ SpecialType: var carrier }] } => carrier switch
+        {
+            SpecialType.System_SByte => Leaf(child, SqlTypes.Int8),
+            SpecialType.System_Byte => Leaf(child, SqlTypes.UInt8),
+            SpecialType.System_Int16 => Leaf(child, SqlTypes.Int16),
+            SpecialType.System_UInt16 => Leaf(child, SqlTypes.UInt16),
+            SpecialType.System_UInt32 => Leaf(child, SqlTypes.UInt32),
+            SpecialType.System_Int32 => Int32(child),
+            SpecialType.System_Int64 => Int64(child),
+            SpecialType.System_String => Text(child),
+            SpecialType.System_Boolean => Leaf(child, SqlTypes.Boolean),
+            SpecialType.System_Double => Leaf(child, SqlTypes.Float64),
+            SpecialType.System_Decimal => Leaf(child, SqlTypes.Decimal),
+            _ => throw new InvalidOperationException("Unknown scalar row component.")
+        },
+        _ => throw new InvalidOperationException("Expected a typed row field.")
+    };
 }

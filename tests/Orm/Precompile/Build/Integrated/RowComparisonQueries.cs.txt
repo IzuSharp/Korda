@@ -16,6 +16,10 @@ internal static class CompiledRows
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(a), Sql.Value<string>(first!))
             .Ne(Sql.Row(Sql.Value(b), Sql.Value<string>(second!)))).SingleOrDefault(session);
 
+    internal static int EqualFields(Func<string, string?> text, Func<string, int> number, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(number("left number")), Sql.Value<string>(text("left text")!))
+            .Eq(f2: Sql.Value<string>(text("right text")!), f1: Sql.Value(number("right number")))).FirstOrDefault(session());
+
     internal static string? SecondField(Func<string?> text, Func<int> number, Func<OrmSession> session) =>
         Sql.Select(Sql.Row(f2: Sql.Value<string>(text()!), f1: Sql.Value(number())).Field2()).Single(session());
 

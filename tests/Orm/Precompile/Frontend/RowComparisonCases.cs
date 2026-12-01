@@ -22,9 +22,11 @@ internal static class RowComparisonCases
             string[] carriers = ["sbyte", "byte", "short", "ushort", "uint"];
             string Value(string side, int i, bool mixed) => mixed && degree == carriers.Length
                 ? $"({carriers[i - 1]}){side}[{i - 1}]" : $"{side}[{i - 1}]";
-            string Row(string side, bool mixed = true) => "Sql.Row(" + string.Join(", ", Enumerable.Range(1, degree).Reverse().Select(i =>
-                $"f{i}: Sql.Value({Value(side, i, mixed)})")) + ")";
-            string[] operations = [.. comparisons, .. Enumerable.Range(1, degree).Select(i => $"Field{i}")];
+            string Fields(string side, bool mixed = true) => string.Join(", ", Enumerable.Range(1, degree).Reverse().Select(i =>
+                $"f{i}: Sql.Value({Value(side, i, mixed)})"));
+            string Row(string side, bool mixed = true) => $"Sql.Row({Fields(side, mixed)})";
+            string[] fieldComparisons = ["Eq", "Ne", "Gt", "Ge", "Lt", "Le", "IsDistinctFrom", "IsNotDistinctFrom"];
+            string[] operations = [.. comparisons, .. fieldComparisons.Select(op => "WithFields" + op), .. Enumerable.Range(1, degree).Select(i => $"Field{i}")];
             foreach (var op in operations)
             {
                 string condition = op switch
@@ -32,6 +34,7 @@ internal static class RowComparisonCases
                     "IsNull" or "IsNotNull" or "In" or "NotIn" => $"{Row("a")}.{op}()",
                     "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric" =>
                         $"{Row("a")}.{op}(upper: {Row("b")}, lower: {Row("a")})",
+                    _ when op.StartsWith("WithFields", StringComparison.Ordinal) => $"{Row("a")}.{op[10..]}({Fields("b")})",
                     _ => $"{Row("a")}.{op}({Row("b")})"
                 };
                 string query = op.StartsWith("Field", StringComparison.Ordinal)
