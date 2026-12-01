@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "5f8a2c3f698fb1bea394eecbeb0c3dc29f724fd19adf12533a4d03a3a344e087";
+    internal const string Hash = "fc7cbec371fb439c706803c658767aeedb4d446359f7f526ee65aeb0e1f99308";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -18644,6 +18644,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "integral", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor", "relation.values-native-int64"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.values", "json", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "text", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "time", SqlCapabilityState.Emulated,
@@ -25425,6 +25427,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "integral", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor", "relation.values-native-int64"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.values", "json", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "text", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "time", SqlCapabilityState.Emulated,

@@ -42023,6 +42023,20 @@
     },
     {
       "OperationId": "relation.values",
+      "AvailabilityId": "json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
       "AvailabilityId": "text",
       "State": "Emulated",
       "ValidatorIds": [

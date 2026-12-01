@@ -24,6 +24,20 @@ internal static class ValuesSqlWriter
         var facets = type.Facets;
         if (facets.Domain is not null || facets.ElementType is not null || cell.ConversionId is not null)
             throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+        if (type == Sql.GetDataType<JsonText>().Descriptor || type == Sql.GetDataType<JsonText?>().Descriptor)
+        {
+            if (capabilities.Require("relation.values", "json").State != SqlCapabilityState.Emulated)
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+            if (writer.Profile.Family == DatabaseFamily.MySql) WriteCast("JSON");
+            else
+            {
+                // MariaDB 11.8 represents JSON as text. Its root path keeps the complete document and SQL NULL.
+                writer.Write("JSON_EXTRACT(");
+                writer.Visit(cell.Value, 0);
+                writer.Write(", '$')");
+            }
+            return;
+        }
         if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor)
         {
             var row = capabilities.Require("relation.values", "float32");

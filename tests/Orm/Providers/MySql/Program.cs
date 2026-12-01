@@ -39,6 +39,7 @@ await IntegerValueCases.Run(session, db, services);
 await IntegerValuesTableTests.Run(session, db, services.Profile);
 await BooleanResultTests.Run(session, db, services);
 await BooleanValuesTests.Run(session, db, services.Profile);
+await JsonValuesTests.Run(session, db, services.Profile);
 await DurationCases.Run(db, services);
 await DurationCases.CheckFluent(session, services.Profile);
 await ScalarTests.Run(db,services);
