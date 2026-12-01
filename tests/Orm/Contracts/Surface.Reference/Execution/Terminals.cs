@@ -13,6 +13,7 @@ public sealed class OrmSession : IAsyncDisposable
         CommandOptions? options = null) => throw null!;
     public static OrmSession Own(DbConnection connection, SqlProfile profile,
         ProviderServices services, CommandOptions? options = null) => throw null!;
+    public static bool MatchesCompiledProfile(OrmSession? session, SqlProfile candidate) => throw null!;
     public ValueTask DisposeAsync() => throw null!;
 }
 public static class QueryExecutionExtensions
