@@ -42,6 +42,47 @@ internal static class CompiledRows
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value("required", SqlTypes.Text))
             .Eq(read())).FirstOrDefault(session());
 
+    internal static int RecordMembers(Func<string, Row<int, string>> read, Func<string> value, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value(value(), SqlTypes.Text))
+            .In(read("first"), read("second"))).FirstOrDefault(session());
+
+    internal static int ReversedRecordMembers(Func<string, Row<int, string>> read, Func<string> value, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.NotIn(
+            values: (IEnumerable<Row<int, string>>)new[] { read("first"), read("second") },
+            left: Sql.Row(Sql.Value(3), Sql.Value(value(), SqlTypes.Text)))).FirstOrDefault(session());
+
+    internal static int SqlMembers(Func<string, string> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value<string>(read("left")))
+            .In(Sql.Row(Sql.Value(3), Sql.Value<string>(read("first"))),
+                Sql.Row(Sql.Value(3), Sql.Value<string>(read("second"))))).FirstOrDefault(session());
+
+    internal static int ReversedSqlMembers(Func<string, string> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.NotIn(
+            rows: (IEnumerable<RowExpression<int, string>>)new[] {
+                Sql.Row(Sql.Value(3), Sql.Value<string>(read("first"))), Sql.Row(Sql.Value(3), Sql.Value<string>(read("second"))) },
+            left: Sql.Row(Sql.Value(3), Sql.Value<string>(read("left"))))).FirstOrDefault(session());
+
+    internal static int CheckedSqlMembers(int value, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.One()).In(
+            checked((IEnumerable<RowExpression<int>>)new[] { Sql.Row(Sql.Value(value + 1)) }))).FirstOrDefault(session());
+
+    internal static int EmptySqlMembers(Func<int> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(read())).NotIn(new RowExpression<int>[] { })).FirstOrDefault(session());
+
+    internal static int SubqueryEqual(Func<string, int> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(
+            right: Sql.Select(Sql.Value(read("right first")), Sql.Value(read("right second"))).Where(Sql.True()),
+            comparison: ComparisonKind.Eq,
+            left: Sql.Row(Sql.Value(read("left first")), Sql.Value(read("left second"))))).FirstOrDefault(session());
+
+    internal static int SubqueryMember(string? value, string? other, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value<string>(value!)).In(
+            Sql.SelectDistinct(Sql.Value(3), Sql.Value<string>(other!)))).FirstOrDefault(session);
+
+    internal static int QuantifiedMember(int left, int right, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value(left)).Eq(Sql.Any(
+            Sql.Select(Sql.Value(3), Sql.Value(right))))).FirstOrDefault(session);
+
     internal static string ReadRecordField(Func<Row<int, string>> read, Func<string> schema, Func<OrmSession> session) =>
         Sql.Select(ExtendedRowOperations.Record(values: read(),
             left: Sql.Row(Sql.Value(3), Sql.Value(schema(), SqlTypes.Text))).Field2()).Single(session());
