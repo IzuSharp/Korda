@@ -17,5 +17,21 @@ internal static class FloatingValuesTests
         double?[] expected = [null, -double.MaxValue, double.Epsilon, nextAfterOne];
         if (!rows.SequenceEqual(expected))
             throw new InvalidOperationException($"VALUES changed Double precision or SQL NULL: {string.Join(", ", rows)}.");
+
+        var singleType = SqlTypes.NullableFloat32;
+        var nextSingle = float.BitIncrement(1f);
+        var singles = Sql.Values(
+            Sql.Row(Sql.Value<float?>(null, singleType)),
+            Sql.Row(Sql.Value<float?>(-float.MaxValue, singleType)),
+            Sql.Row(Sql.Value<float?>(float.Epsilon, singleType)),
+            Sql.Row(Sql.Literal<float?>(nextSingle, singleType)),
+            Sql.Row(Sql.Literal<float?>(float.MaxValue, singleType)));
+        var cte = Sql.Cte("float_values", Sql.Select(singles.Column("c1", singleType).As("n")).From(singles));
+        var source = cte.As("s");
+        var number = source.Column("n", singleType);
+        var results = await Sql.Select(number).From(source).With(cte).OrderBy(number.Asc()).ToListAsync(session);
+        float?[] exact = [null, -float.MaxValue, float.Epsilon, nextSingle, float.MaxValue];
+        if (!results.SequenceEqual(exact))
+            throw new InvalidOperationException($"VALUES changed Single precision or SQL NULL: {string.Join(", ", results)}.");
     }
 }

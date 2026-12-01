@@ -58,6 +58,8 @@ internal static class ScalarCodecs
         Add("int16", MySqlDbType.Int64, (r,i) => checked((short)r.GetInt64(i)), accepts: SignedCast, readOnly: "cast.int16.checked");
         Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)), accepts: SignedCast, readOnly: "cast.int32.checked");
 
+        Add("float32", MySqlDbType.Double, (r,i) => ExactSingle(r.GetDouble(i)), readOnly: "values.float32.exact");
+
         var strictUtf8 = new UTF8Encoding(false, true);
         foreach (var id in family == DatabaseFamily.MySql ? new[]{"json"} : new[]{"json", "text"})
             b.AddRead<ReadOnlyMemory<byte>>(new(id), "nested.payload.utf8", new ScalarCodec<ReadOnlyMemory<byte>>(id,
@@ -82,6 +84,13 @@ internal static class ScalarCodecs
             Register(new ScalarCodec<T?>(id,native,accepts,(r,i) => read(r,i),v => encode(v!.Value),v => output(v)),
                 id, readOnly, conversions);
         }
+    }
+
+    private static float ExactSingle(double value)
+    {
+        float single = (float)value;
+        return float.IsFinite(single) && (double)single == value ? single :
+            throw new OverflowException("The DOUBLE wire value is not an exact finite binary32 value.");
     }
 
     private static bool Boolean(sbyte value) => value switch { 0 => false, 1 => true, _ => throw new OverflowException("Expected 0 or 1.") };

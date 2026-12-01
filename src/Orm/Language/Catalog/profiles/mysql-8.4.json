@@ -41902,6 +41902,22 @@
     },
     {
       "OperationId": "relation.values",
+      "AvailabilityId": "float32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
       "AvailabilityId": "float64",
       "State": "Emulated",
       "ValidatorIds": [
