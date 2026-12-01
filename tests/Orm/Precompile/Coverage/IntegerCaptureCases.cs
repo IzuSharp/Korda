@@ -53,7 +53,7 @@ internal static class IntegerCaptureCases
             string? conversion = (profile.Family, sample.GetProperty("Operation").GetString()) switch
             {
                 (DatabaseFamily.MySql or DatabaseFamily.MariaDb, "scalar.bitXor") => "cast.int32.checked",
-                (DatabaseFamily.MariaDb, "arithmetic.subtract") => "mariadb.arithmetic.int64",
+                (DatabaseFamily.MariaDb, "arithmetic.subtract") => "mariadb.signed.int64",
                 _ => null
             };
             if (template.Sql != expected.GetProperty("Sql").GetString() ||
