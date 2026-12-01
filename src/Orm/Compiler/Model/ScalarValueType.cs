@@ -5,6 +5,8 @@ namespace Korda.Orm.Compiler.Model;
 // The compiler knows these provider-independent scalar capture contracts without loading application types.
 internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, string Member, SqlTypeDescriptor Descriptor)
 {
+    internal static readonly ScalarValueType Xml = new(SpecialType.None, "global::Korda.Orm.SqlXml", nameof(SqlXml.Type), SqlXml.Type.Descriptor);
+
     private static readonly ScalarValueType Binary = new(SpecialType.System_Array, "byte[]", nameof(SqlTypes.Binary), SqlTypes.Binary.Descriptor);
     private static readonly ScalarValueType[] Types =
     [
@@ -109,6 +111,7 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
 
     internal static ScalarValueType Of(SqlTypeDescriptor descriptor) =>
         Array.Find(PostgresDeclarationRecipe.Closed, recipe => recipe.ValueType.Descriptor == descriptor)?.ValueType ??
+        (descriptor.Id.Value == "xml" && descriptor.ClrIdentity == SqlXml.Type.Descriptor.ClrIdentity ? Xml : null) ??
         Array.Find(DocumentScalar.Carriers, entry => entry.Descriptor == descriptor) ??
         Array.Find(Types, entry => entry.Descriptor.ClrIdentity == descriptor.ClrIdentity) ??
         throw new InvalidOperationException("Unsupported portable scalar capture type.");

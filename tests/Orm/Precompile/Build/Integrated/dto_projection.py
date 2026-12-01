@@ -35,6 +35,11 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    xml = [s for s in sites if any(op.startswith("model.e14.") for op in s["bindingIds"])]
+    assert len(xml) == 3 and all(len(site["templates"]) == 1 for site in xml)
+    assert sum("model.e14.xmlexists.read-passingmechanism" in site["bindingIds"] for site in xml) == 2
+    assert any("model.e14.xmlelement.read-attributes" in site["bindingIds"] for site in xml)
+    sites = [site for site in sites if site not in xml]
     document_access = [s for s in sites if any(op.startswith(("document.json-get-", "document.jsonb-get-")) for op in s["bindingIds"])]
     assert len(document_access) == 9 and all(len(s["templates"]) == 1 for s in document_access)
     selected = {op for s in document_access for op in s["bindingIds"] if op.startswith("model.e13.")}

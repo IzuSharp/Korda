@@ -5,7 +5,7 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace Korda.Orm.Compiler.Model;
 
-internal enum StructuralInputType { ArrayType, ElementType, Int32, Text, Json, Jsonb }
+internal enum StructuralInputType { ArrayType, ElementType, Int32, Text, Json, Jsonb, Xml }
 
 internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argument, SqlTypeDescriptor Descriptor, StructuralInputType TypeSource, int? ElementIndex = null)
 {

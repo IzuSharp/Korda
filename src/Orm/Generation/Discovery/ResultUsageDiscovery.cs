@@ -177,6 +177,8 @@ internal static class ResultUsageDiscovery
                 type.TypeArguments[0].SpecialType is SpecialType.System_Int32 or SpecialType.System_Int64
                 && type.ContainingAssembly.Name == "Korda.Orm.AdvancedTypes" &&
                 SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, type.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.SqlRange`1")))
+            || (type.Arity == 0 && type.Name == "SqlXml" && type.ContainingAssembly.Name == "Korda.Orm.Language" &&
+                SymbolEqualityComparer.Default.Equals(type, type.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.SqlXml")))
             || (type.Name is "DynamicRecord" or "SqlTupleId" or "SqlOffsetTime" or "SqlInet" or "JsonText" or "JsonbText" && type.Arity == 0 && type.ContainingType is null &&
                 type.ContainingNamespace.ToDisplayString() == "Korda.Orm" && type.ContainingAssembly.Name == "Korda.Orm.Contracts");
     }

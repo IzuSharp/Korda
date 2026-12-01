@@ -26,6 +26,7 @@ internal sealed partial class ScalarCodecs
             "float64", NpgsqlDbType.Double, ["float4", "float8"], v => v, v => v, read: (reader, i) => ReadFloatingAggregate(reader, i)));
         Identity<decimal>("decimal", NpgsqlDbType.Numeric, "numeric", "aggregate.numeric-avg.decimal", "aggregate.decimal-sum.decimal");
         Identity<Guid>("uuid", NpgsqlDbType.Uuid, "uuid");
+        Add<SqlXml, string>("xml", NpgsqlDbType.Xml, ["xml"], value => value.Data, SqlXml.ValueOf);
         Add<string, string>("text", NpgsqlDbType.Text, ["text", "varchar", "bpchar"], v => v, v => v);
         Add<byte[], byte[]>("binary", NpgsqlDbType.Bytea, ["bytea"], v => v, v => v.AsSpan().ToArray());
         builder.AddRead<decimal?>(new("decimal"), "aggregate.int-sum.decimal", new PgCodec<decimal?, decimal?>(

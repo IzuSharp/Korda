@@ -86,6 +86,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             {
                 return type.ToDisplayString() switch
                 {
+                    "Korda.Orm.XmlPassingMode" => (XmlPassingMode)number,
                     "Korda.Orm.JsonNullOption" => (JsonNullOption)number,
                     "Korda.Orm.ConditionOperator" when Enum.IsDefined((ConditionOperator)number) => (ConditionOperator)number,
                     "Korda.Orm.SqlPrivilege" when Enum.IsDefined((SqlPrivilege)number) => (SqlPrivilege)number,
@@ -115,6 +116,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
+        if (TryReadXml(input, out var xml)) return xml;
         if (TryReadDocument(input, out var document)) return document;
         if (TryReadArray(input, out var arrayValue)) return arrayValue;
         if (TryReadWindow(input, out var window)) return window;

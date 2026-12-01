@@ -293,6 +293,35 @@ internal static class CompiledRows
         Sql.Select(Sql.JsonbGetElementAsText(document(), Sql.One())).First(open());
 #endif
 
+    internal static int XmlAttributeCount(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.XmlElement(Sql.UnquotedName("r"), Sql.XmlAttributes(Sql.Two().As("n")), SqlXml.Type)
+            .GetXmlElementAttributes().GetAttributes().Length)).First(session);
+
+    internal static int XmlFieldPassingMode(OrmSession session) =>
+        Sql.Select(Sql.Literal((int)Sql.XmlExists(Sql.Literal("/r")).PassingByValue(
+            Sql.XmlElement("r", SqlXml.Type, Sql.One())).GetXmlExistsPassingMode())).First(session);
+
+    internal static int XmlLexicalPassingMode(Func<SqlXml> document, Func<OrmSession> open) =>
+        Sql.Select(Sql.Literal((int)Sql.XmlExists(Sql.Literal("/r")).PassingByValue(document()).GetXmlExistsPassingMode())).First(open());
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static string SqlXmlElement(OrmSession session) =>
+        Sql.Select(Sql.XmlSerializeDocument(Sql.XmlElement(Sql.UnquotedName("r"), Sql.XmlAttributes(Sql.One().As("n")), SqlXml.Type,
+            Sql.Literal("a&b")), SqlTypes.Text)).First(session);
+
+    internal static SqlXml? SqlXmlQuery(Func<SqlXml> read, OrmSession session) =>
+        Sql.Select(Sql.XmlQuery(Sql.Literal("/r/n")).PassingByRef(read())).First(session);
+
+    internal static string SqlXmlContent(Func<SqlXml> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.XmlSerializeContent(read(), SqlTypes.Text)).First(open());
+
+    internal static string SqlXmlParseText(Func<string> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.XmlSerializeDocument(Sql.XmlParseDocument(read(), SqlXml.Type), SqlTypes.Text)).First(open());
+
+    internal static int SqlXmlNotDocument(OrmSession session) =>
+        Sql.Select(Sql.Two()).Where(Sql.XmlParseContent(Sql.Literal("<a/><b/>"), SqlXml.Type).IsNotDocument()).First(session);
+#endif
+
     internal static int ArrayAppendOperand(OrmSession session) =>
         Sql.Select(Sql.ArrayAppend(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()), Sql.Two())
             .WithArrayAppendAppend(Sql.Literal(17)).GetArrayAppendAppend().AsField(SqlTypes.Int32)).First(session);

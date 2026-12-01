@@ -152,6 +152,15 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"
     rename_ids = {f"M:Korda.Orm.DdlOperations.To({builder},{value})" for value in ("Korda.Orm.SqlName", "System.String")}
     for key, row in registered.items():
+        if row["DeclaringType"] == "Korda.Orm.XmlModelOperations" and row["MethodName"] in {"GetXmlDocumentField", "WithXmlDocumentField"}:
+            suffix = "replace-field" if row["MethodName"].startswith("With") else "read-field"
+            arms = [{"ReceiverKind": kind, "OperationId": f"model.e14.{kind}.{suffix}", "AvailabilityId": f"model.e14.{kind}.{suffix}"}
+                    for kind in ("isdocument", "isnotdocument")]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or operations.get(key) != {arm["OperationId"] for arm in arms} or
+                    any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
+                raise ValueError(f"ORMPC026 invalid XML document test routes for {row['DocumentationId']}")
+            continue
         if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and row["MethodName"] in {
                 "GetJsonNullOption", "WithJsonNullOption", "GetJsonBaseType", "WithJsonBaseType"}:
             null_option = row["MethodName"].endswith("NullOption")

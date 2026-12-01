@@ -57,11 +57,12 @@ internal sealed class MethodBindingCatalog
                 bool control = ControlNameBinding.NeedsReceivers(signature.DocumentationId);
                 bool jsonAccess = JsonAccessBinding.NeedsReceivers(signature);
                 bool jsonMetadata = JsonConstructorBinding.NeedsReceivers(signature);
-                if (!contextual && (declaredValue || ddl || control || jsonAccess || jsonMetadata || ReturningBinding.IsFixed(signature)))
+                bool xmlModel = XmlDocumentBinding.NeedsReceivers(signature);
+                if (!contextual && (xmlModel || declaredValue || ddl || control || jsonAccess || jsonMetadata || ReturningBinding.IsFixed(signature)))
                     throw CatalogValidator.Invalid("The operation requires its receiver table.");
                 var receivers = !contextual ? [] : declaredValue ? PostgresValueBinding.Read(row, signature) :
                     ddl ? DdlReceiverBinding.Read(row, signature) : control ? ControlNameBinding.Read(row, signature) :
-                    jsonAccess ? JsonAccessBinding.Read(row, signature) : jsonMetadata ? JsonConstructorBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
+                    xmlModel ? XmlDocumentBinding.Read(row, signature) : jsonAccess ? JsonAccessBinding.Read(row, signature) : jsonMetadata ? JsonConstructorBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
                 entries.Add((new(contextual ? null : Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,
                     CatalogValidator.EnumValue<ReceiverRole>(row.GetProperty("ReceiverRole")), roles, Get("SemanticRecipeId"),
                     Get("ResultRuleId"), Get("EvaluationRecipeId"), replay, contextual ? null : Get("AvailabilityId")) { ReceiverOperations = receivers }, signature));
