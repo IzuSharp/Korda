@@ -19,7 +19,7 @@ internal sealed record SchemaComparison(IInvocationOperation Call, MethodBinding
 internal sealed record SchemaAssignment(IInvocationOperation Call, MethodBinding Binding, IPropertyReferenceOperation Field, SchemaColumnPlan Column);
 
 internal sealed record SchemaReturning(IInvocationOperation Call, MethodBinding Binding, SchemaCommand Command,
-    IPropertyReferenceOperation Field, SchemaColumnPlan Column, CastExpressionSyntax? Upcast)
+    ImmutableArray<SchemaProjectionField> Fields, CastExpressionSyntax? Upcast)
 {
     internal ReceiverOperation? Selected { get; init; }
 }

@@ -13,6 +13,10 @@ internal static class Consumer
         QueryExecutionExtensions.Single(session: OrmSession.Borrow(db, SqliteProfile.Create(Barrier.Mark(limit)), services),
             query: QueryOperations.From(table: Tables.Archive.Table, query: Sql.Select(field: Tables.Archive.Id)));
 
+    private static Row<string, long> ReadPair(SqliteConnection db, SqliteServices services, int limit) =>
+        Sql.Select(second: Tables.Archive.Id, first: Tables.Archive.Tag).From(Tables.Archive.Table)
+            .Single(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+
     [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare the compiled plan to the unchanged runtime renderer")]
     private static string RuntimeTemplate() => SqlRenderer.Render(Sql.Select(Tables.Archive.Id).From(Tables.Archive.Table),
         SqliteProfile.Create()).Id.Value;
@@ -25,7 +29,7 @@ internal static class Consumer
         using var db = new SqliteConnection("Data Source=:memory:");
         db.Open();
         using var create = db.CreateCommand();
-        create.CommandText = "CREATE TABLE Archive(Id INTEGER NOT NULL DEFAULT 19, Note TEXT); INSERT INTO Archive(Id) VALUES(4294967307); " +
+        create.CommandText = "CREATE TABLE Archive(Id INTEGER NOT NULL DEFAULT 19, Note TEXT, Tag TEXT NOT NULL DEFAULT 'coded'); INSERT INTO Archive(Id) VALUES(4294967307); " +
             "CREATE TABLE \"Trigger\"(Id INTEGER NOT NULL); INSERT INTO \"Trigger\" VALUES(117);";
         create.ExecuteNonQuery();
         foreach (int limit in new[] { 32766, 41 })
@@ -39,6 +43,8 @@ internal static class Consumer
                 return;
             }
             long row = Read(db, services, limit);
+            if (ReadPair(db, services, limit) != new Row<string, long>("coded", 4294967307L))
+                throw new Exception("The named two-column SELECT lost SQL field order or its closed CLR mapping.");
             if (row != 4294967307 || ModelReader.Read(db, services, limit) != row) throw new Exception("Wrong projected Int64 row.");
         }
         if (string.Join(",", Barrier.Events) != "session,schema,session,session,session")

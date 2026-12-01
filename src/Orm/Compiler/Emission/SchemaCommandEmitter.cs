@@ -57,17 +57,7 @@ internal static class SchemaCommandEmitter
             string setReplay = $"{orm}DmlOperations.Set({orm}Sql.Update({receiver}.Table), {receiver}.Column, {orm}Compilation.CompiledSqlValues.FromCaptured(in field.C0))";
             string update = $"{orm}DmlOperations.AllRows({setReplay})";
             if (returning is null) return (edits, assignmentHelpers, update);
-            string projected = $"{orm}Field<{ScalarValueType.Of(plan.ResultShape!.Columns[0].Type).Keyword}>";
-            string projectedHelpers = $$"""
-                internal readonly struct Args({{assigned}} command, {{projected}} column)
-                {
-                    internal readonly {{assigned}} Mutation = command;
-                    internal readonly {{projected}} Result = column;
-                    internal readonly {{token}} C0 = command.C0;
-                }
-                internal static Args Returning({{assigned}} command, {{projected}} f1) => new(command, f1);
-            """;
-            return (edits, assignmentHelpers + "\n" + projectedHelpers, $"{orm}DmlOperations.ReturningResult({update}, field.Result)");
+            return Projected(assignmentHelpers, assigned, update, $"internal readonly {token} C0 = command.C0;");
         }
         ReplaceCallee(clause, target, name, !insert);
         if (command.Comparison is { } comparison)
@@ -106,24 +96,17 @@ internal static class SchemaCommandEmitter
                 "Korda.Orm.Sql.True" => "true", "Korda.Orm.Sql.False" => "false", "Korda.Orm.Sql.Unknown" => "(bool?)null",
                 _ => throw RewriteVerifier.Invalid("Unknown mutation predicate.")
             }));
-        string frozen = insert ? $"{orm}DmlOperations.DefaultValues({orm}Sql.InsertInto(field.Table))" :
-            $"{orm}DmlOperations.Where({orm}Sql.DeleteFrom(field.Table), global::{command.PredicateRecipe}())";
+        string table = returning is null ? "field.Table" : "field.Mutation";
+        string frozen = insert ? $"{orm}DmlOperations.DefaultValues({orm}Sql.InsertInto({table}))" :
+            $"{orm}DmlOperations.Where({orm}Sql.DeleteFrom({table}), global::{command.PredicateRecipe}())";
         if (returning is not null)
         {
-            string row = ScalarValueType.Of(plan.ResultShape!.Columns[0].Type).Keyword;
-            string field = $"{orm}Field<{row}>";
             string method = insert ? $"Defaults({orm}Table command)" : $"Filter({orm}Table command, bool? predicate)";
             string getters = $$"""
-                internal readonly struct Args({{orm}}Table table, {{field}} column)
-                {
-                    internal readonly {{orm}}Table Table = table;
-                    internal readonly {{field}} Column = column;
-                }
                 internal static {{orm}}Table Target({{orm}}Table target) => target;
                 internal static {{orm}}Table {{method}} => command;
-                internal static Args Returning({{orm}}Table command, {{field}} f1) => new(command, f1);
             """;
-            return (edits, getters, $"{orm}DmlOperations.ReturningResult({frozen}, field.Column)");
+            return Projected(getters, orm + "Table", frozen, "");
         }
         string body = insert ? "Defaults(Args command)" : "Filter(Args command, bool? predicate)";
         string helpers = $$"""
@@ -132,6 +115,26 @@ internal static class SchemaCommandEmitter
                 internal static Args {{body}} => command;
             """;
         return (edits, helpers, frozen);
+
+        (IReadOnlyList<TextChange>, string, string) Projected(string prefix, string commandType, string mutation, string capture)
+        {
+            var fields = plan.ResultShape!.Columns.Select((column, i) =>
+                (Type: $"{orm}Field<{ScalarValueType.Of(column.Type).Keyword}>", Name: "f" + (i + 1))).ToArray();
+            string parameters = string.Join(", ", fields.Select(f => $"{f.Type} {f.Name}"));
+            string arguments = string.Join(", ", fields.Select(f => f.Name));
+            string members = string.Join("\n", fields.Select(f => $"internal readonly {f.Type} {f.Name}Value = {f.Name};"));
+            string read = string.Join(", ", fields.Select(f => $"field.{f.Name}Value"));
+            string projected = $$"""
+                internal readonly struct Args({{commandType}} command, {{parameters}})
+                {
+                    internal readonly {{commandType}} Mutation = command;
+                    {{members}}
+                    {{capture}}
+                }
+                internal static Args Returning({{commandType}} command, {{parameters}}) => new(command, {{arguments}});
+            """;
+            return (edits, prefix + "\n" + projected, $"{orm}DmlOperations.ReturningResult({mutation}, {read})");
+        }
 
         void ReplaceCallee(InvocationExpressionSyntax call, ExpressionSyntax receiver, string method, bool hasArgument)
         {

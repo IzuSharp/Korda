@@ -38,6 +38,7 @@ await using (var wrong = new MySqlConnection(wrongClient.ConnectionString))
 await DurationCases.Run(db, services);
 await DurationCases.CheckFluent(session, services.Profile);
 await ScalarTests.Run(db,services);
+await ScalarTests.FloatingFunctions(session);
 await AdvancedTests.RoundTrip(db,services);
 await ScalarTests.VendorBinary(session,family);
 await SessionTests.CallerTransaction(db, services, session);

@@ -39,7 +39,9 @@ def verify(root, config, product_feed, version, runner):
     note.update(id="column|21:table|-1:-1:7:Archive4:Note", name="Note", typeId=text_type["id"], ordinal=1, nullable=True)
     note["options"]["sqliteRowIdAlias"] = False
     note["facets"]["length"] = 40
-    snapshot["relations"][0]["columns"].append(note)
+    tag = copy.deepcopy(note)
+    tag.update(id="column|21:table|-1:-1:7:Archive3:Tag", name="Tag", ordinal=2, nullable=False)
+    snapshot["relations"][0]["columns"].extend([note, tag])
     (model / "Archive.korda-schema.json").write_text(json.dumps(snapshot))
     shutil.copyfile(here / "SchemaProjectionModel.cs.txt", model / "Model.cs")
     model_project = model / "Model.csproj"
@@ -67,8 +69,15 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         pointer = json.loads((store / "current.json").read_bytes())
         return json.loads((store / "generations" / pointer["inputHash"] / "manifest.json").read_bytes())
 
-    def compiled(manifest):
-        site, = (s for s in manifest["sites"] if "select.projection" in s["bindingIds"] and s["classification"] == "Compiled")
+    def compiled(manifest, *, include_pair=False):
+        queries = [s for s in manifest["sites"] if "select.projection" in s["bindingIds"] and s["classification"] == "Compiled"]
+        if include_pair:
+            assert len(queries) == 2
+            source = (here / "SchemaProjectionConsumer.cs.txt").read_text()
+            pair, = (s for s in queries if source[s["source"]["start"]:].startswith("Sql.Select(second:"))
+            assert len(pair["templates"]) == 1
+            queries.remove(pair)
+        site, = queries
         assert {"execution.single", "select.projection", "select.from"} <= set(site["bindingIds"])
         result, = site["templates"]
         return result["templateId"]
@@ -100,7 +109,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         assembled, = manifest["analyzedSchemas"]
         assert assembled["referenceHash"] == hashlib.sha256(ref).hexdigest() and assembled["additionalFileIdentity"] is None
         assert assembled["canonicalHash"] == generated["canonicalHash"] and assembled["memberMapHash"] == generated["memberMapHash"]
-        assert compiled(manifest) == row_id
+        assert compiled(manifest, include_pair=True) == row_id
         commands = [site for site in manifest["sites"] if any(b in ("execution.execute", "execution.execute-async") for b in site["bindingIds"])]
         assert len(commands) == 7 and all(site["classification"] == "Compiled" and len(site["templates"]) == 1 for site in commands)
         assert sorted(sorted(b for b in site["bindingIds"] if b.startswith(("delete.", "insert.", "atom.", "update."))) for site in commands) == [
@@ -111,7 +120,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         returning = [s for s in manifest["sites"] if any(key.startswith("returning.") for key in s["bindingIds"])]
         assert all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in returning)
         assert sorted(key for s in returning for key in s["bindingIds"] if key.startswith("returning.")) == [
-            "returning.delete.fixed", "returning.insert.fixed", "returning.update.fixed"]
+            "returning.delete.fixed", "returning.insert.fixed", "returning.insert.fixed", "returning.update.fixed", "returning.update.fixed"]
         dll = app / "bin/Release/net11.0/linux-x64/Reader.dll"
         run("dotnet", dll, "read", row_id, "managed")
         run("dotnet", dll, "fail", row_id, "managed")
