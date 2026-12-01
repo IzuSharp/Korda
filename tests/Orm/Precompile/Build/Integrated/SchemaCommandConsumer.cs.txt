@@ -38,6 +38,15 @@ internal static class SchemaCommands
         QueryExecutionExtensions.FirstOrDefaultAsync(cancellationToken: token, session: OrmSession.Borrow(db, SqliteProfile.Create(limit), services), mutation:
             DmlOperations.ReturningResult(f1: Tables.Archive.Id, command: (Mutation)Sql.DeleteFrom(Tables.Archive.Table).Where(Sql.True())));
 
+    private static int Update(SqliteConnection db, SqliteServices services, int limit, decimal value, List<string> events) =>
+        Sql.Update(Tables.Archive.Table).Set(Tables.Archive.Id, checked((long)Mark(events, "value", value))).AllRows()
+            .Execute(OrmSession.Borrow(db, SqliteProfile.Create(Mark(events, "profile", limit)), services));
+
+    private static long ReturningUpdate(SqliteConnection db, SqliteServices services, int limit, long value, List<string> events) =>
+        DmlOperations.AllRows(command: DmlOperations.Set(value: Mark(events, "value", value), column: Tables.Archive.Id,
+            command: Sql.Update(Tables.Archive.Table))).ReturningResult(Tables.Archive.Id)
+            .Single(OrmSession.Borrow(db, SqliteProfile.Create(Mark(events, "profile", limit)), services));
+
     internal static void Verify(SqliteConnection db)
     {
         long Count(string predicate)
@@ -86,9 +95,23 @@ internal static class SchemaCommands
                 throw new Exception("A nonquery changed the affected-row count, selected SQL target, or database contents.");
             if (ReturningInsert(db, services, limit) != 19 || Count("WHERE Id = 19") != 1)
                 throw new Exception("RETURNING lost the inserted database default or inserted an extra row.");
+            events.Clear();
+            try { _ = Update(db, services, limit, decimal.MaxValue, events); throw new Exception("Expected assignment overflow."); }
+            catch (OverflowException) { }
+            if (!events.SequenceEqual(["value"]) || Count("WHERE Id = 19") != 1)
+                throw new Exception("A failing UPDATE evaluated the session or changed a row.");
+            events.Clear();
+            if (Update(db, services, limit, 20, events) != 1 || !events.SequenceEqual(["value", "profile"]) || Count("WHERE Id = 20") != 1)
+                throw new Exception("UPDATE lost its affected count, stored value or argument order.");
+            events.Clear();
+            long prior = Sql.Param("probe", SqlTypes.Int64).Id.Value;
+            long updated = ReturningUpdate(db, services, limit, 21, events);
+            long replaySlots = Sql.Param("probe", SqlTypes.Int64).Id.Value - prior - 1;
+            if (updated != 21 || Count("WHERE Id = 21") != 1 || !events.SequenceEqual(["value", "profile"]) || replaySlots != (limit == 32766 ? 0 : 1))
+                throw new Exception($"UPDATE RETURNING changed the row, capture sequence or route: {updated}, {replaySlots}.");
             try { _ = ReturningDelete(db, services, limit, canceled); throw new Exception("Expected pre-return cancellation."); }
             catch (OperationCanceledException error) when (error.CancellationToken == canceled) { }
-            if (Count("") != 1 || ReturningDelete(db, services, limit, default).GetAwaiter().GetResult() != 19 ||
+            if (Count("") != 1 || ReturningDelete(db, services, limit, default).GetAwaiter().GetResult() != 21 ||
                 ReturningDelete(db, services, limit, default).GetAwaiter().GetResult() != 0 || Count("") != 0)
                 throw new Exception("DELETE RETURNING changed cancellation, empty-result cardinality or database state.");
         }

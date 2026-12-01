@@ -5456,6 +5456,114 @@
           "AvailabilityId": "returning.update.fixed"
         }
       ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Update(Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Update",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Update",
+      "ResultRuleId": "mutation.no-result",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Update",
+      "AvailabilityId": "update.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.AllRows(Korda.Orm.UpdateBuilder)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "AllRows",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.confirm-all-rows",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.AllRows",
+      "ResultRuleId": "mutation.no-result",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.AllRows",
+      "AvailabilityId": "update.confirm-all-rows"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Set``1(Korda.Orm.UpdateBuilder,Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Set",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Set",
+      "ResultRuleId": "mutation.no-result",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Set",
+      "AvailabilityId": "update.structure"
     }
   ]
 }
