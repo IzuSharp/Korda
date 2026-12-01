@@ -2,7 +2,6 @@ using System.Data.Common;
 using Korda.Orm;
 using Korda.Orm.Execution;
 using Korda.Orm.MySql;
-using Korda.Orm.Execution;
 using MySqlConnector;
 
 internal static class AdvancedTests
