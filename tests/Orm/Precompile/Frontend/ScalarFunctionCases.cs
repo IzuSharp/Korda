@@ -26,6 +26,8 @@ internal static class ScalarFunctionCases
         var texts = Fields(SqlTypes.Text);
         var integers = Fields(SqlTypes.Int32);
         var doubles = Fields(SqlTypes.Float64);
+        var liftedIntegers = Fields(SqlTypes.NullableInt32);
+        var liftedDoubles = Fields(SqlTypes.NullableFloat64);
         Shape[] shapes = [
             new("Abs", "d", Sql.Abs(doubles[0])),
             new("Ceil", "d", Sql.Ceil(doubles[0])),
@@ -36,6 +38,91 @@ internal static class ScalarFunctionCases
             new("Round", "di", Sql.Round(doubles[0], integers[1])),
             new("Trunc", "d", Sql.Trunc(doubles[0])),
             new("Trunc", "di", Sql.Trunc(doubles[0], integers[1])),
+            new("Acos", "d", Sql.Acos(doubles[0])),
+            new("AcosNullable", "D", Sql.AcosNullable(liftedDoubles[0])),
+            new("Asin", "d", Sql.Asin(doubles[0])),
+            new("AsinNullable", "D", Sql.AsinNullable(liftedDoubles[0])),
+            new("Atan", "d", Sql.Atan(doubles[0])),
+            new("AtanNullable", "D", Sql.AtanNullable(liftedDoubles[0])),
+            new("Acosh", "d", Sql.Acosh(doubles[0])),
+            new("AcoshNullable", "D", Sql.AcoshNullable(liftedDoubles[0])),
+            new("Asinh", "d", Sql.Asinh(doubles[0])),
+            new("AsinhNullable", "D", Sql.AsinhNullable(liftedDoubles[0])),
+            new("Atanh", "d", Sql.Atanh(doubles[0])),
+            new("AtanhNullable", "D", Sql.AtanhNullable(liftedDoubles[0])),
+            new("Cos", "d", Sql.Cos(doubles[0])),
+            new("CosNullable", "D", Sql.CosNullable(liftedDoubles[0])),
+            new("Cosh", "d", Sql.Cosh(doubles[0])),
+            new("CoshNullable", "D", Sql.CoshNullable(liftedDoubles[0])),
+            new("Sin", "d", Sql.Sin(doubles[0])),
+            new("SinNullable", "D", Sql.SinNullable(liftedDoubles[0])),
+            new("Sinh", "d", Sql.Sinh(doubles[0])),
+            new("SinhNullable", "D", Sql.SinhNullable(liftedDoubles[0])),
+            new("Tan", "d", Sql.Tan(doubles[0])),
+            new("TanNullable", "D", Sql.TanNullable(liftedDoubles[0])),
+            new("Tanh", "d", Sql.Tanh(doubles[0])),
+            new("TanhNullable", "D", Sql.TanhNullable(liftedDoubles[0])),
+            new("Exp", "d", Sql.Exp(doubles[0])),
+            new("ExpNullable", "D", Sql.ExpNullable(liftedDoubles[0])),
+            new("Ln", "d", Sql.Ln(doubles[0])),
+            new("LnNullable", "D", Sql.LnNullable(liftedDoubles[0])),
+            new("Log10", "d", Sql.Log10(doubles[0])),
+            new("Log10Nullable", "D", Sql.Log10Nullable(liftedDoubles[0])),
+            new("Sqrt", "d", Sql.Sqrt(doubles[0])),
+            new("SqrtNullable", "D", Sql.SqrtNullable(liftedDoubles[0])),
+            new("Power", "dd", Sql.Power(doubles[0], doubles[1])),
+            new("PowerNullable", "DD", Sql.PowerNullable(liftedDoubles[0], liftedDoubles[1])),
+            new("Atan2", "dd", Sql.Atan2(doubles[0], doubles[1])),
+            new("Atan2Nullable", "DD", Sql.Atan2Nullable(liftedDoubles[0], liftedDoubles[1])),
+            new("CeilNullable", "D", Sql.CeilNullable(liftedDoubles[0])),
+            new("FloorNullable", "D", Sql.FloorNullable(liftedDoubles[0])),
+            new("Cbrt", "d", Sql.Cbrt(doubles[0])),
+            new("CbrtNullable", "D", Sql.CbrtNullable(liftedDoubles[0])),
+            new("Cot", "d", Sql.Cot(doubles[0])),
+            new("CotNullable", "D", Sql.CotNullable(liftedDoubles[0])),
+            new("Deg", "d", Sql.Deg(doubles[0])),
+            new("DegNullable", "D", Sql.DegNullable(liftedDoubles[0])),
+            new("Rad", "d", Sql.Rad(doubles[0])),
+            new("RadNullable", "D", Sql.RadNullable(liftedDoubles[0])),
+            new("Square", "d", Sql.Square(doubles[0])),
+            new("SquareNullable", "D", Sql.SquareNullable(liftedDoubles[0])),
+            new("Acot", "d", Sql.Acot(doubles[0])),
+            new("AcotNullable", "D", Sql.AcotNullable(liftedDoubles[0])),
+            new("Acoth", "d", Sql.Acoth(doubles[0])),
+            new("AcothNullable", "D", Sql.AcothNullable(liftedDoubles[0])),
+            new("Coth", "d", Sql.Coth(doubles[0])),
+            new("CothNullable", "D", Sql.CothNullable(liftedDoubles[0])),
+            new("Root", "dd", Sql.Root(doubles[0], doubles[1])),
+            new("RootNullable", "DD", Sql.RootNullable(liftedDoubles[0], liftedDoubles[1])),
+            new("Log", "di", Sql.Log(doubles[0], integers[1])),
+            new("LogNullable", "DI", Sql.LogNullable(liftedDoubles[0], liftedIntegers[1])),
+            new("Sign", "d", Sql.Sign(doubles[0])),
+            new("SignNullable", "D", Sql.SignNullable(liftedDoubles[0])),
+            new("MinusNullable", "D", Sql.MinusNullable(liftedDoubles[0])),
+            new("NegNullable", "D", Sql.NegNullable(liftedDoubles[0])),
+            new("AbsNullable", "D", Sql.AbsNullable(liftedDoubles[0])),
+            new("RoundNullable", "D", Sql.RoundNullable(liftedDoubles[0])),
+            new("RoundNullable", "DI", Sql.RoundNullable(liftedDoubles[0], liftedIntegers[1])),
+            new("TruncNullable", "D", Sql.TruncNullable(liftedDoubles[0])),
+            new("TruncNullable", "DI", Sql.TruncNullable(liftedDoubles[0], liftedIntegers[1])),
+            new("WidthBucket", "dddi", Sql.WidthBucket(doubles[0], doubles[1], doubles[2], integers[3])),
+            new("WidthBucketNullable", "DDDI", Sql.WidthBucketNullable(liftedDoubles[0], liftedDoubles[1], liftedDoubles[2], liftedIntegers[3])),
+            new("BitAnd", "ii", Sql.BitAnd(integers[0], integers[1])),
+            new("BitAndNullable", "II", Sql.BitAndNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitOr", "ii", Sql.BitOr(integers[0], integers[1])),
+            new("BitOrNullable", "II", Sql.BitOrNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitXor", "ii", Sql.BitXor(integers[0], integers[1])),
+            new("BitXorNullable", "II", Sql.BitXorNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitNot", "i", Sql.BitNot(integers[0])),
+            new("BitNotNullable", "I", Sql.BitNotNullable(liftedIntegers[0])),
+            new("BitNand", "ii", Sql.BitNand(integers[0], integers[1])),
+            new("BitNandNullable", "II", Sql.BitNandNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitNor", "ii", Sql.BitNor(integers[0], integers[1])),
+            new("BitNorNullable", "II", Sql.BitNorNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitXNor", "ii", Sql.BitXNor(integers[0], integers[1])),
+            new("BitXNorNullable", "II", Sql.BitXNorNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitCount", "i", Sql.BitCount(integers[0])),
+            new("BitCountNullable", "I", Sql.BitCountNullable(liftedIntegers[0])),
             new("Digits", "i", Sql.Digits(integers[0])),
             new("Left", "si", Sql.Left(texts[0], integers[1])),
             new("Lpad", "si", Sql.Lpad(texts[0], integers[1])),
@@ -60,12 +147,16 @@ internal static class ScalarFunctionCases
         ];
         var calls = shapes.SelectMany(shape => Enumerable.Range(0, 1 << shape.Arguments.Length)
             .Select(mask => (Shape: shape, Mask: mask))).ToArray();
-        string Keyword(char kind) => kind switch { 's' => "string", 'i' => "int", 'd' => "double", _ => throw new InvalidOperationException() };
+        string Keyword(char kind) => kind switch { 's' => "string", 'i' => "int", 'I' => "int?", 'd' => "double", 'D' => "double?", _ => throw new InvalidOperationException() };
         var methods = calls.Select((call, index) =>
         {
             var parameters = call.Shape.Arguments.Select((kind, i) => Keyword(kind) + " p" + i);
             var arguments = call.Shape.Arguments.Select((_, i) => (call.Mask & (1 << i)) == 0 ? $"Sql.Value(p{i})" : $"p{i}");
-            string result = call.Shape.Field is Field<double> ? "double" : "string";
+            string result = call.Shape.Field switch
+            {
+                Field<int> => "int", Field<int?> => "int?", Field<double> => "double",
+                Field<double?> => "double?", Field<string> => "string", _ => throw new InvalidOperationException()
+            };
             return $"{result} Q{index}({string.Join(", ", parameters)}, System.Data.Common.DbConnection db, ProviderServices services, int limit) => Sql.Select(Sql.{call.Shape.Name}({string.Join(", ", arguments)})).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));";
         });
         var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class Cases {" + string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -82,8 +173,15 @@ internal static class ScalarFunctionCases
             {
                 try
                 {
-                    if (call.Shape.Field is Field<double> numeric) Compare(SqlRenderer.Render(Sql.Select(numeric), profile.Profile));
-                    else Compare(SqlRenderer.Render(Sql.Select((Field<string>)call.Shape.Field), profile.Profile));
+                    switch (call.Shape.Field)
+                    {
+                        case Field<int> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<int?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<double> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<double?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<string> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        default: throw new InvalidOperationException();
+                    }
                 }
                 catch (KordaOrmException error) when (error.Code.StartsWith("KORM-DIALECT-", StringComparison.Ordinal))
                 {

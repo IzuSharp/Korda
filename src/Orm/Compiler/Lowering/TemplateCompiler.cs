@@ -37,10 +37,12 @@ internal static class TemplateCompiler
             nameof(SqlTypes.UInt32) => Render<uint>(e => fields.Leaf(e, SqlTypes.UInt32)),
             nameof(SqlTypes.NullableUInt32) => Render<uint?>(e => fields.Leaf(e, SqlTypes.NullableUInt32)),
             nameof(SqlTypes.Int32) => Render(fields.Int32),
+            nameof(SqlTypes.NullableInt32) => Render<int?>(e => fields.Leaf(e, SqlTypes.NullableInt32)),
             nameof(SqlTypes.Int64) => Render(fields.Int64),
             nameof(SqlTypes.Boolean) => Render<bool>(e => fields.Leaf(e, SqlTypes.Boolean)),
             nameof(SqlTypes.Text) => Render(fields.Text),
             nameof(SqlTypes.Float64) => Render<double>(e => fields.Leaf(e, SqlTypes.Float64)),
+            nameof(SqlTypes.NullableFloat64) => Render<double?>(e => fields.Leaf(e, SqlTypes.NullableFloat64)),
             nameof(SqlTypes.Decimal) => Render<decimal>(e => fields.Leaf(e, SqlTypes.Decimal)),
             _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
         };

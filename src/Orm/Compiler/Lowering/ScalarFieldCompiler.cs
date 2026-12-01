@@ -65,14 +65,23 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         {
             var type = signature.Inputs[i];
             if (expression.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i) is { } raw)
-                operands.Add(Captured(raw.CaptureOrdinal, ScalarFunctions.Descriptor(type, false)));
+            {
+                var capture = captures[raw.CaptureOrdinal];
+                operands.Add(Captured(raw.CaptureOrdinal, ScalarFunctions.Descriptor(type, capture.Descriptor.Nullability == SqlNullability.Nullable)));
+            }
             else
             {
                 var input = expression.Operands[child++];
-                operands.Add(type switch
+                var field = (INamedTypeSymbol)input.Invocation.Type!;
+                bool lifted = field.TypeArguments[0].OriginalDefinition.SpecialType == SpecialType.System_Nullable_T;
+                operands.Add((type, lifted) switch
                 {
-                    ScalarType.Int32 => Int32Node(input), ScalarType.Text => TextNode(input),
-                    ScalarType.Int64 => Int64(input).Node, ScalarType.Float64 => Leaf(input, SqlTypes.Float64).Node,
+                    (ScalarType.Int32, false) => Int32Node(input),
+                    (ScalarType.Int32, true) => Leaf(input, SqlTypes.NullableInt32).Node,
+                    (ScalarType.Text, false) => TextNode(input),
+                    (ScalarType.Int64, false) => Int64(input).Node,
+                    (ScalarType.Float64, false) => Leaf(input, SqlTypes.Float64).Node,
+                    (ScalarType.Float64, true) => Leaf(input, SqlTypes.NullableFloat64).Node,
                     _ => throw new InvalidOperationException("Unexpected registered scalar operand.")
                 });
             }

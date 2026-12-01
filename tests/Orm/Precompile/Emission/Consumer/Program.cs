@@ -618,6 +618,7 @@ internal static partial class Program
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckScalarComparisons(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
+            CheckLiftedNumbers(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckBoundRows(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckExplicitTypes(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckBinding(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
@@ -907,4 +908,41 @@ internal static partial class Program
             }
         }
     }
+    private static int? LiftedBits(OrmSession session, int? left, long? right) =>
+        Sql.Select(Sql.BitAndNullable(right: checked((int?)Read(right, "right")),
+            left: Sql.Value(Read(left, "left")))).Single(Read(session, "session"));
+
+    private static double? LiftedRound(OrmSession session, double? value) =>
+        Sql.Select(Sql.RoundNullable(places: Read((int?)1, "places"),
+            value: Sql.AbsNullable(Sql.Value(Read(value, "value"))))).Single(Read(session, "session"));
+
+    private static void CheckLiftedNumbers(OrmSession session, bool matched)
+    {
+        foreach (bool ordinary in new[] { true, false })
+        {
+            int? Bits(int? left, long? right) => ordinary
+                ? OriginalLiftedBits(session, left, right) : LiftedBits(session, left, right);
+
+            void Check<T>(Func<T> query, T expected, string order)
+            {
+                Events.Clear();
+                long first = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+                T actual = query();
+                long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - first - 1;
+                if (!EqualityComparer<T>.Default.Equals(expected, actual) || string.Join(",", Events) != order ||
+                    slots != (ordinary || !matched ? 2 : 0))
+                    throw new Exception($"Lifted scalar result {actual}, trace {string.Join(",", Events)}, slots {slots}.");
+            }
+
+            Check<int?>(() => Bits(13, 6), 4, "right,left,session");
+            Check<int?>(() => Bits(13, null), null, "right,left,session");
+            foreach (double? value in new double?[] { -12.25, null })
+                Check(() => ordinary ? OriginalLiftedRound(session, value) : LiftedRound(session, value),
+                    value.HasValue ? 12.3 : (double?)null, "places,value,session");
+            Events.Clear();
+            try { Bits(13, long.MaxValue); throw new Exception("Missing checked conversion overflow."); }
+            catch (OverflowException) when (string.Join(",", Events) == "right") { }
+        }
+    }
+
 }

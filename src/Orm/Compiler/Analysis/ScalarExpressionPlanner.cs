@@ -65,7 +65,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (ScalarFunctionRecipes.TryGet(binding, out var function) && ScalarFunctions.Signature(function) is { } signature)
         {
             if (call.Arguments.Length < signature.MinimumArguments || call.Arguments.Length > signature.Inputs.Length ||
-                ScalarValueType.Find(carrier)?.Descriptor != ScalarFunctions.Descriptor(signature.Result, false))
+                !MatchesScalarType(carrier, signature.Result))
                 return Reject(call, "ORMPC012", "The scalar signature does not match the registered function.");
             return Composite(call, binding, field, call.Arguments.Length, false, parentGroup, signature: signature);
         }
@@ -124,6 +124,10 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         return new(binding, call, null, captured, [], []);
     }
 
+    private static bool MatchesScalarType(ITypeSymbol carrier, ScalarType expected) =>
+        ScalarValueType.Find(carrier) is { Descriptor: var descriptor } &&
+        descriptor == ScalarFunctions.Descriptor(expected, descriptor.Nullability == SqlNullability.Nullable);
+
     private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol? field,
         int arity, bool allowRawRight, int? parentGroup, SpecialType childCarrier = SpecialType.System_Int32,
         ScalarFunctionSignature? signature = null)
@@ -137,15 +141,17 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
-            var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
+            bool MatchesCarrier(ITypeSymbol carrier) => signature is null
+                ? carrier.SpecialType == childCarrier
+                : MatchesScalarType(carrier, signature.Inputs[parameter.Ordinal]);
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                ((signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
-                 allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == expected))
+                MatchesCarrier(parameter.Type) &&
+                (signature is not null || childCarrier == SpecialType.System_String || allowRawRight && parameter.Ordinal == 1))
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
-            if (field is not null && (parameter.Type is not INamedTypeSymbol { TypeArguments: [var childValue] } childType || childValue.SpecialType != expected ||
+            if (field is not null && (parameter.Type is not INamedTypeSymbol { TypeArguments: [var childValue] } childType || !MatchesCarrier(childValue) ||
                 !SymbolEqualityComparer.Default.Equals(childType.OriginalDefinition, field)))
                 return Reject(argument.Value, "ORMPC012", "The field operand must match the registered scalar type.");
             int start = Steps.Count;
