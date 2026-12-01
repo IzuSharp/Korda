@@ -40,7 +40,7 @@ internal static partial class ProfileResolver
         };
         if (profile is null || observed < profile.MinimumVersion || observed >= profile.MaximumExclusive ||
             profile.Settings.Any(p => settings.GetValueOrDefault(p.Key) != p.Value) ||
-            settings.Any(pair => !profile.Settings.ContainsKey(pair.Key) && !DeclaredRoutineProfiles.IsSetting(pair.Key, pair.Value)))
+            settings.Any(pair => !profile.Settings.ContainsKey(pair.Key) && !RoutineProfileSettings.IsSetting(pair.Key, pair.Value)))
             return null;
         return profile with { Settings = settings };
 
