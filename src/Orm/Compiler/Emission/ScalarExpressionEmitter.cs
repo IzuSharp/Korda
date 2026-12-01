@@ -191,13 +191,16 @@ internal sealed class ScalarExpressionEmitter
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
                 if (capture is int ordinal)
                 {
+                    bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method);
+                    var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
                     if ((uint)ordinal >= (uint)site.Captures.Length || site.Captures[ordinal] is not { CaptureGuard: null } slot ||
                         slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != scalar ||
-                        slot.Descriptor != scalar.Descriptor || slot.Operation.SourceSpan != syntax.Span || slot.Ordinal != ordinal ||
+                        slot.Descriptor != expectedDescriptor || slot.Operation.SourceSpan != syntax.Span || slot.Ordinal != ordinal ||
                         !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span && g.Result.Slots.Any(s =>
                             s.CaptureOrdinal == ordinal && s.ResultOrdinal == slot.ResultOrdinal)))
                         throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
-                    string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" : Orm + "SqlTypes." + scalar.Member;
+                    string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" :
+                        inferredText ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalar.Member;
                     sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
@@ -218,6 +221,9 @@ internal sealed class ScalarExpressionEmitter
         string replay = node.Binding.OperationId switch
         {
             "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
+            "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredText(node.Binding, method) &&
+                call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>
+                Orm + "Sql.Literal<string>(" + (node.ConstantValue is null ? "null!" : LiteralOperand(node.ConstantValue)) + ")",
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" &&
                 ScalarLiteralConstant.Read(call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value, site.Site.MaxSqlBytes, out _) is { HasValue: true } constant &&
                 Equals(constant.Value, node.ConstantValue) =>
