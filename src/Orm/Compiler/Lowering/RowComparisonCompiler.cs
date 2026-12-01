@@ -17,10 +17,13 @@ internal static class FixedRowComparison
     internal static bool IsRecord(ITypeSymbol type) => type is INamedTypeSymbol
         { Name: "Row", Arity: > 0, ContainingAssembly.Name: "Korda.Orm.Contracts", ContainingNamespace.Name: "Orm" };
 
+    private static bool RecordMatches(ITypeSymbol type, IMethodSymbol method) =>
+        type is INamedTypeSymbol record && IsRecord(record) &&
+        Enumerable.SequenceEqual<ITypeSymbol>(record.TypeArguments, method.TypeArguments, SymbolEqualityComparer.Default);
+
     private static bool RecordOperand(IMethodSymbol method) =>
         method.Parameters.Length == (method.Name == nameof(ExtendedRowOperations.Compare) ? 3 : 2) &&
-        method.Parameters[^1].Type is INamedTypeSymbol record && IsRecord(record) &&
-        Enumerable.SequenceEqual<ITypeSymbol>(record.TypeArguments, method.TypeArguments, SymbolEqualityComparer.Default);
+        RecordMatches(method.Parameters[^1].Type, method);
 
     internal static bool Supports(MethodBinding binding, IMethodSymbol method)
     {
@@ -38,14 +41,18 @@ internal static class FixedRowComparison
                 p.Type is INamedTypeSymbol { MetadataName: "Field`1", ContainingNamespace.Name: "Orm" });
         if (binding.OperationId == "row.range" && method.Name == "And" && method.ContainingType.Name == nameof(ExtendedRowOperations))
             return method.Parameters[0].Type is INamedTypeSymbol { Name: "RowBetweenAnd", TypeArguments: [INamedTypeSymbol value] } &&
-                ScalarCarriers(value) && (FieldArguments(method) || RawArguments(method));
+                ScalarCarriers(value) && (FieldArguments(method) || RawArguments(method) || RecordOperand(method));
         if (method.Parameters[0].Type is not INamedTypeSymbol { Name: "RowExpression" } row ||
             row.Arity != method.Arity) return false;
         if (binding.OperationId == "row.range" && method.ReturnType is INamedTypeSymbol { Name: "RowBetweenAnd" } &&
             method.ContainingType.Name == nameof(ExtendedRowOperations))
             return method.Name is "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric" &&
                 (method.Parameters.Length == 2 && SymbolEqualityComparer.Default.Equals(row, method.Parameters[1].Type) ||
-                 FieldArguments(method) || RawArguments(method));
+                 FieldArguments(method) || RawArguments(method) || RecordOperand(method));
+        if (binding.OperationId == "row.range" && method.Parameters.Length == 3 &&
+            RecordMatches(method.Parameters[1].Type, method) && RecordMatches(method.Parameters[2].Type, method))
+            return method.ContainingType.Name == nameof(ExtendedRowOperations) &&
+                method.Name is "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric";
         if (binding.OperationId == "row.compare" && method.Name == nameof(ExtendedRowOperations.Compare))
             return method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters.Length >= 3 &&
                 method.Parameters[1].Type is INamedTypeSymbol { Name: nameof(ComparisonKind), TypeKind: TypeKind.Enum } &&
@@ -123,7 +130,7 @@ internal sealed partial class ScalarFieldCompiler
             if (expression.Binding.OperationId == "row.range")
             {
                 string range = lowerStage.Invocation.TargetMethod.Name;
-                var upper = staged ? RightRow(expression, left) : Row(operands[2]);
+                var upper = staged ? RightRow(expression, left) : RightRow(expression, left, operand: 2);
                 return ExtendedRowOperations.RowRange(left, empty, right, empty, upper, empty,
                     range is "BetweenSymmetric" or "NotBetweenSymmetric", range is "NotBetween" or "NotBetweenSymmetric");
             }
@@ -143,12 +150,17 @@ internal sealed partial class ScalarFieldCompiler
         }
     }
 
-    private RowValueNode RightRow(ScalarExpressionPlan expression, RowValueNode left)
+    private RowValueNode RightRow(ScalarExpressionPlan expression, RowValueNode left, int operand = 1)
     {
+        var method = expression.Invocation.TargetMethod;
         if (expression.RawOperands.IsEmpty)
-            return FixedRowComparison.FieldArguments(expression.Invocation.TargetMethod)
-                ? RowSemantics.Row([.. expression.Operands.Skip(1).Select(Field)]) : Row(expression.Operands[1]);
-        var items = expression.RawOperands.Select((raw, index) =>
+            return FixedRowComparison.FieldArguments(method)
+                ? RowSemantics.Row([.. expression.Operands.Skip(1).Select(Field)]) : Row(expression.Operands[operand]);
+        // A direct range has two record arguments. Each group of frozen components forms a distinct SQL row.
+        var captures = method.Name is "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric" &&
+            method.Parameters.Length == 3 && FixedRowComparison.IsRecord(method.Parameters[1].Type)
+            ? expression.RawOperands.Where(raw => raw.ParameterOrdinal == operand) : expression.RawOperands;
+        var items = captures.Select((raw, index) =>
             (SqlNode)Captured(raw.CaptureOrdinal, left.Types[index])).ToImmutableArray();
         return SqlSemanticBuilder.RowValue(items, left.Types, [.. items.Select(SqlSemanticBuilder.EffectiveConversion)]);
     }

@@ -42,6 +42,15 @@ internal static class CompiledRows
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value("required", SqlTypes.Text))
             .Eq(read())).FirstOrDefault(session());
 
+    internal static int DirectRecordRange(Func<string, Row<int, string>> read, Func<string> value, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.Between<int, string>(
+            upper: read("upper"), left: Sql.Row(Sql.Value(3), Sql.Value(value(), SqlTypes.Text)),
+            lower: read("lower"))).FirstOrDefault(session());
+
+    internal static int StagedRecordRange(Func<string, Row<int, string>> read, Func<string> value, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value(value(), SqlTypes.Text))
+            .BetweenSymmetric(read("lower")).And(read("upper"))).FirstOrDefault(session());
+
     internal static int StagedRange(Func<string, string?> read, Func<string, int> number, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(number("value number")), Sql.Value(read("value text")!, SqlTypes.Text))
             .Between(v2: read("lower text")!, v1: number("lower number"))

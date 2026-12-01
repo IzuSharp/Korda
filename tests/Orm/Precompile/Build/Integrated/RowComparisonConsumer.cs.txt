@@ -39,6 +39,7 @@ internal static class RowComparisonConsumer
             }
 
             CheckFixedRecord(session, original, hit);
+            CheckRecordRange(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -264,6 +265,43 @@ internal static class RowComparisonConsumer
             throw new Exception("A NULL CLR row component passed a required left descriptor.");
         }
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && events.SequenceEqual(["record"])) { }
+    }
+
+    private static void CheckRecordRange(OrmSession session, bool original, bool hit)
+    {
+        foreach (bool staged in new[] { false, true })
+        {
+            var trace = new List<string>();
+            string? lower = "a", upper = "z";
+            Row<int, string> Read(string name) { trace.Add(name); return new(3, (name == "lower" ? lower : upper)!); }
+            string Value() { trace.Add("value"); return "m"; }
+            OrmSession Session() { trace.Add("session"); return session; }
+            int Run() => (original, staged) switch
+            {
+                (true, true) => OriginalRows.StagedRecordRange(Read, Value, Session),
+                (true, false) => OriginalRows.DirectRecordRange(Read, Value, Session),
+                (false, true) => CompiledRows.StagedRecordRange(Read, Value, Session),
+                _ => CompiledRows.DirectRecordRange(Read, Value, Session)
+            };
+            foreach (bool reverse in new[] { false, true })
+            {
+                if (reverse) (lower, upper) = (upper, lower);
+                trace.Clear();
+                long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int row = Run();
+                long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+                string[] expectedTrace = staged ? ["value", "lower", "upper", "session"] : ["upper", "value", "lower", "session"];
+                if (row != (staged || !reverse ? 1 : 0) || slots != (!original && hit ? 0 : 6) || !trace.SequenceEqual(expectedTrace))
+                    throw new Exception("CLR record range endpoint order, row value or dispatch changed.");
+            }
+            trace.Clear();
+            lower = null;
+            try { _ = Run(); throw new Exception("An invalid record range endpoint reached the session."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004") { }
+            string[] failure = staged ? ["value", "lower"] : ["upper", "value", "lower"];
+            if (!trace.SequenceEqual(failure))
+                throw new Exception("A failed CLR record capture crossed the range stage boundary.");
+        }
     }
 
     private static void CheckMembershipAndDistinct(OrmSession session, bool original, bool hit)

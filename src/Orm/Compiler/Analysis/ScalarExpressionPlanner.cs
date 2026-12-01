@@ -279,16 +279,17 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
             var captureMethod = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers("Capture").OfType<IMethodSymbol>().Single();
             // The CLR row is one C# argument. Its readonly components are frozen after every argument was evaluated.
-            ImmutableArray<ITypeSymbol> components = FixedRowComparison.IsRecord(value.ParameterType)
-                ? ((INamedTypeSymbol)value.ParameterType).TypeArguments : [value.ParameterType];
-            foreach (var component in components)
+            bool record = FixedRowComparison.IsRecord(value.ParameterType);
+            ImmutableArray<ITypeSymbol> components = record ? ((INamedTypeSymbol)value.ParameterType).TypeArguments : [value.ParameterType];
+            for (int index = 0; index < components.Length; index++)
             {
+                var component = components[index];
                 int ordinal = Captures.Count, step = Steps.Count;
                 var capture = captureMethod.Construct(component);
                 Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                     [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], component));
                 var descriptor = Metadata(component, model.Compilation,
-                    receiverTypes.IsDefault ? inferredType : receiverTypes[result.Count]);
+                    receiverTypes.IsDefault ? inferredType : receiverTypes[record ? index : result.Count]);
                 Captures.Add(new(ordinal, component, descriptor, value.Expression, operation, value.ParameterOrdinal,
                     capture, null, step, result.Count));
                 result.Add(new(result.Count, ordinal, component, descriptor));

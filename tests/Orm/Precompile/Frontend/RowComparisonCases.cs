@@ -34,10 +34,12 @@ internal static class RowComparisonCases
             string[] fieldComparisons = ["Eq", "Ne", "Gt", "Ge", "Lt", "Le", "IsDistinctFrom", "IsNotDistinctFrom"];
             var staged = new Dictionary<string, string>();
             foreach (string range in new[] { "Between", "NotBetween", "BetweenSymmetric", "NotBetweenSymmetric" })
-                foreach (var (lowerName, lower) in new[] { ("Row", Row("b")), ("Fields", Fields("b")), ("Raw", Values("b")) })
+                foreach (var (lowerName, lower) in new[] { ("Row", Row("b")), ("Fields", Fields("b")), ("Raw", Values("b")), ("Record", Record("b")) })
                 {
                     string step = $"{Row("a")}.{range}({lower})";
                     staged["Staged" + range + lowerName + "Row"] = $"{step}.And(upper: {Row("a")})";
+                    staged["Staged" + range + lowerName + "Record"] = $"ExtendedRowOperations.And(upper: {Record("a")}, step: {step})";
+                    staged["DirectRecord" + range] = $"{Row("a")}.{range}(upper: {Record("b")}, lower: {Record("a")})";
                     staged["Staged" + range + lowerName + "Fields"] = $"ExtendedRowOperations.And({Fields("a")}, step: {step})";
                     staged["Staged" + range + lowerName + "Raw"] = $"ExtendedRowOperations.And({Values("a")}, step: {step})";
                 }
@@ -142,7 +144,7 @@ internal static class RowComparisonCases
                 int Invalid(OrmSession s) => Sql.Select(Sql.One()).Where(
                     Sql.Row(Sql.One()).Compare((ComparisonKind)99, f1: Sql.Two())).FirstOrDefault(s);
                 int Missing(OrmSession s) => Sql.Select(Sql.One()).Where(
-                    Sql.Row(Sql.One(), Sql.Two()).Between(new Row<int,int>(1, 2), new Row<int,int>(3, 4))).FirstOrDefault(s);
+                    Sql.Row(Sql.One(), Sql.Two()).In(new Row<int,int>[] { new(1, 2) })).FirstOrDefault(s);
             }
             """;
         var source = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
