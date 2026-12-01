@@ -151,8 +151,15 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
             !typedValuesWriter.Occurrences.Select(x => x.Type).SequenceEqual(fields.Shape.Columns.Select(c => c.Type).Concat(fields.Shape.Columns.Select(c => c.Type))))
             throw new Exception("Typed VALUES changed the SQL bind occurrence order or the declared result type.");
         File.WriteAllText(Path.Combine(args[0], "typed-values-" + profile.Family + ".sql"), typedValuesWriter.ToString());
-        var unregistered = Sql.Values(Sql.Row(Sql.Value(DateTimeOffset.UnixEpoch, SqlTypes.TimestampTz)));
-        Reject("KORM-DIALECT-001", () => new Writer(profile).Visit(unregistered.Node, 0));
+        var instant = Sql.Value(DateTimeOffset.UnixEpoch.AddSeconds(1), SqlTypes.TimestampTz);
+        var utcValues = Sql.Values(Sql.Row(instant));
+        var utcWriter = new Writer(profile);
+        utcWriter.Visit(utcValues.Node, 0);
+        if (!utcWriter.Slots.SequenceEqual([((ParameterNode)instant.Node).Slot]))
+            throw new Exception("UTC VALUES changed its bound operand.");
+        var utcRow = ExpansionCatalog.Describe(profile).Require("relation.values", "timestamptz");
+        var missingClock = new DialectCapabilitySet("fixture", "fixture", profile, [utcRow with { RequiredCodecIds = [] }]);
+        Reject("KORM-DIALECT-001", () => new Writer(profile, missingClock).Visit(utcValues.Node, 0));
     }
     if (profile.Family == DatabaseFamily.Sqlite)
     {
