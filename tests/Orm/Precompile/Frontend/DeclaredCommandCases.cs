@@ -44,6 +44,12 @@ internal static class DeclaredCommandCases
                     int Reordered(OrmSession s, int a, int b) =>
                         Sql.Command(remainingBindings: Sql.Value(b), firstBinding: Sql.Value(a),
                             text: Input, profile: {{factory}}).Execute(s);
+                    int Mixed(OrmSession s, string label, long serial, double scale) =>
+                        Sql.Command({{factory}}, "UPDATE counters SET x={2}, y={0} WHERE z={1} OR y={0}",
+                            Sql.Value(label), Sql.Value(serial), Sql.Value(scale)).Execute(s);
+                    int TypedParts(OrmSession s, decimal price, bool active) =>
+                        Sql.Command({{factory}}, "UPDATE counters SET x={1} WHERE y={0}",
+                            SqlTemplatePart.From(Sql.Value(price)), SqlTemplatePart.From(Sql.Value(active))).Execute(s);
                     int Dynamic(OrmSession s, string sql, int a) => Sql.Command({{factory}}, sql, Sql.Value(a)).Execute(s);
                     int Invalid(OrmSession s, int a) => Sql.Command({{factory}}, "DELETE FROM counters", Sql.Value(a)).Execute(s);
                     int Opaque(OrmSession s, DeclaredSqlCommand command) => command.Execute(s);
@@ -63,7 +69,7 @@ internal static class DeclaredCommandCases
             var catalog = MethodBindingCatalog.Core;
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 SqlPrecompilePolicy.Require, [profile], catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 14 || !sites.Skip(7).Select(s => s.Diagnostic?.Code)
+            if (sites.Length != 16 || !sites.Skip(9).Select(s => s.Diagnostic?.Code)
                 .SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC003", "ORMPC004", "ORMPC003", "ORMPC003", "ORMPC003"]))
                 throw new Exception("Declared command classifications: " + string.Join(", ", sites.Select(s => s.Diagnostic?.ToString() ?? "compiled")));
             var edits = new List<SiteReplacement>();
@@ -75,7 +81,11 @@ internal static class DeclaredCommandCases
                 (Sql.Command(profile.Profile, statement, SqlTemplatePart.From(first), SqlTemplatePart.From(second)), [1, 0, 1]),
                 (Sql.Command(profile.Profile, "DELETE FROM counters WHERE x=4"), []),
                 (Sql.Command(profile.Profile, "DELETE FROM counters WHERE x={0}", SqlTemplatePart.From(first)), [0]),
-                (twoFields, [1, 0, 1]), (twoFields, [0, 1, 0])];
+                (twoFields, [1, 0, 1]), (twoFields, [0, 1, 0]),
+                (Sql.Command(profile.Profile, "UPDATE counters SET x={2}, y={0} WHERE z={1} OR y={0}",
+                    Sql.Value("label"), Sql.Value(11L), Sql.Value(0.5d)), [2, 0, 1, 0]),
+                (Sql.Command(profile.Profile, "UPDATE counters SET x={1} WHERE y={0}",
+                    SqlTemplatePart.From(Sql.Value(1.5m)), SqlTemplatePart.From(Sql.Value(true))), [1, 0])];
             foreach (var (site, e) in sites.Zip(expected))
             {
                 var plan = site.Plan ?? throw new Exception(site.Diagnostic?.Message);
@@ -83,6 +93,7 @@ internal static class DeclaredCommandCases
                 var template = plan.Variants.Single().Templates[profile.Name];
                 if (template.Sql != ordinary.Sql || template.TemplateId != ordinary.Id || !template.RequiresZeroRowsets ||
                     template.SessionRequirement != ordinary.SessionRequirement || !template.AppliedRuleIds.SequenceEqual(ordinary.AppliedRuleIds) ||
+                    !template.Parameters.Select(p => p.Type).SequenceEqual(ordinary.Parameters.Select(p => p.Type)) ||
                     plan.Captures.Length != e.PhysicalOrder.Distinct().Count() || !plan.BindingBoundaries.Single().Layouts[new(0, profile.Name)].OccurrenceTokenMap
                         .Select(o => o.SourceId).SequenceEqual(e.PhysicalOrder))
                     throw new Exception("Declared SQL changed the parameter order or command contract on " + profile.Name);

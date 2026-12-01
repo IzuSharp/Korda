@@ -8,7 +8,7 @@ internal sealed record DeclaredCommandPlan(IInvocationOperation Constructor, Met
 
 internal sealed record DeclaredTemplatePart(IInvocationOperation Call, MethodBinding Binding);
 
-internal sealed record DeclaredCommandOperand(ScalarExpressionPlan Field, DeclaredTemplatePart? Part)
+internal sealed record DeclaredCommandOperand(ScalarExpressionPlan Field, ScalarValueType Type, DeclaredTemplatePart? Part)
 {
     internal IEnumerable<string> ReplayRecipes() => Part is null ? Field.ReplayRecipes() :
         Field.ReplayRecipes().Append(Part.Binding.ReplayRecipeId!);
