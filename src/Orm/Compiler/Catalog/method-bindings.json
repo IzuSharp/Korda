@@ -124603,6 +124603,16 @@
           "ReceiverKind": "Ltree",
           "OperationId": "pg-type.ltree",
           "AvailabilityId": "public.ltree"
+        },
+        {
+          "ReceiverKind": "Domain",
+          "OperationId": "pg-type.domain",
+          "AvailabilityId": "registered.domain.base"
+        },
+        {
+          "ReceiverKind": "Enum",
+          "OperationId": "pg-type.enum",
+          "AvailabilityId": "registered.enum.labels"
         }
       ]
     },
@@ -124670,6 +124680,16 @@
           "ReceiverKind": "Ltree",
           "OperationId": "pg-type.ltree",
           "AvailabilityId": "public.ltree"
+        },
+        {
+          "ReceiverKind": "Domain",
+          "OperationId": "pg-type.domain",
+          "AvailabilityId": "registered.domain.base"
+        },
+        {
+          "ReceiverKind": "Enum",
+          "OperationId": "pg-type.enum",
+          "AvailabilityId": "registered.enum.labels"
         }
       ]
     },
@@ -520323,6 +520343,45 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.PostgresType",
       "AvailabilityId": "pg-type.declaration"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.LogicalDataTypes.AsDomainDataType``1(Korda.Orm.SqlDomain{``0},System.String)",
+      "DeclaringType": "Korda.Orm.LogicalDataTypes",
+      "MethodName": "AsDomainDataType",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlDomain`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>",
+      "OperationId": "metadata.a01.logical.domainDeclaration",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "metadata.declaration"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.LogicalDataTypes.AsDomainDataType",
+      "ResultRuleId": "postgres.named-domain",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.LogicalDataTypes.AsDomainDataType",
+      "AvailabilityId": "metadata.a01.logical.domainDeclaration"
     }
   ]
 }

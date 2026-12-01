@@ -159,6 +159,8 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                                        ("Hstore", "hstore", "public"), ("Inet", "inet", "pg_catalog"),
                                        ("Int4Range", "range", "pg_catalog"), ("Int8Range", "range", "pg_catalog"), ("Ltree", "ltree", "public"))
     ]
+    declared_receivers.append({"ReceiverKind": "Domain", "OperationId": "pg-type.domain", "AvailabilityId": "registered.domain.base"})
+    declared_receivers.append({"ReceiverKind": "Enum", "OperationId": "pg-type.enum", "AvailabilityId": "registered.enum.labels"})
     partial = {}
     builder = "Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table}"
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"

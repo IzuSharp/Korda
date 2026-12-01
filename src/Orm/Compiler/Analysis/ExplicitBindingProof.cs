@@ -30,7 +30,6 @@ internal static partial class ExplicitBindingProof
                 mixedQuery.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "window.mixed" or "arithmetic.parameter" or "comparison.parameter"))
                 return ExplicitQueryProof.Read(terminal, combined, combined, mixedQuery, selected, combinedMethod!, combinedMethod!, combinedResult, model, matcher, token);
             if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var endpoint) ||
-                endpoint.ValueType is not { } valueType ||
                 !Receiver(terminal, out var bind) || !Match(bind, "execution.bind", out var bindMethod) ||
                 !Receiver(bind, out var render) || !Match(render, "execution.render", out var renderMethod) ||
                 render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile },
@@ -56,6 +55,8 @@ internal static partial class ExplicitBindingProof
             if (!Match(query, "select.projection", out var selectMethod) || !Positional(query) ||
                 query.Arguments is not [{ Value: IInvocationOperation field }]) return null;
 
+            var valueType = endpoint.ValueType ?? PostgresDeclarationFactory.EnumProjection(field, endpoint.RowType, matcher, model.Compilation);
+            if (valueType is null) return null;
             if (page is null && query.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.parameter"))
                 return ExplicitQueryProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, valueType, model, matcher, token);
 

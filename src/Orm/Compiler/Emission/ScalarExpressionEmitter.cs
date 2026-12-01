@@ -224,7 +224,7 @@ internal sealed partial class ScalarExpressionEmitter
                 member.Property.Name == declaration.Member && member.Property.ContainingType.ToDisplayString() == "Korda.Orm.AdvancedTypeCatalog" &&
                 member.Property.ContainingAssembly.Name == "Korda.Orm.AdvancedTypes";
             bool constructed = call.Instance is IInvocationOperation factory && node.ConstantBindings.Any(binding =>
-                binding.OperationId == "pg-type.declaration" && binding.DocumentationId == factory.TargetMethod.OriginalDefinition.GetDocumentationCommentId());
+                binding.ResultRuleId is ("postgres.closed-declaration" or "postgres.named-domain") && binding.DocumentationId == factory.TargetMethod.OriginalDefinition.GetDocumentationCommentId());
             if ((!known && !constructed) || call.Instance is not { } supplied ||
                 !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span && g.Inputs is
                     [{ ParameterOrdinal: -1, Kind: EvaluationInputKind.Barrier } barrier, { Kind: EvaluationInputKind.RawValue }] &&
@@ -460,7 +460,7 @@ internal sealed partial class ScalarExpressionEmitter
                     sources.Add(ordinal, checkedCount
                         ? Orm + "ParameterCapture.NonNegativeInt32(" + descriptor + ", " + value + ", \"count\")"
                         : Orm + "ParameterCapture.Capture(" + descriptor + ", " + value + ")");
-                    string replayReceiver = declaration is null ? "" : Orm + "AdvancedTypeCatalog." + declaration.Member + ", ";
+                    string replayReceiver = declaration is null ? "" : StaticTemplateEmitter.DeclarationReference(declaration) + ", ";
                     string replayCapture = declaration is null ? Frozen : FrozenDeclaration;
                     string frozen = "global::" + replayCapture + "(" + replayReceiver + "in field.C" + ordinal + ")";
                     replayOperands.Add(rowDegreeReplay is null ? frozen : "(" + rowDegreeReplay + ", " + frozen + ").Item2");

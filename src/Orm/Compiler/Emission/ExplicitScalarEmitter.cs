@@ -108,7 +108,8 @@ internal static partial class ExplicitScalarEmitter
                 profile.Profile != template.Profile || template.ListParameters.Length != 0 || template.Parameters.IsEmpty)
                 throw RewriteVerifier.Invalid("Invalid explicit scalar profile or layout.");
             fields.AppendLine($"    private static readonly {Orm}SqlProfile Profile{i} = {StaticTemplateEmitter.Profile(template.Profile, providerOwned: false)};");
-            string construction = setting ? StaticTemplateEmitter.Command(template, "Profile" + i) : StaticTemplateEmitter.Flat(template, "Profile" + i, row, row);
+            string construction = setting ? StaticTemplateEmitter.Command(template, "Profile" + i) : StaticTemplateEmitter.Flat(template, "Profile" + i, row, row,
+                binding.Declaration is { EnumName: not null } declared ? declared : null);
             fields.AppendLine($"    private static readonly {templateType} Template{i} = {construction};");
             fields.AppendLine($"    private static readonly {planType} Plan{i} = new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs));
@@ -128,7 +129,7 @@ internal static partial class ExplicitScalarEmitter
         if (binding.Declaration is { } declaration)
         {
             if (binding.Receiver is null || binding.Handles.Length != 1) throw RewriteVerifier.Invalid("Invalid declared parameter receiver.");
-            replay = Orm + "AdvancedTypeCatalog." + declaration.Member + ".Value(query)";
+            replay = StaticTemplateEmitter.DeclarationReference(declaration) + ".Value(query)";
             receiverParameter = Orm + "PostgresTypeDeclaration<" + row + "> declaration, ";
         }
         string replayQuery = $"{Orm}Sql.Select({replay})";
