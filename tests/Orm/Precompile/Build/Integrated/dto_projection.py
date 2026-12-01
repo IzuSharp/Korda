@@ -35,6 +35,21 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    scalar_comparisons = [
+        {"atom.a05.and.upper"},
+        {"atom.a01.field.condition", "atom.a05.between"},
+        {"model.a05.predicatemodel.withquantifier.query"},
+        {"model.a05.predicatemodel.withnulltestfield"},
+        {"model.a05.operatormetadata.inverse", "model.a05.operatormetadata.tokeyword"},
+        {"atom.a05.any", "atom.a05.eq.quantified"},
+        {"model.a05.predicatemodel.witharray.array"},
+        {"model.a05.predicatemodel.getinlist", "model.a00.sqlmodellist.at"},
+        {"model.a05.predicatemodel.withexistsquery", "model.a00.query-operand.columns"},
+    ]
+    for required in scalar_comparisons:
+        matching = [site for site in sites if required <= set(site["bindingIds"])]
+        assert len(matching) == 1 and len(matching[0]["templates"]) == 1, required
+        sites.remove(matching[0])
     document_access = [s for s in sites if any(op.startswith(("document.json-get-", "document.jsonb-get-")) for op in s["bindingIds"])]
     assert len(document_access) == 9 and all(len(s["templates"]) == 1 for s in document_access)
     selected = {op for s in document_access for op in s["bindingIds"] if op.startswith("model.e13.")}

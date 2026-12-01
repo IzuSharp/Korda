@@ -223,6 +223,38 @@ internal static class CompiledRows
     }
 #endif
 
+    internal static int ScalarStagedRange(OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal((short)3).NotBetween(Sql.Literal((short)5)).And(Sql.Literal((short)8))).FirstOrDefault(session);
+
+    internal static bool? ScalarUnknownRange(OrmSession session) =>
+        Sql.Select(Sql.Field(Sql.Literal((short?)null).Between(Sql.Literal((short?)1), Sql.Literal((short?)8)))).Single(session);
+
+    internal static int ScalarQuantifiedComparison(OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal((short)3).CompareWith(SqlComparator.Less,
+            Sql.Any(Sql.Select(Sql.Literal((short)4))).WithQuantifier(Quantifier.All))).FirstOrDefault(session);
+
+    internal static int ScalarReplacedNullTest(OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal(3L).IsNotNull().WithNullTestField(Sql.Literal((long?)null))).FirstOrDefault(session);
+
+    internal static string ScalarInverseKeyword(OrmSession session) =>
+        Sql.Select(Sql.Literal(SqlComparator.Greater.Inverse().ToKeyword().Text)).Single(session);
+
+    internal static bool? ScalarUnknownAny(OrmSession session) =>
+        Sql.Select(Sql.Field(Sql.Literal((short?)3).Eq(Sql.Any(SqlTypes.NullableInt16,
+            Sql.Literal((short?)2), Sql.Literal((short?)null))))).Single(session);
+
+    internal static int ScalarArrayAll(OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Two().Gt(Sql.Any(SqlTypes.Int32, Sql.Two())
+            .WithArray(Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.Zero(), Sql.One()))
+            .WithQuantifier(Quantifier.All))).FirstOrDefault(session);
+
+    internal static int ScalarOrderedListField(OrmSession session) =>
+        Sql.Select(Sql.Two().NotIn(Sql.Two(), Sql.One(), Sql.Zero()).GetInList()[1].AsField(SqlTypes.Int32)).Single(session);
+
+    internal static int ScalarExistenceColumns(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.Exists(Sql.Select(Sql.One())).WithExistsQuery(Sql.Select(Sql.One(), Sql.Two()))
+            .GetExistsQuery().Columns.Length)).Single(session);
+
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
         Sql.Select(Sql.JsonObject(Sql.JsonEntry(value: value(), type: SqlTypes.Int32, key: key()))).First(open());
 

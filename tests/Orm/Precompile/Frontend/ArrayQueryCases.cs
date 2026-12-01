@@ -105,6 +105,9 @@ internal static partial class ArrayQueryCases
                 foreach (var member in site.Site.Root.Syntax.DescendantNodes().OfType<MemberAccessExpressionSyntax>())
                     if (model.GetSymbolInfo(member).Symbol is IPropertySymbol { GetMethod: { } getter })
                         uncovered.Remove(getter.OriginalDefinition.GetDocumentationCommentId()!);
+                foreach (var index in site.Site.Root.Syntax.DescendantNodes().OfType<ElementAccessExpressionSyntax>())
+                    if (model.GetSymbolInfo(index).Symbol is IPropertySymbol { GetMethod: { } indexer })
+                        uncovered.Remove(indexer.OriginalDefinition.GetDocumentationCommentId()!);
                 if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var failure)) throw new InvalidDataException(failure);
                 replacements.Add(replacement);
             }
