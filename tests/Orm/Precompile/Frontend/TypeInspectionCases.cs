@@ -1,0 +1,119 @@
+using System.Collections.Immutable;
+using System.Text;
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.Text;
+
+internal static class TypeInspectionCases
+{
+    internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        var cases = new List<(string Source, Func<SqlProfile, (string Sql, string Id, SqlTypeDescriptor[] Parameters)> Render)>();
+        void Add<T>(Field<T> field, [CallerArgumentExpression(nameof(field))] string source = "") => cases.Add((source, profile =>
+        {
+            var rendered = SqlRenderer.Render(Sql.Select(field), profile);
+            return (rendered.Sql, rendered.Id.ToString(), rendered.Parameters.Select(p => p.Type).ToArray());
+        }));
+        Add(Sql.Literal(SqlTypes.Text.HasLength()));
+        Add(Sql.Literal(SqlTypes.Int32.HasLength()));
+        Add(Sql.Literal(SqlTypes.Time.HasPrecision()));
+        Add(Sql.Literal(SqlTypes.Int32.HasPrecision()));
+        Add(Sql.Literal(SqlTypes.Decimal.HasScale()));
+        Add(Sql.Literal(SqlTypes.Int32.HasScale()));
+        Add(Sql.Literal(SqlTypes.Binary.IsBinary()));
+        Add(Sql.Literal(SqlTypes.Int32.IsBinary()));
+        Add(Sql.Literal(SqlTypes.NullableBoolean.IsBoolean()));
+        Add(Sql.Literal(SqlTypes.Int32.IsBoolean()));
+        Add(Sql.Literal(SqlTypes.Date.IsDate()));
+        Add(Sql.Literal(SqlTypes.Int32.IsDate()));
+        Add(Sql.Literal(SqlTypes.TimestampTz.IsDateTime()));
+        Add(Sql.Literal(SqlTypes.Int32.IsDateTime()));
+        Add(Sql.Literal(SqlTypes.DecimalInteger.IsDecimal()));
+        Add(Sql.Literal(SqlTypes.Int32.IsDecimal()));
+        Add(Sql.Literal(SqlTypes.Float32.IsFloat()));
+        Add(Sql.Literal(SqlTypes.Int32.IsFloat()));
+        Add(Sql.Literal(SqlTypes.UInt16.IsInteger()));
+        Add(Sql.Literal(SqlTypes.Uuid.IsInteger()));
+        Add(Sql.Literal(SqlTypes.DayToSecond.IsInterval()));
+        Add(Sql.Literal(SqlTypes.Int32.IsInterval()));
+        Add(Sql.Literal(SqlTypes.Int64.IsNumeric()));
+        Add(Sql.Literal(SqlTypes.Uuid.IsNumeric()));
+        Add(Sql.Literal(SqlTypes.Text.IsString()));
+        Add(Sql.Literal(SqlTypes.Int32.IsString()));
+        Add(Sql.Literal(SqlTypes.DayToSecond.IsTemporal()));
+        Add(Sql.Literal(SqlTypes.Int32.IsTemporal()));
+        Add(Sql.Literal(SqlTypes.Time.IsTime()));
+        Add(Sql.Literal(SqlTypes.Int32.IsTime()));
+        Add(Sql.Literal(SqlTypes.OffsetTime.IsTimeWithTimeZone()));
+        Add(Sql.Literal(SqlTypes.Int32.IsTimeWithTimeZone()));
+        Add(Sql.Literal(SqlTypes.Timestamp.IsTimestamp()));
+        Add(Sql.Literal(SqlTypes.Int32.IsTimestamp()));
+        Add(Sql.Literal(SqlTypes.TimestampTz.IsTimestampWithTimeZone()));
+        Add(Sql.Literal(SqlTypes.Int32.IsTimestampWithTimeZone()));
+        Add(Sql.Literal(SqlTypes.Uuid.IsUuid()));
+        Add(Sql.Literal(SqlTypes.Int32.IsUuid()));
+        Add(Sql.Literal(SqlTypes.Text.Length(19).Length()));
+        Add(Sql.Literal(SqlTypes.Int32.Length()));
+        Add(Sql.Literal(SqlTypes.Text.Length(7).LengthDefined()));
+        Add(Sql.Literal(SqlTypes.Int32.LengthDefined()));
+        Add(Sql.Literal(SqlTypes.NullableBoolean.Nullable()));
+        Add(Sql.Literal(SqlTypes.Int32.Nullable()));
+        Add(Sql.Literal(SqlTypes.Time.Precision(4).Precision()));
+        Add(Sql.Literal(SqlTypes.Int32.Precision()));
+        Add(Sql.Literal(SqlTypes.Time.PrecisionDefined()));
+        Add(Sql.Literal(SqlTypes.Int32.PrecisionDefined()));
+        Add(Sql.Literal(SqlTypes.Decimal.Precision(10, 4).Scale(3).Scale()));
+        Add(Sql.Literal(SqlTypes.Int32.Scale()));
+        Add(Sql.Literal(SqlTypes.Decimal.Precision(15, 7).ScaleDefined()));
+        Add(Sql.Literal(SqlTypes.Int32.ScaleDefined()));
+
+        Add(Sql.Literal(SqlTypes.NullableInt32.Nullability().Nullable()));
+        Add(Sql.Literal(SqlTypes.Int32.Nullability().Nullable()));
+        Add(Sql.Literal(DataTypeOperations.NullabilityOf(false).Nullable()));
+        Add(Sql.Literal(DataTypeOperations.NullabilityOf(true).Nullable()));
+        Add(Sql.Literal(SqlNullability.Unknown.Nullable()));
+        var methods = cases.Select((test,i) => $"object Q{i}(OrmSession s) => Sql.Select({test.Source}).First(s);");
+        const string negatives = """
+            object Invalid(OrmSession s) => Sql.Select(Sql.Literal(SqlTypes.Text.Length(0).LengthDefined())).First(s);
+            object Unknown(OrmSession s, SqlType<int> custom) => Sql.Select(Sql.Literal(custom.IsInteger())).First(s);
+            object WrongKind(OrmSession s) => Sql.Select(Sql.Literal(SqlTypes.Int32.Length(2).Length())).First(s);
+            object DynamicFacet(OrmSession s, int size) => Sql.Select(Sql.Literal(SqlTypes.Text.Length(size).Length())).First(s);
+            """;
+        var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
+            string.Join("\n", methods) + negatives + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(source, path: "TypeInspections.cs");
+        var compilation = basis.AddSyntaxTrees(tree);
+        if (compilation.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error) is { } error)
+            throw new InvalidOperationException(error.ToString());
+        var catalog = MethodBindingCatalog.Core;
+        var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
+        if (sites.Length != cases.Count + 4 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004"]))
+            throw new InvalidOperationException("Unexpected type inspection diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
+        foreach (var (site, test) in sites.Zip(cases))
+        {
+            var plan = site.Plan ?? throw new InvalidOperationException(test.Source + ": " + site.Diagnostic?.Message);
+            foreach (var profile in profiles)
+            {
+                var templates = plan.Variants.Single().Templates;
+                try
+                {
+                    var expected = test.Render(profile.Profile);
+                    if (!templates.TryGetValue(profile.Name, out var frozen) || expected.Sql != frozen.Sql ||
+                        expected.Id != frozen.TemplateId.ToString() || !expected.Parameters.SequenceEqual(frozen.Parameters.Select(p => p.Type)))
+                        throw new InvalidOperationException("Conditional function template differs for " + profile.Name + ": " + test.Source);
+                }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001")
+                {
+                    if (templates.ContainsKey(profile.Name) || !site.RejectedProfiles.Any(p => p.Candidate.Name == profile.Name))
+                        throw new InvalidOperationException("Unavailable conditional was admitted for " + profile.Name);
+                }
+            }
+        }
+    }
+}

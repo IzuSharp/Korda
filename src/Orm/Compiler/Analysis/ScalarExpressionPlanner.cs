@@ -3,13 +3,15 @@ using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Analysis;
 
 internal sealed record ScalarProblem(IOperation Origin, string Code, string Reason);
 
-internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token)
+internal sealed partial class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token)
 {
     internal SqlTypeDescriptor Int32Descriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_Int32), model.Compilation);
     internal SqlTypeDescriptor TextDescriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_String), model.Compilation);
@@ -46,10 +48,46 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
         string? id = binding.OperationId;
-        if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" && call.Arguments.IsEmpty)
+        if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or "atom.a04.noCondition" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
-        if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
-            return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id is "atom.a04.isTrue" or "atom.a04.isFalse" &&
+            (call.TargetMethod.TypeArguments is not [var truthCarrier] || ScalarValueType.Find(truthCarrier)?.Descriptor.Id.Value
+                is not ("boolean" or "int16" or "int32" or "int64" or "float64" or "decimal" or "text")))
+            return Reject(call, "ORMPC012", "This truth test requires a proved Boolean, numeric or text operand.");
+        if (id == "model.a04.operatormetadata.identity.connective")
+        {
+            var argument = call.Arguments.Single();
+            if (argument.Value.ConstantValue is not { HasValue: true, Value: int value })
+                return Reject(argument.Value, "ORMPC004", "The Boolean identity requires a constant connective.");
+            if (!Enum.IsDefined((ConditionOperator)value))
+                return Reject(argument.Value, "ORMPC008", "The connective has no SQL Boolean identity.");
+            var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+            var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+            inputs.Add(Input(argument, operation, 0, EvaluationInputKind.Barrier, [], null));
+            FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup);
+            return new(binding, call, (ConditionOperator)value, null, [], []);
+        }
+        if (id is "model.a00.field-operand.typed" or "declared.condition") return Witness(call, binding, parentGroup);
+        if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
+            return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
+        if (id?.StartsWith("model.a03.castmodel.", StringComparison.Ordinal) == true) return CastModel(call, binding, parentGroup);
+        if (ScalarCaseStage.Matches(id)) return CaseStage(call, binding, parentGroup);
+        if (ScalarConditional.Matches(id)) return Conditional(call, binding, parentGroup);
+        if (id == "comparison.quantified" && call.TargetMethod.Name is "Any" or "All" && call.TargetMethod.TypeArguments is [{ SpecialType: SpecialType.System_String }])
+        {
+            var q = Composite(call, binding, null, 1, false, parentGroup);
+            if (q is null || q.Operands[0].IsQuery) return q;
+            return Reject(call, "ORMPC004", "A quantified pattern needs a proved scalar query.");
+        }
+        if (ScalarPattern.Matches(binding)) return Pattern(call, binding, parentGroup);
+        if (ScalarConversion.IsOperation(id)) return Conversion(call, binding, parentGroup);
+        if (id == "model.a04.sql.condition") return Record(call, binding, parentGroup);
+        if (BooleanRecipe.IsMap(binding)) return Map(call, binding, parentGroup);
+        if (BooleanRecipe.IsFold(binding) || BooleanRecipe.IsDeclaredText(id)) return Fold(call, binding, parentGroup);
+        if (BooleanRecipe.Arity(id) is int arity)
+            return Composite(call, binding, null, arity, false, parentGroup);
+        if (id is "select.projection" or "select.distinct-projection" or "select.where")
+            return Composite(call, binding, null, id == "select.where" ? 2 : 1, false, parentGroup);
         if (ScalarComparisonRecipe.Matches(id))
         {
             if (field is null || call.TargetMethod.TypeArguments is not [var operand] ||
@@ -102,6 +140,428 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
     }
 
+    private ScalarExpressionPlan? Conditional(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        if (call.Type is not INamedTypeSymbol { TypeArguments: [var row] } || ScalarValueType.Find(row) is not { } result ||
+            ScalarValueType.Find(call.TargetMethod.TypeArguments[^1]) is not { } inputType)
+            return Reject(call, "ORMPC012", "The conditional function requires closed scalar carriers.");
+        bool hasTest = ScalarConditional.HasTest(binding.OperationId);
+        if (binding.OperationId == "atom.a07.nvl2" && ScalarValueType.Find(call.TargetMethod.TypeArguments[0]) is null)
+            return Reject(call, "ORMPC012", "The tested field has no proved scalar carrier.");
+        int id = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        var children = new ScalarExpressionPlan?[call.Arguments.Length];
+        SqlTypeDescriptor? declared = null;
+        foreach (var argument in call.Arguments)
+        {
+            int ordinal = argument.Parameter!.Ordinal, start = Steps.Count, nested = nextGroup;
+            var kind = EvaluationInputKind.Barrier;
+            switch (binding.ParameterRoles[ordinal].Role)
+            {
+                case ArgumentRole.RuntimeValue:
+                    if (ScalarValueType.Find(argument.Parameter.Type) is null)
+                        return Reject(argument.Value, "ORMPC012", "The captured conditional operand has no proved scalar carrier.");
+                    kind = EvaluationInputKind.RawValue;
+                    break;
+                case ArgumentRole.SqlTypeReference:
+                    if (KnownDescriptor(model, argument.Value, inputType.Member)) declared = inputType.Descriptor;
+                    else if (inputType.Carrier == SpecialType.System_String && KnownDescriptor(model, argument.Value, nameof(SqlTypes.NullableText)))
+                        declared = SqlTypes.NullableText.Descriptor;
+                    else return Reject(argument.Value, "ORMPC004", "The conditional branch descriptor must be known.");
+                    break;
+                default:
+                    if ((children[ordinal] = Build(argument.Value, id)) is null) return null;
+                    if (nested != nextGroup) kind = EvaluationInputKind.NestedResult;
+                    break;
+            }
+            inputs.Add(Input(argument, operation, inputs.Count, kind, [.. Enumerable.Range(start, Steps.Count - start)],
+                kind == EvaluationInputKind.NestedResult ? nested : null));
+        }
+        int first = hasTest ? 1 : 0;
+        var branch = children[first] ?? children[first + 1];
+        var rawArg = call.Arguments.FirstOrDefault(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.RuntimeValue);
+        var rawCarrier = rawArg is null ? inputType : ScalarValueType.Find(rawArg.Parameter!.Type)!;
+        var rawType = declared ?? (rawCarrier.Carrier == SpecialType.System_String
+            ? branch is null ? SqlTypes.NullableText.Descriptor : ScalarFieldCompiler.TextType(branch).Descriptor
+            : rawCarrier.Descriptor);
+        var raw = FinishGroup(call, binding, operation, inputs, id, parentGroup, scalarType: rawType);
+        var resultMember = result.Member;
+        if (result.Carrier == SpecialType.System_String)
+        {
+            var a = children[first] is { } left ? ScalarFieldCompiler.TextType(left).Descriptor : rawType;
+            var b = children[first + 1] is { } right ? ScalarFieldCompiler.TextType(right).Descriptor : rawType;
+            if (binding.OperationId == "atom.a07.nullIf" || a.Nullability == SqlNullability.Nullable &&
+                (hasTest || b.Nullability == SqlNullability.Nullable)) resultMember = nameof(SqlTypes.NullableText);
+        }
+        string rawMember = rawType == SqlTypes.NullableText.Descriptor ? nameof(SqlTypes.NullableText) : rawCarrier.Member;
+        return new(binding, call, new ScalarConditional(resultMember, rawMember), null, [.. children.OfType<ScalarExpressionPlan>()], raw);
+    }
+
+    private ScalarExpressionPlan? Pattern(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        int id = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        var children = new ScalarExpressionPlan?[call.Arguments.Length];
+        char? escape = null;
+        foreach (var argument in call.Arguments)
+        {
+            int ordinal = argument.Parameter!.Ordinal, start = Steps.Count, nested = nextGroup;
+            var kind = EvaluationInputKind.Barrier;
+            switch (binding.ParameterRoles[ordinal].Role)
+            {
+                case ArgumentRole.RuntimeValue:
+                    kind = EvaluationInputKind.RawValue;
+                    break;
+                case ArgumentRole.StructuralConstant:
+                    if (binding.OperationId == "model.a06.patternmodel.withpatternescape" && argument.Value.ConstantValue is { HasValue: true, Value: null }) break;
+                    var escapeValue = argument.Value is IConversionOperation { IsImplicit: true, OperatorMethod: null } conversion ? conversion.Operand : argument.Value;
+                    if (escapeValue.ConstantValue is not { HasValue: true, Value: char character })
+                        return Reject(argument.Value, "ORMPC004", "The pattern escape must be a constant character.");
+                    escape = character;
+                    break;
+                default:
+                    var input = argument.Value;
+                    if (argument.Parameter.Type.Name == nameof(IField) && input is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } erased)
+                        input = erased.Operand;
+                    if ((children[ordinal] = Build(input, id)) is null) return null;
+                    if (nextGroup != nested) kind = EvaluationInputKind.NestedResult;
+                    break;
+            }
+            inputs.Add(Input(argument, operation, inputs.Count, kind, [.. Enumerable.Range(start, Steps.Count - start)],
+                kind == EvaluationInputKind.NestedResult ? nested : null));
+        }
+        var rawType = inputs.Any(i => i.Kind == EvaluationInputKind.RawValue) ? ScalarFieldCompiler.TextType(children[0]!) : null;
+        var raw = FinishGroup(call, binding, operation, inputs, id, parentGroup, scalarType: rawType?.Descriptor);
+        var member = rawType is null ? null : rawType.Descriptor == SqlTypes.Text.Descriptor ? nameof(SqlTypes.Text) : nameof(SqlTypes.NullableText);
+        return new(binding, call, new ScalarPattern(escape, member), null, [.. children.OfType<ScalarExpressionPlan>()], raw);
+    }
+
+    private ScalarExpressionPlan? CastModel(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        var receiver = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+        if (receiver.Parameter!.Type is not INamedTypeSymbol { TypeArguments: [var sourceCarrier] } ||
+            ScalarValueType.Find(sourceCarrier) is not { } source)
+            return Reject(receiver.Value, "ORMPC012", "The cast model requires a closed scalar receiver.");
+        var descriptor = call.Arguments.SingleOrDefault(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.SqlTypeReference);
+        string? member = null;
+        if (descriptor is not null)
+        {
+            var target = ScalarValueType.Find(call.TargetMethod.TypeArguments[^1]);
+            if (target is null) return Reject(descriptor.Value, "ORMPC012", "The replacement requires a closed scalar carrier.");
+            member = target.Carrier == SpecialType.System_String && KnownDescriptor(model, descriptor.Value, nameof(SqlTypes.NullableText))
+                ? nameof(SqlTypes.NullableText) : target.Member;
+            if (!KnownDescriptor(model, descriptor.Value, member))
+                return Reject(descriptor.Value, "ORMPC004", "The replacement requires a known scalar descriptor.");
+        }
+        int id = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        ScalarExpressionPlan? original = null, replacement = null;
+        ScalarValueType? replacementType = null;
+        foreach (var arg in call.Arguments)
+        {
+            int start = Steps.Count, group = nextGroup;
+            if (arg == receiver)
+            {
+                original = Build(arg.Value, id);
+                if (original is null) return null;
+                if (original.ConstantValue is not (ScalarConversion or ScalarCastModel))
+                    return Reject(arg.Value, "ORMPC008", "Cast.Model requires a cast, try-cast or coercion.");
+            }
+            else if (arg != descriptor)
+            {
+                var value = arg.Value is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } erased ? erased.Operand : arg.Value;
+                if (value.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } || (replacementType = ScalarValueType.Find(carrier)) is null)
+                    return Reject(value, "ORMPC004", "The replacement field has no proved scalar type.");
+                if ((replacement = Build(value, id)) is null) return null;
+            }
+            bool nested = group != nextGroup;
+            inputs.Add(Input(arg, operation, inputs.Count, nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier,
+                [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
+        }
+        member ??= original!.ConstantValue is ScalarConversion conversion ? conversion.TargetMember : ((ScalarCastModel)original.ConstantValue!).TargetMember;
+        FinishGroup(call, binding, operation, inputs, id, parentGroup);
+        return new(binding, call, new ScalarCastModel(source, member, replacementType), null,
+            replacement is null ? [original!] : [original!, replacement], []);
+    }
+
+    private ScalarExpressionPlan? Conversion(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        if (call.Type is not INamedTypeSymbol { TypeArguments: [var targetCarrier] } || ScalarValueType.Find(targetCarrier) is not { } target)
+            return Reject(call, "ORMPC012", "This conversion requires a closed scalar result carrier.");
+        var sourceArg = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+        bool raw = binding.ParameterRoles[0].Role == ArgumentRole.RuntimeValue;
+        var sourceOperation = sourceArg.Value is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } erased
+            ? erased.Operand : sourceArg.Value;
+        var carrier = raw ? sourceArg.Parameter!.Type :
+            sourceOperation.Type is INamedTypeSymbol { TypeArguments: [var inner] } ? inner : null;
+        if (carrier is null || ScalarValueType.Find(carrier) is not { } source)
+            return Reject(sourceOperation, "ORMPC004", "The conversion source requires a proved scalar carrier.");
+        var inputType = call.Arguments.SingleOrDefault(a => a.Parameter!.Name == "source");
+        var targetArg = call.Arguments.SingleOrDefault(a => a.Parameter!.Ordinal > 0 && a != inputType);
+        bool witness = targetArg is not null && binding.ParameterRoles[targetArg.Parameter!.Ordinal].Role == ArgumentRole.SqlChild;
+        bool modelType = targetArg?.Value is IInvocationOperation getter && matcher.Match(getter.TargetMethod).Binding?.OperationId == "model.a03.castmodel.getcasttype";
+        string Descriptor(ScalarValueType scalar, IArgumentOperation? argument) =>
+            scalar.Carrier == SpecialType.System_String && (argument is null || KnownDescriptor(model, argument.Value, nameof(SqlTypes.NullableText)))
+                ? nameof(SqlTypes.NullableText) : scalar.Member;
+        string member = Descriptor(target, targetArg);
+        string rawMember = Descriptor(source, inputType);
+        if (targetArg is not null && !witness && !modelType && !KnownDescriptor(model, targetArg.Value, member) ||
+            inputType is not null && !KnownDescriptor(model, inputType.Value, rawMember))
+            return Reject(call, "ORMPC004", "The conversion types require known scalar descriptors.");
+
+        int id = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        ScalarExpressionPlan? field = null, targetField = null;
+        foreach (var arg in call.Arguments)
+        {
+            int start = Steps.Count, group = nextGroup;
+            if (arg == sourceArg && !raw && (field = Build(sourceOperation, id)) is null) return null;
+            if (arg == targetArg && (witness || modelType) && (targetField = Build(arg.Value, id)) is null) return null;
+            bool nested = group != nextGroup;
+            var kind = arg == sourceArg && raw ? EvaluationInputKind.RawValue :
+                nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier;
+            inputs.Add(Input(arg, operation, inputs.Count, kind, [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
+        }
+        if (modelType) member = ((ScalarCastModel)targetField!.ConstantValue!).TargetMember;
+        if (targetField is not null && target.Carrier == SpecialType.System_String &&
+            (ScalarValueType.UsesInferredText(targetField.Binding, targetField.Invocation.TargetMethod) ||
+             targetField.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) })) member = nameof(SqlTypes.NullableText);
+        var rawType = rawMember == nameof(SqlTypes.NullableText) ? SqlTypes.NullableText.Descriptor : source.Descriptor;
+        var captured = FinishGroup(call, binding, operation, inputs, id, parentGroup, scalarType: rawType);
+        return new(binding, call, new ScalarConversion(source, member, raw ? rawMember : null, witness), null,
+            [.. new[] { field, targetField }.OfType<ScalarExpressionPlan>()], captured);
+    }
+
+    private ScalarExpressionPlan? Record(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        var list = call.Arguments.Single(a => a.Parameter!.Ordinal == 1);
+        if (list.Value is not IArrayCreationOperation { Initializer: { ElementValues.IsEmpty: false } items })
+            return Reject(list.Value, "ORMPC004", "The record predicate requires a non-empty fixed array of source fields.");
+        int id = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var children = ImmutableArray.CreateBuilder<ScalarExpressionPlan>();
+        var types = ImmutableArray.CreateBuilder<RecordPredicateField>();
+        var carriers = new List<ITypeSymbol>();
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        var row = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+        foreach (var argument in call.Arguments)
+        {
+            if (argument == row)
+            {
+                inputs.Add(Input(row, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
+            foreach (var element in items.ElementValues)
+            {
+                var field = element is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } conversion
+                    ? conversion.Operand : element;
+                if (field.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } || !carrier.IsValueType ||
+                    ScalarValueType.Find(carrier) is not { Descriptor.Nullability: SqlNullability.NonNull } type)
+                    return Reject(element, "ORMPC004", "Nullable record values may omit a predicate and change the SQL shape.");
+                int start = Steps.Count, group = nextGroup;
+                var operand = Build(field, id);
+                if (operand is null) return null;
+                string? conversionId = null;
+                if (operand is { Binding.OperationId: "atom.a03.cast", ConstantValue: ScalarConversion })
+                    conversionId = SqlSemanticBuilder.CheckedIntegerConversion(type.Descriptor);
+                else if (operand.Binding.OperationId is not ("atom.a02.value" or "atom.a02.literal" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two"))
+                    return Reject(element, "ORMPC012", "The record column needs a proved scalar representation.");
+                int step = Steps.Count;
+                Steps.Add(new(step, EvaluationStepKind.Value, field.Syntax.Span, [.. Enumerable.Range(start, step - start)], field.Type));
+                bool nested = nextGroup != group;
+                inputs.Add(new(inputs.Count, step, nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier,
+                    field.Type, field, field.Syntax.Span, model.GetConversion((ExpressionSyntax)field.Syntax, token),
+                    1, children.Count, nested ? group : null, null));
+                children.Add(operand);
+                types.Add(new(type, conversionId));
+                carriers.Add(carrier);
+            }
+        }
+
+        var freeze = model.Compilation.GetTypeByMetadataName("Korda.Orm.Compilation.CompiledSqlReplay")!
+            .GetMembers("CaptureRequiredRecordCell").OfType<IMethodSymbol>().Single(m => m.Parameters.Length == 5);
+        var raw = ImmutableArray.CreateBuilder<RawOperandCapture>();
+        var steps = ImmutableArray.CreateBuilder<int>();
+        var slots = ImmutableArray.CreateBuilder<GroupResultSlot>();
+        for (int i = 0; i < types.Count; i++)
+        {
+            var carrier = carriers[i];
+            var descriptor = Metadata(carrier, model.Compilation, types[i].Type.Descriptor);
+            int ordinal = Captures.Count, step = Steps.Count;
+            Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span, [.. inputs.Select(input => input.EvaluationStepOrdinal), .. steps], carrier));
+            Captures.Add(new(ordinal, carrier, descriptor, row.Value, operation, 0, freeze.Construct(carrier), "record.required-cell", step, i));
+            raw.Add(new(0, ordinal));
+            slots.Add(new(i, ordinal, carrier, descriptor));
+            steps.Add(step);
+        }
+        groups.Add(new(id, operation, call.Syntax.Span, parentGroup, inputs.ToImmutable(), binding.EvaluationRecipeId,
+            steps.ToImmutable(), new(id, GroupName(id), slots.ToImmutable())));
+        return new(binding, call, new RecordPredicate(types.ToImmutable()), null, children.ToImmutable(), raw.ToImmutable());
+    }
+
+    private ScalarExpressionPlan? Map(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        var list = call.Arguments.Single();
+        var sequence = list.Value;
+        if (sequence is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } converted) sequence = converted.Operand;
+        if (call.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } type ||
+            sequence is not IArrayCreationOperation { Type: IArrayTypeSymbol { ElementType: INamedTypeSymbol pair }, Initializer: { } items } ||
+            !SymbolEqualityComparer.Default.Equals(pair.OriginalDefinition, model.Compilation.GetTypeByMetadataName("System.Collections.Generic.KeyValuePair`2")))
+            return Reject(list.Value, "ORMPC004", "The condition map requires a fresh finite sequence of typed field/value pairs.");
+        int id = nextGroup++;
+        var keys = ImmutableArray.CreateBuilder<ScalarExpressionPlan>(items.ElementValues.Length);
+        var descriptors = new List<SqlTypeDescriptor>();
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        for (int index = 0; index < items.ElementValues.Length; index++)
+        {
+            var pairSource = items.ElementValues[index];
+            // Roslyn wraps target-typed new(...) in an implicit object-creation conversion.
+            if (pairSource is IConversionOperation { IsImplicit: true, OperatorMethod: null,
+                    Syntax: ImplicitObjectCreationExpressionSyntax, Operand: IObjectCreationOperation created }) pairSource = created;
+            var arguments = pairSource switch
+            {
+                IObjectCreationOperation { Constructor: { } constructor, Arguments: var args } when
+                    SymbolEqualityComparer.Default.Equals(constructor.ContainingType, pair) => args,
+                IInvocationOperation { TargetMethod: { IsStatic: true, Name: "Create" } create, Arguments: var args } when
+                    SymbolEqualityComparer.Default.Equals(create.ContainingType, model.Compilation.GetTypeByMetadataName("System.Collections.Generic.KeyValuePair")) => args,
+                _ => default
+            };
+            if (arguments.IsDefault || arguments.Length != 2)
+                return Reject(pairSource, "ORMPC004", "Each condition map element requires a direct key/value construction.");
+            foreach (var arg in arguments)
+            {
+                var syntax = RuntimeValuePlanner.SourceExpression(arg);
+                int start = Steps.Count, group = nextGroup;
+                bool key = arg.Parameter!.Ordinal == 0;
+                if (key)
+                {
+                    var operand = Build(arg.Value, id);
+                    if (operand is null) return null;
+                    keys.Add(operand);
+                    descriptors.Add(ScalarValueType.UsesInferredText(operand.Binding, operand.Invocation.TargetMethod)
+                        ? SqlTypes.NullableText.Descriptor : type.Descriptor);
+                }
+                bool nested = nextGroup != group;
+                int step = Steps.Count;
+                var kind = !key ? EvaluationInputKind.RawValue : nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier;
+                Steps.Add(new(step, EvaluationStepKind.Value, syntax.Span, [.. Enumerable.Range(start, step - start)], arg.Parameter.Type));
+                inputs.Add(new(inputs.Count, step, kind, arg.Parameter.Type, arg.Value, syntax.Span, model.GetConversion(syntax, token), 0,
+                    index, nested ? group : null, null));
+            }
+        }
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var raw = FinishGroup(call, binding, operation, inputs, id, parentGroup, descriptors);
+        return new(binding, call, new ConditionMap(type, items.ElementValues), null, keys.MoveToImmutable(), raw);
+    }
+
+    private ScalarExpressionPlan? Witness(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        var descriptor = call.Arguments.SingleOrDefault();
+        if (call.Instance is not { Syntax: ExpressionSyntax source } instance ||
+            binding.OperationId == "model.a00.field-operand.typed" && (descriptor is null ||
+            call.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } type ||
+            !KnownDescriptor(model, descriptor.Value, type.Member)))
+            return Reject(call, "ORMPC012", "The operand requires a proved source and its exact built-in SQL type.");
+        int id = nextGroup++, group = nextGroup, start = Steps.Count;
+        var operand = Build(instance, id);
+        if (operand is null) return null;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        int step = Steps.Count;
+        bool nested = group != nextGroup;
+        Steps.Add(new(step, EvaluationStepKind.Value, source.Span, [.. Enumerable.Range(start, step - start)], instance.Type));
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        inputs.Add(new(0, step, nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier, instance.Type!,
+            instance, source.Span, model.GetConversion(source, token), -1, null, nested ? group : null, null));
+        if (descriptor is not null) inputs.Add(Input(descriptor, operation, 1, EvaluationInputKind.Barrier, [], null));
+        FinishGroup(call, binding, operation, inputs, id, parentGroup);
+        return new(binding, call, null, null, [operand], []);
+    }
+
+    private ScalarExpressionPlan? Fold(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        var list = call.Arguments.Single(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.SqlChildList);
+        bool declared = BooleanRecipe.IsDeclaredText(binding.OperationId);
+        DeclaredPredicate? fragment = null;
+        if (declared)
+        {
+            var owner = call.Arguments.Single(a => a.Parameter!.Name == "profile");
+            var profile = SessionProfileFacts.ExactFactoryProfile(owner.Value, model, token);
+            if (profile is null) return Reject(owner.Value, "ORMPC004", "The SQL fragment needs an exact provider profile.");
+            var spelling = call.Arguments.Single(a => a.Parameter!.Name is "text" or "sql");
+            if (spelling.Value.ConstantValue is not { HasValue: true, Value: string text })
+                return Reject(spelling.Value, "ORMPC004", "The declared SQL text must be constant.");
+            if (System.Text.Encoding.UTF8.GetByteCount(text) > site.MaxSqlBytes)
+                return Reject(spelling.Value, "ORMPC010", "The declared SQL text exceeds the configured byte limit.");
+            fragment = new(profile, text);
+        }
+        var value = list.Value;
+        if (value is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } converted &&
+            SymbolEqualityComparer.Default.Equals(converted.Type, list.Parameter!.Type))
+            value = converted.Operand;
+        if (value is not IArrayCreationOperation { Type: IArrayTypeSymbol array, Initializer: { } initializer } ||
+            !SymbolEqualityComparer.Default.Equals(array.ElementType, model.Compilation.GetTypeByMetadataName(declared ? "Korda.Orm.SqlTemplatePart" : "Korda.Orm.Condition")))
+            return Reject(list.Value, "ORMPC004", "The SQL operation requires a statically known sequence of operands.");
+
+        ConditionOperator? connective = null;
+        var structural = declared ? null : call.Arguments.SingleOrDefault(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.StructuralConstant);
+        if (structural is not null)
+        {
+            if (structural.Value.ConstantValue is not { HasValue: true, Value: int number })
+                return Reject(structural.Value, "ORMPC004", "A condition fold requires a constant connective.");
+            if (!Enum.IsDefined((ConditionOperator)number))
+                return Reject(structural.Value, binding.OperationId == "model.a04.conditionoperations.addconditions" ? "ORMPC004" : "ORMPC008",
+                    "The declared condition connective is outside the supported fold domain.");
+            connective = (ConditionOperator)number;
+        }
+
+        int id = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var children = ImmutableArray.CreateBuilder<ScalarExpressionPlan>();
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        ScalarExpressionPlan? receiver = null;
+        foreach (var argument in call.Arguments)
+        {
+            if (argument == structural || declared && binding.ParameterRoles[argument.Parameter!.Ordinal].Role == ArgumentRole.StructuralConstant)
+            {
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
+            if (argument == list)
+            {
+                foreach (var element in initializer.ElementValues)
+                {
+                    var child = Operand(element, argument.Parameter!, array.ElementType, children.Count);
+                    if (child is null) return null;
+                    children.Add(child);
+                }
+            }
+            else if ((receiver = Operand(argument.Value, argument.Parameter!, argument.Parameter!.Type, null)) is null)
+                return null;
+        }
+        FinishGroup(call, binding, operation, inputs, id, parentGroup);
+        if (receiver is not null) children.Insert(0, receiver);
+        return new(binding, call, (object?)fragment ?? connective, null, children.ToImmutable(), []);
+
+        ScalarExpressionPlan? Operand(IOperation element, IParameterSymbol parameter, ITypeSymbol type, int? elementIndex)
+        {
+            if (element.Syntax is not ExpressionSyntax syntax)
+                return Reject(element, "ORMPC004", "A condition fold operand requires a bound source expression.");
+            int start = Steps.Count, group = nextGroup;
+            var child = Build(element, id);
+            if (child is null) return null;
+            bool nested = nextGroup != group;
+            int step = Steps.Count;
+            Steps.Add(new(step, EvaluationStepKind.Value, syntax.Span, [.. Enumerable.Range(start, step - start)], type));
+            inputs.Add(new(inputs.Count, step, nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier,
+                type, element, syntax.Span, model.GetConversion(syntax, token), parameter.Ordinal, elementIndex, nested ? group : null, null));
+            return child;
+        }
+    }
+
     private ScalarExpressionPlan? Leaf(IInvocationOperation call, MethodBinding binding, int? parentGroup, ScalarValueType type)
     {
         var arguments = call.Arguments;
@@ -123,6 +583,15 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             var constant = ScalarLiteralConstant.Read(value.Value, site.MaxSqlBytes, out bool exceedsLimit);
             if (exceedsLimit)
                 return Reject(value.Value, "ORMPC010", $"The structural integer exceeds KordaOrmMaxSqlBytes={site.MaxSqlBytes}.");
+            if (!constant.HasValue && type.Carrier is SpecialType.System_Int32 or SpecialType.System_Boolean or SpecialType.System_String)
+            {
+                var metadata = StructuralMetadataLiteral.Read(value.Value, matcher, out string? diagnostic);
+                if (diagnostic is not null) return Reject(value.Value, diagnostic, "The structural literal requires valid, closed SQL metadata.");
+                if (metadata?.Value is string text && System.Text.Encoding.UTF8.GetByteCount(text) > site.MaxSqlBytes)
+                    return Reject(value.Value, "ORMPC010", $"The structural text exceeds KordaOrmMaxSqlBytes={site.MaxSqlBytes}.");
+                if (metadata is not null) return new ScalarExpressionPlan(binding, call, metadata.Value, null, [], [])
+                    { ConstantBindings = metadata.Bindings };
+            }
             if (!constant.HasValue)
                 return Reject(value.Value, "ORMPC004", "A structural SQL literal requires a C# constant.");
             if (constant.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable &&
@@ -173,8 +642,9 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 signature is not null ? MatchesScalarType(value, ScalarFunctionRecipes.Input(signature, parameter.Ordinal)) :
                 liftedArithmetic ? ScalarValueType.Find(value)?.Carrier == childCarrier : value.SpecialType == childCarrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                MatchesCarrier(parameter.Type) &&
-                (scalarOperands || signature is not null || childCarrier == SpecialType.System_String || allowRawRight && parameter.Ordinal == 1))
+                (binding.OperationId == "atom.a04.condition" && ScalarValueType.Find(parameter.Type)?.Member == nameof(SqlTypes.NullableBoolean) ||
+                 MatchesCarrier(parameter.Type) &&
+                 (scalarOperands || signature is not null || childCarrier == SpecialType.System_String || allowRawRight && parameter.Ordinal == 1)))
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
@@ -184,7 +654,14 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 return Reject(argument.Value, "ORMPC012", "The field operand must match the registered scalar type.");
             int start = Steps.Count;
             int group = nextGroup;
-            var child = Build(argument.Value, id);
+            var value = argument.Value;
+            if (binding.OperationId is "model.a00.field-operand.capture" or "declared.template-child" &&
+                value is IConversionOperation { IsImplicit: true, Conversion.IsReference: true, OperatorMethod: null } converted && converted.Operand.Type is
+                    INamedTypeSymbol { TypeArguments: [var witnessed] } valueType &&
+                SymbolEqualityComparer.Default.Equals(valueType.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1")) &&
+                ScalarValueType.Find(witnessed) is not null)
+                value = converted.Operand;
+            var child = Build(value, id);
             if (child is null) return null;
             children[parameter.Ordinal] = child;
             bool nested = nextGroup != group;
@@ -201,7 +678,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             try { receiverType = fields.Text(children[0]!).TypeDescriptor; }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
-        var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, receiverType);
+        var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, scalarType: receiverType);
         return new(binding, call, null, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures) { DatePart = unit };
     }
 
@@ -253,13 +730,13 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         var span = RuntimeValuePlanner.SourceExpression(argument).Span;
         int step = Steps.Count;
         Steps.Add(new(step, valueKind, span, dependencies, parameter.Type));
-        return new(index, step, kind, parameter.Type, argument.Value, span, operation.Conversions[index],
+        return new(index, step, kind, parameter.Type, argument.Value, span, operation.Conversions[operation.ParameterOrdinals.IndexOf(parameter.Ordinal)],
             parameter.Ordinal, null, nestedGroup, null);
     }
 
     private ImmutableArray<RawOperandCapture> FinishGroup(IInvocationOperation call, MethodBinding binding,
         BoundOperation operation, ImmutableArray<EvaluationGroupInput>.Builder inputs, int group, int? parentGroup,
-        SqlTypeDescriptor? receiverType = null)
+        IReadOnlyList<SqlTypeDescriptor>? elementTypes = null, SqlTypeDescriptor? scalarType = null, IReadOnlyDictionary<int, SqlTypeDescriptor>? rawTypes = null)
     {
         // All operands have been evaluated in C# source order. The registered Fluent body
         // snapshots its raw arguments in declared parameter order, even for named calls.
@@ -275,7 +752,9 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                 [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
             var descriptor = Metadata(value.ParameterType, model.Compilation,
-                receiverType ?? ScalarFunctionRecipes.ReferenceCapture(binding, call.TargetMethod, call.TargetMethod.Parameters[value.ParameterOrdinal]));
+                elementTypes is not null ? elementTypes[value.ExpandedElementIndex!.Value] :
+                rawTypes?.GetValueOrDefault(value.ParameterOrdinal) ?? scalarType ??
+                ScalarFunctionRecipes.ReferenceCapture(binding, call.TargetMethod, call.TargetMethod.Parameters[value.ParameterOrdinal]));
             Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
                 capture, null, step, result.Count));
             result.Add(new(result.Count, ordinal, value.ParameterType, descriptor));

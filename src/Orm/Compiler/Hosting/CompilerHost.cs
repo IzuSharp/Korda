@@ -103,6 +103,8 @@ internal static class CompilerHost
                     .Select(pair => new TemplateEvidence(v.VariantIndex, Identity(pair.Value.Profile), pair.Value.TemplateId.Value)));
                 var replay = plan?.CaptureReplayPlan;
                 var sourceOperations = site.Root.DescendantsAndSelf();
+                if (plan?.FixedCte is { } prefix)
+                    sourceOperations = new[] { prefix.Definition, prefix.Reference }.SelectMany(s => schema.Compilation.GetSemanticModel(s.SyntaxTree).GetOperation(s)!.DescendantsAndSelf()).Concat(sourceOperations);
                 if (site.QueryLocal is { } local) sourceOperations = local.Initializer.DescendantsAndSelf().Concat(sourceOperations);
                 evidence.Add(new(site.SiteId, span, classification,
                     [.. sourceOperations.OfType<IInvocationOperation>().Select(call => candidate.Plan?.SchemaReturning is { } returning && call.Syntax == returning.Call.Syntax

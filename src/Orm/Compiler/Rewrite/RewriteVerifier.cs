@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -9,7 +10,8 @@ internal sealed record SiteReplacement(InvocationExpressionSyntax Original, Invo
     string GeneratedPath, string GeneratedSource)
 {
     internal LocalQueryReplacement? Local { get; init; }
-    internal TextSpan Region => Local?.Region ?? Original.Span;
+    internal ImmutableArray<LocalDeclarationStatementSyntax> PureDeclarations { get; init; } = [];
+    internal TextSpan Region => !PureDeclarations.IsEmpty ? TextSpan.FromBounds(PureDeclarations[0].SpanStart,Original.Span.End) : Local?.Region ?? Original.Span;
 }
 
 internal sealed record LocalQueryReplacement(InvocationExpressionSyntax OriginalInitializer, ExpressionSyntax Initializer,
@@ -56,6 +58,15 @@ internal static class RewriteVerifier
                     !replacements.TryAdd(local.OriginalInitializer, local.Initializer) ||
                     !replacements.TryAdd(local.DeclaredType, local.ArgumentType.WithTriviaFrom(local.DeclaredType))))
                     throw Invalid("Duplicate or stale query-local definition.");
+                foreach (var statement in site.PureDeclarations)
+                {
+                    if (statement.SyntaxTree != tree || !site.Region.Contains(statement.Span) || statement.ContainsDirectives)
+                        throw Invalid("Stale CTE declaration.");
+                    string breaks = new(statement.ToString().Where(c => c is '\r' or '\n').ToArray());
+                    var empty = SyntaxFactory.EmptyStatement().WithLeadingTrivia(statement.GetLeadingTrivia())
+                        .WithTrailingTrivia(SyntaxFactory.ParseTrailingTrivia(breaks).AddRange(statement.GetTrailingTrivia()));
+                    if (!replacements.TryAdd(statement,empty)) throw Invalid("Overlapping CTE declaration.");
+                }
                 foreach (var ancestor in site.Original.AncestorsAndSelf().OfType<ExpressionSyntax>())
                 {
                     if (!markers.TryAdd(ancestor, new SyntaxAnnotation())) continue;

@@ -1,0 +1,44 @@
+using System.Numerics;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+public sealed record IntegerProjection(
+    sbyte Signed, byte Octet, ushort Short, uint Wide, BigInteger Integer,
+    sbyte SignedLiteral, byte OctetLiteral, ushort ShortLiteral, uint WideLiteral, BigInteger IntegerLiteral,
+    sbyte? MissingSigned, byte? MissingOctet, ushort? MissingShort, uint? MissingWide, BigInteger? MissingInteger);
+
+internal static class MixedIntegerProjection
+{
+    internal static void Check(OrmSession session, bool compiled)
+    {
+        var calls = new List<string>();
+        T Read<T>(T value, string name)
+        {
+            calls.Add(name);
+            return value;
+        }
+
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var row = Sql.Select(Sql.Project<IntegerProjection>(
+            Sql.Literal((BigInteger?)null).As("MissingInteger"),
+            Sql.Value(Read((ushort)65535, "short")).As("Short"),
+            Sql.Literal((sbyte)127).As("SignedLiteral"),
+            Sql.Value(Read(new BigInteger(-32769), "integer")).As("Integer"),
+            Sql.Literal((byte)255).As("OctetLiteral"),
+            Sql.Literal((ushort?)null).As("MissingShort"),
+            Sql.Value(Read((sbyte)-128, "signed")).As("Signed"),
+            Sql.Literal((uint?)null).As("MissingWide"),
+            Sql.Literal(new BigInteger(-129)).As("IntegerLiteral"),
+            Sql.Value(Read(uint.MaxValue, "wide")).As("Wide"),
+            Sql.Literal((ushort)32768).As("ShortLiteral"),
+            Sql.Literal((sbyte?)null).As("MissingSigned"),
+            Sql.Value(Read((byte)128, "octet")).As("Octet"),
+            Sql.Literal(2147483648u).As("WideLiteral"),
+            Sql.Literal((byte?)null).As("MissingOctet"))).Single(session);
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        var expected = new IntegerProjection(-128, 128, 65535, uint.MaxValue, -32769,
+            127, 255, 32768, 2147483648u, -129, null, null, null, null, null);
+        if (row != expected || string.Join(",", calls) != "short,integer,signed,wide,octet" || slots != (compiled ? 0 : 5))
+            throw new InvalidOperationException($"Wrong mixed integer values, evaluation order or capture count ({slots}).");
+    }
+}

@@ -18,6 +18,12 @@ internal static class SqlTypeRules
         else if (default(T) is not null && descriptor.Nullability != SqlNullability.NonNull)
             throw Invalid(nameof(descriptor));
 
+        return ValidateFacets(descriptor);
+    }
+
+    internal static SqlTypeDescriptor ValidateFacets(SqlTypeDescriptor descriptor)
+    {
+        var runtime = descriptor.ClrType;
         var facets = descriptor.Facets;
         if (facets.Length is <= 0 || facets.Scale is not null && facets.Precision is null)
             throw Invalid(nameof(descriptor));
@@ -28,7 +34,7 @@ internal static class SqlTypeRules
         };
         if (integerCarrier is not null)
         {
-            var carrier = System.Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
+            var carrier = System.Nullable.GetUnderlyingType(runtime) ?? runtime;
             if (carrier != integerCarrier || facets != new TypeFacets())
                 throw Invalid(nameof(descriptor));
             return descriptor;
@@ -36,18 +42,18 @@ internal static class SqlTypeRules
         switch (descriptor.Id.Value)
         {
             case "postgresql.tid":
-                if ((typeof(T) != typeof(SqlTupleId) && typeof(T) != typeof(SqlTupleId?)) || facets != new TypeFacets())
+                if ((runtime != typeof(SqlTupleId) && runtime != typeof(SqlTupleId?)) || facets != new TypeFacets())
                     throw Invalid(nameof(descriptor));
                 break;
             case "array" when facets.ElementType is null:
                 throw Invalid(nameof(descriptor));
             case "interval-day-second":
-                if ((typeof(T) != typeof(TimeSpan) && typeof(T) != typeof(TimeSpan?)) ||
+                if ((runtime != typeof(TimeSpan) && runtime != typeof(TimeSpan?)) ||
                     facets.Precision is < 0 or > 7 || facets.Scale is not null || facets.Length is not null)
                     throw Invalid(nameof(descriptor));
                 break;
             case "timetz":
-                if ((typeof(T) != typeof(SqlOffsetTime) && typeof(T) != typeof(SqlOffsetTime?)) ||
+                if ((runtime != typeof(SqlOffsetTime) && runtime != typeof(SqlOffsetTime?)) ||
                     facets.Precision is < 0 or > 9 || facets.Scale is not null || facets.Length is not null)
                     throw Invalid(nameof(descriptor));
                 break;

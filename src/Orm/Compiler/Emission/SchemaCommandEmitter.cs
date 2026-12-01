@@ -37,7 +37,7 @@ internal static class SchemaCommandEmitter
             var set = (InvocationExpressionSyntax)assignment.Call.Syntax;
             ReplaceCallee(clause, set, "AllRows", false);
             ReplaceCallee(set, target, "Set", true);
-            string type = ScalarValueType.Of(capture.Descriptor).Keyword;
+            string type = ScalarValueType.CaptureKeyword(capture);
             string field = $"{orm}Field<{type}>";
             string token = $"{orm}CapturedParameter<{type}>";
             string assigned = returning is null ? "Args" : group.Result.GeneratedTypeName;
@@ -67,7 +67,7 @@ internal static class SchemaCommandEmitter
                 throw RewriteVerifier.Invalid("The column comparison lacks its original argument group.");
             var predicate = (InvocationExpressionSyntax)comparison.Call.Syntax;
             ReplaceCallee(predicate, (ExpressionSyntax)comparison.Field.Syntax, "Compare", true);
-            string type = ScalarValueType.Of(capture.Descriptor).Keyword;
+            string type = ScalarValueType.CaptureKeyword(capture);
             string field = $"{orm}Field<{type}>";
             string token = $"{orm}CapturedParameter<{type}>";
             string result = group.Result.GeneratedTypeName;

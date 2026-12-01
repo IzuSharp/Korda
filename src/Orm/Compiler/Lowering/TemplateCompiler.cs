@@ -22,9 +22,17 @@ internal static class TemplateCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
-        var carrier = dto?.ColumnType ?? ScalarValueType.Find(rowType)
-            ?? throw new InvalidOperationException("Unknown scalar projection carrier.");
-        var (root, shape) = Render(fields.For(carrier));
+        IStatementPart part = dto is null
+            ? fields.Query(expression, e => fields.ProjectedField(e, ScalarValueType.Find(rowType)!, null))
+            : Sql.Select(Sql.Project<object>([.. dto.Columns.Zip(expression.Operands,
+                (column, operand) => fields.ProjectedField(operand, column.Type, column.Alias))]));
+        var known = SessionProfileFacts.ExactProfile(terminal, model, token);
+        foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
+            p => SqlRenderer.Compile(part, p, null), rejected, token))
+            Record(profile, new(template.Id, template.Sql, profile.Profile, template.Parameters, template.Lists,
+                template.Result) { AppliedRuleIds = template.AppliedRules });
+        var root = part.StatementNode;
+        var shape = part.DeclaredResult!;
         var steps = planner.Steps;
         var inputs = Enumerable.Range(0, steps.Count).ToImmutableArray();
         int bind = steps.Count;
@@ -33,8 +41,9 @@ internal static class TemplateCompiler
         var boundary = new BindingBoundaryPlan(0, BindingBoundaryKind.TerminalInternalBind, operation, terminal.Syntax.Span,
             inputs, bind, null, -1, [], layouts.ToImmutable(), 0, site.QueryLocal?.Span ?? site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
         var identity = ClrIdentityBuilder.FromSymbol(rowType, model.Compilation);
-        var recipes = expression.ReplayRecipes();
-        if (dto is not null) recipes = recipes.Append(dto.AliasBinding.ReplayRecipeId!).Append(dto.ProjectBinding.ReplayRecipeId!);
+        var recipes = dto is null ? expression.ReplayRecipes() :
+            dto.Columns.Zip(expression.Operands, (column, operand) => operand.ReplayRecipes().Append(column.AliasBinding.ReplayRecipeId!))
+                .SelectMany(column => column).Append(dto.ProjectBinding.ReplayRecipeId!);
         if (!expression.IsQuery) recipes = recipes.Append(projection.ReplayRecipeId!);
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, [.. recipes],
             [.. captures.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. inputs, bind], [],
@@ -43,30 +52,6 @@ internal static class TemplateCompiler
         return new(site, captures, steps.ToImmutable(), planner.Groups, [], [boundary],
             [new([], 0, root, [.. usedCaptures], templates.ToImmutable())], "Args_" + site.SiteId,
             shape, identity.CanonicalName, [], [.. profiles.Where(p => templates.ContainsKey(p.Name))], replay, "Entry_" + site.SiteId) { ScalarExpression = expression, DtoProjection = dto };
-
-        (SqlNode, ResultShape) Render(ScalarFieldCompiler.Builders builders)
-        {
-            IStatementPart part;
-            if (dto is null)
-            {
-                part = builders.Query(expression);
-            }
-            else
-            {
-                var field = builders.Field(expression);
-                var type = field.TypeDescriptor;
-                var alias = SqlSemanticBuilder.Alias(QueryProjection.Payload(field).Node, dto.Alias);
-                var column = SqlSemanticBuilder.ProjectColumn(alias, type, 0, ordinalAliases: false);
-                var query = SqlSemanticBuilder.SelectProjection([new(SqlSemanticBuilder.Unalias(alias), column.Alias, type)]);
-                part = new CompiledStatement(query, ResultShape.Flat([column]));
-            }
-            var known = SessionProfileFacts.ExactProfile(terminal, model, token);
-            foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
-                p => SqlRenderer.Compile(part, p, null), rejected, token))
-                Record(profile, new(template.Id, template.Sql, profile.Profile, template.Parameters, template.Lists,
-                    template.Result) { AppliedRuleIds = template.AppliedRules });
-            return (part.StatementNode, part.DeclaredResult!);
-        }
 
         void Record(ProfileCandidate profile, RenderedPlan template)
         {

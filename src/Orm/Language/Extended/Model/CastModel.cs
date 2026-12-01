@@ -28,12 +28,12 @@ public static class CastModel
         return Rebuild(expression.Node,input.Node,input.Type,type,input.Captured);
     }
 
-    private static SqlNode Source(SqlNode expression)=>expression switch {
+    internal static SqlNode Source(SqlNode expression)=>expression switch {
         CastNode cast=>cast.Value, TryCastNode cast=>cast.Value, NullabilityNode coerce=>coerce.Value,
         _=>throw new KordaOrmException("KORM-QUERY-002","Cast.Model","Expected CAST, TRY_CAST or a coercion.")
     };
 
-    private static Field<T> Rebuild<T>(SqlNode original,SqlNode input,SqlTypeDescriptor source,SqlType<T> target,ParameterValues captured)
+    internal static Field<T> Rebuild<T>(SqlNode original,SqlNode input,SqlTypeDescriptor source,SqlType<T> target,ParameterValues captured)
     {
         SqlNode node;
         if(original is CastNode) node=SqlSemanticBuilder.ExplicitCast(input,source,target.Descriptor);

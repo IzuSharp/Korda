@@ -25,6 +25,7 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         new(SpecialType.System_Int32, "int?", nameof(SqlTypes.NullableInt32), SqlTypes.NullableInt32.Descriptor),
         new(SpecialType.System_Int64, "long", nameof(SqlTypes.Int64), SqlTypes.Int64.Descriptor),
         new(SpecialType.System_Int64, "long?", nameof(SqlTypes.NullableInt64), SqlTypes.NullableInt64.Descriptor),
+        new(SpecialType.System_Boolean, "bool?", nameof(SqlTypes.NullableBoolean), SqlTypes.NullableBoolean.Descriptor),
         new(SpecialType.System_Boolean, "bool", nameof(SqlTypes.Boolean), SqlTypes.Boolean.Descriptor),
         new(SpecialType.System_String, "string", nameof(SqlTypes.Text), SqlTypes.Text.Descriptor),
         new(SpecialType.System_Single, "float", nameof(SqlTypes.Float32), SqlTypes.Float32.Descriptor),
@@ -56,6 +57,11 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         binding.OperationId is "atom.a02.value" or "atom.a02.literal" &&
         method is { Parameters.Length: 1, TypeArguments: [var carrier] } &&
         (carrier.SpecialType == SpecialType.System_String || IsBinary(carrier));
+
+    internal static bool UsesInferredText(MethodBinding binding, IMethodSymbol method) =>
+        method.TypeArguments is [{ SpecialType: SpecialType.System_String }] && UsesInferredReference(binding, method);
+
+    internal static string CaptureKeyword(CaptureSlot slot) => Of(slot.Descriptor).SourceKeyword(slot.ValueType);
 
     internal static ScalarValueType? Find(ITypeSymbol type)
     {

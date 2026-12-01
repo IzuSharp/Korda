@@ -14,6 +14,16 @@ internal static class ScalarLiteralCases
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         IntegerLiteralCases.Verify(basis, profiles);
+        ScalarConversionCases.Verify(basis, profiles);
+        TextPatternCases.Verify(basis, profiles);
+        ConditionalFunctionCases.Verify(basis, profiles);
+        StagedCaseCases.Verify(basis, profiles);
+        TypeInspectionCases.Verify(basis, profiles);
+        IdentifierInspectionCases.Verify(basis, profiles);
+        CteDeclarationCases.Verify(basis, profiles);
+        FixedCteProjectionCases.Verify(basis, profiles);
+        BooleanPredicateCases.Verify(basis, profiles);
+        DeclaredPredicateCases.Verify(basis, profiles);
         const string source = """
             using Korda.Orm;
             using Korda.Orm.Execution;

@@ -18,8 +18,7 @@ public static partial class Sql
         var args = ImmutableArray.CreateBuilder<SqlNode>(values.Length);
         foreach (var field in values)
         {
-            SqlSemanticBuilder.RequireMatch(first.TypeDescriptor, field.TypeDescriptor, "Coalesce.Type", allowNullablePair: true);
-            SqlSemanticBuilder.SameConversion(first.Node, field.Node, "Coalesce.ConversionId");
+            SqlSemanticBuilder.CheckCoalesceOperand(first.Node, first.TypeDescriptor, field.Node, field.TypeDescriptor);
             if (field.TypeDescriptor.Nullability == SqlNullability.NonNull) type = field.Type;
             args.Add(field.Node);
             result = ParameterValues.MergeCaptured(result, field.Captured);
@@ -33,6 +32,12 @@ public static partial class Sql
 
 internal static partial class SqlSemanticBuilder
 {
+    internal static void CheckCoalesceOperand(SqlNode first, SqlTypeDescriptor firstType, SqlNode other, SqlTypeDescriptor otherType)
+    {
+        RequireMatch(firstType, otherType, "Coalesce.Type", allowNullablePair: true);
+        SameConversion(first, other, "Coalesce.ConversionId");
+    }
+
     internal static void SameConversion(SqlNode left, SqlNode right, string path)
     {
         if (EffectiveConversion(left) != EffectiveConversion(right))

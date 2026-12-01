@@ -234,23 +234,37 @@ public static class PatternPredicates
 
     internal static Condition Pattern<T>(Field<T> left, Field<T> right, PredicateOperation op)
     {
-        SqlSemanticBuilder.RequireMatch(left.TypeDescriptor, right.TypeDescriptor, "Pattern.Right", allowNullablePair: true);
-        AtomSemantics.RequirePatternType(left.TypeDescriptor, op);
-        return new(new PredicateNode(op, [left.Node, right.Node], PatternQuantifier.One, null),
-            ParameterValues.MergeCaptured(left.Captured, right.Captured));
+        var node = SqlSemanticBuilder.ScalarPattern(left.Node, left.TypeDescriptor, right.Node, right.TypeDescriptor, op);
+        return new(node, ParameterValues.MergeCaptured(left.Captured, right.Captured));
     }
 
     internal static Condition Quantified<T>(Field<T> left, QuantifiedQuery<T> right, PredicateOperation op)
     {
-        AtomSemantics.RequirePatternType(left.TypeDescriptor, op);
-        SqlSemanticBuilder.RequireFlat(right.Query.Projection.Shape, 1);
-        var column = right.Query.Projection.Shape.Columns[0];
-        SqlSemanticBuilder.RequireMatch(left.TypeDescriptor, column.Type, "Pattern.Query", allowNullablePair: true);
-        if (SqlSemanticBuilder.EffectiveConversion(left.Node) != column.ConversionId)
-            throw SqlSemanticBuilder.TypeMismatch("Pattern.Query.ConversionId");
-        return new(new PredicateNode(op, [left.Node, right.Query.Node],
-            right.Quantifier == Quantifier.Any ? PatternQuantifier.Any : PatternQuantifier.All, null),
-            ParameterValues.MergeCaptured(left.Captured, right.Query.Captured));
+        var node = SqlSemanticBuilder.QuantifiedPattern(left.Node, left.TypeDescriptor, right.Query.Node,
+            right.Query.Projection.Shape, right.Quantifier, op);
+        return new(node, ParameterValues.MergeCaptured(left.Captured, right.Query.Captured));
+    }
+}
+
+internal static partial class SqlSemanticBuilder
+{
+    internal static PredicateNode QuantifiedPattern(SqlNode left, SqlTypeDescriptor type, QueryNode right,
+        ResultShape shape, Quantifier quantifier, PredicateOperation operation)
+    {
+        AtomSemantics.RequirePatternType(type, operation);
+        RequireFlat(shape, 1);
+        var column = shape.Columns[0];
+        RequireMatch(type, column.Type, "Pattern.Query", allowNullablePair: true);
+        if (EffectiveConversion(left) != column.ConversionId) throw TypeMismatch("Pattern.Query.ConversionId");
+        return new(operation, [left, right], quantifier == Quantifier.Any ? PatternQuantifier.Any : PatternQuantifier.All, null);
+    }
+
+    internal static PredicateNode ScalarPattern(SqlNode left, SqlTypeDescriptor leftType, SqlNode right,
+        SqlTypeDescriptor rightType, PredicateOperation operation)
+    {
+        RequireMatch(leftType, rightType, "Pattern.Right", allowNullablePair: true);
+        AtomSemantics.RequirePatternType(leftType, operation);
+        return new(operation, [left, right], PatternQuantifier.One, null);
     }
 }
 

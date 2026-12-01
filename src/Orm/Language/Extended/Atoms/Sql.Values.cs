@@ -21,12 +21,17 @@ public static partial class Sql
     public static Field<T> CastNull<T>(Field<T> type) => CastNull(type.Type);
 
     /// <summary>Reinterprets a field's compatible declared result without emitting SQL CAST.</summary>
-    public static Field<TResult> Coerce<T,TResult>(Field<T> value, SqlType<TResult> type)
+    public static Field<TResult> Coerce<T,TResult>(Field<T> value, SqlType<TResult> type) => CoerceTo(value, value, type);
+
+    internal static Field<TResult> CoerceTo<TResult>(IField value, IFieldPayload source, SqlType<TResult> type) =>
+        new(type, CoerceNode(source.Node, value.TypeDescriptor, type.Descriptor), source.Captured);
+
+    internal static SqlNode CoerceNode(SqlNode node, SqlTypeDescriptor source, SqlTypeDescriptor target)
     {
-        SqlSemanticBuilder.RequireMatch(value.TypeDescriptor, type.Descriptor, "Coerce.Type", allowNullablePair: true);
-        if (value.TypeDescriptor.Nullability != SqlNullability.NonNull && type.Descriptor.Nullability == SqlNullability.NonNull)
+        SqlSemanticBuilder.RequireMatch(source, target, "Coerce.Type", allowNullablePair: true);
+        if (source.Nullability != SqlNullability.NonNull && target.Nullability == SqlNullability.NonNull)
             throw SqlSemanticBuilder.TypeMismatch("Coerce.Nullability");
-        return ExpressionOperand.WithType(type, value);
+        return SqlSemanticBuilder.Nullability(node, target, SqlSemanticBuilder.EffectiveConversion(node));
     }
 
     /// <summary>Uses only the type metadata of the second operand to coerce the first.</summary>

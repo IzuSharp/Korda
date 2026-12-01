@@ -7,7 +7,7 @@ namespace Korda.Orm.Compiler.Emission;
 internal static class ParameterFactoryEmitter
 {
     internal static string Write(int index, RenderedPlan plan, BoundaryLayout layout, System.Collections.Immutable.ImmutableArray<CaptureSlot> captures,
-        System.Collections.Immutable.ImmutableArray<ExplicitParameterInput> explicitInputs = default, bool scalarExpression = false)
+        System.Collections.Immutable.ImmutableArray<ExplicitParameterInput> explicitInputs = default)
     {
         string exec = "global::Korda.Orm.Execution.";
         string name = "Factory" + index;
@@ -31,8 +31,8 @@ internal static class ParameterFactoryEmitter
             if (descriptor != occurrence.Type || token.LogicalSlot != token.SourceId ||
                 occurrence.Slot.Value != token.LogicalSlot + 1L || token.ResultTokenOrdinal != resultOrdinal || token.ElementIndex != -1 || occurrence.ElementIndex != -1)
                 throw RewriteVerifier.Invalid("The physical parameter does not identify the typed capture.");
-            var scalar = ScalarValueType.Of(occurrence.Type);
-            string keyword = scalarExpression ? scalar.SourceKeyword(captures[token.SourceId].ValueType) : scalar.Keyword;
+            string keyword = token.SourceKind == TokenSourceKind.CaptureSlot
+                ? ScalarValueType.CaptureKeyword(captures[token.SourceId]) : ScalarValueType.Of(occurrence.Type).Keyword;
             int i = occurrence.Ordinal;
             string parameter = $"Template{index}.Parameters[{i}]";
             fields.AppendLine($"        private readonly {exec}PreparedParameterWriter<{keyword}> Writer{i} = services.PrepareWriter(global::Korda.Orm.SqlTypes.Define<{keyword}>({parameter}.Type));");

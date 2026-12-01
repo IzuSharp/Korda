@@ -608,6 +608,428 @@ internal static partial class Program
             throw new Exception("BigInteger compiled values or replay differ at parameter limit " + limit);
     }
 
+    private static bool? BooleanRow(int operation, bool? left, bool? right, SqliteConnection db, SqliteServices services, int limit) =>
+        operation switch
+        {
+            0 => Sql.Select(Sql.Field(Sql.Condition(Read(left, "left")).And(Sql.Value(Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services)),
+            1 => Sql.Select(Sql.Field(Sql.Condition(Read(left, "left")).AndNot(Sql.Value(Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services)),
+            2 => Sql.Select(Sql.Field(Sql.Condition(Read(left, "left")).Or(Sql.Value(Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services)),
+            3 => Sql.Select(Sql.Field(Sql.Condition(Read(left, "left")).OrNot(Sql.Value(Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services)),
+            4 => Sql.Select(Sql.Field(Sql.Condition(Read(left, "left")).Xor(Sql.Value(Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services)),
+            5 => Sql.Select(Sql.Field(Sql.Condition(Read(left, "left")).XorNot(Sql.Value(Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services)),
+            _ => throw new ArgumentOutOfRangeException(nameof(operation))
+        };
+
+    private static void CheckBooleanRows(SqliteConnection db, SqliteServices services, int limit)
+    {
+        bool?[] truth = [false, true, null];
+        foreach (bool? left in truth)
+        foreach (bool? right in truth)
+        {
+            bool?[] expected = [left & right, left & !right, left | right, left | !right, left ^ right, left ^ !right];
+            for (int operation = 0; operation < expected.Length; operation++)
+            {
+                Events.Clear();
+                long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+                bool? result = BooleanRow(operation, left, right, db, services, limit);
+                long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+                if (result != expected[operation] || string.Join(",", Events) != "left,right" || slots != (limit == 32766 ? 0 : 2))
+                    throw new Exception($"Wrong Boolean result, input order or frozen slot count for {operation}({left},{right}) on {limit}.");
+            }
+        }
+    }
+
+    private static void CheckConditionFold(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        bool? empty = Sql.Select(Sql.Field(Sql.And())).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? unknown = Sql.Select(Sql.Field(Sql.Xor(Sql.Condition(Read((bool?)true, "first")), Sql.Unknown(),
+            Sql.Condition(Read((bool?)false, "last"))))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? folded = Sql.Select(Sql.Field(Sql.Condition(ConditionOperator.Or, Sql.NoCondition(),
+            Sql.Condition(Read((bool?)null, "null")), Sql.Condition(Read((bool?)true, "true")))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (empty != true || unknown.HasValue || folded != true || slots != (limit == 32766 ? 0 : 4) ||
+            string.Join(",", Events) != "first,last,null,true")
+            throw new Exception("Condition fold changed SQL truth, element order or capture ownership.");
+        Events.Clear();
+        before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        bool? emptyList = Sql.Select(Sql.Field(Sql.Or(conditions: new Condition[] {})))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? single = Sql.Select(Sql.Field(Sql.And(new[] { Sql.Condition(Read((bool?)null, "only")) })))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? sequence = Sql.Select(Sql.Field(Sql.Condition(conditions: (IEnumerable<Condition>)new[] {
+            Sql.Condition(Read((bool?)true, "one")), Sql.False(), Sql.Condition(Read((bool?)false, "two")),
+            Sql.False(), Sql.False(), Sql.False(), Sql.False(), Sql.Condition(Read((bool?)true, "eight")) },
+            operation: ConditionOperator.Xor))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (emptyList != false || single.HasValue || sequence != false || slots != (limit == 32766 ? 0 : 4) ||
+            string.Join(",", Events) != "only,one,two,eight")
+            throw new Exception("The proved array or built-in enumerable changed its contents or evaluation order.");
+        Events.Clear();
+        try
+        {
+            _ = Sql.Select(Sql.Field(Sql.Or(Sql.Condition(Read((bool?)true, "start")), Sql.Condition(FailFoldElement()),
+                Sql.Condition(Read((bool?)false, "unreached"))))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            throw new Exception("The second fold element should throw.");
+        }
+        catch (ArithmeticException) when (string.Join(",", Events) == "start,failure") { }
+
+        static bool? FailFoldElement()
+        {
+            Events.Add("failure");
+            throw new ArithmeticException();
+        }
+    }
+
+    private static void CheckConditionModel(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var row = Sql.Select(Sql.Field(Sql.Condition(Read((bool?)true, "original")).Not()
+            .WithNotField(Sql.Value(Read((bool?)null, "replacement"))).GetNotCondition()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var changed = Sql.Select(Sql.Value(Read((bool?)false, "old")).WithCondition(Sql.Condition(Read((bool?)true, "new"))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (row.HasValue || changed != true || slots != (limit == 32766 ? 0 : 4) ||
+            string.Join(",", Events) != "original,replacement,old,new")
+            throw new Exception("Replacing a condition must evaluate discarded operands and preserve the replacement's SQL NULL.");
+    }
+
+    private static void CheckAppendedConditions(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var empty = Sql.Select(Sql.Field(Sql.Condition(Read((bool?)null, "left")).AddConditions()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var ordered = Sql.Select(Sql.Field(ConditionOperations.AddConditions(
+            added: (IEnumerable<Condition>)new[] { Sql.Condition(Read((bool?)false, "first")), Sql.Condition(Read((bool?)true, "second")) },
+            op: ConditionOperator.Or, left: Sql.Condition(Read((bool?)false, "last")))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var reduced = Sql.Select(Sql.Field(Sql.True().AddConditions(ConditionOperator.Xor,
+            Sql.Condition(Read((bool?)true, "third")), Sql.False(), Sql.True())))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (empty.HasValue || ordered != true || reduced != true || slots != (limit == 32766 ? 0 : 5) ||
+            string.Join(",", Events) != "left,first,second,last,third")
+            throw new Exception("An immutable condition append changed its receiver, source ordering or SQL fold.");
+    }
+
+    private static void CheckSubqueryPredicates(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var empty = Sql.Select(Sql.Field(ConditionOperations.OrNotExists(
+            query: Sql.Select(Sql.Value(Read(17, "project"))).Where(Sql.Condition(Read((bool?)false, "filter"))),
+            left: Sql.Condition(Read((bool?)null, "left")))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? identity = Sql.Select(Sql.Field(ConditionOperator.And.Identity().Xor(OperatorMetadata.Identity(op: ConditionOperator.Or))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var extracted = Sql.Select(Sql.Condition(Sql.Value(Read((bool?)null, "nullable"))).Not()
+            .GetNotField().AsField(type: SqlTypes.NullableBoolean))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        short signed = Sql.Select(SqlFieldOperand.From(Sql.Value(Read((short)-211, "short"))).AsField(SqlTypes.Int16))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        string plain = Sql.Select(Sql.Literal(ConditionOperator.Or.ToSql(), SqlTypes.Text))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        string token = Sql.Select(Sql.Literal<string>(OperatorMetadata.ToKeyword(op: ConditionOperator.Xor).Text))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var present = Sql.Select(Sql.Field(Sql.Exists(Sql.Select(Sql.Value(Read("payload", "text"))))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var unique = Sql.Select(Sql.Field(Sql.Unique(Sql.Select(Sql.Value(Read((int)7, "unique"))))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var duplicates = Sql.Select(Sql.Field(Sql.NotUnique(Sql.Select(Sql.Literal((uint?)null)))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (empty != true || present != true || unique != true || duplicates != false || identity != true || extracted.HasValue || signed != -211 || plain != "or" || token != "xor" ||
+            slots != (limit == 32766 ? 0 : 7) || string.Join(",", Events) != "project,filter,left,nullable,short,text,unique")
+            throw new Exception("Subquery predicates must preserve SQL cardinality, nullable truth and C# capture order.");
+    }
+
+    private static void CheckFragmentPredicate(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        try
+        {
+            bool? row = Sql.Select(Sql.Field(ConditionOperations.Or(
+                children: new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Value(Read(5, "first"))),
+                    SqlTemplatePart.From(Sql.Value(Read(8, "second"))) },
+                profile: SqliteProfile.Create(), sql: "{1} > {0} AND {1} > 0",
+                left: Sql.Condition(Read((bool?)null, "left")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            bool? empty = Sql.Select(Sql.Field(Sql.Fragment(SqliteProfile.Create(), "1=0").AsCondition()))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            if (limit != 32766 || row != true || empty != false)
+                throw new Exception("Declared predicate returned an incorrect Boolean or accepted a different session profile.");
+        }
+        catch (KordaOrmException error) when (limit != 32766 && error.Code == "KORM-DIALECT-001" && error.Operation == "Sql.Fragment") { }
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (slots != (limit == 32766 ? 0 : 3) || string.Join(",", Events) != "first,second,left")
+            throw new Exception("Declared typed holes must retain original source order independently of their physical occurrences.");
+    }
+
+    private static void CheckConditionMap(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        bool? match = Sql.Select(Sql.Field(Sql.Condition(new KeyValuePair<Field<int>, int>[] {
+            new(value: Read(3, "first-value"), key: Sql.Value(Read(3, "first-key"))),
+            KeyValuePair.Create(Sql.Value(Read(4, "second-key")), Read(4, "second-value")) })))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? nullable = Sql.Select(Sql.Field(Sql.Condition(new[] {
+            KeyValuePair.Create(Sql.Value<string>(Read("present", "text-key")), Read((string)null!, "text-value")) })))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? different = Sql.Select(Sql.Field(Sql.Condition(new[] { KeyValuePair.Create(Sql.Literal((short)5), (short)-5) })))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (match != true || nullable.HasValue || different != false || slots != (limit == 32766 ? 0 : 7) ||
+            string.Join(",", Events) != "first-value,first-key,second-key,second-value,text-key,text-value")
+            throw new Exception("The condition map must preserve field descriptors, enumeration order and SQL equality results.");
+        Events.Clear();
+        try
+        {
+            _ = Sql.Select(Sql.Field(Sql.Condition(new KeyValuePair<Field<int>, int>[] {
+                new(Sql.Value(Read(1, "first-key")), Read(1, "first-value")),
+                new(value: FailingValue(), key: Sql.Value(Read(2, "unreached-key"))) })))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            throw new Exception("The second map value should throw before its key.");
+        }
+        catch (ArithmeticException) when (string.Join(",", Events) == "first-key,first-value,failure") { }
+
+        static int FailingValue()
+        {
+            Events.Add("failure");
+            throw new ArithmeticException();
+        }
+
+    }
+
+    private static void CheckRecordPredicate(SqliteConnection db, SqliteServices services, int limit)
+    {
+        var row = PredicateRow(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        bool? equal = Sql.Select(Sql.Field(Sql.Condition(fields: new IField[] {
+            Sql.Value(Read(3, "first")), Sql.Literal((short)4) }, record: Read(row, "row"))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? different = Sql.Select(Sql.Field(Sql.Condition(Read(row, "row"), Sql.Literal(4), Sql.Literal((short)4))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (equal != true || different != false || slots != (limit == 32766 ? 0 : 5) ||
+            string.Join(",", Events) != "first,row,row")
+            throw new Exception("The record guard, typed values or source order differ from the ordinary query.");
+
+        Events.Clear();
+        try
+        {
+            _ = Sql.Select(Sql.Field(Sql.Condition(Read(row, "record"), Sql.Value(Read(3, "field")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "session")), services));
+            throw new Exception("A record of degree two must reject one field.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-TYPE-003" && e.ExpressionPath == "Condition.RecordDegree" &&
+            string.Join(",", Events) == "record,field") { }
+        try
+        {
+            _ = Sql.Select(Sql.Field(Sql.Condition(row, Sql.Literal(3), Sql.Literal(4))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            throw new Exception("The second record cell must retain its Int16 declaration.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-TYPE-003" && e.ExpressionPath == "Condition.RecordColumn") { }
+        try
+        {
+            _ = Sql.Select(Sql.Field(Sql.Condition(record: null!, fields: new IField[] { Sql.Value(Read(0, "last")) })))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            throw new Exception("A null record must fail after field evaluation.");
+        }
+        catch (ArgumentNullException e) when (e.ParamName == "record" && Events[^1] == "last") { }
+    }
+
+    private static void CheckScalarConversions(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        long converted = Sql.Select(Sql.Cast(target: SqlTypes.Int64, value: Sql.Value(Read(3, "cast"))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        int? lifted = Sql.Select(Sql.Coerce<int?>(Sql.Value(Read(4, "nullable")).Nullable()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        string? text = Sql.Select(Sql.Value(Read("text", "reference"), SqlTypes.Text).NullableReference())
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (converted != 3 || lifted != 4 || text != "text" || slots != (limit == 32766 ? 0 : 3) ||
+            string.Join(",", Events) != "cast,nullable,reference")
+            throw new Exception("Scalar conversion changed the source values, descriptors or runtime replay.");
+    }
+
+    private static void CheckConversionOperands(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        long cast = Sql.Select(Sql.Cast(target: Sql.Value(Read(5L, "cast-witness")), value: Read(7, "cast-value")))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long coerce = Sql.Select(Sql.Coerce(value: Read(8L, "coerce-value"), target: Sql.Value(Read(9L, "coerce-witness"))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        int? lifted = Sql.Select(Sql.Coerce<int,int?>(Read(10, "implicit"))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (cast != 7 || coerce != 8 || lifted != 10 || slots != (limit == 32766 ? 0 : 5) ||
+            string.Join(",", Events) != "cast-witness,cast-value,coerce-value,coerce-witness,implicit")
+            throw new Exception("Cast source capture or unused type-witness evaluation changed.");
+        Events.Clear();
+        try
+        {
+            _ = Sql.Select(Sql.Cast(target: Sql.Value(FailWitness()), value: Read(0, "unreached")))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            throw new Exception("The type witness must throw before the raw input runs.");
+        }
+        catch (ArithmeticException) when (string.Join(",", Events) == "witness") { }
+        static long FailWitness()
+        {
+            Events.Add("witness");
+            throw new ArithmeticException();
+        }
+    }
+
+    private static void CheckStagedCases(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var simple = Sql.Select(Sql.Case().Value(Read(5, "input"), SqlTypes.Int32).When(result: Read(21L, "result"),
+            match: Read(5, "match"), type: SqlTypes.Int64).When(7, Sql.Value(Read(8L, "later"))).Else(Read(13L, "else")))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var searched = Sql.Select(Sql.Case().When(Sql.Unknown(), Sql.Value(Read(14, "ignored")))
+            .When(Sql.True(), Read(19, "chosen")).End()).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var empty = Sql.Select(Sql.Case().When(Sql.True(), Sql.Select(Sql.Value(Read(9, "empty"))).Where(Sql.False())).End())
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (simple != 21L || searched != 19 || empty is not null || slots != (limit == 32766 ? 0 : 9) ||
+            string.Join(",", Events) != "input,result,match,later,else,ignored,chosen,empty")
+            throw new Exception("Staged CASE changed value/result pairing, NULL subquery results, capture count or C# source order.");
+    }
+
+    private static int ReadCte(OrmSession session)
+    {
+        var definition = Sql.Name("read_cte").Fields("one", "two").AsMaterialized(Sql.Select(Sql.Literal(11), Sql.Literal(39)));
+        var rows = definition.As("r");
+        return Sql.Select(rows.Column("two", SqlTypes.Int32)).From(rows).With(definition).Single(session);
+    }
+
+    private static void CheckInspectedTypes(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var length = Sql.Select(Sql.Literal(SqlTypes.Text.Length(19).Length()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "length")), services));
+        var scale = Sql.Select(Sql.Literal(SqlTypes.Decimal.Precision(scale: 4, precision: 10).Scale(3).Scale(2).Scale()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "scale")), services));
+        var nullable = Sql.Select(Sql.Literal(SqlTypes.NullableInt32.Nullable()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "nullable")), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (length != 19 || scale != 2 || !nullable || slots != 0 || string.Join(",", Events) != "length,scale,nullable")
+            throw new Exception("Known SQL type inspections changed the literal, facets or session evaluation.");
+    }
+
+    private static void CheckConditionalFunctions(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var choice = Sql.Select(Sql.If(ifFalse: Read(5, "else"), ifTrue: Sql.Value(Read(7, "then")), condition: Sql.Unknown()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var present = Sql.Select(Sql.Nvl2(ifNull: Read(6, "missing"), value: Sql.Value(Read((int?)null, "subject")),
+            ifPresent: Sql.Value(Read(8, "present")))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var coalesced = Sql.Select(Sql.IsNull(type: SqlTypes.NullableInt32, fallback: Read((int?)9, "second"), value: Read((int?)null, "first")))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var equal = Sql.Select(Sql.NullIf(Read(3, "compare"), Sql.Value(Read(3, "other"))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (choice != 5 || present != 6 || coalesced != 9 || equal is not null || slots != (limit == 32766 ? 0 : 9) ||
+            string.Join(",", Events) != "else,then,missing,subject,present,second,first,compare,other")
+            throw new Exception("Conditional or null-function capture changed the branch value, null result or source ordering.");
+    }
+
+    private static void CheckQuantifiedPatterns(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var any = Sql.Select(Sql.Field(Sql.Value(Read("abc", "value"), SqlTypes.Text).Like(
+            Sql.Any(Sql.Select(Sql.Value(Read("a%", "query"), SqlTypes.Text))))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var empty = Sql.Select(Sql.Field(Sql.Value(Read("abc", "left"), SqlTypes.Text).NotLike(
+            Sql.All(Sql.Select(Sql.Value(Read("a%", "empty"), SqlTypes.Text)).Where(Sql.False())))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var replaced = Sql.Select(Sql.Field(Sql.Value(Read("a_b", "subject"), SqlTypes.Text).Like(Read("wrong", "discarded"))
+            .WithPattern(Sql.Escape(Sql.Value(Read("a_b", "exact"), SqlTypes.Text), '!')).WithPatternEscape('!')))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var literal = Sql.Select(Sql.Literal(Sql.Escape("a_b%!", '!'), SqlTypes.Text))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (any != true || empty != true || replaced != true || literal != "a!_b!%!!" || slots != (limit == 32766 ? 0 : 7) ||
+            string.Join(",", Events) != "value,query,left,empty,subject,discarded,exact")
+            throw new Exception("Quantified pattern, erased field, structural escaping or source capture changed.");
+    }
+
+    private static void CheckTextPatterns(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var escaped = Sql.Select(Sql.Field(TextFields.Like(escape: '!', right: Read("A!_%", "pattern"),
+            value: Sql.Value(Read("A_bc", "text"), SqlTypes.Text)))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var negated = Sql.Select(Sql.Field(Sql.Value(Read("abc", "left"), SqlTypes.Text).NotContains(
+            Sql.Value(Read("bc", "right"), SqlTypes.Text)))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var unknown = Sql.Select(Sql.Field(TextFields.LikeNullable(Sql.Value<string?>(Read<string?>(null, "null")),
+            Read("%", "any"), '!'))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (escaped != true || negated != false || unknown is not null || slots != (limit == 32766 ? 0 : 6) ||
+            string.Join(",", Events) != "pattern,text,left,right,null,any")
+            throw new Exception("Pattern evaluation changed the escape, null result, source evaluation or raw capture.");
+    }
+
+    private static void CheckCastModel(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var changed = Sql.Select(CastModel.WithCastField(replacement: Sql.Value(Read(11, "replacement")),
+            expression: Sql.Value(Read(7, "original")).Cast(SqlTypes.Int64)))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var source = Sql.Select(Sql.Value(Read(3, "field")).Cast(SqlTypes.Int64).GetCastField().AsField(SqlTypes.Int32))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var retargeted = Sql.Select(Sql.Value(Read(5, "type")).Cast(SqlTypes.Int64).WithCastType(SqlTypes.Int16))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var descriptor = Sql.Select(Sql.Cast(target: Sql.Value(Read(2, "descriptor")).Cast(SqlTypes.Int64).GetCastType(),
+            value: Sql.Value(Read(13, "value")))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (changed != 11 || source != 3 || retargeted != 5 || descriptor != 13 ||
+            slots != (limit == 32766 ? 0 : 6) || string.Join(",", Events) != "replacement,original,field,type,descriptor,value")
+            throw new Exception("A cast model operation changed the captured source, result descriptor or evaluation order.");
+    }
+
+    private static void CheckConvertedRecord(SqliteConnection db, SqliteServices services, int limit)
+    {
+        var row = ConvertedPredicateRow(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var match = Sql.Select(Sql.Field(Sql.Condition(Read(row, "record"),
+            Sql.Value(Read(3L, "a")).Cast(SqlTypes.Int32), Sql.Value(Read(4L, "b")).Cast(SqlTypes.Int16))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (match != true || slots != (limit == 32766 ? 0 : 4) || string.Join(",", Events) != "record,a,b")
+            throw new Exception("The compiled record predicate did not preserve the two checked cast representations.");
+        try
+        {
+            _ = Sql.Select(Sql.Field(Sql.Condition(row, Sql.Literal(3), Sql.Literal(4L).Cast(SqlTypes.Int16))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            throw new Exception("A required checked record representation must reject an unconverted source field.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-TYPE-003" && e.ExpressionPath == "Condition.RecordColumn") { }
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -646,6 +1068,33 @@ internal static partial class Program
             CheckExpressions(connection, services, limit);
             CheckSmallIntegers(connection, services, limit);
             CheckBigIntegers(connection, services, limit);
+            CheckBooleanRows(connection, services, limit);
+            CheckConditionFold(connection, services, limit);
+            CheckConditionModel(connection, services, limit);
+            CheckSubqueryPredicates(connection, services, limit);
+            CheckFragmentPredicate(connection, services, limit);
+            CheckConditionMap(connection, services, limit);
+            CheckRecordPredicate(connection, services, limit);
+            CheckScalarConversions(connection, services, limit);
+            CheckConversionOperands(connection, services, limit);
+            CheckStagedCases(connection, services, limit);
+            CheckInspectedTypes(connection, services, limit);
+            if (ReadCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 39)
+                throw new Exception("The second declared CTE column did not come from the original SELECT.");
+            var quoted = Sql.Select(Sql.Literal((int)Sql.Name("abc").Append(Sql.UnquotedName("def")).Quoted()))
+                .Single(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
+            var segment = Sql.Select(Sql.Literal(Sql.Name("a.b", "表", "tail").Qualifier()!.Last(), SqlTypes.Text))
+                .Single(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
+            var declared = Sql.Select(Sql.Literal(Sql.Catalog("a").WithSchemas(Sql.Schema("b")).GetSchema("b")!
+                .GetCatalog()!.GetName(), SqlTypes.Text)).Single(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
+            if (declared != "a") throw new Exception("The registered schema lost its enclosing catalog.");
+            if (quoted != (int)SqlNameQuoting.Mixed || segment != "表") throw new Exception("SQL identifier metadata changed.");
+            CheckConditionalFunctions(connection, services, limit);
+            CheckQuantifiedPatterns(connection, services, limit);
+            CheckTextPatterns(connection, services, limit);
+            CheckCastModel(connection, services, limit);
+            CheckConvertedRecord(connection, services, limit);
+            CheckAppendedConditions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);
             CheckAsync(connection, services, limit, original: true);
