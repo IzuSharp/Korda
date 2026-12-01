@@ -89,8 +89,9 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
     public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member)
     {
         var column = ReaderCodec.Column(reader, ordinal);
-        if (IntegerCodecs.Owns(id) && column.ProviderType == MySqlDbType.Null &&
-            expected.Type.Nullability == SqlNullability.Nullable && reader.IsDBNull(ordinal)) return;
+        // A projected parameter can have the protocol's NULL-only column type. The declared reader
+        // handles its DBNull and reports KORM-MAP-003 for a required result.
+        if (column.ProviderType == MySqlDbType.Null) return;
         CheckWire(column);
     }
 

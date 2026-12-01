@@ -48,6 +48,26 @@ internal static class ScalarTests
             new(1, inexact.GetName(1), typeof(float), false)));
     }
 
+    internal static async Task NullParameterResults(OrmSession session, MySqlConnection db, MySqlServices services)
+    {
+        foreach (string? value in new string?[] { "chosen", null })
+        {
+            string? result = await Sql.Select(Sql.Value<string>(value!)).SingleAsync(session);
+            if (value != result) throw new InvalidOperationException("A nullable text projection changed on the wire.");
+        }
+        if (await Sql.Select(Sql.Value<int?>(null, SqlTypes.NullableInt32)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A nullable Int32 projection changed SQL NULL.");
+
+        await using var command = db.CreateCommand();
+        command.CommandText = "SELECT NULL AS required, CAST(NULL AS BINARY) AS wrong_type";
+        await using var reader = await command.ExecuteReaderAsync();
+        if (!await reader.ReadAsync()) throw new InvalidOperationException("The NULL wire fixture has no row.");
+        services.ValidateReaderColumn(reader, 0, new(0, "required", SqlTypes.Text.Descriptor), new(0, "required", typeof(string), false));
+        Reject("KORM-MAP-003", () => services.BindReader<string>(SqlTypes.Text.Descriptor)(reader, 0));
+        Reject("KORM-MAP-002", () => services.ValidateReaderColumn(reader, 1,
+            new(1, "wrong_type", SqlTypes.NullableText.Descriptor), new(1, "wrong_type", typeof(string), true)));
+    }
+
     internal static async Task Int32Literals(OrmSession session, SqlProfile profile)
     {
         foreach (int value in new[] { 1, -1, int.MaxValue, int.MinValue })
