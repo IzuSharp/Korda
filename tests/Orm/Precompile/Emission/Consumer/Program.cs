@@ -881,6 +881,26 @@ internal static partial class Program
         }
     }
 
+    private static void CheckConvertedRecord(SqliteConnection db, SqliteServices services, int limit)
+    {
+        var row = ConvertedPredicateRow(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var match = Sql.Select(Sql.Field(Sql.Condition(Read(row, "record"),
+            Sql.Value(Read(3L, "a")).Cast(SqlTypes.Int32), Sql.Value(Read(4L, "b")).Cast(SqlTypes.Int16))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (match != true || slots != (limit == 32766 ? 0 : 4) || string.Join(",", Events) != "record,a,b")
+            throw new Exception("The compiled record predicate did not preserve the two checked cast representations.");
+        try
+        {
+            _ = Sql.Select(Sql.Field(Sql.Condition(row, Sql.Literal(3), Sql.Literal(4L).Cast(SqlTypes.Int16))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            throw new Exception("A required checked record representation must reject an unconverted source field.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-TYPE-003" && e.ExpressionPath == "Condition.RecordColumn") { }
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -916,6 +936,7 @@ internal static partial class Program
             CheckRecordPredicate(connection, services, limit);
             CheckScalarConversions(connection, services, limit);
             CheckConversionOperands(connection, services, limit);
+            CheckConvertedRecord(connection, services, limit);
             CheckAppendedConditions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);

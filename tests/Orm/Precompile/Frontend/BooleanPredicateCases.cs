@@ -114,6 +114,8 @@ internal static class BooleanPredicateCases
         var equalRecord = Sql.NoCondition().And(Sql.Value(3).Eq(3)).And(Sql.Literal((short)4).Eq((short)4));
         cases.Add(("Sql.Condition(row, Sql.Value(3), Sql.Literal((short)4))", equalRecord));
         cases.Add(("Sql.Condition(fields: new IField[] { Sql.Value(3), Sql.Literal((short)4) }, record: row)", equalRecord));
+        cases.Add(("Sql.Condition(row, Sql.Value(3L).Cast(SqlTypes.Int32), Sql.Literal(4L).Cast(SqlTypes.Int16))",
+            Sql.NoCondition().And(Sql.Value(3L).Cast(SqlTypes.Int32).Eq(3)).And(Sql.Literal(4L).Cast(SqlTypes.Int16).Eq((short)4))));
         var methods = cases.Select((c,i) => $"object Q{i}(OrmSession s, DynamicRecord row) => Sql.Select(Sql.Field({c.Source})).First(s);");
         const string dynamicSites = """
             object Dynamic(OrmSession s, Condition[] list) => Sql.Select(Sql.Field(Sql.And(list))).First(s);

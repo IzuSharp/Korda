@@ -173,7 +173,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         int id = nextGroup++;
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var children = ImmutableArray.CreateBuilder<ScalarExpressionPlan>();
-        var types = ImmutableArray.CreateBuilder<ScalarValueType>();
+        var types = ImmutableArray.CreateBuilder<RecordPredicateField>();
         var carriers = new List<ITypeSymbol>();
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
         var row = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
@@ -194,7 +194,10 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 int start = Steps.Count, group = nextGroup;
                 var operand = Build(field, id);
                 if (operand is null) return null;
-                if (operand.Binding.OperationId is not ("atom.a02.value" or "atom.a02.literal" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two"))
+                string? conversionId = null;
+                if (operand is { Binding.OperationId: "atom.a03.cast", ConstantValue: ScalarConversion })
+                    conversionId = SqlSemanticBuilder.CheckedIntegerConversion(type.Descriptor);
+                else if (operand.Binding.OperationId is not ("atom.a02.value" or "atom.a02.literal" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two"))
                     return Reject(element, "ORMPC012", "The record column needs a proved scalar representation.");
                 int step = Steps.Count;
                 Steps.Add(new(step, EvaluationStepKind.Value, field.Syntax.Span, [.. Enumerable.Range(start, step - start)], field.Type));
@@ -203,20 +206,20 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                     field.Type, field, field.Syntax.Span, model.GetConversion((ExpressionSyntax)field.Syntax, token),
                     1, children.Count, nested ? group : null, null));
                 children.Add(operand);
-                types.Add(type);
+                types.Add(new(type, conversionId));
                 carriers.Add(carrier);
             }
         }
 
         var freeze = model.Compilation.GetTypeByMetadataName("Korda.Orm.Compilation.CompiledSqlReplay")!
-            .GetMembers("CaptureRequiredRecordCell").OfType<IMethodSymbol>().Single();
+            .GetMembers("CaptureRequiredRecordCell").OfType<IMethodSymbol>().Single(m => m.Parameters.Length == 5);
         var raw = ImmutableArray.CreateBuilder<RawOperandCapture>();
         var steps = ImmutableArray.CreateBuilder<int>();
         var slots = ImmutableArray.CreateBuilder<GroupResultSlot>();
         for (int i = 0; i < types.Count; i++)
         {
             var carrier = carriers[i];
-            var descriptor = Metadata(carrier, model.Compilation, types[i].Descriptor);
+            var descriptor = Metadata(carrier, model.Compilation, types[i].Type.Descriptor);
             int ordinal = Captures.Count, step = Steps.Count;
             Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span, [.. inputs.Select(input => input.EvaluationStepOrdinal), .. steps], carrier));
             Captures.Add(new(ordinal, carrier, descriptor, row.Value, operation, 0, freeze.Construct(carrier), "record.required-cell", step, i));
