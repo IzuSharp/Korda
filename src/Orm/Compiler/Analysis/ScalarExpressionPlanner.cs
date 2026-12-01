@@ -57,11 +57,12 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             int arity = call.TargetMethod.Parameters.Length;
             return Composite(call, binding, null, arity, false, parentGroup);
         }
-        if (id is "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge")
+        if (ScalarComparisonRecipe.Matches(id))
         {
-            if (field is null || call.TargetMethod.TypeArguments is not [{ SpecialType: SpecialType.System_Int32 }])
-                return Reject(call, "ORMPC012", "This comparison requires a proved Int32 operand recipe.");
-            return Composite(call, binding, field, 2, true, parentGroup);
+            if (field is null || call.TargetMethod.TypeArguments is not [var operand] ||
+                operand.SpecialType == SpecialType.None || ScalarValueType.Find(operand) is null)
+                return Reject(call, "ORMPC012", "The comparison carrier has no proved scalar operand recipe.");
+            return Composite(call, binding, field, 2, true, parentGroup, operand.SpecialType);
         }
         if (field is null || call.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
             !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, field))
@@ -176,7 +177,16 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             inputs.Add(Input(argument, operation, inputs.Count, kind,
                 [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
         }
-        var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup);
+        // The raw overload snapshots with left.Type; inferred SQL text can accept NULL.
+        SqlTypeDescriptor? receiverType = null;
+        if (childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId) &&
+            inputs.Any(i => i.Kind == EvaluationInputKind.RawValue))
+        {
+            var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
+            try { receiverType = fields.Text(children[0]!).TypeDescriptor; }
+            catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
+        }
+        var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, receiverType);
         return new(binding, call, rowComparator, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures);
     }
 
@@ -233,7 +243,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
     }
 
     private ImmutableArray<RawOperandCapture> FinishGroup(IInvocationOperation call, MethodBinding binding,
-        BoundOperation operation, ImmutableArray<EvaluationGroupInput>.Builder inputs, int group, int? parentGroup)
+        BoundOperation operation, ImmutableArray<EvaluationGroupInput>.Builder inputs, int group, int? parentGroup,
+        SqlTypeDescriptor? receiverType = null)
     {
         // All operands have been evaluated in C# source order. The registered Fluent body
         // snapshots its raw arguments in declared parameter order, even for named calls.
@@ -249,7 +260,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                 [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
             var descriptor = Metadata(value.ParameterType, model.Compilation,
-                ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null);
+                receiverType ?? (ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null));
             Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
                 capture, null, step, result.Count));
             result.Add(new(result.Count, ordinal, value.ParameterType, descriptor));
