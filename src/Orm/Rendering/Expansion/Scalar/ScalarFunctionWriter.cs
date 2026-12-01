@@ -168,7 +168,10 @@ internal static class ScalarFunctionWriter
                 Sql("(~"); Binary(node.Function switch { FunctionId.BitNand => " & ", FunctionId.BitNor => " | ", _ => postgres ? " # " : " ^ " });
                 Sql(")"); if (mysql) Sql(" AS SIGNED)"); break;
             case FunctionId.BitGet:
-                Sql("(("); Arg(0); Sql(" >> "); Arg(1); Sql(") & 1)"); break;
+                if (mysql) Sql("CAST(");
+                Sql("(("); Arg(0); Sql(" >> "); Arg(1); Sql(") & 1)");
+                if (mysql) Sql(" AS SIGNED)");
+                break;
             case FunctionId.BitSet when sqlite:
                 var setBit = SignedInt32("a | (1 << b)");
                 var clearBit = SignedInt32("a & ~(1 << b)");
@@ -185,7 +188,7 @@ internal static class ScalarFunctionWriter
             case FunctionId.BitCount when postgres:
                 Sql("CAST(BIT_COUNT(CAST("); Arg(0); Sql(" AS BIT(32))) AS INTEGER)"); break;
             case FunctionId.BitCount when mysql:
-                Sql("BIT_COUNT("); Arg(0); Sql(" & 4294967295)"); break;
+                Sql("CAST(BIT_COUNT("); Arg(0); Sql(" & 4294967295) AS SIGNED)"); break;
             case FunctionId.BitCount when sqlite:
                 Sql("(WITH RECURSIVE bits(n, total) AS (SELECT ("); Arg(0);
                 Sql(" & 4294967295), 0 UNION ALL SELECT (n & (n - 1)), total + 1 FROM bits WHERE n > 0) SELECT total FROM bits WHERE n = 0)"); break;

@@ -48,8 +48,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         string? id = binding.OperationId;
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
-        if (id is "select.projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
-            return Composite(call, binding, null, id is "select.projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
+            return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
         if (id is "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge")
         {
             if (field is null || call.TargetMethod.TypeArguments is not [{ SpecialType: SpecialType.System_Int32 }])
@@ -71,12 +71,20 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (carrier.SpecialType == SpecialType.System_String && TextFieldRecipes.Has(binding) ||
             carrier.SpecialType == SpecialType.System_Int32 && TextFieldRecipes.IsMeasure(binding))
             return Composite(call, binding, field, binding.ParameterRoles.Length, false, parentGroup, SpecialType.System_String);
-        bool numeric = id is "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply";
-        if (carrier.SpecialType != (numeric ? SpecialType.System_Int64 : SpecialType.System_Int32))
+        if (ArithmeticRecipe.Kind(binding) is { } kind)
+        {
+            var input = ArithmeticRecipe.Input(call.TargetMethod);
+            var result = input == SpecialType.System_Int32 ? SpecialType.System_Int64 : input;
+            if (result is not (SpecialType.System_Int64 or SpecialType.System_Double or SpecialType.System_Decimal) ||
+                carrier.SpecialType != result)
+                return Reject(call, "ORMPC012", "The promoted arithmetic result does not match the field.");
+            int count = kind is ArithmeticKind.Abs or ArithmeticKind.Negate ? 1 : 2;
+            return Composite(call, binding, field, count, allowRawRight: true, parentGroup, input);
+        }
+        if (carrier.SpecialType != SpecialType.System_Int32)
             return Reject(call, "ORMPC012", "This scalar carrier has no typed result recipe.");
         if (id is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && call.Arguments.IsEmpty)
             return new(binding, call, id == "atom.a02.zero" ? 0 : id == "atom.a02.one" ? 1 : 2, null, [], []);
-        if (numeric) return Composite(call, binding, field, 2, allowRawRight: true, parentGroup);
         if (IntegerFieldRecipe.TryGet(binding, out var recipe))
             return Composite(call, binding, field, recipe.Arity, allowRawRight: false, parentGroup);
         return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
@@ -128,7 +136,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
                 ((signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
-                 allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_Int32))
+                 allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == expected))
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;

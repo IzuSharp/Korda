@@ -160,7 +160,7 @@ internal static class FluentFrontend
             if (dto is null) return Reject(site, select, reason, "The DTO requires an exact one-column mapping and constant alias.");
             expressionRoot = dto.Field;
         }
-        else if (projection.OperationId == "select.where") expressionRoot = select;
+        else if (projection.OperationId == "select.where" || projection.OperationId == "select.distinct-projection" && select.Arguments.Length == 1) expressionRoot = select;
         else if (projection.OperationId == "select.projection" && select.Arguments is [{ Value: var field }] && field is IInvocationOperation or IConditionalOperation)
             expressionRoot = field;
         else return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");

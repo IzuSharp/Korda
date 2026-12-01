@@ -22,9 +22,9 @@ internal static class SchemaProjectionCompiler
         if (source is not IPropertyReferenceOperation table || SchemaTableCompiler.Resolve(table, schemas) is not { } relation) return null;
         var (projection, error) = matcher.Match(select.TargetMethod);
         if (error is not null) { reason = error; return null; }
-        if (projection!.OperationId != "select.projection" || select.TargetMethod.Arity != select.Arguments.Length ||
+        if (projection!.OperationId is not ("select.projection" or "select.distinct-projection") || select.TargetMethod.Arity != select.Arguments.Length ||
             select.Arguments.Length is < 1 or > 22) return null;
-        if (projection.ReplayRecipeId != "Korda.Orm.Sql.Select" || binding.ReplayRecipeId != "Korda.Orm.QueryOperations.From")
+        if (!SchemaProjection.KnownSelect(projection) || binding.ReplayRecipeId != "Korda.Orm.QueryOperations.From")
         {
             reason = "ORMPC012";
             return null;
@@ -38,7 +38,9 @@ internal static class SchemaProjectionCompiler
         ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
         if (SchemaTableCompiler.Project(schema.Relation, schema.Fields, schema.Select.TargetMethod.TypeArguments, model.Compilation) is not { } projection) return null;
-        var query = SqlSemanticBuilder.From(SqlSemanticBuilder.SelectProjection(projection.Items), projection.Table.Node);
+        var select = SqlSemanticBuilder.SelectProjection(projection.Items);
+        if (schema.Distinct) select = SqlSemanticBuilder.Distinct(select, new(SelectDistinctKind.Distinct, []));
+        var query = SqlSemanticBuilder.From(select, projection.Table.Node);
         var part = new CompiledStatement(query, projection.Shape);
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();

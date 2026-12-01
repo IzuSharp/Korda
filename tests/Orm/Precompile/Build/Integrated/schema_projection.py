@@ -111,10 +111,12 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         run("dotnet", "build", project, "-c", "Release", "-m:1")
         manifest = evidence(app / "obj/Release/net11.0/linux-x64/KordaOrm")
         nullable_sites = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "NullableColumns.cs"]
-        assert len(nullable_sites) == 4 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in nullable_sites), nullable_sites
+        assert len(nullable_sites) == 5 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in nullable_sites), nullable_sites
         assembled, = manifest["analyzedSchemas"]
         assert assembled["referenceHash"] == hashlib.sha256(ref).hexdigest() and assembled["additionalFileIdentity"] is None
         assert assembled["canonicalHash"] == generated["canonicalHash"] and assembled["memberMapHash"] == generated["memberMapHash"]
+        distinct = [site for site in manifest["sites"] if "select.distinct-projection" in site["bindingIds"]]
+        assert len(distinct) == 2 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in distinct), distinct
         assert compiled(manifest, include_pair=True) == row_id
         commands = [site for site in manifest["sites"] if any(b in ("execution.execute", "execution.execute-async") for b in site["bindingIds"])]
         assert len(commands) == 7 and all(site["classification"] == "Compiled" and len(site["templates"]) == 1 for site in commands)

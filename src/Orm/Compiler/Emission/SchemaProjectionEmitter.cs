@@ -13,8 +13,8 @@ internal static class SchemaProjectionEmitter
         CaptureReplayPlan replay, string owner, ResultShape shape)
     {
         if (schema.Select.Syntax is not InvocationExpressionSyntax select || schema.From.Syntax is not InvocationExpressionSyntax from ||
-            schema.SelectBinding.ReplayRecipeId != "Korda.Orm.Sql.Select" || schema.FromBinding.ReplayRecipeId != "Korda.Orm.QueryOperations.From" ||
-            !replay.ReplayRecipeIds.SequenceEqual([schema.SelectBinding.ReplayRecipeId, schema.FromBinding.ReplayRecipeId]))
+            !SchemaProjection.KnownSelect(schema.SelectBinding) || schema.FromBinding.ReplayRecipeId != "Korda.Orm.QueryOperations.From" ||
+            !replay.ReplayRecipeIds.SequenceEqual([schema.SelectBinding.ReplayRecipeId!, schema.FromBinding.ReplayRecipeId]))
             throw RewriteVerifier.Invalid("The schema projection has no verified SELECT/FROM replay.");
         var edits = new List<TextChange> { new(select.Expression.Span, owner + ".Project") };
         if (from.ArgumentList.Arguments.Count == 1 && from.Expression is MemberAccessExpressionSyntax method)
@@ -45,6 +45,6 @@ internal static class SchemaProjectionEmitter
                 internal static Columns Project({{signature}}) => new({{values}});
                 internal static Args From(Columns query, {{Orm}}TableLike table) => new(query, table);
             """;
-        return (edits, helpers, $"{Orm}QueryOperations.From({Orm}Sql.Select({reads}), field.Table)");
+        return (edits, helpers, $"{Orm}QueryOperations.From(global::{schema.SelectBinding.ReplayRecipeId}({reads}), field.Table)");
     }
 }
