@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Maintainer-only PostgreSQL 18 binaries for the retained TLS/process fault tests.
+# Pinned PostgreSQL 18 binaries for the TLS, process and ORM driver fixtures.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 db_scope_pg_root="${NW_POSTGRES_TOOLS_ROOT:-$PWD/artifacts/postgres-tools}"
@@ -62,7 +62,12 @@ patch -p1 < "$db_cpp_product_root/native/cpp/patches/libpq-explicit-configuratio
 jobs=${CMAKE_BUILD_PARALLEL_LEVEL:-4}
 if [ "$profile" = full ]; then
   make -j"$jobs" > "$db_scope_pg_root/build.log"
-  make install > "$db_scope_pg_root/install.log"
+  {
+    make install
+    for extension in citext hstore ltree; do
+      make -j"$jobs" -C "contrib/$extension" install
+    done
+  } > "$db_scope_pg_root/install.log"
 else
   {
     make -j"$jobs" -C src/backend generated-headers

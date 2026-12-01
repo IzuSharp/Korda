@@ -18,6 +18,8 @@ internal static partial class Program
         await using var owned = await PostgreSqlSession.OpenAsync(dataSource);
         await using var connection = await dataSource.OpenConnectionAsync();
         await using var session = await PostgreSqlSession.BorrowAsync(connection);
+        if (args.Length == 3 && args[2] == "extensions")
+            await ExtensionDatabase(connection, settings.ConnectionString);
         var services = new PostgreSqlServices(PostgreSqlProfile.Create(), PostgreSqlServices.DefaultCodecs);
         string schema = "korda_orm_" + Guid.NewGuid().ToString("N");
         await ExecuteSql($"CREATE SCHEMA {schema}");

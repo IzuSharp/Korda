@@ -217,6 +217,7 @@
   "orm-postgres-driver": {
     "sources": ["src/Orm/Providers/PostgreSql/"],
     "tests": ["tests/Orm/Providers/PostgreSql/"],
+    "shared_tests": ["eng/postgres-tools.sh"],
     "checks": ["orm.postgres.driver"]
   },
   "orm-sqlite-driver": {
