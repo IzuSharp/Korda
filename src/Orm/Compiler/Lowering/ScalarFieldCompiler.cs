@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Compiler.Lowering;
 
@@ -59,6 +60,44 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         _ => Sql.Select(field(expression))
     };
 
+    internal Field<bool> Boolean(ScalarExpressionPlan expression) => expression.Binding.OperationId == "atom.a04.not"
+        ? Sql.Not(Boolean(expression.Operands[0])) : Leaf(expression, SqlTypes.Boolean);
+
+    internal Field<bool?> NullableBoolean(ScalarExpressionPlan expression) => expression.Binding.OperationId switch
+    {
+        "atom.a04.not" => Sql.Not(NullableBoolean(expression.Operands[0])),
+        "atom.a01.field.condition" => Sql.Field(Predicate(expression.Operands[0])),
+        _ => Leaf(expression, SqlTypes.NullableBoolean)
+    };
+
+    private static ScalarValueType? FieldCarrier(ScalarExpressionPlan expression) =>
+        expression.Invocation.Type is INamedTypeSymbol { TypeArguments: [var carrier] } ? ScalarValueType.Find(carrier) : null;
+
+    private Condition ConditionOperand(ScalarExpressionPlan expression) => FieldCarrier(expression)?.Member switch
+    {
+        nameof(SqlTypes.Boolean) => Sql.Condition(Boolean(expression)),
+        nameof(SqlTypes.NullableBoolean) => Sql.Condition(NullableBoolean(expression)),
+        _ => Predicate(expression)
+    };
+
+    private Condition TruthTest(ScalarExpressionPlan operand, bool positive)
+    {
+        Condition Test<T>(Field<T> field) => positive ? field.IsTrue() : field.IsFalse();
+        return FieldCarrier(operand)?.Member switch
+        {
+            nameof(SqlTypes.Boolean) => Test(Boolean(operand)),
+            nameof(SqlTypes.NullableBoolean) => Test(NullableBoolean(operand)),
+            nameof(SqlTypes.Int16) => Test(Leaf(operand, SqlTypes.Int16)),
+            nameof(SqlTypes.NullableInt16) => Test(Leaf(operand, SqlTypes.NullableInt16)),
+            nameof(SqlTypes.Int32) => Test(Int32(operand)),
+            nameof(SqlTypes.Int64) => Test(Int64(operand)),
+            nameof(SqlTypes.Decimal) => Test(Leaf(operand, SqlTypes.Decimal)),
+            nameof(SqlTypes.Float64) => Test(Leaf(operand, SqlTypes.Float64)),
+            nameof(SqlTypes.Text) => Test(Text(operand)),
+            _ => throw new InvalidOperationException("Unplanned truth-test carrier.")
+        };
+    }
+
     private Condition Predicate(ScalarExpressionPlan expression)
     {
         var operands = expression.Operands;
@@ -67,9 +106,19 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();
-            case "atom.a04.and": return Predicate(operands[0]).And(Predicate(operands[1]));
-            case "atom.a04.or": return Predicate(operands[0]).Or(Predicate(operands[1]));
-            case "atom.a04.not": return Predicate(operands[0]).Not();
+            case "atom.a04.noCondition": return Sql.NoCondition();
+            case "atom.a04.and": return ConditionOperand(operands[0]).And(ConditionOperand(operands[1]));
+            case "atom.a04.or": return ConditionOperand(operands[0]).Or(ConditionOperand(operands[1]));
+            case "atom.a04.not": return ConditionOperand(operands[0]).Not();
+            case "atom.a04.andNot": return ConditionOperand(operands[0]).AndNot(ConditionOperand(operands[1]));
+            case "atom.a04.orNot": return ConditionOperand(operands[0]).OrNot(ConditionOperand(operands[1]));
+            case "atom.a04.xor": return ConditionOperand(operands[0]).Xor(ConditionOperand(operands[1]));
+            case "atom.a04.xorNot": return ConditionOperand(operands[0]).XorNot(ConditionOperand(operands[1]));
+            case "atom.a04.condition" when expression.RawOperands is [{ CaptureOrdinal: var raw }]:
+                return Sql.Condition(new Field<bool?>(SqlTypes.NullableBoolean, Captured(raw, SqlTypes.NullableBoolean.Descriptor), ParameterValues.Empty));
+            case "atom.a04.condition": return ConditionOperand(operands[0]);
+            case "atom.a04.isTrue": return TruthTest(operands[0], true);
+            case "atom.a04.isFalse": return TruthTest(operands[0], false);
         }
         var left = Int32(operands[0]);
         var right = expression.RawOperands is [{ CaptureOrdinal: var capture }] ? Parameter(capture) : Int32(operands[1]);

@@ -46,10 +46,16 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
         string? id = binding.OperationId;
-        if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" && call.Arguments.IsEmpty)
+        if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or "atom.a04.noCondition" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
-        if (id is "select.projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
-            return Composite(call, binding, null, id is "select.projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id is "atom.a04.isTrue" or "atom.a04.isFalse" &&
+            (call.TargetMethod.TypeArguments is not [var operand] || ScalarValueType.Find(operand)?.Descriptor.Id.Value
+                is not ("boolean" or "int16" or "int32" or "int64" or "float64" or "decimal" or "text")))
+            return Reject(call, "ORMPC012", "This truth test requires a proved Boolean, numeric or text operand.");
+        if (BooleanRecipe.Arity(id) is int arity)
+            return Composite(call, binding, null, arity, false, parentGroup);
+        if (id is "select.projection" or "select.where")
+            return Composite(call, binding, null, id == "select.projection" ? 1 : 2, false, parentGroup);
         if (id is "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge")
         {
             if (field is null || call.TargetMethod.TypeArguments is not [{ SpecialType: SpecialType.System_Int32 }])
@@ -120,7 +126,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         {
             var parameter = argument.Parameter!;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                (childCarrier == SpecialType.System_String && parameter.Type.SpecialType == childCarrier ||
+                (binding.OperationId == "atom.a04.condition" && ScalarValueType.Find(parameter.Type)?.Member == nameof(SqlTypes.NullableBoolean) ||
+                 childCarrier == SpecialType.System_String && parameter.Type.SpecialType == childCarrier ||
                  allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_Int32))
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
