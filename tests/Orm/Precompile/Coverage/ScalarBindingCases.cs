@@ -90,7 +90,7 @@ internal static class ScalarBindingCases
             new("NumericFields.Multiply(f, i)", "arithmetic.multiply", "Korda.Orm.NumericFields.Multiply", child, value),
             new("f.Add(p)", null, null),
             new("f.Subtract((int?)i)", null, null),
-            new("Sql.Literal((short)i)", null, null),
+            new("Sql.Literal((short)i)", "atom.a02.literal", literal, constant),
             new("Sql.Literal(i, f)", null, null),
             new("Sql.Value(SqlTypes.Int32)", null, null),
         ];

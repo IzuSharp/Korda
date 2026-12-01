@@ -54,6 +54,7 @@ internal static class ScalarLiteralCases
                 static object Short(OrmSession s) => Sql.Select(Sql.Literal(short.MinValue)).First(s);
                 static object UShort(OrmSession s) => Sql.Select(Sql.Literal(ushort.MaxValue)).First(s);
                 static object UInt(OrmSession s) => Sql.Select(Sql.Literal(uint.MaxValue)).First(s);
+                static object DynamicShort(short n, OrmSession s) => Sql.Select(Sql.Literal(n)).First(s);
             }
             """;
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -66,7 +67,7 @@ internal static class ScalarLiteralCases
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default)
             .Where(s => s.Site.TerminalSymbolId.Contains(".First``1(", StringComparison.Ordinal)).ToArray();
-        if (sites.Length != 19) throw new InvalidOperationException("Wrong structural literal site inventory.");
+        if (sites.Length != 20) throw new InvalidOperationException("Wrong structural literal site inventory.");
         Compare(sites[0], Sql.Select(Sql.Literal(-9000000001L)), profiles);
         Compare(sites[1], Sql.Select(Sql.Literal(true)), profiles);
         Compare(sites[2], Sql.Select(Sql.Upper(Sql.Literal("a'λ"))), profiles);
@@ -77,6 +78,7 @@ internal static class ScalarLiteralCases
         Compare(sites[16], Sql.Select(Sql.Literal(short.MinValue)), profiles);
         Compare(sites[17], Sql.Select(Sql.Literal(ushort.MaxValue)), profiles);
         Compare(sites[18], Sql.Select(Sql.Literal(uint.MaxValue)), profiles);
+        if (sites[19].Diagnostic?.Code != "ORMPC004") throw new InvalidOperationException("A runtime Int16 became a structural constant.");
         const string limit = "render.parameter-limit";
         if (!sites[4].RejectedProfiles.IsEmpty || sites[5].Diagnostic?.Code != "ORMPC004" ||
             sites[6].Diagnostic is not { Code: "ORMPC008", Severity: ProtocolSeverity.Error } ||
