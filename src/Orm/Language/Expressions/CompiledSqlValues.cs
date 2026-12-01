@@ -18,7 +18,7 @@ public static class CompiledSqlValues
     }
 
     /// <summary>Replays a frozen PostgreSQL value with its declared binding and result codec.</summary>
-    public static Field<T> FromCaptured<T>(PostgresTypeDeclaration<T> declaration, in CapturedParameter<T> value)
+    internal static Field<T> FromCaptured<T>(PostgresTypeDeclaration<T> declaration, in CapturedParameter<T> value)
     {
         ArgumentNullException.ThrowIfNull(declaration);
         if (!value.IsInitialized) throw Diagnostics.Missing();

@@ -67068,7 +67068,7 @@
       "SemanticRecipeId": "Korda.Orm.PostgresTypeDeclaration.Value",
       "ResultRuleId": "declaration.descriptor",
       "EvaluationRecipeId": "postgres.declaration.capture",
-      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured",
+      "ReplayRecipeId": "Korda.Orm.Execution.CompiledParameterReplay.FromCaptured",
       "AvailabilityId": null,
       "ReceiverOperations": [
         {

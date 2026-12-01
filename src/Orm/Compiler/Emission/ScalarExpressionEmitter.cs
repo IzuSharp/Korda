@@ -15,6 +15,7 @@ internal sealed class ScalarExpressionEmitter
 {
     private const string Orm = "global::Korda.Orm.";
     private const string Frozen = "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured";
+    private const string FrozenDeclaration = "Korda.Orm.Execution.CompiledParameterReplay.FromCaptured";
     private readonly List<TextChange> edits = [];
     private readonly List<string> recipes = [];
     private readonly StringBuilder helpers = new();
@@ -211,7 +212,8 @@ internal sealed class ScalarExpressionEmitter
                         referenceType is not null ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
                     sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
                     var receiver = declaration is null ? "" : Orm + "AdvancedTypeCatalog." + declaration.Member + ", ";
-                    replayOperands.Add("global::" + Frozen + "(" + receiver + "in field.C" + ordinal + ")");
+                    string replayCapture = declaration is null ? Frozen : FrozenDeclaration;
+                    replayOperands.Add("global::" + replayCapture + "(" + receiver + "in field.C" + ordinal + ")");
                 }
             }
             else if (child < children.Length)
@@ -229,7 +231,8 @@ internal sealed class ScalarExpressionEmitter
 
         string replay = node.Binding.OperationId switch
         {
-            _ when (node.Binding.OperationId == "atom.a02.value" || declaration is not null) && recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
+            _ when declaration is not null && recipe == FrozenDeclaration && node.CaptureOrdinal.HasValue => replayOperands.Single(),
+            "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredReference(node.Binding, method) &&
                 call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>
                 Orm + "Sql.Literal<" + ScalarValueType.Find(method.TypeArguments[0])!.Keyword + ">(" +

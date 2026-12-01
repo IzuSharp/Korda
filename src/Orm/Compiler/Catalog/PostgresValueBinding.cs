@@ -22,7 +22,7 @@ internal static class PostgresValueBinding
             row.GetProperty("SemanticRecipeId").GetString() != "Korda.Orm.PostgresTypeDeclaration.Value" ||
             row.GetProperty("ResultRuleId").GetString() != "declaration.descriptor" ||
             row.GetProperty("EvaluationRecipeId").GetString() != (handle ? "postgres.declaration.reference" : "postgres.declaration.capture") ||
-            row.GetProperty("ReplayRecipeId").GetString() != (handle ? "Korda.Orm.PostgresTypeDeclaration.Value" : "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured") ||
+            row.GetProperty("ReplayRecipeId").GetString() != (handle ? "Korda.Orm.PostgresTypeDeclaration.Value" : "Korda.Orm.Execution.CompiledParameterReplay.FromCaptured") ||
             row.GetProperty("ParameterRoles")[0].GetProperty("Role").GetString() != (handle ? "SqlChild" : "RuntimeValue"))
             throw CatalogValidator.Invalid("A declared PostgreSQL value requires its exact instance overload and receiver table.");
         var actual = row.GetProperty("ReceiverOperations").EnumerateArray().Select(entry =>
