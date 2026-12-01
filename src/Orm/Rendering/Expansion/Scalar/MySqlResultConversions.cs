@@ -20,13 +20,17 @@ internal static class MySqlResultConversions
         {
             var column = shape.Columns[i];
             typeId = column.Type.Id.Value;
-            if (column.ConversionId is not null || typeId is not ("int32" or "float32")) continue;
+            if (column.ConversionId is not null || typeId is not ("int32" or "float32" or "uuid")) continue;
             visited?.Clear();
             bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
             if (!requiresConversion) continue;
             physical ??= shape.Columns.ToBuilder();
-            physical[i] = column with { ConversionId = typeId == "int32"
-                ? SqlSemanticBuilder.CheckedIntegerConversion(column.Type) : "values.float32.exact" };
+            physical[i] = column with { ConversionId = typeId switch
+            {
+                "float32" => "values.float32.exact",
+                "uuid" => "values.uuid.canonical",
+                _ => SqlSemanticBuilder.CheckedIntegerConversion(column.Type)
+            } };
         }
         return physical is null ? shape : shape with { Columns = physical.MoveToImmutable() };
 
@@ -36,7 +40,7 @@ internal static class MySqlResultConversions
             switch (node)
             {
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
-                case CastNode { ValuesParameterType: true, ResultType.Id.Value: "float32" } when typeId == "float32":
+                case CastNode { ValuesParameterType: true, ResultType.Id.Value: var id } when id == typeId && id is "float32" or "uuid":
                     return true;
                 case NullabilityNode lift:
                     return Carries(lift.Value);

@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "fc7cbec371fb439c706803c658767aeedb4d446359f7f526ee65aeb0e1f99308";
+    internal const string Hash = "4984d20abeb8e8aaada397c3107c3757c7dfb77d66c884352b509138101cb0c9";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -18658,6 +18658,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "uint8", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.values", "uuid", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["values.uuid.canonical"], CommandTransportRequirement.Any),
         new("relation.with-ordinality", "default", SqlCapabilityState.Emulated,
             ["relation.series-closed-bounds", "relation.series-safe-cardinality", "relation.source"], "series.checked-recursion", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("relation.with-ordinality", "unit-step", SqlCapabilityState.Emulated,
@@ -25441,6 +25443,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "uint8", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.values", "uuid", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["values.uuid.canonical"], CommandTransportRequirement.Any),
         new("relation.with-ordinality", "default", SqlCapabilityState.Emulated,
             ["relation.series-closed-bounds", "relation.series-safe-cardinality", "relation.source"], "series.checked-recursion", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("relation.with-ordinality", "unit-step", SqlCapabilityState.Emulated,

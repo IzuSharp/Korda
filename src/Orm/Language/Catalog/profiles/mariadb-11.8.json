@@ -41897,6 +41897,22 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "relation.values",
+      "AvailabilityId": "uuid",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.uuid.canonical"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "relation.with-ordinality",
       "AvailabilityId": "default",
       "State": "Emulated",

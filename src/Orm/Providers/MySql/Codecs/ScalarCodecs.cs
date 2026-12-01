@@ -58,6 +58,9 @@ internal static class ScalarCodecs
         Add("int16", MySqlDbType.Int64, (r,i) => checked((short)r.GetInt64(i)), accepts: SignedCast, readOnly: "cast.int16.checked");
         Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)), accepts: SignedCast, readOnly: "cast.int32.checked");
 
+        Add("uuid", MySqlDbType.VarChar, (r,i) => Guid.ParseExact(r.GetString(i), "D"),
+            accepts: column => column.ProviderType is MySqlDbType.VarChar or MySqlDbType.VarString && column.ColumnSize == 36,
+            readOnly: "values.uuid.canonical");
         Add("float32", MySqlDbType.Double, (r,i) => ExactSingle(r.GetDouble(i)), readOnly: "values.float32.exact");
 
         var strictUtf8 = new UTF8Encoding(false, true);

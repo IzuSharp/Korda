@@ -24,6 +24,14 @@ internal static class ValuesSqlWriter
         var facets = type.Facets;
         if (facets.Domain is not null || facets.ElementType is not null || cell.ConversionId is not null)
             throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+        if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor)
+        {
+            var row = capabilities.Require("relation.values", "uuid");
+            if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.Contains("values.uuid.canonical"))
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+            WriteCast("CHAR(36) CHARACTER SET ascii");
+            return;
+        }
         if (type == Sql.GetDataType<JsonText>().Descriptor || type == Sql.GetDataType<JsonText?>().Descriptor)
         {
             if (capabilities.Require("relation.values", "json").State != SqlCapabilityState.Emulated)
