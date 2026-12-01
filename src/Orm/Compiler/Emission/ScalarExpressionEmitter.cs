@@ -30,7 +30,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is RecordPredicate or ScalarConversion || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is RecordPredicate or ScalarConversion or ScalarCastModel || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -299,6 +299,7 @@ internal sealed class ScalarExpressionEmitter
                 {
                     if (parameter.Name != "source") replayOperands.Add(Orm + "SqlTypes." + conversion.TargetMember);
                 }
+                else if (node.ConstantValue is ScalarCastModel cast) replayOperands.Add(Orm + "SqlTypes." + cast.TargetMember);
                 else if (witness) replayOperands.Add(Orm + "SqlTypes." + declared.Member);
             }
             else throw RewriteVerifier.Invalid("Unsupported scalar helper parameter.");
@@ -337,7 +338,7 @@ internal sealed class ScalarExpressionEmitter
                 children[0].Replay + ".AsField(" + replayOperands.Single() + ")",
             _ when node.ConstantValue is ScalarConversion { RawMember: not null } && method.Parameters.Length == 1 =>
                 "global::" + recipe + "<" + ScalarValueType.Find(method.TypeArguments[^1])!.Keyword + ">(" + replayOperands.Single() + ")",
-            _ when node.ConstantValue is ScalarConversion && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
+            _ when node.ConstantValue is ScalarConversion or ScalarCastModel && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "<" + string.Join(", ", method.TypeArguments.Select(t => ScalarValueType.Find(t)!.Keyword)) +
                 ">(" + string.Join(", ", replayOperands) + ")",
             _ when replayOperands.Count > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>

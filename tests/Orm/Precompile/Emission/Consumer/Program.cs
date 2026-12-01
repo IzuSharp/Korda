@@ -881,6 +881,25 @@ internal static partial class Program
         }
     }
 
+    private static void CheckCastModel(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var changed = Sql.Select(CastModel.WithCastField(replacement: Sql.Value(Read(11, "replacement")),
+            expression: Sql.Value(Read(7, "original")).Cast(SqlTypes.Int64)))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var source = Sql.Select(Sql.Value(Read(3, "field")).Cast(SqlTypes.Int64).GetCastField().AsField(SqlTypes.Int32))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var retargeted = Sql.Select(Sql.Value(Read(5, "type")).Cast(SqlTypes.Int64).WithCastType(SqlTypes.Int16))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var descriptor = Sql.Select(Sql.Cast(target: Sql.Value(Read(2, "descriptor")).Cast(SqlTypes.Int64).GetCastType(),
+            value: Sql.Value(Read(13, "value")))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (changed != 11 || source != 3 || retargeted != 5 || descriptor != 13 ||
+            slots != (limit == 32766 ? 0 : 6) || string.Join(",", Events) != "replacement,original,field,type,descriptor,value")
+            throw new Exception("A cast model operation changed the captured source, result descriptor or evaluation order.");
+    }
+
     private static void CheckConvertedRecord(SqliteConnection db, SqliteServices services, int limit)
     {
         var row = ConvertedPredicateRow(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
@@ -936,6 +955,7 @@ internal static partial class Program
             CheckRecordPredicate(connection, services, limit);
             CheckScalarConversions(connection, services, limit);
             CheckConversionOperands(connection, services, limit);
+            CheckCastModel(connection, services, limit);
             CheckConvertedRecord(connection, services, limit);
             CheckAppendedConditions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);

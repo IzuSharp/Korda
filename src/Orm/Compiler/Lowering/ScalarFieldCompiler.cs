@@ -9,8 +9,30 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 {
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (expression.ConstantValue is ScalarCastModel cast)
+        {
+            var original = QueryProjection.Payload(ProjectedField(expression.Operands[0], cast.Receiver, null));
+            try
+            {
+                var source = global::Korda.Orm.CastModel.Source(original.Node);
+                if (cast.Replacement is { } replacement)
+                {
+                    var field = ProjectedField(expression.Operands[1], replacement, null);
+                    return global::Korda.Orm.CastModel.Rebuild(original.Node, QueryProjection.Payload(field).Node, field.TypeDescriptor,
+                        type, ParameterValues.Empty);
+                }
+                return global::Korda.Orm.CastModel.Rebuild(original.Node, source, new SqlFieldOperand(source, ParameterValues.Empty).Type, type, ParameterValues.Empty);
+            }
+            catch (KordaOrmException error) { throw new ScalarValidationException(expression.Invocation, error); }
+        }
         if (expression.ConstantValue is ScalarConversion conversion)
         {
+            if (expression.Operands.LastOrDefault() is { Binding.OperationId: "model.a03.castmodel.getcasttype" } getter)
+            {
+                var original = getter.Operands[0];
+                var value = QueryProjection.Payload(ProjectedField(original, ((ScalarCastModel)getter.ConstantValue!).Receiver, null));
+                global::Korda.Orm.CastModel.Source(value.Node);
+            }
             if (conversion.FieldWitness)
             {
                 // Its SQL is erased, but building a witness still performs the original SQL type checks.
@@ -63,14 +85,14 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
     }
 
     private static SqlType<string> TextType(ScalarExpressionPlan expression) =>
-        expression.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } ||
+        expression.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) } ||
         ScalarValueType.UsesInferredText(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
     internal Field<string> Text(ScalarExpressionPlan expression) => new(TextType(expression), TextNode(expression), ParameterValues.Empty);
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
-        if (expression.ConstantValue is ScalarConversion) return Leaf(expression, TextType(expression)).Node;
+        if (expression.ConstantValue is ScalarConversion or ScalarCastModel) return Leaf(expression, TextType(expression)).Node;
         if (expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Text).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, text);
@@ -214,6 +236,8 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         {
             return expression.Binding.OperationId switch
             {
+                "model.a03.castmodel.getcastfield" => new SqlFieldOperand(global::Korda.Orm.CastModel.Source(
+                    QueryProjection.Payload(ProjectedField(operand, ((ScalarCastModel)expression.ConstantValue!).Receiver, null)).Node), ParameterValues.Empty),
                 "model.a00.field-operand.capture" => SqlFieldOperand.From(ProjectedField(operand, FieldCarrier(operand)!, null)),
                 "model.a04.conditionoperations.getbooleanfield" => Predicate(operand).GetBooleanField(),
                 "model.a04.conditionoperations.getnotfield" => Predicate(operand).GetNotField(),
@@ -367,7 +391,7 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
-        if (expression.ConstantValue is ScalarConversion || expression.Binding.OperationId == "model.a00.field-operand.typed")
+        if (expression.ConstantValue is ScalarConversion or ScalarCastModel || expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Int32).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, int32);
         if (expression.ConstantValue is int value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Int32), int32);

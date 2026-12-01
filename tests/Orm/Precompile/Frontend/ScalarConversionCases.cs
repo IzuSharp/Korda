@@ -35,6 +35,12 @@ internal static class ScalarConversionCases
         Add("Sql.Coerce(Sql.Value(7), Sql.Value(8))", Sql.Coerce(Sql.Value(7), Sql.Value(8)));
         Add("Sql.Cast(17, Sql.Value<string>(\"ignored\"))", Sql.Cast(17, Sql.Value<string>("ignored")));
         Add("Sql.TryCast(\"42\", SqlTypes.Text, SqlTypes.NullableInt64)", Sql.TryCast("42", SqlTypes.Text, SqlTypes.NullableInt64));
+        Add("Sql.Value(7).Cast(SqlTypes.Int64).GetCastField().AsField(SqlTypes.Int32)", Sql.Value(7).Cast(SqlTypes.Int64).GetCastField().AsField(SqlTypes.Int32));
+        Add("Sql.Cast(target: Sql.Value(2).Cast(SqlTypes.Int64).GetCastType(), value: Sql.Value(3))", Sql.Cast(target: Sql.Value(2).Cast(SqlTypes.Int64).GetCastType(), value: Sql.Value(3)));
+        Add("Sql.Value(7).Cast(SqlTypes.Int64).WithCastField(Sql.Value(11))", Sql.Value(7).Cast(SqlTypes.Int64).WithCastField(Sql.Value(11)));
+        Add("Sql.Value(7).Cast(SqlTypes.Int64).WithCastType(SqlTypes.Int16)", Sql.Value(7).Cast(SqlTypes.Int64).WithCastType(SqlTypes.Int16));
+        Add("Sql.Value(3).Nullable().WithCastType(SqlTypes.NullableInt32)", Sql.Value(3).Nullable().WithCastType(SqlTypes.NullableInt32));
+        Add("Sql.Value(3).Nullable().WithCastField(Sql.Value(8))", Sql.Value(3).Nullable().WithCastField(Sql.Value(8)));
         Add("Sql.TryCast(Sql.Value(\"42\"), SqlTypes.NullableInt32)", Sql.TryCast(Sql.Value("42"), SqlTypes.NullableInt32));
 
         var methods = cases.Select((test,i) => $"object Q{i}(OrmSession s) => Sql.Select({test.Source}).First(s);");
@@ -42,6 +48,8 @@ internal static class ScalarConversionCases
             object Narrow(OrmSession s) => Sql.Select(Sql.Coerce(Sql.Value(3).Nullable(), SqlTypes.Int32)).First(s);
             object ChangingDescriptor(OrmSession s, SqlType<long> type) => Sql.Select(Sql.Value(3).Cast(type)).First(s);
             object BrokenWitness(OrmSession s) => Sql.Select(Sql.Cast(value: Sql.One(), target: Sql.Value("x", SqlTypes.Text).Cast(SqlTypes.Int64))).First(s);
+            object NonCast(OrmSession s) => Sql.Select(Sql.Value(3).Cast(Sql.One().GetCastType())).First(s);
+            object InvalidReplacement(OrmSession s) => Sql.Select(Sql.Value(3).Cast(SqlTypes.Int64).WithCastField(Sql.Value("bad", SqlTypes.Text))).First(s);
             object Erased(OrmSession s, IField field) => Sql.Select(Sql.Cast<int>(field)).First(s);
             """;
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
@@ -53,8 +61,8 @@ internal static class ScalarConversionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 4 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code)
-            .SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004"]))
+        if (sites.Length != cases.Count + 6 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code)
+            .SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004"]))
             throw new InvalidOperationException("Scalar conversion diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         var required = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, [profiles.Single(p => p.Profile.Family == DatabaseFamily.Sqlite)], catalog.Bindings, catalog.Matches, default);

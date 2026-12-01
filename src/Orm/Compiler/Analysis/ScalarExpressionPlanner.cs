@@ -70,6 +70,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (id is "model.a00.field-operand.typed" or "declared.condition") return Witness(call, binding, parentGroup);
         if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
             return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
+        if (id?.StartsWith("model.a03.castmodel.", StringComparison.Ordinal) == true) return CastModel(call, binding, parentGroup);
         if (ScalarConversion.IsOperation(id)) return Conversion(call, binding, parentGroup);
         if (id == "model.a04.sql.condition") return Record(call, binding, parentGroup);
         if (BooleanRecipe.IsMap(binding)) return Map(call, binding, parentGroup);
@@ -118,6 +119,55 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
     }
 
+    private ScalarExpressionPlan? CastModel(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        var receiver = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+        if (receiver.Parameter!.Type is not INamedTypeSymbol { TypeArguments: [var sourceCarrier] } ||
+            ScalarValueType.Find(sourceCarrier) is not { } source)
+            return Reject(receiver.Value, "ORMPC012", "The cast model requires a closed scalar receiver.");
+        var descriptor = call.Arguments.SingleOrDefault(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.SqlTypeReference);
+        string? member = null;
+        if (descriptor is not null)
+        {
+            var target = ScalarValueType.Find(call.TargetMethod.TypeArguments[^1]);
+            if (target is null) return Reject(descriptor.Value, "ORMPC012", "The replacement requires a closed scalar carrier.");
+            member = target.Carrier == SpecialType.System_String && KnownDescriptor(model, descriptor.Value, nameof(SqlTypes.NullableText))
+                ? nameof(SqlTypes.NullableText) : target.Member;
+            if (!KnownDescriptor(model, descriptor.Value, member))
+                return Reject(descriptor.Value, "ORMPC004", "The replacement requires a known scalar descriptor.");
+        }
+        int id = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        ScalarExpressionPlan? original = null, replacement = null;
+        ScalarValueType? replacementType = null;
+        foreach (var arg in call.Arguments)
+        {
+            int start = Steps.Count, group = nextGroup;
+            if (arg == receiver)
+            {
+                original = Build(arg.Value, id);
+                if (original is null) return null;
+                if (original.ConstantValue is not (ScalarConversion or ScalarCastModel))
+                    return Reject(arg.Value, "ORMPC008", "Cast.Model requires a cast, try-cast or coercion.");
+            }
+            else if (arg != descriptor)
+            {
+                var value = arg.Value is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } erased ? erased.Operand : arg.Value;
+                if (value.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } || (replacementType = ScalarValueType.Find(carrier)) is null)
+                    return Reject(value, "ORMPC004", "The replacement field has no proved scalar type.");
+                if ((replacement = Build(value, id)) is null) return null;
+            }
+            bool nested = group != nextGroup;
+            inputs.Add(Input(arg, operation, inputs.Count, nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier,
+                [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
+        }
+        member ??= original!.ConstantValue is ScalarConversion conversion ? conversion.TargetMember : ((ScalarCastModel)original.ConstantValue!).TargetMember;
+        FinishGroup(call, binding, operation, inputs, id, parentGroup);
+        return new(binding, call, new ScalarCastModel(source, member, replacementType), null,
+            replacement is null ? [original!] : [original!, replacement], []);
+    }
+
     private ScalarExpressionPlan? Conversion(IInvocationOperation call, MethodBinding binding, int? parentGroup)
     {
         if (call.Type is not INamedTypeSymbol { TypeArguments: [var targetCarrier] } || ScalarValueType.Find(targetCarrier) is not { } target)
@@ -133,12 +183,13 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         var inputType = call.Arguments.SingleOrDefault(a => a.Parameter!.Name == "source");
         var targetArg = call.Arguments.SingleOrDefault(a => a.Parameter!.Ordinal > 0 && a != inputType);
         bool witness = targetArg is not null && binding.ParameterRoles[targetArg.Parameter!.Ordinal].Role == ArgumentRole.SqlChild;
+        bool modelType = targetArg?.Value is IInvocationOperation getter && matcher.Match(getter.TargetMethod).Binding?.OperationId == "model.a03.castmodel.getcasttype";
         string Descriptor(ScalarValueType scalar, IArgumentOperation? argument) =>
             scalar.Carrier == SpecialType.System_String && (argument is null || KnownDescriptor(model, argument.Value, nameof(SqlTypes.NullableText)))
                 ? nameof(SqlTypes.NullableText) : scalar.Member;
         string member = Descriptor(target, targetArg);
         string rawMember = Descriptor(source, inputType);
-        if (targetArg is not null && !witness && !KnownDescriptor(model, targetArg.Value, member) ||
+        if (targetArg is not null && !witness && !modelType && !KnownDescriptor(model, targetArg.Value, member) ||
             inputType is not null && !KnownDescriptor(model, inputType.Value, rawMember))
             return Reject(call, "ORMPC004", "The conversion types require known scalar descriptors.");
 
@@ -150,15 +201,16 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         {
             int start = Steps.Count, group = nextGroup;
             if (arg == sourceArg && !raw && (field = Build(sourceOperation, id)) is null) return null;
-            if (arg == targetArg && witness && (targetField = Build(arg.Value, id)) is null) return null;
+            if (arg == targetArg && (witness || modelType) && (targetField = Build(arg.Value, id)) is null) return null;
             bool nested = group != nextGroup;
             var kind = arg == sourceArg && raw ? EvaluationInputKind.RawValue :
                 nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier;
             inputs.Add(Input(arg, operation, inputs.Count, kind, [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
         }
+        if (modelType) member = ((ScalarCastModel)targetField!.ConstantValue!).TargetMember;
         if (targetField is not null && target.Carrier == SpecialType.System_String &&
             (ScalarValueType.UsesInferredText(targetField.Binding, targetField.Invocation.TargetMethod) ||
-             targetField.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) })) member = nameof(SqlTypes.NullableText);
+             targetField.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) })) member = nameof(SqlTypes.NullableText);
         var rawType = rawMember == nameof(SqlTypes.NullableText) ? SqlTypes.NullableText.Descriptor : source.Descriptor;
         var captured = FinishGroup(call, binding, operation, inputs, id, parentGroup, scalarType: rawType);
         return new(binding, call, new ScalarConversion(source, member, raw ? rawMember : null, witness), null,
