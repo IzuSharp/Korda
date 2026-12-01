@@ -19,7 +19,33 @@ internal static partial class Program
         Check(Sql.Select(text.DefaultOnEmpty(Sql.Value("a'b", SqlTypes.NullableText))).Single(session) == "a'b");
         var json = Sql.Json("{\"answer\": 42}");
         Check(Sql.Select(missing.DefaultOnEmpty(Sql.Value((JsonText?)json))).Single(session)?.JsonData() == json.JsonData());
+        var guid = Guid.Parse("10181dde-5190-4a13-a7b5-afab7aa942fb");
+        VerifyScalarTarget(SqlTypes.NullableUuid, "\"10181dde-5190-4a13-a7b5-afab7aa942fb\"", guid, "\"not-a-uuid\"", Guid.Empty);
+        VerifyScalarTarget(SqlTypes.NullableDate, "\"2024-02-29\"", new DateOnly(2024, 2, 29), "\"2023-02-29\"", new DateOnly(2023, 3, 1));
+        VerifyScalarTarget(SqlTypes.NullableFloat32, "1.0000001192092896", float.BitIncrement(1f), "1e100", -float.MaxValue);
+        try
+        {
+            _ = SqlRenderer.Render(Sql.Select(Sql.JsonQuery(document, "$.absent").Returning(SqlTypes.NullableDate)), PostgreSqlProfile.Create());
+            throw new InvalidOperationException("Only a JSON scalar can request a PostgreSQL date result.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "json.returning.type") { }
         var binary = Sql.JsonbValue(Sql.Value(Sql.Jsonb("{}")), "$.absent");
         Check(Sql.Select(binary.DefaultOnEmpty(Sql.Value((JsonbText?)Sql.Jsonb("[42]")))).Single(session)?.JsonData() == "[42]");
+
+        void VerifyScalarTarget<T>(SqlType<T?> target, string valid, T expected, string invalid, T fallback) where T : struct
+        {
+            var field = Sql.Value(Sql.Json("{\"ok\":" + valid + ",\"bad\":" + invalid + ",\"nil\":null}"));
+            Field<T?> Get(string path) => Sql.JsonValue(field, path).Returning(target);
+            T? Read(Field<T?> expression) => Sql.Select(expression).Single(session);
+            var captured = Sql.Value((T?)fallback, target);
+            Check(Nullable.Equals(Read(Get("$.ok")), expected));
+            Check(Nullable.Equals(Read(Get("$.missing").DefaultOnEmpty(captured)), fallback));
+            Check(Nullable.Equals(Read(Get("$.bad").DefaultOnError(captured)), fallback));
+            Check(Read(Get("$.bad").NullOnError()) is null);
+            Check(Read(Get("$.nil").DefaultOnEmpty(captured)) is null);
+            Check(Read(Get("$.missing").DefaultOnEmpty(Sql.Value((T?)null, target))) is null);
+            var binaryField = Sql.Value(Sql.Jsonb("{\"ok\":" + valid + "}"));
+            Check(Nullable.Equals(Read(Sql.JsonbValue(binaryField, "$.ok").Returning(target)), expected));
+        }
     }
 }
