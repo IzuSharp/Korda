@@ -11,8 +11,12 @@ internal static class StructuralJoinCompiler
     internal static bool IsJoin(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher) =>
         binding.ResultRuleId == "relation.closed-join" ||
         binding.OperationId == "select.from" && source.Arguments.Any(arg =>
-            arg.Parameter?.Ordinal == 1 && Unwrap(arg.Value) is IInvocationOperation relation &&
-            matcher.Match(relation.TargetMethod).Binding?.ResultRuleId == "relation.closed-join");
+            arg.Parameter?.Ordinal == 1 && Unwrap(arg.Value) switch
+            {
+                IInvocationOperation relation => matcher.Match(relation.TargetMethod).Binding?.ResultRuleId == "relation.closed-join",
+                IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.ResultRuleId == "relation.closed-join",
+                _ => false
+            });
 
     private static IOperation Unwrap(IOperation value) =>
         value is IConversionOperation { OperatorMethod: null, Conversion.IsReference: true } cast ? cast.Operand : value;

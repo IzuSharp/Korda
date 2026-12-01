@@ -63,6 +63,13 @@ internal sealed partial class StructuralSqlOperand
         else if (binding.ResultRuleId == "relation.closed-join" && id == binding.SemanticRecipeId &&
             id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
         {
+            if (method.ContainingType.Name == nameof(JoinModel))
+            {
+                result = StructuralJoinOperations.Model(method.Name, ReadArguments());
+                IncludesJoin = true;
+                recipes.Add(id);
+                return true;
+            }
             if (call.Instance is { } receiver)
             {
                 var stage = Read(receiver, receiver.Type!);
@@ -72,9 +79,13 @@ internal sealed partial class StructuralSqlOperand
                     JoinOnStep<Query<object>> q => StructuralJoinOperations.Complete(q, method.Name, arguments),
                     JoinOnStep<JoinedTable> t => StructuralJoinOperations.Complete(t, method.Name, arguments),
                     DivideByOnStep or DivideByCondition => StructuralJoinOperations.Division(stage, method.Name, arguments),
+                    JoinedTable group when method.Name == nameof(JoinedTable.As) && arguments is [string alias, Projection<object> projection] =>
+                        group.As(alias, projection),
                     _ => null
                 };
             }
+            else if (method.ContainingType.Name == nameof(JoinKindMetadata))
+                result = StructuralJoinOperations.Kind(method.Name, ReadArguments());
             else if (method.ContainingType.Name is nameof(QueryOperations) or nameof(ExtendedRelationalOperations))
                 result = StructuralJoinOperations.ApplyQuery(method.ContainingType.Name, method.Name, ReadArguments());
             else result = StructuralJoinOperations.Apply(method.Name, ReadArguments());

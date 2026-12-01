@@ -70,6 +70,10 @@ internal static partial class StructuralJoinCases
                     if (model.GetSymbolInfo(call).Symbol is IMethodSymbol method &&
                         (method.ReducedFrom ?? method).OriginalDefinition.GetDocumentationCommentId() is { } id)
                         covered.Add(id);
+                foreach (var read in site.Site.Root.Syntax.DescendantNodesAndSelf().OfType<MemberAccessExpressionSyntax>())
+                    if (model.GetSymbolInfo(read).Symbol is IPropertySymbol { GetMethod: { } getter } &&
+                        getter.OriginalDefinition.GetDocumentationCommentId() is { } id)
+                        covered.Add(id);
                 if (!CompiledSiteEmitter.TryEmit(compilation, site.Plan!, out var edit, out var reason)) throw new InvalidDataException(reason);
                 edits.Add(edit);
             }
@@ -107,6 +111,11 @@ internal static partial class StructuralJoinCases
                         Sql.ForeignKey(child.Column("first", SqlTypes.Int32)).References(parent, parent.Column("id", SqlTypes.Int32)),
                         Sql.ForeignKey(child.Column("second", SqlTypes.Int32)).References(parent, parent.Column("id", SqlTypes.Int32))).First(s);
                 }
+                int Unqualified(OrmSession s)
+                {
+                    var left = Table.Define(Sql.Name("left_rows")); var right = Table.Define(Sql.Name("right_rows"));
+                    return Sql.Select(Sql.One()).From(JoinOperations.CrossJoin(left, right).WithOn(Sql.True())).First(s);
+                }
                 int WrongScope(OrmSession s)
                 {
                     var left = Table.Define(Sql.Name("left_rows")); var right = Table.Define(Sql.Name("right_rows"));
@@ -121,7 +130,7 @@ internal static partial class StructuralJoinCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008"]))
+        if (!sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008"]))
             throw new InvalidDataException("Changed dynamic or cross-relation join refusals: " + string.Join(", ", sites.Select(s => s.Diagnostic?.Code)));
     }
 }

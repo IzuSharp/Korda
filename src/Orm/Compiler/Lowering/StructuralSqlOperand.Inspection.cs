@@ -19,6 +19,24 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(binding.ReplayRecipeId);
             return true;
         }
+        if (input is IPropertyReferenceOperation { Property.GetMethod: { } getter, Instance: { } owner } read &&
+            matcher.Match(getter).Binding is { } member)
+        {
+            if (member.ReplayRecipeId == "Korda.Orm.JoinPath.get_Endpoint" &&
+                member.ResultRuleId == "relation.closed-join" && Read(owner, owner.Type!) is JoinPath path)
+            {
+                IncludesJoin = true;
+                result = path.Endpoint;
+            }
+            else if (member.ReplayRecipeId == "Korda.Orm.SqlKeyword.get_Text" &&
+                Read(owner, owner.Type!) is SqlKeyword keyword)
+                result = keyword.Text;
+            if (result is not null)
+            {
+                recipes.Add(member.ReplayRecipeId!);
+                return true;
+            }
+        }
         if (input is IIsPatternOperation pattern)
         {
             bool negate = pattern.Pattern is INegatedPatternOperation;
@@ -31,12 +49,12 @@ internal sealed partial class StructuralSqlOperand
             if (negate) result = !(bool)result;
             return true;
         }
-        if (input is IPropertyReferenceOperation { Instance: { } receiver, Property.Name: "IsEmpty" } property &&
+        if (input is IPropertyReferenceOperation { Instance: { } receiver, Property.Name: "IsEmpty" or "Length" } property &&
             property.Property.ContainingType.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
             property.Property.ContainingAssembly.Name == "System.Collections.Immutable" &&
             Read(receiver, receiver.Type!) is ICollection items)
         {
-            result = items.Count == 0;
+            result = property.Property.Name == "IsEmpty" ? (object)(items.Count == 0) : items.Count;
             return true;
         }
         return false;
