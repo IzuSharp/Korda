@@ -29,6 +29,21 @@ internal static class RowComparisonCases
             string Record(string side) => "new Row<" + string.Join(",", Enumerable.Range(1, degree).Select(i =>
                 degree == carriers.Length ? carriers[i - 1] : "int")) + ">(" + string.Join(", ", Enumerable.Range(1, degree)
                 .Reverse().Select(i => $"Value{i}: {Value(side, i, mixed: true)}")) + ")";
+            string recordType = "Row<" + string.Join(",", Enumerable.Range(1, degree).Select(i =>
+                degree == carriers.Length ? carriers[i - 1] : "int")) + ">";
+            string sqlRowType = recordType.Replace("Row<", "RowExpression<");
+            var lists = new Dictionary<string, string>();
+            foreach (string mode in new[] { "In", "NotIn" })
+            {
+                lists[mode + "SqlArray"] = $"{Row("a")}.{mode}(new[] {{ {Row("a")}, {Row("b")} }})";
+                lists[mode + "ExpandedSqlRows"] = $"{Row("a")}.{mode}({Row("a")}, {Row("b")})";
+                lists[mode + "SqlEnumerable"] = $"{Row("a")}.{mode}((System.Collections.Generic.IEnumerable<{sqlRowType}>)new[] {{ {Row("a")}, {Row("b")} }})";
+                lists[mode + "EmptySqlRows"] = $"{Row("a")}.{mode}(new {sqlRowType}[] {{ }})";
+                lists[mode + "RecordArray"] = $"{Row("a")}.{mode}(new[] {{ {Record("a")}, {Record("b")} }})";
+                lists[mode + "ExpandedRecords"] = $"{Row("a")}.{mode}({Record("a")}, {Record("b")})";
+                lists[mode + "RecordEnumerable"] = $"{Row("a")}.{mode}((System.Collections.Generic.IEnumerable<{recordType}>)new[] {{ {Record("a")}, {Record("b")} }})";
+                lists[mode + "EmptyRecords"] = $"{Row("a")}.{mode}(new {recordType}[] {{ }})";
+            }
             string RawRow(string side, bool mixed) => $"Sql.RowValues({Values(side, mixed)})";
             string Row(string side, bool mixed = true) => $"Sql.Row({Fields(side, mixed)})";
             string[] fieldComparisons = ["Eq", "Ne", "Gt", "Ge", "Lt", "Le", "IsDistinctFrom", "IsNotDistinctFrom"];
@@ -43,7 +58,7 @@ internal static class RowComparisonCases
                     staged["Staged" + range + lowerName + "Fields"] = $"ExtendedRowOperations.And({Fields("a")}, step: {step})";
                     staged["Staged" + range + lowerName + "Raw"] = $"ExtendedRowOperations.And({Values("a")}, step: {step})";
                 }
-            string[] operations = [.. staged.Keys, "RawValues", "MixedRawValues", .. comparisons, .. fieldComparisons.Select(op => "WithFields" + op),
+            string[] operations = [.. staged.Keys, .. lists.Keys, "RawValues", "MixedRawValues", .. comparisons, .. fieldComparisons.Select(op => "WithFields" + op),
                 .. fieldComparisons.Select(op => "WithRecord" + op), .. fieldComparisons.Select(op => "TokenRecord" + op),
                 .. fieldComparisons.Select(op => "WithRaw" + op), .. fieldComparisons.Select(op => "TokenRaw" + op),
                 .. fieldComparisons.Select(op => "TokenRow" + op), .. fieldComparisons.Select(op => "TokenFields" + op),
@@ -53,6 +68,7 @@ internal static class RowComparisonCases
                 string condition = op switch
                 {
                     _ when staged.TryGetValue(op, out string? range) => range,
+                    _ when lists.TryGetValue(op, out string? list) => list,
                     "RawValues" => $"{RawRow("a", false)}.Eq({Row("b", false)})",
                     "MixedRawValues" => $"{RawRow("a", true)}.Eq({RawRow("b", true)})",
                     "IsNull" or "IsNotNull" or "In" or "NotIn" => $"{Row("a")}.{op}()",
@@ -109,6 +125,7 @@ internal static class RowComparisonCases
                     }
                     var plan = site.Plan ?? throw new InvalidOperationException(site.Diagnostic?.Message);
                     int rowCount = op.StartsWith("Field", StringComparison.Ordinal) || op is "IsNull" or "IsNotNull" or "In" or "NotIn" ? 1 : op.Contains("Between", StringComparison.Ordinal) ? 3 : 2;
+                    if (lists.ContainsKey(op)) rowCount = op.Contains("Empty", StringComparison.Ordinal) ? 1 : 3;
                     if (plan.Captures.Length != degree * rowCount) throw new InvalidOperationException("Distinct row captures were lost.");
                     foreach (var profile in profiles)
                     {
@@ -144,8 +161,10 @@ internal static class RowComparisonCases
                     Sql.Row(Sql.One()).Compare(kind, Sql.Row(Sql.Two()))).FirstOrDefault(s);
                 int Invalid(OrmSession s) => Sql.Select(Sql.One()).Where(
                     Sql.Row(Sql.One()).Compare((ComparisonKind)99, f1: Sql.Two())).FirstOrDefault(s);
-                int Missing(OrmSession s) => Sql.Select(Sql.One()).Where(
-                    Sql.Row(Sql.One(), Sql.Two()).In(new Row<int,int>[] { new(1, 2) })).FirstOrDefault(s);
+                int UnknownSqlList(OrmSession s, RowExpression<int,int>[] values) => Sql.Select(Sql.One()).Where(
+                    Sql.Row(Sql.One(), Sql.Two()).In(values)).FirstOrDefault(s);
+                int UnknownList(OrmSession s, Row<int,int>[] values) => Sql.Select(Sql.One()).Where(
+                    Sql.Row(Sql.One(), Sql.Two()).In(values)).FirstOrDefault(s);
             }
             """;
         var source = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -158,8 +177,8 @@ internal static class RowComparisonCases
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
                 policy, profiles, catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 5 || sites.Any(s => s.Plan is not null) ||
-                !sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC003", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC002"]))
+            if (sites.Length != 6 || sites.Any(s => s.Plan is not null) ||
+                !sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC003", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004"]))
                 throw new InvalidOperationException("An unproved or unbound row took the fixed-row plan.");
         }
     }

@@ -86,6 +86,9 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         if (BooleanRecipe.IsFold(binding) || BooleanRecipe.IsDeclaredText(id)) return Fold(call, binding, parentGroup);
         if (BooleanRecipe.Arity(id) is int arity)
             return Composite(call, binding, null, arity, false, parentGroup);
+        if (id is "select.projection" or "select.distinct-projection" && binding.ResultRuleId == "projection.row" &&
+            FixedRowComparison.RowSubqueryKind(call.TargetMethod.ReturnType) == "Query")
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where")
             return Composite(call, binding, null, id == "select.where" ? 2 : 1, false, parentGroup);
         if (FixedRowComparison.IsOperation(id))
@@ -629,11 +632,12 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             inputs.Add(new(0, step, EvaluationInputKind.NestedResult, receiver.Type!, receiver, receiver.Syntax.Span,
                 model.GetConversion((ExpressionSyntax)receiver.Syntax, token), -1, null, group, null));
         }
+        var rowList = ImmutableArray.CreateBuilder<ScalarExpressionPlan>();
         ComparisonKind? rowComparator = null;
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
-            if (binding.OperationId == "row.compare" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
+            if (binding.OperationId is "row.compare" or "row.quantified" or "row.subquery-compare" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
             {
                 if (argument.Value.ConstantValue is not { HasValue: true, Value: int comparatorValue })
                     return Reject(argument.Value, "ORMPC004", "A row comparator requires a C# constant.");
@@ -641,6 +645,30 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 if (!Enum.IsDefined(rowComparator.Value))
                     return Reject(argument.Value, "ORMPC008", SqlSemanticBuilder.UnsupportedType("Row.Compare").Message);
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
+            if (binding.OperationId == "row.membership" && FixedRowComparison.RecordSequence(parameter.Type) is not null)
+            {
+                if (FixedRowComparison.RecordSequenceLength(argument.Value) is null)
+                    return Reject(argument.Value, "ORMPC004", "A row list requires a statically proved finite array.");
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
+                continue;
+            }
+            if (binding.OperationId == "row.membership" && FixedRowComparison.SqlRowSequence(parameter.Type) is not null)
+            {
+                if (FixedRowComparison.SequenceElements(argument.Value) is not { } elements)
+                    return Reject(argument.Value, "ORMPC004", "A SQL row list requires a statically proved finite array.");
+                int firstStep = Steps.Count;
+                foreach (var element in elements)
+                {
+                    var row = Build(element, id);
+                    if (row is null) return null;
+                    if (row.Binding.OperationId != "row.constructor")
+                        return Reject(element, "ORMPC003", "A SQL row list requires a proved row construction.");
+                    rowList.Add(row);
+                }
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier,
+                    [.. Enumerable.Range(firstStep, Steps.Count - firstStep)], null));
                 continue;
             }
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
@@ -676,20 +704,20 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         // Ordinary scalar and row comparisons use the left field descriptors to snapshot raw operands.
         ImmutableArray<SqlTypeDescriptor> receiverTypes = default;
         if (inputs.Any(i => i.Kind == EvaluationInputKind.RawValue) &&
-            (binding.OperationId is "row.compare" or "row.range" or "row.record" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
+            (binding.OperationId is "row.compare" or "row.range" or "row.record" or "row.membership" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
         {
             var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
             try
             {
                 var receiver = children[0]!;
                 if (binding.OperationId == "row.range" && call.TargetMethod.Name == "And") receiver = receiver.Operands[0];
-                receiverTypes = binding.OperationId is "row.compare" or "row.range" or "row.record" ? fields.Row(receiver).Types :
+                receiverTypes = binding.OperationId is "row.compare" or "row.range" or "row.record" or "row.membership" ? fields.Row(receiver).Types :
                     [fields.Text(receiver).TypeDescriptor];
             }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
         var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, receiverTypes: receiverTypes);
-        return new(binding, call, rowComparator, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures);
+        return new(binding, call, rowComparator, null, [.. children.OfType<ScalarExpressionPlan>(), .. rowList], rawCaptures);
     }
 
     internal void CaptureColumnComparison(SchemaComparison comparison)
@@ -760,10 +788,13 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
             var captureMethod = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers("Capture").OfType<IMethodSymbol>().Single();
             // The CLR row is one C# argument. Its readonly components are frozen after every argument was evaluated.
-            bool record = FixedRowComparison.IsRecord(value.ParameterType);
-            ImmutableArray<ITypeSymbol> components = record ? ((INamedTypeSymbol)value.ParameterType).TypeArguments : [value.ParameterType];
-            for (int index = 0; index < components.Length; index++)
+            var sequence = FixedRowComparison.RecordSequence(value.ParameterType);
+            var record = sequence ?? (FixedRowComparison.IsRecord(value.ParameterType) ? (INamedTypeSymbol)value.ParameterType : null);
+            ImmutableArray<ITypeSymbol> components = record?.TypeArguments ?? [value.ParameterType];
+            int count = sequence is null ? 1 : FixedRowComparison.RecordSequenceLength(value.Expression)!.Value;
+            for (int offset = 0; offset < count * components.Length; offset++)
             {
+                int index = offset % components.Length;
                 var component = components[index];
                 int ordinal = Captures.Count, step = Steps.Count;
                 var capture = captureMethod.Construct(component);
@@ -772,7 +803,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 var descriptor = Metadata(component, model.Compilation,
                     elementTypes is not null ? elementTypes[value.ExpandedElementIndex!.Value] :
                     rawTypes?.GetValueOrDefault(value.ParameterOrdinal) ?? scalarType ??
-                    (receiverTypes.IsDefault ? inferredType : receiverTypes[record ? index : result.Count]));
+                    (receiverTypes.IsDefault ? inferredType : receiverTypes[record is not null ? index : result.Count]));
                 Captures.Add(new(ordinal, component, descriptor, value.Expression, operation, value.ParameterOrdinal,
                     capture, null, step, result.Count));
                 result.Add(new(result.Count, ordinal, component, descriptor));
