@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
+using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
@@ -26,10 +27,10 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => node.Binding.OperationId is
+    internal static bool Supports(ScalarExpressionPlan node) => (node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
-        "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply" or
-        "scalar.bitAnd" or "scalar.bitOr" or "scalar.bitXor" or "scalar.bitNot") && node.Operands.All(Supports);
+        "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply") ||
+        IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
 
     internal static ScalarExpressionEmitter Build(ScalarExpressionPlan root, CompiledSitePlan site,
         VariantPlan variant, CaptureReplayPlan replay, string owner)

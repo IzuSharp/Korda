@@ -65,6 +65,8 @@ internal static class ScalarExpressionCases
             Compare(plans[5], profile, Sql.Select(Sql.Literal(10).Multiply(6)));
         }
 
+        CheckRegisteredFunctions(basis, profiles);
+
         var subtract = plans[4];
         var outer = subtract.EvaluationGroups.Single(g => g.Operation.BindingId == "arithmetic.subtract");
         var child = subtract.EvaluationGroups.Single(g => g.Operation.BindingId == "atom.a02.value");
@@ -76,6 +78,51 @@ internal static class ScalarExpressionCases
             !(raw.EvaluationStepOrdinal < inner.EvaluationStepOrdinal && inner.EvaluationStepOrdinal < rhs.EvaluationStepOrdinal) ||
             text.ToString(raw.SourceSpan) != "b()")
             throw new InvalidOperationException("Numeric raw arguments must be read in C# order and captured after nested field expressions.");
+    }
+
+    private static void CheckRegisteredFunctions(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        (string Name, Query<int> Expected, int Arity)[] operations = [
+            ("BitCount", Sql.Select(Sql.BitCount(Sql.Literal(13))), 1),
+            ("BitGet", Sql.Select(Sql.BitGet(Sql.Literal(13), Sql.Two())), 2),
+            ("BitNand", Sql.Select(Sql.BitNand(Sql.Literal(13), Sql.Two())), 2),
+            ("BitNor", Sql.Select(Sql.BitNor(Sql.Literal(13), Sql.Two())), 2),
+            ("BitXNor", Sql.Select(Sql.BitXNor(Sql.Literal(13), Sql.Two())), 2),
+            ("Shl", Sql.Select(Sql.Shl(Sql.Literal(13), Sql.Two())), 2),
+            ("Shr", Sql.Select(Sql.Shr(Sql.Literal(13), Sql.Two())), 2)
+        ];
+        var functions = operations.Select(op => $"int {op.Name}(OrmSession s) => Sql.Select(Sql.{op.Name}(" +
+            (op.Arity == 1 ? "Sql.Literal(13)" : "Sql.Literal(13), Sql.Two()") + ")).First(s);");
+        var source = "using Korda.Orm; using Korda.Orm.Execution; class Functions {" + string.Join("\n", functions)
+            + "int Vendor(OrmSession s) => Sql.Select(Sql.BitNot(Sql.CubridIncr(Sql.One()))).First(s);"
+            + "int OtherVendor(OrmSession s) => Sql.Select(Sql.CubridDecr(Sql.One())).First(s);"
+            + "int InvalidCount(OrmSession s) => Sql.Select(Sql.Shl(Sql.One(), Sql.Literal(32))).First(s);}";
+        var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: "Functions.cs");
+        var compilation = basis.AddSyntaxTrees(tree);
+        var catalog = MethodBindingCatalog.Core;
+        foreach (var profile in profiles)
+        {
+            var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+                SqlPrecompilePolicy.Require, [profile], catalog.Bindings, catalog.Matches, default);
+            foreach (var (op, site) in operations.Zip(sites))
+                Compare(site.Plan ?? throw new InvalidOperationException(site.Diagnostic?.Message), profile, op.Expected);
+            foreach (var (site, name) in sites.Skip(operations.Length).Zip(new[] { "CubridIncr", "CubridDecr" }))
+            {
+                if (site.Plan is not null || site.Diagnostic is not { Code: "ORMPC008", Source: { } span } diagnostic ||
+                    !diagnostic.Message.Contains("physical column", StringComparison.Ordinal) ||
+                    source.Substring(span.Start, span.Length) != $"Sql.{name}(Sql.One())")
+                    throw new InvalidOperationException($"A vendor-only field needs its own source-located column validation failure: {site.Diagnostic}");
+            }
+            if (sites[^1].Diagnostic is not { Code: "ORMPC008", Source: { } shift } ||
+                source.Substring(shift.Start, shift.Length) != "Sql.Shl(Sql.One(), Sql.Literal(32))")
+                throw new InvalidOperationException("A constant shift outside the 32-bit domain lost its argument validation.");
+            if (sites.Length != operations.Length + 3) throw new InvalidOperationException("Missing scalar function site.");
+        }
+        var automatic = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Auto, profiles, catalog.Bindings, catalog.Matches, default);
+        if (automatic.Skip(operations.Length).Any(s => s.Diagnostic is not { Code: "ORMPC008", Severity: ProtocolSeverity.Error }))
+            throw new InvalidOperationException("Auto must reject proven SQL argument errors.");
     }
 
     private static void Compare<T>(CompiledSitePlan plan, ProfileCandidate profile, Query<T> query)
