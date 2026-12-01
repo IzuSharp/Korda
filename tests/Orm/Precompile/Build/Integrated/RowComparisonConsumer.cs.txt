@@ -382,7 +382,10 @@ internal static class RowComparisonConsumer
                 foreach (string text in new[] {
                     "CREATE TEMPORARY TABLE IF NOT EXISTS orm_aggregate_set (n INTEGER NOT NULL, s VARCHAR(20))",
                     "DELETE FROM orm_aggregate_set",
-                    "INSERT INTO orm_aggregate_set VALUES (1,'a'),(1,'a'),(2,NULL),(2,'b')" })
+                    "INSERT INTO orm_aggregate_set VALUES (1,'a'),(1,'a'),(2,NULL),(2,'b')",
+                    "CREATE TEMPORARY TABLE IF NOT EXISTS orm_aggregate_keyed (id INTEGER PRIMARY KEY, value INTEGER)",
+                    "DELETE FROM orm_aggregate_keyed",
+                    "INSERT INTO orm_aggregate_keyed VALUES (1,4),(2,NULL),(3,4)" })
                 {
                     setData.CommandText = text;
                     setData.ExecuteNonQuery();
@@ -407,6 +410,23 @@ internal static class RowComparisonConsumer
             int? modal = original ? OriginalRows.ModalAggregate(session) : CompiledRows.ModalAggregate(session);
             if (bits != 3 || modal != 19)
                 throw new Exception($"Bitwise OR or mode changed across aggregate implementations: {bits}, {modal}.");
+            long countKey = original ? OriginalRows.DeclaredKeyRows(session) : CompiledRows.DeclaredKeyRows(session);
+            long distinctKey = original ? OriginalRows.DistinctDeclaredKeys(session) : CompiledRows.DistinctDeclaredKeys(session);
+            long allRows = original ? OriginalRows.UnqualifiedStarCount(session) : CompiledRows.UnqualifiedStarCount(session);
+            if (countKey != 3 || distinctKey != 3 || allRows != 3)
+                throw new Exception($"Key or star count changed for duplicate and NULL payloads: {countKey}, {distinctKey}, {allRows}.");
+            try
+            {
+                long distinct = original ? OriginalRows.DistinctQualifiedStars(session) : CompiledRows.DistinctQualifiedStars(session);
+                if (!postgresSet || distinct != 3) throw new Exception($"Unexpected qualified distinct star count {distinct}.");
+            }
+            catch (KordaOrmException error) when (!postgresSet && error.Code == "KORM-DIALECT-001" && error.Operation == "aggregate.qualified-asterisk") { }
+            try
+            {
+                long distinct = original ? OriginalRows.UndeclaredKeyRows(session) : CompiledRows.UndeclaredKeyRows(session);
+                if (!postgresSet || distinct != 3) throw new Exception($"Unexpected whole-row distinct count {distinct}.");
+            }
+            catch (KordaOrmException error) when (!postgresSet && error.Code == "KORM-DIALECT-001" && error.Operation == "count.table.nonnull-key") { }
 #endif
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }

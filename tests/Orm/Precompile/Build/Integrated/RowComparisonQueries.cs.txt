@@ -431,6 +431,36 @@ internal static class CompiledRows
 
     internal static int? ModalAggregate(OrmSession session) =>
         Sql.Select(Sql.Mode(Sql.Literal((int?)19))).Single(session);
+
+    internal static long DeclaredKeyRows(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_keyed"), [new TableKeyDefinition(["id"], true, true)]);
+        return Sql.Select(Sql.CountLarge(Sql.Count(table).GetCountTable())).From(table).Single(session);
+    }
+
+    internal static long DistinctDeclaredKeys(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_keyed"), [new TableKeyDefinition(["id"], true, true)]);
+        return Sql.Select(Sql.CountLargeDistinct(table)).From(table).Single(session);
+    }
+
+    internal static long UnqualifiedStarCount(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_keyed"));
+        return Sql.Select(Sql.Count(Sql.Asterisk())).From(table).Single(session);
+    }
+
+    internal static long DistinctQualifiedStars(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.CountLargeDistinct(table.Asterisk())).From(table).Single(session);
+    }
+
+    internal static long UndeclaredKeyRows(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.CountDistinct(table)).From(table).Single(session);
+    }
 #endif
 
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
