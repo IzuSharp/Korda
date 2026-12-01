@@ -157,8 +157,8 @@ internal static class FluentFrontend
         if (projection.ResultRuleId == "projection.dto" && projection.OperationId == "select.projection")
         {
             dto = DtoProjectionProof.Prove(select, scalarTerminal.RowType, model, matcher, out var reason);
-            if (dto is null) return Reject(site, select, reason, "The DTO requires an exact one-column mapping and constant alias.");
-            expressionRoot = dto.Field;
+            if (dto is null) return Reject(site, select, reason, "The DTO requires mapped scalar columns with exact carriers and constant aliases.");
+            expressionRoot = dto.Project;
         }
         else if (projection.OperationId == "select.where") expressionRoot = select;
         else if (projection.OperationId == "select.projection" && select.Arguments is [{ Value: var field }] && field is IInvocationOperation or IConditionalOperation)
@@ -195,14 +195,14 @@ internal static class FluentFrontend
 
         var planner = new ScalarExpressionPlanner(model, site, matcher, token);
         ScalarExpressionPlan? expression = null;
-        if (site.QueryLocal is not null && (expression = planner.Build(expressionRoot)) is null)
+        if (site.QueryLocal is not null && (expression = PlanProjection()) is null)
             return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
         foreach (var argument in terminal.Arguments)
         {
             if (argument.ArgumentKind == ArgumentKind.DefaultValue) continue;
             if (argument.Parameter!.Ordinal != 0)
                 planner.TerminalArgument(argument);
-            else if (site.QueryLocal is null && (expression = planner.Build(expressionRoot)) is null)
+            else if (site.QueryLocal is null && (expression = PlanProjection()) is null)
                 return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
         }
         if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
@@ -212,6 +212,19 @@ internal static class FluentFrontend
 
         return Lower(rejected => TemplateCompiler.CompileScalar(model, site, terminal, endpoint, scalarTerminal.RowType,
             expression!, projection, planner, profiles, rejected, token, dto));
+
+        ScalarExpressionPlan? PlanProjection()
+        {
+            if (dto is null) return planner.Build(expressionRoot);
+            var operands = ImmutableArray.CreateBuilder<ScalarExpressionPlan>(dto.Columns.Length);
+            foreach (var column in dto.Columns)
+            {
+                var operand = planner.Build(column.Field);
+                if (operand is null) return null;
+                operands.Add(operand);
+            }
+            return new(dto.ProjectBinding, dto.Project, null, null, operands.MoveToImmutable(), []);
+        }
 
         FrontendSite Lower(Func<ImmutableArray<RejectedProfile>.Builder, CompiledSitePlan?> compile, IOperation? source = null)
         {

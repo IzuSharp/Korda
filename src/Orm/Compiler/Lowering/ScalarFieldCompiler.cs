@@ -87,11 +87,11 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         return SqlSemanticBuilder.ScalarFunction(function, nodes, [.. types], result);
     }
 
-    internal Query<T> Query<T>(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, Field<T>> field) => expression.Binding.OperationId switch
+    internal Query<object> Query(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, IField> field) => expression.Binding.OperationId switch
     {
         "select.where" => Query(expression.Operands[0], field).Where(Predicate(expression.Operands[1])),
-        "select.projection" => Sql.Select(field(expression.Operands[0])),
-        _ => Sql.Select(field(expression))
+        "select.projection" => Sql.Select(Sql.Project<object>(field(expression.Operands[0]))),
+        _ => Sql.Select(Sql.Project<object>(field(expression)))
     };
 
     internal Field<bool> Boolean(ScalarExpressionPlan expression) => expression.Binding.OperationId == "atom.a04.not"
