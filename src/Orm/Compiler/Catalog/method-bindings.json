@@ -35762,6 +35762,834 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.QuotedName",
       "AvailabilityId": "metadata.a01.name.segments"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Collation(Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Collation",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Collation",
+      "OperationId": "atom.a01.collation",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Collation",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Collation",
+      "AvailabilityId": "atom.a01.collation"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Collation(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Collation",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Collation",
+      "OperationId": "atom.a01.collation",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Collation",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Collation",
+      "AvailabilityId": "atom.a01.collation"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCatalog.GetSchema(Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.SqlCatalog",
+      "MethodName": "GetSchema",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlSchema",
+      "OperationId": "metadata.catalog.getschema",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlCatalog.GetSchema",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCatalog.GetSchema",
+      "AvailabilityId": "metadata.catalog.getschema"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCatalog.GetSchema(System.String)",
+      "DeclaringType": "Korda.Orm.SqlCatalog",
+      "MethodName": "GetSchema",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlSchema",
+      "OperationId": "metadata.catalog.getschema",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlCatalog.GetSchema",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCatalog.GetSchema",
+      "AvailabilityId": "metadata.catalog.getschema"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCatalog.WithSchemas(Korda.Orm.SqlSchema[])",
+      "DeclaringType": "Korda.Orm.SqlCatalog",
+      "MethodName": "WithSchemas",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlSchema[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCatalog",
+      "OperationId": "metadata.catalog.replace-schemas",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlCatalog.WithSchemas",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCatalog.WithSchemas",
+      "AvailabilityId": "metadata.catalog.replace-schemas"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlNamedDeclaration.GetName",
+      "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
+      "MethodName": "GetName",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.String",
+      "OperationId": "metadata.characterset.getname",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlNamedDeclaration.GetName",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlNamedDeclaration.GetName",
+      "AvailabilityId": "metadata.characterset.getname"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SchemaMetadata.GetName(Korda.Orm.Collation)",
+      "DeclaringType": "Korda.Orm.SchemaMetadata",
+      "MethodName": "GetName",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Collation"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "metadata.collation.getname",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SchemaMetadata.GetName",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SchemaMetadata.GetName",
+      "AvailabilityId": "metadata.collation.getname"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Catalog(Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Catalog",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCatalog",
+      "OperationId": "metadata.dsl.catalog",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Catalog",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Catalog",
+      "AvailabilityId": "metadata.dsl.catalog"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Catalog(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Catalog",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCatalog",
+      "OperationId": "metadata.dsl.catalog",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Catalog",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Catalog",
+      "AvailabilityId": "metadata.dsl.catalog"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CharacterSet(Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CharacterSet",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCharacterSet",
+      "OperationId": "metadata.dsl.characterset",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CharacterSet",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CharacterSet",
+      "AvailabilityId": "metadata.dsl.characterset"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CharacterSet(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CharacterSet",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCharacterSet",
+      "OperationId": "metadata.dsl.characterset",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CharacterSet",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CharacterSet",
+      "AvailabilityId": "metadata.dsl.characterset"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Domain(Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Domain",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDomain",
+      "OperationId": "metadata.dsl.domain",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Domain",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Domain",
+      "AvailabilityId": "metadata.dsl.domain"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Domain(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Domain",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDomain",
+      "OperationId": "metadata.dsl.domain",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Domain",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Domain",
+      "AvailabilityId": "metadata.dsl.domain"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Schema(Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Schema",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlSchema",
+      "OperationId": "metadata.dsl.schema",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Schema",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Schema",
+      "AvailabilityId": "metadata.dsl.schema"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Schema(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Schema",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlSchema",
+      "OperationId": "metadata.dsl.schema",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Schema",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Schema",
+      "AvailabilityId": "metadata.dsl.schema"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Named(Korda.Orm.SqlName,Korda.Orm.SqlComment)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Named",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlComment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlNamedDeclaration",
+      "OperationId": "metadata.named.declare",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Named",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Named",
+      "AvailabilityId": "metadata.named.declare"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlNamedDeclaration.GetComment",
+      "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
+      "MethodName": "GetComment",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.String",
+      "OperationId": "metadata.named.getcomment",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlNamedDeclaration.GetComment",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlNamedDeclaration.GetComment",
+      "AvailabilityId": "metadata.named.getcomment"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlNamedDeclaration.GetCommentPart",
+      "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
+      "MethodName": "GetCommentPart",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlComment",
+      "OperationId": "metadata.named.getcommentpart",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlNamedDeclaration.GetCommentPart",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlNamedDeclaration.GetCommentPart",
+      "AvailabilityId": "metadata.named.getcommentpart"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlNamedDeclaration.get_Comment",
+      "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
+      "MethodName": "get_Comment",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlComment",
+      "OperationId": "metadata.named.getcommentpart",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlNamedDeclaration.get_Comment",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlNamedDeclaration.get_Comment",
+      "AvailabilityId": "metadata.named.getcommentpart"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlNamedDeclaration.GetQualifiedName",
+      "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
+      "MethodName": "GetQualifiedName",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlName",
+      "OperationId": "metadata.named.getqualifiedname",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlNamedDeclaration.GetQualifiedName",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlNamedDeclaration.GetQualifiedName",
+      "AvailabilityId": "metadata.named.getqualifiedname"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlNamedDeclaration.get_Name",
+      "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
+      "MethodName": "get_Name",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlName",
+      "OperationId": "metadata.named.getqualifiedname",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlNamedDeclaration.get_Name",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlNamedDeclaration.get_Name",
+      "AvailabilityId": "metadata.named.getqualifiedname"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlNamedDeclaration.GetUnqualifiedName",
+      "DeclaringType": "Korda.Orm.SqlNamedDeclaration",
+      "MethodName": "GetUnqualifiedName",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlName",
+      "OperationId": "metadata.named.getunqualifiedname",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlNamedDeclaration.GetUnqualifiedName",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlNamedDeclaration.GetUnqualifiedName",
+      "AvailabilityId": "metadata.named.getunqualifiedname"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SchemaMetadata.GetCatalog(Korda.Orm.SqlNamedDeclaration)",
+      "DeclaringType": "Korda.Orm.SchemaMetadata",
+      "MethodName": "GetCatalog",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlNamedDeclaration"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCatalog",
+      "OperationId": "metadata.qualified.getcatalog",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SchemaMetadata.GetCatalog",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SchemaMetadata.GetCatalog",
+      "AvailabilityId": "metadata.qualified.getcatalog"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SchemaMetadata.GetSchema(Korda.Orm.SqlNamedDeclaration)",
+      "DeclaringType": "Korda.Orm.SchemaMetadata",
+      "MethodName": "GetSchema",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlNamedDeclaration"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlSchema",
+      "OperationId": "metadata.qualified.getschema",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SchemaMetadata.GetSchema",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SchemaMetadata.GetSchema",
+      "AvailabilityId": "metadata.qualified.getschema"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlSchema.GetCatalog",
+      "DeclaringType": "Korda.Orm.SqlSchema",
+      "MethodName": "GetCatalog",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlCatalog",
+      "OperationId": "metadata.schema.getcatalog",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlSchema.GetCatalog",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlSchema.GetCatalog",
+      "AvailabilityId": "metadata.schema.getcatalog"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlSchema.GetDomain(Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.SqlSchema",
+      "MethodName": "GetDomain",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDomain",
+      "OperationId": "metadata.schema.getdomain",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlSchema.GetDomain",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlSchema.GetDomain",
+      "AvailabilityId": "metadata.schema.getdomain"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlSchema.GetDomain(System.String)",
+      "DeclaringType": "Korda.Orm.SqlSchema",
+      "MethodName": "GetDomain",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDomain",
+      "OperationId": "metadata.schema.getdomain",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlSchema.GetDomain",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlSchema.GetDomain",
+      "AvailabilityId": "metadata.schema.getdomain"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlSchema.WithContents(System.Collections.Generic.IEnumerable{Korda.Orm.SqlTableMetadata},System.Collections.Generic.IEnumerable{Korda.Orm.SqlDomain},System.Collections.Generic.IEnumerable{Korda.Orm.ISqlSequenceDeclaration},System.Collections.Generic.IEnumerable{Korda.Orm.SqlCompositeDeclaration})",
+      "DeclaringType": "Korda.Orm.SqlSchema",
+      "MethodName": "WithContents",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableMetadata>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlDomain>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.ISqlSequenceDeclaration>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlCompositeDeclaration>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlSchema",
+      "OperationId": "metadata.schema.replace-contents",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlSchema.WithContents",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlSchema.WithContents",
+      "AvailabilityId": "metadata.schema.replace-contents"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Comment(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Comment",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlComment",
+      "OperationId": "d08.entry.comment",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declaration.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Comment",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Comment",
+      "AvailabilityId": "d08.entry.comment"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlComment.get_Text",
+      "DeclaringType": "Korda.Orm.SqlComment",
+      "MethodName": "get_Text",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.String",
+      "OperationId": "model.d08.comment.text",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlComment.get_Text",
+      "ResultRuleId": "metadata.named-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlComment.get_Text",
+      "AvailabilityId": "model.d08.comment.text"
     }
   ]
 }

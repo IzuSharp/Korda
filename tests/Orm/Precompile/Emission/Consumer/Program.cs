@@ -1065,6 +1065,9 @@ internal static partial class Program
                 .Single(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
             var segment = Sql.Select(Sql.Literal(Sql.Name("a.b", "表", "tail").Qualifier()!.Last(), SqlTypes.Text))
                 .Single(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
+            var declared = Sql.Select(Sql.Literal(Sql.Catalog("a").WithSchemas(Sql.Schema("b")).GetSchema("b")!
+                .GetCatalog()!.GetName(), SqlTypes.Text)).Single(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
+            if (declared != "a") throw new Exception("The registered schema lost its enclosing catalog.");
             if (quoted != (int)SqlNameQuoting.Mixed || segment != "表") throw new Exception("SQL identifier metadata changed.");
             CheckConditionalFunctions(connection, services, limit);
             CheckQuantifiedPatterns(connection, services, limit);

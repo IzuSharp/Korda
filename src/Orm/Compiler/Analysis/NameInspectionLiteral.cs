@@ -7,7 +7,7 @@ namespace Korda.Orm.Compiler.Analysis;
 
 // Evaluate only built-in SQL name operations with structural operands. Application
 // enumerables, getters and conversions retain their ordinary execution path.
-internal static class NameInspectionLiteral
+internal static partial class NameInspectionLiteral
 {
     internal static StructuralMetadataLiteral? Read(IOperation operand, KnownMethodMatcher matcher, out string? diagnostic)
     {
@@ -15,11 +15,13 @@ internal static class NameInspectionLiteral
         if (operand is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
             Operand: IInvocationOperation quoted } && quoted.TargetMethod.Name == nameof(NameOperations.Quoted))
             operand = quoted;
-        if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.identifier-inspection" } read)
-            return null;
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
         try
         {
+            if (Declaration(operand, matcher, bindings) is string declaredText)
+                return new(declaredText, bindings.ToImmutable());
+            if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.identifier-inspection" } read)
+                return null;
             var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
             var name = Name(args[0].Value, matcher, bindings);
             if (name is null) { diagnostic = "ORMPC004"; return null; }
@@ -46,7 +48,7 @@ internal static class NameInspectionLiteral
     private static SqlName? Name(IOperation operand, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {
         if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.identifier" } operation)
-            return null;
+            return Declaration(operand, matcher, bindings) as SqlName;
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
         SqlName result;
         if (call.TargetMethod.ContainingType.Name == nameof(Sql))
@@ -54,13 +56,13 @@ internal static class NameInspectionLiteral
             if (call.TargetMethod.Parameters[0].Type.Name == nameof(SqlName))
             {
                 var first = Name(args[0].Value, matcher, bindings) ?? throw new UnprovenOperand();
-                var parts = Elements(args[1].Value, names: true).Select(x => Name(x, matcher, bindings) ?? throw new UnprovenOperand()).ToArray();
+                var parts = Elements(args[1].Value, "Korda.Orm.SqlName").Select(x => Name(x, matcher, bindings) ?? throw new UnprovenOperand()).ToArray();
                 result = Sql.Name(first, parts);
             }
             else
             {
                 string[] parts = call.TargetMethod.Parameters[0].Type.SpecialType == SpecialType.System_String
-                    ? [Text(args[0].Value)] : Elements(args[0].Value, names: false).Select(Text).ToArray();
+                    ? [Text(args[0].Value)] : Elements(args[0].Value, "string").Select(Text).ToArray();
                 result = call.TargetMethod.Name switch
                 {
                     nameof(Sql.Name) => Sql.Name(parts),
@@ -91,13 +93,13 @@ internal static class NameInspectionLiteral
 
     private static string Text(IOperation value) => value.ConstantValue is { HasValue: true, Value: string text } ? text : throw new UnprovenOperand();
 
-    private static ImmutableArray<IOperation> Elements(IOperation input, bool names)
+    private static ImmutableArray<IOperation> Elements(IOperation input, string elementType)
     {
         if (input is IConversionOperation { OperatorMethod: null, Operand.Type: IArrayTypeSymbol, Conversion.IsReference: true } toEnumerable &&
             toEnumerable.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
             input = toEnumerable.Operand;
         if (input.Type is not IArrayTypeSymbol { Rank: 1 } array ||
-            (names ? array.ElementType.ToDisplayString() != "Korda.Orm.SqlName" : array.ElementType.SpecialType != SpecialType.System_String))
+            array.ElementType.ToDisplayString() != elementType)
             throw new UnprovenOperand();
         return input switch
         {

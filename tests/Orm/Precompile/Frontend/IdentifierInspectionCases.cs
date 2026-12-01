@@ -38,6 +38,26 @@ internal static class IdentifierInspectionCases
         Add(Sql.Literal(Sql.QuotedName((IEnumerable<string>)new[] { "quoted.1" }).First(), SqlTypes.Text));
         Add(Sql.Literal((int)Sql.SystemName((IEnumerable<string>)new[] { "engine", "v1" }).Quoted()));
         Add(Sql.Literal((int)Sql.UnquotedName((IEnumerable<string>)new[] { "schema", "ok" }).Quoted()));
+        Add(Sql.Literal(Sql.CharacterSet("utf8").GetName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.CharacterSet(Sql.Name("db", "utf8")).GetQualifiedName().PartsCount()));
+        Add(Sql.Literal(Sql.Domain("amount").GetComment(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Domain(Sql.Name("catalog", "schema", "domain")).GetSchema()!.GetName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Domain(Sql.Name("catalog", "schema", "domain")).GetCatalog()!.GetName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Catalog("cat").WithSchemas(Sql.Schema("one"), Sql.Schema("two")).GetSchema("two")!.Name.First(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Catalog(Sql.Name("cat")).WithSchemas(Sql.Schema("s"), Sql.Schema(Sql.Name("other", "s")))
+            .GetSchema(Sql.Name("other", "s"))!.GetQualifiedName().First(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Catalog("cat").WithSchemas(Sql.Schema("s")).GetSchema(Sql.Name("other", "s"))!
+            .GetCatalog()!.GetName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Schema("schema").WithContents(domains: new[] { Sql.Domain("d"), Sql.Domain(Sql.Name("s", "e")) })
+            .GetDomain("e")!.GetQualifiedName().First(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Schema("schema").WithContents(domains: new[] { Sql.Domain("d"), Sql.Domain(Sql.Name("s", "d")) })
+            .GetDomain(Sql.Name("s", "d"))!.GetUnqualifiedName().Last(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Collation("en_US").GetName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Collation(Sql.Name("cat", "fr_CA")).GetName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Named(Sql.Name("名字"), Sql.Comment("it's SQL")).GetComment(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Named(Sql.Name("n"), Sql.Comment("λ")).Comment.Text, SqlTypes.Text));
+        Add(Sql.Literal(Sql.Named(Sql.Name("n"), Sql.Comment("x")).GetCommentPart().Text, SqlTypes.Text));
+        Add(Sql.Literal(Sql.Named(Sql.Name("x", "y"), Sql.Comment("")).Name.Qualified()));
         var methods = cases.Select((c,i) => $"object Q{i}(OrmSession s) => Sql.Select({c.Source}).First(s);");
         const string rejections = """
             object Dynamic(OrmSession s, string runtime) => Sql.Select(Sql.Literal(Sql.Name(runtime).Last(), SqlTypes.Text)).First(s);
@@ -45,6 +65,9 @@ internal static class IdentifierInspectionCases
             object ForgedCast(OrmSession s) => Sql.Select(Sql.Literal(Sql.Name((IEnumerable<string>)(object)new object[]{"x"}).First(), SqlTypes.Text)).First(s);
             object InvalidBare(OrmSession s) => Sql.Select(Sql.Literal(Sql.UnquotedName("a,b").Last(), SqlTypes.Text)).First(s);
             object MissingQualifier(OrmSession s) => Sql.Select(Sql.Literal(Sql.Name("a").Qualifier()!.Last(), SqlTypes.Text)).First(s);
+            object DynamicDomain(OrmSession s, SqlDomain domain) => Sql.Select(Sql.Literal(Sql.Schema("s")
+                .WithContents(domains: new[]{domain}).GetDomain("d")!.GetName(), SqlTypes.Text)).First(s);
+            object Missing(OrmSession s) => Sql.Select(Sql.Literal(Sql.Catalog("c").GetSchema("missing")!.GetName(), SqlTypes.Text)).First(s);
             """;
         var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; using System.Collections.Generic; class C {" +
             string.Join("\n", methods) + rejections + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -55,8 +78,8 @@ internal static class IdentifierInspectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 5 ||
-            !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004"]))
+        if (sites.Length != cases.Count + 7 ||
+            !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC004"]))
             throw new InvalidOperationException("Unexpected identifier diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         foreach (var (site, sample) in sites.Zip(cases))
         {
