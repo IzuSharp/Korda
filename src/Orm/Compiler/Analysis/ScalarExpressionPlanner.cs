@@ -132,12 +132,13 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         if (id == "pg-type.range-contains")
         {
             var descriptor = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
-            var declaration = PostgresDeclarationRecipe.FromReceiver(descriptor.Value, model.Compilation);
+            var declaration = PostgresDeclarationFactory.Resolve(descriptor.Value, matcher, model.Compilation, out var factory);
             if (declaration is null || ScalarValueType.Find(call.TargetMethod.TypeArguments[1]) is null)
                 return Reject(call, "ORMPC012", "The PostgreSQL range declaration and element must have closed recipes.");
             if (declaration.Member is not (nameof(AdvancedTypeCatalog.Int4Range) or nameof(AdvancedTypeCatalog.Int8Range)))
                 return Reject(call, "ORMPC008", SqlSemanticBuilder.TypeMismatch("RangeContains").Message);
-            return Composite(call, binding, null, 3, false, parentGroup, rangeDeclaration: declaration);
+            var planned = Composite(call, binding, null, 3, false, parentGroup, rangeDeclaration: declaration);
+            return planned is null ? null : planned with { ConstantBindings = factory };
         }
         if (id == "row.record" && call.TargetMethod.ContainingType is { Name: "SqlTableRow", Arity: 1 } &&
             call.TargetMethod.Name == nameof(SqlTableRow<int>.Record))
@@ -281,7 +282,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
         if (binding.ReceiverRole == ReceiverRole.Descriptor && !binding.ReceiverOperations.IsEmpty)
         {
-            var declaration = PostgresDeclarationRecipe.FromReceiver(call.Instance, model.Compilation);
+            var declaration = PostgresDeclarationFactory.Resolve(call.Instance, matcher, model.Compilation, out var factory);
             if (declaration is null || binding.EvaluationRecipeId != "postgres.declaration.capture" ||
                 call.Arguments is not [{ Parameter: { RefKind: RefKind.None } parameter } argument] ||
                 !SymbolEqualityComparer.Default.Equals(parameter.Type, carrier) ||
@@ -297,7 +298,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             var valueInput = Input(argument, operation, 0, EvaluationInputKind.RawValue, [receiverStep], null);
             inputs.Add(valueInput with { InputIndex = 1 });
             int captured = FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup, scalarType: declaration.ValueType.Descriptor).Single().CaptureOrdinal;
-            return new ScalarExpressionPlan(binding, call, null, captured, [], []) { Declaration = declaration };
+            return new ScalarExpressionPlan(binding, call, null, captured, [], []) { Declaration = declaration, ConstantBindings = factory };
         }
         if (id == "atom.a02.value" && call.TargetMethod.Parameters.Length == 1 && DocumentScalar.Find(carrier) is { } documentType)
             return Leaf(call, binding, parentGroup, documentType);

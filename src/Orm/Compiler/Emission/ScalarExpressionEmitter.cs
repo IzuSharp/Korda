@@ -220,12 +220,15 @@ internal sealed partial class ScalarExpressionEmitter
         var parameters = new List<string>();
         if (declaration is not null)
         {
-            if (call.Instance is not Microsoft.CodeAnalysis.Operations.IPropertyReferenceOperation member ||
-                member.Property.Name != declaration.Member || member.Property.ContainingType.ToDisplayString() != "Korda.Orm.AdvancedTypeCatalog" ||
-                member.Property.ContainingAssembly.Name != "Korda.Orm.AdvancedTypes" ||
+            bool known = call.Instance is IPropertyReferenceOperation member &&
+                member.Property.Name == declaration.Member && member.Property.ContainingType.ToDisplayString() == "Korda.Orm.AdvancedTypeCatalog" &&
+                member.Property.ContainingAssembly.Name == "Korda.Orm.AdvancedTypes";
+            bool constructed = call.Instance is IInvocationOperation factory && node.ConstantBindings.Any(binding =>
+                binding.OperationId == "pg-type.declaration" && binding.DocumentationId == factory.TargetMethod.OriginalDefinition.GetDocumentationCommentId());
+            if ((!known && !constructed) || call.Instance is not { } supplied ||
                 !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span && g.Inputs is
                     [{ ParameterOrdinal: -1, Kind: EvaluationInputKind.Barrier } barrier, { Kind: EvaluationInputKind.RawValue }] &&
-                    barrier.SourceSpan == member.Syntax.Span))
+                    barrier.SourceSpan == supplied.Syntax.Span))
                 throw RewriteVerifier.Invalid("The PostgreSQL value requires its original receiver at the capture boundary.");
             parameters.Add(Orm + "PostgresTypeDeclaration<" + declaration.ValueType.Keyword + "> declaration");
         }
@@ -613,6 +616,15 @@ internal sealed partial class ScalarExpressionEmitter
                 documentType.OperationId != "metadata.a01.type.closed" || documentType.ReplayRecipeId is null)
                 throw RewriteVerifier.Invalid("The document operand lost its closed descriptor.");
             recipes.Add(documentType.ReplayRecipeId);
+        }
+        else if ((node.Declaration ?? node.RangePredicate) is { } closed && !node.ConstantBindings.IsEmpty)
+        {
+            var supplied = node.Declaration is null ? call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value : call.Instance;
+            var matcher = new KnownMethodMatcher(node.ConstantBindings.Distinct(), MethodBindingCatalog.Core.Matches);
+            if (call.SemanticModel is not { } model ||
+                PostgresDeclarationFactory.Resolve(supplied, matcher, model.Compilation, out var proof) != closed ||
+                !proof.SequenceEqual(node.ConstantBindings)) throw RewriteVerifier.Invalid("The PostgreSQL declaration factory changed.");
+            recipes.AddRange(proof.Select(binding => binding.ReplayRecipeId!));
         }
         else if (!node.ConstantBindings.IsEmpty)
         {

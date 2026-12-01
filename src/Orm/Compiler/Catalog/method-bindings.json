@@ -520182,6 +520182,147 @@
       "EvaluationRecipeId": "parameter.reference",
       "ReplayRecipeId": "Korda.Orm.NumericFields.Subtract",
       "AvailabilityId": "arithmetic.subtract"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.PostgresRange``2(Korda.Orm.SqlName,Korda.Orm.SqlType{``1},System.String,System.Func{``0,``0},Korda.Orm.SqlNullability)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "PostgresRange",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlType`1<!!1>",
+        "System.String",
+        "System.Func`2<!!0,!!0>",
+        "Korda.Orm.SqlNullability"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>",
+      "OperationId": "pg-type.declaration",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "metadata.declaration"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": "metadata.declaration"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.PostgresRange",
+      "ResultRuleId": "postgres.closed-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.PostgresRange",
+      "AvailabilityId": "pg-type.declaration"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.PostgresType``1(Korda.Orm.PostgresTypeFamily,Korda.Orm.SqlName,System.String,System.Func{``0,``0},Korda.Orm.SqlNullability,Korda.Orm.TypeFacets)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "PostgresType",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.PostgresTypeFamily",
+        "Korda.Orm.SqlName",
+        "System.String",
+        "System.Func`2<!!0,!!0>",
+        "Korda.Orm.SqlNullability",
+        "Korda.Orm.TypeFacets"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.PostgresTypeDeclaration`1<!!0>",
+      "OperationId": "pg-type.declaration",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "metadata.declaration"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "metadata.declaration"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": "metadata.declaration"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": "metadata.declaration"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.PostgresType",
+      "ResultRuleId": "postgres.closed-declaration",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.PostgresType",
+      "AvailabilityId": "pg-type.declaration"
     }
   ]
 }

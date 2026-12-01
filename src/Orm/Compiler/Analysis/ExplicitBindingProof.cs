@@ -70,15 +70,17 @@ internal static partial class ExplicitBindingProof
             PostgresDeclarationRecipe? declaration = null;
             foreach (var operand in operands)
             {
+                ImmutableArray<MethodBinding> factoryBindings = [];
                 bool ordinary = Match(operand, "atom.a02.value", out var value) && value!.EvaluationRecipeId == "parameter.reference";
                 if (!ordinary && (operands.Length != 1 || value?.EvaluationRecipeId != "postgres.declaration.reference" ||
-                    (declaration = PostgresDeclarationRecipe.FromReceiver(operand.Instance, model.Compilation)) is null ||
+                    (declaration = PostgresDeclarationFactory.Resolve(operand.Instance, matcher, model.Compilation, out factoryBindings)) is null ||
                     operand.Type is not INamedTypeSymbol { TypeArguments: [var declaredRow] } ||
                     !SymbolEqualityComparer.Default.Equals(endpoint.RowType, declaredRow) || !value.ReceiverOperations.Contains(new(declaration.Member, declaration.OperationId, declaration.AvailabilityId)))) return null;
                 if (declaration is not null) valueType = declaration.ValueType;
                 if (operand.Arguments is not [{ Value: ILocalReferenceOperation local }] || !Positional(operand) ||
                     handles.Count > 0 && !SymbolEqualityComparer.Default.Equals(handles[0].Local, local.Local)) return null;
                 handles.Add(local);
+                recipes.AddRange(factoryBindings.Select(method => method.ReplayRecipeId!));
                 recipes.Add(value!.ReplayRecipeId!);
             }
             if (operands.Length == 2) recipes.Add(xor!.ReplayRecipeId!);
@@ -91,7 +93,7 @@ internal static partial class ExplicitBindingProof
                         type is IPropertyReferenceOperation { Property.Name: "Type" } property &&
                         SymbolEqualityComparer.Default.Equals(property.Property.ContainingType.OriginalDefinition,
                             model.Compilation.GetTypeByMetadataName("Korda.Orm.PostgresTypeDeclaration`1")) &&
-                        PostgresDeclarationRecipe.FromReceiver(property.Instance, model.Compilation) == declaration) ||
+                        PostgresDeclarationFactory.Resolve(property.Instance, matcher, model.Compilation, out _) == declaration) ||
                 variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
                 handle.Local.RefKind != RefKind.None || HasWrite(block, handle.Local, model, token)) return null;
             recipes.Add(selectMethod!.ReplayRecipeId!);
