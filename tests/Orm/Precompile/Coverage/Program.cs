@@ -33,6 +33,10 @@ var source = $$"""
         int BoundFirstOrDefault(OrmSession session, BoundCommand<int> command) => command.FirstOrDefault(session);
         int BoundSingle(OrmSession session, BoundCommand<int> command) => command.Single(session);
         int BoundSingleOrDefault(OrmSession session, BoundCommand<int> command) => command.SingleOrDefault(session);
+        System.Collections.Generic.List<int> ReadList(OrmSession s, Query<int> q) => q.ToList(s);
+        System.Threading.Tasks.Task<System.Collections.Generic.List<int>> ReadListAsync(OrmSession s, Query<int> q) => q.ToListAsync(s, default);
+        System.Collections.Generic.List<int> BoundList(OrmSession s, BoundCommand<int> command) => command.ToList(s);
+        System.Threading.Tasks.Task<System.Collections.Generic.List<int>> BoundListAsync(OrmSession s, BoundCommand<int> command) => command.ToListAsync(s);
         int Mapped(OrmSession session, BoundCommand<int> command, CompiledMapping<int> mapping) => command.Single(session, mapping);
         int Foreign() => One();
         int One() => 2;
@@ -91,6 +95,7 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
     {
         "BoundFirstOrDefault" or "ReadFirstOrDefault" => "execution.first-or-default", "BoundSingle" or "ReadSingle" => "execution.single",
         "BoundSingleOrDefault" or "ReadSingleOrDefault" => "execution.single-or-default",
+        "ReadList" or "BoundList" => "execution.to-list", "ReadListAsync" or "BoundListAsync" => "execution.to-list-async",
         "FirstAsync" => "execution.first-async", "FirstOrDefaultAsync" => "execution.first-or-default-async",
         "BoundAsync" or "SingleAsync" => "execution.single-async", "SingleOrDefaultAsync" => "execution.single-or-default-async", _ => null
     };

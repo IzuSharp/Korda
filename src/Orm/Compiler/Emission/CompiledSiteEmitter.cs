@@ -210,6 +210,7 @@ internal static class CompiledSiteEmitter
         var dispatch = new StringBuilder();
         bool nullableResult = (resultType == "string" || plan.DtoProjection?.ReferenceResult == true) && terminal.Contains("OrDefault", StringComparison.Ordinal);
         string returnRow = nullableResult ? resultType + "?" : resultType;
+        if (terminal is "ToList" or "ToListAsync") returnRow = $"global::System.Collections.Generic.List<{returnRow}>";
         string returnType = isAsync ? $"global::System.Threading.Tasks.Task<{returnRow}>" : returnRow;
         string tokenParameter = isAsync ? ", global::System.Threading.CancellationToken cancellationToken = default" : "";
         string tokenArgument = isAsync ? ", cancellationToken" : "";

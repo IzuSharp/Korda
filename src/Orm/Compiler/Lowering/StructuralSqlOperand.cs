@@ -224,6 +224,8 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             var items = values.Cast<T>().ToArray();
             return enumerable ? Array.AsReadOnly(items) : items;
         }
+        if (element.ContainingAssembly.Name == "Korda.Orm.Contracts" && element.Name is "RowExpression" or "RowExpressionN")
+            return Materialize<RowExpressionN>();
         return element.ToDisplayString() switch
         {
             "string" => Materialize<string>(),
@@ -232,6 +234,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             "Korda.Orm.SqlName" => Materialize<SqlName>(),
             "Korda.Orm.SqlStatement" => Materialize<SqlStatement>(),
             "Korda.Orm.Table" => Materialize<Table>(),
+            "Korda.Orm.TableFunction" => Materialize<TableFunction>(),
             "Korda.Orm.TableLike" => Materialize<TableLike>(),
             "Korda.Orm.IField" => Materialize<IField>(),
             "Korda.Orm.SortField" => Materialize<SortField>(),

@@ -60,6 +60,18 @@ internal sealed partial class StructuralSqlOperand
         else if (binding.OperationId == "declared.fragment" && id == "Korda.Orm.Sql.Fragment" &&
             ReadArguments() is [SqlProfile profile, string text, SqlTemplatePart[] children])
             result = Sql.Fragment(profile, text, children);
+        else if (binding.OperationId == "row.constructor" && id == "Korda.Orm.Sql.Row" && id == binding.SemanticRecipeId)
+        {
+            var args = ReadArguments();
+            // VALUES consumes the row's SQL descriptors and fields independently of its CLR wrapper.
+            result = args switch
+            {
+                [IField[] fields] => Sql.Row(fields),
+                [System.Collections.ObjectModel.ReadOnlyCollection<IField> fields] => Sql.Row(fields),
+                _ when args.All(value => value is IField) => Sql.Row(args.Cast<IField>().ToArray()),
+                _ => throw new Unproved(call, "ORMPC004", "A table row requires explicit, ordered SQL fields.")
+            };
+        }
         else if (binding.ResultRuleId == "relation.closed-source" && id == binding.SemanticRecipeId &&
             id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
         {
@@ -68,6 +80,10 @@ internal sealed partial class StructuralSqlOperand
             result = method.ContainingType.Name switch
             {
                 nameof(SelectRelations) => StructuralTableOperations.SelectRelationsCall(method.Name, args),
+                nameof(Table) when receiver is Table physical && method.Name == nameof(Table.As) && args is [string alias] =>
+                    physical.As(alias),
+                nameof(TableFunction) when receiver is TableFunction function => StructuralTableOperations.Function(function, method.Name, args),
+                nameof(TableFunctionOperands) or nameof(TableModifierOperands) => StructuralTableOperations.FunctionOperand(method.Name, args),
                 nameof(TableAliases) => StructuralTableOperations.TableAliasesCall(method.Name, args),
                 nameof(TableSampling) => StructuralTableOperations.TableSamplingCall(method.Name, args),
                 nameof(Sql) => StructuralTableOperations.SqlCall(method.Name, args),
@@ -129,6 +145,12 @@ internal sealed partial class StructuralSqlOperand
         recipes.Add(id!);
         return true;
 
-        object?[] ReadArguments() => [.. call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => Read(a.Value, a.Parameter!.Type))];
+        object?[] ReadArguments()
+        {
+            var values = new object?[method.Parameters.Length];
+            foreach (var argument in call.Arguments)
+                values[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
+            return values;
+        }
     }
 }
