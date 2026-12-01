@@ -14,13 +14,22 @@ internal sealed partial class StructuralSqlOperand
             IPropertyReferenceOperation property => property.Property.GetMethod,
             _ => null
         };
-        if (method is null || matcher.Match(method).Binding is not { ResultRuleId: "composite.closed" } binding) return false;
+        if (method is null) return false;
+        var binding = matcher.Match(method).Binding;
+        if (binding?.ResultRuleId is not ("composite.closed" or "composite.closed-path")) return false;
         if (input is IInvocationOperation invocation) value = ReadCompositeCall(invocation);
         else if (input is IPropertyReferenceOperation { Instance: { } instance })
         {
             var owner = Read(instance, instance.Type!);
             value = (owner, method.Name) switch
             {
+                (StructuralComposite.Path path, "get_Field") => path.Field,
+                (SqlCompositeQualifier qualifier, "get_Table") => qualifier.Table,
+                (SqlCompositeQualifier qualifier, "get_Path") => qualifier.Path,
+                (_, "get_Declaration") => StructuralComposite.Path.Unwrap(owner, input).Declaration,
+                (_, "get_TableField") => StructuralComposite.Path.Unwrap(owner, input).TableField,
+                (_, "get_ParentField") => StructuralComposite.Path.Unwrap(owner, input).ParentField,
+                (_, "get_Qualifier") => StructuralComposite.Path.Unwrap(owner, input).Qualifier,
                 (StructuralComposite.Constructor built, "get_Arguments") => built.Arguments,
                 (StructuralComposite.Constructor built, "get_Field") => built.Field,
                 (_, "get_Package") => StructuralComposite.GetDeclaration(owner, input).Package,
@@ -29,6 +38,8 @@ internal sealed partial class StructuralSqlOperand
                 (_, "get_IsSqlUsable") => StructuralComposite.GetDeclaration(owner, input).IsSqlUsable,
                 _ => throw StructuralComposite.Unknown(input)
             };
+            if (!binding.ReceiverOperations.IsEmpty && method.Name == "get_Qualifier" && value is SqlCompositeQualifier qualifierValue)
+                RecordReceiverOperation(binding, input, qualifierValue.Path is null ? "table-field" : "path-field");
         }
         else return false;
         IncludesStructuralQuery = true;
@@ -55,14 +66,18 @@ internal sealed partial class StructuralSqlOperand
                 continue;
             }
             if (method.Name == nameof(Sql.CompositeAttribute) && parameter.Ordinal == 1 &&
-                argument.Value is IPropertyReferenceOperation { Instance: { } declaration, Property.GetMethod: { } get } &&
-                get.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.SqlComposite`1.get_Type" &&
-                get.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlComposite<>).Assembly.FullName)
-                args[parameter.Ordinal] = Read(declaration, declaration.Type!);
+                TryReadCompositeColumnType(argument.Value, out var nested))
+                args[parameter.Ordinal] = nested;
             else args[parameter.Ordinal] = Read(argument.Value, parameter.Type);
         }
         return (method.Name, instance, args) switch
         {
+            (nameof(Sql.CompositePath), null, [StructuralComposite declaration, TableLike table, var column]) =>
+                declaration.BindPath(table, column, call),
+            (nameof(SqlCompositePath<int>.AsQualifier), StructuralComposite.Path path, [var declaration]) =>
+                path.AsQualifier(StructuralComposite.GetDeclaration(declaration, call), call),
+            (nameof(SqlCompositePath<int>.Member), StructuralComposite.Path path, [var declaration, SqlCompositeAttribute attribute]) =>
+                path.Member(StructuralComposite.GetDeclaration(declaration, call), attribute, call),
             (nameof(Sql.CompositeHierarchy), null, [SqlCompositeHierarchy hierarchy]) => hierarchy,
             (nameof(SqlCompositeHierarchy.ParentOf), SqlCompositeHierarchy hierarchy, [var type]) =>
                 hierarchy.ParentOf(StructuralComposite.GetDeclaration(type, call)),
@@ -84,6 +99,16 @@ internal sealed partial class StructuralSqlOperand
                 composite.Member(field, attribute, call),
             _ => throw StructuralComposite.Unknown(call)
         };
+    }
+
+    private bool TryReadCompositeColumnType(IOperation input, out StructuralComposite? type)
+    {
+        type = null;
+        if (input is not IPropertyReferenceOperation { Instance: { } source, Property.GetMethod: { } getter } ||
+            getter.OriginalDefinition.GetDocumentationCommentId() != "M:Korda.Orm.SqlComposite`1.get_Type" ||
+            getter.ContainingAssembly.Identity.GetDisplayName() != typeof(SqlComposite<>).Assembly.FullName) return false;
+        type = Read(source, source.Type!) as StructuralComposite ?? throw StructuralComposite.Unknown(source);
+        return true;
     }
 
     private SqlCompositeHierarchy ReadCompositeHierarchy(IOperation input)

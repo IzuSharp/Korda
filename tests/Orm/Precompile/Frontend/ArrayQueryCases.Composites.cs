@@ -14,6 +14,8 @@ internal static partial class ArrayQueryCases
     {
         VerifyCases(basis, profiles, DecfloatQueries(), ["value.closed-decfloat"], "ClosedDecfloat");
         VerifyCases(basis, profiles, CompositeCases(), ["composite.closed"], "ClosedComposite");
+        VerifyCases(basis, profiles, CompositePathCases(), ["composite.closed-path"], "QualifiedComposite",
+            declarations: """var entity = Table.Define(Sql.Name("entity"));""");
         const string source = """
             using Korda.Orm; using Korda.Orm.Execution;
             class CompositeChecks
@@ -50,6 +52,26 @@ internal static partial class ArrayQueryCases
             .Replace(nameof(PairType), "Sql.Composite<int>(Sql.Name(\"pg_temp\", \"orm_pair\"), static x => x, KeyMember)", StringComparison.Ordinal)
             .Replace(nameof(RootType), "Sql.Composite<int>(Sql.Name(\"pg_temp\", \"orm_root\"), static x => x, true, KeyMember)", StringComparison.Ordinal)
             .Replace(nameof(KeyMember), "Sql.CompositeAttribute(\"key\", SqlTypes.Int32)", StringComparison.Ordinal));
+
+    private static IEnumerable<ArrayCase> CompositePathCases()
+    {
+        var entity = Table.Define(Sql.Name("entity"));
+        var root = Sql.CompositePath(PairType, entity, entity.Column("record", PairType.Type));
+        var member = root.Member(PairType, KeyMember);
+        ArrayCase PathCase<T>(Func<Query<T>> query, [CallerArgumentExpression(nameof(query))] string source = "") =>
+            CompositeCase(query, source.Replace("member.", "root.Member(PairType, KeyMember).", StringComparison.Ordinal)
+                .Replace("root.", "Sql.CompositePath(PairType, entity, entity.Column(\"record\", PairType.Type)).", StringComparison.Ordinal));
+        return
+        [
+            PathCase(() => Sql.Select(member.Field).From(entity)),
+            PathCase(() => Sql.Select(Sql.Literal(root.ParentField is null))),
+            PathCase(() => Sql.Select(Sql.Literal(member.ParentField!.Declaration.IsSqlUsable))),
+            PathCase(() => Sql.Select(Sql.Literal(member.TableField is null))),
+            PathCase(() => Sql.Select(Sql.Literal(root.Qualifier.Path is null))),
+            PathCase(() => Sql.Select(Sql.Literal(member.Qualifier.Path is null))),
+            PathCase(() => Sql.Select(Sql.Literal(root.AsQualifier(PairType).Table is null)))
+        ];
+    }
 
     private static IEnumerable<ArrayCase> CompositeCases() =>
     [

@@ -3,10 +3,12 @@ using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Compiler.Lowering;
 
-internal abstract class StructuralComposite
+internal abstract partial class StructuralComposite
 {
     internal abstract SqlCompositeDeclaration Declaration { get; }
     internal abstract SqlCompositeAttribute Attribute(string name, string? conversion);
+    internal abstract IField Column(Table table, string name);
+    internal abstract Path BindPath(TableLike table, object? column, IOperation at);
     internal abstract IField Construct(IField[] fields);
     internal abstract Constructor Inspect(IField[] fields);
     internal abstract IField Member(object? source, SqlCompositeAttribute attribute, IOperation at);
@@ -53,6 +55,9 @@ internal abstract class StructuralComposite
     {
         internal override SqlCompositeDeclaration Declaration => type;
         internal override SqlCompositeAttribute Attribute(string name, string? conversion) => Sql.CompositeAttribute(name, type.Type, conversion);
+        internal override IField Column(Table table, string name) => table.Column(name, type.Type);
+        internal override Path BindPath(TableLike table, object? column, IOperation at) =>
+            column is Field<T> field ? new PathOf<T>(Sql.CompositePath(type, table, field)) : throw Unknown(at);
         internal override IField Construct(IField[] fields) => type.Construct(fields);
         internal override Constructor Inspect(IField[] fields)
         {

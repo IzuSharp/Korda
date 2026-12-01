@@ -53,6 +53,9 @@ internal sealed partial class StructuralSqlOperand
             call.Instance is { } receiver && Read(receiver, receiver.Type!) is Table table)
         {
             var arguments = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+            if (arguments[0].Value.ConstantValue is { HasValue: true, Value: string memberName } &&
+                TryReadCompositeColumnType(arguments[1].Value, out var composite))
+                return composite!.Column(table, memberName);
             if (arguments[0].Value.ConstantValue is not { HasValue: true, Value: string column } ||
                 Read(arguments[1].Value, arguments[1].Parameter!.Type) is not SqlTypeDescriptor descriptor)
                 throw new Unproved(call, "ORMPC004", "A DDL column requires a closed name and type.");

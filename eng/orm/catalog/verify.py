@@ -157,6 +157,13 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                 any((row["OperationId"], row["AvailabilityId"]) not in cells for cells in profile_cells.values())):
             raise ValueError(f"ORMPC026 unavailable SQL/XML or aggregate binding for {row['DocumentationId']}")
         shared = (row["DeclaringType"], row["MethodName"])
+        if shared == ("Korda.Orm.SqlCompositePath", "get_Qualifier"):
+            routes = [("path-field", "model.n04.udtpathfield.read-getqualifier"),
+                      ("table-field", "model.n04.udtpathtablefield.read-getqualifier")]
+            expected = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
+            if (row.get("ReceiverOperations") != expected or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ResultRuleId"] != "composite.closed-path"):
+                raise ValueError("ORMPC026 invalid composite qualifier routing")
         if shared in {("Korda.Orm.SqlData", "get_Data"), ("Korda.Orm.AggregateModifierOperations", "OrderBy")}:
             data = shared[1] == "get_Data"
             routes = ([("serialized", "value.serialized-data"), ("xml", "document.xml-lexical")] if data else [

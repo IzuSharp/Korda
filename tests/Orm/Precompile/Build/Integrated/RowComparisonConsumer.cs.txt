@@ -413,6 +413,33 @@ internal static class RowComparisonConsumer
             }
             catch (KordaOrmException error) when (!postgresComposite && error.Code == "KORM-DIALECT-001" && error.Operation == "composite.member") { }
 #endif
+            bool root = original ? OriginalRows.RootQualifier(session) : CompiledRows.RootQualifier(session);
+            bool memberIsRoot = original ? OriginalRows.MemberQualifier(session) : CompiledRows.MemberQualifier(session);
+            if (!root || memberIsRoot) throw new Exception("Root and member composite qualifiers were interchanged.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            if (db.GetType().Namespace == "MySqlConnector")
+            {
+                double zero = original ? OriginalRows.DecfloatNegativeZero(session) : CompiledRows.DecfloatNegativeZero(session);
+                long expectedZeroBits = db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? 0L : long.MinValue;
+                double large = original ? OriginalRows.DecfloatLargeExponent(session) : CompiledRows.DecfloatLargeExponent(session);
+                if (BitConverter.DoubleToInt64Bits(zero) != expectedZeroBits || BitConverter.DoubleToInt64Bits(large) != 4906019910204099648L)
+                    throw new Exception("The database DOUBLE literal changed its exponent or reported zero sign.");
+            }
+            if (postgresComposite && original)
+            {
+                using var createColumn = db.CreateCommand();
+                createColumn.CommandText = "CREATE TEMPORARY TABLE orm_composite_row (record pg_temp.orm_pair)";
+                createColumn.ExecuteNonQuery();
+                createColumn.CommandText = "INSERT INTO orm_composite_row VALUES (ROW(53)::pg_temp.orm_pair)";
+                createColumn.ExecuteNonQuery();
+            }
+            try
+            {
+                int member = original ? OriginalRows.PhysicalCompositePath(session) : CompiledRows.PhysicalCompositePath(session);
+                if (!postgresComposite || member != 53) throw new Exception("The physical composite path read a different member.");
+            }
+            catch (KordaOrmException error) when (!postgresComposite && error.Code == "KORM-DIALECT-001" && error.Operation == "composite.member") { }
+#endif
             int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
             int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
             if (arrayAppendOperand != 17 || arrayElements != 2) throw new Exception("Array inspection changed the typed value or field count.");

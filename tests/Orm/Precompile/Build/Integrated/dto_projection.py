@@ -37,6 +37,11 @@ def verify_published(app, env):
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
     decimal_float = [site for site in sites if "value.decfloat" in site["bindingIds"]]
     assert len(decimal_float) == 4 and all(len(site["templates"]) == 1 for site in decimal_float)
+    qualifier_ids = {"model.n04.udtpathfield.read-getqualifier", "model.n04.udtpathtablefield.read-getqualifier"}
+    qualifiers = [site for site in sites if qualifier_ids.intersection(site["bindingIds"])]
+    assert len(qualifiers) == 2 and all(len(site["templates"]) == 1 for site in qualifiers)
+    assert {op for site in qualifiers for op in site["bindingIds"] if op in qualifier_ids} == qualifier_ids
+    sites = [site for site in sites if site not in qualifiers]
     composites = [site for site in sites if "model.n04.composite.declare" in site["bindingIds"]]
     assert len(composites) == 2 and all(len(site["templates"]) == 1 for site in composites)
     assert sum("composite.hierarchy" in site["bindingIds"] for site in composites) == 1
