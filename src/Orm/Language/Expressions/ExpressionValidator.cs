@@ -73,9 +73,14 @@ internal static partial class SqlSemanticBuilder
     {
         if (source.Nullability != SqlNullability.NonNull && target.Nullability == SqlNullability.NonNull)
             throw TypeMismatch("Cast.Nullability");
-        if (source.Id != target.Id && (!Numeric(source.Id.Value) || !Numeric(target.Id.Value) ||
-            source.Facets.Domain is not null || target.Facets.Domain is not null))
-            throw UnsupportedType("Cast.Type");
+        if (source.Id != target.Id)
+        {
+            bool numericCast = NumericCastOperand(source.Id.Value) && NumericCastOperand(target.Id.Value);
+            bool numericToText = (target == SqlTypes.Text.Descriptor || target == SqlTypes.NullableText.Descriptor)
+                && IsNumericType(source.Id.Value) && source.Facets.ElementType is null;
+            if ((!numericCast && !numericToText) || source.Facets.Domain is not null || target.Facets.Domain is not null)
+                throw UnsupportedType("Cast.Type");
+        }
         if (target.Id.Value == "decimal" && target.Facets.Precision is null)
             throw UnsupportedType("Cast.Precision");
         return Cast(value, target, CheckedIntegerConversion(target));
@@ -88,7 +93,10 @@ internal static partial class SqlSemanticBuilder
         _ => null
     };
 
-    private static bool Numeric(string id) => id is "int16" or "int32" or "int64" or "uint64" or
+    internal static bool IsNumericType(string id) =>
+        NumericCastOperand(id) || id is "int8" or "uint8" or "uint16" or "uint32" or "decimal-integer";
+
+    private static bool NumericCastOperand(string id) => id is "int16" or "int32" or "int64" or "uint64" or
         "decimal" or "float32" or "float64";
 
     internal static void RequireFlat(ResultShape shape, int degree)

@@ -42742,7 +42742,9 @@
       "LoweringRuleId": "scalar.bitAnd.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42757,7 +42759,9 @@
       "LoweringRuleId": "scalar.bitCount.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42772,7 +42776,9 @@
       "LoweringRuleId": "scalar.bitGet.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42802,7 +42808,9 @@
       "LoweringRuleId": "scalar.bitNand.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42817,7 +42825,9 @@
       "LoweringRuleId": "scalar.bitNor.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42832,7 +42842,9 @@
       "LoweringRuleId": "scalar.bitNot.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42847,7 +42859,9 @@
       "LoweringRuleId": "scalar.bitOr.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42862,7 +42876,9 @@
       "LoweringRuleId": "scalar.bitSet.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42877,7 +42893,9 @@
       "LoweringRuleId": "scalar.bitXNor.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42892,7 +42910,9 @@
       "LoweringRuleId": "scalar.bitXor.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -44289,7 +44309,9 @@
       "LoweringRuleId": "scalar.shl.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -44304,7 +44326,9 @@
       "LoweringRuleId": "scalar.shr.mysql",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {

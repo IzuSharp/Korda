@@ -1,4 +1,5 @@
 using System.Data.Common;
+using System.Numerics;
 using Korda.Orm.Execution;
 using Microsoft.Data.Sqlite;
 
@@ -41,6 +42,8 @@ internal sealed class SqliteCodec<T>(string id, SqliteType storage, Func<DbDataR
     {
         if (occurrence.Type != type.Descriptor) throw Diagnostics.Conflict();
         ParameterCapture.ValidateValue(type.Descriptor, value);
+        if (value is BigInteger integer && (integer < long.MinValue || integer > long.MaxValue))
+            throw new KordaOrmException("KORM-BIND-005", "Bind", "SQLite INTEGER requires a signed 64-bit value.");
         if (value is JsonText json)
         {
             // A default JsonText has no validated document. Check before session admission.

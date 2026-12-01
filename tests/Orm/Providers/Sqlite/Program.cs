@@ -36,7 +36,9 @@ internal static partial class Program
             Check(await query.SingleAsync(session) == 13L);
             var services = new SqliteServices(SqliteProfile.Create(),SqliteServices.DefaultCodecs);
             Storage(connection,services);
+            await CurrentInstant(session, connection, services);
             await Intervals(session, connection, services);
+            await IntegerValues(session, connection, services);
             DdlScannerCases();
             await Catalog(connection);
             NestedPayload(connection, services);

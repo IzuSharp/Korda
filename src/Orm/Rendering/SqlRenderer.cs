@@ -85,10 +85,10 @@ public static class SqlRenderer
             part is DeclaredSqlCommand);
     }
 
-    private sealed record Plan(TemplateId Id, string Sql, ImmutableArray<ParameterOccurrence> Parameters,
+    internal sealed record Plan(TemplateId Id, string Sql, ImmutableArray<ParameterOccurrence> Parameters,
         ImmutableArray<ListParameterShape> Lists, ResultShape? Result, StatementSessionRequirement Requirement, ImmutableArray<string> AppliedRules);
 
-    private static Plan Compile(IStatementPart part, SqlProfile profile, RenderShape? shape)
+    internal static Plan Compile(IStatementPart part, SqlProfile profile, RenderShape? shape)
     {
         ArgumentNullException.ThrowIfNull(part);
         ArgumentNullException.ThrowIfNull(profile);
@@ -117,7 +117,7 @@ public static class SqlRenderer
         var sql = context.Sql;
         var parameters = context.Parameters;
         SqlTemplates.ValidateCommand(sql, active, parameters);
-        var result = SemanticValidation.Result(lowered, part.DeclaredResult);
+        var result = SemanticValidation.Result(lowered, part.DeclaredResult, active);
         var requirement = StatementSessionPolicy.Classify(root, active);
         var id = TemplateFingerprint.Fluent(root, lowered, active, snapshot, new TemplateLayout(parameters, lists, active, appliedRules),
             result, part is SqlStatement ? requirement : null);

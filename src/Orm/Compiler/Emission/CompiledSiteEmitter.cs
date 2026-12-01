@@ -63,11 +63,11 @@ internal static class CompiledSiteEmitter
         bool wholeQuery = command is not null || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.Binding.OperationId == "select.where";
         if (command is not null)
         {
-            if (command.Clause.Syntax != query || plan.Captures.Length != (command.Comparison is null ? 0 : 1) || plan.ResultShape is not null) return false;
+            if (command.Clause.Syntax != query || plan.Captures.Length != (command.Comparison is null && command.Assignment is null ? 0 : 1) || plan.ResultShape is not null) return false;
         }
         else if (plan.SchemaReturning is { } returning)
         {
-            if (returning.Call.Syntax != query || returning.Selected is null || !plan.Captures.IsEmpty || plan.ResultShape is null) return false;
+            if (returning.Call.Syntax != query || returning.Selected is null || plan.Captures.Length != (returning.Command.Assignment is null ? 0 : 1) || plan.ResultShape is null) return false;
         }
         else if (plan.SchemaProjection is { } schema)
         {
