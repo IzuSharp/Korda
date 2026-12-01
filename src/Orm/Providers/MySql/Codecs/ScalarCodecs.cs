@@ -62,7 +62,8 @@ internal static class ScalarCodecs
         bool SignedCast(MySqlDbColumn c) => c.ProviderType == MySqlDbType.Int64 ||
             family == DatabaseFamily.MariaDb && c.ProviderType == MySqlDbType.Int32;
         Add("int16", MySqlDbType.Int64, (r,i) => checked((short)r.GetInt64(i)), accepts: SignedCast, readOnly: "cast.int16.checked");
-        Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)), accepts: SignedCast, readOnly: "cast.int32.checked");
+        Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)),
+            accepts: c => c.ProviderType is MySqlDbType.Int32 or MySqlDbType.Int64, readOnly: "cast.int32.checked");
 
         Add("uuid", MySqlDbType.VarChar, (r,i) => Guid.ParseExact(r.GetString(i), "D"),
             accepts: column => column.ProviderType is MySqlDbType.VarChar or MySqlDbType.VarString && column.ColumnSize == 36,
