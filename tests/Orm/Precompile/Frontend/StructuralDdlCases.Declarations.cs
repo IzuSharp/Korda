@@ -57,6 +57,14 @@ internal static partial class StructuralDdlCases
                     Sql.DropView(supplied.Name!).ToCommand().Execute(session);
                 int BadKey(OrmSession session) =>
                     Sql.DropView(SqlIndexKey.From(Sql.Name("schema", "key")).Name!).ToCommand().Execute(session);
+                int CallerValue(OrmSession session, int value) =>
+                    Sql.AlterDomain(Sql.Name("priority"), SqlTypes.Int32).SetDefault(value).ToCommand().Execute(session);
+                int InvalidField(OrmSession session) =>
+                    Sql.CreateTable("target").Column(Sql.Literal(17), SqlTypes.Int32).ToCommand().Execute(session);
+                int UnprovedTable(OrmSession session, string comment) {
+                    var source = Sql.NamedTable(Sql.Name("target"), comment);
+                    return Sql.CreateIndex("idx").On(source, new SortField[] { source.Column("id", SqlTypes.Int32).Desc() }).ToCommand().Execute(session);
+                }
             }
             """;
         var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -65,9 +73,9 @@ internal static partial class StructuralDdlCases
         var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
             Convert.ToHexStringLower(text.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, profiles,
             catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 2 || sites[0] is not { Plan: null, Diagnostic.Code: "ORMPC004" } ||
-            sites[1] is not { Plan: null, Diagnostic.Code: "ORMPC008" })
-            throw new Exception("Opaque index metadata and malformed qualified keys must retain their distinct diagnostics: " +
+        string[] expected = ["ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004"];
+        if (sites.Any(site => site.Plan is not null) || !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(expected))
+            throw new Exception("Unproved DDL inputs and invalid declared fields must retain their distinct diagnostics: " +
                 string.Join(", ", sites.Select(site => site.Diagnostic?.Code)));
     }
 }
