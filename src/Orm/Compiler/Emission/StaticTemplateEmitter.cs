@@ -12,13 +12,24 @@ internal static class StaticTemplateEmitter
     private static string Literal(string? value) => value is null ? "null" : SymbolDisplay.FormatLiteral(value, quote: true);
     private static string Number(int? value) => value?.ToString(CultureInfo.InvariantCulture) ?? "null";
 
-    internal static string Profile(SqlProfile profile)
+    internal static string Profile(SqlProfile profile, bool providerOwned)
     {
         var settings = new StringBuilder("global::System.Collections.Immutable.ImmutableDictionary<string,string>.Empty");
         foreach (var (name, value) in profile.Settings.OrderBy(pair => pair.Key, StringComparer.Ordinal))
             settings.Append($".Add({Literal(name)}, {Literal(value)})");
-        return $"new({Orm}DatabaseFamily.{profile.Family}, new global::System.Version({Literal(profile.MinimumVersion.ToString())}), " +
-            $"new global::System.Version({Literal(profile.MaximumExclusive.ToString())}), {Orm}PlaceholderStyle.{profile.Placeholders}, {settings})";
+        string minimum = $"new global::System.Version({Literal(profile.MinimumVersion.ToString())})";
+        string maximum = $"new global::System.Version({Literal(profile.MaximumExclusive.ToString())})";
+        string style = $"{Orm}PlaceholderStyle.{profile.Placeholders}";
+        if (!providerOwned) return $"new({Orm}DatabaseFamily.{profile.Family}, {minimum}, {maximum}, {style}, {settings})";
+
+        // All profiles of a provider use the same immutable rules. Copy the full settings and
+        // version interval validated by the host onto a factory instance carrying those rules.
+        string factoryArgument = "";
+        if (profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            factoryArgument = profile.Settings.GetValueOrDefault("lower_case_table_names") is "0" or "1" or "2"
+                ? profile.Settings["lower_case_table_names"] : throw RewriteVerifier.Invalid("Invalid provider casing setting.");
+        return $"{Orm}{profile.Family}Profile.Create({factoryArgument}) with {{ MinimumVersion = {minimum}, " +
+            $"MaximumExclusive = {maximum}, Placeholders = {style}, Settings = {settings} }}";
     }
 
     private static string Descriptor(SqlTypeDescriptor descriptor, string type)
