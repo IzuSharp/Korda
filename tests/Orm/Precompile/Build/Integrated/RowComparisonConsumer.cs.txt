@@ -427,6 +427,10 @@ internal static class RowComparisonConsumer
                 if (!postgresSet || distinct != 3) throw new Exception($"Unexpected whole-row distinct count {distinct}.");
             }
             catch (KordaOrmException error) when (!postgresSet && error.Code == "KORM-DIALECT-001" && error.Operation == "count.table.nonnull-key") { }
+            short? smallMode = original ? OriginalRows.SmallModalAggregate(session) : CompiledRows.SmallModalAggregate(session);
+            short? emptyBits = original ? OriginalRows.EmptySmallBitAggregate(session) : CompiledRows.EmptySmallBitAggregate(session);
+            if (smallMode != -7 || emptyBits is not null)
+                throw new Exception($"Narrow signed aggregate mapping changed its negative or empty-group result: {smallMode}, {emptyBits}.");
 #endif
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }

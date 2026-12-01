@@ -461,6 +461,15 @@ internal static class CompiledRows
         var table = Table.Define(Sql.Name("orm_aggregate_set"));
         return Sql.Select(Sql.CountDistinct(table)).From(table).Single(session);
     }
+
+    internal static short? SmallModalAggregate(OrmSession session) =>
+        Sql.Select(Sql.Mode(Sql.Literal((short?)-7))).Single(session);
+
+    internal static short? EmptySmallBitAggregate(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.BitOrAgg(Sql.Literal((short)-3))).From(table).Where(Sql.False()).Single(session);
+    }
 #endif
 
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
