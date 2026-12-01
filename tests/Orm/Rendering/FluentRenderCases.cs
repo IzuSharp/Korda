@@ -187,8 +187,9 @@ internal static class FluentRenderCases
             var param = Sql.Param("n", SqlTypes.NullableInt32);
             var n = Sql.Value(param);
             var order = SqlRenderer.Render(Sql.Select(n.As("n")).OrderBy(n.Desc().NullsFirst()), profile);
-            Require(order.Sql == "SELECT @p0 AS `n` ORDER BY (@p1 IS NOT NULL) ASC, @p2 DESC" &&
-                order.Parameters.All(p => p.Slot == param.Id), order.Sql);
+            Require(order.Sql == "SELECT @p0 AS `n` ORDER BY (@p1 IS NOT NULL) ASC, CASE WHEN TRUE THEN @p2 END DESC", order.Sql);
+            Require(order.Parameters.Select(p => (p.Slot, p.Ordinal, p.Name)).SequenceEqual(
+                [(param.Id, 0, "p0"), (param.Id, 1, "p1"), (param.Id, 2, "p2")]), "Named projection and sort occurrences");
             var random = Sql.Rand().As("r");
             Fails("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(random).OrderBy(random.Asc().NullsLast()), profile));
         }

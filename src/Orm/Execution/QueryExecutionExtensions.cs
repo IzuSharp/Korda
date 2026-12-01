@@ -240,7 +240,7 @@ public static class QueryExecutionExtensions
         session.ValidateProfile(template.Profile);
         var args = new BoundArguments(template.Id, template.Parameters, command.Values);
         BoundPreflight.Validate(args, session);
-        var rows = (mapping ?? Mapping<T>.Get()).Bind(template.Result, session.Services);
+        var rows = (mapping ?? Mapping<T>.Get(session.Services)).Bind(template.Result, session.Services);
         var original = DapperAotExtensions.Command(session.Connection, session.Transaction, template.Sql, CommandType.Text,
             session.Options.TimeoutSeconds ?? -1, session.Services.Commands);
         session.Enter();

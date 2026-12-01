@@ -62,6 +62,171 @@ internal static class CompiledRows
                 Sql.Row(Sql.Value(3), Sql.Value<string>(read("first"))), Sql.Row(Sql.Value(3), Sql.Value<string>(read("second"))) },
             left: Sql.Row(Sql.Value(3), Sql.Value<string>(read("left"))))).FirstOrDefault(session());
 
+    internal static AggregatedSample AggregateFields(Func<int> number, Func<string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.Project<AggregatedSample>(Sql.MultisetAgg(
+            f2: Sql.Value(text(), SqlTypes.Text), f1: Sql.Value(number())).As("Items"))).Single(session());
+
+    internal static AggregatedPair DistinctFields(Func<int> number, Func<OrmSession> session) =>
+        Sql.Select(Sql.Project<AggregatedPair>(Sql.MultisetAggDistinct(
+            f2: Sql.Value(number()), f1: Sql.One()).As("Items"))).Single(session());
+
+    internal static NestedResult NestedSingle(Func<long> id, Func<string> name, Func<OrmSession> open) =>
+        Sql.Select(Sql.Project<NestedResult>(Sql.RowAsField(Sql.Project<NestedItem>(
+            Sql.Value(name(), SqlTypes.Text).As("Name"), Sql.Value(id()).As("Id"))).As("Item"))).Single(open());
+
+    internal static NestedResultSet NestedList(Func<long> id, Func<string> name, Func<OrmSession> open) =>
+        Sql.Select(Sql.Project<NestedResultSet>(Sql.MultisetAgg(budget: null, row: Sql.Project<NestedItem>(
+            Sql.Value(id()).As("Id"), Sql.Value(name(), SqlTypes.Text).As("Name")), mappingId: null).As("Items"))).Single(open());
+
+    internal static DistinctResultSet NestedDistinct(Func<OrmSession> open) =>
+        Sql.Select(Sql.Project<DistinctResultSet>(Sql.MultisetAggDistinct(Sql.Project<Row<int, int>>(
+            Sql.Literal(7), Sql.Literal(3))).As("Items"))).Single(open());
+
+    internal static NestedResult FixedMapping(Func<long> id, Func<string> name, Func<OrmSession> open) =>
+        Sql.Select(Sql.Project<NestedResult>(Sql.Row(f2: Sql.Value(name(), SqlTypes.Text).As("Name"), f1: Sql.Value(id()).As("Id"))
+            .Mapping(new SqlRowMapping<Row<long, string>, NestedItem>(ClrTypeIdentity.FromRuntime(typeof(NestedItem)).CanonicalName)).As("Item"))).Single(open());
+
+    internal static NestedResult VariableMapping(Func<long> id, Func<string> name, Func<OrmSession> open) =>
+        Sql.Select(Sql.Project<NestedResult>(ExtendedRowOperations.Mapping(
+            mapping: new SqlRowMapping<DynamicRecord, NestedItem>(ClrTypeIdentity.FromRuntime(typeof(NestedItem)).CanonicalName),
+            left: Sql.Row(new IField[] { Sql.Value(id()).As("Id"), Sql.Value(name(), SqlTypes.Text).As("Name") })).As("Item"))).Single(open());
+
+    internal static int OperandNull(Func<int> number, Func<string> text, Func<OrmSession> open) => Sql.Select(
+        Sql.Row(f2: Sql.Value(text(), SqlTypes.Text), f1: Sql.Value(number())).IsNotNull().GetNullTestRow()
+            .Field(type: SqlTypes.Int32, index: 0)).Single(open());
+
+    internal static string OperandSet(Func<int> number, Func<string> text, Func<OrmSession> open) => Sql.Select(
+        Sql.MultisetAggDistinct((IEnumerable<IField>)new IField[] { Sql.Value(number()), Sql.Value(text(), SqlTypes.Text) })
+            .GetRow().Field(1, SqlTypes.Text)).Single(open());
+
+    internal static string OperandSource(Func<int> number, Func<string> text, Func<OrmSession> open) => Sql.Select(
+        Sql.Multiset(Sql.Select(second: Sql.Value(text(), SqlTypes.Text), first: Sql.Value(number())).Where(Sql.False()))
+            .GetMultisetSource().Fields.Field(1, SqlTypes.Text)).Single(open());
+
+    internal static ScalarList ScalarBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
+        Sql.Multiset(Sql.Select(Sql.Value(number())).Where(Sql.True())).As("Items"))).Single(open());
+
+    internal static ScalarList EmptyBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
+        Sql.Select(Sql.Value(number())).Where(Sql.False()).AsMultiset().As("Items"))).Single(open());
+
+    internal static AggregatedSample NamedBag(Func<int> number, Func<string> text, Func<OrmSession> open) => Sql.Select(Sql.Project<AggregatedSample>(
+        Sql.AsMultiset(alias: "inline_bag", query: Sql.Select(second: Sql.Value(text(), SqlTypes.Text), first: Sql.Value(number()))).As("Items"))).Single(open());
+
+    internal static ScalarList FieldBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
+        Sql.AsMultiset(alias: Sql.Value(number()).As("bag_name"), query: Sql.Select(Sql.Value(number()))).As("Items"))).Single(open());
+
+    internal static ScalarList RecoveredBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
+        Sql.Multiset(Sql.Multiset(Sql.Select(Sql.One()).Where(Sql.Value(number()).Eq(19)))
+            .GetMultisetSource().AsQuery(Sql.Project<int>(Sql.One()))).As("Items"))).Single(open());
+
+    internal static ScalarList OrderedBag(Func<string, int> read, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
+        Sql.Collect(Sql.Select(Sql.Value(read("item"))).OrderBy(key2: Sql.Value(read("second")), key1: Sql.Value(read("first")))
+            .AddOrderBy()).As("Items"))).Single(open());
+
+    internal static int CompoundFirst(Func<string, int> read, Func<OrmSession> open) =>
+        QueryOperations.UnionAll(other: Sql.Select(Sql.Value(read("last"))), query: Sql.Select(Sql.Value(read("first"))))
+            .OrderBy(1).Limit(Sql.Value(read("count"))).Offset(Sql.Literal(0L)).SetLimitWithTies(false).FirstOrDefault(open());
+
+    internal static ScalarList CompoundBag(Func<string, int> read, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
+        Sql.Collect(QueryOperations.UnionAll(other: Sql.Select(Sql.Value(read("right"))),
+            query: Sql.Select(Sql.Value(read("left")))).OrderBy(1).AddOrderBy(new int[] { 1 })).As("Items"))).Single(open());
+
+    internal static ScalarList SortedBag(Func<string, int> read, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
+        Sql.Collect(QueryOrderModel.WithOrderBy(Sql.Select(Sql.Value(read("item"))), (IEnumerable<SortField>) new[] {
+            Sql.Value(read("discarded")).Asc().WithField(Sql.Value(read("replacement"))).WithNullOrdering(NullOrder.Last),
+            Sql.Value(read("second")).Desc().NullsFirst() })).As("Items"))).Single(open());
+
+    internal static int OrderedCursor(Func<string, int> read, Func<OrmSession> open) => Sql.Select(Sql.One()).Where(
+        Sql.Row(Sql.One()).In(SeekOperations.SeekAfter(value2: read("v2"),
+            query: Sql.Select(Sql.One()).OrderBy(key2: Sql.Value(read("k2")), key1: Sql.Value(read("k1"))),
+            value1: read("v1")))).FirstOrDefault(open());
+
+    internal static MappedSample MappedFields(Func<string> text, Func<int> number, Func<OrmSession> session) =>
+        Sql.Select(Sql.Project<MappedSample>(new IField[] {
+            Sql.Value(text(), SqlTypes.Text).As("Label"), Sql.Value(number()).As("Id") })).Single(session());
+
+    internal static int NumericOverlap(Func<string, int> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.Overlaps(v2: read("r2"), v1: read("r1"),
+            left: Sql.Row(Sql.Value(read("l1")), Sql.Value(read("l2"))))).FirstOrDefault(session());
+
+    internal static int ConverseOrder(Func<string, int> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(read("l1")), Sql.Value(read("l2")))
+            .Gt(read("r1"), read("r2")).Converse()).FirstOrDefault(session());
+
+    internal static int VariableCollector(Func<int, int> item, Func<int, int> number, Func<int, string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(new IField[] { Sql.Value(3), Sql.Value("row", SqlTypes.Text) }).In(
+            SqlRows.ToRowArray<int>(new[] { item(3), item(7) }, entry => Sql.Value(number(entry)),
+                entry => Sql.Value(text(entry), SqlTypes.Text)))).FirstOrDefault(session());
+
+    internal static int VariableSelectorList(Func<int, int> item, Func<int, int> number, Func<int, string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(new IField[] { Sql.Value(3), Sql.Value("row", SqlTypes.Text) }).In(
+            SqlRows.ToRowList<int>(selectors: new Func<int, IField>[] { entry => Sql.Value(number(entry)),
+                entry => Sql.Value(text(entry), SqlTypes.Text) }, source: new[] { item(3), item(7) }))).FirstOrDefault(session());
+
+    internal static int OrderedCollector(Func<int, int> item, Func<int, int> number, Func<int, string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value("row", SqlTypes.Text)).In(SqlRows.ToRowArray(
+            new[] { item(3), item(7) }, entry => Sql.Value(number(entry)), entry => Sql.Value(text(entry), SqlTypes.Text))))
+            .FirstOrDefault(session());
+
+    internal static int NamedCollector(Func<int, int> item, Func<int, int> number, Func<int, string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value("row", SqlTypes.Text)).In(SqlRows.ToRowList<int, int, string>(
+            get2: entry => Sql.Value(text(entry), SqlTypes.Text), source: new[] { item(3), item(7) },
+            get1: entry => Sql.Value(number(entry))))).FirstOrDefault(session());
+
+    internal static int PhysicalRecord(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(right: read("record"), op: ComparisonKind.Eq,
+            left: Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) }))).FirstOrDefault(session());
+
+    internal static int PhysicalBounds(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) })
+            .Between(read("lower"), read("upper"))).FirstOrDefault(session());
+
+    internal static int PhysicalMembers(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) })
+            .In((IEnumerable<DynamicRecord>)new[] { read("first"), read("second") })).FirstOrDefault(session());
+
+    internal static int ReversedBoxedValues(Func<string, int> number, Func<string, string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(
+            right: new object?[] { number("right id"), text("right text") }, op: ComparisonKind.IsNotDistinctFrom,
+            left: Sql.Row(new IField[] { Sql.Value(number("left id")), Sql.Value(text("left text"), SqlTypes.Text) })))
+            .FirstOrDefault(session());
+
+    internal static int UnboundBoxedRow(int first, long second, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.RowValues((IEnumerable<object?>)new object?[] { first, second })
+            .Eq(Sql.RowValues(new object?[] { first, second }))).FirstOrDefault(session);
+
+    internal static int FixedDegree(Func<string> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.Value(Sql.Row(Sql.Value(3), Sql.Value(read(), SqlTypes.Text)).Size())).Single(session());
+
+    internal static int VariableDegree(Func<string> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.Value(Sql.Row(new IField[] { Sql.Value(read(), SqlTypes.Text), Sql.Value(3) }).Size(), SqlTypes.Int32))
+            .Single(session());
+
+    internal static int VariableFields(Func<string, int> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(
+            Sql.Row(Sql.Row(Sql.Value(read("left")), Sql.Value("wire", SqlTypes.Text)).Fields())
+                .Eq(new IField[] { Sql.Value(read("right")), Sql.Value("wire", SqlTypes.Text) })).FirstOrDefault(session());
+
+    internal static int VariableSubquery(Func<string, int> number, Func<string, string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(
+            right: Sql.SelectDynamic(Sql.Value(number("right id")).As("id"), Sql.Value(text("right text"), SqlTypes.Text).As("name")),
+            op: ComparisonKind.Eq,
+            left: Sql.Row(new IField[] { Sql.Value(number("left id")), Sql.Value(text("left text"), SqlTypes.Text) })))
+            .FirstOrDefault(session());
+
+    internal static int VariableRange(Func<string, int> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(new IField[] { Sql.Value(read("left")) })
+            .Between(new IField[] { Sql.Value(read("lower")) })
+            .And(new IField[] { Sql.Value(read("upper")) })).FirstOrDefault(session());
+
+    internal static int SingleColumnMember(int left, int right, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(left)).In(Sql.Select(Sql.Value(right)).Where(Sql.True())))
+            .FirstOrDefault(session);
+
+    internal static int SingleRecordEqual(int left, int right, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(left)).Eq(Sql.Select(Sql.Project<Row<int>>(Sql.Value(right)))))
+            .FirstOrDefault(session);
+
     internal static int CheckedSqlMembers(int value, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.One()).In(
             checked((IEnumerable<RowExpression<int>>)new[] { Sql.Row(Sql.Value(value + 1)) }))).FirstOrDefault(session());
@@ -86,6 +251,14 @@ internal static class CompiledRows
     internal static string ReadRecordField(Func<Row<int, string>> read, Func<string> schema, Func<OrmSession> session) =>
         Sql.Select(ExtendedRowOperations.Record(values: read(),
             left: Sql.Row(Sql.Value(3), Sql.Value(schema(), SqlTypes.Text))).Field2()).Single(session());
+
+    internal static string ReadFieldsRow(Func<Row<int, string>> read, Func<string> schema, Func<OrmSession> session) =>
+        Sql.Select(ExtendedRowOperations.Record(values: read(),
+            left: Sql.Row(Sql.Value(3), Sql.Value(schema(), SqlTypes.Text))).FieldsRow.Field2()).Single(session());
+
+    internal static string ReadValuesRow(Func<Row<int, string>> read, Func<string> schema, Func<OrmSession> session) =>
+        Sql.Select(ExtendedRowOperations.Record(values: read(),
+            left: Sql.Row(Sql.Value(3), Sql.Value(schema(), SqlTypes.Text))).ValuesRow.Field2()).Single(session());
 
     internal static int DirectRecordRange(Func<string, Row<int, string>> read, Func<string> value, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(ExtendedRowOperations.Between<int, string>(

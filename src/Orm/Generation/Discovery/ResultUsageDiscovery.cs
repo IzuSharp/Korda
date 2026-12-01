@@ -150,6 +150,15 @@ internal static class ResultUsageDiscovery
         && row.ContainingType is null && row.ContainingNamespace.ToDisplayString() == "Korda.Orm"
         && row.ContainingAssembly.Name == "Korda.Orm.Contracts";
 
+    private static bool Platform(INamedTypeSymbol type, string metadataName)
+    {
+        var assembly = type.ContainingAssembly;
+        var identity = assembly.Identity;
+        return SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, assembly.GetTypeByMetadataName(metadataName)) &&
+            PlatformAssemblyIdentityCatalog.Contains(identity.Name, identity.Version.ToString(4), identity.CultureName ?? "",
+                string.Concat(identity.PublicKeyToken.Select(value => value.ToString("x2", System.Globalization.CultureInfo.InvariantCulture))), metadataName);
+    }
+
     internal static bool IsScalar(INamedTypeSymbol type)
     {
         if (type.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T && type.TypeArguments[0] is INamedTypeSymbol value)
@@ -160,7 +169,15 @@ internal static class ResultUsageDiscovery
             or SpecialType.System_Decimal or SpecialType.System_String or SpecialType.System_DateTime
             || type.ToDisplayString() is "System.Guid" or "System.DateOnly" or "System.TimeOnly" or "System.TimeSpan" or "System.DateTimeOffset"
             || (type.ToDisplayString() == "System.Numerics.BigInteger" && type.ContainingAssembly.Name == "System.Runtime.Numerics")
-            || (type.Name is "DynamicRecord" or "SqlTupleId" or "SqlOffsetTime" && type.ContainingType is null &&
+            || (type.Name is "IPNetwork" && Platform(type, "System.Net.IPNetwork"))
+            || (type.Name == "ImmutableDictionary" && type.TypeArguments.Length == 2 &&
+                type.TypeArguments[0].SpecialType == SpecialType.System_String && type.TypeArguments[1].SpecialType == SpecialType.System_String
+                && Platform(type, "System.Collections.Immutable.ImmutableDictionary`2"))
+            || (type.Name == "SqlRange" && type.TypeArguments.Length == 1 &&
+                type.TypeArguments[0].SpecialType is SpecialType.System_Int32 or SpecialType.System_Int64
+                && type.ContainingAssembly.Name == "Korda.Orm.AdvancedTypes" &&
+                SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, type.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.SqlRange`1")))
+            || (type.Name is "DynamicRecord" or "SqlTupleId" or "SqlOffsetTime" or "SqlInet" && type.ContainingType is null &&
                 type.ContainingNamespace.ToDisplayString() == "Korda.Orm" && type.ContainingAssembly.Name == "Korda.Orm.Contracts");
     }
 }

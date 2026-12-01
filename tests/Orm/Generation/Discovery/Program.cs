@@ -21,6 +21,7 @@ AddReference("Korda.Orm.Contracts", """
     public sealed class Query<TRow> { }
     public sealed class ReturningMutation<TResult> { }
     public readonly record struct SqlTupleId(uint Block, ushort Offset);
+    public readonly record struct SqlInet;
     """);
 AddReference("Korda.Orm.Execution", """
     using Korda.Orm;
@@ -51,9 +52,11 @@ AddReference("Korda.Orm.Execution", """
     }
     public sealed class ResultReader { public T Read<T>() => default!; }
     """);
+AddReference("Korda.Orm.AdvancedTypes", "namespace Korda.Orm; public readonly record struct SqlRange<T>;");
 var names = new[] { "QueryRow", "BoundRow", "ReturningRow", "GridRow", "RawOne", "RawTwo", "RawThree", "BatchRow", "Compiled" };
 string records = string.Join("\n", names.Concat(["Manual", "Unused"]).Select(n => $"public sealed record {n}(int Id);"));
 const string usages = """
+    namespace Foreign { public sealed record SqlRange<T>(int Id); }
     public static class Calls
     {
         static void Use(Korda.Orm.Execution.OrmSession session, Korda.Orm.Execution.ResultReader grid,
@@ -71,6 +74,12 @@ const string usages = """
             _ = grid.Read<ushort?>();
             _ = grid.Read<uint>();
             _ = grid.Read<System.Numerics.BigInteger?>();
+            _ = grid.Read<System.Net.IPNetwork>();
+            _ = grid.Read<Korda.Orm.SqlInet?>();
+            _ = grid.Read<Korda.Orm.SqlRange<int>>();
+            _ = grid.Read<Korda.Orm.SqlRange<long>?>();
+            _ = grid.Read<System.Collections.Immutable.ImmutableDictionary<string,string?>>();
+            _ = grid.Read<Foreign.SqlRange<int>>();
             _ = grid.Read<Korda.Orm.SqlTupleId?>();
             _ = session.QueryMultiple<RawOne,RawTwo>("fixture");
             _ = session.QueryMultipleAsync<RawOne,RawTwo,RawThree>("fixture");
@@ -92,7 +101,7 @@ driver = driver.RunGenerators(target);
 var run = driver.GetRunResult().Results.Single();
 if (run.Diagnostics.Any()) throw new Exception(string.Join(Environment.NewLine, run.Diagnostics));
 var rowFiles = run.GeneratedSources.Where(f => f.HintName.StartsWith("Row_", StringComparison.Ordinal)).ToList();
-if (rowFiles.Count != names.Length || !names.All(name =>
+if (rowFiles.Count != names.Length + 1 || !names.Append("Foreign.SqlRange<int>").All(name =>
     rowFiles.Count(f => f.SourceText.ToString().Contains("CompiledRow(typeof(global::" + name + ")", StringComparison.Ordinal)) == 1))
     throw new Exception("Resolved terminals did not generate exactly their default-map result types.");
 var updated = target.AddSyntaxTrees(CSharpSyntaxTree.ParseText("internal class UnrelatedEdit { }"));

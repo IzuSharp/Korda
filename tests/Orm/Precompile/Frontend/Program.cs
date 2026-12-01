@@ -132,6 +132,11 @@ if (suite is "all" or "evaluation")
     Check(sites[8].Diagnostic?.Code == "ORMPC012", "Opaque descriptor getter must remain at runtime.");
     Check(plan.BindingBoundaries.Single().Operation.ParameterOrdinals.SequenceEqual([1, 0]), "Named argument order changed.");
 }
+if (suite is "all" or "semantics" or "joins")
+    StructuralJoinCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "filters")
+    StructuralJoinCases.VerifyFilters(compilation.RemoveAllSyntaxTrees(), profiles);
+
 if (suite is "all" or "semantics")
 {
     foreach (var profile in profiles)
@@ -157,15 +162,22 @@ if (suite is "all" or "semantics")
     ScalarComparisonCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarExpressionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     StaticDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+
     DeclaredCommandCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     TextMeasureCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    VariableRowCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     RowComparisonCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     RowSubqueryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    OrderedCursorCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PromotedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     LiftedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarValueCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    PostgresDeclarationCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    PostgresRangePredicateCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     DtoProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    NestedProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    RowOperandReadCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ConditionalProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarLiteralCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     SchemaCases.Run(compilation.RemoveAllSyntaxTrees(), profiles);

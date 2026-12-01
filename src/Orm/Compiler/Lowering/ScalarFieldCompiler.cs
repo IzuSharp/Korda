@@ -15,9 +15,28 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         return new(Field, expression => Query(expression, Field));
     }
 
+    private Field<T> ReplacedOperand<T>(ScalarExpressionPlan expression, ScalarModelSlot slot)
+    {
+        try
+        {
+            var original = (Field<T>)ProjectedField(expression.Operands[0], FieldCarrier(expression.Operands[0])!, null);
+            IField? replacement = expression.Operands.Length == 1 && slot.Optional ? null :
+                ProjectedField(expression.Operands[1], FieldCarrier(expression.Operands[1])!, null);
+            return ScalarModel.Replace(original, slot.Function, slot.Ordinal, replacement, slot.Optional);
+        }
+        catch (Exception error) when (error is KordaOrmException or ArgumentException)
+        {
+            throw new ScalarValidationException(expression.Invocation, error);
+        }
+    }
+
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
         if (expression.ConstantValue is ScalarFieldModel) return (Field<T>)ReadConditionalModel(expression);
+        if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<T>(expression, slot);
+        if (AggregateFieldRecipes.Function(expression.Binding) is { } aggregate) return Aggregate(expression, aggregate, type);
+        if (TemporalFieldRecipes.Function(expression.Binding) is { } temporal)
+            return new(type, TemporalNode(expression, temporal, type.Descriptor), ParameterValues.Empty);
         if (expression.ConstantValue is ScalarCaseStage)
         {
             var state = CaseStage(expression);
@@ -93,6 +112,13 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         return new(type, Captured(ordinal, type.Descriptor), ParameterValues.Empty);
     }
 
+    internal Field<T> Declared<T>(ScalarExpressionPlan expression, PostgresTypeDeclaration<T> declaration)
+    {
+        if (expression.Declaration?.CodecId != declaration.CodecId || expression.CaptureOrdinal is not int ordinal)
+            throw new InvalidOperationException("The scalar capture does not select the declared PostgreSQL type.");
+        return new(declaration.Type, Captured(ordinal, declaration.Type.Descriptor) with { ConversionId = declaration.CodecId }, ParameterValues.Empty);
+    }
+
     private ParameterNode Captured(int ordinal, SqlTypeDescriptor expected)
     {
         var descriptor = captures[ordinal].Descriptor;
@@ -102,7 +128,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     }
 
     internal static SqlType<string> TextType(ScalarExpressionPlan expression) =>
-        expression.ConstantValue is ScalarFieldModel ? TextType(expression.Operands[0]) :
+        expression.ConstantValue is ScalarFieldModel || ScalarModelSlot.Replacement(expression.Binding) is not null ? TextType(expression.Operands[0]) :
         expression.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) } or ScalarConditional { ResultMember: nameof(SqlTypes.NullableText) } or ScalarCaseStage { Result.Nullability: SqlNullability.Nullable } ||
         expression.Binding.ResultRuleId == "scalar.nullable-text" ||
         ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
@@ -116,6 +142,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
+        if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<string>(expression, slot).Node;
         if (expression.Binding.OperationId == "atom.a06.escape.field")
         {
             try { return Sql.Escape(Text(expression.Operands[0]), ((ScalarPattern)expression.ConstantValue!).Escape!.Value).Node; }
@@ -170,6 +197,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
                     (ScalarType.Binary, false) => Binary(input).Node,
                     (ScalarType.Text, false) => TextNode(input),
                     (ScalarType.Int64, false) => Int64(input).Node,
+                    (ScalarType.OffsetTime, false) => Leaf(input, SqlTypes.OffsetTime).Node,
+                    (ScalarType.OffsetTime, true) => Leaf(input, SqlTypes.NullableOffsetTime).Node,
                     (ScalarType.Date, false) => Leaf(input, SqlTypes.Date).Node,
                     (ScalarType.Date, true) => Leaf(input, SqlTypes.NullableDate).Node,
                     (ScalarType.Time, false) => Leaf(input, SqlTypes.Time).Node,
@@ -212,6 +241,13 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         TResult Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField) => reader.Read(makeField(operand));
         return type.Member switch
         {
+            nameof(AdvancedTypeCatalog.Cidr) => Project<System.Net.IPNetwork>(e => Declared(e, AdvancedTypeCatalog.Cidr)),
+            nameof(AdvancedTypeCatalog.Citext) => Project<string>(e => Declared(e, AdvancedTypeCatalog.Citext)),
+            nameof(AdvancedTypeCatalog.Hstore) => Project<ImmutableDictionary<string, string?>>(e => Declared(e, AdvancedTypeCatalog.Hstore)),
+            nameof(AdvancedTypeCatalog.Ltree) => Project<string>(e => Declared(e, AdvancedTypeCatalog.Ltree)),
+            nameof(AdvancedTypeCatalog.Inet) => Project<SqlInet>(e => Declared(e, AdvancedTypeCatalog.Inet)),
+            nameof(AdvancedTypeCatalog.Int4Range) => Project<SqlRange<int>>(e => Declared(e, AdvancedTypeCatalog.Int4Range)),
+            nameof(AdvancedTypeCatalog.Int8Range) => Project<SqlRange<long>>(e => Declared(e, AdvancedTypeCatalog.Int8Range)),
             nameof(SqlTypes.Int8) => Project<sbyte>(e => Leaf(e, SqlTypes.Int8)),
             nameof(SqlTypes.NullableInt8) => Project<sbyte?>(e => Leaf(e, SqlTypes.NullableInt8)),
             nameof(SqlTypes.UInt8) => Project<byte>(e => Leaf(e, SqlTypes.UInt8)),
@@ -234,6 +270,10 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             nameof(SqlTypes.Binary) => Project(Binary),
             nameof(SqlTypes.Float32) => Project<float>(e => Leaf(e, SqlTypes.Float32)),
             nameof(SqlTypes.NullableFloat32) => Project<float?>(e => Leaf(e, SqlTypes.NullableFloat32)),
+            nameof(SqlTypes.OffsetTime) => Project<SqlOffsetTime>(e => Leaf(e, SqlTypes.OffsetTime)),
+            nameof(SqlTypes.NullableOffsetTime) => Project<SqlOffsetTime?>(e => Leaf(e, SqlTypes.NullableOffsetTime)),
+            nameof(SqlTypes.DayToSecond) => Project<TimeSpan>(e => Leaf(e, SqlTypes.DayToSecond)),
+            nameof(SqlTypes.NullableDayToSecond) => Project<TimeSpan?>(e => Leaf(e, SqlTypes.NullableDayToSecond)),
             nameof(SqlTypes.Date) => Project<System.DateOnly>(e => Leaf(e, SqlTypes.Date)),
             nameof(SqlTypes.NullableDate) => Project<System.DateOnly?>(e => Leaf(e, SqlTypes.NullableDate)),
             nameof(SqlTypes.Time) => Project<System.TimeOnly>(e => Leaf(e, SqlTypes.Time)),
@@ -254,6 +294,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Query<object> Query(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, IField> field) => expression.Binding.OperationId switch
     {
+        var id when ScalarExpressionPlan.IsQueryLayer(id) => ApplyQueryLayer(expression, input => Query(input, field)),
         "select.where" => Query(expression.Operands[0], field).Where(Predicate(expression.Operands[1])),
         "select.projection" => Sql.Select(Sql.Project<object>(field(expression.Operands[0]))),
         "select.distinct-projection" => Sql.Select(Sql.Project<object>(field(expression.Operands[0]))).Distinct(),
@@ -272,7 +313,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     };
 
     private static ScalarValueType? FieldCarrier(ScalarExpressionPlan expression) =>
-        expression.Invocation.Type is INamedTypeSymbol { TypeArguments: [var carrier] } ? ScalarValueType.Find(carrier) : null;
+        expression.Declaration?.ValueType ?? (expression.Invocation.Type is INamedTypeSymbol { TypeArguments: [var carrier] } ? ScalarValueType.Find(carrier) : null);
 
     private Condition ConditionOperand(ScalarExpressionPlan expression) => FieldCarrier(expression)?.Member switch
     {
@@ -304,6 +345,12 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         var operand = expression.Operands[0];
         try
         {
+            if (ScalarModelSlot.Operand(expression.Binding) is { } slot)
+            {
+                var field = ProjectedField(operand, FieldCarrier(operand)!, null);
+                return ScalarModel.Read(field, slot.Function, slot.Ordinal, slot.Optional)
+                    ?? throw new ScalarValidationException(expression.Invocation, new NullReferenceException("The optional scalar operand is absent."));
+            }
             return expression.Binding.OperationId switch
             {
                 _ when expression.ConstantValue is ScalarFieldModel => (SqlFieldOperand)ReadConditionalModel(expression),
@@ -339,8 +386,19 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         }
     }
 
-    private Query<object> Subquery(ScalarExpressionPlan operand) =>
+    private Query<object> ScalarSubquery(ScalarExpressionPlan operand) =>
         Query(operand, field => ProjectedField(field, FieldCarrier(field)!, null));
+
+    private Condition Exists(ScalarExpressionPlan operand, bool negated)
+    {
+        if (operand.Invocation.Type is INamedTypeSymbol { TypeArguments: [var result] } && FixedRowComparison.IsDynamicRecord(result))
+        {
+            var query = Subquery(operand);
+            return negated ? Sql.NotExists(query) : Sql.Exists(query);
+        }
+        var scalar = ScalarSubquery(operand);
+        return negated ? Sql.NotExists(scalar) : Sql.Exists(scalar);
+    }
 
     internal Condition Predicate(ScalarExpressionPlan expression)
     {
@@ -393,6 +451,11 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "model.a04.conditionoperations.and.template": return ConditionOperand(operands[0]).And(Fragment(operands[1]));
             case "model.a04.conditionoperations.or.template": return ConditionOperand(operands[0]).Or(Fragment(operands[1]));
             case "model.a04.conditionoperations.xor.template": return ConditionOperand(operands[0]).Xor(Fragment(operands[1]));
+            case "pg-type.range-contains": return PostgresRangeContains(expression);
+            case "model.operator-converse":
+                try { return Predicate(operands.Single()).Converse(); }
+                catch (KordaOrmException invalid) { throw new ScalarValidationException(expression.Invocation, invalid); }
+            case "row.overlaps":
             case "row.compare":
             case "row.subquery-compare":
             case "row.quantified":
@@ -402,16 +465,16 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();
-            case "atom.a04.andExists": return ConditionOperand(operands[0]).AndExists(Subquery(operands[1]));
-            case "atom.a04.andNotExists": return ConditionOperand(operands[0]).AndNotExists(Subquery(operands[1]));
-            case "atom.a04.orExists": return ConditionOperand(operands[0]).OrExists(Subquery(operands[1]));
-            case "atom.a04.orNotExists": return ConditionOperand(operands[0]).OrNotExists(Subquery(operands[1]));
-            case "atom.a04.xorExists": return ConditionOperand(operands[0]).XorExists(Subquery(operands[1]));
-            case "atom.a04.xorNotExists": return ConditionOperand(operands[0]).XorNotExists(Subquery(operands[1]));
-            case "atom.a05.exists": return Sql.Exists(Subquery(operands[0]));
-            case "atom.a05.notExists": return Sql.NotExists(Subquery(operands[0]));
-            case "atom.a05.unique": return Sql.Unique(Subquery(operands[0]));
-            case "atom.a05.notUnique": return Sql.NotUnique(Subquery(operands[0]));
+            case "atom.a04.andExists": return ConditionOperand(operands[0]).AndExists(ScalarSubquery(operands[1]));
+            case "atom.a04.andNotExists": return ConditionOperand(operands[0]).AndNotExists(ScalarSubquery(operands[1]));
+            case "atom.a04.orExists": return ConditionOperand(operands[0]).OrExists(ScalarSubquery(operands[1]));
+            case "atom.a04.orNotExists": return ConditionOperand(operands[0]).OrNotExists(ScalarSubquery(operands[1]));
+            case "atom.a04.xorExists": return ConditionOperand(operands[0]).XorExists(ScalarSubquery(operands[1]));
+            case "atom.a04.xorNotExists": return ConditionOperand(operands[0]).XorNotExists(ScalarSubquery(operands[1]));
+            case "atom.a05.exists": return Exists(operands[0], negated: false);
+            case "atom.a05.notExists": return Exists(operands[0], negated: true);
+            case "atom.a05.unique": return Sql.Unique(ScalarSubquery(operands[0]));
+            case "atom.a05.notUnique": return Sql.NotUnique(ScalarSubquery(operands[0]));
             case "atom.a04.noCondition": return Sql.NoCondition();
             case "atom.a04.and": return ConditionOperand(operands[0]).And(ConditionOperand(operands[1]));
             case "atom.a04.or": return ConditionOperand(operands[0]).Or(ConditionOperand(operands[1]));
@@ -489,7 +552,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             if (expression.Binding.OperationId?.EndsWith(".quantified", StringComparison.Ordinal) == true)
             {
                 var quantified = operands[1];
-                var query = Subquery(quantified.Operands[0]);
+                var query = ScalarSubquery(quantified.Operands[0]);
                 var quantifiedOperation = expression.Binding.OperationId switch
                 {
                     "atom.a06.like.quantified" => PredicateOperation.Like,
@@ -570,6 +633,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
+        if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<int>(expression, slot).Node;
+        if (TemporalFieldRecipes.Function(expression.Binding) is { } temporal) return TemporalNode(expression, temporal, int32);
         if (expression.ConstantValue is ScalarConversion or ScalarCastModel or ScalarConditional or ScalarCaseStage or ScalarFieldModel || expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Int32).Node;
         if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<int>(expression).Node;

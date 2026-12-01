@@ -70,6 +70,21 @@ internal static class ScalarTests
 
     internal static async Task SignedIntegerLiterals(OrmSession session, SqlProfile profile)
     {
+        var ordered = Sql.Select(Sql.One()).OrderBy(Sql.Value(2).Desc().NullsLast());
+        if (await ordered.SingleAsync(session) != 1)
+            throw new InvalidOperationException("A bound integer sort key changed the selected column.");
+
+        foreach (long value in new long[] { -53, 53, (long)int.MaxValue + 1, long.MinValue, long.MaxValue })
+        {
+            var query = Sql.Select(Sql.Value(value, SqlTypes.Int64));
+            var conversion = SqlRenderer.Render(query, profile).Result.Columns[0].ConversionId;
+            if (conversion != (profile.Family == DatabaseFamily.MariaDb ? "mariadb.signed.int64" : null) ||
+                await query.SingleAsync(session) != value)
+                throw new InvalidOperationException("An Int64 result parameter changed its value or its profile reader.");
+        }
+        if (await Sql.Select(Sql.Value<long?>(null, SqlTypes.NullableInt64)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A projected nullable Int64 parameter lost SQL NULL.");
+
         foreach (int value in new[] { 2, int.MinValue, int.MaxValue })
         {
             if (await Sql.Select(Sql.Value(value, SqlTypes.Int32)).SingleAsync(session) != value)
@@ -178,7 +193,10 @@ internal static class ScalarTests
                 await Sql.Select(Sql.SecondNullable(time)).SingleAsync(session) != time?.Second ||
                 await Sql.Select(Sql.YearNullable(date)).SingleAsync(session) != date?.Year ||
                 await Sql.Select(Sql.MonthNullable(date)).SingleAsync(session) != date?.Month ||
-                await Sql.Select(Sql.DayNullable(date)).SingleAsync(session) != date?.Day)
+                await Sql.Select(Sql.DayNullable(date)).SingleAsync(session) != date?.Day ||
+                await Sql.Select(Sql.ExtractNullable(date, SqlDatePart.Day)).SingleAsync(session) != date?.Day ||
+                await Sql.Select(Sql.ExtractLargeNullable(date, SqlDatePart.Day)).SingleAsync(session) != date?.Day ||
+                await Sql.Select(Sql.DateDiffNullable(SqlDatePart.Day, date, date)).SingleAsync(session) != (date.HasValue ? 0 : (int?)null))
                 throw new Exception("Date arithmetic or a date/time part lost its value or SQL NULL.");
         }
     }
@@ -232,10 +250,19 @@ internal static class ScalarTests
             throw new InvalidOperationException("A physical signed column changed type or value.");
         var wrong = Sql.SelectDynamic(table.Column("a", SqlTypes.Int16)).From(table);
         Reject("KORM-MAP-002", () => wrong.Single(session));
+        var wrongWide = Sql.Select(table.Column("a", SqlTypes.Int64)).From(table);
+        Reject("KORM-MAP-002", () => wrongWide.Single(session));
     }
 
     internal static async Task FloatingFunctions(OrmSession session)
     {
+        foreach (double? number in new double?[] { -31.0, -1.25, null })
+        {
+            double? average = await Sql.Select(Sql.AvgDistinct(Sql.Value(number))).SingleAsync(session);
+            double? sum = await Sql.Select(Sql.Sum(Sql.Value((float?)number))).SingleAsync(session);
+            if (average != number || sum != number)
+                throw new InvalidOperationException($"Floating AVG DISTINCT or SUM changed the value {number}: {average}, {sum}.");
+        }
         double adjacent = Math.BitIncrement(1d);
         (Field<double> Field, double Expected)[] cases = [
             (Sql.Abs(Sql.Value(-adjacent)), adjacent),

@@ -125,7 +125,7 @@ public static partial class FieldOperations
     public static SortField Desc<T>(this Field<T> value, NullOrder nulls = NullOrder.Unspecified) =>
         Order(value, SortDirection.Descending, nulls);
 
-    private static SortField Order<T>(Field<T> value, SortDirection direction, NullOrder nulls)
+    internal static SortField Order(IField value, SortDirection direction, NullOrder nulls)
     {
         ArgumentNullException.ThrowIfNull(value);
         if (!Enum.IsDefined(nulls))

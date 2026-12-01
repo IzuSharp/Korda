@@ -1,4 +1,4 @@
-"""Run scalar and mixed-carrier DTO queries through the installed precompiler, mapper and SQLite."""
+"""Verify mixed-carrier DTOs and row queries through the installed precompiler, generated mapper and SQLite."""
 import json
 from pathlib import Path
 import shutil
@@ -31,19 +31,29 @@ def verify(root, config, version, env, run):
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
-    assert len(rows) == 14 and all("row.constructor" in s["bindingIds"] for s in rows)
+    assert len(rows) == 19 and all("row.constructor" in s["bindingIds"] for s in rows)
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
-    assert len(ranges) == 8 and len(nulls) == 2
+    assert len(ranges) == 10 and len(nulls) == 3
     memberships = [s for s in sites if "row.membership" in s["bindingIds"]]
-    assert len(memberships) == 9
+    assert len(memberships) == 16 and sum("query.seek" in s["bindingIds"] for s in memberships) == 1
     subqueries = [s for s in sites if "row.subquery-compare" in s["bindingIds"] or "row.quantified" in s["bindingIds"]]
-    assert len(subqueries) == 2
+    assert len(subqueries) == 4
     components = [s for s in sites if "row.components" in s["bindingIds"]]
     record_fields = [s for s in sites if "model.n01.record.read-field" in s["bindingIds"]]
     assert len(record_fields) == 1 and "row.record" in record_fields[0]["bindingIds"]
-    assert len(components) == 1
-    sites = [s for s in sites if s not in rows + ranges + nulls + memberships + components + record_fields + subqueries]
+    assert len(components) == 8
+    for operation in ("model.n01.record.read-fieldsrow", "model.n01.record.read-valuesrow"):
+        assert sum(operation in s["bindingIds"] for s in components) == 1
+    operands = [s for s in components if any(op in s["bindingIds"] for op in ("model.n01.rowisnull.read-field", "model.n01.multisetagg.read-row", "model.n01.multisetsource.read-fields"))]
+    assert len(operands) == 3
+    overlaps = [s for s in sites if "row.overlaps" in s["bindingIds"]]
+    assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
+    nested = [s for s in sites if s not in operands and any(op in s["bindingIds"] for op in ("nested.collect", "nested.multiset", "nested.row", "row.static-mapping", "nested.multiset-agg", "nested.multiset-agg-distinct"))]
+    assert len(nested) == 15 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
+    direct_sets = [s for s in sites if "set.unionall" in s["bindingIds"] and s not in nested]
+    assert len(direct_sets) == 1 and "query.order" in direct_sets[0]["bindingIds"]
+    sites = [s for s in sites if s not in direct_sets + nested + overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
     assert len(sites) == 8 and len({s["replay"]["resultMappingId"] for s in sites}) == 8
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])

@@ -751,7 +751,7 @@ public static partial class Sql
     public static Field<T?> BitXorAgg<T>(Field<T?> value) where T : struct, IBinaryInteger<T> =>
         IntegralAggregate(AggregateId.BitXorAgg, value, value.Type);
 
-    private static Field<T> DistinctAggregate<T>(Field<T> source) =>
+    internal static Field<T> DistinctAggregate<T>(Field<T> source) =>
         new(source.Type, SqlSemanticBuilder.AsAggregate(source.Node) with { Distinct = true }, source.Captured);
 
     private static Field<TOut> OrderedValueAggregate<T, TOut>(AggregateId id, Field<T> value, SqlType<TOut> target,
@@ -770,7 +770,7 @@ public static partial class Sql
         return AggregateField(id, result, false, null, value);
     }
 
-    private static Field<TResult> NumericSetAggregate<TResult>(AggregateId id, SqlType<TResult> result,
+    internal static Field<TResult> NumericSetAggregate<TResult>(AggregateId id, SqlType<TResult> result,
         bool distinct, params IField[] values)
     {
         foreach (var value in values) ExtendedNumeric.Check(value.TypeDescriptor);
@@ -788,7 +788,7 @@ public static partial class Sql
         new(SqlTypes.NullableBoolean, SqlSemanticBuilder.AggregateCall(id, [condition.Node], false, null,
             [], SqlTypes.NullableBoolean.Descriptor, null), condition.Captured);
 
-    private static Field<T> AggregateField<T>(AggregateId id, SqlType<T> result, bool distinct,
+    internal static Field<T> AggregateField<T>(AggregateId id, SqlType<T> result, bool distinct,
         string? conversion, params IField[] arguments)
     {
         var nodes = ImmutableArray.CreateBuilder<SqlNode>(arguments.Length);

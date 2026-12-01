@@ -22,13 +22,20 @@ internal static class TemplateCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
-        IStatementPart part = dto is null
-            ? fields.Query(expression, e => fields.ProjectedField(e, ScalarValueType.Find(rowType)!, null))
-            : Sql.Select(Sql.Project<object>([.. dto.Columns.Zip(expression.Operands,
+        IStatementPart part;
+        if (dto is null)
+            part = fields.Query(expression, e => fields.ProjectedField(e, e.Declaration?.ValueType ?? ScalarValueType.Find(rowType)
+                ?? PostgresDeclarationRecipe.Result(rowType, model.Compilation) ?? throw new InvalidOperationException("Unknown scalar projection carrier."), null));
+        else if (dto.IsFlat)
+            part = Sql.Select(Sql.Project<object>([.. dto.Columns.Zip(expression.Operands,
                 (column, operand) => fields.ProjectedField(operand, column.Type, column.Alias))]));
+        else if (dto.WholeProject is not null)
+            part = fields.MappedDto(expression, dto, model.Compilation);
+        else
+            part = Sql.Select(Sql.Project<object>(fields.ProjectedField(expression, dto.ColumnType!, dto.Alias)));
         var known = SessionProfileFacts.ExactProfile(terminal, model, token);
         foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
-            p => SqlRenderer.Compile(part, p, null), rejected, token))
+            p => { expression.RequireDeclarations(p); return SqlRenderer.Compile(part, p, null); }, rejected, token))
             Record(profile, new(template.Id, template.Sql, profile.Profile, template.Parameters, template.Lists,
                 template.Result) { AppliedRuleIds = template.AppliedRules });
         var root = part.StatementNode;
@@ -41,9 +48,12 @@ internal static class TemplateCompiler
         var boundary = new BindingBoundaryPlan(0, BindingBoundaryKind.TerminalInternalBind, operation, terminal.Syntax.Span,
             inputs, bind, null, -1, [], layouts.ToImmutable(), 0, site.QueryLocal?.Span ?? site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
         var identity = ClrIdentityBuilder.FromSymbol(rowType, model.Compilation);
-        var recipes = dto is null ? expression.ReplayRecipes() :
-            dto.Columns.Zip(expression.Operands, (column, operand) => operand.ReplayRecipes().Append(column.AliasBinding.ReplayRecipeId!))
+        var recipes = expression.ReplayRecipes();
+        if (dto is { IsFlat: true })
+            recipes = dto.Columns.Zip(expression.Operands, (column, operand) => operand.ReplayRecipes().Append(column.AliasBinding.ReplayRecipeId!))
                 .SelectMany(column => column).Append(dto.ProjectBinding.ReplayRecipeId!);
+        else if (dto is { WholeProject: null })
+            recipes = recipes.Append(dto.AliasBinding.ReplayRecipeId!).Append(dto.ProjectBinding.ReplayRecipeId!);
         if (!expression.IsQuery) recipes = recipes.Append(projection.ReplayRecipeId!);
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, [.. recipes],
             [.. captures.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. inputs, bind], [],
