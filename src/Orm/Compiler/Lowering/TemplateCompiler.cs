@@ -21,7 +21,7 @@ internal static class TemplateCompiler
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
-        var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor);
+        var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
         var (root, shape) = rowType.SpecialType switch
         {
             SpecialType.System_Int32 => Render(fields.Query(expression, fields.Int32)),

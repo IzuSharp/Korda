@@ -93,10 +93,12 @@ internal static class ScalarExpressionCases
         ];
         var functions = operations.Select(op => $"int {op.Name}(OrmSession s) => Sql.Select(Sql.{op.Name}(" +
             (op.Arity == 1 ? "Sql.Literal(13)" : "Sql.Literal(13), Sql.Two()") + ")).First(s);");
+        string[] invalidOffsets = ["Sql.Shl(Sql.One(), Sql.Literal(32))", "Sql.Shr(Sql.One(), Sql.Literal(-1))",
+            "Sql.BitGet(Sql.One(), Sql.Literal(32))"];
         var source = "using Korda.Orm; using Korda.Orm.Execution; class Functions {" + string.Join("\n", functions)
             + "int Vendor(OrmSession s) => Sql.Select(Sql.BitNot(Sql.CubridIncr(Sql.One()))).First(s);"
             + "int OtherVendor(OrmSession s) => Sql.Select(Sql.CubridDecr(Sql.One())).First(s);"
-            + "int InvalidCount(OrmSession s) => Sql.Select(Sql.Shl(Sql.One(), Sql.Literal(32))).First(s);}";
+            + string.Concat(invalidOffsets.Select((call, i) => $"int InvalidOffset{i}(OrmSession s) => Sql.Select({call}).First(s);")) + "}";
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: "Functions.cs");
         var compilation = basis.AddSyntaxTrees(tree);
@@ -114,10 +116,13 @@ internal static class ScalarExpressionCases
                     source.Substring(span.Start, span.Length) != $"Sql.{name}(Sql.One())")
                     throw new InvalidOperationException($"A vendor-only field needs its own source-located column validation failure: {site.Diagnostic}");
             }
-            if (sites[^1].Diagnostic is not { Code: "ORMPC008", Source: { } shift } ||
-                source.Substring(shift.Start, shift.Length) != "Sql.Shl(Sql.One(), Sql.Literal(32))")
-                throw new InvalidOperationException("A constant shift outside the 32-bit domain lost its argument validation.");
-            if (sites.Length != operations.Length + 3) throw new InvalidOperationException("Missing scalar function site.");
+            if (sites.Length != operations.Length + 2 + invalidOffsets.Length) throw new InvalidOperationException("Missing scalar function site.");
+            foreach (var (site, call) in sites.TakeLast(invalidOffsets.Length).Zip(invalidOffsets))
+            {
+                if (site.Plan is not null || site.Diagnostic is not { Code: "ORMPC008", Source: { } shift } ||
+                    source.Substring(shift.Start, shift.Length) != call)
+                    throw new InvalidOperationException($"The invalid 32-bit offset lost its source diagnostic: {call}");
+            }
         }
         var automatic = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, profiles, catalog.Bindings, catalog.Matches, default);

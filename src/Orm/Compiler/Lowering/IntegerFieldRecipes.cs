@@ -3,31 +3,24 @@ using Korda.Orm.Compiler.Model;
 
 namespace Korda.Orm.Compiler.Lowering;
 
-// Only typed language methods can be registered here. Evaluating a recipe constructs a
-// semantic field from the approved child fields and never invokes consumer code.
-internal sealed record IntegerFieldRecipe(int Arity, Func<Field<int>[], Field<int>> Construct)
+internal sealed record IntegerFieldRecipe(int Arity, FunctionId Function)
 {
     private static readonly Dictionary<string, IntegerFieldRecipe> Functions = new(StringComparer.Ordinal)
     {
-        ["Korda.Orm.Sql.BitAnd"] = Binary(Sql.BitAnd),
-        ["Korda.Orm.Sql.BitCount"] = Unary(Sql.BitCount),
-        ["Korda.Orm.Sql.BitGet"] = Binary(Sql.BitGet),
-        ["Korda.Orm.Sql.BitNand"] = Binary(Sql.BitNand),
-        ["Korda.Orm.Sql.BitNor"] = Binary(Sql.BitNor),
-        ["Korda.Orm.Sql.BitNot"] = Unary(Sql.BitNot),
-        ["Korda.Orm.Sql.BitOr"] = Binary(Sql.BitOr),
-        ["Korda.Orm.Sql.BitXNor"] = Binary(Sql.BitXNor),
-        ["Korda.Orm.Sql.BitXor"] = Binary(Sql.BitXor),
-        ["Korda.Orm.Sql.CubridDecr"] = Unary(Sql.CubridDecr),
-        ["Korda.Orm.Sql.CubridIncr"] = Unary(Sql.CubridIncr),
-        ["Korda.Orm.Sql.Shl"] = Binary(Sql.Shl),
-        ["Korda.Orm.Sql.Shr"] = Binary(Sql.Shr)
+        ["Korda.Orm.Sql.BitAnd"] = new(2, FunctionId.BitAnd),
+        ["Korda.Orm.Sql.BitCount"] = new(1, FunctionId.BitCount),
+        ["Korda.Orm.Sql.BitGet"] = new(2, FunctionId.BitGet),
+        ["Korda.Orm.Sql.BitNand"] = new(2, FunctionId.BitNand),
+        ["Korda.Orm.Sql.BitNor"] = new(2, FunctionId.BitNor),
+        ["Korda.Orm.Sql.BitNot"] = new(1, FunctionId.BitNot),
+        ["Korda.Orm.Sql.BitOr"] = new(2, FunctionId.BitOr),
+        ["Korda.Orm.Sql.BitXNor"] = new(2, FunctionId.BitXNor),
+        ["Korda.Orm.Sql.BitXor"] = new(2, FunctionId.BitXor),
+        ["Korda.Orm.Sql.CubridDecr"] = new(1, FunctionId.CubridDecr),
+        ["Korda.Orm.Sql.CubridIncr"] = new(1, FunctionId.CubridIncr),
+        ["Korda.Orm.Sql.Shl"] = new(2, FunctionId.Shl),
+        ["Korda.Orm.Sql.Shr"] = new(2, FunctionId.Shr)
     };
-
-    private static IntegerFieldRecipe Unary(Func<Field<int>, Field<int>> apply) =>
-        new(1, operands => apply(operands[0]));
-    private static IntegerFieldRecipe Binary(Func<Field<int>, Field<int>, Field<int>> apply) =>
-        new(2, operands => apply(operands[0], operands[1]));
 
     internal static bool TryGet(MethodBinding binding, [NotNullWhen(true)] out IntegerFieldRecipe? recipe) =>
         Functions.TryGetValue(binding.SemanticRecipeId, out recipe);

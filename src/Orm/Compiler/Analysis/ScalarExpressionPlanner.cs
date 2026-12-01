@@ -11,12 +11,13 @@ internal sealed record ScalarProblem(IOperation Origin, string Code, string Reas
 
 internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token)
 {
-    internal SqlTypeDescriptor Int32Descriptor { get; } = Int32Metadata(model.Compilation);
+    internal SqlTypeDescriptor Int32Descriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_Int32), model.Compilation);
+    internal SqlTypeDescriptor TextDescriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_String), model.Compilation);
 
-    private static SqlTypeDescriptor Int32Metadata(Microsoft.CodeAnalysis.Compilation compilation)
+    private static SqlTypeDescriptor Metadata(ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation)
     {
-        var builtin = SqlTypes.Int32.Descriptor;
-        var identity = ClrIdentityBuilder.FromSymbol(compilation.GetSpecialType(SpecialType.System_Int32), compilation);
+        var builtin = ScalarValueType.Find(carrier.SpecialType)!.Descriptor;
+        var identity = ClrIdentityBuilder.FromSymbol(carrier, compilation);
         return SqlTypeDescriptor.FromMetadata(builtin.Id, identity, builtin.Nullability, builtin.Facets);
     }
 
@@ -180,9 +181,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 .Single().Construct(value.ParameterType);
             Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                 [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
-            var type = ScalarValueType.Find(value.ParameterType.SpecialType)!.Descriptor;
-            var identity = ClrIdentityBuilder.FromSymbol(value.ParameterType, model.Compilation);
-            var descriptor = SqlTypeDescriptor.FromMetadata(type.Id, identity, type.Nullability, type.Facets);
+            var descriptor = Metadata(value.ParameterType, model.Compilation);
             Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
                 capture, null, step, result.Count));
             result.Add(new(result.Count, ordinal, value.ParameterType, descriptor));
