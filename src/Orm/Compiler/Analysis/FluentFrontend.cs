@@ -141,6 +141,17 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
+        if (StructuralJoinCompiler.IsJoin(select, projection!, matcher))
+        {
+            if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The joined query needs a proved scalar result.");
+            var join = StructuralJoinCompiler.Prove(select, matcher, out var failure);
+            if (join is null) return Reject(site, failure!.Origin, failure.Code, failure.Reason);
+            return Lower(rejected => ClosedQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, join.Query,
+                join.Recipes, select.Syntax.Span, profiles, rejected, token) with { Join = join }, select);
+        }
         if (projection!.OperationId == "cte.append")
         {
             if (!ContextEligibility.Allows(model, terminal.Syntax, token) || terminal.Syntax.ContainsDirectives)

@@ -28,7 +28,7 @@ internal static class StaticDdlCompiler
 
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var relations = new RelationId.AllocationScope();
-        var operands = new StructuralDdlArgument(matcher, recipes);
+        var operands = new StructuralSqlOperand(matcher, recipes);
         var result = Builder(builder, matcher, recipes, operands, out problem);
         if (result is null) return null;
         try
@@ -45,7 +45,7 @@ internal static class StaticDdlCompiler
     }
 
     internal static StructuralDdlBuilder? Builder(IInvocationOperation call, KnownMethodMatcher matcher,
-        ImmutableArray<string>.Builder recipes, StructuralDdlArgument operands, out ScalarProblem? problem)
+        ImmutableArray<string>.Builder recipes, StructuralSqlOperand operands, out ScalarProblem? problem)
     {
         var (binding, diagnostic) = matcher.Match(call.TargetMethod);
         problem = new(call, diagnostic ?? "ORMPC003", "The DDL builder needs a proved structural recipe.");

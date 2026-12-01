@@ -4,28 +4,22 @@ namespace Korda.Orm.Execution;
 
 /// <summary>Retains the relation identities of one closed DDL expression for a possible profile miss.</summary>
 [EditorBrowsable(EditorBrowsableState.Never)]
-public sealed class CompiledDdlCapture
+public sealed class CompiledDdlCapture : CompiledRelationCapture
 {
-    private readonly int count;
-    private readonly long start;
     private readonly Func<DdlCommand>? replay;
-    private int claimed;
 
     /// <summary>Reserves the identities at the source command argument without building its SQL nodes.</summary>
-    public CompiledDdlCapture(int relationCount, Func<DdlCommand> replay)
-    {
-        ArgumentNullException.ThrowIfNull(replay);
-        start = RelationId.Reserve(relationCount);
-        count = relationCount;
+    public CompiledDdlCapture(int relationCount, Func<DdlCommand> replay) : base(CheckFactory(relationCount, replay)) =>
         this.replay = replay;
+
+    private static int CheckFactory(int count, Func<DdlCommand> factory)
+    {
+        ArgumentNullException.ThrowIfNull(factory);
+        return count;
     }
 
     /// <summary>Reserves identities for a generated replay with explicitly typed state.</summary>
-    public CompiledDdlCapture(int relationCount)
-    {
-        start = RelationId.Reserve(relationCount);
-        count = relationCount;
-    }
+    public CompiledDdlCapture(int relationCount) : base(relationCount) { }
 
     /// <summary>Reconstructs the command once with the same relation identities that its source evaluation reserved.</summary>
     public DdlCommand Replay()
@@ -35,14 +29,6 @@ public sealed class CompiledDdlCapture
     }
 
     /// <summary>Reconstructs the command with the original retained declarations and reserved identities.</summary>
-    public DdlCommand Replay<TState>(TState state, Func<TState, DdlCommand> factory)
-    {
-        ArgumentNullException.ThrowIfNull(factory);
-        if (Interlocked.Exchange(ref claimed, 1) != 0)
-            throw new InvalidOperationException("A compiled DDL capture can be replayed only once.");
-        using var scope = new RelationId.AllocationScope(start, count);
-        var command = factory(state);
-        if (scope.Used != count) throw new InvalidOperationException("The DDL replay did not use its reserved relation identities.");
-        return command;
-    }
+    public DdlCommand Replay<TState>(TState state, Func<TState, DdlCommand> factory) =>
+        base.Replay<TState, DdlCommand>(state, factory);
 }

@@ -132,6 +132,9 @@ if (suite is "all" or "evaluation")
     Check(sites[8].Diagnostic?.Code == "ORMPC012", "Opaque descriptor getter must remain at runtime.");
     Check(plan.BindingBoundaries.Single().Operation.ParameterOrdinals.SequenceEqual([1, 0]), "Named argument order changed.");
 }
+if (suite is "all" or "semantics" or "joins")
+    StructuralJoinCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+
 if (suite is "all" or "semantics")
 {
     foreach (var profile in profiles)
@@ -157,6 +160,7 @@ if (suite is "all" or "semantics")
     ScalarComparisonCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarExpressionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     StaticDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+
     DeclaredCommandCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     TextMeasureCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     RowComparisonCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

@@ -6,11 +6,11 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Lowering;
 
-internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes)
+internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes)
 {
     internal List<ILocalReferenceOperation> TableReads { get; } = [];
 
-    private sealed class Unproved(IOperation input, string code, string detail) : Exception(detail)
+    internal sealed class Unproved(IOperation input, string code, string detail) : Exception(detail)
     {
         internal ScalarProblem Problem { get; } = new(input, code, detail);
     }
@@ -34,7 +34,7 @@ internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, 
         return false;
     }
 
-    private object? Read(IOperation input, ITypeSymbol type)
+    internal object? Read(IOperation input, ITypeSymbol type)
     {
         if (input is IConversionOperation { OperatorMethod: null, Conversion: { IsReference: true, IsImplicit: true } } reference &&
             type is not INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
@@ -52,6 +52,11 @@ internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, 
             if (constant.Value is null) return null;
             if (type.SpecialType is SpecialType.System_String or SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_Boolean)
                 return constant.Value;
+            if (constant.Value is int flag && type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Contracts")
+            {
+                if (type.Name == nameof(JoinKind) && Enum.IsDefined((JoinKind)flag)) return (JoinKind)flag;
+                if (type.Name == nameof(JoinHint) && Enum.IsDefined((JoinHint)flag)) return (JoinHint)flag;
+            }
             if (type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Language" && constant.Value is int number)
             {
                 return type.ToDisplayString() switch
@@ -67,7 +72,17 @@ internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, 
                 };
             }
         }
+        if (input is IPropertyReferenceOperation { Property.Name: nameof(Query<int>.Projection), Instance: { } origin } projectionRead &&
+            IsContractProperty(projectionRead, "Query") && Read(origin, origin.Type!) is Query<object> selectQuery)
+            return selectQuery.Projection;
+        if (input is IPropertyReferenceOperation { Property.Name: nameof(Projection<int>.Shape), Instance: IPropertyReferenceOperation
+            { Property.Name: nameof(Query<int>.Projection), Instance: { } shapeSource } projection } shape &&
+            IsContractProperty(shape, "Projection") && IsContractProperty(projection, "Query") &&
+            Read(shapeSource, shapeSource.Type!) is Query<object> projected)
+            return projected.Projection.Shape;
         if (TryInspect(input, out var inspected)) return inspected;
+        if (input is IInvocationOperation operationCall && TryReadRelational(operationCall, out var relational))
+            return relational;
         if (type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString() == "Korda.Orm.SqlName")
         {
             var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
@@ -112,7 +127,7 @@ internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, 
             recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
             return descriptor;
         }
-        if (input is ILocalReferenceOperation local && type.ToDisplayString() == "Korda.Orm.Table")
+        if (input is ILocalReferenceOperation { Type: { } localType } local && localType.ToDisplayString() == "Korda.Orm.Table")
         {
             var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
             var retained = NameInspectionLiteral.ReadRetainedPhysicalTable(local, matcher, bindings)
@@ -136,8 +151,8 @@ internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, 
                     .Select(a => Read(a.Value, a.Parameter!.Type)).ToArray();
                 Query<object>? query = fields switch
                 {
-                    [Field<int> first] => PreserveShape(Sql.Select(first)),
-                    [Field<int> first, Field<int> second] => PreserveShape(Sql.Select(first, second)),
+                    [IField first] => Projection(first, null),
+                    [IField first, IField second] => Projection(first, second),
                     _ => null
                 };
                 if (query is not null)
@@ -176,6 +191,9 @@ internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, 
         throw new Unproved(input, "ORMPC004", "DDL requires a closed structural declaration.");
     }
 
+    private static bool IsContractProperty(IPropertyReferenceOperation operation, string owner) =>
+        operation.Property.ContainingAssembly.Name == "Korda.Orm.Contracts" && operation.Property.ContainingType.Name == owner;
+
     private object ReadArray(IOperation input, ITypeSymbol element, bool enumerable)
     {
         var source = input switch
@@ -193,6 +211,8 @@ internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, 
         return element.ToDisplayString() switch
         {
             "string" => Materialize<string>(),
+            "Korda.Orm.JoinColumnPair" => Materialize<JoinColumnPair>(),
+            "Korda.Orm.SqlTemplatePart" => Materialize<SqlTemplatePart>(),
             "Korda.Orm.SqlName" => Materialize<SqlName>(),
             "Korda.Orm.Table" => Materialize<Table>(),
             "Korda.Orm.IField" => Materialize<IField>(),
