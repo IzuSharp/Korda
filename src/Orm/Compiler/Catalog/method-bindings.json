@@ -188987,66 +188987,6 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-      "DocumentationId": "M:Korda.Orm.Sql.All``1(Korda.Orm.Query{``0})",
-      "DeclaringType": "Korda.Orm.Sql",
-      "MethodName": "All",
-      "GenericArity": 1,
-      "ParameterTypes": [
-        "Korda.Orm.Query`1<!!0>"
-      ],
-      "RefKinds": [
-        "none"
-      ],
-      "ReturnType": "Korda.Orm.QuantifiedQuery`1<!!0>",
-      "OperationId": "comparison.quantified",
-      "ReceiverRole": "None",
-      "ParameterRoles": [
-        {
-          "ParameterOrdinal": 0,
-          "Role": "SqlChild",
-          "Minimum": 1,
-          "Maximum": 1,
-          "StaticDomain": null
-        }
-      ],
-      "SemanticRecipeId": "Korda.Orm.Sql.All",
-      "ResultRuleId": "comparison.quantified",
-      "EvaluationRecipeId": "evaluate-child",
-      "ReplayRecipeId": "Korda.Orm.Sql.All",
-      "AvailabilityId": "default"
-    },
-    {
-      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-      "DocumentationId": "M:Korda.Orm.Sql.Any``1(Korda.Orm.Query{``0})",
-      "DeclaringType": "Korda.Orm.Sql",
-      "MethodName": "Any",
-      "GenericArity": 1,
-      "ParameterTypes": [
-        "Korda.Orm.Query`1<!!0>"
-      ],
-      "RefKinds": [
-        "none"
-      ],
-      "ReturnType": "Korda.Orm.QuantifiedQuery`1<!!0>",
-      "OperationId": "comparison.quantified",
-      "ReceiverRole": "None",
-      "ParameterRoles": [
-        {
-          "ParameterOrdinal": 0,
-          "Role": "SqlChild",
-          "Minimum": 1,
-          "Maximum": 1,
-          "StaticDomain": null
-        }
-      ],
-      "SemanticRecipeId": "Korda.Orm.Sql.Any",
-      "ResultRuleId": "comparison.quantified",
-      "EvaluationRecipeId": "evaluate-child",
-      "ReplayRecipeId": "Korda.Orm.Sql.Any",
-      "AvailabilityId": "default"
-    },
-    {
-      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.In``1(Korda.Orm.RowExpression{``0},Korda.Orm.Row{``0}[])",
       "DeclaringType": "Korda.Orm.ExtendedRowOperations",
       "MethodName": "In",
