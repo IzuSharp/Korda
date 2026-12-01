@@ -50,7 +50,7 @@ def verify(root, config, version, env, run):
     overlaps = [s for s in sites if "row.overlaps" in s["bindingIds"]]
     assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
     nested = [s for s in sites if s not in operands and any(op in s["bindingIds"] for op in ("nested.collect", "nested.multiset", "nested.row", "row.static-mapping", "nested.multiset-agg", "nested.multiset-agg-distinct"))]
-    assert len(nested) == 15 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
+    assert len(nested) == 16 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
     direct_sets = [s for s in sites if "set.unionall" in s["bindingIds"] and s not in nested]
     assert len(direct_sets) == 1 and "query.order" in direct_sets[0]["bindingIds"]
     sites = [s for s in sites if s not in direct_sets + nested + overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]

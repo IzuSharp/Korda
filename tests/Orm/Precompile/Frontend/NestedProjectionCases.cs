@@ -34,6 +34,7 @@ internal static class NestedProjectionCases
         queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.Multiset(Sql.Select(Sql.Value(values[0])).Where(Sql.True())).As(\"Items\")))", 1));
         queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.Select(Sql.Value(values[0])).Where(Sql.False()).AsMultiset().As(\"Items\")))", 1));
         queries.Add(("Sql.Select(Sql.Project<Batch2>(Sql.AsMultiset(alias: \"nested_bag\", query: Sql.Select(second: Sql.Value(values[1]), first: Sql.Value(values[0]))).As(\"Items\")))", 2));
+        queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.AsMultiset(alias: Sql.Name(\"bag name\").QuotedName(), query: Sql.Select(Sql.Value(values[0]))).As(\"Items\")))", 1));
         queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.AsMultiset(alias: Sql.Value(values[1]).As(\"bag_name\"), query: Sql.Select(Sql.Value(values[0]))).As(\"Items\")))", 1));
         queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.Multiset(Sql.Multiset(Sql.Select(Sql.One()).Where(Sql.Value(values[0]).Eq(1)))" +
             ".GetMultisetSource().AsQuery(Sql.Project<int>(Sql.One()))).As(\"Items\")))", 1));
@@ -176,6 +177,8 @@ internal static class NestedProjectionCases
                 Bag UnknownOrder(OrmSession s, NullOrder order) => Sql.Select(Sql.Project<Bag>(Sql.Collect(Sql.Select(Sql.One()).OrderBy(Sql.Two().Asc(order))).As("Items"))).Single(s);
                 Bag InvalidOrder(OrmSession s) => Sql.Select(Sql.Project<Bag>(Sql.Collect(Sql.Select(Sql.One()).OrderBy(Sql.Two().Desc((NullOrder)100))).As("Items"))).Single(s);
                 Bag UnprovedSort(OrmSession s, SortField[] sort) => Sql.Select(Sql.Project<Bag>(Sql.Collect(Sql.Select(Sql.One()).OrderBy(sort)).As("Items"))).Single(s);
+                Bag QualifiedName(OrmSession s) => Sql.Select(Sql.Project<Bag>(Sql.Select(Sql.One()).AsMultiset(Sql.Name("schema", "bag")).As("Items"))).Single(s);
+                Bag UnknownName(OrmSession s, SqlName alias) => Sql.Select(Sql.Project<Bag>(Sql.Select(Sql.One()).AsMultiset(alias).As("Items"))).Single(s);
             }
             """;
         var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -184,7 +187,7 @@ internal static class NestedProjectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 20 || sites[17].Diagnostic?.Code != "ORMPC004" || sites[18].Diagnostic?.Code != "ORMPC008" || sites[19].Diagnostic?.Code != "ORMPC004" || sites[16].Diagnostic?.Code != "ORMPC008" || sites[14].Diagnostic?.Code != "ORMPC008" || sites[15].Diagnostic?.Code != "ORMPC003" || sites[13].Diagnostic?.Code != "ORMPC008" || sites[10].Diagnostic?.Code != "ORMPC003" || sites.Skip(2).Take(2).Concat(sites.Skip(7).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
+        if (sites.Length != 22 || sites[20].Diagnostic?.Code != "ORMPC008" || sites[21].Diagnostic?.Code != "ORMPC004" || sites[17].Diagnostic?.Code != "ORMPC004" || sites[18].Diagnostic?.Code != "ORMPC008" || sites[19].Diagnostic?.Code != "ORMPC004" || sites[16].Diagnostic?.Code != "ORMPC008" || sites[14].Diagnostic?.Code != "ORMPC008" || sites[15].Diagnostic?.Code != "ORMPC003" || sites[13].Diagnostic?.Code != "ORMPC008" || sites[10].Diagnostic?.Code != "ORMPC003" || sites.Skip(2).Take(2).Concat(sites.Skip(7).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
             sites.Skip(4).Take(3).Append(sites[9]).Concat(sites.Skip(11).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC004"))
             throw new InvalidOperationException("A wrong nested mapping or unproved argument lost its source diagnostic.");
         for (int i = 0; i < 2; i++)

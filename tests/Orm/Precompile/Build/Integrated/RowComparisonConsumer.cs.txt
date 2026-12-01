@@ -459,6 +459,7 @@ internal static class RowComparisonConsumer
         string Text() { events.Add("text"); return "bag"; }
         OrmSession Open() { events.Add("session"); return session; }
         long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        var namedByIdentifier = original ? OriginalRows.IdentifierBag(Number, Open) : CompiledRows.IdentifierBag(Number, Open);
         var scalar = original ? OriginalRows.ScalarBag(Number, Open) : CompiledRows.ScalarBag(Number, Open);
         var empty = original ? OriginalRows.EmptyBag(Number, Open) : CompiledRows.EmptyBag(Number, Open);
         var namedByField = original ? OriginalRows.FieldBag(Number, Open) : CompiledRows.FieldBag(Number, Open);
@@ -472,8 +473,8 @@ internal static class RowComparisonConsumer
         var min = original ? OriginalRows.CompoundFirst(Cell, Open) : CompiledRows.CompoundFirst(Cell, Open);
         var pair = original ? OriginalRows.NamedBag(Number, Text, Open) : CompiledRows.NamedBag(Number, Text, Open);
         long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
-        if (scalar.Items is not [19] || !empty.Items.IsEmpty || namedByField.Items is not [19] || recovered.Items is not [1] || ordered.Items is not [3] || sorted.Items is not [3] || set.Items is not [-3, 8] || min != -5 || pair.Items is not [{ Value1: 19, Value2: "bag" }] ||
-            slots != (!original && hit ? 0 : 20) || !events.SequenceEqual(["number", "session", "number", "session", "number", "number", "session", "number", "session", "item", "second", "first", "session", "item", "discarded", "replacement", "second", "session", "right", "left", "session", "last", "first", "count", "session", "text", "number", "session"]))
+        if (namedByIdentifier.Items is not [19] || scalar.Items is not [19] || !empty.Items.IsEmpty || namedByField.Items is not [19] || recovered.Items is not [1] || ordered.Items is not [3] || sorted.Items is not [3] || set.Items is not [-3, 8] || min != -5 || pair.Items is not [{ Value1: 19, Value2: "bag" }] ||
+            slots != (!original && hit ? 0 : 21) || !events.SequenceEqual(["number", "session", "number", "session", "number", "session", "number", "number", "session", "number", "session", "item", "second", "first", "session", "item", "discarded", "replacement", "second", "session", "right", "left", "session", "last", "first", "count", "session", "text", "number", "session"]))
             throw new Exception($"A nested query changed its empty bag, mapped values, evaluation order or hot slot count ({slots}).");
     }
 

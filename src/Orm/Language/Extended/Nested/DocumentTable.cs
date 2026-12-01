@@ -131,7 +131,7 @@ public static partial class Sql
     /// <summary>Starts a FOR ORDINALITY declaration using an unqualified identifier.</summary>
     public static SqlOrdinalityColumn DocumentColumn(SqlName name) => new(ColumnSegment(name));
 
-    private static string ColumnSegment(SqlName name) => name.Segments.Length == 1 ? name.Segments[0] :
+    internal static string ColumnSegment(SqlName name) => name.Segments.Length == 1 ? name.Segments[0] :
         throw SqlSemanticBuilder.DocumentTableError("A document column requires one unqualified identifier.");
 
     internal static string ColumnName(IField field) => QueryProjection.Payload(field).Node switch

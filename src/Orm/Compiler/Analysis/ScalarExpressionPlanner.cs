@@ -870,6 +870,16 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
+            if (binding.OperationId == "nested.multiset" && parameter.Ordinal == 1 &&
+                SymbolEqualityComparer.Default.Equals(parameter.Type, model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlName")))
+            {
+                var name = NameInspectionLiteral.TryReadName(argument.Value, matcher, out var bindings, out var diagnostic);
+                if (name is null) return Reject(argument.Value, diagnostic!, "A multiset alias requires a closed SQL identifier.");
+                try { structural = new MultisetAlias(Sql.ColumnSegment(name), bindings); }
+                catch (KordaOrmException invalid) { return Reject(argument.Value, "ORMPC008", invalid.Message); }
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             if ((binding.OperationId == "metadata.a01.field.as" || binding.OperationId == "nested.multiset" && call.TargetMethod.Name == nameof(Sql.AsMultiset)) && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_String)
             {
                 if (argument.Value.ConstantValue is not { HasValue: true } constant)

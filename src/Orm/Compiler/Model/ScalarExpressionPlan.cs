@@ -67,6 +67,8 @@ internal sealed record ScalarCastModel(ScalarValueType Receiver, string TargetMe
 internal sealed record RecordPredicateField(ScalarValueType Type, string? ConversionId);
 internal sealed record RecordPredicate(ImmutableArray<RecordPredicateField> Fields);
 
+internal sealed record MultisetAlias(string Segment, ImmutableArray<MethodBinding> Bindings);
+
 internal sealed record ConditionMap(ScalarValueType ValueType, ImmutableArray<IOperation> Entries);
 
 // Operands follow parameter order. The evaluation groups retain source order independently.
@@ -107,6 +109,8 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
             foreach (var recipe in operand.ReplayRecipes())
                 yield return recipe;
         foreach (var constant in ConstantBindings) yield return constant.ReplayRecipeId!;
+        if (ConstantValue is MultisetAlias alias)
+            foreach (var method in alias.Bindings) yield return method.ReplayRecipeId!;
         if (Collector is { } collector)
             foreach (var selector in collector.Selectors) yield return selector.Binding.ReplayRecipeId!;
         if (ReceiverProperty is { } property) yield return property.ReplayRecipeId!;

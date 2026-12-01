@@ -368,6 +368,18 @@ internal sealed partial class ScalarExpressionEmitter
                 parameters.Add((i == 1 ? "string?" : Orm + "NestedBudget?") + " " + name + " = null");
                 replayOperands.Add("null");
             }
+            else if (node.ConstantValue is MultisetAlias aliasName && i == 1)
+            {
+                var argument = call.Arguments.Single(a => a.Parameter?.Ordinal == i);
+                var matcher = new KnownMethodMatcher(aliasName.Bindings.Distinct(), MethodBindingCatalog.Core.Matches);
+                var declaredName = NameInspectionLiteral.TryReadName(argument.Value, matcher, out var matched, out _);
+                if (declaredName is null || !matched.SequenceEqual(aliasName.Bindings) ||
+                    Sql.ColumnSegment(declaredName) != aliasName.Segment)
+                    throw RewriteVerifier.Invalid("The multiset alias lost its original unqualified identifier.");
+                parameters.Add(Orm + "SqlName " + name);
+                replayOperands.Add(Orm + "Sql.Name(" + LiteralOperand(aliasName.Segment) + ")");
+                recipes.AddRange(matched.Select(binding => binding.ReplayRecipeId!));
+            }
             else if ((node.Binding.OperationId == "metadata.a01.field.as" || node.Binding.OperationId == "nested.multiset" && method.Name == nameof(Sql.AsMultiset)) && parameter.Ordinal == 1 && node.ConstantValue is string alias)
             {
                 parameters.Add("string " + name);

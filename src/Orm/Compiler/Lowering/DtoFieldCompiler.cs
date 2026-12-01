@@ -36,7 +36,8 @@ internal sealed partial class ScalarFieldCompiler
                     {
                         field = SqlSemanticBuilder.NestedCollection(query.Node, member.Member.Nested.ElementIdentity, null,
                             ordered: source.Binding.OperationId == "nested.collect");
-                        string? innerAlias = source.Operands.Length == 2 ? Sql.ColumnName(Field(source.Operands[1])) : source.ConstantValue as string;
+                        string? innerAlias = source.Operands.Length == 2 ? Sql.ColumnName(Field(source.Operands[1])) :
+                            source.ConstantValue is MultisetAlias declared ? declared.Segment : source.ConstantValue as string;
                         if (innerAlias is not null) field = SqlSemanticBuilder.Alias(field, innerAlias);
                     }
                     catch (KordaOrmException failure) { throw new ScalarValidationException(source.Invocation, failure); }
