@@ -71,8 +71,9 @@ internal static class CompiledSiteEmitter
         }
         else if (plan.DtoProjection is { } dto)
         {
-            if (dto.Select.Syntax != query || expression is null || !ScalarExpressionEmitter.Supports(expression) ||
-                dto.Field.Syntax != expression.Invocation.Syntax) return false;
+            if (dto.Select.Syntax != query || expression is null || expression.Operands.Length != dto.Columns.Length || !expression.Operands.All(ScalarExpressionEmitter.Supports) ||
+                dto.Project.Syntax != expression.Invocation.Syntax || !dto.Columns.Zip(expression.Operands,
+                    (column, operand) => column.Field.Syntax == operand.Invocation.Syntax).All(match => match)) return false;
         }
         else if (plan.SchemaProjection is { } schema)
         {
@@ -177,7 +178,7 @@ internal static class CompiledSiteEmitter
                 }
                 else
                 {
-                    string? columnType = plan.SchemaReturning is { Fields.Length: > 1 } ? null : plan.DtoProjection?.ColumnType.Keyword ?? resultType;
+                    string? columnType = plan.SchemaReturning is { Fields.Length: > 1 } || plan.DtoProjection is not null ? null : resultType;
                     string initializer = StaticTemplateEmitter.Flat(template, profile, resultType, columnType);
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");

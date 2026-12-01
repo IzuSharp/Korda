@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Generation.Discovery;
 using Korda.Orm.Generation.Compatibility;
@@ -16,28 +17,37 @@ internal static class DtoProjectionProof
             !SymbolEqualityComparer.Default.Equals(named.ContainingAssembly, model.Compilation.Assembly) ||
             select.Arguments is not [{ Value: IInvocationOperation project }] ||
             project.Arguments is not [{ ArgumentKind: ArgumentKind.ParamArray, Value: IArrayCreationOperation
-                { IsImplicit: true, Initializer.ElementValues: [IConversionOperation
-                    { IsImplicit: true, Conversion.IsReference: true, Operand: IInvocationOperation alias }] } }])
+                { IsImplicit: true, Initializer: { } fields } }] || fields.ElementValues.IsEmpty)
             return null;
         var (projectBinding, projectError) = matcher.Match(project.TargetMethod);
-        var (aliasBinding, aliasError) = matcher.Match(alias.TargetMethod);
-        if ((projectError ?? aliasError) is { } error) { reason = error; return null; }
-        if (projectBinding!.OperationId != "select.projection-shape" || aliasBinding!.OperationId != "metadata.a01.field.as" ||
-            !SymbolEqualityComparer.Default.Equals(project.TargetMethod.TypeArguments.Single(), row) ||
-            alias.Arguments.SingleOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is not IInvocationOperation field ||
-            alias.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } type)
+        if (projectError is not null) { reason = projectError; return null; }
+        if (projectBinding!.OperationId != "select.projection-shape" ||
+            !SymbolEqualityComparer.Default.Equals(project.TargetMethod.TypeArguments.Single(), row))
             return null;
-        if (alias.Arguments.Single(a => a.Parameter?.Ordinal == 1).Value.ConstantValue is not { HasValue: true, Value: string name })
-        { reason = "ORMPC004"; return null; }
 
         var mapping = ResultUsageDiscovery.Demand(named, model.Compilation, select.Syntax.GetLocation(), terminal: true).Plan;
-        if (mapping?.Members is not [{ Nullable: false, ConversionId: null, Nested: null } member])
-            return null;
-        if (member.Alias != name || member.ClrIdentity != PortableTypeIdentity.FromSymbol(carrier))
+        if (mapping is null || mapping.Members.Any(m => m.ConversionId is not null || m.Nested is not null)) return null;
+        if (mapping.Members.Length != fields.ElementValues.Length) return null;
+        var columns = ImmutableArray.CreateBuilder<DtoColumn>(fields.ElementValues.Length);
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var operand in fields.ElementValues)
         {
-            reason = "ORMPC014";
-            return null;
+            if (operand is not IConversionOperation { IsImplicit: true, Conversion.IsReference: true, Operand: IInvocationOperation alias })
+                return null;
+            var (aliasBinding, error) = matcher.Match(alias.TargetMethod);
+            if (error is not null) { reason = error; return null; }
+            if (aliasBinding!.OperationId != "metadata.a01.field.as" ||
+                alias.Arguments.SingleOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is not IInvocationOperation field ||
+                alias.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } type)
+                return null;
+            if (alias.Arguments.Single(a => a.Parameter?.Ordinal == 1).Value.ConstantValue is not { HasValue: true, Value: string name })
+            { reason = "ORMPC004"; return null; }
+            var member = mapping.Members.FirstOrDefault(m => m.Alias == name);
+            if (!names.Add(name) || member is null || member.ClrIdentity != PortableTypeIdentity.FromSymbol(carrier) ||
+                member.Nullable != (type.Descriptor.Nullability == SqlNullability.Nullable))
+            { reason = "ORMPC014"; return null; }
+            columns.Add(new(field, name, type, aliasBinding));
         }
-        return new(select, field, name, type, mapping.TypeName, named.IsReferenceType, aliasBinding, projectBinding);
+        return new(select, project, columns.MoveToImmutable(), mapping.TypeName, named.IsReferenceType, projectBinding);
     }
 }

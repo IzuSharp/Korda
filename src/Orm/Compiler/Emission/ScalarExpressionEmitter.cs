@@ -39,25 +39,19 @@ internal sealed class ScalarExpressionEmitter
         VariantPlan variant, CaptureReplayPlan replay, string owner)
     {
         var emitter = new ScalarExpressionEmitter(site, owner);
-        var result = emitter.Emit(root, root: true);
-        emitter.Replay = result.Replay;
+        Group result;
         if (site.DtoProjection is { } dto)
+            result = emitter.EmitProjection(dto, root);
+        else
         {
-            var field = dto.Field.Syntax.Span;
-            var select = dto.Select.Syntax.Span;
-            emitter.edits.Add(new(TextSpan.FromBounds(select.Start, field.Start), ""));
-            emitter.edits.Add(new(TextSpan.FromBounds(field.End, select.End), ""));
-            emitter.recipes.Add(dto.AliasBinding.ReplayRecipeId!);
-            emitter.recipes.Add(dto.ProjectBinding.ReplayRecipeId!);
-            emitter.recipes.Add("Korda.Orm.Sql.Select");
-            string alias = Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(dto.Alias, true);
-            emitter.Replay = $"{Orm}Sql.Select({Orm}Sql.Project<{dto.ResultTypeName}>({Orm}FieldOperations.As({result.Replay}, {alias})))";
+            result = emitter.Emit(root, root: true);
+            if (root.Binding.OperationId != "select.where")
+            {
+                emitter.recipes.Add("Korda.Orm.Sql.Select");
+                result = result with { Replay = Orm + "Sql.Select(" + result.Replay + ")" };
+            }
         }
-        else if (root.Binding.OperationId != "select.where")
-        {
-            emitter.recipes.Add("Korda.Orm.Sql.Select");
-            emitter.Replay = Orm + "Sql.Select(" + result.Replay + ")";
-        }
+        emitter.Replay = result.Replay;
         var used = site.BindingBoundaries.Single().Layouts.Values.SelectMany(l => l.OccurrenceTokenMap)
             .Select(o => o.SourceId).Distinct().Order();
         var ordinals = Enumerable.Range(0, site.Captures.Length);
@@ -66,6 +60,35 @@ internal sealed class ScalarExpressionEmitter
                 ordinals.Select(i => new ReplayBinding(i, i, null, null))))
             throw RewriteVerifier.Invalid("The scalar evaluation, replay and capture inventories differ.");
         return emitter;
+    }
+
+    private Group EmitProjection(DtoProjection dto, ScalarExpressionPlan root)
+    {
+        var captures = new SortedDictionary<int, string>();
+        var args = new List<string>();
+        var replay = new List<string>();
+        var select = dto.Select.Syntax.Span;
+        int position = select.Start;
+        for (int i = 0; i < dto.Columns.Length; i++)
+        {
+            var column = dto.Columns[i];
+            var field = column.Field.Syntax.Span;
+            edits.Add(new(TextSpan.FromBounds(position, field.Start), i == 0 ? owner + ".Project(" : ", "));
+            position = field.End;
+            var result = Emit(root.Operands[i], root: false);
+            string name = "column" + i;
+            args.Add(result.Type + " " + name);
+            foreach (int slot in result.Ordinals) captures.Add(slot, name + ".C" + slot);
+            recipes.Add(column.AliasBinding.ReplayRecipeId!);
+            string alias = Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(column.Alias, true);
+            replay.Add($"{Orm}FieldOperations.As({result.Replay}, {alias})");
+        }
+        edits.Add(new(TextSpan.FromBounds(position, select.End), ")"));
+        recipes.Add(dto.ProjectBinding.ReplayRecipeId!);
+        recipes.Add("Korda.Orm.Sql.Select");
+        var ordinals = captures.Keys.ToImmutableArray();
+        AppendGroup("Args", "Project", ordinals, args, captures.Values);
+        return new("Args", ordinals, $"{Orm}Sql.Select({Orm}Sql.Project<{dto.ResultTypeName}>({string.Join(", ", replay)}))");
     }
 
     internal static ScalarExpressionEmitter BuildConditional(ConditionalProjection choice, CompiledSitePlan site,
@@ -229,14 +252,20 @@ internal sealed class ScalarExpressionEmitter
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
         };
         recipes.Add(recipe);
-        string Token(int i) => Orm + "CapturedParameter<" + ScalarValueType.Of(site.Captures[i].Descriptor).Keyword + ">";
         var ordinals = sources.Keys.ToImmutableArray();
+        AppendGroup(type, function, ordinals, parameters, sources.Values);
+        return new(type, ordinals, replay);
+    }
+
+    private void AppendGroup(string type, string function, ImmutableArray<int> ordinals,
+        IEnumerable<string> parameters, IEnumerable<string> values)
+    {
+        string Token(int i) => Orm + "CapturedParameter<" + ScalarValueType.Of(site.Captures[i].Descriptor).Keyword + ">";
         string fields = string.Join(" ", ordinals.Select(i => $"internal readonly {Token(i)} C{i} = c{i};"));
         string constructor = ordinals.IsEmpty ? "" : "(" + string.Join(", ", ordinals.Select(i => $"{Token(i)} c{i}")) + ")";
         helpers.AppendLine($"    internal readonly struct {type}{constructor} {{ {fields} }}");
         // The node's capture runs in the helper body, after C# evaluated every source operand.
         // This also applies when a static extension call puts a named raw right operand first.
-        helpers.AppendLine($"    internal static {type} {function}({string.Join(", ", parameters)}) => new({string.Join(", ", sources.Values)});");
-        return new(type, ordinals, replay);
+        helpers.AppendLine($"    internal static {type} {function}({string.Join(", ", parameters)}) => new({string.Join(", ", values)});");
     }
 }

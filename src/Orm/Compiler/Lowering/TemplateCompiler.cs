@@ -22,29 +22,48 @@ internal static class TemplateCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
-        var (root, shape) = (dto?.ColumnType ?? ScalarValueType.Find(rowType))?.Member switch
+        IField ProjectedField(ScalarExpressionPlan operand, ScalarValueType type, string? alias)
         {
-            nameof(SqlTypes.Int8) => Render<sbyte>(e => fields.Leaf(e, SqlTypes.Int8)),
-            nameof(SqlTypes.NullableInt8) => Render<sbyte?>(e => fields.Leaf(e, SqlTypes.NullableInt8)),
-            nameof(SqlTypes.UInt8) => Render<byte>(e => fields.Leaf(e, SqlTypes.UInt8)),
-            nameof(SqlTypes.DecimalInteger) => Render<System.Numerics.BigInteger>(e => fields.Leaf(e, SqlTypes.DecimalInteger)),
-            nameof(SqlTypes.NullableDecimalInteger) => Render<System.Numerics.BigInteger?>(e => fields.Leaf(e, SqlTypes.NullableDecimalInteger)),
-            nameof(SqlTypes.NullableUInt8) => Render<byte?>(e => fields.Leaf(e, SqlTypes.NullableUInt8)),
-            nameof(SqlTypes.Int16) => Render<short>(e => fields.Leaf(e, SqlTypes.Int16)),
-            nameof(SqlTypes.NullableInt16) => Render<short?>(e => fields.Leaf(e, SqlTypes.NullableInt16)),
-            nameof(SqlTypes.UInt16) => Render<ushort>(e => fields.Leaf(e, SqlTypes.UInt16)),
-            nameof(SqlTypes.NullableUInt16) => Render<ushort?>(e => fields.Leaf(e, SqlTypes.NullableUInt16)),
-            nameof(SqlTypes.UInt32) => Render<uint>(e => fields.Leaf(e, SqlTypes.UInt32)),
-            nameof(SqlTypes.NullableUInt32) => Render<uint?>(e => fields.Leaf(e, SqlTypes.NullableUInt32)),
-            nameof(SqlTypes.Int32) => Render(fields.Int32),
-            nameof(SqlTypes.Int64) => Render(fields.Int64),
-            nameof(SqlTypes.Boolean) => Render(fields.Boolean),
-            nameof(SqlTypes.NullableBoolean) => Render(fields.NullableBoolean),
-            nameof(SqlTypes.Text) => Render(fields.Text),
-            nameof(SqlTypes.Float64) => Render<double>(e => fields.Leaf(e, SqlTypes.Float64)),
-            nameof(SqlTypes.Decimal) => Render<decimal>(e => fields.Leaf(e, SqlTypes.Decimal)),
-            _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
-        };
+            IField Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField)
+            {
+                var field = makeField(operand);
+                return alias is null ? field : field.As(alias);
+            }
+            return type.Member switch
+            {
+                nameof(SqlTypes.Int8) => Project<sbyte>(e => fields.Leaf(e, SqlTypes.Int8)),
+                nameof(SqlTypes.NullableInt8) => Project<sbyte?>(e => fields.Leaf(e, SqlTypes.NullableInt8)),
+                nameof(SqlTypes.UInt8) => Project<byte>(e => fields.Leaf(e, SqlTypes.UInt8)),
+                nameof(SqlTypes.DecimalInteger) => Project<System.Numerics.BigInteger>(e => fields.Leaf(e, SqlTypes.DecimalInteger)),
+                nameof(SqlTypes.NullableDecimalInteger) => Project<System.Numerics.BigInteger?>(e => fields.Leaf(e, SqlTypes.NullableDecimalInteger)),
+                nameof(SqlTypes.NullableUInt8) => Project<byte?>(e => fields.Leaf(e, SqlTypes.NullableUInt8)),
+                nameof(SqlTypes.Int16) => Project<short>(e => fields.Leaf(e, SqlTypes.Int16)),
+                nameof(SqlTypes.NullableInt16) => Project<short?>(e => fields.Leaf(e, SqlTypes.NullableInt16)),
+                nameof(SqlTypes.UInt16) => Project<ushort>(e => fields.Leaf(e, SqlTypes.UInt16)),
+                nameof(SqlTypes.NullableUInt16) => Project<ushort?>(e => fields.Leaf(e, SqlTypes.NullableUInt16)),
+                nameof(SqlTypes.UInt32) => Project<uint>(e => fields.Leaf(e, SqlTypes.UInt32)),
+                nameof(SqlTypes.NullableUInt32) => Project<uint?>(e => fields.Leaf(e, SqlTypes.NullableUInt32)),
+                nameof(SqlTypes.Int32) => Project(fields.Int32),
+                nameof(SqlTypes.Int64) => Project(fields.Int64),
+                nameof(SqlTypes.Boolean) => Project(fields.Boolean),
+                nameof(SqlTypes.NullableBoolean) => Project(fields.NullableBoolean),
+                nameof(SqlTypes.Text) => Project(fields.Text),
+                nameof(SqlTypes.Float64) => Project<double>(e => fields.Leaf(e, SqlTypes.Float64)),
+                nameof(SqlTypes.Decimal) => Project<decimal>(e => fields.Leaf(e, SqlTypes.Decimal)),
+                _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
+            };
+        }
+        IStatementPart part = dto is null
+            ? fields.Query(expression, e => ProjectedField(e, ScalarValueType.Find(rowType)!, null))
+            : Sql.Select(Sql.Project<object>([.. dto.Columns.Zip(expression.Operands,
+                (column, operand) => ProjectedField(operand, column.Type, column.Alias))]));
+        var known = SessionProfileFacts.ExactProfile(terminal, model, token);
+        foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
+            p => SqlRenderer.Compile(part, p, null), rejected, token))
+            Record(profile, new(template.Id, template.Sql, profile.Profile, template.Parameters, template.Lists,
+                template.Result) { AppliedRuleIds = template.AppliedRules });
+        var root = part.StatementNode;
+        var shape = part.DeclaredResult!;
         var steps = planner.Steps;
         var inputs = Enumerable.Range(0, steps.Count).ToImmutableArray();
         int bind = steps.Count;
@@ -53,8 +72,9 @@ internal static class TemplateCompiler
         var boundary = new BindingBoundaryPlan(0, BindingBoundaryKind.TerminalInternalBind, operation, terminal.Syntax.Span,
             inputs, bind, null, -1, [], layouts.ToImmutable(), 0, site.QueryLocal?.Span ?? site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
         var identity = ClrIdentityBuilder.FromSymbol(rowType, model.Compilation);
-        var recipes = expression.ReplayRecipes();
-        if (dto is not null) recipes = recipes.Append(dto.AliasBinding.ReplayRecipeId!).Append(dto.ProjectBinding.ReplayRecipeId!);
+        var recipes = dto is null ? expression.ReplayRecipes() :
+            dto.Columns.Zip(expression.Operands, (column, operand) => operand.ReplayRecipes().Append(column.AliasBinding.ReplayRecipeId!))
+                .SelectMany(column => column).Append(dto.ProjectBinding.ReplayRecipeId!);
         if (expression.Binding.OperationId != "select.where") recipes = recipes.Append(projection.ReplayRecipeId!);
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, [.. recipes],
             [.. captures.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. inputs, bind], [],
@@ -63,30 +83,6 @@ internal static class TemplateCompiler
         return new(site, captures, steps.ToImmutable(), planner.Groups, [], [boundary],
             [new([], 0, root, [.. usedCaptures], templates.ToImmutable())], "Args_" + site.SiteId,
             shape, identity.CanonicalName, [], [.. profiles.Where(p => templates.ContainsKey(p.Name))], replay, "Entry_" + site.SiteId) { ScalarExpression = expression, DtoProjection = dto };
-
-        (SqlNode, ResultShape) Render<T>(Func<ScalarExpressionPlan, Field<T>> buildField)
-        {
-            IStatementPart part;
-            if (dto is null)
-            {
-                part = fields.Query(expression, buildField);
-            }
-            else
-            {
-                var field = buildField(expression);
-                var type = field.Type.Descriptor;
-                var alias = SqlSemanticBuilder.Alias(field.Node, dto.Alias);
-                var column = SqlSemanticBuilder.ProjectColumn(alias, type, 0, ordinalAliases: false);
-                var query = SqlSemanticBuilder.SelectProjection([new(SqlSemanticBuilder.Unalias(alias), column.Alias, type)]);
-                part = new CompiledStatement(query, ResultShape.Flat([column]));
-            }
-            var known = SessionProfileFacts.ExactProfile(terminal, model, token);
-            foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
-                p => SqlRenderer.Compile(part, p, null), rejected, token))
-                Record(profile, new(template.Id, template.Sql, profile.Profile, template.Parameters, template.Lists,
-                    template.Result) { AppliedRuleIds = template.AppliedRules });
-            return (part.StatementNode, part.DeclaredResult!);
-        }
 
         void Record(ProfileCandidate profile, RenderedPlan template)
         {
