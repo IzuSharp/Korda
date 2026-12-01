@@ -171,6 +171,31 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     row["ReceiverRole"] != "Field" or row["ResultRuleId"] != "document.closed-query" or
                     operations.get(key) != {arm["OperationId"] for arm in arms}):
                 raise ValueError("Incomplete JSON query wrapper receivers: " + row["DocumentationId"])
+        if (row["ResultRuleId"] in {"xml.closed", "xml.captured-text", "xml.captured-value", "document.lexical", "document.runtime-value",
+                                    "aggregate.closed-order"} and row["OperationId"] is not None and
+                any((row["OperationId"], row["AvailabilityId"]) not in cells for cells in profile_cells.values())):
+            raise ValueError(f"ORMPC026 unavailable SQL/XML or aggregate binding for {row['DocumentationId']}")
+        shared = (row["DeclaringType"], row["MethodName"])
+        if shared in {("Korda.Orm.SqlData", "get_Data"), ("Korda.Orm.AggregateModifierOperations", "OrderBy")}:
+            data = shared[1] == "get_Data"
+            routes = ([("serialized", "value.serialized-data"), ("xml", "document.xml-lexical")] if data else [
+                ("array-or-group-concat", "aggregate.orderBy"), ("json-array", "document.aggregate-order"),
+                ("ordered", "aggregate.modifier.orderBy"), ("xml", "document.xml-aggregate-order")])
+            base_cells = {"array-or-group-concat": "aggregate.orderBy", "ordered": "combined-aggregate"}
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": base_cells.get(kind, "default")} for kind, op in routes]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != ("Descriptor" if data else "Field") or operations.get(key) != {op for _, op in routes} or
+                    any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
+                raise ValueError(f"ORMPC026 invalid shared serialized-data or aggregate-order routes for {row['DocumentationId']}")
+            continue
+        if row["DeclaringType"] == "Korda.Orm.XmlModelOperations" and row["MethodName"] in {"GetXmlDocumentField", "WithXmlDocumentField"}:
+            suffix = "replace-field" if row["MethodName"].startswith("With") else "read-field"
+            arms = [{"ReceiverKind": kind, "OperationId": f"model.e14.{kind}.{suffix}", "AvailabilityId": f"model.e14.{kind}.{suffix}"}
+                    for kind in ("isdocument", "isnotdocument")]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or operations.get(key) != {arm["OperationId"] for arm in arms} or
+                    any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
+                raise ValueError(f"ORMPC026 invalid XML document test routes for {row['DocumentationId']}")
             continue
         if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and row["MethodName"] in {
                 "GetJsonNullOption", "WithJsonNullOption", "GetJsonBaseType", "WithJsonBaseType"}:

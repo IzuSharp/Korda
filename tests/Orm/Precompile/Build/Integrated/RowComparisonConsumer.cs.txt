@@ -430,6 +430,76 @@ internal static class RowComparisonConsumer
             }
             catch (KordaOrmException error) when (!postgresJson && error.Code == "KORM-DIALECT-001" && error.Operation == binaryAccessRejection) { }
 #endif
+            int xmlAttributes = original ? OriginalRows.XmlAttributeCount(session) : CompiledRows.XmlAttributeCount(session);
+            int fieldMode = original ? OriginalRows.XmlFieldPassingMode(session) : CompiledRows.XmlFieldPassingMode(session);
+            var xmlTrace = new List<string>();
+            SqlXml Lexical() { xmlTrace.Add("xml"); return SqlXml.ValueOf("<r>雪</r>"); }
+            OrmSession XmlSession() { xmlTrace.Add("session"); return session; }
+            int Passing(Func<SqlXml> read) => original ? OriginalRows.XmlLexicalPassingMode(read, XmlSession) :
+                CompiledRows.XmlLexicalPassingMode(read, XmlSession);
+            if (xmlAttributes != 1 || fieldMode != (int)XmlPassingMode.ByValue || Passing(Lexical) != (int)XmlPassingMode.ByReference ||
+                !xmlTrace.SequenceEqual(["xml", "session"]))
+                throw new Exception("XML fields, lexical passing convention or evaluation order changed.");
+            xmlTrace.Clear();
+            try { Passing(() => { xmlTrace.Add("null"); return null!; }); throw new Exception("The discarded XML value skipped snapshot validation."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && error.Operation == "Capture") { }
+            if (!xmlTrace.SequenceEqual(["null"])) throw new Exception("An invalid XML snapshot crossed the session boundary.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            string Markup() { xmlTrace.Add("markup"); return "<r>snow</r>"; }
+            bool postgresXml = db.GetType().Namespace == "Npgsql";
+            void VerifyXml<T>(Func<T> run, T expected, string rejection)
+            {
+                try
+                {
+                    T actual = run();
+                    if (!postgresXml || !EqualityComparer<T>.Default.Equals(actual, expected))
+                        throw new Exception($"Unexpected XML operation value {actual}.");
+                }
+                catch (KordaOrmException error) when (!postgresXml && error.Code == "KORM-DIALECT-001" && error.Operation == rejection) { }
+            }
+            VerifyXml(() => original ? OriginalRows.SqlXmlElement(session) : CompiledRows.SqlXmlElement(session),
+                "<r n=\"1\">a&amp;b</r>", "XML");
+            VerifyXml(() => (original ? OriginalRows.SqlXmlQuery(() => SqlXml.ValueOf("<r><n>one</n><n>two</n></r>"), session) :
+                CompiledRows.SqlXmlQuery(() => SqlXml.ValueOf("<r><n>one</n><n>two</n></r>"), session))?.Data,
+                "<n>one</n><n>two</n>", "XML");
+            xmlTrace.Clear();
+            VerifyXml(() => original ? OriginalRows.SqlXmlContent(Lexical, XmlSession) : CompiledRows.SqlXmlContent(Lexical, XmlSession),
+                "<r>雪</r>", "XML");
+            if (!xmlTrace.SequenceEqual(["xml", "session"])) throw new Exception("XML value evaluation order changed.");
+            xmlTrace.Clear();
+            VerifyXml(() => original ? OriginalRows.SqlXmlParseText(Markup, XmlSession) : CompiledRows.SqlXmlParseText(Markup, XmlSession),
+                "<r>snow</r>", "XML");
+            if (!xmlTrace.SequenceEqual(["markup", "session"])) throw new Exception("XML text capture moved after session evaluation.");
+            VerifyXml(() => original ? OriginalRows.SqlXmlNotDocument(session) : CompiledRows.SqlXmlNotDocument(session), 2, "xml.is-document");
+#endif
+            string xmlLexeme = original ? OriginalRows.XmlLexicalText(session) : CompiledRows.XmlLexicalText(session);
+            string geometryLexeme = original ? OriginalRows.GeometryLexicalText(session) : CompiledRows.GeometryLexicalText(session);
+            int xmlHash = original ? OriginalRows.XmlProcessHash(session) : CompiledRows.XmlProcessHash(session);
+            if (xmlLexeme != "<unparsed" || geometryLexeme != "POINT(4 5)" || xmlHash != StringComparer.Ordinal.GetHashCode("<process/>"))
+                throw new Exception("Serialized data or its process-local ordinal hash changed.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            void VerifyOrder<T>(Func<T> run, T expected, string? rejection)
+            {
+                try
+                {
+                    var value = run();
+                    if (rejection is not null || !EqualityComparer<T>.Default.Equals(value, expected))
+                        throw new Exception($"Unexpected aggregate ordering value {value}.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == rejection) { }
+            }
+            VerifyOrder(() => original ? OriginalRows.OrderedRank(session) : CompiledRows.OrderedRank(session), 2L, null);
+            VerifyOrder(() => original ? OriginalRows.OrderedGroupConcat(session) : CompiledRows.OrderedGroupConcat(session), "rye,tea", null);
+            string? ReadJsonOrder()
+            {
+                var result = original ? OriginalRows.OrderedJsonArray(session) : CompiledRows.OrderedJsonArray(session);
+                using var parsed = System.Text.Json.JsonDocument.Parse(result!.Value.JsonData());
+                return string.Join(",", parsed.RootElement.EnumerateArray().Select(e => e.GetInt32()));
+            }
+            VerifyOrder(ReadJsonOrder, "43,21", null);
+            VerifyOrder(() => original ? OriginalRows.OrderedXmlElements(session) : CompiledRows.OrderedXmlElements(session), "<n>rye</n><n>tea</n>",
+                postgresXml ? null : "XML");
+#endif
             int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
             int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
             if (arrayAppendOperand != 17 || arrayElements != 2) throw new Exception("Array inspection changed the typed value or field count.");

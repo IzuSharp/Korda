@@ -22,6 +22,7 @@ internal sealed partial class StructuralSqlOperand
         Field<double?> f => Select(f, second),
         Field<decimal> f => Select(f, second),
         Field<decimal?> f => Select(f, second),
+        Field<SqlXml> f => Select(f, second),
         Field<JsonText> f => Select(f, second),
         Field<JsonText?> f => Select(f, second),
         Field<JsonbText> f => Select(f, second),

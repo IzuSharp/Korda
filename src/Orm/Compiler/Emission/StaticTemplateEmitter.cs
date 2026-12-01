@@ -46,7 +46,8 @@ internal static partial class StaticTemplateEmitter
 
     internal static string FieldType(SqlTypeDescriptor descriptor) =>
         descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity && descriptor.Nullability == SqlNullability.Nullable
-            ? "string?" : RuntimeType(descriptor);
+            ? "string?" : descriptor.Id.Value == "xml" && descriptor.Nullability == SqlNullability.Nullable
+                ? RuntimeType(descriptor) + "?" : RuntimeType(descriptor);
 
     private static string Descriptor(SqlTypeDescriptor descriptor, string type)
     {
@@ -93,7 +94,8 @@ internal static partial class StaticTemplateEmitter
             if (member.Kind != ResultMemberKind.Scalar || member.Nested is not null || member.FirstOrdinal != i ||
                 member.Width != 1 || column.Ordinal != i)
                 throw RewriteVerifier.Invalid("The SQL result does not have contiguous scalar columns.");
-            var type = singleColumnType == "string?" ? "string" : singleColumnType ?? RuntimeType(column.Type);
+            var type = singleColumnType is { } carrier && carrier.EndsWith('?') && column.Type.RuntimeClrType is { IsValueType: false }
+                ? carrier[..^1] : singleColumnType ?? RuntimeType(column.Type);
             columns.Add($"new {Orm}ResultColumn({i}, {Literal(column.Alias)}, {Descriptor(column.Type, type)}, {Literal(column.ConversionId)})");
             members.Add($"new {Orm}ResultMember({Literal(member.Name)}, {i}, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, type)})");
         }

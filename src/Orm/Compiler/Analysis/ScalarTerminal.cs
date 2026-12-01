@@ -58,5 +58,7 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
     }
 
     internal static ScalarValueType? ResultType(ITypeSymbol row, Microsoft.CodeAnalysis.Compilation compilation) =>
-        ScalarValueType.Find(row) ?? DocumentScalar.Find(row) ?? PostgresDeclarationRecipe.Result(row, compilation);
+        ScalarValueType.Find(row) ?? DocumentScalar.Find(row) ??
+        (SymbolEqualityComparer.Default.Equals(row, compilation.GetTypeByMetadataName("Korda.Orm.SqlXml")) ? ScalarValueType.Xml : null) ??
+        PostgresDeclarationRecipe.Result(row, compilation);
 }

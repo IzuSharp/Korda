@@ -83,6 +83,7 @@ internal static class StructuralInputEmitter
                 StructuralInputType.DeclaredType => "declaration",
                 StructuralInputType.Int32 => Orm + "SqlTypes.Int32",
                 StructuralInputType.Text => Orm + "SqlTypes.Text",
+                StructuralInputType.Xml => Orm + "SqlXml.Type",
                 StructuralInputType.Json => Orm + "Sql.GetDataType<" + Orm + "JsonText>()",
                 StructuralInputType.Jsonb => Orm + "Sql.GetDataType<" + Orm + "JsonbText>()",
                 _ => throw RewriteVerifier.Invalid("Unknown SQL snapshot type.")
@@ -114,7 +115,17 @@ internal static class StructuralInputEmitter
             if (key != replayArguments.Count) throw RewriteVerifier.Invalid("The field overload replay requires consecutive explicit arguments.");
             replayArguments.Add(SyntaxFactory.Argument(SyntaxFactory.ParseExpression(names[key])));
         }
-        var replayCall = original.WithArgumentList(SyntaxFactory.ArgumentList(SyntaxFactory.SeparatedList(replayArguments)));
+        var target = original.Expression;
+        if (input.Method.ResultRuleId == "xml.captured-value")
+        {
+            if (input.Call.TargetMethod.ContainingType.Name == nameof(XmlQueryPassingStep))
+                replayArguments.Add(SyntaxFactory.Argument(SyntaxFactory.ParseExpression(Orm + "SqlTypes.NullableReference(" + Orm + "SqlXml.Type)")));
+            else if (input.Call.TargetMethod.ContainingType.Name == nameof(XmlExistsPassingStep) &&
+                input.Call.TargetMethod.Name == nameof(XmlExistsPassingStep.PassingByValue) && target is MemberAccessExpressionSyntax member)
+                // The original lexical PassingByValue overload delegates to the reference passing operation.
+                target = member.WithName(SyntaxFactory.IdentifierName(nameof(XmlExistsPassingStep.PassingByRef)));
+        }
+        var replayCall = original.WithExpression(target).WithArgumentList(SyntaxFactory.ArgumentList(SyntaxFactory.SeparatedList(replayArguments)));
         var body = query.ReplaceNode(original, replayCall);
         string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
         declarations.Add(callback + " replay");

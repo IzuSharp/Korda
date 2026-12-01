@@ -42,6 +42,7 @@ internal static class StructuralFieldDispatch
             Field<SqlArray<bool>> field => operation.Run(field),
             Field<SqlArray<bool?>> field => operation.Run(field),
             Field<SqlArray<string?>> field => operation.Run(field),
+            Field<SqlXml> field => operation.Run(field),
             Field<JsonText> field => operation.Run(field),
             Field<JsonText?> field => operation.Run(field),
             Field<JsonbText> field => operation.Run(field),

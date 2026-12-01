@@ -144,6 +144,17 @@ var controlNames = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new Js
 getControlName["ReceiverOperations"]![0]!["OperationId"] = "r02.model.savepoint.name";
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(controlNames.ToJsonString())), "release and savepoint control receiver mix-up");
 
+var aggregateOrder = rows.First(row => (string?)row!["DeclaringType"] == "Korda.Orm.AggregateModifierOperations" &&
+    (string?)row["MethodName"] == "OrderBy")!.DeepClone();
+var orderRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(aggregateOrder) };
+aggregateOrder["ReceiverOperations"]![2]!["AvailabilityId"] = "aggregate.modifier.orderBy";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(orderRows.ToJsonString())), "the ordered aggregate requires the combined-aggregate availability");
+
+var xmlDocument = rows.Single(row => (string?)row!["MethodName"] == "GetXmlDocumentField")!.DeepClone();
+var xmlRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(xmlDocument) };
+xmlDocument["ReceiverOperations"]![1]!["OperationId"] = xmlDocument["ReceiverOperations"]![0]!["OperationId"]!.DeepClone();
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(xmlRows.ToJsonString())), "negated XML test cannot claim the positive test operation");
+
 var accessRow = rows.Single(row => (string?)row!["MethodName"] == "GetJsonGetElementAsTextIndex")!.DeepClone();
 var jsonAccess = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(accessRow) };
 accessRow["ReceiverOperations"]![1]!["AvailabilityId"] = accessRow["ReceiverOperations"]![0]!["AvailabilityId"]!.DeepClone();
