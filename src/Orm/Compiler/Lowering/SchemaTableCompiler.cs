@@ -43,9 +43,9 @@ internal static class SchemaTableCompiler
     }
 
     internal static (Table Table, ImmutableArray<ProjectionItem> Items, ResultShape Shape)? Project(
-        SchemaTablePlan relation, ImmutableArray<SchemaProjectionField> fields, ImmutableArray<ITypeSymbol> carriers)
+        SchemaTablePlan relation, ImmutableArray<SchemaProjectionField> fields, ImmutableArray<ITypeSymbol> carriers, Microsoft.CodeAnalysis.Compilation compilation)
     {
-        if (fields.IsEmpty || fields.Length != carriers.Length || fields.Any(field => field.Column.Column.Nullable) ||
+        if (fields.IsEmpty || fields.Length != carriers.Length ||
             Declare(relation, null, out _) is not { } table) return null;
         var declared = table.Node.DeclaredColumns.ToDictionary(c => c.Name.Segments[0], StringComparer.Ordinal);
         var result = ImmutableArray.CreateBuilder<ResultColumn>(fields.Length);
@@ -53,7 +53,7 @@ internal static class SchemaTableCompiler
         for (int i = 0; i < fields.Length; i++)
         {
             var node = declared[fields[i].Column.Column.Name];
-            if (ScalarValueType.Find(carriers[i])?.Descriptor.ClrIdentity != node.Type.ClrIdentity) return null;
+            if (ClrIdentityBuilder.FromSymbol(carriers[i], compilation) != node.Type.ClrIdentity) return null;
             var column = SqlSemanticBuilder.ProjectColumn(node, node.Type, i, ordinalAliases: fields.Length > 1);
             result.Add(column);
             items.Add(new(node, column.Alias, node.Type));

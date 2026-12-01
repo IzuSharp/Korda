@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 
 namespace Korda.Orm;
 
@@ -31,6 +32,8 @@ internal static class MySqlDocumentPathWriter
             throw Guard("path-parameter", "JSON_TABLE requires a fixed path at preparation.");
         if (!Singular(path.Value))
             throw Guard("path-cardinality", "An array wildcard, range or unverified path may select a sequence.");
+        if (path.Value.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
+            throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
         string sqlPath = path.Value.Replace("'", "''", StringComparison.Ordinal);
         string empty = scalarJson ? ScalarPolicy(node.OnEmpty) : Outcome(node.OnEmpty, query, writer.Profile);
         string error = scalarJson ? ScalarPolicy(node.OnError) : Outcome(node.OnError, query, writer.Profile);
@@ -146,15 +149,24 @@ internal static class MySqlDocumentPathWriter
             {
                 if (i < path.Length && path[i] == '"')
                 {
-                    i++;
+                    int quotedStart = i++;
                     while (i < path.Length && path[i] != '"')
                     {
-                        if (path[i] == '\\' || char.IsControl(path[i]) ||
-                            !System.Text.Rune.TryGetRuneAt(path, i, out var rune)) return false;
-                        i += rune.Utf16SequenceLength;
+                        if (path[i] == '\\') i++;
+                        i++;
                     }
-                    if (i == path.Length) return false;
+                    if (i >= path.Length) return false;
                     i++;
+                    try
+                    {
+                        // Reading the token also rejects unpaired surrogate escapes before SQL is emitted.
+                        using var token = JsonDocument.Parse(path.AsMemory(quotedStart, i - quotedStart));
+                        _ = token.RootElement.GetString();
+                    }
+                    catch (Exception error) when (error is JsonException or ArgumentException or InvalidOperationException)
+                    {
+                        return false;
+                    }
                 }
                 else
                 {

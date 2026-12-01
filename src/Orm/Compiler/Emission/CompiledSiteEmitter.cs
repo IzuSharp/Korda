@@ -73,7 +73,7 @@ internal static class CompiledSiteEmitter
         else if (plan.DeclaredCommand is { } declared)
         {
             if (declared.Constructor.Syntax != query || plan.ResultShape is not null ||
-                declared.Operands.Any(o => !ScalarExpressionEmitter.Supports(o.Field))) return false;
+                declared.Operands.Any(o => !ScalarExpressionEmitter.Supports(o.Expression))) return false;
         }
         else if (plan.Ddl is { } ddl)
         {
@@ -136,8 +136,11 @@ internal static class CompiledSiteEmitter
             missReason = "The query is not a direct terminal operand.";
             return false;
         }
-        string resultType = plan.ResultShape is { Columns.Length: > 1 } ? terminal!.RowType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) :
-            plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarResultType(terminal!.RowType));
+        var rowFormat = SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
+            SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
+        string resultType = plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
+            ? terminal!.RowType.ToDisplayString(rowFormat)
+            : plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarResultType(terminal!.RowType));
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (plan.FixedCte is { } fixedCte)

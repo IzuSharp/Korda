@@ -11,16 +11,21 @@ internal static class DeclaredCommandEmitter
         DeclaredCommandPlan command, CaptureReplayPlan replay, string owner)
     {
         const string orm = "global::Korda.Orm.";
-        if (command.Constructor.Syntax is not InvocationExpressionSyntax syntax || command.Binding.ReplayRecipeId != "Korda.Orm.Sql.Command" ||
+        var source = command.Fragment?.Call ?? command.Constructor;
+        var sourceBinding = command.Fragment?.Binding ?? command.Binding;
+        if (source.Syntax is not InvocationExpressionSyntax syntax ||
+            sourceBinding.ReplayRecipeId is not ("Korda.Orm.Sql.Raw" or "Korda.Orm.Sql.Fragment" or "Korda.Orm.Sql.Command") ||
+            source.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != sourceBinding.DocumentationId ||
             command.Constructor.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != command.Binding.DocumentationId ||
-            !replay.ReplayRecipeIds.SequenceEqual(command.Operands.SelectMany(o => o.ReplayRecipes()).Append(command.Binding.ReplayRecipeId)))
+            command.Fragment is not null && command.Binding.ReplayRecipeId != "Korda.Orm.SqlFragment.AsCommand" ||
+            !replay.ReplayRecipeIds.SequenceEqual(command.ReplayRecipes()))
             throw RewriteVerifier.Invalid("Invalid declared-command replay.");
         var emitter = new ScalarExpressionEmitter(site, owner);
-        var groups = command.Operands.Select(o => emitter.Emit(o.Field, root: false)).ToArray();
+        var groups = command.Operands.Select(o => emitter.Emit(o.Expression, root: false)).ToArray();
         var slots = groups.SelectMany((g, i) => g.Ordinals.Select(o => (Input: i, Ordinal: o))).OrderBy(slot => slot.Ordinal).ToArray();
         if (!slots.Select(s => s.Ordinal).SequenceEqual(Enumerable.Range(0, site.Captures.Length)))
             throw RewriteVerifier.Invalid("The declared SQL fields do not own all frozen captures.");
-        var sqlParameters = command.Constructor.TargetMethod.Parameters;
+        var sqlParameters = source.TargetMethod.Parameters;
         int paramsStart = sqlParameters.Length - 3;
         string Name(int index) => index < paramsStart ? sqlParameters[index + 2].Name :
             index == paramsStart ? sqlParameters[^1].Name : "part" + index;
@@ -38,23 +43,29 @@ internal static class DeclaredCommandEmitter
                 throw RewriteVerifier.Invalid("Invalid SQL template field witness.");
             string helper = "Part" + i;
             edits.Add(new(wrap.Expression.Span, owner + "." + helper));
-            wrappers.Add($"internal static {group.Type} {helper}({group.Type} field) => field;");
+            string parameter = part.Call.TargetMethod.Parameters[0].Name;
+            wrappers.Add($"internal static {group.Type} {helper}({group.Type} {parameter}) => {parameter};");
             replayArgs.Add(orm + "SqlTemplatePart.From(" + group.Replay + ")");
         }
         var parameters = slots.Select(s => orm + "CapturedParameter<" + ScalarValueType.CaptureKeyword(site.Captures[s.Ordinal]) + "> c" + s.Ordinal);
         var members = slots.Select(s => $"internal readonly {orm}CapturedParameter<{ScalarValueType.CaptureKeyword(site.Captures[s.Ordinal])}> C{s.Ordinal} = c{s.Ordinal};");
         var values = slots.Select(s => Name(s.Input) + ".C" + s.Ordinal);
+        string method = source.TargetMethod.Name;
+        string finalize = command.Fragment is null ? "" : "internal Args AsCommand(bool allowAllRows = false) => this;";
+        string replayCall = $"{orm}Sql.{method}({string.Join(", ", replayArgs)})";
+        if (command.Fragment is { } fragment) replayCall += fragment.AllowAllRows ? ".AsCommand(true)" : ".AsCommand(false)";
         string helpers = emitter.Helpers + $$"""
                 internal readonly struct Args({{string.Join(", ", new[] { orm + "SqlProfile profile" }.Concat(parameters))}})
                 {
                     internal readonly {{orm}}SqlProfile Profile = profile;
                     {{string.Join("\n", members)}}
+                    {{finalize}}
                 }
                 {{string.Join("\n", wrappers)}}
-                internal static Args Command({{string.Join(", ", inputs)}}) =>
+                internal static Args {{method}}({{string.Join(", ", inputs)}}) =>
                     new({{string.Join(", ", new[] { "profile" }.Concat(values))}});
             """;
-        edits.Add(new(syntax.Expression.Span, owner + ".Command"));
-        return (edits, helpers, $"{orm}Sql.Command({string.Join(", ", replayArgs)})");
+        edits.Add(new(syntax.Expression.Span, owner + "." + method));
+        return (edits, helpers, replayCall);
     }
 }
