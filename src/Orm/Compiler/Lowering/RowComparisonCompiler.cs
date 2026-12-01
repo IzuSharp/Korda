@@ -192,7 +192,7 @@ internal sealed partial class ScalarFieldCompiler
             if (FixedRowComparison.RowSubqueryKind(expression.Invocation.TargetMethod.Parameters[^1].Type) is { } subquery)
             {
                 var operand = operands[1];
-                var query = Subquery(subquery == "QuantifiedQuery" ? operand.Operands.Single() : operand);
+                var query = FixedRowSubquery(subquery == "QuantifiedQuery" ? operand.Operands.Single() : operand);
                 if (expression.Binding.OperationId == "row.membership")
                     return RowSemantics.In(left, empty, query, name == "NotIn");
                 var comparison = RowComparisonKind(expression);
@@ -240,10 +240,10 @@ internal sealed partial class ScalarFieldCompiler
                 _ => throw new InvalidOperationException("Unknown row comparison binding.")
             };
 
-    private Query<object> Subquery(ScalarExpressionPlan expression)
+    private Query<object> FixedRowSubquery(ScalarExpressionPlan expression)
     {
         if (expression.Binding.OperationId == "select.where")
-            return Subquery(expression.Operands[0]).Where(Predicate(expression.Operands[1]));
+            return FixedRowSubquery(expression.Operands[0]).Where(Predicate(expression.Operands[1]));
         if (expression.Binding.OperationId is not ("select.projection" or "select.distinct-projection") ||
             expression.Binding.ResultRuleId != "projection.row")
             throw new InvalidOperationException("A fixed row subquery requires a proved typed SELECT.");
