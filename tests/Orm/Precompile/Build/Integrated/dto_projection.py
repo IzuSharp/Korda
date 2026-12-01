@@ -35,6 +35,9 @@ def verify(root, config, version, env, run):
     sites = [s for s in sites if s not in table_rows]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
     assert len(rows) == 21 and all("row.constructor" in s["bindingIds"] for s in rows)
+    erased = [site for site in sites if "Korda.Orm.SeekOperations.SeekValues" in site["replay"]["recipeIds"]]
+    assert len(erased) == 2 and all({"query.seek", "query.order", "atom.a02.literal"} <= set(site["bindingIds"]) for site in erased)
+    sites = [site for site in sites if site not in erased]
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
     assert len(ranges) == 10 and len(nulls) == 3

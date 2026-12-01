@@ -88,6 +88,19 @@ internal static class RowComparisonConsumer
             CheckMappedFields(session, original, hit);
             CheckTableBags(session, original);
             CheckConvertedPages(session, original, hit);
+            foreach (int point in new[] { 1, 2, 3 })
+            {
+                var trace = new List<string>();
+                int Read() { trace.Add("point"); return point; }
+                OrmSession Open() { trace.Add("session"); return session; }
+                long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int before = original ? OriginalRows.ErasedBefore(Read, Open) : CompiledRows.ErasedBefore(Read, Open);
+                int after = original ? OriginalRows.ErasedAfter(Read, Open) : CompiledRows.ErasedAfter(Read, Open);
+                if (before != (point > 2 ? 2 : 0) || after != (point < 2 ? 2 : 0) ||
+                    !trace.SequenceEqual(["point", "session", "point", "session"]) ||
+                    Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 2))
+                    throw new Exception("The projected witness, direction or captured cursor point changed.");
+            }
             long tableStart = Table.Define(Sql.Name("scope_id_probe")).Id.Value;
             int equalId = original ? OriginalRows.TableEqual(session) : CompiledRows.TableEqual(session);
             int unequalId = original ? OriginalRows.TableUnequal(session) : CompiledRows.TableUnequal(session);

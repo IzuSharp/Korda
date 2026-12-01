@@ -71,6 +71,12 @@ internal sealed partial class ScalarFieldCompiler
     {
         var method = expression.Invocation.TargetMethod;
         bool before = method.Name is nameof(SeekOperations.SeekBefore) or nameof(SeekOperations.AddSeekBefore);
+        if (QueryOrderProof.ErasedCursor(method))
+        {
+            IField[] cursor = [.. expression.RawOperands.Select(value => RawRowField(captures[value.CaptureOrdinal].ValueType.SpecialType,
+                value.CaptureOrdinal, captures[value.CaptureOrdinal].Descriptor))];
+            return SeekOperations.BindKnownCursorFields(source, expression.ConstantValue is true ? SeekDirection.Before : SeekDirection.After, cursor);
+        }
         if (FixedRowComparison.FieldSequence(method.Parameters[^1].Type) is not null)
         {
             IField[] fields = [.. expression.Operands.Skip(1).Select(Field)];

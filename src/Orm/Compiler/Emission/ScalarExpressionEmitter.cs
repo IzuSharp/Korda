@@ -332,6 +332,12 @@ internal sealed partial class ScalarExpressionEmitter
                 parameters.Add(Orm + "PostgresTypeDeclaration<" + range.ValueType.Keyword + "> " + name);
                 replayOperands.Add(Orm + "AdvancedTypeCatalog." + range.Member);
             }
+            else if (QueryOrderProof.ErasedCursor(method) && parameter.Ordinal == 1)
+            {
+                if (node.ConstantValue is not bool before) throw RewriteVerifier.Invalid("The erased cursor direction was not proved.");
+                parameters.Add("bool " + name);
+                replayOperands.Add(before ? "true" : "false");
+            }
             else if (QueryOrderProof.Page(node.Binding.OperationId) && QueryOrderProof.FixedPageArgument(method, parameter))
             {
                 parameters.Add(parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " " + name);

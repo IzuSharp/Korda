@@ -26,6 +26,13 @@ internal static class OrderedCursorCases
             $"QueryOperations.Except(other: {right}, query: {left}).AddOrderBy(1)"
         };
         RowSubqueryCases.VerifyCases(basis, profiles, "TerminalQueryOperators", 2, terminalQueries, directQuery: true);
+        string witnessed = "Sql.Select(Sql.Literal(2)).OrderBy(key1: Sql.Literal(2))";
+        RowSubqueryCases.VerifyCases(basis, profiles, "BoxedCursor", 2, [
+            $"{witnessed}.SeekValues(true, values[0])",
+            $"SeekOperations.SeekValues(values: new object?[] {{ values[0] }}, before: false, query: {witnessed})",
+            $"{witnessed}.AddOrderBy(key1: Sql.Literal(2)).SeekValues(true, values[0], values[1])",
+            $"{witnessed}.SeekValues(false, values[0], values[1])"
+        ], directQuery: true);
 
         var pages = new List<string>();
         foreach (string name in new[] { "Limit", "Offset" })
