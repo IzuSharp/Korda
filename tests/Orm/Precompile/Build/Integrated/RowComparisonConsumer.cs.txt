@@ -511,6 +511,11 @@ internal static class RowComparisonConsumer
             if (x != 19 || y != -7 || correlation is not double actual || Math.Abs(actual - 1) > 1e-9 ||
                 count != 0 || fraction != 0.75 || rank != 2)
                 throw new Exception($"Paired operands or percentile changed: x {x}, y {y}, corr {correlation}, count {count}, fraction {fraction}, rank {rank}.");
+            string? referenceMode = original ? OriginalRows.OrderedReferenceMode(session) : CompiledRows.OrderedReferenceMode(session);
+            int? emptyMode = original ? OriginalRows.EmptyFilteredMode(session) : CompiledRows.EmptyFilteredMode(session);
+            int? sequenceMinimum = original ? OriginalRows.FilteredMinimumSequence(session) : CompiledRows.FilteredMinimumSequence(session);
+            if (referenceMode != "a" || emptyMode is not null || sequenceMinimum != 2)
+                throw new Exception($"MODE or aggregate FILTER lost its reference input, SQL NULL or predicate sequence: {referenceMode}, {emptyMode}, {sequenceMinimum}.");
 #endif
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }

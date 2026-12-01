@@ -99,6 +99,24 @@ internal static class StructuralSetAggregate
         _ => throw Unknown(at)
     };
 
+    internal sealed class Filter(object? predicate, IOperation at) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => predicate switch
+        {
+            Condition condition => field.FilterWhere(condition),
+            Condition[] conditions => field.FilterWhere(conditions),
+            IEnumerable<Condition> conditions => field.FilterWhere(conditions),
+            Field<bool> flag => field.FilterWhere(flag),
+            Field<bool?> flag => field.FilterWhere(flag),
+            _ => throw Unknown(at)
+        };
+    }
+
+    internal sealed class OrderMode(IField key, SortDirection direction, NullOrder nulls) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => OrderedAggregateFunctionOfDeferredType.Ordered(field, key, direction, nulls);
+    }
+
     internal sealed class Text(string name, object?[] args, IOperation at) : IStructuralFieldOperation
     {
         public object Run<T>(Field<T> field) => (name, args) switch

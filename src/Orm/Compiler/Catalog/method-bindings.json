@@ -532423,6 +532423,363 @@
       "EvaluationRecipeId": "evaluate-children",
       "ReplayRecipeId": "Korda.Orm.AggregateModel.WithAggregatePercentile",
       "AvailabilityId": "model.e08.withAggregatePercentile"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModifierOperations.FilterWhere``1(Korda.Orm.Field{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+      "MethodName": "FilterWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.filter",
+      "ReceiverRole": "Aggregate",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
+      "ResultRuleId": "aggregate.filter",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
+      "AvailabilityId": "aggregate.filter"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModifierOperations.FilterWhere``1(Korda.Orm.Field{``0},Korda.Orm.Condition[])",
+      "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+      "MethodName": "FilterWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Condition[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.filter",
+      "ReceiverRole": "Aggregate",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
+      "ResultRuleId": "aggregate.filter",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
+      "AvailabilityId": "aggregate.filter"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModifierOperations.FilterWhere``1(Korda.Orm.Field{``0},Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+      "MethodName": "FilterWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.filter",
+      "ReceiverRole": "Aggregate",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
+      "ResultRuleId": "aggregate.filter",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
+      "AvailabilityId": "aggregate.filter"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModifierOperations.FilterWhere``1(Korda.Orm.Field{``0},Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+      "MethodName": "FilterWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.filter",
+      "ReceiverRole": "Aggregate",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
+      "ResultRuleId": "aggregate.filter",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
+      "AvailabilityId": "aggregate.filter"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModifierOperations.FilterWhere``1(Korda.Orm.Field{``0},System.Collections.Generic.IEnumerable{Korda.Orm.Condition})",
+      "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+      "MethodName": "FilterWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.filter",
+      "ReceiverRole": "Aggregate",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
+      "ResultRuleId": "aggregate.filter",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
+      "AvailabilityId": "aggregate.filter"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderBy``1(Korda.Orm.Field{``0},Korda.Orm.SortDirection,Korda.Orm.NullOrder)",
+      "DeclaringType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType",
+      "MethodName": "WithinGroupOrderBy",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SortDirection",
+        "Korda.Orm.NullOrder"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.withinGroupOrderBy.deferred",
+      "ReceiverRole": "Aggregate",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "sort.direction"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "sort.null-order"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderBy",
+      "ResultRuleId": "aggregate.deferred-mode",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderBy",
+      "AvailabilityId": "aggregate.withinGroupOrderBy.deferred"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderBy``1(Korda.Orm.Field{System.Nullable{``0}},Korda.Orm.SortDirection,Korda.Orm.NullOrder)",
+      "DeclaringType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType",
+      "MethodName": "WithinGroupOrderBy",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+        "Korda.Orm.SortDirection",
+        "Korda.Orm.NullOrder"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "aggregate.withinGroupOrderBy.deferred",
+      "ReceiverRole": "Aggregate",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "sort.direction"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "sort.null-order"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderBy",
+      "ResultRuleId": "aggregate.deferred-mode",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderBy",
+      "AvailabilityId": "aggregate.withinGroupOrderBy.deferred"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderByReference``1(Korda.Orm.Field{``0},Korda.Orm.SortDirection,Korda.Orm.NullOrder)",
+      "DeclaringType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType",
+      "MethodName": "WithinGroupOrderByReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SortDirection",
+        "Korda.Orm.NullOrder"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "aggregate.withinGroupOrderBy.deferred",
+      "ReceiverRole": "Aggregate",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "sort.direction"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "sort.null-order"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderByReference",
+      "ResultRuleId": "aggregate.deferred-mode",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderByReference",
+      "AvailabilityId": "aggregate.withinGroupOrderBy.deferred"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Mode",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Mode",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.OrderedAggregateFunctionOfDeferredType",
+      "OperationId": "aggregate.mode.builder",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.Sql.Mode",
+      "ResultRuleId": "aggregate.deferred-mode",
+      "EvaluationRecipeId": "constant",
+      "ReplayRecipeId": "Korda.Orm.Sql.Mode",
+      "AvailabilityId": "aggregate.mode.builder"
     }
   ]
 }

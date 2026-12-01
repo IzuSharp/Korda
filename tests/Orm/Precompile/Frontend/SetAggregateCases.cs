@@ -13,6 +13,17 @@ internal static partial class ArrayQueryCases
     {
         VerifyCases(compilation, profiles, SetAggregateExamples(), ["aggregate.row-count", "aggregate.stored-value",
             "aggregate.boolean-value", "aggregate.text-value"], "SetAggregates");
+        VerifyCases(compilation, profiles,
+        [
+            Case(() => Sql.Select(Sql.Mode().WithinGroupOrderBy(Sql.Literal((short)-7)))),
+            Case(() => Sql.Select(Sql.Mode().WithinGroupOrderBy(Sql.Literal((int?)23), SortDirection.Descending, NullOrder.Last))),
+            Case(() => Sql.Select(Sql.Mode().WithinGroupOrderByReference(Sql.Literal("cedar"), SortDirection.Descending))),
+            Case(() => Sql.Select(Sql.Min(Sql.One()).FilterWhere(Sql.False()))),
+            Case(() => Sql.Select(Sql.Min(Sql.One()).FilterWhere(Sql.True(), Sql.False()))),
+            Case(() => Sql.Select(Sql.Min(Sql.One()).FilterWhere((IEnumerable<Condition>)[Sql.True(), Sql.True()]))),
+            Case(() => Sql.Select(Sql.Min(Sql.One()).FilterWhere(Sql.Literal(true)))),
+            Case(() => Sql.Select(Sql.Min(Sql.One()).FilterWhere(Sql.Literal((bool?)null))))
+        ], ["aggregate.deferred-mode", "aggregate.filter"], "DeferredModeAndFilter");
         var models = new Dictionary<ArrayCase, string[]>
         {
             [Case(() => Sql.Select(Sql.Corr(Sql.Literal(11), Sql.Two()).WithAggregateX(Sql.Literal(19)).GetAggregateX()!.AsField(SqlTypes.Int32)))] = [],
