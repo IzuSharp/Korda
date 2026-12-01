@@ -1,0 +1,111 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Analysis;
+
+// Evaluate only built-in SQL name operations with structural operands. Application
+// enumerables, getters and conversions retain their ordinary execution path.
+internal static class NameInspectionLiteral
+{
+    internal static StructuralMetadataLiteral? Read(IOperation operand, KnownMethodMatcher matcher, out string? diagnostic)
+    {
+        diagnostic = null;
+        if (operand is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
+            Operand: IInvocationOperation quoted } && quoted.TargetMethod.Name == nameof(NameOperations.Quoted))
+            operand = quoted;
+        if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.identifier-inspection" } read)
+            return null;
+        var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+        try
+        {
+            var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+            var name = Name(args[0].Value, matcher, bindings);
+            if (name is null) { diagnostic = "ORMPC004"; return null; }
+            object result = call.TargetMethod.Name switch
+            {
+                nameof(NameOperations.First) => name.First(),
+                nameof(NameOperations.Last) => name.Last(),
+                nameof(NameOperations.Qualified) => name.Qualified(),
+                nameof(NameOperations.QualifierQualified) => name.QualifierQualified(),
+                nameof(NameOperations.PartsCount) => name.PartsCount(),
+                nameof(NameOperations.Empty) => name.Empty(),
+                nameof(NameOperations.Quoted) => (int)name.Quoted(),
+                nameof(NameOperations.CompareTo) when Name(args[1].Value, matcher, bindings) is { } right => name.CompareTo(right),
+                nameof(NameOperations.EqualsIgnoreCase) when Name(args[1].Value, matcher, bindings) is { } right => name.EqualsIgnoreCase(right),
+                _ => throw new UnprovenOperand()
+            };
+            bindings.Add(read);
+            return new(result, bindings.ToImmutable());
+        }
+        catch (UnprovenOperand) { diagnostic = "ORMPC004"; return null; }
+        catch (KordaOrmException) { diagnostic = "ORMPC008"; return null; }
+    }
+
+    private static SqlName? Name(IOperation operand, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
+    {
+        if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.identifier" } operation)
+            return null;
+        var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+        SqlName result;
+        if (call.TargetMethod.ContainingType.Name == nameof(Sql))
+        {
+            if (call.TargetMethod.Parameters[0].Type.Name == nameof(SqlName))
+            {
+                var first = Name(args[0].Value, matcher, bindings) ?? throw new UnprovenOperand();
+                var parts = Elements(args[1].Value, names: true).Select(x => Name(x, matcher, bindings) ?? throw new UnprovenOperand()).ToArray();
+                result = Sql.Name(first, parts);
+            }
+            else
+            {
+                string[] parts = call.TargetMethod.Parameters[0].Type.SpecialType == SpecialType.System_String
+                    ? [Text(args[0].Value)] : Elements(args[0].Value, names: false).Select(Text).ToArray();
+                result = call.TargetMethod.Name switch
+                {
+                    nameof(Sql.Name) => Sql.Name(parts),
+                    nameof(Sql.QuotedName) => Sql.QuotedName(parts),
+                    nameof(Sql.UnquotedName) => Sql.UnquotedName(parts),
+                    nameof(Sql.SystemName) => Sql.SystemName(parts),
+                    _ => throw new UnprovenOperand()
+                };
+            }
+        }
+        else
+        {
+            var left = Name(args[0].Value, matcher, bindings) ?? throw new UnprovenOperand();
+            result = call.TargetMethod.Name switch
+            {
+                nameof(NameOperations.Append) when call.TargetMethod.Parameters[1].Type.SpecialType == SpecialType.System_String => left.Append(Text(args[1].Value)),
+                nameof(NameOperations.Append) when Name(args[1].Value, matcher, bindings) is { } suffix => left.Append(suffix),
+                nameof(NameOperations.UnqualifiedName) => left.UnqualifiedName(),
+                nameof(NameOperations.Qualifier) => left.Qualifier() ?? throw new UnprovenOperand(),
+                nameof(NameOperations.QuotedName) => left.QuotedName(),
+                nameof(NameOperations.UnquotedName) => left.UnquotedName(),
+                _ => throw new UnprovenOperand()
+            };
+        }
+        bindings.Add(operation);
+        return result;
+    }
+
+    private static string Text(IOperation value) => value.ConstantValue is { HasValue: true, Value: string text } ? text : throw new UnprovenOperand();
+
+    private static ImmutableArray<IOperation> Elements(IOperation input, bool names)
+    {
+        if (input is IConversionOperation { OperatorMethod: null, Operand.Type: IArrayTypeSymbol, Conversion.IsReference: true } toEnumerable &&
+            toEnumerable.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
+            input = toEnumerable.Operand;
+        if (input.Type is not IArrayTypeSymbol { Rank: 1 } array ||
+            (names ? array.ElementType.ToDisplayString() != "Korda.Orm.SqlName" : array.ElementType.SpecialType != SpecialType.System_String))
+            throw new UnprovenOperand();
+        return input switch
+        {
+            IArrayCreationOperation { Initializer: { } items } => items.ElementValues,
+            ICollectionExpressionOperation collection => collection.Elements,
+            _ => throw new UnprovenOperand()
+        };
+    }
+
+    private sealed class UnprovenOperand : Exception;
+}

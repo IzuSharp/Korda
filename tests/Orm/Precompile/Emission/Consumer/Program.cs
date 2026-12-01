@@ -1061,6 +1061,11 @@ internal static partial class Program
             CheckConversionOperands(connection, services, limit);
             CheckStagedCases(connection, services, limit);
             CheckInspectedTypes(connection, services, limit);
+            var quoted = Sql.Select(Sql.Literal((int)Sql.Name("abc").Append(Sql.UnquotedName("def")).Quoted()))
+                .Single(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
+            var segment = Sql.Select(Sql.Literal(Sql.Name("a.b", "表", "tail").Qualifier()!.Last(), SqlTypes.Text))
+                .Single(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
+            if (quoted != (int)SqlNameQuoting.Mixed || segment != "表") throw new Exception("SQL identifier metadata changed.");
             CheckConditionalFunctions(connection, services, limit);
             CheckQuantifiedPatterns(connection, services, limit);
             CheckTextPatterns(connection, services, limit);

@@ -19,6 +19,7 @@ internal static class ScalarLiteralCases
         ConditionalFunctionCases.Verify(basis, profiles);
         StagedCaseCases.Verify(basis, profiles);
         TypeInspectionCases.Verify(basis, profiles);
+        IdentifierInspectionCases.Verify(basis, profiles);
         BooleanPredicateCases.Verify(basis, profiles);
         DeclaredPredicateCases.Verify(basis, profiles);
         const string source = """
