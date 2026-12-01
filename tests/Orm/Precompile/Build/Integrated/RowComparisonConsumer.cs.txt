@@ -101,16 +101,6 @@ internal static class RowComparisonConsumer
             CheckJsonOrder((original ? OriginalRows.DistinctOrderedJsonArray(session) : CompiledRows.DistinctOrderedJsonArray(session))!.Value.JsonData(), "[9,8,7,null]");
             if ((original ? OriginalRows.EmptyOrderedJsonArray(session) : CompiledRows.EmptyOrderedJsonArray(session)) is not null)
                 throw new InvalidDataException("An empty ordered JSON aggregate must return SQL NULL.");
-#if !KORDA_ORM_SQLITE_FIXTURE
-            bool postgresJson = db.GetType().Namespace == "Npgsql";
-            try
-            {
-                var binaryOrder = original ? OriginalRows.OrderedJsonBinaryArray(session) : CompiledRows.OrderedJsonBinaryArray(session);
-                if (!postgresJson) throw new InvalidDataException("A PostgreSQL JSONB aggregate unexpectedly ran on another profile.");
-                CheckJsonOrder(binaryOrder!.Value.JsonData(), "[7,9,9,8,null]");
-            }
-            catch (KordaOrmException e) when (!postgresJson && e.Code == "KORM-DIALECT-001" && e.Operation == "document.aggregate.type") { }
-#endif
             CheckConvertedPages(session, original, hit);
             CheckFrozenPages(session, original, hit);
             int? firstId = original ? OriginalRows.WindowFirst(session) : CompiledRows.WindowFirst(session);
@@ -385,6 +375,13 @@ internal static class RowComparisonConsumer
             bool sqliteJson = db is Microsoft.Data.Sqlite.SqliteConnection;
             string binaryDocumentRejection = sqliteJson ? "Sqlite.Type" :
                 db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? "mariadb.type" : "mysql.type";
+            try
+            {
+                var binaryOrder = original ? OriginalRows.OrderedJsonBinaryArray(session) : CompiledRows.OrderedJsonBinaryArray(session);
+                if (!postgresJson) throw new InvalidDataException("A PostgreSQL JSONB aggregate unexpectedly ran on another profile.");
+                CheckJsonOrder(binaryOrder!.Value.JsonData(), "[7,9,9,8,null]");
+            }
+            catch (KordaOrmException e) when (!postgresJson && e.Code == "KORM-DIALECT-001" && e.Operation == binaryDocumentRejection) { }
             string binaryAccessRejection = sqliteJson ? "Sqlite.Type" : "jsonb.type";
             try
             {
