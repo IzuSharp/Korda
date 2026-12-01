@@ -354,7 +354,12 @@ internal sealed class ScalarExpressionEmitter
         }
         var first = ElementSpan(elements[0]);
         var last = ElementSpan(elements[^1]);
-        edits.Add(new(TextSpan.FromBounds(expanded ? first.Start : source.SpanStart, first.Start), function + "("));
+        var open = new TextChange(TextSpan.FromBounds(expanded ? first.Start : source.SpanStart, first.Start), function + "(");
+        // An expanded list and its first reduced extension call can both start at the receiver.
+        // The list encloses the child expression, including its generated extension helper.
+        int nestedOpen = open.Span.IsEmpty ? edits.FindIndex(edit => edit.Span == open.Span) : -1;
+        if (nestedOpen < 0) edits.Add(open);
+        else edits.Insert(nestedOpen, open);
         edits.Add(new(TextSpan.FromBounds(last.End, expanded ? last.End : source.Span.End), ")"));
     }
 
