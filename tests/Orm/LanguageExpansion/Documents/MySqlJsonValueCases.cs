@@ -34,6 +34,21 @@ internal static class MySqlJsonValueCases
             File.WriteAllText(Path.Combine(directory, "mysql-json-value-" + label + ".sql"), "SELECT " + sql);
         }
 
+        var single = Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32);
+        var singleDefaults = single.DefaultOnEmpty(Sql.Literal((float?)-1.5f, SqlTypes.NullableFloat32))
+            .DefaultOnError(Sql.Literal((float?)-7.25f, SqlTypes.NullableFloat32));
+        foreach (var (name, expression) in new[] { ("single", singleDefaults), ("single-null", single), ("error-single", single.ErrorOnError()) })
+        {
+            var count = 0;
+            var sql = new TestWriter(profile, p =>
+            {
+                if (p.Slot != document.Id) throw new Exception("The FLOAT conversion changed the document parameter.");
+                count++;
+            }).Render(expression.Node);
+            if (count != 1) throw new Exception("The FLOAT conversion must evaluate its document once.");
+            File.WriteAllText(Path.Combine(directory, "mysql-json-value-" + name + ".sql"), "SELECT " + sql);
+        }
+
         var caps = ExpansionCatalog.Describe(profile);
         foreach (var id in new[] { "document.returning", "document.null-on-empty", "document.error-on-empty", "document.default-on-empty",
                                    "document.null-on-error", "document.error-on-error", "document.default-on-error" })

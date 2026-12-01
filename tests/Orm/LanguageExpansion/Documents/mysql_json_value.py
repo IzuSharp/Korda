@@ -1,4 +1,4 @@
-"""Run Korda's signed JSON_VALUE renderer through the MySQL 8.4 parser and binder."""
+"""Run Korda's numeric JSON_VALUE renderer through the MySQL 8.4 parser and binder."""
 
 import json
 import subprocess
@@ -17,6 +17,16 @@ def verify(client, directory, env=None):
         ("defaults", {"n": None}, "NULL"),
         ("defaults", None, "NULL"),
         ("quoted", {"o'clock": 23}, "23"),
+        ("single", {"n": 2.25}, "2.25"),
+        ("single", {}, "-1.5"),
+        ("single", {"n": None}, "NULL"),
+        ("single", None, "NULL"),
+        ("single", {"n": "bad"}, "-7.25"),
+        ("single", {"n": "1e999"}, "-7.25"),
+        ("single", {"n": 1e39}, "-7.25"),
+        ("single", {"n": "-1e39"}, "-7.25"),
+        ("single-null", {"n": 1e39}, "NULL"),
+        ("error-single", {"n": 1e39}, "1690 (22003)"),
         ("error-on-empty", {}, "3966 (22035)"),
         ("error-on-error", {"n": "invalid"}, "1690 (22003)"),
     ]
@@ -33,12 +43,28 @@ def verify(client, directory, env=None):
             assert result.returncode and expected in result.stderr, (label, result.stderr)
         else:
             assert result.returncode == 0 and result.stdout.strip() == expected, (label, result.stdout, result.stderr)
-    selected = (directory / "mysql-json-value-ordinary.sql").read_text()
-    create = "CREATE TEMPORARY TABLE korda_json_value_metadata AS " + selected + " AS extracted"
-    script = ("SET @cmd=CONVERT(0x" + create.encode().hex() +
-              " USING utf8mb4), @doc='{}'; PREPARE j FROM @cmd; EXECUTE j USING @doc; "
-              "SHOW COLUMNS FROM korda_json_value_metadata;")
-    metadata = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], check=True,
-                              text=True, input=script, capture_output=True, env=env).stdout.strip().split("\t")
-    assert metadata[:3] == ["extracted", "bigint", "YES"], metadata
-    print(f"MySQL 8.4 returned or rejected {len(cases)} prepared signed JSON_VALUE cases.")
+    for label, sql_type in [("ordinary", "bigint"), ("single", "float")]:
+        selected = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
+        create = "CREATE TEMPORARY TABLE korda_json_value_metadata AS " + selected + " AS extracted"
+        script = ("SET @cmd=CONVERT(0x" + create.encode().hex() +
+                  " USING utf8mb4), @doc='{}'; PREPARE j FROM @cmd; EXECUTE j USING @doc; "
+                  "SHOW COLUMNS FROM korda_json_value_metadata;")
+        metadata = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], check=True,
+                                  text=True, input=script, capture_output=True, env=env).stdout.strip().split("\t")
+        assert metadata[:3] == ["extracted", sql_type, "YES"], metadata
+    single = (directory / "mysql-json-value-single.sql").read_text()
+    def prepared(sql, document):
+        payload = json.dumps(document).encode().hex()
+        script = ("SET @cmd=CONVERT(0x" + sql.encode().hex() + " USING utf8mb4), "
+                  "@doc=CONVERT(0x" + payload + " USING utf8mb4); PREPARE j FROM @cmd; EXECUTE j USING @doc;")
+        return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], check=True,
+                              text=True, input=script, capture_output=True, env=env).stdout.strip()
+
+    assert prepared("SELECT CAST((" + single + ") AS SIGNED)", {"n": 16777217}) == "16777216"
+    # Resolve the input against an enclosing relation even if its alias matches the writer's local alias.
+    correlated = "SELECT (" + single.replace("?", "j.doc") + ") FROM (SELECT CAST(? AS JSON) AS doc) AS j"
+    assert prepared(correlated, {"n": 3.5}) == "3.5"
+    # MySQL's native FLOAT conversion silently substitutes zero at this boundary.
+    native = "SELECT JSON_VALUE(CAST(? AS JSON), '$.n' RETURNING FLOAT DEFAULT '7.25' ON ERROR)"
+    assert prepared(native, {"n": 1e39}) == "0"
+    print(f"MySQL 8.4 returned or rejected {len(cases)} prepared signed and FLOAT JSON_VALUE cases.")

@@ -11,9 +11,10 @@ internal static class MySqlJsonValueWriter
 
         // A JSON null or SQL NULL can return SQL NULL even with ERROR on both exceptional outcomes.
         var type = node.Returning;
+        bool single = type == SqlTypes.NullableFloat32.Descriptor;
         string result = type == SqlTypes.NullableInt64.Descriptor ? "SIGNED" :
             type == SqlTypes.NullableUInt64.Descriptor ? "UNSIGNED" :
-            type == SqlTypes.NullableFloat64.Descriptor ? "DOUBLE" :
+            single || type == SqlTypes.NullableFloat64.Descriptor ? "DOUBLE" :
             type?.Facets is { Precision: >= 1 and <= 28, Scale: not null, Domain: null, Length: null, ElementType: null } facets &&
                 type == (SqlTypes.NullableDecimal.Descriptor with { Facets = facets })
                 ? FormattableString.Invariant($"DECIMAL({facets.Precision},{facets.Scale})") :
@@ -34,6 +35,20 @@ internal static class MySqlJsonValueWriter
 
         var onEmpty = Outcome(node.OnEmpty, result, type!);
         var onError = Outcome(node.OnError, result, type!);
+        if (single)
+        {
+            // Native RETURNING FLOAT produces zero on overflow even with DEFAULT ON ERROR.
+            // Materialize one DOUBLE extraction before applying the requested FLOAT error policy.
+            writer.Write("(SELECT CAST(");
+            if (node.OnError.Policy == DocumentOnOutcome.Error)
+                writer.Write("j.v");
+            else
+            {
+                string overflow = node.OnError.Policy == DocumentOnOutcome.Value ? SingleDefault(node.OnError) : "NULL";
+                writer.Write("CASE WHEN ABS(j.v) > 3.4028234663852886e38 THEN " + overflow + " ELSE j.v END");
+            }
+            writer.Write(" AS FLOAT) FROM (SELECT ");
+        }
         // PREPARE otherwise infers a generic document marker that JSON_VALUE rejects.
         writer.Write("JSON_VALUE(CAST(");
         writer.Visit(document, 0);
@@ -41,6 +56,7 @@ internal static class MySqlJsonValueWriter
         if (onEmpty.Length != 0) writer.Write(" " + onEmpty + " ON EMPTY");
         if (onError.Length != 0) writer.Write(" " + onError + " ON ERROR");
         writer.Write(")");
+        if (single) writer.Write(" AS v LIMIT 1) AS j)");
     }
 
     private static string Outcome(DocumentOutcome outcome, string result, SqlTypeDescriptor type) => outcome.Policy switch
@@ -48,6 +64,8 @@ internal static class MySqlJsonValueWriter
         DocumentOnOutcome.Default => "",
         DocumentOnOutcome.Null => "NULL",
         DocumentOnOutcome.Error => "ERROR",
+        DocumentOnOutcome.Value when type == SqlTypes.NullableFloat32.Descriptor =>
+            "DEFAULT '" + SingleDefault(outcome) + "'",
         DocumentOnOutcome.Value when result == "SIGNED" && outcome.DefaultValue is LiteralNode { Value: TypedLiteral.IntegerValue integer } =>
             "DEFAULT '" + integer.Value.ToString(CultureInfo.InvariantCulture) + "'",
         DocumentOnOutcome.Value when result == "UNSIGNED" && outcome.DefaultValue is LiteralNode { Value: TypedLiteral.UnsignedValue integer } =>
@@ -58,6 +76,11 @@ internal static class MySqlJsonValueWriter
             "DEFAULT '" + number.Value.ToString(CultureInfo.InvariantCulture) + "'",
         _ => throw Unsupported("document.mysql.json-value.default", "MySQL requires a finite fixed literal of the declared JSON_VALUE return type.")
     };
+
+    private static string SingleDefault(DocumentOutcome outcome) =>
+        outcome.DefaultValue is LiteralNode { Value: TypedLiteral.FloatValue number } && float.IsFinite(number.Value)
+            ? ((double)number.Value).ToString("R", CultureInfo.InvariantCulture)
+            : throw Unsupported("document.mysql.json-value.default", "The FLOAT outcome requires a fixed finite Single literal.");
 
     private static KordaOrmException Unsupported(string operation, string message) => new("KORM-DIALECT-001", operation, message);
 }

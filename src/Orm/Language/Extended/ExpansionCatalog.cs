@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "4233adc23e5796199e5b4e9f1770ac9bf56ba72b630ca42b09b4272ec2064301";
+    internal const string Hash = "037b7ac620ab387b34224bfd1390bf771a0d717cfaa83828d5fe25b3109f9ad7";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -14576,6 +14576,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "mysql.json-value.fixed-path.double", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.default-on-empty", "mysql.json-value.fixed-path.float", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "mysql.json-value.fixed-path.signed", SqlCapabilityState.Native,
             ["document.json-options", "document.mysql.json-value.path", "document.mysql.json-value.returning", "document.mysql.json-value.default"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "mysql.json-value.fixed-path.unsigned", SqlCapabilityState.Native,
@@ -14598,6 +14600,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.default-on-error", "mysql.json-value.fixed-path.double", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.default-on-error", "mysql.json-value.fixed-path.float", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-error", "mysql.json-value.fixed-path.signed", SqlCapabilityState.Native,
             ["document.json-options", "document.mysql.json-value.path", "document.mysql.json-value.returning", "document.mysql.json-value.default"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.default-on-error", "mysql.json-value.fixed-path.unsigned", SqlCapabilityState.Native,
@@ -14628,6 +14632,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.error-on-empty", "mysql.json-value.fixed-path.double", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.error-on-empty", "mysql.json-value.fixed-path.float", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.error-on-empty", "mysql.json-value.fixed-path.signed", SqlCapabilityState.Native,
             ["document.json-options", "document.mysql.json-value.path", "document.mysql.json-value.returning", "document.mysql.json-value.default"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.error-on-empty", "mysql.json-value.fixed-path.unsigned", SqlCapabilityState.Native,
@@ -14652,6 +14658,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.error-on-error", "mysql.json-value.fixed-path.double", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.error-on-error", "mysql.json-value.fixed-path.float", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.error-on-error", "mysql.json-value.fixed-path.signed", SqlCapabilityState.Native,
             ["document.json-options", "document.mysql.json-value.path", "document.mysql.json-value.returning", "document.mysql.json-value.default"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.error-on-error", "mysql.json-value.fixed-path.unsigned", SqlCapabilityState.Native,
@@ -14784,6 +14792,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "mysql.json-value.fixed-path.double", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.json-value", "mysql.json-value.fixed-path.float", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "mysql.json-value.fixed-path.unsigned", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "mysql.json-value.singular-path.text", SqlCapabilityState.Emulated,
@@ -14850,6 +14860,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.null-on-empty", "mysql.json-value.fixed-path.double", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.null-on-empty", "mysql.json-value.fixed-path.float", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-empty", "mysql.json-value.fixed-path.signed", SqlCapabilityState.Native,
             ["document.json-options", "document.mysql.json-value.path", "document.mysql.json-value.returning", "document.mysql.json-value.default"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.null-on-empty", "mysql.json-value.fixed-path.unsigned", SqlCapabilityState.Native,
@@ -14874,6 +14886,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.null-on-error", "mysql.json-value.fixed-path.double", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.null-on-error", "mysql.json-value.fixed-path.float", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-error", "mysql.json-value.fixed-path.signed", SqlCapabilityState.Native,
             ["document.json-options", "document.mysql.json-value.path", "document.mysql.json-value.returning", "document.mysql.json-value.default"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.null-on-error", "mysql.json-value.fixed-path.unsigned", SqlCapabilityState.Native,
@@ -14904,6 +14918,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.returning", "mysql.json-value.fixed-path.double", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "mysql.json-value.fixed-path.float", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "mysql.json-value.fixed-path.signed", SqlCapabilityState.Native,
             ["document.json-options", "document.mysql.json-value.path", "document.mysql.json-value.returning", "document.mysql.json-value.default"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.returning", "mysql.json-value.fixed-path.unsigned", SqlCapabilityState.Native,
