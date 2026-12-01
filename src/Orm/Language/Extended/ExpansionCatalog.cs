@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "a4c1a3770b51407db56ed1704c89ab0beb80fb1b4addf440f1710dc5093452c1";
+    internal const string Hash = "18b57ab086034af7e0963eeabb2597a39e257a4643b89f524b7d36a379155c37";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -11994,8 +11994,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.currentLocalTime", "scalar.currentLocalTime", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("scalar.currentOffsetDateTime", "scalar.currentOffsetDateTime", SqlCapabilityState.Unimplemented,
-            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "sqlite.utc-instant.exact-provider-and-session-pending", [], CommandTransportRequirement.Any),
+        new("scalar.currentOffsetDateTime", "scalar.currentOffsetDateTime", SqlCapabilityState.Emulated,
+            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], "scalar.currentOffsetDateTime.sqlite.utc-text", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("scalar.currentOffsetDateTime", "scalar.currentOffsetDateTime.original-offset", SqlCapabilityState.Unsupported,
             ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "sqlite.temporal.original-offset-not-stored", [], CommandTransportRequirement.Any),
         new("scalar.currentOffsetTime", "scalar.currentOffsetTime", SqlCapabilityState.Unsupported,
@@ -12104,8 +12104,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.octetLength", "scalar.octetLength", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("scalar.offsetDateTime", "scalar.offsetDateTime", SqlCapabilityState.Unimplemented,
-            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "sqlite.utc-instant.exact-provider-and-session-pending", [], CommandTransportRequirement.Any),
+        new("scalar.offsetDateTime", "scalar.offsetDateTime", SqlCapabilityState.Emulated,
+            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], "scalar.offsetDateTime.sqlite.utc-text", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("scalar.offsetDateTime", "scalar.offsetDateTime.original-offset", SqlCapabilityState.Unsupported,
             ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "sqlite.temporal.original-offset-not-stored", [], CommandTransportRequirement.Any),
         new("scalar.offsetTime", "scalar.offsetTime", SqlCapabilityState.Unsupported,

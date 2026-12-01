@@ -53,13 +53,20 @@ internal static class TemporalScalarWriter
             case FunctionId.ToChar when postgres:
                 Text("TO_CHAR("); Argument(); Text(", "); Argument(1); Text(")");
                 return true;
-            case FunctionId.CurrentInstant when sqlite:
-                if (writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require("scalar.currentInstant", "scalar.currentInstant")
+            case FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime when sqlite:
+                string sqliteOperation = node.Function switch
+                {
+                    FunctionId.OffsetDateTime => "scalar.offsetDateTime",
+                    FunctionId.CurrentOffsetDateTime => "scalar.currentOffsetDateTime",
+                    _ => "scalar.currentInstant"
+                };
+                if (writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(sqliteOperation, sqliteOperation)
                     is not { State: SqlCapabilityState.Native or SqlCapabilityState.Emulated })
                     throw ExpansionSelect.Unsupported(writer.Profile, "sqlite.instant.utc-text");
-                // SQLite's statement clock has whole-second precision. Use the same
-                // canonical UTC TEXT that the provider writes for TimestampTz fields.
-                Text("(REPLACE(CURRENT_TIMESTAMP, ' ', 'T') || '.000000Z')");
+                // Both zero-argument clocks use the whole-second UTC statement clock.
+                // A supplied instant already uses the provider's canonical UTC TEXT representation.
+                if (node.Function == FunctionId.OffsetDateTime) Argument();
+                else Text("(REPLACE(CURRENT_TIMESTAMP, ' ', 'T') || '.000000Z')");
                 return true;
             case FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime when mysql:
                 string instantId = node.Function switch
