@@ -21,7 +21,7 @@ internal sealed class ScalarExpressionEmitter
     private readonly string owner;
     private int nextGroup;
 
-    private ScalarExpressionEmitter(CompiledSitePlan site, string owner) => (this.site, this.owner) = (site, owner);
+    internal ScalarExpressionEmitter(CompiledSitePlan site, string owner) => (this.site, this.owner) = (site, owner);
 
     internal IReadOnlyList<TextChange> Edits => edits;
     internal string Helpers => helpers.ToString();
@@ -129,9 +129,9 @@ internal sealed class ScalarExpressionEmitter
         return FormattableString.Invariant($"new decimal({bits[0]}, {bits[1]}, {bits[2]}, {(bits[3] < 0 ? "true" : "false")}, {(bits[3] >> 16) & 0xff})");
     }
 
-    private sealed record Group(string Type, ImmutableArray<int> Ordinals, string Replay);
+    internal sealed record Group(string Type, ImmutableArray<int> Ordinals, string Replay);
 
-    private Group Emit(ScalarExpressionPlan node, bool root)
+    internal Group Emit(ScalarExpressionPlan node, bool root)
     {
         var call = node.Invocation;
         var method = call.TargetMethod;
