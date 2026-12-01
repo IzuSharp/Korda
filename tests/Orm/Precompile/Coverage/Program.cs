@@ -142,6 +142,11 @@ Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonAccess.ToJsonS
 accessRow.AsObject().Remove("ReceiverOperations");
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonAccess.ToJsonString())), "missing JSON operand receiver routes");
 
+var jsonNull = rows.Single(row => (string?)row!["MethodName"] == "WithJsonNullOption")!.DeepClone();
+var jsonNullTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonNull) };
+jsonNull["ReceiverOperations"]!.AsArray().RemoveAt(2);
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonNullTable.ToJsonString())), "JSON array subqueries require their own null-option route");
+
 var first = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
     .First(call => call.Expression.ToString().EndsWith(".First", StringComparison.Ordinal));
 var firstSymbol = (IMethodSymbol)model.GetSymbolInfo(first).Symbol!;
