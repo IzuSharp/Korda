@@ -383,7 +383,10 @@ internal static class ScalarFunctionWriter
                     Sql("DATE("); Arg(0); Sql(add ? ", (" : ", (-("); Arg(1);
                     Sql(add ? " || ' days'))" : ") || ' days'))");
                 }
-                else { Sql(add ? "DATE_ADD(" : "DATE_SUB("); Arg(0); Sql(", INTERVAL "); Arg(1); Sql(" DAY)"); }
+                else
+                {
+                    Sql(add ? "CAST(DATE_ADD(" : "CAST(DATE_SUB("); Arg(0); Sql(", INTERVAL "); Arg(1); Sql(" DAY) AS DATE)");
+                }
                 break;
             case FunctionId.Year:
             case FunctionId.Month:
@@ -397,9 +400,9 @@ internal static class ScalarFunctionWriter
                 else { Sql("CAST(EXTRACT("); Sql(unit); Sql(" FROM "); Arg(0); Sql(mysql ? ") AS SIGNED)" : ") AS INTEGER)"); }
                 break;
             case FunctionId.CurrentDate: Sql("CURRENT_DATE"); break;
-            case FunctionId.CurrentCatalog: Sql(sqlite ? "''" : postgres ? "CURRENT_DATABASE()" : "DATABASE()"); break;
-            case FunctionId.CurrentSchema: Sql(sqlite ? "''" : postgres ? "CURRENT_SCHEMA" : "DATABASE()"); break;
-            case FunctionId.CurrentUser: Sql(sqlite ? "''" : postgres ? "CURRENT_USER" : "CURRENT_USER()"); break;
+            case FunctionId.CurrentCatalog: Sql(sqlite ? "''" : postgres ? "CAST(CURRENT_DATABASE() AS text)" : "DATABASE()"); break;
+            case FunctionId.CurrentSchema: Sql(sqlite ? "''" : postgres ? "CAST(CURRENT_SCHEMA AS text)" : "DATABASE()"); break;
+            case FunctionId.CurrentUser: Sql(sqlite ? "''" : postgres ? "CAST(CURRENT_USER AS text)" : "CURRENT_USER()"); break;
             case FunctionId.Uuid when postgres: Sql("GEN_RANDOM_UUID()"); break;
             case FunctionId.Uuid when mysql: Sql("UUID()"); break;
             case FunctionId.Uuid when sqlite:
