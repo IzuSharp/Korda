@@ -34,7 +34,7 @@ internal sealed class ScalarExpressionEmitter
         node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown") ||
-        IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
+        FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
 
     internal static ScalarExpressionEmitter Build(ScalarExpressionPlan root, CompiledSitePlan site,
         VariantPlan variant, CaptureReplayPlan replay, string owner)
@@ -170,9 +170,10 @@ internal sealed class ScalarExpressionEmitter
         int number = nextGroup++;
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
+        bool instanceRangeEnd = FixedRowComparison.IsInstanceRangeEnd(method);
         bool witness = node.Binding.OperationId == "model.a00.field-operand.typed";
         bool instanceMethod = witness || node.Binding.OperationId == "declared.condition" || node.ConstantValue is ScalarCaseStage && call.Instance != null;
-        var receiver = instanceMethod ? call.Instance : method.IsExtensionMethod
+        var receiver = instanceMethod || instanceRangeEnd ? call.Instance : method.IsExtensionMethod
             ? call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value : null;
         if (receiver is not null && syntax.Expression is MemberAccessExpressionSyntax access &&
             access.Expression.Span.Contains(receiver.Syntax.Span))
@@ -192,7 +193,15 @@ internal sealed class ScalarExpressionEmitter
         var fragment = node.ConstantValue as DeclaredPredicate;
         bool fold = BooleanRecipe.IsFold(node.Binding) || fragment is not null;
         int child = 0;
-        if (instanceMethod)
+        void AddChild(string name)
+        {
+            var nested = children[child++];
+            parameters.Add(nested.Type + " " + name);
+            foreach (int slot in nested.Ordinals) sources.Add(slot, name + ".C" + slot);
+            replayOperands.Add(nested.Replay);
+        }
+        if (instanceRangeEnd) AddChild("@step");
+        else if (instanceMethod)
         {
             var instance = children[child++];
             parameters.Add(instance.Type + " instance");
@@ -284,7 +293,7 @@ internal sealed class ScalarExpressionEmitter
                         throw RewriteVerifier.Invalid("The expression references an unavailable capture.");
                     var slot = site.Captures[ordinal];
                     bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method) ||
-                        ScalarComparisonRecipe.Matches(node.Binding.OperationId) && scalar.Carrier == SpecialType.System_String &&
+                        (node.Binding.OperationId is "row.compare" or "row.range" || ScalarComparisonRecipe.Matches(node.Binding.OperationId)) && scalar.Carrier == SpecialType.System_String &&
                         slot.Descriptor == SqlTypes.NullableText.Descriptor ||
                         node.ConstantValue is ScalarConversion { RawMember: nameof(SqlTypes.NullableText) } or ScalarPattern { RawTypeMember: nameof(SqlTypes.NullableText) } or ScalarConditional { RawMember: nameof(SqlTypes.NullableText) } ||
                         node.ConstantValue is ScalarCaseStage && slot.Descriptor == SqlTypes.NullableText.Descriptor;
@@ -304,13 +313,43 @@ internal sealed class ScalarExpressionEmitter
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
             }
-            else if (child < children.Length)
+            else if (parameter.Type is INamedTypeSymbol record && FixedRowComparison.IsRecord(record))
             {
-                var nested = children[child++];
-                parameters.Add(nested.Type + " " + name);
-                foreach (int slot in nested.Ordinals) sources.Add(slot, name + ".C" + slot);
-                replayOperands.Add(nested.Replay);
+                var captures = node.RawOperands.Where(r => r.ParameterOrdinal == i).ToArray();
+                if (captures.Length != record.Arity)
+                    throw RewriteVerifier.Invalid("The fixed row record has incomplete capture slots.");
+                parameters.Add(record.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " " + name);
+                var replayFields = new List<string>();
+                for (int component = 0; component < captures.Length; component++)
+                {
+                    int ordinal = captures[component].CaptureOrdinal;
+                    var scalarType = ScalarValueType.Find(record.TypeArguments[component]);
+                    if ((uint)ordinal >= (uint)site.Captures.Length || scalarType is null)
+                        throw RewriteVerifier.Invalid("The fixed row record has an unknown component.");
+                    var slot = site.Captures[ordinal];
+                    bool inferredText = scalarType.Carrier == SpecialType.System_String && slot.Descriptor == SqlTypes.NullableText.Descriptor;
+                    if (slot.Ordinal != ordinal || slot.ParameterOrdinal != i || slot.CaptureGuard is not null ||
+                        slot.Operation.SourceSpan != syntax.Span || ScalarValueType.Find(slot.ValueType) != scalarType ||
+                        (!inferredText && slot.Descriptor != scalarType.Descriptor) ||
+                        !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span &&
+                            g.Result.Slots.Any(s => s.CaptureOrdinal == ordinal && s.ResultOrdinal == slot.ResultOrdinal)))
+                        throw RewriteVerifier.Invalid("The fixed row record does not own its typed capture.");
+                    string descriptor = inferredText ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalarType.Member;
+                    sources.Add(ordinal, $"{Orm}ParameterCapture.Capture({descriptor}, {name}.Value{component + 1})");
+                    replayFields.Add($"global::{Frozen}(in field.C{ordinal})");
+                }
+                replayOperands.Add(Orm + "Sql.Row(" + string.Join(", ", replayFields) + ")");
             }
+            else if (node.ConstantValue is ComparisonKind comparator && node.Binding.OperationId == "row.compare" &&
+                node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant)
+            {
+                if (call.Arguments.Single(a => a.Parameter?.Ordinal == i).Value.ConstantValue.Value is not int value ||
+                    value != (int)comparator || !Enum.IsDefined(comparator))
+                    throw RewriteVerifier.Invalid("The row comparison token differs from its bound constant.");
+                parameters.Add(Orm + "ComparisonKind " + name);
+                replayOperands.Add(Orm + "ComparisonKind." + comparator);
+            }
+            else if (child < children.Length) AddChild(name);
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
                 TypeArguments: [var carrier] } && ScalarValueType.Find(carrier) is { } declared)
             {
@@ -376,6 +415,14 @@ internal sealed class ScalarExpressionEmitter
             _ when node.ConstantValue is ScalarConversion or ScalarCastModel && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "<" + string.Join(", ", method.TypeArguments.Select(t => ScalarValueType.Find(t)!.Keyword)) +
                 ">(" + string.Join(", ", replayOperands) + ")",
+            // A record field reads the schema row. Construct the frozen values row too, with ordinary slot allocation and validation.
+            "row.record" when recipe == "Korda.Orm.ExtendedRowOperations.Record" && replayOperands.Count == 2 =>
+                "(" + replayOperands[0] + ", " + replayOperands[1] + ").Item1",
+            "row.range" when replayOperands.Count == 2 && (instanceRangeEnd && recipe == "Korda.Orm.RowBetweenAnd.And" ||
+                recipe == "Korda.Orm.ExtendedRowOperations.And" && FixedRowComparison.IsRecord(method.Parameters[1].Type)) =>
+                replayOperands[0] + ".And(" + replayOperands[1] + ")",
+            "row.constructor" when method.Name == nameof(Sql.RowValues) && recipe == "Korda.Orm.Sql.Row" &&
+                node.RawOperands.Length == method.Arity => Orm + "Sql.Row(" + string.Join(", ", replayOperands) + ")",
             _ when replayOperands.Count > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
