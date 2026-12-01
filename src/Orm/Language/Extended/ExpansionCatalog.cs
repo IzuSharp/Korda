@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "c86164c327f497e10acf69533e0e6c33c96023fd5fb06e572bcbd22baa2934da";
+    internal const string Hash = "d8f3a67ba026ff44d9e6ae84d416ead67c56a30134ecf72c6d94438f2315b2ea";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -5167,6 +5167,8 @@ internal static class ExpansionCatalog
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("pg-type.domain", "default", SqlCapabilityState.Unimplemented,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
+        new("pg-type.domain", "registered.domain.base", SqlCapabilityState.Native,
+            ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["domain.base"], CommandTransportRequirement.Any),
         new("pg-type.enum", "default", SqlCapabilityState.Unimplemented,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
         new("pg-type.enum", "registered.enum.labels", SqlCapabilityState.Native,

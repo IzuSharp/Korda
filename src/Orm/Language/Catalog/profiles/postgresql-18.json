@@ -35421,6 +35421,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "pg-type.domain",
+      "AvailabilityId": "registered.domain.base",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "domain.base"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "pg-type.enum",
       "AvailabilityId": "default",
       "State": "Unimplemented",
