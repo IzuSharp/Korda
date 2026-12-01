@@ -149,7 +149,7 @@ internal static class RowComparisonConsumer
                 int Combined(Func<int> read, Func<Param<int>, ParameterValues> bind) =>
                     db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.CombinedWindowPostgres(read, bind, CombinedSession) : CompiledRows.CombinedWindowPostgres(read, bind, CombinedSession)) :
                     db is Microsoft.Data.Sqlite.SqliteConnection ? (original ? OriginalRows.CombinedWindowSqlite(read, bind, CombinedSession) : CompiledRows.CombinedWindowSqlite(read, bind, CombinedSession)) :
-                    db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? (original ? OriginalRows.CombinedWindowMaria(read, bind, CombinedSession) : CompiledRows.CombinedWindowMaria(read, bind, CombinedSession)) :
+                    db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? (original ? OriginalRows.CombinedWindowMaria(0, read, bind, CombinedSession) : CompiledRows.CombinedWindowMaria(0, read, bind, CombinedSession)) :
                     (original ? OriginalRows.CombinedWindowMySql(read, bind, CombinedSession) : CompiledRows.CombinedWindowMySql(read, bind, CombinedSession));
                 try
                 {

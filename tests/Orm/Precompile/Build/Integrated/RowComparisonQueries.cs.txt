@@ -214,11 +214,11 @@ internal static class CompiledRows
             .Over(Sql.Window().OrderBy(Sql.One().Asc()))), MySqlProfile.Create(0), bind(offset)).First(open());
     }
 
-    internal static int CombinedWindowMaria(Func<int> read, Func<Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    internal static int CombinedWindowMaria(int tableCasing, Func<int> read, Func<Param<int>, ParameterValues> bind, Func<OrmSession> open)
     {
         var offset = Sql.Param("lag offset", SqlTypes.Int32);
         return SqlRenderer.RenderAndBind(Sql.Select(Sql.Lag(fallback: read(), value: Sql.One(), offset: offset)
-            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), MariaDbProfile.Create(0), bind(offset)).First(open());
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), MariaDbProfile.Create(tableCasing), bind(offset)).First(open());
     }
 
     internal static int FrozenLimit(in CapturedParameter<int> count, Func<OrmSession> open) =>
