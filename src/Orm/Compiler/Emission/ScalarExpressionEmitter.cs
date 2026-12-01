@@ -643,7 +643,7 @@ internal sealed partial class ScalarExpressionEmitter
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
             "declared.condition" when recipe == "Korda.Orm.SqlFragment.AsCondition" => children[0].Replay + ".AsCondition()",
             "model.a00.field-operand.typed" when recipe == "Korda.Orm.SqlFieldOperand.AsField" =>
-                children[0].Replay + ".AsField(" + replayOperands.Single() + ")",
+                children[0].Replay + "!.AsField(" + replayOperands.Single() + ")",
             _ when defaultStep && recipe == "Korda.Orm.JsonValueDefaultStep." + method.Name =>
                 children[0].Replay + "." + method.Name + "()",
             _ when node.ConstantValue is ScalarCaseStage && instanceMethod =>
