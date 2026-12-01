@@ -19,6 +19,14 @@ internal static class OrderedCursorCases
         compounds.Add($"Sql.Row(Sql.One()).In({left}.AddOrderBy(2))");
         RowSubqueryCases.VerifyCases(basis, profiles, "CompoundQueryPositions", 2, compounds);
 
+        var terminalQueries = new List<string> {
+            $"{left}.UnionAll({right}).OrderBy(1)",
+            $"{left}.OrderBy(key1: Sql.Value(values[1])).SeekBefore(values[0])",
+            $"{left}.OrderBy(key1: Sql.Value(values[1])).SeekAfter(values[0]).Where(Sql.True())",
+            $"QueryOperations.Except(other: {right}, query: {left}).AddOrderBy(1)"
+        };
+        RowSubqueryCases.VerifyCases(basis, profiles, "TerminalQueryOperators", 2, terminalQueries, directQuery: true);
+
         for (int degree = 1; degree <= 22; degree++)
         {
             var indexes = Enumerable.Range(1, degree).Reverse().ToArray();

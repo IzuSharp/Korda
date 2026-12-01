@@ -123,6 +123,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Query<T> Query<T>(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, Field<T>> field) => expression.Binding.OperationId switch
     {
+        var id when ScalarExpressionPlan.IsQueryLayer(id) => ApplyQueryLayer(expression, input => Query(input, field)),
         "select.where" => Query(expression.Operands[0], field).Where(Predicate(expression.Operands[1])),
         "select.projection" => Sql.Select(field(expression.Operands[0])),
         "select.distinct-projection" => Sql.SelectDistinct(field(expression.Operands[0])),

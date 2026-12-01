@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Model;
 
@@ -5,9 +6,47 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class ScalarFieldCompiler
 {
-    private Query<DynamicRecord> Cursor(ScalarExpressionPlan expression)
+    private Query<T> ApplyQueryLayer<T>(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, Query<T>> input)
     {
-        var source = Subquery(expression.Operands[0]);
+        try
+        {
+            if (QueryOrderProof.Set(expression.Binding.OperationId))
+            {
+                var left = input(expression.Operands[0]);
+                var right = input(expression.Operands[1]);
+                return expression.Binding.OperationId switch
+                {
+                    "set.union" => left.Union(right),
+                    "set.unionall" => left.UnionAll(right),
+                    "set.intersect" => left.Intersect(right),
+                    "set.intersectall" => left.IntersectAll(right),
+                    "set.except" => left.Except(right),
+                    "set.exceptall" => left.ExceptAll(right),
+                    _ => throw new InvalidOperationException("Unknown compound query operation.")
+                };
+            }
+            if (expression.Binding.OperationId == "query.seek" && QueryOrderProof.Cursor(expression.Invocation.TargetMethod))
+                return Cursor(expression, input(expression.Operands[0]));
+            if (expression.Binding.OperationId == "query.order" && QueryOrderProof.Supported(expression.Invocation.TargetMethod))
+            {
+                var source = input(expression.Operands[0]);
+                bool append = expression.Invocation.TargetMethod.Name == nameof(OrderFields.AddOrderBy);
+                if (expression.Invocation.TargetMethod.Parameters.Length == 1) return append ? source.AddOrderBy() : source.OrderBy();
+                if (expression.ConstantValue is ImmutableArray<int> positions)
+                    return append ? OrderFields.AddOrderBy(source, positions.ToArray()) : OrderFields.OrderBy(source, positions.ToArray());
+                SortField[] keys = [.. expression.Operands.Skip(1).Select(SortKey)];
+                if (append) return QueryOrderModel.AddOrderBy(source, keys);
+                return expression.Invocation.TargetMethod.ContainingType.Name == nameof(QueryOperations) ?
+                    QueryOperations.OrderBy(source, keys) : source.WithOrderBy(keys);
+            }
+            throw new InvalidOperationException("Unknown query operation.");
+        }
+        catch (Exception error) when (error is KordaOrmException || error is ArgumentException && error.Data["KordaCode"] is string)
+        { throw new ScalarValidationException(expression.Invocation, error); }
+    }
+
+    private Query<T> Cursor<T>(ScalarExpressionPlan expression, Query<T> source)
+    {
         var method = expression.Invocation.TargetMethod;
         bool before = method.Name is nameof(SeekOperations.SeekBefore) or nameof(SeekOperations.AddSeekBefore);
         if (FixedRowComparison.FieldSequence(method.Parameters[^1].Type) is not null)

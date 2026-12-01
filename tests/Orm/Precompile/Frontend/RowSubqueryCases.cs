@@ -39,13 +39,13 @@ internal static class RowSubqueryCases
     }
 
     internal static void VerifyCases(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles,
-        string fixture, int valueCount, List<string> conditions, string? recordMethod = null)
+        string fixture, int valueCount, List<string> conditions, string? recordMethod = null, bool directQuery = false)
     {
         var code = new StringBuilder("using Korda.Orm; using Korda.Orm.Execution; public static class Cases {\n");
         if (recordMethod is not null) code.AppendLine(recordMethod);
         for (int i = 0; i < conditions.Count; i++)
         {
-            string expression = $"Sql.Select(Sql.One()).Where({conditions[i]})";
+            string expression = directQuery ? conditions[i] : $"Sql.Select(Sql.One()).Where({conditions[i]})";
             code.AppendLine($"public static Query<int> Make{i}(int[] values) => {expression};");
             code.AppendLine($"public static int Read{i}(int[] values, OrmSession s) => {expression}.FirstOrDefault(s);");
         }

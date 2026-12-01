@@ -348,35 +348,8 @@ internal sealed partial class ScalarFieldCompiler
                 var projection = Sql.Project<DynamicRecord>([.. expression.Operands[1].Operands.Select(Field)]);
                 return bag.GetMultisetSource().AsQuery(projection);
             }
-            if (QueryOrderProof.Set(expression.Binding.OperationId))
-            {
-                var left = Subquery(expression.Operands[0]);
-                var right = Subquery(expression.Operands[1]);
-                return expression.Binding.OperationId switch
-                {
-                    "set.union" => left.Union(right),
-                    "set.unionall" => left.UnionAll(right),
-                    "set.intersect" => left.Intersect(right),
-                    "set.intersectall" => left.IntersectAll(right),
-                    "set.except" => left.Except(right),
-                    "set.exceptall" => left.ExceptAll(right),
-                    _ => throw new InvalidOperationException("Unknown compound query operation.")
-                };
-            }
-            if (expression.Binding.OperationId == "query.seek" && QueryOrderProof.Cursor(expression.Invocation.TargetMethod))
-                return Cursor(expression);
-            if (expression.Binding.OperationId == "query.order" && QueryOrderProof.Supported(expression.Invocation.TargetMethod))
-            {
-                var source = Subquery(expression.Operands[0]);
-                bool append = expression.Invocation.TargetMethod.Name == nameof(OrderFields.AddOrderBy);
-                if (expression.Invocation.TargetMethod.Parameters.Length == 1) return append ? source.AddOrderBy() : source.OrderBy();
-                if (expression.ConstantValue is ImmutableArray<int> positions)
-                    return append ? OrderFields.AddOrderBy(source, positions.ToArray()) : OrderFields.OrderBy(source, positions.ToArray());
-                SortField[] keys = [.. expression.Operands.Skip(1).Select(SortKey)];
-                if (append) return QueryOrderModel.AddOrderBy(source, keys);
-                return expression.Invocation.TargetMethod.ContainingType.Name == nameof(QueryOperations) ?
-                    QueryOperations.OrderBy(source, keys) : source.WithOrderBy(keys);
-            }
+            if (ScalarExpressionPlan.IsQueryLayer(expression.Binding.OperationId))
+                return ApplyQueryLayer(expression, Subquery);
             if (expression.Binding.OperationId == "select.where")
                 return Subquery(expression.Operands[0]).Where(Predicate(expression.Operands[1]));
             if (expression.Binding.OperationId is "select.projection" or "select.distinct-projection" &&

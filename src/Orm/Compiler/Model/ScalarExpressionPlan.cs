@@ -20,7 +20,10 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     internal MethodBinding? ReceiverProperty { get; init; }
     internal ImmutableArray<string?> RecordConversions { get; init; }
 
-    internal bool IsQuery => Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where" or "model.n01.multisetsource.read-query";
+    internal static bool IsQueryLayer(string operation) => operation is "query.order" or "query.seek" or
+        "set.union" or "set.unionall" or "set.except" or "set.exceptall" or "set.intersect" or "set.intersectall";
+
+    internal bool IsQuery => IsQueryLayer(Binding.OperationId) || Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where" or "model.n01.multisetsource.read-query";
 
     internal IEnumerable<string> ReplayRecipes()
     {
