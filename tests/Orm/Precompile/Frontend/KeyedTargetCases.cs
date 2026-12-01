@@ -25,6 +25,7 @@ internal static class KeyedTargetCases
             string values = string.Join(",", ordinals.Select(i => $"Sql.Literal({i})"));
             samples.Add((setup, $"Sql.MergeInto(table,{columns}).Key(c1).Values({values})"));
             samples.Add((setup, $"Sql.MergeInto(table).Columns({columns}).Key(c1).Values({values})"));
+            samples.Add((setup, $"Sql.MergeInto(table).Columns({columns}).Key(c1).Values({string.Join(",", ordinals)})"));
         }
         const string mixed = "var table=Table.Define(Sql.Name(\"pairs\")); var id=table.Column(\"id\",SqlTypes.Int32); var tag=table.Column(\"tag\",SqlTypes.Text);";
         foreach (var collection in new [] { "new IField[]{id,tag}", "(System.Collections.Generic.IEnumerable<IField>)new IField[]{id,tag}" })
@@ -95,6 +96,7 @@ internal static class KeyedTargetCases
             string columns = string.Join(",",ordinals.Select(i => "c"+i));
             string values = string.Join(",",ordinals.Select(i => $"Sql.Literal({i})"));
             samples.Add((declarations, match + $".WhenNotMatchedThenInsert({columns}).Values({values})"));
+            samples.Add((declarations, match + $".WhenNotMatchedThenInsert({columns}).Values({string.Join(",", ordinals)})"));
             samples.Add((declarations, match + $".WhenNotMatchedByTarget().ThenInsert({columns}).Values({values})"));
         }
         foreach (string cols in new [] { "new IField[]{id}", "(System.Collections.Generic.IEnumerable<IField>)new IField[]{id}" })

@@ -24,11 +24,11 @@ internal static partial class NameInspectionLiteral
                 nameof(MutationModel.GetOn) => merge.GetOn(),
                 nameof(MutationModel.WithOn) => merge.WithOn(ClosedCondition(args[1], matcher, bindings)),
                 nameof(MutationModel.GetWhenMatched) => merge.GetWhenMatched(),
-                nameof(MutationModel.WithWhenMatched) => merge.WithWhenMatched(Items<MergeModelAction>(args[1])),
+                nameof(MutationModel.WithWhenMatched) => merge.WithWhenMatched(ModelItems<MergeModelAction>(args[1], matcher, bindings)),
                 nameof(MutationModel.GetWhenNotMatched) => merge.GetWhenNotMatched(),
-                nameof(MutationModel.WithWhenNotMatched) => merge.WithWhenNotMatched(Items<MergeModelAction>(args[1])),
+                nameof(MutationModel.WithWhenNotMatched) => merge.WithWhenNotMatched(ModelItems<MergeModelAction>(args[1], matcher, bindings)),
                 nameof(MutationModel.GetWhenNotMatchedBySource) => merge.GetWhenNotMatchedBySource(),
-                nameof(MutationModel.WithWhenNotMatchedBySource) => merge.WithWhenNotMatchedBySource(Items<MergeModelAction>(args[1])),
+                nameof(MutationModel.WithWhenNotMatchedBySource) => merge.WithWhenNotMatchedBySource(ModelItems<MergeModelAction>(args[1], matcher, bindings)),
                 _ => throw new UnprovenOperand()
             },
             MergeModelAction action => method switch
@@ -39,11 +39,11 @@ internal static partial class NameInspectionLiteral
                 nameof(MergeModelAction.GetDelete) => action.GetDelete(),
                 nameof(MergeModelAction.WithDelete) => action.WithDelete(args[0].ConstantValue is { HasValue: true, Value: bool b } ? b : throw new UnprovenOperand()),
                 nameof(MergeModelAction.GetColumns) => action.GetColumns(),
-                nameof(MergeModelAction.WithColumns) => action.WithColumns(Items<MutationField>(args[0])),
+                nameof(MergeModelAction.WithColumns) => action.WithColumns(ModelItems<MutationField>(args[0], matcher, bindings)),
                 nameof(MergeModelAction.GetUpdateSet) => action.GetUpdateSet(),
-                nameof(MergeModelAction.WithUpdateSet) => action.WithUpdateSet(Items<MutationAssignment>(args[0])),
+                nameof(MergeModelAction.WithUpdateSet) => action.WithUpdateSet(ModelItems<MutationAssignment>(args[0], matcher, bindings)),
                 nameof(MergeModelAction.GetValues) => action.GetValues(),
-                nameof(MergeModelAction.WithValues) => action.WithValues(Items<MutationRow>(args[0])),
+                nameof(MergeModelAction.WithValues) => action.WithValues(ModelItems<MutationRow>(args[0], matcher, bindings)),
                 _ => throw new UnprovenOperand()
             },
             _ => throw new UnprovenOperand()
@@ -52,11 +52,13 @@ internal static partial class NameInspectionLiteral
         return result ?? MissingMetadataMember.Value;
 
         T Known<T>(IOperation value) where T : class => Declaration(value, matcher, bindings) as T ?? throw new UnprovenOperand();
-        IEnumerable<T> Items<T>(IOperation input) where T : class
-        {
-            var value = input is IConversionOperation { OperatorMethod: null } converted ? converted.Operand : input;
-            if (Declaration(value, matcher, bindings) is ImmutableArray<T> known) return known;
-            return Elements(input, "Korda.Orm." + typeof(T).Name).Select(Known<T>);
-        }
+    }
+
+    private static IEnumerable<T> ModelItems<T>(IOperation input, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
+        where T : class
+    {
+        var source = input is IConversionOperation { OperatorMethod: null } conversion ? conversion.Operand : input;
+        if (Declaration(source, matcher, bindings) is ImmutableArray<T> known) return known;
+        return Elements(input, "Korda.Orm." + typeof(T).Name).Select(item => Declaration(item, matcher, bindings) as T ?? throw new UnprovenOperand());
     }
 }
