@@ -111,7 +111,7 @@ internal static class FluentFrontend
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
             var command = SchemaCommandCompiler.Prove(terminal, matcher, schemas, out var reason);
             return command is null ? Reject(site, terminal, reason, "This command needs a verified schema target and mutation recipe.") :
-                Lower(rejected => SchemaCommandCompiler.Compile(model, site, terminal, endpoint, command, profiles, rejected, token), command.Target);
+                Lower(rejected => SchemaCommandCompiler.Compile(model, site, terminal, endpoint, command, matcher, profiles, rejected, token), command.Target);
         }
         if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var scalarTerminal) ||
             endpoint!.OperationId != scalarTerminal.OperationId)
