@@ -61,10 +61,10 @@ internal static partial class Program
     }
 
     private static int Unknown(OrmSession session, int input) =>
-        Sql.Select(Sql.Value(Read(input, "value"), SqlTypes.Int32)).First(session);
+        Sql.Select(Sql.Value(Read(input, "value"), SqlTypes.Int32)).First(Read(session, "session"));
 
     private static Task<int> UnknownAsync(OrmSession session, int input, CancellationToken token) =>
-        Sql.Select(Sql.Value(Read(input, "value"))).SingleAsync(session, token);
+        Sql.Select(Sql.Value(Read(input, "value"))).SingleAsync(Read(session, "session"), Read(token, "token"));
 
     private static long Expression(int kind, SqliteConnection db, SqliteServices services, int limit, long left, long right) =>
         kind switch
@@ -366,9 +366,10 @@ internal static partial class Program
             }
             Events.Clear();
             before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            int expectedSlots = HasCallerSessionGuard && limit == 32766 ? 1 : 2;
             if (Unknown(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), expected) != expected ||
-                Sql.Param("probe", SqlTypes.Int32).Id.Value - before <= 1 || string.Join(",", Events) != "value")
-                throw new Exception("An unknown session did not execute the original dynamic query.");
+                Sql.Param("probe", SqlTypes.Int32).Id.Value - before != expectedSlots || string.Join(",", Events) != "value,session")
+                throw new Exception("Caller session dispatch changed the route or the evaluation order.");
             var incoming = OrmSession.Borrow(connection, SqliteProfile.Create(limit), services);
             var canceled = new CancellationToken(canceled: true);
             Events.Clear();
@@ -376,8 +377,22 @@ internal static partial class Program
             catch (OperationCanceledException e) when (e.CancellationToken == canceled) { }
             before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
             if (UnknownAsync(incoming, expected, default).GetAwaiter().GetResult() != expected ||
-                Sql.Param("probe", SqlTypes.Int32).Id.Value - before != 2 || string.Join(",", Events) != "value,value")
+                Sql.Param("probe", SqlTypes.Int32).Id.Value - before != expectedSlots ||
+                string.Join(",", Events) != "value,session,token,value,session,token")
                 throw new Exception("A caller-owned session changed its route or could not be reused after cancellation.");
+            // Both terminal routes validate null and disposal before cancellation.
+            var disposed = OrmSession.Borrow(connection, SqliteProfile.Create(limit), services);
+            disposed.DisposeAsync().GetAwaiter().GetResult();
+            try { _ = UnknownAsync(disposed, expected, canceled); throw new Exception("Disposed session accepted."); }
+            catch (ObjectDisposedException) { }
+            try { _ = UnknownAsync(null!, expected, canceled); throw new Exception("Null session accepted."); }
+            catch (ArgumentNullException e) when (e.ParamName == "session") { }
+            var actualProfile = SqliteProfile.Create(limit);
+            var metadata = new SqlProfile(actualProfile.Family, actualProfile.MinimumVersion, actualProfile.MaximumExclusive,
+                actualProfile.Placeholders, actualProfile.Settings);
+            var noRules = OrmSession.Borrow(connection, metadata, services);
+            try { _ = Unknown(noRules, expected); throw new Exception("A metadata-only session used a compiled template."); }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001") { }
             for (int endpoint = 0; endpoint < 3; endpoint++)
             {
                 Events.Clear();

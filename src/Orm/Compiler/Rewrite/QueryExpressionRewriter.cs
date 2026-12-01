@@ -11,11 +11,11 @@ internal static class QueryExpressionRewriter
     // Apply every span against the original document. Preserve the caller's complete value,
     // type, connection and session argument syntax (including named arguments and conversions).
     internal static InvocationExpressionSyntax Replace(InvocationExpressionSyntax original, string owner,
-        InvocationExpressionSyntax select, IReadOnlyList<TextChange> scalar, TextChange session, bool staticCall, bool filtered)
+        InvocationExpressionSyntax select, IReadOnlyList<TextChange> scalar, TextChange? session, bool staticCall, bool filtered)
     {
         var edits = new List<TextChange>();
         void Edit(TextSpan span, string replacement) => edits.Add(new(span, replacement));
-        Edit(session.Span, session.NewText!);
+        if (session is { } edit) edits.Add(edit);
         if (staticCall)
         {
             Edit(original.Expression.Span, owner + ".Run");
@@ -44,7 +44,7 @@ internal static class QueryExpressionRewriter
 
     internal static (InvocationExpressionSyntax Terminal, LocalQueryReplacement Local) ReplaceLocal(
         InvocationExpressionSyntax terminal, string owner, LocalQueryRegion local, IReadOnlyList<TextChange> scalar,
-        TextChange session, bool staticCall, bool filtered)
+        TextChange? session, bool staticCall, bool filtered)
     {
         var select = (InvocationExpressionSyntax)local.Initializer.Syntax;
         var initEdits = new List<TextChange>(scalar);
@@ -53,7 +53,8 @@ internal static class QueryExpressionRewriter
         var typeSpan = local.DeclaredType.GetLocation().GetLineSpan();
         string typeLines = new('\n', typeSpan.EndLinePosition.Line - typeSpan.StartLinePosition.Line);
         var argumentType = SyntaxFactory.ParseTypeName(owner + "." + typeLines + "Args");
-        var edits = new List<TextChange> { session, new(terminal.Expression.Span, owner + ".Run") };
+        var edits = new List<TextChange> { new(terminal.Expression.Span, owner + ".Run") };
+        if (session is { } edit) edits.Add(edit);
         if (staticCall)
         {
             if (((ArgumentSyntax)local.Use.Parent!).NameColon is { } name) edits.Add(new(name.Name.Span, "field"));
