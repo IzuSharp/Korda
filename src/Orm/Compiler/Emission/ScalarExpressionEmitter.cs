@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
 using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Catalog;
 using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
@@ -287,8 +288,24 @@ internal sealed class ScalarExpressionEmitter
             else throw RewriteVerifier.Invalid("Unsupported scalar helper parameter.");
         }
 
+        string? keywordLiteral = null;
+        if (!node.ConstantBindings.IsEmpty)
+        {
+            var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+            var matcher = new KnownMethodMatcher(node.ConstantBindings, MethodBindingCatalog.Core.Matches);
+            var spelling = ConnectiveText.Read(argument.Value, matcher, out _);
+            if (spelling is null || !spelling.Bindings.SequenceEqual(node.ConstantBindings) ||
+                !Equals(spelling.Text, node.ConstantValue) || recipe != "Korda.Orm.Sql.Literal")
+                throw RewriteVerifier.Invalid("The structural connective literal changed.");
+            string literal = LiteralOperand(spelling.Text);
+            edits.Add(new(RuntimeValuePlanner.SourceExpression(argument).Span, literal));
+            recipes.AddRange(spelling.Bindings.Select(b => b.ReplayRecipeId!));
+            keywordLiteral = Orm + (ScalarValueType.UsesInferredText(node.Binding, method) ? "Sql.Literal<string>(" : "Sql.Literal(") +
+                literal + (method.Parameters.Length == 2 ? ", " + Orm + "SqlTypes.Text)" : ")");
+        }
         string replay = node.Binding.OperationId switch
         {
+            "atom.a02.literal" when keywordLiteral is not null => keywordLiteral,
             "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredText(node.Binding, method) &&
                 call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>

@@ -22127,6 +22127,84 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlFieldOperand.AsField",
       "AvailabilityId": "model.a00.field-operand.typed"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.OperatorMetadata.ToSql(Korda.Orm.ConditionOperator)",
+      "DeclaringType": "Korda.Orm.OperatorMetadata",
+      "MethodName": "ToSql",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.ConditionOperator"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "model.a04.operatormetadata.tosql.connective",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "condition-operator"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.OperatorMetadata.ToSql",
+      "ResultRuleId": "grammar.closed-token",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.OperatorMetadata.ToSql",
+      "AvailabilityId": "model.a04.operatormetadata.tosql.connective"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.OperatorMetadata.ToKeyword(Korda.Orm.ConditionOperator)",
+      "DeclaringType": "Korda.Orm.OperatorMetadata",
+      "MethodName": "ToKeyword",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.ConditionOperator"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlKeyword",
+      "OperationId": "model.a04.operatormetadata.tokeyword.connective",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "condition-operator"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.OperatorMetadata.ToKeyword",
+      "ResultRuleId": "grammar.closed-token",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.OperatorMetadata.ToKeyword",
+      "AvailabilityId": "model.a04.operatormetadata.tokeyword.connective"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlKeyword.get_Text",
+      "DeclaringType": "Korda.Orm.SqlKeyword",
+      "MethodName": "get_Text",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.String",
+      "OperationId": "model.a04.keyword.text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlKeyword.get_Text",
+      "ResultRuleId": "grammar.closed-token",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlKeyword.get_Text",
+      "AvailabilityId": "model.a04.keyword.text"
     }
   ]
 }

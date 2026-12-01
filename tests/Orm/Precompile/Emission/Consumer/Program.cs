@@ -722,6 +722,10 @@ internal static partial class Program
             .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
         short signed = Sql.Select(SqlFieldOperand.From(Sql.Value(Read((short)-211, "short"))).AsField(SqlTypes.Int16))
             .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        string plain = Sql.Select(Sql.Literal(ConditionOperator.Or.ToSql(), SqlTypes.Text))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        string token = Sql.Select(Sql.Literal<string>(OperatorMetadata.ToKeyword(op: ConditionOperator.Xor).Text))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
         var present = Sql.Select(Sql.Field(Sql.Exists(Sql.Select(Sql.Value(Read("payload", "text"))))))
             .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
         var unique = Sql.Select(Sql.Field(Sql.Unique(Sql.Select(Sql.Value(Read((int)7, "unique"))))))
@@ -729,7 +733,7 @@ internal static partial class Program
         var duplicates = Sql.Select(Sql.Field(Sql.NotUnique(Sql.Select(Sql.Literal((uint?)null)))))
             .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
         long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
-        if (empty != true || present != true || unique != true || duplicates != false || identity != true || extracted.HasValue || signed != -211 ||
+        if (empty != true || present != true || unique != true || duplicates != false || identity != true || extracted.HasValue || signed != -211 || plain != "or" || token != "xor" ||
             slots != (limit == 32766 ? 0 : 7) || string.Join(",", Events) != "project,filter,left,nullable,short,text,unique")
             throw new Exception("Subquery predicates must preserve SQL cardinality, nullable truth and C# capture order.");
     }

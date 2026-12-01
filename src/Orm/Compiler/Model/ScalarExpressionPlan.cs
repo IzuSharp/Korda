@@ -12,11 +12,14 @@ internal sealed record RawOperandCapture(int ParameterOrdinal, int CaptureOrdina
 internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOperation Invocation,
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
+    internal ImmutableArray<MethodBinding> ConstantBindings { get; init; } = [];
+
     internal IEnumerable<string> ReplayRecipes()
     {
         foreach (var operand in Operands)
             foreach (var recipe in operand.ReplayRecipes())
                 yield return recipe;
+        foreach (var constant in ConstantBindings) yield return constant.ReplayRecipeId!;
         yield return Binding.ReplayRecipeId!;
     }
 }

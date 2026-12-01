@@ -82,6 +82,13 @@ internal static class BooleanPredicateCases
             SqlFieldOperand.From(Sql.One()).AsField(SqlTypes.Int32).IsFalse()));
         cases.Add(("SqlFieldOperand.From(Sql.Value(\"hello\",SqlTypes.Text)).AsField(SqlTypes.Text).IsTrue()",
             SqlFieldOperand.From(Sql.Value("hello", SqlTypes.Text)).AsField(SqlTypes.Text).IsTrue()));
+        foreach (ConditionOperator connective in Enum.GetValues<ConditionOperator>())
+        {
+            cases.Add(($"Sql.Literal(ConditionOperator.{connective}.ToSql(), SqlTypes.Text).IsTrue()",
+                Sql.Literal(connective.ToSql(), SqlTypes.Text).IsTrue()));
+            cases.Add(($"Sql.Literal<string>(OperatorMetadata.ToKeyword(op: ConditionOperator.{connective}).Text).IsTrue()",
+                Sql.Literal<string>(connective.ToKeyword().Text).IsTrue()));
+        }
         const string nested = "Sql.Select(Sql.Value(23)).Where(Sql.Condition((bool?)true))";
         var filtered = Sql.Select(Sql.Value(23)).Where(Sql.Condition((bool?)true));
         cases.Add(($"Sql.Exists({nested})", Sql.Exists(filtered)));
@@ -111,6 +118,9 @@ internal static class BooleanPredicateCases
             object InvalidGetter(OrmSession s) => Sql.Select(Sql.True().GetBooleanField().AsField(SqlTypes.Boolean)).First(s);
             object UnprovedWitness(OrmSession s, object value) => Sql.Select(SqlFieldOperand.From((IField)value).AsField(SqlTypes.Int32)).First(s);
             object EscapedWitness(OrmSession s, SqlFieldOperand operand) => Sql.Select(operand.AsField(SqlTypes.Boolean)).First(s);
+            object DynamicSpelling(OrmSession s, ConditionOperator op) => Sql.Select(Sql.Literal(op.ToSql())).First(s);
+            object InvalidKeyword(OrmSession s) => Sql.Select(Sql.Literal(((ConditionOperator)9).ToKeyword().Text)).First(s);
+            object EscapedToken(OrmSession s, SqlKeyword token) => Sql.Select(Sql.Literal(token.Text)).First(s);
             object InvalidOperator(OrmSession s) => Sql.Select(Sql.Field(Sql.Condition((ConditionOperator)77))).First(s);
             """;
         var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" + string.Join("\n", methods) + dynamicSites + "}",
@@ -122,9 +132,9 @@ internal static class BooleanPredicateCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Skip(cases.Count).Select(result => result.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC003", "ORMPC008"]))
+        if (!sites.Skip(cases.Count).Select(result => result.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008"]))
             throw new InvalidOperationException("Dynamic condition arrays and unproved connectives must retain their own diagnostics.");
-        if (sites.Length != cases.Count + 13) throw new InvalidOperationException("Boolean projection sites changed.");
+        if (sites.Length != cases.Count + 16) throw new InvalidOperationException("Boolean projection sites changed.");
         foreach (var (site, expected) in sites.Zip(cases))
         {
             var plan = site.Plan ?? throw new InvalidOperationException(expected.Source + ": " + site.Diagnostic?.Message);

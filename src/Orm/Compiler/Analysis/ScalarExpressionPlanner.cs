@@ -224,6 +224,13 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             var constant = ScalarLiteralConstant.Read(value.Value, site.MaxSqlBytes, out bool exceedsLimit);
             if (exceedsLimit)
                 return Reject(value.Value, "ORMPC010", $"The structural integer exceeds KordaOrmMaxSqlBytes={site.MaxSqlBytes}.");
+            if (!constant.HasValue && type.Carrier == SpecialType.System_String)
+            {
+                var spelling = ConnectiveText.Read(value.Value, matcher, out string? diagnostic);
+                if (diagnostic is not null) return Reject(value.Value, diagnostic, "The connective spelling requires its bound metadata and a valid constant.");
+                if (spelling is not null) return new ScalarExpressionPlan(binding, call, spelling.Text, null, [], [])
+                    { ConstantBindings = spelling.Bindings };
+            }
             if (!constant.HasValue)
                 return Reject(value.Value, "ORMPC004", "A structural SQL literal requires a C# constant.");
             if (constant.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable &&
