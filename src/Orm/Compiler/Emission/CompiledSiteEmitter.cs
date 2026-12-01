@@ -60,10 +60,14 @@ internal static class CompiledSiteEmitter
             return false;
         var expression = plan.ScalarExpression;
         var choice = plan.Conditional;
-        bool wholeQuery = command is not null || plan.SchemaProjection is not null || expression?.Binding.OperationId == "select.where";
+        bool wholeQuery = command is not null || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.Binding.OperationId == "select.where";
         if (command is not null)
         {
             if (command.Clause.Syntax != query || plan.Captures.Length != (command.Comparison is null ? 0 : 1) || plan.ResultShape is not null) return false;
+        }
+        else if (plan.SchemaReturning is { } returning)
+        {
+            if (returning.Call.Syntax != query || returning.Selected is null || !plan.Captures.IsEmpty || plan.ResultShape is null) return false;
         }
         else if (plan.SchemaProjection is { } schema)
         {
@@ -114,6 +118,8 @@ internal static class CompiledSiteEmitter
         string helpers, replayQuery;
         if (command is not null)
             (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(command, plan, replay, qualified);
+        else if (plan.SchemaReturning is { } rowMutation)
+            (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(rowMutation.Command, plan, replay, qualified);
         else if (plan.SchemaProjection is { } projection)
             (edits, helpers, replayQuery) = SchemaProjectionEmitter.Build(projection, replay, qualified, resultType);
         else

@@ -34,9 +34,10 @@ internal sealed class MethodBindingCatalog
             var keys = new HashSet<(AssemblyIdentity, string)>();
             foreach (var row in root.GetProperty("Bindings").EnumerateArray())
             {
-                CatalogValidator.Keys(row, "Assembly", "DocumentationId", "DeclaringType", "MethodName", "GenericArity",
+                bool contextual = row.TryGetProperty("ReceiverOperations", out _);
+                CatalogValidator.Keys(row, ["Assembly", "DocumentationId", "DeclaringType", "MethodName", "GenericArity",
                     "ParameterTypes", "RefKinds", "ReturnType", "OperationId", "ReceiverRole", "ParameterRoles",
-                    "SemanticRecipeId", "ResultRuleId", "EvaluationRecipeId", "ReplayRecipeId", "AvailabilityId");
+                    "SemanticRecipeId", "ResultRuleId", "EvaluationRecipeId", "ReplayRecipeId", "AvailabilityId", .. contextual ? (string[])["ReceiverOperations"] : []]);
                 string Get(string key) => CatalogValidator.Text(row.GetProperty(key));
                 string[] List(string key) => row.GetProperty(key).EnumerateArray().Select(CatalogValidator.Text).ToArray();
                 var signature = new SignatureIdentity(Get("Assembly"), Get("DocumentationId"), Get("DeclaringType"),
@@ -49,9 +50,11 @@ internal sealed class MethodBindingCatalog
                     roles.Length != signature.RefKinds.Length || signature.RefKinds.Any(k => k is not ("none" or "out" or "in" or "ref" or "ref-readonly")))
                     throw CatalogValidator.Invalid($"Duplicate or invalid binding '{signature.DocumentationId}'.");
                 var replay = row.GetProperty("ReplayRecipeId").ValueKind == JsonValueKind.Null ? null : Get("ReplayRecipeId");
-                entries.Add((new(Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,
+                if (!contextual && ReturningBinding.IsFixed(signature)) throw CatalogValidator.Invalid("Fixed RETURNING requires its receiver table.");
+                var receivers = contextual ? ReturningBinding.Read(row, signature) : [];
+                entries.Add((new(contextual ? null : Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,
                     CatalogValidator.EnumValue<ReceiverRole>(row.GetProperty("ReceiverRole")), roles, Get("SemanticRecipeId"),
-                    Get("ResultRuleId"), Get("EvaluationRecipeId"), replay, Get("AvailabilityId")), signature));
+                    Get("ResultRuleId"), Get("EvaluationRecipeId"), replay, contextual ? null : Get("AvailabilityId")) { ReceiverOperations = receivers }, signature));
             }
             return new(entries);
         }

@@ -10,7 +10,7 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal static class SchemaCommandCompiler
 {
-    internal static bool IsTerminal(IInvocationOperation call, string binding)
+    internal static bool IsTerminal(IInvocationOperation call, string? binding)
     {
         const string prefix = "M:Korda.Orm.Execution.MutationExecutionExtensions.";
         return call.TargetMethod.ContainingAssembly.Name == "Korda.Orm.Execution" &&
@@ -19,11 +19,10 @@ internal static class SchemaCommandCompiler
             ("execution.execute-async", prefix + "ExecuteAsync(Korda.Orm.Mutation,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)");
     }
 
-    internal static SchemaCommand? Prove(IInvocationOperation terminal, KnownMethodMatcher matcher,
+    internal static SchemaCommand? Prove(IOperation operand, KnownMethodMatcher matcher,
         ImmutableArray<CompiledSchemaModel> schemas, out string reason)
     {
         reason = "ORMPC003";
-        var operand = terminal.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value;
         if (operand is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) operand = upcast.Operand;
         if (operand is not IInvocationOperation clause) return null;
         var (outer, error) = matcher.Match(clause.TargetMethod);

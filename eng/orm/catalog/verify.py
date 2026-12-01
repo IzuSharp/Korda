@@ -79,6 +79,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
         registered[key] = row
         doc_ids.add(doc)
     operations = defaultdict(set)
+    profile_cells = []
     operation_families = defaultdict(set)
     method_metadata = {}
     core_names = set()
@@ -92,6 +93,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
         path = Path(entry["Path"])
         data = json.loads((root / path).read_bytes())
         if path.parts[0] == "profiles":
+            profile_cells.append({(r["OperationId"], r["AvailabilityId"]) for r in data["Entries"]})
             unfinished[path.stem] = sum(r["State"] == "Unimplemented" for r in data["Entries"])
             continue
         verify_source_boundaries(data)
@@ -131,7 +133,17 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     }
     if tuple(denominator.values()) != (552, 41, 20, 433, 173, 74, 124):
         raise ValueError(f"Unexpected jOOQ declaration, renderer or no-type denominator: {denominator}")
+    kinds = ("delete", "insert", "update")
+    pairs = [{"ReceiverKind": kind, "OperationId": f"returning.{kind}.fixed", "AvailabilityId": f"returning.{kind}.fixed"}
+             for kind in kinds]
+    expected = {entry["OperationId"] for entry in pairs}
     for key, row in registered.items():
+        if operations.get(key) == expected or "ReceiverOperations" in row:
+            if (operations.get(key) != expected or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or
+                    row["AvailabilityId"] is not None or row.get("ReceiverOperations") != pairs or
+                    any((entry["OperationId"], entry["AvailabilityId"]) not in cells for cells in profile_cells for entry in pairs)):
+                raise ValueError(f"ORMPC026 invalid RETURNING receiver entries {row['DocumentationId']}")
+            continue
         if row["Assembly"].startswith("Korda.Orm.Execution,"):
             # Terminals belong to the C07 ABI. Resolve them against the real execution reference in the host test.
             continue

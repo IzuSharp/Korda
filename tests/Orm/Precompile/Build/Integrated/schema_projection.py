@@ -107,6 +107,10 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
             ["atom.a04.false", "delete.target", "delete.where"], ["atom.a04.true", "delete.target", "delete.where"],
             ["atom.a05.eq", "delete.target", "delete.where"], ["atom.a05.ge", "delete.target", "delete.where"],
             ["insert.defaults", "insert.target"], ["insert.defaults", "insert.target"]]
+        returning = [s for s in manifest["sites"] if any(key.startswith("returning.") for key in s["bindingIds"])]
+        assert all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in returning)
+        assert sorted(key for s in returning for key in s["bindingIds"] if key.startswith("returning.")) == [
+            "returning.delete.fixed", "returning.insert.fixed"]
         dll = app / "bin/Release/net11.0/linux-x64/Reader.dll"
         run("dotnet", dll, "read", row_id, "managed")
         run("dotnet", dll, "fail", row_id, "managed")

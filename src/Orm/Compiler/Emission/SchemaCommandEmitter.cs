@@ -12,13 +12,23 @@ internal static class SchemaCommandEmitter
         CompiledSitePlan plan, CaptureReplayPlan replay, string owner)
     {
         const string orm = "global::Korda.Orm.";
-        if (!replay.ReplayRecipeIds.SequenceEqual(command.Recipes))
+        var returning = plan.SchemaReturning;
+        var recipes = returning is null ? command.Recipes : command.Recipes.Add(returning.Binding.ReplayRecipeId!);
+        if (!replay.ReplayRecipeIds.SequenceEqual(recipes))
             throw RewriteVerifier.Invalid("The mutation lacks a verified replay recipe.");
         var target = (InvocationExpressionSyntax)command.Target.Syntax;
         var clause = (InvocationExpressionSyntax)command.Clause.Syntax;
         var edits = new List<TextChange> { new(target.Expression.Span, owner + ".Target") };
         bool insert = command.Predicate is null;
         string name = insert ? "Defaults" : "Filter";
+        if (returning is not null)
+        {
+            if (returning.Call.Syntax is not InvocationExpressionSyntax call || returning.Selected == null || command.Comparison != null)
+                throw RewriteVerifier.Invalid("Invalid fixed-degree RETURNING proof.");
+            ReplaceCallee(call, clause, "Returning", true);
+            if (returning.Upcast is { } cast)
+                edits.Add(new(TextSpan.FromBounds(cast.OpenParenToken.SpanStart, cast.CloseParenToken.Span.End), ""));
+        }
         ReplaceCallee(clause, target, name, !insert);
         if (command.Comparison is { } comparison)
         {
@@ -56,14 +66,31 @@ internal static class SchemaCommandEmitter
                 "Korda.Orm.Sql.True" => "true", "Korda.Orm.Sql.False" => "false", "Korda.Orm.Sql.Unknown" => "(bool?)null",
                 _ => throw RewriteVerifier.Invalid("Unknown mutation predicate.")
             }));
+        string frozen = insert ? $"{orm}DmlOperations.DefaultValues({orm}Sql.InsertInto(field.Table))" :
+            $"{orm}DmlOperations.Where({orm}Sql.DeleteFrom(field.Table), global::{command.PredicateRecipe}())";
+        if (returning is not null)
+        {
+            string row = ScalarValueType.Of(plan.ResultShape!.Columns[0].Type).Keyword;
+            string field = $"{orm}Field<{row}>";
+            string method = insert ? $"Defaults({orm}Table command)" : $"Filter({orm}Table command, bool? predicate)";
+            string getters = $$"""
+                internal readonly struct Args({{orm}}Table table, {{field}} column)
+                {
+                    internal readonly {{orm}}Table Table = table;
+                    internal readonly {{field}} Column = column;
+                }
+                internal static {{orm}}Table Target({{orm}}Table target) => target;
+                internal static {{orm}}Table {{method}} => command;
+                internal static Args Returning({{orm}}Table command, {{field}} f1) => new(command, f1);
+            """;
+            return (edits, getters, $"{orm}DmlOperations.ReturningResult({frozen}, field.Column)");
+        }
         string body = insert ? "Defaults(Args command)" : "Filter(Args command, bool? predicate)";
         string helpers = $$"""
                 internal readonly struct Args({{orm}}Table table) { internal readonly {{orm}}Table Table = table; }
                 internal static Args Target({{orm}}Table target) => new(target);
                 internal static Args {{body}} => command;
             """;
-        string frozen = insert ? $"{orm}DmlOperations.DefaultValues({orm}Sql.InsertInto(field.Table))" :
-            $"{orm}DmlOperations.Where({orm}Sql.DeleteFrom(field.Table), global::{command.PredicateRecipe}())";
         return (edits, helpers, frozen);
 
         void ReplaceCallee(InvocationExpressionSyntax call, ExpressionSyntax receiver, string method, bool hasArgument)

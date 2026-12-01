@@ -31,6 +31,13 @@ internal static class SchemaCommands
             mutation: DmlOperations.Where(predicate: FieldOperations.Ge(right: Mark(events, "key", threshold), left: Tables.Archive.Id),
                 command: Sql.DeleteFrom(Tables.Archive.Table)), session: OrmSession.Borrow(db, SqliteProfile.Create(Mark(events, "profile", limit)), services));
 
+    private static long ReturningInsert(SqliteConnection db, SqliteServices services, int limit) =>
+        Sql.InsertInto(Tables.Archive.Table).DefaultValues().ReturningResult(Tables.Archive.Id).Single(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+
+    private static Task<long> ReturningDelete(SqliteConnection db, SqliteServices services, int limit, CancellationToken token) =>
+        QueryExecutionExtensions.FirstOrDefaultAsync(cancellationToken: token, session: OrmSession.Borrow(db, SqliteProfile.Create(limit), services), mutation:
+            DmlOperations.ReturningResult(f1: Tables.Archive.Id, command: (Mutation)Sql.DeleteFrom(Tables.Archive.Table).Where(Sql.True())));
+
     internal static void Verify(SqliteConnection db)
     {
         long Count(string predicate)
@@ -77,6 +84,13 @@ internal static class SchemaCommands
                 Count("WHERE Id = 19") != defaults + 2 || Keep(db, services, limit) != 0 || Count("") != before + 2 ||
                 Delete(db, services, limit).GetAwaiter().GetResult() != before + 2 || Count("") != 0)
                 throw new Exception("A nonquery changed the affected-row count, selected SQL target, or database contents.");
+            if (ReturningInsert(db, services, limit) != 19 || Count("WHERE Id = 19") != 1)
+                throw new Exception("RETURNING lost the inserted database default or inserted an extra row.");
+            try { _ = ReturningDelete(db, services, limit, canceled); throw new Exception("Expected pre-return cancellation."); }
+            catch (OperationCanceledException error) when (error.CancellationToken == canceled) { }
+            if (Count("") != 1 || ReturningDelete(db, services, limit, default).GetAwaiter().GetResult() != 19 ||
+                ReturningDelete(db, services, limit, default).GetAwaiter().GetResult() != 0 || Count("") != 0)
+                throw new Exception("DELETE RETURNING changed cancellation, empty-result cardinality or database state.");
         }
     }
 }

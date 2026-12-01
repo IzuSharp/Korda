@@ -105,7 +105,8 @@ internal static class CompilerHost
                 var sourceOperations = site.Root.DescendantsAndSelf();
                 if (site.QueryLocal is { } local) sourceOperations = local.Initializer.DescendantsAndSelf().Concat(sourceOperations);
                 evidence.Add(new(site.SiteId, span, classification,
-                    [.. sourceOperations.OfType<IInvocationOperation>().Select(call => matcher.Match(call.TargetMethod).Binding?.OperationId)
+                    [.. sourceOperations.OfType<IInvocationOperation>().Select(call => candidate.Plan?.SchemaReturning is { } returning && call.Syntax == returning.Call.Syntax
+                            ? returning.Selected?.OperationId : matcher.Match(call.TargetMethod).Binding?.OperationId)
                         .OfType<string>().Distinct(StringComparer.Ordinal)], [.. profileEvidence], [.. templateEvidence ?? []],
                     replay is null ? null : new(replay.MethodIdentity, replay.ReplayRecipeIds,
                         JsonSerializer.Serialize(replay.RetainedEvaluationSteps), replay.ResultMappingId),

@@ -109,7 +109,7 @@ internal static class FluentFrontend
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
-            var command = SchemaCommandCompiler.Prove(terminal, matcher, schemas, out var reason);
+            var command = SchemaCommandCompiler.Prove(terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value, matcher, schemas, out var reason);
             return command is null ? Reject(site, terminal, reason, "This command needs a verified schema target and mutation recipe.") :
                 Lower(rejected => SchemaCommandCompiler.Compile(model, site, terminal, endpoint, command, matcher, profiles, rejected, token), command.Target);
         }
@@ -132,6 +132,17 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
+        if (projection!.ReceiverOperations.Length != 0)
+        {
+            if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The RETURNING row needs a supported scalar carrier.");
+            if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            var returning = SchemaReturningCompiler.Prove(model, select, projection, matcher, schemas, out var reason);
+            return returning is null ? Reject(site, select, reason, "Cannot prove the RETURNING mutation and its physical column.") :
+                Lower(rejected => SchemaReturningCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
+                    returning, profiles, rejected, token), select);
+        }
         if (projection!.OperationId == "select.from")
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
