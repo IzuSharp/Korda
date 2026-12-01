@@ -36,6 +36,8 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     {
         if (type.Descriptor != occurrence.Type) throw Diagnostics.Conflict();
         ParameterCapture.ValidateValue(type.Descriptor, value);
+        if (value is System.Net.IPNetwork network && network.BaseAddress.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6 &&
+            network.BaseAddress.ScopeId != 0) throw Diagnostics.Facet();
         if (value is BigInteger integer && BigInteger.Abs(integer) >= ScalarCodecs.NumericRange.ExclusiveLimit)
             throw new KordaOrmException("KORM-BIND-005", "Bind", "PostgreSQL NUMERIC supports at most 131072 integral digits.");
         if (value is SqlOffsetTime clock && (clock.NanosecondsOfDay % 1000 != 0 || clock.OffsetSeconds is <= -57_600 or >= 57_600))
