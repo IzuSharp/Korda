@@ -87,8 +87,9 @@ internal static class KeyedTargetCases
                     }
                     catch (KordaOrmException failure) when (allowOrdinaryRejection && failure.Code is "KORM-DIALECT-001" or "KORM-DIALECT-004")
                     {
-                        if (templates.ContainsKey(profile.Name) || !analysis[i].RejectedProfiles.Any(r => r.Candidate.Name == profile.Name))
-                            throw new InvalidOperationException(profile.Name + " admitted an unavailable mutation: " + samples[i].Command);
+                        if (templates.ContainsKey(profile.Name) || !analysis[i].RejectedProfiles.Any(r =>
+                            r.Candidate.Name == profile.Name && r.Reason == failure.Operation))
+                            throw new InvalidOperationException(profile.Name + " did not preserve " + failure.Operation + " for " + samples[i].Command);
                     }
                 }
             }
