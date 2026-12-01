@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Compiler.Lowering;
 
@@ -8,6 +9,8 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 {
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (ArithmeticRecipe.Kind(expression.Binding) is { } kind)
+            return new(type, Arithmetic(expression, kind, type.Descriptor), ParameterValues.Empty);
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function))
             return new(type, ScalarNode(expression, function, type.Descriptor), ParameterValues.Empty);
         if (expression.ConstantValue is T constant) return Sql.Literal(constant, type);
@@ -133,18 +136,23 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         }
     }
 
-    internal Field<long> Int64(ScalarExpressionPlan expression)
+    internal Field<long> Int64(ScalarExpressionPlan expression) => Leaf(expression, SqlTypes.Int64);
+
+    private SqlNode Arithmetic(ScalarExpressionPlan expression, ArithmeticKind kind, SqlTypeDescriptor result)
     {
-        if (expression.CaptureOrdinal.HasValue || expression.ConstantValue is not null || ScalarFunctionRecipes.TryGet(expression.Binding, out _))
-            return Leaf(expression, SqlTypes.Int64);
-        var left = Int32(expression.Operands[0]);
-        var right = expression.RawOperands is [{ CaptureOrdinal: var capture }] ? Parameter(capture) : Int32(expression.Operands[1]);
-        return expression.Binding.OperationId switch
+        var carrier = ArithmeticRecipe.Input(expression.Invocation.TargetMethod);
+        var input = ScalarValueType.Find(carrier)!.Descriptor;
+        SqlNode Child(ScalarExpressionPlan operand) => carrier switch
         {
-            "arithmetic.add" => left.Add(right),
-            "arithmetic.subtract" => left.Subtract(right),
-            "arithmetic.multiply" => left.Multiply(right),
-            _ => throw new InvalidOperationException("Unknown widened arithmetic semantic recipe.")
+            SpecialType.System_Int32 => Int32Node(operand),
+            SpecialType.System_Int64 => Int64(operand).Node,
+            SpecialType.System_Double => Leaf(operand, SqlTypes.Float64).Node,
+            SpecialType.System_Decimal => Leaf(operand, SqlTypes.Decimal).Node,
+            _ => throw new InvalidOperationException("Unsupported arithmetic input descriptor.")
         };
+        var left = Child(expression.Operands[0]);
+        var right = expression.RawOperands is [{ CaptureOrdinal: var capture }] ? Captured(capture, input)
+            : expression.Operands.Length == 2 ? Child(expression.Operands[1]) : null;
+        return SqlSemanticBuilder.PromotedArithmetic(kind, left, input, right, right is null ? null : input, result);
     }
 }
