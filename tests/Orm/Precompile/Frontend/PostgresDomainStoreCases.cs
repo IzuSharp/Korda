@@ -89,6 +89,8 @@ internal static class PostgresDomainStoreCases
             if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var miss)) throw new InvalidOperationException(name + " " + miss);
             edits.Add(edit);
         }
-        RewriteVerifier.Apply(compilation, edits);
+        var rewritten = RewriteVerifier.Apply(compilation, edits);
+        var nullableErrors = rewritten.GetDiagnostics().Where(d => d.Id == "CS8620").ToArray();
+        if (nullableErrors.Length != 0) throw new InvalidOperationException(string.Join("\n", nullableErrors.AsEnumerable()));
     }
 }

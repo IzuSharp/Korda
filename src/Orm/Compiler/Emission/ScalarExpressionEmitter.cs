@@ -230,7 +230,10 @@ internal sealed partial class ScalarExpressionEmitter
                     [{ ParameterOrdinal: -1, Kind: EvaluationInputKind.Barrier } barrier, { Kind: EvaluationInputKind.RawValue }] &&
                     barrier.SourceSpan == supplied.Syntax.Span))
                 throw RewriteVerifier.Invalid("The PostgreSQL value requires its original receiver at the capture boundary.");
-            parameters.Add(Orm + "PostgresTypeDeclaration<" + declaration.ValueType.Keyword + "> declaration");
+            var format = SymbolDisplayFormat.FullyQualifiedFormat;
+            string receiverType = supplied.Type!.ToDisplayString(format.WithMiscellaneousOptions(
+                format.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier));
+            parameters.Add(receiverType + " declaration");
         }
         var replayOperands = new List<string>();
         var fragment = node.ConstantValue as DeclaredPredicate;
