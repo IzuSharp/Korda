@@ -5,6 +5,8 @@ using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Generation.Analysis;
 
+using Compilation = global::Microsoft.CodeAnalysis.Compilation;
+
 internal static class TerminalMappingAnalyzer
 {
     internal static ResultDemand? Analyze(ITypeSymbol type, Compilation compilation, Location location)
