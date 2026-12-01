@@ -85,9 +85,19 @@ internal static partial class ArrayQueryCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
+        string wrongModel = Failure(() => Sql.One().GetJsonGetElementAsTextIndex(), "KORM-QUERY-004", "Json.Model");
+        string wrongType = Failure(() => Sql.JsonGetElementAsText(Sql.JsonArray(Sql.One()), Sql.Zero())
+            .WithJsonGetElementAsTextIndex(Sql.Literal("zero")), "KORM-TYPE-003", "Json.Model.Operand");
         if (sites.Length != 4 || sites[0].Plan?.StructuralQuery?.ReceiverOperations.Values.Single() != "model.e13.jsongetelementastext.read-index" ||
             sites[1].Plan?.StructuralQuery?.ReceiverOperations.Values.Single() != "model.e13.jsonbgetelementastext.read-index" ||
-            sites[2].Diagnostic?.Code != "ORMPC008" || sites[3].Diagnostic?.Code != "ORMPC008")
+            sites[2].Diagnostic is not { Code: "ORMPC008" } modelError || modelError.Message != wrongModel ||
+            sites[3].Diagnostic is not { Code: "ORMPC008" } typeError || typeError.Message != wrongType)
             throw new InvalidDataException("The JSON model receiver or its original rejection changed: " + string.Join(", ", sites.Select(s => s.Diagnostic)));
+        static string Failure(Func<object> read, string code, string operation)
+        {
+            try { _ = read(); }
+            catch (KordaOrmException error) when (error.Code == code && error.Operation == operation) { return error.Message; }
+            throw new InvalidDataException("The ordinary SQL/JSON model accepted an invalid operand.");
+        }
     }
 }
