@@ -48,7 +48,8 @@ internal static class SchemaProjectionCompiler
     }
 
     internal static CompiledSitePlan? Compile(SemanticModel model, QuerySite site, IInvocationOperation terminal, MethodBinding endpoint,
-        ScalarTerminal result, SchemaProjection schema, ImmutableArray<ProfileCandidate> profiles, CancellationToken token)
+        ScalarTerminal result, SchemaProjection schema, ImmutableArray<ProfileCandidate> profiles,
+        ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
         if (schema.Column.Column.Nullable) return null;
         var relation = schema.Relation.Relation;
@@ -83,10 +84,10 @@ internal static class SchemaProjectionCompiler
             var query = Sql.Select(field).From(table);
             var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
             var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
-            foreach (var profile in profiles)
+            var known = SessionProfileFacts.ExactProfile(terminal, model, token);
+            var accepted = ProfileLowering.Render(profiles, known, p => SqlRenderer.Render(query, p), rejected, token);
+            foreach (var (profile, t) in accepted)
             {
-                token.ThrowIfCancellationRequested();
-                var t = SqlRenderer.Render(query, profile.Profile);
                 templates.Add(profile.Name, new(t.Id, t.Sql, t.Profile, t.Parameters, t.ListParameters, t.Result) { AppliedRuleIds = t.AppliedRuleIds });
                 layouts.Add(new(0, profile.Name), new([], []));
             }
@@ -112,7 +113,7 @@ internal static class SchemaProjectionCompiler
             var replay = new CaptureReplayPlan(site.TerminalSymbolId, [schema.SelectBinding.ReplayRecipeId!, schema.FromBinding.ReplayRecipeId!],
                 [], [], [], [boundary], [.. inputs, bind], [], row);
             return new(site, [], steps.ToImmutable(), [], [], [boundary], [new([], 0, query.Node, [], templates.ToImmutable())],
-                "Args_" + site.SiteId, query.Projection.Shape, row, [], profiles, replay, "Entry_" + site.SiteId) { SchemaProjection = schema };
+                "Args_" + site.SiteId, query.Projection.Shape, row, [], [.. accepted.Select(p => p.Candidate)], replay, "Entry_" + site.SiteId) { SchemaProjection = schema };
         }
     }
 
