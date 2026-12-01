@@ -29,6 +29,7 @@ internal static partial class StructuralDdlCases
 
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        VerifyModelReceivers(basis, profiles);
         Fixture[] fixtures = [
             Case(() => Sql.CreateSequence(Sql.Sequence<long>(Sql.Name("ordered")).WithOptions(cycle: true)).ToCommand()),
             Case(() => Sql.CreateSequenceIfNotExists(Sql.Sequence<int>(Sql.Name("ordered"))).ToCommand()),
@@ -242,7 +243,7 @@ internal static partial class StructuralDdlCases
             Case(() => Sql.CommentOnTable(Sql.Name("mixed schema", "name")).Is((string?)null).ToCommand()),
             Case(() => Sql.DropTable(Sql.Name("mixed schema", "table").QuotedName()).ToCommand())
         ];
-        foreach (var batch in fixtures.Concat(OperandFixtures()).Concat(ViewAndTypeFixtures()).Concat(InspectionFixtures()).Concat(ReplacementFixtures()).Chunk(50))
+        foreach (var batch in fixtures.Concat(OperandFixtures()).Concat(ViewAndTypeFixtures()).Concat(InspectionFixtures()).Concat(ReplacementFixtures()).Concat(ModelFixtures()).Chunk(50))
         {
             var methods = batch.Select((f, i) => $"int Site{i}(OrmSession s) {{ {f.Prelude} return {f.Expression}.Execute(s); }}");
             var source = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class Cases {" +

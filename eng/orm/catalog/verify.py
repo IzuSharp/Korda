@@ -294,6 +294,16 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
                 raise ValueError(f"ORMPC026 invalid control statement name receivers {row['DocumentationId']}")
             continue
+        if (row["DeclaringType"] == "Korda.Orm.DdlModel" and row["GenericArity"] == 1 and
+                row["MethodName"] in {verb + member for verb in ("Get", "With") for member in
+                                      ("IfExists", "IfNotExists", "Database", "Schema", "Domain", "Index", "View", "Materialized")}):
+            model_ops = sorted(operations.get(key, ()))
+            arms = [{"ReceiverKind": op.split(".")[2], "OperationId": op, "AvailabilityId": op} for op in model_ops]
+            if (not model_ops or any(not op.startswith("model.d") for op in model_ops) or
+                    row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "DdlBuilder" or any((op, op) not in cells for cells in profile_cells.values() for op in model_ops)):
+                raise ValueError(f"ORMPC026 incorrect DDL model receiver table {row['DocumentationId']}")
+            continue
         set_column = row["DocumentationId"] == set_id
         rename = row["DocumentationId"] in rename_ids
         if set_column or rename:

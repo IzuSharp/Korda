@@ -64,23 +64,36 @@ internal static class StaticDdlCompiler
             binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != call.TargetMethod.ContainingType.ToDisplayString() + "." + call.TargetMethod.Name) return null;
         bool entry = binding.ReceiverRole == ReceiverRole.None;
-        var arguments = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+        if (!entry && binding.ReceiverRole != ReceiverRole.DdlBuilder) return null;
         StructuralDdlBuilder? parent = null;
-        if (!entry)
+        var values = new object?[call.Arguments.Length - (entry ? 0 : 1)];
+        foreach (var argument in call.Arguments)
         {
-            if (binding.ReceiverRole != ReceiverRole.DdlBuilder || arguments is not [{ Value: IInvocationOperation receiver }, ..]) return null;
-            parent = Builder(receiver, matcher, recipes, operands, out problem);
-            if (parent is null) return null;
-        }
-
-        var values = new List<object?>();
-        foreach (var arg in arguments.Skip(entry ? 0 : 1))
-        {
-            if (!operands.TryRead(arg, out var value, out problem)) return null;
-            values.Add(value);
+            int ordinal = argument.Parameter!.Ordinal;
+            if (ordinal == 0 && !entry)
+            {
+                if (argument.Value is not IInvocationOperation receiver) return null;
+                parent = Builder(receiver, matcher, recipes, operands, out problem);
+                if (parent is null) return null;
+            }
+            else if (!operands.TryRead(argument, out values[ordinal - (entry ? 0 : 1)], out problem))
+                return null;
         }
         try
         {
+            if (parent is not null && binding.OperationId is null && call.TargetMethod.ContainingType.Name == nameof(DdlModel))
+            {
+                if (!binding.ReceiverOperations.Any(route => route.ReceiverKind == parent.ModelKind))
+                {
+                    problem = new(call, "ORMPC004", "The DDL model has no reviewed operation for this receiver.");
+                    return null;
+                }
+                operands.RecordReceiverOperation(binding, call, parent.ModelKind);
+                var updated = (StructuralDdlBuilder)parent.InvokeModelMember(call.TargetMethod.Name, values)!;
+                recipes.Add(binding.ReplayRecipeId);
+                problem = null;
+                return updated;
+            }
             string? operation = binding.OperationId;
             if (operation is null && parent?.Receiver is DdlBuilder<Ddl.Alter, Ddl.Table> alter &&
                 alter.Node.Actions is [PendingDdlSelection pending])
@@ -101,7 +114,7 @@ internal static class StaticDdlCompiler
                 problem = new(call, "ORMPC008", "The selected DDL action cannot apply this operation.");
                 return null;
             }
-            var result = entry ? StructuralDdlBuilder.Start(operation, [.. values]) : parent!.Apply(operation, [.. values]);
+            var result = entry ? StructuralDdlBuilder.Start(operation, values) : parent!.Apply(operation, values);
             if (result is null) { problem = new(call, "ORMPC026", "The bound DDL operation has no matching builder recipe."); return null; }
             recipes.Add(binding.ReplayRecipeId);
             problem = null;
