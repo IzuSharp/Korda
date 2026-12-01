@@ -15,6 +15,6 @@ internal static class ArithmeticRecipe
         _ => null
     };
 
-    internal static SpecialType Input(IMethodSymbol method) =>
-        method.Parameters[0].Type is INamedTypeSymbol { TypeArguments: [var value] } ? value.SpecialType : SpecialType.None;
+    internal static ITypeSymbol? Input(IMethodSymbol method) =>
+        method.Parameters[0].Type is INamedTypeSymbol { TypeArguments: [var value] } ? value : null;
 }

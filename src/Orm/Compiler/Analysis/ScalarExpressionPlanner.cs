@@ -16,7 +16,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
     private static SqlTypeDescriptor Metadata(ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation, SqlTypeDescriptor? builtin = null)
     {
-        builtin ??= ScalarValueType.Find(carrier.SpecialType)!.Descriptor;
+        builtin ??= ScalarValueType.Find(carrier)!.Descriptor;
         var identity = ClrIdentityBuilder.FromSymbol(carrier, compilation);
         return SqlTypeDescriptor.FromMetadata(builtin.Id, identity, builtin.Nullability, builtin.Facets);
     }
@@ -59,12 +59,12 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (field is null || call.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
             !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, field))
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
-        if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier.SpecialType) is { } captureType)
+        if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
         if (ScalarFunctionRecipes.TryGet(binding, out var function) && ScalarFunctions.Signature(function) is { } signature)
         {
             if (call.Arguments.Length < signature.MinimumArguments || call.Arguments.Length > signature.Inputs.Length ||
-                ScalarValueType.Find(carrier.SpecialType)?.Descriptor != ScalarFunctions.Descriptor(signature.Result, false))
+                ScalarValueType.Find(carrier)?.Descriptor != ScalarFunctions.Descriptor(signature.Result, false))
                 return Reject(call, "ORMPC012", "The scalar signature does not match the registered function.");
             return Composite(call, binding, field, call.Arguments.Length, false, parentGroup, signature: signature);
         }
@@ -73,7 +73,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Composite(call, binding, field, binding.ParameterRoles.Length, false, parentGroup, SpecialType.System_String);
         if (ArithmeticRecipe.Kind(binding) is { } kind)
         {
-            var input = ArithmeticRecipe.Input(call.TargetMethod);
+            var input = ArithmeticRecipe.Input(call.TargetMethod)?.SpecialType ?? SpecialType.None;
             var result = input == SpecialType.System_Int32 ? SpecialType.System_Int64 : input;
             if (result is not (SpecialType.System_Int64 or SpecialType.System_Double or SpecialType.System_Decimal) ||
                 carrier.SpecialType != result)
@@ -94,7 +94,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
     {
         var arguments = call.Arguments;
         var value = arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0);
-        if (arguments.Length is not (1 or 2) || value?.Parameter?.Type.SpecialType != type.Carrier ||
+        if (arguments.Length is not (1 or 2) || value?.Parameter is null || ScalarValueType.Find(value.Parameter.Type) != type ||
             arguments.Any(a => a.Parameter?.RefKind != RefKind.None) ||
             arguments.Length == 2 && !KnownDescriptor(model, arguments.Single(a => a.Parameter!.Ordinal == 1).Value, type.Member))
             return Reject(call, "ORMPC012", "The built-in scalar descriptor and capture policy must be proved.");
@@ -108,12 +108,15 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         }
         if (binding.OperationId == "atom.a02.literal")
         {
-            if (!value.Value.ConstantValue.HasValue)
+            var constant = ScalarLiteralConstant.Read(value.Value, site.MaxSqlBytes, out bool exceedsLimit);
+            if (exceedsLimit)
+                return Reject(value.Value, "ORMPC010", $"The structural integer exceeds KordaOrmMaxSqlBytes={site.MaxSqlBytes}.");
+            if (!constant.HasValue)
                 return Reject(value.Value, "ORMPC004", "A structural SQL literal requires a C# constant.");
-            var constant = value.Value.ConstantValue.Value;
-            if (constant is null && !ScalarValueType.UsesInferredText(binding, call.TargetMethod))
+            if (constant.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable &&
+                !ScalarValueType.UsesInferredText(binding, call.TargetMethod))
                 return Reject(value.Value, "ORMPC008", "NULL cannot be a structural literal of a required SQL type.");
-            return new(binding, call, constant, null, [], []);
+            return new(binding, call, constant.Value, null, [], []);
         }
         int id = nextGroup++;
         int captured = FinishGroup(call, binding, operation, inputs, id, parentGroup).Single().CaptureOrdinal;
