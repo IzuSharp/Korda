@@ -117,7 +117,7 @@ public static class SqlRenderer
         var sql = context.Sql;
         var parameters = context.Parameters;
         SqlTemplates.ValidateCommand(sql, active, parameters);
-        var result = SemanticValidation.Result(lowered, part.DeclaredResult);
+        var result = SemanticValidation.Result(lowered, part.DeclaredResult, active);
         var requirement = StatementSessionPolicy.Classify(root, active);
         var id = TemplateFingerprint.Fluent(root, lowered, active, snapshot, new TemplateLayout(parameters, lists, active, appliedRules),
             result, part is SqlStatement ? requirement : null);
