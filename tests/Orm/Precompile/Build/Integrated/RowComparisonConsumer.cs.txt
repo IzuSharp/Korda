@@ -33,9 +33,9 @@ internal static class RowComparisonConsumer
         using (var setup = db.CreateCommand())
         {
             foreach (string sql in new[] {
-                "CREATE TEMPORARY TABLE IF NOT EXISTS orm_row_bag_data (id INTEGER NOT NULL, label VARCHAR(32) NOT NULL)",
+                "CREATE TEMPORARY TABLE IF NOT EXISTS orm_row_bag_data (id INTEGER NOT NULL, label VARCHAR(32) NOT NULL, check_id INTEGER NOT NULL)",
                 "DELETE FROM orm_row_bag_data",
-                "INSERT INTO orm_row_bag_data (id, label) VALUES (21, 'tea'), (43, 'rye')" })
+                "INSERT INTO orm_row_bag_data (id, label, check_id) VALUES (21, 'tea', 21), (43, 'rye', 42)" })
             {
                 setup.CommandText = sql;
                 setup.ExecuteNonQuery();
@@ -87,6 +87,11 @@ internal static class RowComparisonConsumer
             CheckOrderedPredicates(session, original, hit);
             CheckMappedFields(session, original, hit);
             CheckTableBags(session, original);
+            long tableStart = Table.Define(Sql.Name("scope_id_probe")).Id.Value;
+            int equalId = original ? OriginalRows.TableEqual(session) : CompiledRows.TableEqual(session);
+            int unequalId = original ? OriginalRows.TableUnequal(session) : CompiledRows.TableUnequal(session);
+            if (equalId != 21 || unequalId != 43 || Table.Define(Sql.Name("scope_id_probe")).Id.Value - tableStart - 1 != 2)
+                throw new Exception("The table record predicate changed the projected physical column, equality, or relation identity.");
             CheckAggregatedFields(session, original, hit);
             CheckDeclaredNested(session, original, hit);
             CheckModelOperands(session, original, hit);

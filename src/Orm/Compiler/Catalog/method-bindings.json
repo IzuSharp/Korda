@@ -394478,6 +394478,159 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlTableRow`1.Record",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlNestedTableField`1.get_Field",
+      "DeclaringType": "Korda.Orm.SqlNestedTableField`1",
+      "MethodName": "get_Field",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<!0>",
+      "OperationId": "model.n01.tableasfield.read-field",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlNestedTableField`1.get_Field",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlNestedTableField`1.get_Field",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlNestedTableField`1.get_Table",
+      "DeclaringType": "Korda.Orm.SqlNestedTableField`1",
+      "MethodName": "get_Table",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.TableLike",
+      "OperationId": "model.n01.tableasfield.read-table",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlNestedTableField`1.get_Table",
+      "ResultRuleId": "relation.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlNestedTableField`1.get_Table",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableRow`1.AsField(System.String,Korda.Orm.NestedBudget)",
+      "DeclaringType": "Korda.Orm.SqlTableRow`1",
+      "MethodName": "AsField",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.NestedBudget"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlNestedTableField`1<!0>",
+      "OperationId": "nested.table-field",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": "MappingId"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": "NestedBudget"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableRow`1.AsField",
+      "ResultRuleId": "nested.table-field",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableRow`1.AsField",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableRow`1.Eq(Korda.Orm.SqlTableRow{`0})",
+      "DeclaringType": "Korda.Orm.SqlTableRow`1",
+      "MethodName": "Eq",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlTableRow`1<!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.compare",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableRow`1.Eq",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableRow`1.Eq",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableRow`1.Ne(Korda.Orm.SqlTableRow{`0})",
+      "DeclaringType": "Korda.Orm.SqlTableRow`1",
+      "MethodName": "Ne",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlTableRow`1<!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.compare",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableRow`1.Ne",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableRow`1.Ne",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableRow`1.Query",
+      "DeclaringType": "Korda.Orm.SqlTableRow`1",
+      "MethodName": "Query",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Query`1<!0>",
+      "OperationId": "select.from",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableRow`1.Query",
+      "ResultRuleId": "query.preserve-row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableRow`1.Query",
+      "AvailabilityId": "default"
     }
   ]
 }

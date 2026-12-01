@@ -23,7 +23,8 @@ internal static class TemplateCompiler
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
         IStatementPart part;
-        if (dto is null)
+        if (expression.ConstantValue is ScopedTableRowQuery scoped) part = scoped.Query;
+        else if (dto is null)
             part = fields.Query(expression, e => fields.ProjectedField(e, e.Declaration?.ValueType ?? ScalarValueType.Find(rowType)
                 ?? PostgresDeclarationRecipe.Result(rowType, model.Compilation) ?? throw new InvalidOperationException("Unknown scalar projection carrier."), null));
         else if (dto.IsFlat)

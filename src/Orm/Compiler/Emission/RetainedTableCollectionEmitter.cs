@@ -1,8 +1,11 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Emission;
 
@@ -10,21 +13,49 @@ internal sealed partial class ScalarExpressionEmitter
 {
     private Group EmitRetainedTableBag(DtoProjection dto, ScalarExpressionPlan root, RetainedTableBag bag)
     {
-        if (!site.Captures.IsEmpty || root.Invocation.Syntax != dto.Select.Syntax ||
-            dto.Select.Syntax is not InvocationExpressionSyntax query || bag.Source.Syntax is not IdentifierNameSyntax read ||
-            !query.Span.Contains(read.Span) || bag.Source.Type is null)
-            throw RewriteVerifier.Invalid("The table collection lost its retained source declaration.");
-        var parameter = "__kordaTableRow";
+        if (root.Invocation.Syntax != dto.Select.Syntax) throw RewriteVerifier.Invalid("The table collection lost its projection.");
+        return EmitRetainedQuery(root, [bag.Source], dto.ResultTypeName);
+    }
+
+    private Group EmitScopedQuery(ScalarExpressionPlan root, ScopedTableRowQuery scoped)
+    {
+        if (root.Invocation.TargetMethod.ReturnType is not INamedTypeSymbol { TypeArguments: [var result] })
+            throw RewriteVerifier.Invalid("The scoped table query lost its return type.");
+        return EmitRetainedQuery(root, scoped.Reads, result.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat));
+    }
+
+    private Group EmitRetainedQuery(ScalarExpressionPlan root, ImmutableArray<ILocalReferenceOperation> reads, string resultName)
+    {
+        if (!site.Captures.IsEmpty || root.Invocation.Syntax is not InvocationExpressionSyntax query || reads.IsDefaultOrEmpty)
+            throw RewriteVerifier.Invalid("The table query lost its retained source declaration.");
         var identifiers = query.DescendantTokens().Where(t => t.IsKind(SyntaxKind.IdentifierToken)).Select(t => t.ValueText).ToHashSet(StringComparer.Ordinal);
-        while (identifiers.Contains(parameter)) parameter += "_";
-        var reference = query.DescendantNodes().OfType<IdentifierNameSyntax>().Single(node => node.Span == read.Span);
-        var body = query.ReplaceNode(reference, SyntaxFactory.IdentifierName(parameter).WithTriviaFrom(reference));
-        string handle = bag.Source.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
-        string result = Orm + "Query<" + dto.ResultTypeName + ">";
-        // The same immutable handle reaches fallback, including its relation ID and physical columns.
-        // The original declaration remains in its source block and a hit allocates no new relation IDs.
-        helpers.AppendLine($"    internal readonly struct Args({handle} row, global::System.Func<{handle}, {result}> factory) {{ internal {result} Replay() => factory(row); }}");
-        edits.Add(new(query.Span, $"new {owner}.Args({read}, static {parameter} => {body})"));
+        var replacements = new Dictionary<Microsoft.CodeAnalysis.Text.TextSpan, string>();
+        var handles = new List<string>();
+        var types = new List<string>();
+        var parameters = new List<string>();
+        foreach (var group in reads.OrderBy(read => read.Syntax.SpanStart).GroupBy(read => read.Local, SymbolEqualityComparer.Default))
+        {
+            var source = group.First();
+            if (source.Syntax is not IdentifierNameSyntax identifier || source.Type is null)
+                throw RewriteVerifier.Invalid("Expected a source-level table row local.");
+            string parameter = "__kordaTableRow" + handles.Count;
+            while (!identifiers.Add(parameter)) parameter += "_";
+            foreach (var read in group) replacements.Add(read.Syntax.Span, parameter);
+            handles.Add(identifier.ToString());
+            types.Add(source.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat));
+            parameters.Add(parameter);
+        }
+        var nodes = query.DescendantNodes().OfType<IdentifierNameSyntax>().Where(node => replacements.ContainsKey(node.Span)).ToArray();
+        if (nodes.Length != reads.Length) throw RewriteVerifier.Invalid("The source table references do not match the proved query.");
+        var body = query.ReplaceNodes(nodes, (node, _) => SyntaxFactory.IdentifierName(replacements[node.Span]).WithTriviaFrom(node));
+        string result = Orm + "Query<" + resultName + ">";
+        string args = string.Join(", ", parameters);
+        string operands = string.Join(", ", handles);
+        string declarations = string.Join(", ", types.Zip(parameters, (type, parameter) => type + " " + parameter));
+        string function = "global::System.Func<" + string.Join(", ", types.Append(result)) + ">";
+        // A fallback uses the caller's exact relation objects. Their initializers stay in the original block.
+        helpers.AppendLine($"    internal readonly struct Args({declarations}, {function} factory) {{ internal {result} Replay() => factory({args}); }}");
+        edits.Add(new(query.Span, $"new {owner}.Args({operands}, static ({args}) => {body})"));
         recipes.AddRange(root.ReplayRecipes());
         return new("Args", [], "field.Replay()");
     }

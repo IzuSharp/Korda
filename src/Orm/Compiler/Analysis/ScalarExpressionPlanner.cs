@@ -48,6 +48,15 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
 
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
         string? id = binding.OperationId;
+        if (id is "select.from" or "select.where" && NameInspectionLiteral.IsScopedRowQuery(call))
+        {
+            string reason = "ORMPC003";
+            if (parentGroup is not null || NameInspectionLiteral.ReadScopedQuery(call, matcher, out reason) is not { } physical)
+                return Reject(call, reason, "The physical columns and row comparison must belong to the same retained relation.");
+            foreach (var read in physical.Reads.OrderBy(r => r.Syntax.SpanStart))
+                Steps.Add(new(Steps.Count, EvaluationStepKind.SchemaBarrier, read.Syntax.Span, [], read.Type));
+            return new(binding, call, physical, null, [], []) { ConstantBindings = physical.Methods.RemoveAt(physical.Methods.Length - 1) };
+        }
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or "atom.a04.noCondition" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
         if (id is "atom.a04.isTrue" or "atom.a04.isFalse" &&

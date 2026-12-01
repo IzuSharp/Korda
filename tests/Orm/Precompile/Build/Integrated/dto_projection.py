@@ -30,6 +30,9 @@ def verify(root, config, version, env, run):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    table_rows = [s for s in sites if {"select.from", "row.compare"} <= set(s["bindingIds"])]
+    assert len(table_rows) == 2 and sum("model.n01.tableasfield.read-table" in s["bindingIds"] for s in table_rows) == 1
+    sites = [s for s in sites if s not in table_rows]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
     assert len(rows) == 21 and all("row.constructor" in s["bindingIds"] for s in rows)
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]

@@ -131,6 +131,23 @@ internal static class CompiledRows
     internal static string SortSpelling(OrmSession session) => Sql.Select(Sql.Literal(
         Sql.Literal(3).Order(SortDirection.Descending).Term.GetSortOrder().ToKeyword().Text, SqlTypes.Text)).Single(session);
 
+    internal static int TableEqual(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var first = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+        var second = Sql.TableRow(table, Sql.Select(table.Column("check_id", SqlTypes.Int32)).Projection);
+        return first.Query().Where(first.Eq(second)).Single(session);
+    }
+
+    internal static int TableUnequal(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var first = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+        var second = Sql.TableRow(table, Sql.Select(table.Column("check_id", SqlTypes.Int32)).Projection);
+        return Sql.Select(first.AsField().Field.GetRow().Field(0, SqlTypes.Int32))
+            .From(second.AsField().Table).Where(first.Ne(second)).Single(session);
+    }
+
     internal static ScalarList TableBag(OrmSession session)
     {
         var table = Table.Define(Sql.Name("orm_row_bag_data"));

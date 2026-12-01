@@ -84,7 +84,7 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     internal ImmutableArray<MethodBinding> ConstantBindings { get; init; } = [];
     internal PostgresDeclarationRecipe? Declaration { get; init; }
     internal PostgresDeclarationRecipe? RangePredicate { get; init; }
-    internal PostgresDeclarationRecipe? ProjectionDeclaration => IsQuery ? Operands[0].ProjectionDeclaration : Declaration;
+    internal PostgresDeclarationRecipe? ProjectionDeclaration => IsQuery && !Operands.IsEmpty ? Operands[0].ProjectionDeclaration : Declaration;
     internal FiniteRowCollector? Collector { get; init; }
     internal MethodBinding? ReceiverProperty { get; init; }
     internal MethodBinding? TableRecordRow { get; init; }
@@ -94,7 +94,7 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     internal static bool IsQueryLayer(string? operation) => operation is "query.order" or "query.seek" or "query.limit" or "query.offset" or "query.fetch-percent" or "query.fetch-ties" or
         "set.union" or "set.unionall" or "set.except" or "set.exceptall" or "set.intersect" or "set.intersectall";
 
-    internal bool IsQuery => IsQueryLayer(Binding.OperationId) || Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where" or "model.n01.multisetsource.read-query";
+    internal bool IsQuery => ConstantValue is Korda.Orm.Compiler.Analysis.ScopedTableRowQuery || IsQueryLayer(Binding.OperationId) || Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where" or "model.n01.multisetsource.read-query";
 
     internal void RequireDeclarations(SqlProfile profile)
     {

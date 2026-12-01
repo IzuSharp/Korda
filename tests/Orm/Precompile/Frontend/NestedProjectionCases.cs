@@ -206,6 +206,33 @@ internal static class NestedProjectionCases
                     var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
                     return Sql.Select(Sql.One()).Where(row.Record(input).Row.FieldsRow.Eq(Sql.Row(new IField[] { Sql.Literal(3) }))).FirstOrDefault(s);
                 }
+                int Filtered(OrmSession s)
+                {
+                    var table = Table.Define(Sql.Name("nested_data"));
+                    var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+                    return row.Query().Where(row.Eq(row)).First(s);
+                }
+                int Scoped(OrmSession s)
+                {
+                    var table = Table.Define(Sql.Name("nested_data"));
+                    var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+                    var other = Sql.TableRow(table, Sql.Select(table.Column("counter", SqlTypes.Int32)).Projection);
+                    return Sql.Select(row.AsField().Field.GetRow().Field(0, SqlTypes.Int32)).From(row.AsField().Table).Where(row.Ne(other)).First(s);
+                }
+                int Foreign(OrmSession s)
+                {
+                    var first = Table.Define(Sql.Name("nested_data"));
+                    var second = Table.Define(Sql.Name("nested_data"));
+                    var row = Sql.TableRow(first, Sql.Select(first.Column("id", SqlTypes.Int32)).Projection);
+                    var other = Sql.TableRow(second, Sql.Select(second.Column("id", SqlTypes.Int32)).Projection);
+                    return row.Query().Where(row.Eq(other)).First(s);
+                }
+                int Outside(OrmSession s)
+                {
+                    var table = Table.Define(Sql.Name("nested_data"));
+                    var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+                    return Sql.Select(row.AsField().Field.GetRow().Field(1, SqlTypes.Int32)).From(row.AsField().Table).First(s);
+                }
             }
             """;
         var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -214,7 +241,12 @@ internal static class NestedProjectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 27 || sites[25].Plan?.Captures.Length != 1 || sites[26].Diagnostic?.Code != "ORMPC003" || sites[22].Plan?.Variants.Single().Templates.Count != profiles.Length ||
+        if (sites.Length != 31 ||
+            sites.Skip(27).Take(2).Any(site => site.Plan?.Variants.Single().Templates.Count != profiles.Length) ||
+            sites[29].Diagnostic?.Code != "ORMPC003" || sites[30].Diagnostic?.Code != "ORMPC008")
+            throw new InvalidOperationException("Scoped table rows must retain their physical relation, record predicate and component ordinal: " +
+                string.Join(", ", sites.Skip(27).Select(site => site.Diagnostic?.Code ?? "compiled")));
+        if (sites[25].Plan?.Captures.Length != 1 || sites[26].Diagnostic?.Code != "ORMPC003" || sites[22].Plan?.Variants.Single().Templates.Count != profiles.Length ||
             sites[23].Diagnostic?.Code != "ORMPC003" || sites[24].Diagnostic?.Code != "ORMPC004" || sites[20].Diagnostic?.Code != "ORMPC008" || sites[21].Diagnostic?.Code != "ORMPC004" || sites[17].Diagnostic?.Code != "ORMPC004" || sites[18].Diagnostic?.Code != "ORMPC008" || sites[19].Diagnostic?.Code != "ORMPC004" || sites[16].Diagnostic?.Code != "ORMPC008" || sites[14].Diagnostic?.Code != "ORMPC008" || sites[15].Diagnostic?.Code != "ORMPC003" || sites[13].Diagnostic?.Code != "ORMPC008" || sites[10].Diagnostic?.Code != "ORMPC003" || sites.Skip(2).Take(2).Concat(sites.Skip(7).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
             sites.Skip(4).Take(3).Append(sites[9]).Concat(sites.Skip(11).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC004"))
             throw new InvalidOperationException("A wrong nested mapping or unproved argument lost its source diagnostic.");
