@@ -18,11 +18,10 @@ internal static class SchemaCommandEmitter
         var edits = new List<TextChange> { new(target.Expression.Span, owner + ".Target") };
         bool insert = command.Predicate is null;
         string name = insert ? "Defaults" : "Filter";
-        bool extension = clause.Expression is MemberAccessExpressionSyntax member && member.Expression.Span == target.Span;
-        if (extension)
+        if (clause.Expression is MemberAccessExpressionSyntax member && member.Expression.Span.Contains(target.Span))
         {
-            edits.Add(new(new TextSpan(target.SpanStart, 0), owner + "." + name + "("));
-            edits.Add(new(TextSpan.FromBounds(target.Span.End, clause.ArgumentList.OpenParenToken.Span.End), insert ? "" : ","));
+            edits.Add(new(new TextSpan(member.Expression.SpanStart, 0), owner + "." + name + "("));
+            edits.Add(new(TextSpan.FromBounds(member.Expression.Span.End, clause.ArgumentList.OpenParenToken.Span.End), insert ? "" : ","));
         }
         else edits.Add(new(clause.Expression.Span, owner + "." + name));
         if (command.Predicate is { } test)

@@ -24,7 +24,7 @@ internal static class SchemaCommandCases
                 int Insert(DbConnection db, ProviderServices services, int limit) => Sql.InsertInto(Tables.Archive.Table).DefaultValues().Execute(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
                 Task<int> InsertAsync(DbConnection db, ProviderServices services, int limit, CancellationToken t) => MutationExecutionExtensions.ExecuteAsync(cancellationToken:t, session:OrmSession.Borrow(db, SqliteProfile.Create(limit), services),
                     mutation:DmlOperations.DefaultValues(command:Sql.InsertInto(target:Tables.Archive.Table)));
-                int Remove(DbConnection db, ProviderServices services, int limit) => Sql.DeleteFrom(Tables.Archive.Table).Where(Sql.True()).Execute(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+                int Remove(DbConnection db, ProviderServices services, int limit) => (Sql.DeleteFrom(Tables.Archive.Table)!).Where(Sql.True()).Execute(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
                 Task<int> NoMatch(DbConnection db, ProviderServices services, int limit, CancellationToken t) => DmlOperations.Where(predicate: Sql.False(), command: Sql.DeleteFrom(Tables.Archive.Table)).ExecuteAsync(OrmSession.Borrow(db, SqliteProfile.Create(limit), services),t);
                 int Unknown(DbConnection db, ProviderServices services, int limit) => Sql.DeleteFrom(Tables.Archive.Table).Where(Sql.Unknown()).Execute(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
                 int DynamicTable(OrmSession s, Table source) => Sql.DeleteFrom(source).Where(Sql.True()).Execute(s);
