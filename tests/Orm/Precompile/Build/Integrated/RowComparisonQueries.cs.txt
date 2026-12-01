@@ -230,6 +230,93 @@ internal static class CompiledRows
     internal static string ReadBinaryValueBaseType(OrmSession session) =>
         Sql.Select(Sql.Literal(Sql.JsonbValue(Sql.JsonbArray(Sql.One()), Sql.Literal("$[0]"))
             .WithJsonBaseType(Sql.GetDataType<JsonbText?>()).GetJsonBaseType().Id.Value)).First(session);
+    internal static long? DeclaredShortSumSqlite(Func<Param<short>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.Int16);
+        var right = Sql.Param("rhs", SqlTypes.NullableInt16);
+        return SqlRenderer.Render(Sql.Select(NumericFields.Add(right: right, left: Sql.Value(left))), SqliteProfile.Create()).Bind(bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static double? DeclaredDoubleQuotientSqlite(Func<Param<double?>, Param<double>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.NullableFloat64);
+        var right = Sql.Param("rhs", SqlTypes.Float64);
+        return SqlRenderer.RenderAndBind(Sql.Select(NumericFields.Divide(Sql.Value(left), right)), SqliteProfile.Create(), bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static int DeclaredShortRangeSqlite(Func<Param<short?>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var low = Sql.Param("bound", SqlTypes.NullableInt16);
+        var high = Sql.Param("bound", SqlTypes.NullableInt16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short?)7).Between(upper: high, lower: low)), SqliteProfile.Create(), bind(low, high)).FirstOrDefault(open());
+    }
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static long? DeclaredShortSumPostgres(Func<Param<short>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.Int16);
+        var right = Sql.Param("rhs", SqlTypes.NullableInt16);
+        return SqlRenderer.Render(Sql.Select(NumericFields.Add(right: right, left: Sql.Value(left))), PostgreSqlProfile.Create()).Bind(bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static double? DeclaredDoubleQuotientPostgres(Func<Param<double?>, Param<double>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.NullableFloat64);
+        var right = Sql.Param("rhs", SqlTypes.Float64);
+        return SqlRenderer.RenderAndBind(Sql.Select(NumericFields.Divide(Sql.Value(left), right)), PostgreSqlProfile.Create(), bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static int DeclaredShortRangePostgres(Func<Param<short?>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var low = Sql.Param("bound", SqlTypes.NullableInt16);
+        var high = Sql.Param("bound", SqlTypes.NullableInt16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short?)7).Between(upper: high, lower: low)), PostgreSqlProfile.Create(), bind(low, high)).FirstOrDefault(open());
+    }
+
+    internal static long? DeclaredShortSumMySql(Func<Param<short>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.Int16);
+        var right = Sql.Param("rhs", SqlTypes.NullableInt16);
+        return SqlRenderer.Render(Sql.Select(NumericFields.Add(right: right, left: Sql.Value(left))), MySqlProfile.Create(0)).Bind(bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static double? DeclaredDoubleQuotientMySql(Func<Param<double?>, Param<double>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.NullableFloat64);
+        var right = Sql.Param("rhs", SqlTypes.Float64);
+        return SqlRenderer.RenderAndBind(Sql.Select(NumericFields.Divide(Sql.Value(left), right)), MySqlProfile.Create(0), bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static int DeclaredShortRangeMySql(Func<Param<short?>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var low = Sql.Param("bound", SqlTypes.NullableInt16);
+        var high = Sql.Param("bound", SqlTypes.NullableInt16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short?)7).Between(upper: high, lower: low)), MySqlProfile.Create(0), bind(low, high)).FirstOrDefault(open());
+    }
+
+    internal static long? DeclaredShortSumMaria(Func<Param<short>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.Int16);
+        var right = Sql.Param("rhs", SqlTypes.NullableInt16);
+        return SqlRenderer.Render(Sql.Select(NumericFields.Add(right: right, left: Sql.Value(left))), MariaDbProfile.Create(0)).Bind(bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static double? DeclaredDoubleQuotientMaria(Func<Param<double?>, Param<double>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.NullableFloat64);
+        var right = Sql.Param("rhs", SqlTypes.Float64);
+        return SqlRenderer.RenderAndBind(Sql.Select(NumericFields.Divide(Sql.Value(left), right)), MariaDbProfile.Create(0), bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static int DeclaredShortRangeMaria(Func<Param<short?>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var low = Sql.Param("bound", SqlTypes.NullableInt16);
+        var high = Sql.Param("bound", SqlTypes.NullableInt16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short?)7).Between(upper: high, lower: low)), MariaDbProfile.Create(0), bind(low, high)).FirstOrDefault(open());
+    }
+
+#endif
+
     internal static int ScalarNamedBounds(Func<short> upper, Func<short> lower, Func<OrmSession> open) =>
         Sql.Select(Sql.One()).Where(FieldOperations.Between(upper: upper(), value: Sql.Literal((short)3), lower: lower())).FirstOrDefault(open());
 

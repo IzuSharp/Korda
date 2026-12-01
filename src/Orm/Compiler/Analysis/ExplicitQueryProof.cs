@@ -7,7 +7,7 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Analysis;
 
-internal static class ExplicitWindowProof
+internal static class ExplicitQueryProof
 {
     internal static ExplicitScalarBinding? Read(IInvocationOperation terminal, IInvocationOperation render, IInvocationOperation bind,
         IInvocationOperation query, IInvocationOperation profile, MethodBinding renderMethod, MethodBinding bindMethod, ScalarValueType result,
@@ -17,14 +17,15 @@ internal static class ExplicitWindowProof
             .Select(call => (Call: call, Binding: matcher.Match(call.TargetMethod).Binding))
             .Where(pair => pair.Binding?.ResultRuleId == "window.mixed").ToArray();
         bool combined = ReferenceEquals(render, bind);
-        if (combined && mixedCalls.Length != 1 || !combined && mixedCalls.Length != 0) return null;
-        var rawArgument = combined ? mixedCalls[0].Call.Arguments.Single(a =>
+        if (mixedCalls.Length > 1 || !combined && mixedCalls.Length != 0) return null;
+        bool mixed = mixedCalls.Length == 1;
+        var rawArgument = mixed ? mixedCalls[0].Call.Arguments.Single(a =>
             mixedCalls[0].Binding!.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.RuntimeValue) : null;
         bool Outer(IOperation value) => rawArgument is null || !rawArgument.Value.Syntax.Span.Contains(value.Syntax.Span);
         var handles = query.Descendants().Where(Outer).OfType<ILocalReferenceOperation>().OrderBy(r => r.Syntax.SpanStart).ToImmutableArray();
         if (handles.IsEmpty || query.DescendantsAndSelf().Where(Outer).Any(op => op is IInstanceReferenceOperation or IParameterReferenceOperation or IAnonymousFunctionOperation))
             return null;
-        if (combined && handles.Any(handle => !mixedCalls[0].Call.Syntax.Span.Contains(handle.Syntax.Span))) return null;
+        if (mixed && handles.Any(handle => !mixedCalls[0].Call.Syntax.Span.Contains(handle.Syntax.Span))) return null;
         var inputs = ImmutableArray.CreateBuilder<int>();
         var parameters = ImmutableArray.CreateBuilder<WindowHandle>();
         var known = new Dictionary<ILocalSymbol, WindowHandle>(SymbolEqualityComparer.Default);
@@ -43,9 +44,14 @@ internal static class ExplicitWindowProof
                     ExplicitBindingProof.HasWrite(block, read.Local, model, token)) return null;
                 bool optionalText = scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.KnownDescriptor(model, descriptor, nameof(SqlTypes.NullableText));
                 if (!optionalText && !ScalarExpressionPlanner.KnownDescriptor(model, descriptor, scalar.Member)) return null;
-                var id = new SlotId(parameters.Count + (combined ? 2L : 1L));
+                var id = new SlotId(parameters.Count + (mixed ? 2L : 1L));
                 IField? field = scalar.Member switch
                 {
+                    nameof(SqlTypes.Int16) => Field(SqlTypes.Int16), nameof(SqlTypes.NullableInt16) => Field(SqlTypes.NullableInt16),
+                    nameof(SqlTypes.Float32) => Field(SqlTypes.Float32), nameof(SqlTypes.NullableFloat32) => Field(SqlTypes.NullableFloat32),
+                    nameof(SqlTypes.Float64) => Field(SqlTypes.Float64), nameof(SqlTypes.NullableFloat64) => Field(SqlTypes.NullableFloat64),
+                    nameof(SqlTypes.Decimal) => Field(SqlTypes.Decimal), nameof(SqlTypes.NullableDecimal) => Field(SqlTypes.NullableDecimal),
+                    nameof(SqlTypes.Boolean) => Field(SqlTypes.Boolean), nameof(SqlTypes.NullableBoolean) => Field(SqlTypes.NullableBoolean),
                     nameof(SqlTypes.Int32) => Field(SqlTypes.Int32), nameof(SqlTypes.NullableInt32) => Field(SqlTypes.NullableInt32),
                     nameof(SqlTypes.Int64) => Field(SqlTypes.Int64), nameof(SqlTypes.NullableInt64) => Field(SqlTypes.NullableInt64),
                     nameof(SqlTypes.Text) when optionalText => Field(SqlTypes.NullableText),

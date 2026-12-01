@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -50,6 +51,24 @@ internal sealed partial class StructuralSqlOperand
     private IField? ReadField(IInvocationOperation call)
     {
         var method = call.TargetMethod;
+        if (windowHandles is not null && method.ContainingType.Name == nameof(NumericFields) &&
+            matcher.Match(method).Binding is { ResultRuleId: "arithmetic.parameter", ReplayRecipeId: { } recipe } bindingRow &&
+            recipe == bindingRow.SemanticRecipeId && recipe == $"Korda.Orm.NumericFields.{method.Name}" &&
+            ArithmeticRecipe.Kind(bindingRow) is { } kind && method.ReturnType is INamedTypeSymbol { TypeArguments: [var carrier] } &&
+            ScalarValueType.Find(carrier) is { } output)
+        {
+            var operands = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+            if (operands.Length != 2 || Read(operands[0].Value, operands[0].Parameter!.Type) is not IField left ||
+                Read(operands[1].Value, operands[1].Parameter!.Type) is not IField right)
+                throw new Unproved(call, "ORMPC004", "Declared arithmetic requires two known typed operands.");
+            var leftOperand = SqlFieldOperand.From(left);
+            var rightOperand = SqlFieldOperand.From(right);
+            var node = SqlSemanticBuilder.PromotedArithmetic(kind, leftOperand.Node, leftOperand.Type, rightOperand.Node, rightOperand.Type, output.Descriptor);
+            recipes.Add(recipe);
+            IncludesStructuralQuery = true;
+            return StructuralArrayModel.RecoverField(new SqlFieldOperand(node,
+                ParameterValues.MergeCaptured(leftOperand.Captured, rightOperand.Captured), output.Descriptor), output.Descriptor, call);
+        }
         if (method.ContainingType.Name == nameof(Table) && method.ContainingAssembly.Name == "Korda.Orm.Contracts" &&
             method.OriginalDefinition.GetDocumentationCommentId() ==
                 "M:Korda.Orm.Table.Column``1(System.String,Korda.Orm.SqlType{``0})" &&
