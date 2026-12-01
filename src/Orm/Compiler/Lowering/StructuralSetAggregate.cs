@@ -103,6 +103,13 @@ internal static class StructuralSetAggregate
     {
         public object Run<T>(Field<T> field) => (name, args) switch
         {
+            (nameof(Sql.ArrayAgg), [_]) => Sql.ArrayAgg(field),
+            (nameof(Sql.ArrayAggDistinct), [_]) => Sql.ArrayAggDistinct(field),
+            (nameof(Sql.BinaryListAgg), [_]) => Sql.BinaryListAgg(field),
+            (nameof(Sql.BinaryListAgg), [_, Field<byte[]> separator]) => Sql.BinaryListAgg(field, separator),
+            (nameof(Sql.BinaryListAggDistinct), [_]) => Sql.BinaryListAggDistinct(field),
+            (nameof(Sql.BinaryListAggDistinct), [_, Field<byte[]> separator]) => Sql.BinaryListAggDistinct(field, separator),
+            (nameof(AggregateModifierOperations.Separator), [Field<string?> text, Field<string> separator]) => text.Separator(separator),
             (nameof(Sql.ListAgg), [_]) => Sql.ListAgg(field),
             (nameof(Sql.ListAgg), [_, Field<string> separator]) => Sql.ListAgg(field, separator),
             (nameof(Sql.ListAggDistinct), [_]) => Sql.ListAggDistinct(field),
