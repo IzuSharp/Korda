@@ -9,9 +9,9 @@ internal static class SqliteJsonPathCases
         var doc = Sql.Value(Sql.Param("input", type));
         var empty = Sql.Value(Sql.Param("empty", type));
         var error = Sql.Value(Sql.Param("error", type));
-        Field<JsonText?> Tick(string name, Field<JsonText?> value) =>
-            Sql.Function(new SqlFunctionSignature<JsonText?>(Sql.Name(name), type, "fixture.tick",
-                RoutineVolatility.Volatile, type.Descriptor), value);
+        Field<T> Tick<T>(string name, Field<T> value) =>
+            Sql.Function(new SqlFunctionSignature<T>(Sql.Name(name), value.Type, "fixture.tick",
+                RoutineVolatility.Volatile, value.TypeDescriptor), value);
 
         var vector = Table.Define(Sql.Name("input_rows")).Column("v", type);
         var input = Tick("tick_doc", vector);
@@ -27,6 +27,13 @@ internal static class SqliteJsonPathCases
             Emit(name + "-error-empty", field.ErrorOnEmpty().NullOnError(), doc);
             Emit(name + "-error-error", field.NullOnEmpty().ErrorOnError(), doc);
         }
+        var text = Sql.JsonValue(input, path).Returning(SqlTypes.NullableText);
+        var emptyText = Sql.Value(Sql.Param("empty_text", SqlTypes.NullableText));
+        var errorText = Sql.Value(Sql.Param("error_text", SqlTypes.NullableText));
+        Emit("text-defaults", text.DefaultOnEmpty(Tick("tick_empty", emptyText)).DefaultOnError(Tick("tick_error", errorText)),
+            doc, emptyText, errorText);
+        Emit("text-error-empty", text.ErrorOnEmpty().NullOnError(), doc);
+        Emit("text-error-error", text.NullOnEmpty().ErrorOnError(), doc);
         Emit("conditional", query.WithConditionalWrapper(), doc);
         Emit("without", query.WithoutWrapper(), doc);
         Emit("wrapped", query.WithUnconditionalWrapper(), doc);
@@ -55,22 +62,22 @@ internal static class SqliteJsonPathCases
         var caps = ExpansionCatalog.Describe(profile);
         foreach (var id in new[] { "document.json-value", "document.json-query", "document.returning", "document.null-on-empty",
             "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
-            if (caps.Require(id, "sqlite.json-path.single-target.nullable-json").State != SqlCapabilityState.Emulated)
-                throw new InvalidOperationException("Missing SQLite JSON1 capability for " + id);
-
-        void Emit(string label, Field<JsonText?> field, params Field<JsonText?>[] parameters)
         {
-            var slots = new List<SlotId>();
-            var writer = new TestWriter(profile, p =>
-            {
-                if (p.Type != type.Descriptor) throw new InvalidOperationException("Wrong JSON parameter descriptor");
-                slots.Add(p.Slot);
-            });
+            if (caps.Require(id, "sqlite.json-path.single-target.nullable-json").State != SqlCapabilityState.Emulated ||
+                id != "document.json-query" && caps.Require(id, "sqlite.json-value.single-target.nullable-text").State != SqlCapabilityState.Emulated)
+                throw new InvalidOperationException("Missing SQLite JSON1 capability for " + id);
+        }
+
+        void Emit<T>(string label, Field<T> field, params IField[] parameters)
+        {
+            var slots = new List<ParameterNode>();
+            var writer = new TestWriter(profile, slots.Add);
             bool useVector = label is not ("correlated" or "bound");
             var sql = useVector
                 ? "WITH input_rows(v) AS (SELECT " + writer.Render(doc.Node) + ") SELECT " + writer.Render(field.Node) + " FROM input_rows"
                 : "SELECT " + writer.Render(field.Node);
-            if (field.Type != type || !slots.SequenceEqual(parameters.Select(f => ((ParameterNode)f.Node).Slot)))
+            var expectedType = typeof(T) == typeof(string) ? SqlTypes.NullableText.Descriptor : type.Descriptor;
+            if (field.TypeDescriptor != expectedType || !slots.SequenceEqual(parameters.Select(f => QueryProjection.Payload(f).Node)))
                 throw new InvalidOperationException("SQLite JSON output descriptor or physical parameter sequence changed: " + label);
             File.WriteAllText(Path.Combine(directory, "sqlite-path-" + label + ".sql"), sql);
         }

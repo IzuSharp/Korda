@@ -48,6 +48,25 @@ def verify(db, directory):
         check(kind + "-error-error", ("{}",), None)
         check(kind + "-error-empty", (None,), None)
         check(kind + "-error-error", ('{"n":null}',), None if kind == "value" else 'null')
+    text = "text-defaults"
+    for token, wanted in ((r'"a\u0000b"', "a\0b"), ('""', ''), ('"!"', '!'), ('"0"', '0'), ('"1"', '1'),
+                          (r'"\ud83d\ude00"', '😀'), ('true', 'true'), ('false', 'false'), ('null', None),
+                          ('12345678901234567890123456789', '12345678901234567890123456789'), ('1.20e29', '1.20e29')):
+        check(text, ('{"n":' + token + '}', 'unused', 'unused'), wanted)
+    for fallback in ('', '!', '1', 'null', 'a\0b', None):
+        check(text, ('{}', fallback, 'wrong'), fallback, ("doc", "empty"))
+        check(text, ('invalid', 'wrong', fallback), fallback, ("doc", "error"))
+    check(text, (None, 'wrong', 'wrong'), None)
+    check(text, ('{"n":[]}', 'wrong', 'bad array'), 'bad array', ("doc", "error"))
+    check(text, ('{"n":{}}', 'wrong', 'bad object'), 'bad object', ("doc", "error"))
+    for kind, document in (("text-error-empty", "{}"), ("text-error-error", "invalid")):
+        calls.clear()
+        try:
+            db.execute(sql(kind), (document,)).fetchone()
+        except sqlite3.OperationalError as exc:
+            assert str(exc) == "malformed JSON" and calls == ["doc"], (kind, exc, calls)
+        else:
+            raise AssertionError((kind, document))
     for token in ('null', 'false', '"a"', '[1]', '{}', '1000000000000000000000002'):
         check("without", ('{"n":' + token + '}',), token)
         check("conditional", ('{"n":' + token + '}',), token)

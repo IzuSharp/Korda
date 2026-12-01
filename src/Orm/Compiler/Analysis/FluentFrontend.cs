@@ -141,7 +141,7 @@ internal static class FluentFrontend
             var returning = SchemaReturningCompiler.Prove(model, select, projection, matcher, schemas, out var reason);
             return returning is null ? Reject(site, select, reason, "Cannot prove the RETURNING mutation and its physical column.") :
                 Lower(rejected => SchemaReturningCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
-                    returning, profiles, rejected, token), select);
+                    returning, matcher, profiles, rejected, token), select);
         }
         if (projection!.OperationId == "select.from")
         {

@@ -59,12 +59,19 @@ internal static partial class Program
         await RoundTrip(conn, services, strings.Type, SqlArray<string?>.Create(strings.Element, ["one",null]), (a,b) => b.Count==2 && b[0]=="one" && b[1]==null);
         await using (var query = conn.CreateCommand())
         {
-            query.CommandText = "SELECT '[0:2]={11,22,33}'::integer[]";
+            query.CommandText = "SELECT '[0:2]={11,22,33}'::integer[], ARRAY[[11,22],[33,44]]";
             await using var data = await query.ExecuteReaderAsync();
             Check(await data.ReadAsync());
             var type = AdvancedTypeCatalog.Array(SqlTypes.Int32).Type;
-            var sequence = services.BindReader<SqlArray<int>>(type.Descriptor)(data,0);
+            var readArray = services.BindReader<SqlArray<int>>(type.Descriptor);
+            var sequence = readArray(data, 0);
             Check(sequence.Count==3 && sequence[0]==11 && sequence[2]==33);
+            try
+            {
+                readArray(data, 1);
+                throw new Exception("A two-dimensional PostgreSQL array was accepted as a sequence.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-TYPE-005") { }
         }
         var halfOpen = SqlRange<int>.Create(RangeBound<int>.Finite(1,true), RangeBound<int>.Finite(4,true), Comparer<int>.Default);
         await RoundTrip(conn, services, AdvancedTypeCatalog.Int4Range.Type, halfOpen, (a,b) =>

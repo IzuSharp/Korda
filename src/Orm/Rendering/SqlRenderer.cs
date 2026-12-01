@@ -85,10 +85,10 @@ public static class SqlRenderer
             part is DeclaredSqlCommand);
     }
 
-    private sealed record Plan(TemplateId Id, string Sql, ImmutableArray<ParameterOccurrence> Parameters,
+    internal sealed record Plan(TemplateId Id, string Sql, ImmutableArray<ParameterOccurrence> Parameters,
         ImmutableArray<ListParameterShape> Lists, ResultShape? Result, StatementSessionRequirement Requirement, ImmutableArray<string> AppliedRules);
 
-    private static Plan Compile(IStatementPart part, SqlProfile profile, RenderShape? shape)
+    internal static Plan Compile(IStatementPart part, SqlProfile profile, RenderShape? shape)
     {
         ArgumentNullException.ThrowIfNull(part);
         ArgumentNullException.ThrowIfNull(profile);
