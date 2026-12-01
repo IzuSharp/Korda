@@ -33,7 +33,7 @@ internal sealed class ResultSequenceContract
     internal RowFactory<T> Bind<T>(int index)
     {
         if (bound.TryGetValue(index, out var factory)) return (RowFactory<T>)factory;
-        if (raw) return Mapping<T>.Get().BindRaw(services);
+        if (raw) return Mapping<T>.Get(services).BindRaw(services);
         if (index >= declared.Length) throw Error("MISSING", index);
         return declared[index] is IDeclaredExecutionResult<T> typed ? typed.Bind(services)
             : throw new KordaOrmException("KORM-MAP-002", "Grid", "Result carrier does not match the declared rowset.");

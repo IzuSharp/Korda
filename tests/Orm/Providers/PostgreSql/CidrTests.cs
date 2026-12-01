@@ -38,6 +38,10 @@ internal static partial class Program
         }
         catch (KordaOrmException error) when (error.Code == "KORM-MAP-002") { }
 
+        Check((await Sql.Select(AdvancedTypeCatalog.Int4Range.Value(SqlRange<int>.Empty)).SingleAsync(session)).IsEmpty);
+        var upper = await session.QuerySingleAsync<SqlRange<long>>("SELECT int8range(NULL, 8589934592, '()')");
+        Check(upper.Lower.IsInfinite && upper.Upper.Value == 8589934592L && !upper.Upper.IsInclusive);
+        Check(await session.QuerySingleAsync<SqlRange<int>?>("SELECT NULL::int4range") is null);
         await using var command = connection.CreateCommand();
         command.CommandText = "SELECT '192.0.2.0/24'::cidr, '192.0.2.7/24'::inet, NULL::cidr, 'empty'::int4range, '(,)'::int8range";
         await using var rows = await command.ExecuteReaderAsync();

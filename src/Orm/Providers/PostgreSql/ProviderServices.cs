@@ -10,6 +10,9 @@ namespace Korda.Orm.PostgreSql;
 public sealed class PostgreSqlServices : ProviderServices
 {
     private readonly ProviderCodecCatalog codecs;
+    internal override bool HasProviderScalar<T>() => typeof(T) == typeof(SqlRange<int>) || typeof(T) == typeof(SqlRange<int>?) ||
+        typeof(T) == typeof(SqlRange<long>) || typeof(T) == typeof(SqlRange<long>?);
+
     /// <summary>The standard closed PostgreSQL codecs.</summary>
     public static ProviderCodecCatalog DefaultCodecs { get; } = ScalarCodecs.Build();
 
