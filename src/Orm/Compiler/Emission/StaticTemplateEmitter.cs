@@ -65,8 +65,8 @@ internal static class StaticTemplateEmitter
             template.TemplateId.Value is not { Length: 64 } id || id.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')))
             throw RewriteVerifier.Invalid("Inconsistent scalar template metadata.");
 
-        string shape = $"new {Orm}ResultShape([new {Orm}ResultColumn(0, {Literal(column.Alias)}, {Descriptor(column.Type, resultType)}, {Literal(column.ConversionId)})], " +
-            $"[new {Orm}ResultMember({Literal(member.Name)}, 0, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, resultType)})])";
+        string shape = $"new {Orm}ResultShape([new {Orm}ResultColumn(0, {Literal(column.Alias)}, {Descriptor(column.Type, ScalarValueType.Of(column.Type).Keyword)}, {Literal(column.ConversionId)})], " +
+            $"[new {Orm}ResultMember({Literal(member.Name)}, 0, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, ScalarValueType.Of(member.LogicalType).Keyword)})])";
         string rules = string.Join(", ", template.AppliedRuleIds.Select(Literal));
         return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(id)}), {Literal(template.Sql)}, " +
             $"{profileField}, [{Parameters(template)}], [], {shape}, \"0.4.0\", [{rules}])";

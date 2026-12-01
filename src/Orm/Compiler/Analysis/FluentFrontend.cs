@@ -154,12 +154,19 @@ internal static class FluentFrontend
                 profiles, rejected, token), select);
         }
         IOperation expressionRoot;
-        if (projection!.OperationId == "select.where") expressionRoot = select;
+        DtoProjection? dto = null;
+        if (projection.ResultRuleId == "projection.dto" && projection.OperationId == "select.projection")
+        {
+            dto = DtoProjectionProof.Prove(select, scalarTerminal.RowType, model, matcher, out var reason);
+            if (dto is null) return Reject(site, select, reason, "The DTO requires an exact one-column mapping and constant alias.");
+            expressionRoot = dto.Field;
+        }
+        else if (projection.OperationId == "select.where") expressionRoot = select;
         else if (projection.OperationId == "select.projection" && select.Arguments is [{ Value: var field }] && field is IInvocationOperation or IConditionalOperation)
             expressionRoot = field;
         else return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");
 
-        if (!scalarTerminal.HasSupportedRow)
+        if (!scalarTerminal.HasSupportedRow && dto is null)
             return Reject(site, terminal, "ORMPC012", "This terminal has no proved scalar result recipe.");
         if (projection.ReplayRecipeId is null)
             return Reject(site, select, "ORMPC012", "The catalogue is missing a projection replay recipe.");
@@ -199,13 +206,15 @@ internal static class FluentFrontend
             else if (site.QueryLocal is null && (expression = planner.Build(expressionRoot)) is null)
                 return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
         }
+        if (dto is not null && expression is not { CaptureOrdinal: not null } and not { ConstantValue: int })
+            return Reject(site, dto.Field, "ORMPC012", "This DTO column requires an integer parameter or literal.");
         if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
             return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
         if (profiles.IsEmpty)
             return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
 
         return Lower(rejected => TemplateCompiler.CompileScalar(model, site, terminal, endpoint, scalarTerminal.RowType,
-            expression!, projection, planner, profiles, rejected, token));
+            expression!, projection, planner, profiles, rejected, token, dto));
 
         FrontendSite Lower(Func<ImmutableArray<RejectedProfile>.Builder, CompiledSitePlan?> compile, IOperation? source = null)
         {
@@ -239,7 +248,7 @@ internal static class FluentFrontend
         var position = origin.Syntax.SyntaxTree.GetLineSpan(span).Span;
         var range = new SourceRange(site.SourceLogicalPath, span.Start, span.Length,
             position.Start.Line + 1, position.Start.Character + 1, position.End.Line + 1, position.End.Character + 1);
-        var severity = site.Policy == SqlPrecompilePolicy.Require || code is "ORMPC006" or "ORMPC008" or "ORMPC009" or "ORMPC026"
+        var severity = site.Policy == SqlPrecompilePolicy.Require || code is "ORMPC006" or "ORMPC008" or "ORMPC009" or "ORMPC014" or "ORMPC026"
             ? ProtocolSeverity.Error : ProtocolSeverity.Info;
         string? id = origin is IInvocationOperation call ?
             KnownMethodMatcher.Definition(call.TargetMethod).GetDocumentationCommentId() : null;

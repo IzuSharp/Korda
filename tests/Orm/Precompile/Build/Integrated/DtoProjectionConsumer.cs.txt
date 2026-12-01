@@ -1,0 +1,59 @@
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+public sealed record Reading(int Value);
+
+internal static class Program
+{
+    private static readonly List<string> Events = [];
+    private static int current;
+    private static bool fail;
+
+    private static int Read()
+    {
+        Events.Add("read");
+        return fail ? throw new InvalidOperationException("source") : current;
+    }
+    private static SqliteConnection Open(SqliteConnection db)
+    {
+        Events.Add("session");
+        current = -7;
+        return db;
+    }
+    private static Reading Query(SqliteConnection db, SqliteServices services, int limit) =>
+        Sql.Select(Sql.Project<Reading>(Sql.Value(Read()).As("Value"))).First(
+            OrmSession.Borrow(Open(db), SqliteProfile.Create(limit), services));
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare the runtime renderer with the stored compiled template.")]
+    private static string RuntimeTemplate() =>
+        SqlRenderer.Render(Sql.Select(Sql.Project<Reading>(Sql.Value(0).As("Value"))), SqliteProfile.Create()).Id.Value;
+
+    public static void Main()
+    {
+        if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Native AOT required.");
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        foreach (int limit in new[] { 32766, 41 })
+        {
+            var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            Events.Clear();
+            current = limit;
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            var row = Query(db, services, limit);
+            long after = Sql.Param("after", SqlTypes.Int32).Id.Value;
+            if (row != new Reading(limit) || (after == before + 1) != (limit == 32766) ||
+                string.Join(",", Events) != "read,session") throw new Exception("Incorrect result, path or capture order.");
+            fail = true;
+            Events.Clear();
+            try { Query(db, services, limit); throw new Exception("Expected the source exception."); }
+            catch (InvalidOperationException ex) when (ex.Message == "source") { }
+            if (string.Join(",", Events) != "read") throw new Exception("A later session ran after a failed read.");
+            fail = false;
+        }
+        Console.WriteLine(RuntimeTemplate());
+        Console.WriteLine(ClrTypeIdentity.FromRuntime(typeof(Reading)).CanonicalName);
+    }
+}

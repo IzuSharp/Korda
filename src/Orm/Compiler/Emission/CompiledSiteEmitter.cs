@@ -42,7 +42,7 @@ internal static class CompiledSiteEmitter
         ScalarTerminal? terminal = null;
         if (command is null)
         {
-            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || !terminal.HasSupportedRow ||
+            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && plan.DtoProjection is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
         else if (!SchemaCommandCompiler.IsTerminal(call, boundary.Operation.BindingId))
@@ -60,7 +60,7 @@ internal static class CompiledSiteEmitter
             return false;
         var expression = plan.ScalarExpression;
         var choice = plan.Conditional;
-        bool wholeQuery = command is not null || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.Binding.OperationId == "select.where";
+        bool wholeQuery = plan.DtoProjection is not null || command is not null || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.Binding.OperationId == "select.where";
         if (command is not null)
         {
             if (command.Clause.Syntax != query || plan.Captures.Length != (command.Comparison is null ? 0 : 1) || plan.ResultShape is not null) return false;
@@ -68,6 +68,11 @@ internal static class CompiledSiteEmitter
         else if (plan.SchemaReturning is { } returning)
         {
             if (returning.Call.Syntax != query || returning.Selected is null || !plan.Captures.IsEmpty || plan.ResultShape is null) return false;
+        }
+        else if (plan.DtoProjection is { } dto)
+        {
+            if (dto.Select.Syntax != query || expression is null || !ScalarExpressionEmitter.Supports(expression) ||
+                dto.Field.Syntax != expression.Invocation.Syntax) return false;
         }
         else if (plan.SchemaProjection is { } schema)
         {
@@ -113,7 +118,7 @@ internal static class CompiledSiteEmitter
             missReason = "The query is not a direct terminal operand.";
             return false;
         }
-        string resultType = command is null ? ScalarValueType.Find(terminal!.RowType.SpecialType)!.Keyword : "int";
+        string resultType = plan.DtoProjection?.ResultTypeName ?? (command is null ? ScalarValueType.Find(terminal!.RowType.SpecialType)!.Keyword : "int");
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (command is not null)
@@ -146,7 +151,8 @@ internal static class CompiledSiteEmitter
     {
         var fields = new StringBuilder();
         var dispatch = new StringBuilder();
-        string returnRow = resultType == "string" && terminal.Contains("OrDefault", StringComparison.Ordinal) ? "string?" : resultType;
+        bool nullableResult = (resultType == "string" || plan.DtoProjection?.ReferenceResult == true) && terminal.Contains("OrDefault", StringComparison.Ordinal);
+        string returnRow = nullableResult ? resultType + "?" : resultType;
         string returnType = isAsync ? $"global::System.Threading.Tasks.Task<{returnRow}>" : returnRow;
         string tokenParameter = isAsync ? ", global::System.Threading.CancellationToken cancellationToken = default" : "";
         string tokenArgument = isAsync ? ", cancellationToken" : "";
