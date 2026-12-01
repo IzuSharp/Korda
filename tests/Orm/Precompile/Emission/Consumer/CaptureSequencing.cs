@@ -104,6 +104,24 @@ internal static partial class Program
             }
             catch (KordaOrmException error) when (error.Code == "KORM-BIND-004") { }
             probe.Check("text,convert text");
+
+            // The inferred generic text descriptor accepts NULL, while SqlTypes.Text rejects it above.
+            probe = new CaptureProbe(session, throwOnSession: true);
+            try
+            {
+                _ = original ? OriginalCaptureInferredText(probe, null!) : CaptureInferredText(probe, null!);
+                throw new Exception("The throwing session getter returned after a nullable capture.");
+            }
+            catch (FormatException error) when (error.Message == "session getter") { }
+            probe.Check("text,convert text,session");
+            probe = new CaptureProbe(session);
+            var nullable = original ? OriginalCaptureInferredText(probe, null!) : CaptureInferredText(probe, null!);
+            if (nullable is not null) throw new Exception("The inferred SQL NULL did not survive execution.");
+            probe.Check("text,convert text,session");
+            probe = new CaptureProbe(session);
+            var literal = original ? OriginalInferredNullLiteral(probe) : InferredNullLiteral(probe);
+            if (literal is not null) throw new Exception("The generic structural text literal lost SQL NULL.");
+            probe.Check("session");
         }
     }
 }

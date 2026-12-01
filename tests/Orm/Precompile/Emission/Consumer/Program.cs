@@ -67,6 +67,12 @@ internal static partial class Program
         Sql.Select(Sql.Value(checked((int)probe.Wide(input))).Add(Sql.Value<int>(probe.Next()))).First(probe.Session);
 
     private static string CaptureConvertedText(CaptureProbe probe, string text) =>
+        Sql.Select(Sql.Value<string>(probe.Text(text), SqlTypes.Text)).First(probe.Session);
+
+    private static string InferredNullLiteral(CaptureProbe probe) =>
+        Sql.Select(Sql.Literal<string>(null!)).First(probe.Session);
+
+    private static string CaptureInferredText(CaptureProbe probe, string text) =>
         Sql.Select(Sql.Value<string>(probe.Text(text))).First(probe.Session);
 
     private static int Unknown(OrmSession session, int input) =>
