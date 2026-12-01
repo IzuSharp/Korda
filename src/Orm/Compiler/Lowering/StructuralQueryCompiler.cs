@@ -58,7 +58,7 @@ internal static class StructuralQueryCompiler
             {
                 if (reader.IncludesArrayLambda) QueryValidator.Validate(query.Node);
                 problem = null;
-                return new(source, query, recipes.ToImmutable(), ids.Used, [.. reader.TableReads]);
+                return new(source, query, recipes.ToImmutable(), ids.Used, [.. reader.TableReads]) { ReceiverOperations = reader.ReceiverOperations.ToImmutable() };
             }
             problem = new(source, "ORMPC004", "The joined query requires closed relations and predicates.");
         }

@@ -208,6 +208,21 @@ internal static class RowComparisonConsumer
                 catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
                 if (openCalls != 1) throw new Exception("A missing window parameter advanced to the session.");
             }
+            string? jsonAccessKey = original ? OriginalRows.ClosedJsonAccessKey(session) : CompiledRows.ClosedJsonAccessKey(session);
+            string? nestedJson = original ? OriginalRows.ClosedJsonAccessNested(session) : CompiledRows.ClosedJsonAccessNested(session);
+            JsonText? presentNull = original ? OriginalRows.ClosedJsonPresentNull(session) : CompiledRows.ClosedJsonPresentNull(session);
+            JsonText? missingJson = original ? OriginalRows.ClosedJsonMissingMember(session) : CompiledRows.ClosedJsonMissingMember(session);
+            int binaryIndex = original ? OriginalRows.ClosedJsonBinaryIndex(session) : CompiledRows.ClosedJsonBinaryIndex(session);
+            if (jsonAccessKey != "green" || nestedJson != "blue" || presentNull?.ToString() != "null" || missingJson.HasValue || binaryIndex != 1)
+                throw new Exception("JSON extraction changed its literal key, ordered element, JSON null, missing member or recovered JSONB index.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            try
+            {
+                string? binaryText = original ? OriginalRows.ClosedJsonBinaryText(session) : CompiledRows.ClosedJsonBinaryText(session);
+                if (db.GetType().Namespace != "Npgsql" || binaryText != "binary") throw new Exception("JSONB text extraction changed.");
+            }
+            catch (KordaOrmException error) when (db.GetType().Namespace != "Npgsql" && error.Code == "KORM-DIALECT-001" && error.Operation == "jsonb.type") { }
+#endif
             int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
             int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
             if (arrayAppendOperand != 17 || arrayElements != 2) throw new Exception("Array inspection changed the typed value or field count.");

@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -151,6 +152,31 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"
     rename_ids = {f"M:Korda.Orm.DdlOperations.To({builder},{value})" for value in ("Korda.Orm.SqlName", "System.String")}
     for key, row in registered.items():
+        if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and row["MethodName"] in {
+                "GetJsonNullOption", "WithJsonNullOption", "GetJsonBaseType", "WithJsonBaseType"}:
+            null_option = row["MethodName"].endswith("NullOption")
+            kinds = (["jsonarray", "jsonarrayagg", "jsonarrayquery", "jsonobject", "jsonobjectagg"] if null_option
+                     else ["jsonarray", "jsonarrayquery", "jsonobject", "jsonquery", "jsonvalue"])
+            suffix = ("replace-" if row["MethodName"].startswith("With") else "read-") + ("onnull" if null_option else "type")
+            ops = [f"model.e13.{kind}.{suffix}" for kind in kinds]
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in zip(kinds, ops)]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or operations.get(key) != set(ops) or
+                    any((op, op) not in cells for cells in profile_cells.values() for op in ops)):
+                raise ValueError(f"ORMPC026 invalid shared JSON constructor routes for {row['DocumentationId']}")
+            continue
+        if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and (access := re.fullmatch(
+                r"(Get|With)Json(GetAttribute|GetElement)(AsText)?(Field|Attribute|Index)", row["MethodName"])):
+            verb, function, text, member = access.groups()
+            stem = (function + (text or "")).lower()
+            action = ("read-" if verb == "Get" else "replace-") + member.lower()
+            routes = [(kind, f"model.e13.{kind}{stem}.{action}") for kind in ("json", "jsonb")]
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or operations.get(key) != {op for _, op in routes} or
+                    any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError(f"ORMPC026 invalid shared JSON operand routes for {row['DocumentationId']}")
+            continue
         if row["DeclaringType"] == "Korda.Orm.PostgresTypeDeclaration`1" and row["MethodName"] == "Value":
             if (row["ParameterTypes"] not in (["!0"], ["Korda.Orm.Param`1<!0>"]) or row["ReceiverRole"] != "Descriptor" or
                     row["OperationId"] is not None or row["AvailabilityId"] is not None or

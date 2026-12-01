@@ -223,6 +223,29 @@ internal static class CompiledRows
     }
 #endif
 
+    internal static string? ClosedJsonAccessKey(OrmSession session) =>
+        Sql.Select(Sql.JsonGetAttributeAsText(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("a.b"), Sql.Literal("green"))), Sql.Literal("unused"))
+            .WithJsonGetAttributeAsTextAttribute(Sql.Literal("a.b"))).First(session);
+
+    internal static string? ClosedJsonAccessNested(OrmSession session) =>
+        Sql.Select(Sql.JsonGetElementAsText(Sql.JsonGetAttribute(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("items"),
+            Sql.JsonArray(Sql.Literal("red"), Sql.Literal("blue")))), Sql.Literal("items")), Sql.One())).First(session);
+
+    internal static JsonText? ClosedJsonPresentNull(OrmSession session) =>
+        Sql.Select(Sql.JsonGetElement(Sql.JsonArray(Sql.Literal<string?>(null)), Sql.Zero())).First(session);
+
+    internal static JsonText? ClosedJsonMissingMember(OrmSession session) =>
+        Sql.Select(Sql.JsonGetAttribute(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("present"), Sql.One())), Sql.Literal("missing"))).First(session);
+
+    internal static int ClosedJsonBinaryIndex(OrmSession session) =>
+        Sql.Select(Sql.JsonbGetElementAsText(Sql.JsonbArray(Sql.One(), Sql.Two()), Sql.Zero())
+            .WithJsonGetElementAsTextIndex(Sql.One()).GetJsonGetElementAsTextIndex().AsField(SqlTypes.Int32)).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static string? ClosedJsonBinaryText(OrmSession session) =>
+        Sql.Select(Sql.JsonbGetAttributeAsText(Sql.JsonbObject(Sql.JsonEntry(Sql.Literal("k"), Sql.Literal("binary"))), Sql.Literal("k"))).First(session);
+#endif
+
     internal static int ArrayAppendOperand(OrmSession session) =>
         Sql.Select(Sql.ArrayAppend(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()), Sql.Two())
             .WithArrayAppendAppend(Sql.Literal(17)).GetArrayAppendAppend().AsField(SqlTypes.Int32)).First(session);

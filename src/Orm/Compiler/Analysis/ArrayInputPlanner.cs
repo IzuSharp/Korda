@@ -31,7 +31,7 @@ internal static class ArrayInputPlanner
             if (reader.IncludesArrayLambda) QueryValidator.Validate(query.Node);
             problem = null;
             return new(root, call, binding, [.. call.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue)],
-                reader.ArrayInputSlots, query, recipes.ToImmutable());
+                reader.ArrayInputSlots, query, recipes.ToImmutable()) { ReceiverOperations = reader.ReceiverOperations.ToImmutable() };
         }
         catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }
         catch (Exception error) when (error is ArgumentException or KordaOrmException)

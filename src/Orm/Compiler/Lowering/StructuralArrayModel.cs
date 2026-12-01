@@ -256,6 +256,10 @@ internal static class StructuralArrayModel
             ("decimal", SqlNullability.Nullable) => Read(SqlTypes.NullableDecimal),
             ("boolean", SqlNullability.NonNull) => Read(SqlTypes.Boolean),
             ("boolean", SqlNullability.Nullable) => Read(SqlTypes.NullableBoolean),
+            ("json", SqlNullability.NonNull) => Read(Sql.JsonType),
+            ("json", SqlNullability.Nullable) => Read(Sql.NullableJsonType),
+            ("pg.jsonb", SqlNullability.NonNull) => Read(Sql.JsonbType),
+            ("pg.jsonb", SqlNullability.Nullable) => Read(Sql.NullableJsonbType),
             ("text", SqlNullability.NonNull) => Read(SqlTypes.Text),
             ("text", SqlNullability.Nullable) => Read(SqlTypes.NullableText),
             _ => throw Unknown(at)
