@@ -43,7 +43,7 @@ internal static partial class NameInspectionLiteral
         {
             // This local initializer stays in the caller. Its declaration position identifies the same
             // relation on every host-side read without allocating or predicting an application ID.
-            var keys = factory.Arguments.Length == 1 ? [] : ReadDeclaredKeys(factory.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value);
+            var keys = factory.Arguments.Length == 1 ? [] : ReadDeclaredKeys(factory.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value, model.Compilation);
             return new Table(new RelationId(-1L - reference.Span.Start), identifier, null, keys);
         }
         if (physicalDefinitionOnly) throw new UnprovenOperand();

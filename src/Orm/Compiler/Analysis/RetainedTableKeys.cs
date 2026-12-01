@@ -6,7 +6,7 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
-    private static ImmutableArray<TableKeyDefinition> ReadDeclaredKeys(IOperation input)
+    private static ImmutableArray<TableKeyDefinition> ReadDeclaredKeys(IOperation input, Compilation compilation)
     {
         static ImmutableArray<IOperation> Entries(IOperation source)
         {
@@ -15,12 +15,14 @@ internal static partial class NameInspectionLiteral
                 return collection.Elements;
             throw new UnprovenOperand();
         }
+        var keyType = compilation.GetTypeByMetadataName(typeof(TableKeyDefinition).FullName!) ?? throw new UnprovenOperand();
+        if (keyType.ContainingAssembly.Identity.GetDisplayName() != typeof(TableKeyDefinition).Assembly.FullName)
+            throw new UnprovenOperand();
         var keys = ImmutableArray.CreateBuilder<TableKeyDefinition>();
         foreach (var entry in Entries(input))
         {
             if (entry is not IObjectCreationOperation { Constructor: { } ctor, Initializer: null } key ||
-                ctor.ContainingAssembly.Identity.GetDisplayName() != typeof(TableKeyDefinition).Assembly.FullName ||
-                ctor.ContainingType.ToDisplayString() != typeof(TableKeyDefinition).FullName) throw new UnprovenOperand();
+                !SymbolEqualityComparer.Default.Equals(ctor.ContainingType, keyType)) throw new UnprovenOperand();
             var parameters = key.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
             if (parameters.Length != 4 || parameters[1].Value.ConstantValue is not { HasValue: true, Value: bool primary } ||
                 parameters[2].Value.ConstantValue is not { HasValue: true, Value: bool nonNull } || parameters[3].Value.ConstantValue is not { HasValue: true, Value: bool partial })
