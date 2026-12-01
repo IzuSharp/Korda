@@ -29,7 +29,7 @@ internal static partial class NameInspectionLiteral
         object result;
         if (binding.ResultRuleId == "metadata.cte-prefix")
         {
-            if (call.Instance is null)
+            if (call.TargetMethod.Name is nameof(Sql.With) or nameof(Sql.WithRecursive))
             {
                 bool recursive = call.TargetMethod.Name == nameof(Sql.WithRecursive);
                 var relation = args[0].Value.Type?.SpecialType == SpecialType.System_String
@@ -40,11 +40,13 @@ internal static partial class NameInspectionLiteral
                         ? Elements(a.Value, sequence.TypeArguments[0].ToDisplayString()) : [a.Value]);
                 SqlName[] names = [.. aliases.Select(x => x.Type?.SpecialType == SpecialType.System_String
                     ? Sql.Name(Text(x)) : Name(x, matcher, bindings) ?? throw new UnprovenOperand())];
-                result = recursive ? Sql.WithRecursive(relation, names) : Sql.With(relation, names);
+                result = call.Instance is { } parent
+                    ? (Declaration(parent, matcher, bindings) as WithClause ?? throw new UnprovenOperand()).With(relation, names)
+                    : recursive ? Sql.WithRecursive(relation, names) : Sql.With(relation, names);
             }
             else
             {
-                if (Declaration(call.Instance, matcher, bindings) is not WithAsStep pending) throw new UnprovenOperand();
+                if (call.Instance is not { } receiver || Declaration(receiver, matcher, bindings) is not WithAsStep pending) throw new UnprovenOperand();
                 var body = Projection(args[0].Value);
                 result = call.TargetMethod.Name switch
                 {
@@ -54,6 +56,54 @@ internal static partial class NameInspectionLiteral
                     _ => throw new UnprovenOperand()
                 };
             }
+        }
+        else if (binding.ResultRuleId == "metadata.cte-list")
+        {
+            var parent = call.Instance is { } receiver ? Declaration(receiver, matcher, bindings) as WithClause : null;
+            switch (binding.OperationId)
+            {
+                case "cte.model-definitions" when parent is not null:
+                    result = parent.GetCommonTableExpressions();
+                    break;
+                case "cte.model-recursive" when parent is not null:
+                    result = parent.GetRecursive();
+                    break;
+                case "cte.change-recursive" when parent is not null && args[0].Value.ConstantValue is { HasValue: true, Value: bool value }:
+                    result = parent.WithRecursive(value);
+                    break;
+                case "cte.append" when parent is not null && call.TargetMethod.IsGenericMethod:
+                    var definition = Declaration(args[0].Value, matcher, bindings) as Cte<DynamicRecord> ?? throw new UnprovenOperand();
+                    result = parent.With(definition);
+                    break;
+                case "cte.start":
+                case "cte.recursive":
+                case "cte.replace-definitions" when parent is not null:
+                case "cte.append" when parent is not null:
+                    var items = Elements(args[0].Value, "Korda.Orm.Cte")
+                        .Select(item => Declaration(item, matcher, bindings) as Cte ?? throw new UnprovenOperand()).ToArray();
+                    result = binding.OperationId switch
+                    {
+                        "cte.start" => Sql.With(items),
+                        "cte.recursive" => Sql.WithRecursive(items),
+                        "cte.replace-definitions" => parent!.WithCommonTableExpressions(items),
+                        _ => parent!.With(items)
+                    };
+                    break;
+                default:
+                    throw new UnprovenOperand();
+            }
+        }
+        else if (call.TargetMethod.ContainingType.Name == nameof(NameOperations) && call.TargetMethod.Name is
+            nameof(NameOperations.As) or nameof(NameOperations.AsMaterialized) or nameof(NameOperations.AsNotMaterialized))
+        {
+            var relation = Name(args[0].Value, matcher, bindings) ?? throw new UnprovenOperand();
+            var body = Projection(args[1].Value);
+            result = call.TargetMethod.Name switch
+            {
+                nameof(NameOperations.AsMaterialized) => relation.AsMaterialized(body),
+                nameof(NameOperations.AsNotMaterialized) => relation.AsNotMaterialized(body),
+                _ => relation.As(body)
+            };
         }
         else if (call.TargetMethod.Name == nameof(NameOperations.Fields))
         {
@@ -89,23 +139,6 @@ internal static partial class NameInspectionLiteral
         bindings.Add(binding);
         return result;
 
-        Query<DynamicRecord> Projection(IOperation input)
-        {
-            if (input is not IInvocationOperation fields || fields.TargetMethod.Name != nameof(Sql.Select) ||
-                fields.TargetMethod.ContainingType.Name != nameof(Sql) || matcher.Match(fields.TargetMethod).Binding is not { } select ||
-                fields.Arguments.Length is < 1 or > 22) throw new UnprovenOperand();
-            var values = fields.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => Field(a.Value)).ToArray();
-            bindings.Add(select);
-            return Sql.Select(QueryProjection.Create<DynamicRecord>(values, ordinalAliases: values.Length > 1));
-        }
-
-        IField Field(IOperation input)
-        {
-            if (input is not IInvocationOperation value || matcher.Match(value.TargetMethod).Binding is not { OperationId: "atom.a02.literal" } literal ||
-                value.Arguments is not [{ Parameter.Type.SpecialType: SpecialType.System_Int32, Value.ConstantValue: { HasValue: true, Value: int number } }])
-                throw new UnprovenOperand();
-            bindings.Add(literal);
-            return Sql.Literal(number);
-        }
+        Query<DynamicRecord> Projection(IOperation input) => ClosedProjection(input, matcher, bindings);
     }
 }

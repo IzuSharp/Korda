@@ -25,8 +25,7 @@ public static partial class DataTypeOperations
     public static bool IsBinary<T>(this SqlType<T> type) => SqlTypeInspection.IsBinary(type.Descriptor);
 
     /// <summary>Tests the SQL descriptor's Array type classification.</summary>
-    public static bool IsArray<T>(this SqlType<T> type) =>
-        type.Descriptor.Id.Value is "array";
+    public static bool IsArray<T>(this SqlType<T> type) => SqlTypeInspection.IsArray(type.Descriptor);
 
     /// <summary>Tests the SQL descriptor's Date type classification.</summary>
     public static bool IsDate<T>(this SqlType<T> type) => SqlTypeInspection.IsDate(type.Descriptor);
@@ -47,12 +46,10 @@ public static partial class DataTypeOperations
     public static bool IsInterval<T>(this SqlType<T> type) => SqlTypeInspection.IsInterval(type.Descriptor);
 
     /// <summary>Tests the SQL descriptor's Json type classification.</summary>
-    public static bool IsJson<T>(this SqlType<T> type) =>
-        type.Descriptor.Id.Value is "json" or "pg.jsonb";
+    public static bool IsJson<T>(this SqlType<T> type) => SqlTypeInspection.IsJson(type.Descriptor);
 
     /// <summary>Tests the SQL descriptor's Xml type classification.</summary>
-    public static bool IsXml<T>(this SqlType<T> type) =>
-        type.Descriptor.Id.Value is "xml";
+    public static bool IsXml<T>(this SqlType<T> type) => SqlTypeInspection.IsXml(type.Descriptor);
 
     /// <summary>Tests the SQL descriptor's Uuid type classification.</summary>
     public static bool IsUuid<T>(this SqlType<T> type) => SqlTypeInspection.IsUuid(type.Descriptor);

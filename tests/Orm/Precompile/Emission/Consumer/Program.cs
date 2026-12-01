@@ -914,6 +914,36 @@ internal static partial class Program
             throw new Exception("Staged CASE changed value/result pairing, NULL subquery results, capture count or C# source order.");
     }
 
+    private static int ReadNestedCte(OrmSession session)
+    {
+        var definition = Sql.Name("outer_cte").Fields("one", "two").As(
+            Sql.WithRecursive("prior", "seed").As(Sql.Select(Sql.Literal(9))).SelectDistinct(Sql.Literal(7), Sql.Literal(-41)));
+        var rows = definition.As("output");
+        return Sql.Select(rows.Column("two", SqlTypes.Int32)).From(rows).With(definition).Single(session);
+    }
+
+    private static int ReadRetainedAsterisk(OrmSession session)
+    {
+        long before = Table.Define(Sql.Name("before")).Id.Value;
+        var table = Table.Define(Sql.Name("items"));
+        var first = table.Column("first", SqlTypes.Int32);
+        var second = table.Column("second", SqlTypes.Int32);
+        var star = table.Asterisk(first, second);
+        int count = Sql.Select(Sql.Literal(star.Except("first").Fields.Length)).Single(session);
+        long after = Table.Define(Sql.Name("after")).Id.Value;
+        if (after - before != 2) throw new InvalidOperationException("The retained table initializer did not allocate its original relation ID.");
+        return count;
+    }
+
+    private static int ReadCoercedCte(OrmSession session)
+    {
+        var definition = Sql.Name("coerced").Fields("first", "second").As(
+            Sql.Select(Sql.Literal(98), Sql.Literal(16))
+                .Coerce(Sql.Literal(9).As("logicalFirst"), Sql.Literal(18).As("logicalSecond")));
+        var rows = definition.As("result");
+        return Sql.Select(rows.Column("second", SqlTypes.Int32)).From(rows).With(definition).Single(session);
+    }
+
     private static int ReadCte(OrmSession session)
     {
         var definition = Sql.Name("read_cte").Fields("one", "two").AsMaterialized(Sql.Select(Sql.Literal(11), Sql.Literal(39)));
@@ -1040,6 +1070,15 @@ internal static partial class Program
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckScalarComparisons(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
+            foreach (double? value in new double?[] { Math.BitIncrement(1d), null })
+            {
+                Events.Clear();
+                if (ExplicitNullableDouble(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit, value) != value ||
+                    string.Join(",", Events) != "profile,snapshot,session") throw new Exception("Explicit nullable double lost its value or binding order.");
+            }
+            CheckLiftedNumbers(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
+            CheckTemporalScalars(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
+            CheckBinarySnapshots(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckBoundRows(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckExplicitTypes(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckBinding(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
@@ -1068,6 +1107,12 @@ internal static partial class Program
             CheckConversionOperands(connection, services, limit);
             CheckStagedCases(connection, services, limit);
             CheckInspectedTypes(connection, services, limit);
+            if (ReadRetainedAsterisk(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 1)
+                throw new InvalidOperationException("The declared asterisk lost its physical exclusion.");
+            if (ReadCoercedCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 16)
+                throw new Exception("Result coercion replaced the source column expression with its logical target.");
+            if (ReadNestedCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != -41)
+                throw new Exception("A nested WITH changed its result on a compiled hit or ordinary replay.");
             if (ReadCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 39)
                 throw new Exception("The second declared CTE column did not come from the original SELECT.");
             var quoted = Sql.Select(Sql.Literal((int)Sql.Name("abc").Append(Sql.UnquotedName("def")).Quoted()))
@@ -1224,6 +1269,13 @@ internal static partial class Program
             .Bind(ParameterValues.Empty.With(handle, Read(input, "snapshot"))).First(Read(session, "session"));
     }
 
+    private static double? ExplicitNullableDouble(OrmSession session, int limit, double? input)
+    {
+        var handle = Sql.Param("input", SqlTypes.NullableFloat64);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(handle)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(ParameterValues.Empty.With(handle, Read(input, "snapshot"))).First(Read(session, "session"));
+    }
+
     private static int BoundRows(OrmSession session, int limit, int kind)
     {
         var slot = Sql.Param("bound", SqlTypes.Int32);
@@ -1356,4 +1408,145 @@ internal static partial class Program
             }
         }
     }
+    private static int? LiftedBits(OrmSession session, int? left, long? right) =>
+        Sql.Select(Sql.BitAndNullable(right: checked((int?)Read(right, "right")),
+            left: Sql.Value(Read(left, "left")))).Single(Read(session, "session"));
+
+    private static double? LiftedRound(OrmSession session, double? value) =>
+        Sql.Select(Sql.RoundNullable(places: Read((int?)1, "places"),
+            value: Sql.AbsNullable(Sql.Value(Read(value, "value"))))).Single(Read(session, "session"));
+
+    private static string? LiftedText(OrmSession session, string? value) =>
+        Sql.Select(Sql.SubstringNullable(length: Read((int?)2, "length"),
+            text: Sql.ReplaceNullable(replacement: Read("ç", "replacement"), search: Read("c", "search"),
+                text: Sql.Value<string?>(Read(value, "text"))),
+            start: Read((int?)2, "start"))).Single(Read(session, "session"));
+
+    private static long? SignedDivision(OrmSession session, short numerator, long? denominator) =>
+        Sql.Select(NumericFields.IntegerDivide(right: checked((short?)Read(denominator, "divisor")),
+            left: Sql.Value(Read(numerator, "numerator")))).Single(Read(session, "session"));
+
+    private static long? SignedRemainder(OrmSession session, long? left, long right) =>
+        Sql.Select(Sql.Value(Read(left, "dividend")).Modulo(Sql.Value(Read(right, "divisor"))))
+            .Single(Read(session, "session"));
+
+    private static double? ApproximateDivision(OrmSession session, float? value) =>
+        Sql.Select(NumericFields.Divide(right: Sql.Literal(0.25f), left: Sql.Value(Read(value, "float"))))
+            .Single(Read(session, "session"));
+
+    private static void CheckLiftedNumbers(OrmSession session, bool matched)
+    {
+        foreach (bool ordinary in new[] { true, false })
+        {
+            int? Bits(int? left, long? right) => ordinary
+                ? OriginalLiftedBits(session, left, right) : LiftedBits(session, left, right);
+
+            void Check<T>(Func<T> query, T expected, string order, int expectedSlots = 2)
+            {
+                Events.Clear();
+                long first = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+                T actual = query();
+                long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - first - 1;
+                if (!EqualityComparer<T>.Default.Equals(expected, actual) || string.Join(",", Events) != order ||
+                    slots != (ordinary || !matched ? expectedSlots : 0))
+                    throw new Exception($"Lifted scalar result {actual}, trace {string.Join(",", Events)}, slots {slots}.");
+            }
+
+            foreach (var (input, expected) in new (string?, string?)[] { ("abcd", "bç"), (null, null) })
+                Check(() => ordinary ? OriginalLiftedText(session, input) : LiftedText(session, input),
+                    expected, "length,replacement,search,text,start,session", 5);
+            long? Divide(long? divisor) => ordinary
+                ? OriginalSignedDivision(session, -17, divisor) : SignedDivision(session, -17, divisor);
+            Check(() => Divide(5), (long?)-3, "divisor,numerator,session");
+            Check(() => Divide(null), (long?)null, "divisor,numerator,session");
+            Check(() => ordinary ? OriginalSignedRemainder(session, -17, 5) : SignedRemainder(session, -17, 5),
+                (long?)-2, "dividend,divisor,session");
+            foreach (float? value in new float?[] { 1.25f, null })
+                Check(() => ordinary ? OriginalApproximateDivision(session, value) : ApproximateDivision(session, value),
+                    value.HasValue ? 5d : (double?)null, "float,session", 1);
+            Events.Clear();
+            try { Divide(long.MaxValue); throw new Exception("Missing checked divisor overflow."); }
+            catch (OverflowException) when (string.Join(",", Events) == "divisor") { }
+            Check<int?>(() => Bits(13, 6), 4, "right,left,session");
+            Check<int?>(() => Bits(13, null), null, "right,left,session");
+            foreach (double? value in new double?[] { -12.25, null })
+                Check(() => ordinary ? OriginalLiftedRound(session, value) : LiftedRound(session, value),
+                    value.HasValue ? 12.3 : (double?)null, "places,value,session");
+            Events.Clear();
+            try { Bits(13, long.MaxValue); throw new Exception("Missing checked conversion overflow."); }
+            catch (OverflowException) when (string.Join(",", Events) == "right") { }
+        }
+    }
+
+    private static byte[]? WriteByte(byte[]? buffer, byte value, string label)
+    {
+        Events.Add(label);
+        if (buffer is not null) buffer[0] = value;
+        return buffer;
+    }
+
+    private static OrmSession AfterBinary(byte[]? buffer, OrmSession session)
+    {
+        WriteByte(buffer, 3, "session");
+        return session;
+    }
+
+    private static byte[]? NestedBinary(OrmSession session, byte[]? buffer) =>
+        Sql.Select(Sql.BinaryConcatNullable(right: Sql.Value<byte[]?>(WriteByte(buffer, 1, "right")),
+            left: WriteByte(buffer, 2, "left"))).Single(AfterBinary(buffer, session));
+
+    private static byte[]? RawBinary(OrmSession session, byte[]? buffer) =>
+        Sql.Select(Sql.BinaryConcatNullable(right: WriteByte(buffer, 1, "right"),
+            left: WriteByte(buffer, 2, "left"))).Single(AfterBinary(buffer, session));
+
+    private static void CheckBinarySnapshots(OrmSession session, bool matched)
+    {
+        foreach (bool original in new[] { true, false })
+        foreach (bool nested in new[] { true, false })
+        foreach (bool missing in new[] { true, false })
+        {
+            byte[]? input = missing ? null : [0, 255];
+            Events.Clear();
+            long first = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            byte[]? actual = (original, nested) switch
+            {
+                (true, true) => OriginalNestedBinary(session, input),
+                (true, false) => OriginalRawBinary(session, input),
+                (false, true) => NestedBinary(session, input),
+                (false, false) => RawBinary(session, input)
+            };
+            long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - first - 1;
+            if (missing ? actual is not null : actual is null || input![0] != 3 ||
+                !actual.AsSpan().SequenceEqual(new byte[] { 2, 255, (byte)(nested ? 1 : 2), 255 }))
+                throw new Exception("The byte array was frozen at the wrong expression.");
+            if (string.Join(",", Events) != "right,left,session" || slots != (original || !matched ? 2 : 0))
+                throw new Exception("The binary query changed its capture or evaluation order.");
+        }
+    }
+
+    private static DateOnly? ShiftDay(OrmSession s, DateOnly? date, int? days) =>
+        Sql.Select(Sql.DateAddNullable(days: Read(days, "days"), date: Sql.Value(Read(date, "date"))))
+            .Single(Read(s, "session"));
+
+    private static string? CurrentSqlCatalog(OrmSession s) =>
+        Sql.Select(Sql.CurrentCatalog()).Single(Read(s, "session"));
+
+    private static void CheckTemporalScalars(OrmSession session, bool matched)
+    {
+        foreach (bool ordinary in new[] { true, false })
+        foreach (DateOnly? date in new DateOnly?[] { new(2024, 2, 28), null })
+        {
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            var actual = ordinary ? OriginalShiftDay(session, date, 1) : ShiftDay(session, date, 1);
+            long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (actual != date?.AddDays(1) || slots != (ordinary || !matched ? 2 : 0) ||
+                string.Join(",", Events) != "days,date,session")
+                throw new Exception("Temporal dispatch lost the leap day, SQL NULL or source order.");
+            Events.Clear();
+            if ((ordinary ? OriginalCurrentSqlCatalog(session) : CurrentSqlCatalog(session)) != "" ||
+                string.Join(",", Events) != "session") throw new Exception("The SQLite current-catalog expression changed.");
+        }
+    }
+
 }

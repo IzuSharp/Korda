@@ -57,45 +57,45 @@ public static partial class DataTypeOperations
     public static Type GetArrayBaseType<TArray,T>(this SqlArrayType<TArray,T> array) => array.GetArrayBaseDataType().ClrType;
 
     /// <summary>Tests whether the declared SQL character type is fixed width.</summary>
-    public static bool HasFixedLength<T>(this SqlType<T> type) => type.Descriptor.Id.Value is "char" or "nchar";
+    public static bool HasFixedLength<T>(this SqlType<T> type) => SqlTypeInspection.HasFixedLength(type.Descriptor);
 
     /// <summary>Tests the SQL national character families.</summary>
-    public static bool IsNString<T>(this SqlType<T> type) => type.Descriptor.Id.Value is "nchar" or "nvarchar" or "longnvarchar" or "nclob";
+    public static bool IsNString<T>(this SqlType<T> type) => SqlTypeInspection.IsNString(type.Descriptor);
 
     /// <summary>Tests the large-object SQL type families.</summary>
-    public static bool IsLob<T>(this SqlType<T> type) => type.Descriptor.Id.Value is "blob" or "clob" or "nclob";
+    public static bool IsLob<T>(this SqlType<T> type) => SqlTypeInspection.IsLob(type.Descriptor);
 
     /// <summary>Tests the undifferentiated CLR object carrier.</summary>
-    public static bool IsOther<T>(this SqlType<T> type) => type.Descriptor.ClrType == typeof(object);
+    public static bool IsOther<T>(this SqlType<T> type) => SqlTypeInspection.IsOther(type.Descriptor);
 
     /// <summary>Tests for a qualified PostgreSQL enum declaration.</summary>
-    public static bool IsEnum<T>(this SqlType<T> type) => type.Descriptor.Id.Value.StartsWith("pg.enum|", StringComparison.Ordinal);
+    public static bool IsEnum<T>(this SqlType<T> type) => SqlTypeInspection.IsEnum(type.Descriptor);
 
     /// <summary>Tests for the declared SQL spatial carriers.</summary>
-    public static bool IsSpatial<T>(this SqlType<T> type) => type.Descriptor.ClrType == typeof(SqlGeometry) || type.Descriptor.ClrType == typeof(SqlGeography);
+    public static bool IsSpatial<T>(this SqlType<T> type) => SqlTypeInspection.IsSpatial(type.Descriptor);
 
     /// <summary>Tests for the declared nested collection SQL identity.</summary>
-    public static bool IsMultiset<T>(this SqlType<T> type) => type.Descriptor.Id.Value == "nested.collection";
+    public static bool IsMultiset<T>(this SqlType<T> type) => SqlTypeInspection.IsMultiset(type.Descriptor);
 
     /// <summary>Tests for a typed named composite record.</summary>
-    public static bool IsQualifiedRecord<T>(this SqlType<T> type) => type.Descriptor.Id.Value.StartsWith("pg.composite|", StringComparison.Ordinal);
+    public static bool IsQualifiedRecord<T>(this SqlType<T> type) => SqlTypeInspection.IsQualifiedRecord(type.Descriptor);
 
     /// <summary>Tests for a named user-defined record.</summary>
-    public static bool IsUdtRecord<T>(this SqlType<T> type) => type.IsQualifiedRecord();
+    public static bool IsUdtRecord<T>(this SqlType<T> type) => SqlTypeInspection.IsUdtRecord(type.Descriptor);
 
     /// <summary>Tests for a composite user-defined type.</summary>
-    public static bool IsUdt<T>(this SqlType<T> type) => type.IsQualifiedRecord();
+    public static bool IsUdt<T>(this SqlType<T> type) => SqlTypeInspection.IsUdt(type.Descriptor);
 
     /// <summary>Tests for positional SQL row values or named composite records.</summary>
-    public static bool IsRecord<T>(this SqlType<T> type) => type.IsQualifiedRecord() || type.Descriptor.Id.Value == "nested.row";
+    public static bool IsRecord<T>(this SqlType<T> type) => SqlTypeInspection.IsRecord(type.Descriptor);
 
     /// <summary>Tests whether the type identifies a physical row locator.</summary>
-    public static bool IsRowId<T>(this SqlType<T> type) => type.Descriptor.Id.Value == "postgresql.tid";
+    public static bool IsRowId<T>(this SqlType<T> type) => SqlTypeInspection.IsRowId(type.Descriptor);
 
     /// <summary>Tests associative array support in the pinned SQL type model.</summary>
     public static bool IsAssociativeArray<T>(this SqlType<T> type)
     {
         ArgumentNullException.ThrowIfNull(type);
-        return false;
+        return SqlTypeInspection.IsAssociativeArray(type.Descriptor);
     }
 }

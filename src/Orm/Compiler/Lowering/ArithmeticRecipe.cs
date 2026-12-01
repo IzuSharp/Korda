@@ -7,6 +7,9 @@ internal static class ArithmeticRecipe
 {
     internal static ArithmeticKind? Kind(MethodBinding binding) => binding.OperationId switch
     {
+        "arithmetic.divide" when binding.SemanticRecipeId == "Korda.Orm.NumericFields.Divide" => ArithmeticKind.Divide,
+        "arithmetic.divide" when binding.SemanticRecipeId == "Korda.Orm.NumericFields.IntegerDivide" => ArithmeticKind.IntegerDivide,
+        "arithmetic.modulo" => ArithmeticKind.Modulo,
         "arithmetic.add" => ArithmeticKind.Add,
         "arithmetic.subtract" => ArithmeticKind.Subtract,
         "arithmetic.multiply" => ArithmeticKind.Multiply,

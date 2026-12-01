@@ -22,7 +22,7 @@ internal static partial class NameInspectionLiteral
         try
         {
             var declared = Declaration(operand, matcher, bindings);
-            if (declared is string or int) return new(declared, bindings.ToImmutable());
+            if (declared is string or int or bool) return new(declared, bindings.ToImmutable());
             if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.identifier-inspection" } read)
                 return null;
             var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();

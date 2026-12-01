@@ -11,25 +11,94 @@ internal static partial class NameInspectionLiteral
     {
         if (operand is IConversionOperation { IsImplicit: true, OperatorMethod: null, Conversion.IsReference: true } conversion)
             operand = conversion.Operand;
+        if (operand is ILocalReferenceOperation local && local.Type is INamedTypeSymbol { ContainingNamespace.Name: "Orm" } carrier &&
+            carrier.ContainingAssembly.Name is "Korda.Orm.Contracts" or "Korda.Orm.Language" &&
+            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(Asterisk))
+            return RetainedLocal(local, matcher, bindings);
+        if (RecordResult(operand, matcher, bindings) is { } recordResult) return recordResult;
+        if (operand is IInvocationOperation { TargetMethod.Name: nameof(Enumerable.Count), Arguments: [var source], SemanticModel: { } model } count &&
+            SymbolEqualityComparer.Default.Equals(count.TargetMethod.ContainingType, model.Compilation.GetTypeByMetadataName("System.Linq.Enumerable")))
+        {
+            return Declaration(source.Value, matcher, bindings) switch
+            {
+                IEnumerable<IField> fields => fields.Count(),
+                IEnumerable<SqlSchema> schemas => schemas.Count(),
+                IEnumerable<SqlDomain> domains => domains.Count(),
+                IEnumerable<SqlTableMetadata> tables => tables.Count(),
+                IEnumerable<SqlConstraintMetadata> keys => keys.Count(),
+                IEnumerable<ISqlSequenceDeclaration> sequences => sequences.Count(),
+                _ => null
+            };
+        }
         var call = operand as IInvocationOperation;
         var property = operand as IPropertyReferenceOperation;
         var method = call?.TargetMethod ?? property?.Property.GetMethod;
         if (property?.Instance is not null && property.Property.ContainingType.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
-            property.Property.Name is "Length" or "this[]" && Declaration(property.Instance, matcher, bindings) is ImmutableArray<SqlName> names)
+            property.Property.Name is "Length" or "this[]")
         {
-            if (property.Property.Name == "Length") return names.Length;
-            if (property.Arguments.Single().Value.ConstantValue is not { HasValue: true, Value: int index } || (uint)index >= (uint)names.Length)
-                throw new UnprovenOperand();
-            return names[index];
+            var collection = Declaration(property.Instance, matcher, bindings);
+            return collection switch
+            {
+                ImmutableArray<SqlName> names => ItemOrLength(names),
+                ImmutableArray<Cte> definitions => ItemOrLength(definitions),
+                ImmutableArray<IField> fields => ItemOrLength(fields),
+                ImmutableArray<SqlSchema> schemas => ItemOrLength(schemas),
+                ImmutableArray<SqlDomain> domains => ItemOrLength(domains),
+                ImmutableArray<SqlTableMetadata> tables => ItemOrLength(tables),
+                ImmutableArray<SqlConstraintMetadata> keys => ItemOrLength(keys),
+                ImmutableArray<ISqlSequenceDeclaration> sequences => ItemOrLength(sequences),
+                ImmutableArray<SqlConstraint> constraints => ItemOrLength(constraints),
+                ImmutableArray<SqlTypeDescriptor> types => ItemOrLength(types),
+                _ => null
+            };
         }
         if (method is null || matcher.Match(method).Binding is not { } binding) return null;
+        if (binding.ResultRuleId == "metadata.star")
+            return Star(operand, matcher, bindings, binding);
+        if (binding.ResultRuleId == "metadata.identifier-array" && call is not null)
+        {
+            var name = Name(call.Arguments.Single().Value, matcher, bindings) ?? throw new UnprovenOperand();
+            bindings.Add(binding);
+            return name.GetName();
+        }
+        if (binding.ResultRuleId == "metadata.identifier-equality" && call?.Instance is { } target)
+        {
+            var left = Name(target, matcher, bindings) ?? throw new UnprovenOperand();
+            var arg = call.Arguments.Single().Value;
+            var right = arg.ConstantValue is { HasValue: true, Value: null } ? null : Name(arg, matcher, bindings) ?? throw new UnprovenOperand();
+            bindings.Add(binding);
+            return left.Equals(right);
+        }
+        if (binding.ResultRuleId == "metadata.identifier-parts" && call is not null)
+        {
+            var name = Name(call.Arguments[0].Value, matcher, bindings) ?? throw new UnprovenOperand();
+            bindings.Add(binding);
+            return name.Parts();
+        }
+        if (binding.ResultRuleId == "metadata.table-shape" ||
+            binding.ResultRuleId == "ddl.declaration" && method.ContainingType.Name == nameof(Sql) && method.Name is nameof(Sql.PrimaryKey) or nameof(Sql.Unique))
+            return TableMetadata(operand, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.table-options")
+            return TableOptions(operand, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.closed-field" && call is not null)
+            return InspectField(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.logical-type" && call is not null)
+            return InspectLogicalType(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.dialect-type" && call is not null)
+            return InspectDialectType(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.column-declaration" && call is not null)
+            return ColumnDeclaration(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.query-projection" && call is not null)
+            return InspectProjection(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.record-shape")
+            return RecordShape(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.cte-definition" && property?.Instance is { } clause)
         {
             if (Declaration(clause, matcher, bindings) is not WithClause<DynamicRecord> prefix) throw new UnprovenOperand();
             bindings.Add(binding);
             return prefix.Definition;
         }
-        if (binding.ResultRuleId is "metadata.cte-declaration" or "metadata.cte-prefix" && call is not null)
+        if (binding.ResultRuleId is "metadata.cte-declaration" or "metadata.cte-prefix" or "metadata.cte-list" && call is not null)
             return CteDeclaration(call, binding, matcher, bindings);
         if (binding.ResultRuleId != "metadata.named-declaration") return null;
         var args = call?.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray() ?? [];
@@ -44,7 +113,13 @@ internal static partial class NameInspectionLiteral
                 nameof(Sql.Catalog) => Sql.Catalog(Identifier(args[0])),
                 nameof(Sql.Schema) => Sql.Schema(Identifier(args[0])),
                 nameof(Sql.CharacterSet) => Sql.CharacterSet(Identifier(args[0])),
-                nameof(Sql.Domain) => Sql.Domain(Identifier(args[0])),
+                nameof(Sql.Domain) when method.Arity == 0 => Sql.Domain(Identifier(args[0])),
+                nameof(Sql.Domain) when IsInt32() => Sql.Domain<int>(Identifier(args[0])),
+                nameof(Sql.Sequence) when method.Arity == 0 => Sql.Sequence(Identifier(args[0])),
+                nameof(Sql.Sequence) when IsInt32() => Sql.Sequence<int>(Identifier(args[0])),
+                nameof(Sql.Type) when args.Length == 1 => Sql.Type(Identifier(args[0])),
+                nameof(Sql.Type) => NamedType(Identifier(args[0]), ClosedDescriptor(args[1], matcher, bindings)),
+                nameof(Sql.Keyword) => Sql.Keyword(Text(args[0])),
                 nameof(Sql.Collation) => Sql.Collation(Identifier(args[0])),
                 _ => throw new UnprovenOperand()
             };
@@ -71,10 +146,34 @@ internal static partial class NameInspectionLiteral
                 (SqlNamedDeclaration obj, nameof(SqlNamedDeclaration.GetComment)) => obj.GetComment(),
                 (SqlNamedDeclaration obj, nameof(SqlNamedDeclaration.GetCommentPart) or "get_Comment") => obj.Comment,
                 (SqlComment comment, "get_Text") => comment.Text,
+                (Collation collation, "get_Name") => collation.Name,
                 (SqlCatalog catalog, nameof(SqlCatalog.WithSchemas)) => catalog.WithSchemas(
                     Elements(args[0], "Korda.Orm.SqlSchema").Select(Require<SqlSchema>).ToArray()),
                 (SqlCatalog catalog, nameof(SqlCatalog.GetSchema)) => method.Parameters[0].Type.SpecialType == SpecialType.System_String
                     ? catalog.GetSchema(Text(args[0])) : catalog.GetSchema(Identifier(args[0])),
+                (SqlCatalog catalog, nameof(SqlCatalog.GetSchemas)) => catalog.GetSchemas(),
+                (SqlCatalog catalog, nameof(SqlCatalog.SchemaStream)) => catalog.SchemaStream(),
+                (SqlDomain domain, "get_BaseType") => (object?)domain.BaseType ?? MissingMetadataMember.Value,
+                (SqlDomain<int> domain, "get_Type") => domain.Type,
+                (SqlDomain domain, nameof(SqlDomain.GetChecks)) => domain.GetChecks(),
+                (SqlNamedType named, "get_Name") => named.Name,
+                (SqlNamedType named, "get_DataType") => (object?)named.DataType ?? MissingMetadataMember.Value,
+                (SqlSchema schema, nameof(SqlSchema.GetTable)) => (object?)(method.Parameters[0].Type.SpecialType == SpecialType.System_String
+                    ? schema.GetTable(Text(args[0])) : schema.GetTable(Identifier(args[0]))) ?? MissingMetadataMember.Value,
+                (SqlSchema schema, nameof(SqlSchema.GetTables)) => schema.GetTables(),
+                (SqlSchema schema, nameof(SqlSchema.TableStream)) => schema.TableStream(),
+                (SqlSchema schema, nameof(SqlSchema.GetPrimaryKeys)) => args.Length == 0 ? schema.GetPrimaryKeys() :
+                    method.Parameters[0].Type.SpecialType == SpecialType.System_String ? schema.GetPrimaryKeys(Text(args[0])) : schema.GetPrimaryKeys(Identifier(args[0])),
+                (SqlSchema schema, nameof(SqlSchema.GetUniqueKeys)) => args.Length == 0 ? schema.GetUniqueKeys() :
+                    method.Parameters[0].Type.SpecialType == SpecialType.System_String ? schema.GetUniqueKeys(Text(args[0])) : schema.GetUniqueKeys(Identifier(args[0])),
+                (SqlSchema schema, nameof(SqlSchema.PrimaryKeyStream)) => schema.PrimaryKeyStream(),
+                (SqlSchema schema, nameof(SqlSchema.UniqueKeyStream)) => schema.UniqueKeyStream(),
+                (SqlSchema schema, nameof(SqlSchema.GetDomains)) => schema.GetDomains(),
+                (SqlSchema schema, nameof(SqlSchema.DomainStream)) => schema.DomainStream(),
+                (SqlSchema schema, nameof(SqlSchema.GetSequences)) => schema.GetSequences(),
+                (SqlSchema schema, nameof(SqlSchema.SequenceStream)) => schema.SequenceStream(),
+                (SqlSchema schema, nameof(SqlSchema.GetSequence)) => (object?)(method.Parameters[0].Type.SpecialType == SpecialType.System_String
+                    ? schema.GetSequence(Text(args[0])) : schema.GetSequence(Identifier(args[0]))) ?? MissingMetadataMember.Value,
                 (SqlSchema schema, nameof(SqlSchema.GetCatalog)) => schema.GetCatalog(),
                 (SqlSchema schema, nameof(SqlSchema.WithContents)) => schema.WithContents(
                     tables: CheckedItems<SqlTableMetadata>(0), domains: CheckedItems<SqlDomain>(1),
@@ -87,6 +186,25 @@ internal static partial class NameInspectionLiteral
         if (result is null) throw new UnprovenOperand();
         bindings.Add(binding);
         return result;
+
+        static SqlNamedType NamedType(SqlName name, SqlTypeDescriptor descriptor)
+        {
+            if (descriptor.ClrType == typeof(int)) return Sql.Type(name, SqlTypes.Define(descriptor, SqlTypes.Int32));
+            if (descriptor.ClrType == typeof(string)) return Sql.Type(name, SqlTypes.Define(descriptor, SqlTypes.Text));
+            if (descriptor.ClrType == typeof(decimal)) return Sql.Type(name, SqlTypes.Define(descriptor, SqlTypes.Decimal));
+            throw new UnprovenOperand();
+        }
+
+        bool IsInt32() => method.TypeArguments is [{ SpecialType: SpecialType.System_Int32 }] &&
+            (args.Length == 1 || args[1].SemanticModel is { } model && ScalarExpressionPlanner.KnownDescriptor(model, args[1], nameof(SqlTypes.Int32)));
+
+        object ItemOrLength<T>(ImmutableArray<T> items) where T : class
+        {
+            if (property!.Property.Name == "Length") return items.Length;
+            if (property.Arguments.Single().Value.ConstantValue is not { HasValue: true, Value: int index } || (uint)index >= (uint)items.Length)
+                throw new UnprovenOperand();
+            return items[index];
+        }
 
         SqlName Identifier(IOperation value) => value.Type?.SpecialType == SpecialType.System_String
             ? Sql.Name(Text(value)) : Name(value, matcher, bindings) ?? throw new UnprovenOperand();
