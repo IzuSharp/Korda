@@ -14,14 +14,19 @@ internal static class ClosedQueryCompiler
         ImmutableArray<ProfileCandidate> profiles, ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
         var accepted = ProfileLowering.Render(profiles, SessionProfileFacts.ExactProfile(terminal, model, token),
-            p => SqlRenderer.Render(query, p), rejected, token);
+            p =>
+            {
+                using var allocations = RelationId.AllocationScope.CountAllocations();
+                var template = SqlRenderer.Render(query, p);
+                return (template, allocations.Used);
+            }, rejected, token);
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
-        foreach (var (candidate, t) in accepted)
+        foreach (var (candidate, (t, relations)) in accepted)
         {
             if (!t.Parameters.IsEmpty || !t.ListParameters.IsEmpty)
                 throw new ProfileLoweringException("ORMPC004", "A closed query cannot contain unproved parameter captures.");
-            templates.Add(candidate.Name, new(t.Id, t.Sql, candidate.Profile, t.Parameters, t.ListParameters, t.Result) { AppliedRuleIds = t.AppliedRuleIds });
+            templates.Add(candidate.Name, new(t.Id, t.Sql, candidate.Profile, t.Parameters, t.ListParameters, t.Result) { AppliedRuleIds = t.AppliedRuleIds, RenderRelationCount = relations });
             layouts.Add(new(0, candidate.Name), new([], []));
         }
         var steps = ImmutableArray.CreateBuilder<EvaluationStep>();

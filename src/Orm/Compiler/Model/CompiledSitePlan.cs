@@ -11,6 +11,7 @@ internal sealed record RenderedPlan(TemplateId TemplateId, string Sql, SqlProfil
 {
     internal StatementSessionRequirement SessionRequirement { get; init; }
     internal bool RequiresZeroRowsets { get; init; }
+    internal int RenderRelationCount { get; init; }
     internal ImmutableArray<string> AppliedRuleIds { get; init; } = [];
     public ImmutableArray<ParameterOccurrence> Parameters { get; } = [.. Parameters];
     public ImmutableArray<ListParameterShape> ListParameters { get; } = [.. ListParameters];
