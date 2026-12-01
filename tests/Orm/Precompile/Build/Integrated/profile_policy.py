@@ -4,6 +4,12 @@ import json
 import re
 
 
+def template_sql(helper_source, template_id):
+    marker = re.escape('TemplateId("' + template_id + '"), ')
+    sql, = re.findall(marker + r'("(?:\\.|[^"\\])*")', helper_source)
+    return json.loads(sql)
+
+
 def verify(project, sqlite_asset, env, run):
     app = project.parent
     obj = app / "obj/Release/net11.0/linux-x64"
@@ -37,9 +43,7 @@ def verify(project, sqlite_asset, env, run):
             candidate, = site["candidates"]
             assert template["profileIdentity"] == candidate["profileIdentity"] and candidate["provenance"] == policy.name
             helper = helpers["Site_" + site["siteId"] + ".g.cs"]
-            marker = re.escape('TemplateId("' + template["templateId"] + '"), ')
-            sql, = re.findall(marker + r'("(?:\\.|[^"\\])*")', helper.read_text(encoding="utf-8-sig"))
-            sql_by_site[site["siteId"]] = json.loads(sql)
+            sql_by_site[site["siteId"]] = template_sql(helper.read_text(encoding="utf-8-sig"), template["templateId"])
         files = {}
         for path in (stamp, current, managed, native, manifest_file, *generated):
             with path.open("rb") as content:
