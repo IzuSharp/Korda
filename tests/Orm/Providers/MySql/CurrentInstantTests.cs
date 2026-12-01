@@ -19,7 +19,8 @@ internal static class CurrentInstantTests
             var alias = cte.As("t");
             var query = Sql.Select(alias.Column("observed", SqlTypes.TimestampTz)).From(alias).With(cte);
             var actual = await query.SingleAsync(session);
-            if (!actual.EqualsExact(expected))
+            var offsetClock = await Sql.Select(Sql.CurrentOffsetDateTime()).SingleAsync(session);
+            if (!actual.EqualsExact(expected) || !offsetClock.EqualsExact(expected))
                 throw new Exception($"Expected the zero-offset statement clock {expected:O}, received {actual:O}.");
 
             command.CommandText = SqlRenderer.Render(Sql.Select(clock), services.Profile).Sql;

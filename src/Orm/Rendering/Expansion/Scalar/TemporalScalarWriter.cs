@@ -61,12 +61,20 @@ internal static class TemporalScalarWriter
                 // canonical UTC TEXT that the provider writes for TimestampTz fields.
                 Text("(REPLACE(CURRENT_TIMESTAMP, ' ', 'T') || '.000000Z')");
                 return true;
-            case FunctionId.CurrentInstant when mysql:
-                var instant = writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require("scalar.currentInstant", "scalar.currentInstant");
-                if (instant is not { State: SqlCapabilityState.Emulated } || !instant.RequiredCodecIds.Contains("clock.utc-datetime"))
+            case FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime when mysql:
+                string instantId = node.Function switch
+                {
+                    FunctionId.OffsetDateTime => "scalar.offsetDateTime",
+                    FunctionId.CurrentOffsetDateTime => "scalar.currentOffsetDateTime",
+                    _ => "scalar.currentInstant"
+                };
+                var instant = writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(instantId, instantId);
+                if (writer.Profile.Settings.GetValueOrDefault("time_zone") != "+00:00" ||
+                    instant is not { State: SqlCapabilityState.Emulated } || !instant.RequiredCodecIds.Contains("clock.utc-datetime"))
                     throw ExpansionSelect.Unsupported(writer.Profile, "clock.utc-datetime");
-                // jOOQ's zero-argument clock uses the server's default whole-second precision.
-                Text("UTC_TIMESTAMP()");
+                if (node.Function == FunctionId.OffsetDateTime) Wrap("CAST(", " AS DATETIME(6))");
+                // jOOQ's zero-argument clocks use the server's default whole-second precision.
+                else Text("UTC_TIMESTAMP()");
                 return true;
             case FunctionId.CurrentInstant when postgres:
                 Text("CURRENT_TIMESTAMP");

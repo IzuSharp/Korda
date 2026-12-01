@@ -43339,17 +43339,19 @@
     {
       "OperationId": "scalar.currentOffsetDateTime",
       "AvailabilityId": "scalar.currentOffsetDateTime",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result",
         "temporal.utc-session"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "mysql.utc-instant.exact-provider-and-session-pending",
-      "RequiredCodecIds": [],
+      "LoweringRuleId": "scalar.currentOffsetDateTime.utc-datetime",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
       "Transport": "Any"
     },
     {
@@ -44102,17 +44104,19 @@
     {
       "OperationId": "scalar.offsetDateTime",
       "AvailabilityId": "scalar.offsetDateTime",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result",
         "temporal.utc-session"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "mysql.utc-instant.exact-provider-and-session-pending",
-      "RequiredCodecIds": [],
+      "LoweringRuleId": "scalar.offsetDateTime.utc-datetime",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
       "Transport": "Any"
     },
     {

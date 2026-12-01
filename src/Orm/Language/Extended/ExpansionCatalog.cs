@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "0705ec091c52b3764170edfcd54ac203eb28914035989584fde2669d6e2264a6";
+    internal const string Hash = "50a2f0b5965644ecffd6f004759bef332a0d7a8b9e2d4149c8deab37b77f24f2";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -18824,8 +18824,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.currentLocalTime", "scalar.currentLocalTime", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("scalar.currentOffsetDateTime", "scalar.currentOffsetDateTime", SqlCapabilityState.Unimplemented,
-            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "mysql.utc-instant.exact-provider-and-session-pending", [], CommandTransportRequirement.Any),
+        new("scalar.currentOffsetDateTime", "scalar.currentOffsetDateTime", SqlCapabilityState.Emulated,
+            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], "scalar.currentOffsetDateTime.utc-datetime", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("scalar.currentOffsetDateTime", "scalar.currentOffsetDateTime.original-offset", SqlCapabilityState.Unsupported,
             ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "mysql.temporal.original-offset-not-stored", [], CommandTransportRequirement.Any),
         new("scalar.currentOffsetTime", "scalar.currentOffsetTime", SqlCapabilityState.Unsupported,
@@ -18926,8 +18926,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.octetLength", "scalar.octetLength", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("scalar.offsetDateTime", "scalar.offsetDateTime", SqlCapabilityState.Unimplemented,
-            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "mysql.utc-instant.exact-provider-and-session-pending", [], CommandTransportRequirement.Any),
+        new("scalar.offsetDateTime", "scalar.offsetDateTime", SqlCapabilityState.Emulated,
+            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], "scalar.offsetDateTime.utc-datetime", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("scalar.offsetDateTime", "scalar.offsetDateTime.original-offset", SqlCapabilityState.Unsupported,
             ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "mysql.temporal.original-offset-not-stored", [], CommandTransportRequirement.Any),
         new("scalar.offsetTime", "scalar.offsetTime", SqlCapabilityState.Unsupported,
@@ -25627,8 +25627,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.currentLocalTime", "scalar.currentLocalTime", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("scalar.currentOffsetDateTime", "scalar.currentOffsetDateTime", SqlCapabilityState.Unimplemented,
-            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "mariadb.utc-instant.exact-provider-and-session-pending", [], CommandTransportRequirement.Any),
+        new("scalar.currentOffsetDateTime", "scalar.currentOffsetDateTime", SqlCapabilityState.Emulated,
+            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], "scalar.currentOffsetDateTime.utc-datetime", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("scalar.currentOffsetDateTime", "scalar.currentOffsetDateTime.original-offset", SqlCapabilityState.Unsupported,
             ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "mariadb.temporal.original-offset-not-stored", [], CommandTransportRequirement.Any),
         new("scalar.currentOffsetTime", "scalar.currentOffsetTime", SqlCapabilityState.Unsupported,
@@ -25729,8 +25729,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.octetLength", "scalar.octetLength", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("scalar.offsetDateTime", "scalar.offsetDateTime", SqlCapabilityState.Unimplemented,
-            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "mariadb.utc-instant.exact-provider-and-session-pending", [], CommandTransportRequirement.Any),
+        new("scalar.offsetDateTime", "scalar.offsetDateTime", SqlCapabilityState.Emulated,
+            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], "scalar.offsetDateTime.utc-datetime", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("scalar.offsetDateTime", "scalar.offsetDateTime.original-offset", SqlCapabilityState.Unsupported,
             ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "mariadb.temporal.original-offset-not-stored", [], CommandTransportRequirement.Any),
         new("scalar.offsetTime", "scalar.offsetTime", SqlCapabilityState.Unsupported,
