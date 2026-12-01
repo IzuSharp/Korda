@@ -74,7 +74,8 @@ internal static partial class ArrayQueryCases
             ("Sql.JsonObject(Sql.Literal(\"k\"), Sql.One())", "jsonobject", true, true),
             ("Sql.JsonArrayAgg(Sql.One())", "jsonarrayagg", false, true),
             ("Sql.JsonObjectAgg(Sql.Literal(\"k\"), Sql.One())", "jsonobjectagg", false, true),
-            ("Sql.JsonQuery(Sql.JsonArray(Sql.One()), Sql.Literal(\"$\"))", "jsonquery", true, false)
+            ("Sql.JsonQuery(Sql.JsonArray(Sql.One()), Sql.Literal(\"$\"))", "jsonquery", true, false),
+            ("Sql.JsonValue(Sql.JsonArray(Sql.One()), Sql.Literal(\"$[0]\"))", "jsonvalue", true, false)
         };
         var expected = new List<string[]>();
         var bodies = new List<string>();
@@ -105,6 +106,10 @@ internal static partial class ArrayQueryCases
 
     private static IEnumerable<ArrayCase> JsonQueryExamples() =>
     [
+        Case(() => Sql.Select(Sql.Literal(Sql.JsonValue(Sql.JsonArray(Sql.One()), Sql.Literal("$[0]"))
+            .WithJsonBaseType(Sql.GetDataType<JsonText?>()).GetJsonBaseType().Id.Value))),
+        Case(() => Sql.Select(Sql.Literal(Sql.JsonbValue(Sql.JsonbGetElement(Sql.JsonbArray(Sql.JsonbArray(Sql.One())), Sql.Zero()), Sql.Literal("$[0]"))
+            .WithJsonBaseType(Sql.GetDataType<JsonbText?>()).GetJsonBaseType().Id.Value))),
         Case(() => Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$")))),
         Case(() => Sql.Select(Sql.JsonQuery(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$")), Sql.Literal("$")))),
         Case(() => Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithoutWrapper())),
