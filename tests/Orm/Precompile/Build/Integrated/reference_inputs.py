@@ -4,6 +4,8 @@ import shutil
 import subprocess
 from xml.etree import ElementTree as XML
 
+import cohort_rejection
+
 
 def verify(root, env):
     def build(project, *options):
@@ -75,3 +77,4 @@ Console.WriteLine(value);
     after, switched_templates = compile_and_read(74)
     assert after != before and templates == switched_templates
     print("Csc and the host agree on two swapped external aliases and embedded interop types.")
+    cohort_rejection.verify(app, path, env)
