@@ -81,7 +81,7 @@ internal static class RetainedTableCases
             """;
         var source = "using System.Linq; using Korda.Orm; using Korda.Orm.Execution; class Metadata {" + string.Join("\n", methods) + controls + "}";
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
-        var tree = CSharpSyntaxTree.ParseText(text, path: "RetainedTable.cs");
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("RetainedTable.cs"));
         var compilation = basis.AddSyntaxTrees(tree).WithAssemblyName("RetainedTableMetadataOracle");
         if (compilation.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error) is { } error)
             throw new InvalidOperationException(error.ToString());
