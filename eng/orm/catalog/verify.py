@@ -41,6 +41,26 @@ def rendering_abi(row):
     return (actual == methods.get(row["DocumentationId"]) and row["GenericArity"] == 1 and
             row["RefKinds"] == ["none"] * len(row["ParameterTypes"]))
 
+def verify_source_boundaries(family):
+    # The pin exposes a QOM interface for Convert and a no-type implementation file.
+    # The similarly named Java conversion utility does not implement this SQL operator.
+    if family["FamilyId"] == "E05":
+        entries = {row["Id"]: row for row in family["SourceEntries"]}
+        for source_id, kind, file in (
+                ("qom.Convert", "qom", "QOM.java"),
+                ("no-type.impl.ConvertDateTime", "no-type-file", "ConvertDateTime.java")):
+            row = entries.get(source_id)
+            if (row is None or row["Disposition"] != "source-unavailable" or row["Kind"] != kind or
+                    row["File"] != "jOOQ/src/main/java/org/jooq/impl/" + file):
+                raise ValueError(f"Incorrect pinned source evidence for {source_id}")
+    elif family["FamilyId"] == "X05":
+        absent = {"boundary.match-recognize", "boundary.model", "boundary.unpivot"}
+        documented = {row["Id"]: row for row in family["SourceEntries"] if row["Kind"] == "documented-boundary"}
+        classified_absent = {key for key, row in documented.items() if row["Disposition"] == "absent-in-pin"}
+        if classified_absent != absent:
+            raise ValueError(f"Incorrect absent-in-pin sources: {sorted(classified_absent ^ absent)}")
+
+
 def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     dispositions = source_catalog.verify(root)
     source, source_hash = source_catalog.read(root / "catalog.json")
@@ -74,6 +94,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
         if path.parts[0] == "profiles":
             unfinished[path.stem] = sum(r["State"] == "Unimplemented" for r in data["Entries"])
             continue
+        verify_source_boundaries(data)
         for operation in data["Operations"]:
             if missing_report is not None:
                 operation_families[operation["OperationId"]].add(data["FamilyId"])

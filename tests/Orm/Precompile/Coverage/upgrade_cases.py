@@ -11,11 +11,40 @@ from changes import report
 from verify import BINDINGS, binding_key, inspect, source_catalog
 
 
+def verify_source_boundaries(root, head):
+    cases = [
+        ("X05", "boundary.match-recognize", "Disposition", "source-unavailable"),
+        ("X05", "boundary.pivot", "Disposition", "absent-in-pin"),
+        ("E05", "qom.Convert", "Disposition", "accepted"),
+        ("E05", "no-type.impl.ConvertDateTime", "File", "jOOQ/src/main/java/org/jooq/impl/Convert.java"),
+    ]
+    for family, source_id, field, replacement in cases:
+        path = Path("operations") / (family + ".json")
+        data, _ = source_catalog.read(root / path)
+        row = next(item for item in data["SourceEntries"] if item["Id"] == source_id)
+        row[field] = replacement
+        (head / path).write_bytes(source_catalog.canonical(data))
+        manifest, _ = source_catalog.read(root / "catalog.json")
+        file_entry = next(entry for entry in manifest["Files"] if entry["Path"] == path.as_posix())
+        file_entry["Sha256"] = source_catalog.read(head / path)[1]
+        (head / "catalog.json").write_bytes(source_catalog.canonical(manifest))
+        try:
+            inspect(head)
+        except ValueError as error:
+            if source_id not in str(error):
+                raise
+        else:
+            raise AssertionError(f"Accepted incorrect source evidence for {source_id}")
+        shutil.copyfile(root / path, head / path)
+        shutil.copyfile(root / "catalog.json", head / "catalog.json")
+
+
 def verify():
     with tempfile.TemporaryDirectory() as folder:
         head = Path(folder) / "head"
         root = source_catalog.ROOT
         shutil.copytree(root, head)
+        verify_source_boundaries(root, head)
         name = "operations/A02.json"
         path = head / name
         family, _ = source_catalog.read(path)
