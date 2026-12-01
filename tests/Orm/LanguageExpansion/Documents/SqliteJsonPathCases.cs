@@ -41,6 +41,11 @@ internal static class SqliteJsonPathCases
         Emit("index", Sql.JsonQuery(input, Sql.Literal("$.items[0].x", SqlTypes.Text)).WithConditionalWrapper(), doc);
         Emit("quoted", Sql.JsonValue(input,
             Sql.Literal("$.\"a.b\"[0].\"x\\\"y\".\"雪\".\"O'Reilly\".\"\"", SqlTypes.Text)).Returning(SqlTypes.NullableText), doc);
+        Emit("last", Sql.JsonQuery(input, Sql.Literal("$.items[last]", SqlTypes.Text)).Returning(type), doc);
+        Emit("before-last", Sql.JsonValue(input,
+            Sql.Literal("$.items[ last - 1 ][last-0].\"a.b\"", SqlTypes.Text)).Returning(SqlTypes.NullableText)
+            .ErrorOnError().DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)), doc);
+        Emit("padded-index", Sql.JsonValue(input, Sql.Literal("$.items[ 0 ][\t1 ]", SqlTypes.Text)).Returning(type), doc);
         Emit("quoted-star", Sql.JsonQuery(input, Sql.Literal("$.\"*\"", SqlTypes.Text)).WithoutWrapper(), doc);
         Emit("root", Sql.JsonValue(input, Sql.Literal("$", SqlTypes.Text)).Returning(type), doc);
 
@@ -52,7 +57,7 @@ internal static class SqliteJsonPathCases
         Emit("bound", Sql.JsonQuery(doc, path).WithUnconditionalWrapper(), doc);
         Emit("correlated", Sql.JsonValue(Tick("tick_doc", d), path).DefaultOnEmpty(Tick("tick_empty", j)));
 
-        foreach (var invalid in new[] { "$.items[*]", "$.*", "$[0,1]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]" })
+        foreach (var invalid in new[] { "$.items[*]", "$.*", "$[0,1]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483647]", "$[#-1]", "$[last to 3]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableText), "returning");
