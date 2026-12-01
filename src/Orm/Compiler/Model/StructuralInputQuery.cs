@@ -5,7 +5,7 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace Korda.Orm.Compiler.Model;
 
-internal enum StructuralInputType { ArrayType, ElementType, Int32, Text, Json, Jsonb, Xml, DeclaredType }
+internal enum StructuralInputType { ArrayType, ElementType, Int32, Text, Json, Jsonb, Xml, DeclaredType, FieldType }
 
 internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argument, SqlTypeDescriptor Descriptor, StructuralInputType TypeSource, int? ElementIndex = null)
 {
@@ -35,7 +35,7 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
 
     internal IArgumentOperation? Declaration => Method.ResultRuleId switch
     {
-        "array.captured" => Arguments.Single(a => a.Parameter!.Ordinal == 0),
+        "array.captured" or "comparison.captured" => Arguments.Single(a => a.Parameter!.Ordinal == 0),
         "document.captured-change" or "document.captured-constructor" => ValueDeclaration(Call, Method),
         _ => null
     };

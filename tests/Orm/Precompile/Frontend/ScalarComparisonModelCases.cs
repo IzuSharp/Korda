@@ -12,6 +12,7 @@ internal static partial class ArrayQueryCases
     internal static void VerifyScalarComparisons(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         ComparisonBoundaries(basis, profiles);
+        VerifyCases(basis, profiles, CapturedComparisonModels(), ["comparison.captured"], "CapturedComparisons", ", short RawLow, short RawUpper");
         VerifyCases(basis, profiles, ComparisonModels(), ["comparison.closed"], "ScalarComparisons");
     }
 
@@ -51,6 +52,27 @@ internal static partial class ArrayQueryCases
             catch (IndexOutOfRangeException e) when (e.Message == sites[3].Diagnostic!.Message) { }
         }
     }
+
+    private static short RawLow => 1;
+    private static short RawUpper => 5;
+
+    private static IEnumerable<ArrayCase> CapturedComparisonModels() =>
+    [
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).Between(RawLow).And(Sql.Literal((short)7))))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).BetweenSymmetric(RawLow).And(Sql.Literal((short)7))))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).BetweenSymmetric(RawLow, RawUpper)))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).NotBetween(RawLow).And(Sql.Literal((short)7))))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).NotBetweenSymmetric(RawLow).And(Sql.Literal((short)7))))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).NotBetweenSymmetric(RawLow, RawUpper)))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).Between(RawLow, RawUpper)))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).Between(RawLow, Sql.Literal((short)5))))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).Between(Sql.Literal((short)5), RawUpper)))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).Compare(ComparisonKind.Le, RawUpper)))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).CompareWith(SqlComparator.LessOrEqual, RawUpper)))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).NotBetween(RawLow, RawUpper)))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).NotBetween(RawLow, Sql.Literal((short)5))))),
+        Case(() => Sql.Select(Sql.Field(Sql.Literal((short)3).NotBetween(Sql.Literal((short)5), RawUpper)))),
+    ];
 
     private static IEnumerable<ArrayCase> ComparisonModels() =>
     [

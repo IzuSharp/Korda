@@ -230,6 +230,12 @@ internal static class CompiledRows
     internal static string ReadBinaryValueBaseType(OrmSession session) =>
         Sql.Select(Sql.Literal(Sql.JsonbValue(Sql.JsonbArray(Sql.One()), Sql.Literal("$[0]"))
             .WithJsonBaseType(Sql.GetDataType<JsonbText?>()).GetJsonBaseType().Id.Value)).First(session);
+    internal static int ScalarNamedBounds(Func<short> upper, Func<short> lower, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(FieldOperations.Between(upper: upper(), value: Sql.Literal((short)3), lower: lower())).FirstOrDefault(open());
+
+    internal static int ScalarRawOperator(Func<string?> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal("oak").CompareWith(SqlComparator.IsDistinctFrom, read()!)).FirstOrDefault(open());
+
     internal static int ScalarStagedRange(OrmSession session) =>
         Sql.Select(Sql.One()).Where(Sql.Literal((short)3).NotBetween(Sql.Literal((short)5)).And(Sql.Literal((short)8))).FirstOrDefault(session);
 

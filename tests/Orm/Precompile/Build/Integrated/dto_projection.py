@@ -67,6 +67,12 @@ def verify_published(app, env):
     value_types = [s for s in sites if "model.e13.jsonvalue.read-type" in s["bindingIds"]]
     assert len(value_types) == 2 and all("model.e13.jsonvalue.replace-type" in s["bindingIds"] for s in value_types)
     sites = [s for s in sites if s not in value_types]
+    rows_source = (app / "CompiledRows.cs").read_text().splitlines()
+    for call, operation in (("FieldOperations.Between(upper:", "atom.a05.between"), ('Sql.Literal("oak").CompareWith', "atom.a05.compare")):
+        matching = [site for site in sites if site["source"]["logicalPath"] == "CompiledRows.cs" and
+                    call in "\n".join(rows_source[site["source"]["startLine"] - 1:site["source"]["endLine"]])]
+        assert len(matching) == 1 and operation in matching[0]["bindingIds"] and len(matching[0]["templates"]) == 1, call
+        sites.remove(matching[0])
     scalar_comparisons = [
         {"atom.a05.and.upper"},
         {"atom.a01.field.condition", "atom.a05.between"},

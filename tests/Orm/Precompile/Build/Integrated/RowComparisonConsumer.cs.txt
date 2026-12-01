@@ -225,6 +225,29 @@ internal static class RowComparisonConsumer
             string jsonValueType = original ? OriginalRows.ReadJsonValueBaseType(session) : CompiledRows.ReadJsonValueBaseType(session);
             string jsonbValueType = original ? OriginalRows.ReadBinaryValueBaseType(session) : CompiledRows.ReadBinaryValueBaseType(session);
             if (jsonValueType != "json" || jsonbValueType != "pg.jsonb") throw new Exception("JSON_VALUE models lost their declared document types.");
+            var boundTrace = new List<string>();
+            short UpperBound() { boundTrace.Add("upper"); return 7; }
+            short LowerBound() { boundTrace.Add("lower"); return 1; }
+            OrmSession BoundSession() { boundTrace.Add("session"); return session; }
+            int namedBounds = original ? OriginalRows.ScalarNamedBounds(UpperBound, LowerBound, BoundSession) :
+                CompiledRows.ScalarNamedBounds(UpperBound, LowerBound, BoundSession);
+            if (namedBounds != 1 || !boundTrace.SequenceEqual(["upper", "lower", "session"]))
+                throw new Exception("Named comparison bounds changed evaluation order or capture count.");
+            boundTrace.Clear();
+            short ThrowingUpper() { boundTrace.Add("throw"); throw new ArithmeticException("upper"); }
+            try
+            {
+                _ = original ? OriginalRows.ScalarNamedBounds(ThrowingUpper, LowerBound, BoundSession) :
+                    CompiledRows.ScalarNamedBounds(ThrowingUpper, LowerBound, BoundSession);
+                throw new Exception("A throwing comparison bound was lost.");
+            }
+            catch (ArithmeticException error) when (error.Message == "upper" && boundTrace.SequenceEqual(["throw"])) { }
+            boundTrace.Clear();
+            string? ReadOperand() { boundTrace.Add("operand"); return "elm"; }
+            int rawCompare = original ? OriginalRows.ScalarRawOperator(ReadOperand, BoundSession) :
+                CompiledRows.ScalarRawOperator(ReadOperand, BoundSession);
+            if (rawCompare != 1 || !boundTrace.SequenceEqual(["operand", "session"]))
+                throw new Exception("A comparison operand was evaluated twice or after session access.");
             int stagedRange = original ? OriginalRows.ScalarStagedRange(session) : CompiledRows.ScalarStagedRange(session);
             bool? unknownRange = original ? OriginalRows.ScalarUnknownRange(session) : CompiledRows.ScalarUnknownRange(session);
             int quantified = original ? OriginalRows.ScalarQuantifiedComparison(session) : CompiledRows.ScalarQuantifiedComparison(session);
