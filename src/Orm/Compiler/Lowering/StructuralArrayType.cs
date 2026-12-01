@@ -9,6 +9,7 @@ internal abstract class StructuralArrayType
     internal abstract SqlTypeDescriptor Descriptor { get; }
     internal abstract SqlTypeDescriptor Element { get; }
     internal abstract IField Recover(SqlFieldOperand operand);
+    internal abstract IField Parameter(bool wholeArray, int ordinal);
     internal abstract object Apply(IInvocationOperation call, object?[] values);
 
     internal static StructuralArrayType Create(SqlTypeDescriptor type, IOperation at)
@@ -38,6 +39,9 @@ internal abstract class StructuralArrayType
         internal override SqlTypeDescriptor Descriptor => type.Type.Descriptor;
         internal override SqlTypeDescriptor Element => type.Element.Descriptor;
         internal override IField Recover(SqlFieldOperand operand) => operand.AsField(type.Type);
+        internal override IField Parameter(bool wholeArray, int ordinal) => wholeArray
+            ? StructuralSqlOperand.ArrayParameter(type.Type, ordinal)
+            : StructuralSqlOperand.ArrayParameter(type.Element, ordinal);
 
         internal override object Apply(IInvocationOperation call, object?[] values)
         {

@@ -49,6 +49,7 @@ internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSl
     internal Korda.Orm.Compiler.Analysis.FixedCteProjection? FixedCte { get; init; }
     internal SchemaReturning? SchemaReturning { get; init; }
     internal StructuralQuery? StructuralQuery { get; init; }
+    internal ArrayInputQuery? ArrayInputQuery { get; init; }
     internal StaticDdl? Ddl { get; init; }
     internal DeclaredCommandPlan? DeclaredCommand { get; init; }
     internal ClosedMutationCommand? ClosedMutationCommand { get; init; }

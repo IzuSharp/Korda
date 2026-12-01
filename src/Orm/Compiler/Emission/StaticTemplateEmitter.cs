@@ -42,7 +42,7 @@ internal static partial class StaticTemplateEmitter
     };
 
     private static string RuntimeType(SqlTypeDescriptor descriptor) =>
-        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : ScalarValueType.Of(descriptor).Keyword;
+        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : ArrayCaptureCarrier.Keyword(descriptor) ?? ScalarValueType.Of(descriptor).Keyword;
 
     internal static string FieldType(SqlTypeDescriptor descriptor) =>
         descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity && descriptor.Nullability == SqlNullability.Nullable
@@ -65,7 +65,7 @@ internal static partial class StaticTemplateEmitter
     }
 
     private static string Parameters(RenderedPlan template) => string.Join(", ", template.Parameters.Select(p => FormattableString.Invariant(
-            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, ScalarValueType.Of(p.Type).Keyword)}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
+            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, RuntimeType(p.Type))}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
 
     internal static string Command(RenderedPlan template, string profileField)
     {

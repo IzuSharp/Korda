@@ -258,6 +258,26 @@ internal static class CompiledRows
         Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayMap(Sql.ArrayType(SqlTypes.Int32),
             Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One(), Sql.Two()), Sql.ArrayType(SqlTypes.Int32), value => value),
             Sql.Two(), SqlTypes.NullableInt32)).First(session);
+
+    internal static int? RawArrayReplacement(Func<SqlArray<int>> readArray, Func<int> search, Func<int> replacement, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32),
+            Sql.ArrayReplace(replacement: replacement(), array: readArray(), type: Sql.ArrayType(SqlTypes.Int32), search: search()),
+            Sql.One(), SqlTypes.NullableInt32)).First(open());
+
+    internal static int? RawArrayIndex(Func<int> index, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One(), Sql.Two()),
+            index(), SqlTypes.NullableInt32)).First(open());
+
+    internal static string? RawTextArray(Func<SqlArray<string?>> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayToString(Sql.ArrayType(SqlTypes.NullableText), read(), Sql.Literal("|"))).First(open());
+
+    internal static int? RawMappedArray(Func<SqlArray<int>> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayMap(Sql.ArrayType(SqlTypes.Int32),
+            read(), Sql.ArrayType(SqlTypes.Int32), v => v), Sql.Two(), SqlTypes.NullableInt32)).First(open());
+
+    internal static int? RawSplitArray(Func<string> marker, Func<OrmSession> open) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.NullableText),
+            Sql.StringToArray(Sql.ArrayType(SqlTypes.NullableText), "red,green", ",", marker()))).First(open());
 #endif
 
     internal static int FrozenLimit(in CapturedParameter<int> count, Func<OrmSession> open) =>

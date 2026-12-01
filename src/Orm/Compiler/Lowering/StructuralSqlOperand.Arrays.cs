@@ -7,7 +7,7 @@ internal sealed partial class StructuralSqlOperand
 {
     private bool TryReadArray(IOperation input, out object? result)
     {
-        if (TryReadArrayLambda(input, out result)) return true;
+        if (TryReadArrayInputs(input, out result) || TryReadArrayLambda(input, out result)) return true;
         if (input is IPropertyReferenceOperation { Instance: { } owner, Property: var property } &&
             property.ContainingAssembly.Name == "Korda.Orm.Language" &&
             property.ContainingType.OriginalDefinition.ToDisplayString() == "Korda.Orm.SqlArrayType<TArray, T>" &&

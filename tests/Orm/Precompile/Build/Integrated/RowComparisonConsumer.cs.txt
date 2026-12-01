@@ -219,6 +219,41 @@ internal static class RowComparisonConsumer
             VerifyArrayResult<string?>(() => original ? OriginalRows.SqlArraySplit(session) : CompiledRows.SqlArraySplit(session), "green", "ArrayGet");
             VerifyArrayResult<int?>(() => original ? OriginalRows.SqlArrayFilteredCount(session) : CompiledRows.SqlArrayFilteredCount(session), 1, "array.sql-type");
             VerifyArrayResult<int?>(() => original ? OriginalRows.SqlArrayMappedElement(session) : CompiledRows.SqlArrayMappedElement(session), 2, "array.sql-type");
+            var arrayTrace = new List<string>();
+            int Replacement() { arrayTrace.Add("replace"); return 37; }
+            int Search() { arrayTrace.Add("search"); return 1; }
+            SqlArray<int> ReadArray() { arrayTrace.Add("array"); return SqlArray<int>.Create(SqlTypes.Int32, [1, 2]); }
+            OrmSession ArraySession() { arrayTrace.Add("session"); return session; }
+            int? ReplaceArray(Func<SqlArray<int>> input, Func<int> search) => original
+                ? OriginalRows.RawArrayReplacement(input, search, Replacement, ArraySession)
+                : CompiledRows.RawArrayReplacement(input, search, Replacement, ArraySession);
+            VerifyArrayResult<int?>(() => ReplaceArray(ReadArray, Search), 37, "ArrayGet");
+            if (!arrayTrace.SequenceEqual(["replace", "array", "search", "session"])) throw new Exception("Raw array argument order.");
+            arrayTrace.Clear();
+            try { ReplaceArray(() => { arrayTrace.Add("array"); return default; }, Search); throw new Exception("Uninitialized array accepted."); }
+            catch (KordaOrmException e) when (e.Code == "KORM-BIND-005" && e.Operation == "Capture") { }
+            if (!arrayTrace.SequenceEqual(["replace", "array", "search"])) throw new Exception("The array failed before all arguments or after the session.");
+            arrayTrace.Clear();
+            try
+            {
+                ReplaceArray(ReadArray, () => { arrayTrace.Add("search"); throw new FormatException("search"); });
+                throw new Exception("The array search getter did not throw.");
+            }
+            catch (FormatException e) when (e.Message == "search") { }
+            if (!arrayTrace.SequenceEqual(["replace", "array", "search"])) throw new Exception("Evaluation continued past the search getter.");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.RawArrayIndex(() => 2, ArraySession) : CompiledRows.RawArrayIndex(() => 2, ArraySession), 2, "ArrayGet");
+            SqlArray<string?> ReadText() => SqlArray<string?>.Create(SqlTypes.NullableText, ["red", null, "green"]);
+            VerifyArrayResult<string?>(() => original ? OriginalRows.RawTextArray(ReadText, ArraySession) : CompiledRows.RawTextArray(ReadText, ArraySession), "red|green", "ArrayToString");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.RawMappedArray(ReadArray, ArraySession) : CompiledRows.RawMappedArray(ReadArray, ArraySession), 2, "array.sql-type");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.RawSplitArray(() => "_", ArraySession) : CompiledRows.RawSplitArray(() => "_", ArraySession), 2, "Cardinality");
+            arrayTrace.Clear();
+            try
+            {
+                _ = original ? OriginalRows.RawSplitArray(() => null!, ArraySession) : CompiledRows.RawSplitArray(() => null!, ArraySession);
+                throw new Exception("A required split marker was accepted.");
+            }
+            catch (KordaOrmException e) when (e.Code == "KORM-BIND-004" && e.Operation == "Capture") { }
+            if (arrayTrace.Count != 0) throw new Exception("A failed split marker advanced to the session.");
             void VerifyArrayResult<T>(Func<T> read, T expected, string operation)
             {
                 try

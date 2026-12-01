@@ -47,15 +47,21 @@ internal static partial class ArrayQueryCases
         Case(() => Sql.Select(Sql.ArrayLength(SqlTypes.Int16.Array(), Sql.Array(SqlTypes.Int16.Array(), Sql.Literal((short)12))))),
     ];
 
+    private static IEnumerable<(int, int, string, SqlTypeDescriptor, ParameterValueConstraint, int)> Occurrences(ImmutableArray<ParameterOccurrence> occurrences)
+    {
+        var slots = occurrences.Select(p => p.Slot).Distinct().OrderBy(id => id.Value).ToArray();
+        return occurrences.Select(p => (p.Ordinal, p.ElementIndex, p.Name, p.Type, p.Constraint, Array.IndexOf(slots, p.Slot)));
+    }
+
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         Boundaries(basis, profiles);
         LambdaBoundaries(basis, profiles);
         var catalog = MethodBindingCatalog.Core;
-        var uncovered = catalog.Bindings.Where(b => b.ResultRuleId is "array.closed" or "array.closed-lambda").Select(b => b.DocumentationId).ToHashSet();
-        foreach (var cases in ModelCases().Concat(Functions()).Concat(LambdaCases()).Chunk(16))
+        var uncovered = catalog.Bindings.Where(b => b.ResultRuleId is "array.closed" or "array.closed-lambda" or "array.captured").Select(b => b.DocumentationId).ToHashSet();
+        foreach (var cases in ModelCases().Concat(Functions()).Concat(LambdaCases()).Concat(RawCases()).Chunk(16))
         {
-            var methods = cases.Select((fixture, i) => $"object? M{i}(OrmSession s) => {fixture.Source}.FirstOrDefault(s);");
+            var methods = cases.Select((fixture, i) => $"object? M{i}(OrmSession s, SqlArray<int> RuntimeArray, int RuntimeElement, string RuntimeText) => {fixture.Source}.FirstOrDefault(s);");
             var text = SourceText.From("#nullable enable\nusing System.Collections.Generic; using Korda.Orm; using Korda.Orm.Execution; class Test {" +
                 string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
             var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("Arrays.cs"));
@@ -83,7 +89,7 @@ internal static partial class ArrayQueryCases
                     if (!plan.Variants.Single().Templates.TryGetValue(profile.Name, out var actual) ||
                         actual.Sql != expected.Sql || actual.TemplateId != expected.Id || actual.Result is null ||
                         !actual.Result.Columns.SequenceEqual(expected.Shape.Columns) || !actual.Result.Members.SequenceEqual(expected.Shape.Members) ||
-                        !actual.Parameters.SequenceEqual(expected.Parameters)) throw new InvalidDataException($"{profile.Name}: {fixture.Source}");
+                        !Occurrences(actual.Parameters).SequenceEqual(Occurrences(expected.Parameters))) throw new InvalidDataException($"{profile.Name}: {fixture.Source}");
                 }
                 foreach (var call in site.Site.Root.Syntax.DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>())
                     if (model.GetSymbolInfo(call).Symbol is IMethodSymbol method)
