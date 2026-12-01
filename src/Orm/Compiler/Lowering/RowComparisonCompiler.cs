@@ -471,7 +471,10 @@ internal sealed partial class ScalarFieldCompiler
 
     private Field<T> RawRowField<T>(int slot, SqlTypeDescriptor? declared)
     {
-        var type = declared is null ? RowValueType<T>.Type() : SqlTypes.Define<T>(declared);
+        // A Roslyn descriptor carries the portable CLR identity without loading its assembly.
+        // This compiler path already proved the builtin T and needs a typed semantic field.
+        var type = declared is null ? RowValueType<T>.Type() :
+            SqlTypes.Define<T>(new(declared.Id, typeof(T), declared.Nullability, declared.Facets));
         return new(type, Captured(slot, type.Descriptor), ParameterValues.Empty);
     }
 
