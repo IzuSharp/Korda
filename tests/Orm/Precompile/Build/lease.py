@@ -30,8 +30,8 @@ def observe_lock(lock, submit):
             raise OSError(ctypes.get_errno(), str(lock))
         submit()
         events = os.read(handle, 4096)
-        masks = [mask for _, mask, _, size in struct.iter_unpack("iIII", events) if size == 0]
-        assert masks == [opened, closed], masks
+        records = list(struct.iter_unpack("iIII", events))
+        assert [(mask, size) for _, mask, _, size in records] == [(opened, 0), (closed, 0)], records
     finally:
         os.close(handle)
 
