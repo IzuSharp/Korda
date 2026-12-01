@@ -102,6 +102,14 @@ internal static class Program
                 Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1 != (compiled ? 0 : 1) ||
                 string.Join(',', Events) != "capture,changed,profile")
                 throw new Exception("An SDK consumer moved a local capture past the intervening statement.");
+            Events.Clear();
+            before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            string replaced = Sql.Select(Sql.Replace(replacement: Read("y", "replacement"),
+                search: Sql.Lower(Read("O", "search")), text: Read("ox", "text")))
+                .First(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services));
+            long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (replaced != "yx" || slots != (compiled ? 0 : 3) || string.Join(',', Events) != "replacement,search,text,profile")
+                throw new Exception("Raw text captures in the installed package changed parameter order or route.");
             var canceled = new CancellationToken(canceled: true);
             Events.Clear();
             try { _ = Filtered(connection, services, limit, 4, canceled); throw new Exception("Canceled call returned a task."); }
