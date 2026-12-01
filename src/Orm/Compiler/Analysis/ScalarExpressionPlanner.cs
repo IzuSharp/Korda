@@ -82,7 +82,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Composite(call, binding, field, binding.ParameterRoles.Length, false, parentGroup, SpecialType.System_String);
         if (ArithmeticRecipe.Kind(binding) is { } kind)
         {
-            var input = ArithmeticRecipe.Input(call.TargetMethod);
+            var input = ArithmeticRecipe.Input(call.TargetMethod)?.SpecialType ?? SpecialType.None;
             var result = input == SpecialType.System_Int32 ? SpecialType.System_Int64 : input;
             if (result is not (SpecialType.System_Int64 or SpecialType.System_Double or SpecialType.System_Decimal) ||
                 carrier.SpecialType != result)
