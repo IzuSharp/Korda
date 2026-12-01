@@ -46,7 +46,7 @@ internal static partial class NameInspectionLiteral
             }
             else
             {
-                if (Declaration(call.Instance, matcher, bindings) is not WithAsStep pending) throw new UnprovenOperand();
+                if (call.Instance is not { } receiver || Declaration(receiver, matcher, bindings) is not WithAsStep pending) throw new UnprovenOperand();
                 var body = Projection(args[0].Value);
                 result = call.TargetMethod.Name switch
                 {
