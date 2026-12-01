@@ -14140,6 +14140,32 @@
     },
     {
       "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.decimal-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.decimal-facets.bound-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
       "AvailabilityId": "maria.json-value.singular-path.int16",
       "State": "Emulated",
       "ValidatorIds": [
@@ -14471,6 +14497,32 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.decimal-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.decimal-facets.bound-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -14851,6 +14903,19 @@
     },
     {
       "OperationId": "document.error-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.decimal-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
       "AvailabilityId": "maria.json-value.singular-path.int16",
       "State": "Emulated",
       "ValidatorIds": [
@@ -15087,6 +15152,19 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.decimal-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -15951,6 +16029,19 @@
     },
     {
       "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.decimal-unknown-or-wide",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.maria.json-value.decimal-facets",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
       "AvailabilityId": "maria.json-value.multiple-or-unverified-path",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -15985,6 +16076,32 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.singular-path.decimal-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.singular-path.decimal-facets.bound-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -16638,6 +16755,19 @@
     },
     {
       "OperationId": "document.null-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.decimal-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
       "AvailabilityId": "maria.json-value.singular-path.int16",
       "State": "Emulated",
       "ValidatorIds": [
@@ -16874,6 +17004,19 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.decimal-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -17107,6 +17250,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "maria.json-value.decimal-unknown-or-wide",
+      "State": "Unsupported",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "document.maria.json-value.decimal-facets",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "maria.json-value.multiple-or-unverified-path",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -17141,6 +17297,19 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "maria.json-value.singular-path.decimal-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-decimal",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

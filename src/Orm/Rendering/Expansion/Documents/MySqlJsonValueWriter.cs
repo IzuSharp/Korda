@@ -12,7 +12,7 @@ internal static class MySqlJsonValueWriter
         // A JSON null or SQL NULL can return SQL NULL even with ERROR on both exceptional outcomes.
         var type = node.Returning;
         bool single = type == SqlTypes.NullableFloat32.Descriptor;
-        var narrow = JsonIntegerTarget.For(type);
+        var narrow = JsonNumberTarget.NarrowInteger(type);
         string result = narrow?.Store ?? (type == SqlTypes.NullableInt64.Descriptor ? "SIGNED" :
             type == SqlTypes.NullableUInt64.Descriptor ? "UNSIGNED" :
             single || type == SqlTypes.NullableFloat64.Descriptor ? "DOUBLE" :
@@ -73,7 +73,7 @@ internal static class MySqlJsonValueWriter
     }
 
     private static string IntegerDefault(DocumentOutcome outcome, string store) =>
-        JsonIntegerTarget.FixedValue(outcome, store) ??
+        JsonNumberTarget.FixedValue(outcome, store) ??
         throw Unsupported("document.mysql.json-value.default", "The integer outcome requires a fixed literal of its declared type.");
 
     private static string Outcome(DocumentOutcome outcome, string result, SqlTypeDescriptor type) => outcome.Policy switch

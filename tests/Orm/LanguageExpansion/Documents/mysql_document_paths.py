@@ -97,6 +97,25 @@ def verify(client, family, directory, env=None):
         assert actual.returncode == 0 and actual.stdout.rstrip("\n") == expected, (case, actual.stdout[:200], actual.stderr)
 
     if not mysql:
+        largest = "9" * 24 + ".9999"
+        for name, document, expected in [
+                ("28-4", None, "NULL"), ("28-4", {}, "7.1250"), ("28-4", {"n": None}, "NULL"),
+                ("28-4", {"n": "x"}, "11.8750"), ("28-4", {"n": largest}, largest),
+                ("28-4", {"n": largest + "49"}, largest), ("28-4", {"n": largest + "5"}, "11.8750"),
+                ("28-4", {"n": "-" + largest}, "-" + largest), ("28-4", {"n": "-" + largest + "5"}, "11.8750"),
+                ("28-4", {"n": "12345678901234567890123.1256"}, "12345678901234567890123.1256"),
+                ("28-4", {"n": "-0.00005"}, "-0.0001"), ("28-4", {"n": "0.00004999"}, "0.0000"),
+                ("28-4", {"n": "7" + "0" * 100 + "e-100"}, "7.0000"),
+                ("2-2", {"n": "0.994"}, "0.99"), ("2-2", {"n": "-0.995"}, "NULL"),
+                ("2-2", {"n": "0.005"}, "0.01"), ("2-2", {"n": "1.00"}, "NULL"),
+                ("3-0", {"n": "999.499"}, "999"), ("3-0", {"n": "999.5"}, "NULL")]:
+            result = execute("decimal-" + name, document)
+            assert result.returncode == 0 and result.stdout.strip() == expected, (name, document, result.stdout, result.stderr)
+        failed = execute("decimal-28-4-error", {"n": largest + "5"})
+        assert failed.returncode and "1242 (21000)" in failed.stderr, failed.stderr
+        for name, shape in (("28-4", "decimal(28,4)"), ("2-2", "decimal(2,2)"), ("3-0", "decimal(3,0)")):
+            result = execute("decimal-" + name, {"n": 0}, metadata=True)
+            assert result.returncode == 0 and result.stdout.strip().split("\t")[1:3] == [shape, "YES"], (shape, result.stdout, result.stderr)
         for target, coefficient, expected in [
                 ("int32", "7" + "0" * 100 + "e-100", "7"),
                 ("int32", "0." + "0" * 100 + "5e101", "5"),

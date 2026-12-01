@@ -109,6 +109,23 @@ internal static class MySqlDocumentPathCases
             }
             if (family == DatabaseFamily.MariaDb)
             {
+                var money = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 28, Scale: 4) });
+                var fractional = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 2, Scale: 2) });
+                var whole = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 3, Scale: 0) });
+                var exact = Sql.JsonValue(input, path).Returning(money);
+                Emit("decimal-28-4", exact.DefaultOnEmpty(Sql.Literal((decimal?)7.1250m, money)).DefaultOnError(Sql.Literal((decimal?)11.875m, money)));
+                Emit("decimal-28-4-error", exact.ErrorOnError());
+                Emit("decimal-2-2", Sql.JsonValue(input, path).Returning(fractional));
+                Emit("decimal-3-0", Sql.JsonValue(input, path).Returning(whole));
+                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDecimal), "document.maria.json-value.decimal-facets");
+                var wide = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 29, Scale: 4) });
+                Reject(Sql.JsonValue(input, path).Returning(wide), "document.maria.json-value.decimal-facets");
+                Reject(exact.DefaultOnError(Table.Define(Sql.Name("s")).Column("other", money)), "document.maria.json-value.decimal-default");
+                if (caps.Require("document.json-value", "maria.json-value.singular-path.decimal-facets").State != SqlCapabilityState.Emulated ||
+                    caps.Require("document.default-on-error", "maria.json-value.singular-path.decimal-facets.bound-default").State != SqlCapabilityState.Emulated ||
+                    caps.Require("document.returning", "maria.json-value.decimal-unknown-or-wide").ReasonId != "document.maria.json-value.decimal-facets")
+                    throw new Exception("Missing MariaDB faceted decimal JSON result or bound default.");
+
                 Integer(SqlTypes.NullableInt8, (sbyte)7, (sbyte)11);
                 Integer(SqlTypes.NullableUInt8, (byte)7, (byte)11);
                 Integer(SqlTypes.NullableInt16, (short)7, (short)11);
