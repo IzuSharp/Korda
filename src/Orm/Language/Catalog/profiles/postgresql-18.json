@@ -35352,6 +35352,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "pg-type.cidr",
+      "AvailabilityId": "pg_catalog.cidr",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.cidr.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "pg-type.citext",
       "AvailabilityId": "default",
       "State": "Unimplemented",
@@ -35362,6 +35377,21 @@
       "Phase": "None",
       "ReasonId": "postgresql.closed-provider-codec",
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "pg-type.citext",
+      "AvailabilityId": "public.citext",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.public.citext.v1"
+      ],
       "Transport": "Any"
     },
     {
@@ -35391,6 +35421,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "pg-type.domain",
+      "AvailabilityId": "registered.domain.base",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "domain.base"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "pg-type.enum",
       "AvailabilityId": "default",
       "State": "Unimplemented",
@@ -35401,6 +35446,21 @@
       "Phase": "None",
       "ReasonId": "postgresql.closed-provider-codec",
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "pg-type.enum",
+      "AvailabilityId": "registered.enum.labels",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "enum.labels"
+      ],
       "Transport": "Any"
     },
     {
@@ -35417,6 +35477,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "pg-type.hstore",
+      "AvailabilityId": "public.hstore",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.public.hstore.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "pg-type.inet",
       "AvailabilityId": "default",
       "State": "Unimplemented",
@@ -35427,6 +35502,21 @@
       "Phase": "None",
       "ReasonId": "postgresql.closed-provider-codec",
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "pg-type.inet",
+      "AvailabilityId": "pg_catalog.inet",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.inet.exact.v1"
+      ],
       "Transport": "Any"
     },
     {
@@ -35443,6 +35533,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "pg-type.ltree",
+      "AvailabilityId": "public.ltree",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.public.ltree.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "pg-type.range",
       "AvailabilityId": "default",
       "State": "Unimplemented",
@@ -35453,6 +35558,36 @@
       "Phase": "None",
       "ReasonId": "postgresql.closed-provider-codec",
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "pg-type.range",
+      "AvailabilityId": "pg_catalog.int4range",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "pg.int4range"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "pg-type.range",
+      "AvailabilityId": "pg_catalog.int8range",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "pg.int8range"
+      ],
       "Transport": "Any"
     },
     {
@@ -37181,14 +37316,14 @@
     {
       "OperationId": "r03.entry.begin",
       "AvailabilityId": "embedded-query-body",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.r03.shape",
         "ddl.r03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.block.embedded-query-writer",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

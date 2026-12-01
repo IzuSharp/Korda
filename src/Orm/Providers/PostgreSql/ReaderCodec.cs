@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Data;
 using System.Data.Common;
 using System.Numerics;
@@ -11,13 +12,15 @@ namespace Korda.Orm.PostgreSql;
 // The explicitly closed wire type is shared by ordinary and native batch commands.
 internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[] storageNames,
     Func<T, TStore> encode, Func<TStore, T> decode, SqlTypeId? element = null,
-    Func<DbDataReader,int,TStore>? read = null, Func<NpgsqlParameter>? createOutput = null)
+    Func<DbDataReader,int,TStore>? read = null, Func<NpgsqlParameter>? createOutput = null, string wireSchema = "pg_catalog",
+    bool nativeEnum = false)
     : IProviderReadCodec<T>, IProviderWriteCodec<T>, IProviderOutputCodec<T>
 {
     public void ValidateType(SqlTypeDescriptor type)
     {
         if (id == "interval-day-second" && type.Facets.Precision is < 0 or > 6)
             throw new KordaOrmException("KORM-DIALECT-001", "Bind", "PostgreSQL day-to-second intervals support precision 0 through 6.");
+        if (nativeEnum && type.Facets != new TypeFacets()) throw Diagnostics.Conflict();
         if (id is ("int8" or "uint8" or "uint16" or "uint32" or "decimal-integer") && type.Facets != new TypeFacets())
             throw Diagnostics.Conflict();
         if (type.Id.Value != id || type.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(T)) ||
@@ -36,6 +39,18 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     {
         if (type.Descriptor != occurrence.Type) throw Diagnostics.Conflict();
         ParameterCapture.ValidateValue(type.Descriptor, value);
+        if (nativeEnum && value is not null) _ = encode(value);
+        if (value is ImmutableDictionary<string,string?> entries)
+        {
+            foreach (var (key, entry) in entries)
+            {
+                ParameterCapture.ValidateValue(SqlTypes.Text.Descriptor, key);
+                ParameterCapture.ValidateValue(SqlTypes.NullableText.Descriptor, entry);
+                if (key.Contains('\0') || entry?.Contains('\0') == true) throw Diagnostics.Facet();
+            }
+        }
+        if (value is System.Net.IPNetwork network && network.BaseAddress.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6 &&
+            network.BaseAddress.ScopeId != 0) throw Diagnostics.Facet();
         if (value is BigInteger integer && BigInteger.Abs(integer) >= ScalarCodecs.NumericRange.ExclusiveLimit)
             throw new KordaOrmException("KORM-BIND-005", "Bind", "PostgreSQL NUMERIC supports at most 131072 integral digits.");
         if (value is SqlOffsetTime clock && (clock.NanosecondsOfDay % 1000 != 0 || clock.OffsetSeconds is <= -57_600 or >= 57_600))
@@ -60,7 +75,10 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
         if (target.Parameters is not NpgsqlParameterCollection) throw OrmSession.Incompatible();
         parameter.ParameterName = occurrence.Name;
         parameter.Direction = direction;
-        parameter.NpgsqlDbType = id == "text" && type.Descriptor.Facets.Length.HasValue ? NpgsqlDbType.Varchar : dbType;
+        if (wireSchema == "pg_catalog" && !nativeEnum)
+            parameter.NpgsqlDbType = id == "text" && type.Descriptor.Facets.Length.HasValue ? NpgsqlDbType.Varchar : dbType;
+        else
+            parameter.DataTypeName = wireSchema + "." + storageNames[0];
         parameter.Precision = (byte)(type.Descriptor.Facets.Precision ?? 0);
         parameter.Scale = (byte)(type.Descriptor.Facets.Scale ?? 0);
     }
@@ -95,7 +113,10 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     {
         if (reader is not NpgsqlDataReader pg) throw ProviderCodecCatalog.MissingRead();
         var wire = pg.GetPostgresType(ordinal);
-        if (wire.Namespace != "pg_catalog" || !storageNames.Contains(wire.InternalName, StringComparer.Ordinal))
+        if (wire.Namespace != wireSchema || !storageNames.Contains(wire.InternalName, StringComparer.Ordinal))
+            throw ProviderCodecCatalog.Mismatch(reader.GetName(ordinal), ordinal);
+        if (nativeEnum ? wire is not Npgsql.PostgresTypes.PostgresEnumType :
+            wireSchema != "pg_catalog" && wire is not Npgsql.PostgresTypes.PostgresBaseType)
             throw ProviderCodecCatalog.Mismatch(reader.GetName(ordinal), ordinal);
         if (id is ("int8" or "uint8" or "uint16" or "uint32" or "decimal-integer") &&
             (pg.GetDataTypeOID(ordinal) != wire.OID || pg.GetFieldType(ordinal) == typeof(string)))
@@ -123,7 +144,7 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
                 throw new OverflowException();
             return result;
         }
-        catch (Exception error) when (error is FormatException or OverflowException or ArgumentException or KordaOrmException)
+        catch (Exception error) when (error is FormatException or OverflowException or ArgumentException or KordaOrmException { Code: not "KORM-TYPE-008" })
         { throw Conversion(error); }
     }
     private static T Null(SqlTypeDescriptor type) => type.Nullability == SqlNullability.NonNull || default(T) is not null

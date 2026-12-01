@@ -54,7 +54,8 @@ internal sealed class RenderContext(SqlProfile profile, DialectCapabilitySet cap
         var occurrence = new ParameterOccurrence(slot, elementIndex, ordinal, name, type) { Constraint = constraint };
         ParameterConstraintValidator.ValidateMetadata(occurrence);
         parameters.Add(occurrence);
-        return name.Length == 0 ? "$" + (ordinal + 1).ToString(CultureInfo.InvariantCulture) : "@" + name;
+        var placeholder = name.Length == 0 ? "$" + (ordinal + 1).ToString(CultureInfo.InvariantCulture) : "@" + name;
+        return profile.Rules!.FormatParameter(placeholder, type, this);
     }
 
     public void WriteListParameters(ListParameterShape list)

@@ -24,10 +24,60 @@ internal static class ValuesSqlWriter
         var facets = type.Facets;
         if (facets.Domain is not null || facets.ElementType is not null || cell.ConversionId is not null)
             throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+        if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor)
+        {
+            var row = capabilities.Require("relation.values", "uuid");
+            if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.Contains("values.uuid.canonical"))
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+            WriteCast("CHAR(36) CHARACTER SET ascii");
+            return;
+        }
+        if (type == Sql.GetDataType<JsonText>().Descriptor || type == Sql.GetDataType<JsonText?>().Descriptor)
+        {
+            if (capabilities.Require("relation.values", "json").State != SqlCapabilityState.Emulated)
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+            if (writer.Profile.Family == DatabaseFamily.MySql) WriteCast("JSON");
+            else
+            {
+                // MariaDB 11.8 represents JSON as text. Its root path keeps the complete document and SQL NULL.
+                writer.Write("JSON_EXTRACT(");
+                writer.Visit(cell.Value, 0);
+                writer.Write(", '$')");
+            }
+            return;
+        }
+        if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor)
+        {
+            var row = capabilities.Require("relation.values", "float32");
+            if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.Contains("values.float32.exact"))
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+            // A FLOAT column loses significant digits on text transport. First round to
+            // binary32 on the server, then carry that exact value through a DOUBLE column.
+            writer.Write("CAST(CAST(");
+            if (cell.Value is ParameterNode or LiteralNode)
+            {
+                // MySqlConnector and structural literals print binary32's shortest decimal.
+                // 3.4028235E38 rounds back to Single.MaxValue in C#, but both servers
+                // reject that decimal before rounding. The CLR input is already binary32.
+                writer.Write("LEAST(GREATEST(");
+                writer.Visit(cell.Value, 0);
+                writer.Write(", -3.4028234663852886E38), 3.4028234663852886E38)");
+            }
+            else writer.Visit(cell.Value, 0);
+            writer.Write(" AS FLOAT) AS DOUBLE)");
+            return;
+        }
         var target = type.Id.Value switch
         {
+            "boolean" when type == SqlTypes.Boolean.Descriptor || type == SqlTypes.NullableBoolean.Descriptor => "SIGNED",
+            "int8" when type == SqlTypes.Int8.Descriptor || type == SqlTypes.NullableInt8.Descriptor => "SIGNED",
+            "uint8" when type == SqlTypes.UInt8.Descriptor || type == SqlTypes.NullableUInt8.Descriptor => "UNSIGNED",
+            "uint16" when type == SqlTypes.UInt16.Descriptor || type == SqlTypes.NullableUInt16.Descriptor => "UNSIGNED",
+            "uint32" when type == SqlTypes.UInt32.Descriptor || type == SqlTypes.NullableUInt32.Descriptor => "UNSIGNED",
+            "decimal-integer" when type == SqlTypes.DecimalInteger.Descriptor || type == SqlTypes.NullableDecimalInteger.Descriptor => "DECIMAL(65,0)",
             "int64" when type == SqlTypes.Int64.Descriptor || type == SqlTypes.NullableInt64.Descriptor => "SIGNED",
             "uint64" when type == SqlTypes.UInt64.Descriptor || type == SqlTypes.NullableUInt64.Descriptor => "UNSIGNED",
+            "float64" when type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor => "DOUBLE",
             "text" => "CHAR CHARACTER SET utf8mb4",
             "binary" => "BINARY",
             "date" => "DATE",
@@ -39,7 +89,13 @@ internal static class ValuesSqlWriter
                 FormattableString.Invariant($"DECIMAL({precision},{facets.Scale ?? 0})"),
             _ => throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire")
         };
-        if (target is ("SIGNED" or "UNSIGNED") && capabilities.Require("relation.values", "integral").State != SqlCapabilityState.Emulated)
+        var availability = type.Id.Value switch
+        {
+            "boolean" or "int8" or "uint8" or "uint16" or "uint32" or "decimal-integer" or "float64" => type.Id.Value,
+            "int64" or "uint64" => "integral",
+            _ => null
+        };
+        if (availability is not null && capabilities.Require("relation.values", availability).State != SqlCapabilityState.Emulated)
             throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
         WriteCast(target);
 

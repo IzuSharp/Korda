@@ -13,14 +13,15 @@ internal abstract record DmlNode(NodeKind Kind) : SqlNode(Kind);
 internal sealed record ParameterNode(SlotId Slot, SqlTypeDescriptor Type) : SqlNode(NodeKind.Parameter)
 {
     internal string? DeclaredName { get; init; }
+    internal string? ConversionId { get; init; }
     internal ParameterValueConstraint Constraint { get; init; }
 
     // The declared name is diagnostic metadata. Runtime and precompiled references
-    // compare by logical slot, SQL descriptor and binding constraint.
+    // compare by logical slot, SQL descriptor, binding constraint and result codec.
     public bool Equals(ParameterNode? other) =>
-        other is not null && Slot == other.Slot && Type == other.Type && Constraint == other.Constraint;
+        other is not null && Slot == other.Slot && Type == other.Type && Constraint == other.Constraint && ConversionId == other.ConversionId;
 
-    public override int GetHashCode() => HashCode.Combine(Slot, Type, Constraint);
+    public override int GetHashCode() => HashCode.Combine(Slot, Type, Constraint, ConversionId);
 }
 internal sealed record LiteralNode(TypedLiteral Value, SqlTypeDescriptor Type) : SqlNode(NodeKind.Literal)
 {

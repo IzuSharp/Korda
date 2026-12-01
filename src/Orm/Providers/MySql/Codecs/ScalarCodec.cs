@@ -43,6 +43,7 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
     {
         ParameterCapture.ValidateValue(type, value);
         TemporalCodecs.CheckRange(type, value);
+        if (value is float single && !float.IsFinite(single)) throw Diagnostics.Facet();
         if (value is BigInteger integer && BigInteger.Abs(integer) >= IntegerCodecs.ExclusiveLimit)
             throw new KordaOrmException("KORM-BIND-005", "Bind", "MySQL-family DECIMAL(65,0) supports at most 65 integral digits.");
         if (value is JsonText json) _ = json.ToString();
