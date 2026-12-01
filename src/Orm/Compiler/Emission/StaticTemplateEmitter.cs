@@ -23,7 +23,7 @@ internal static class StaticTemplateEmitter
 
     private static string Descriptor(SqlTypeDescriptor descriptor, string type)
     {
-        if (descriptor.ClrIdentity != ClrTypeIdentity.FromRuntime(type == "int" ? typeof(int) : typeof(long)))
+        if (ScalarValueType.Of(descriptor).Keyword != type)
             throw RewriteVerifier.Invalid("The scalar template requires a different CLR carrier.");
         var facets = descriptor.Facets;
         string element = facets.ElementType is { } elementType ? $"new {Orm}SqlTypeId({Literal(elementType.Value)})" : "null";
@@ -44,7 +44,7 @@ internal static class StaticTemplateEmitter
         string shape = $"new {Orm}ResultShape([new {Orm}ResultColumn(0, {Literal(column.Alias)}, {Descriptor(column.Type, resultType)}, {Literal(column.ConversionId)})], " +
             $"[new {Orm}ResultMember({Literal(member.Name)}, 0, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, resultType)})])";
         string parameters = string.Join(", ", template.Parameters.Select(p => FormattableString.Invariant(
-            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, "int")}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
+            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, ScalarValueType.Of(p.Type).Keyword)}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
         string rules = string.Join(", ", template.AppliedRuleIds.Select(Literal));
         return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(id)}), {Literal(template.Sql)}, " +
             $"{profileField}, [{parameters}], [], {shape}, \"0.4.0\", [{rules}])";

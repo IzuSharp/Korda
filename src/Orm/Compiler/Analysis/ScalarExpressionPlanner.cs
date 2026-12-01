@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
@@ -57,26 +58,30 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (field is null || call.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
             !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, field))
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
+        if (id == "atom.a02.value" && ScalarValueType.Find(carrier.SpecialType) is { } captureType)
+            return Leaf(call, binding, parentGroup, captureType);
+        if (carrier.SpecialType == SpecialType.System_String && TextFieldRecipes.Has(binding))
+            return Composite(call, binding, field, false, parentGroup, SpecialType.System_String, binding.ParameterRoles.Length);
         bool numeric = id is "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply";
         if (carrier.SpecialType != (numeric ? SpecialType.System_Int64 : SpecialType.System_Int32))
             return Reject(call, "ORMPC012", "This scalar carrier has no typed result recipe.");
         if (id is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && call.Arguments.IsEmpty)
             return new(binding, call, id == "atom.a02.zero" ? 0 : id == "atom.a02.one" ? 1 : 2, null, [], null);
-        if (id is "atom.a02.literal" or "atom.a02.value")
-            return Leaf(call, binding, parentGroup);
+        if (id == "atom.a02.literal")
+            return Leaf(call, binding, parentGroup, ScalarValueType.Of(SqlTypes.Int32.Descriptor));
         if (numeric || id is "scalar.bitAnd" or "scalar.bitOr" or "scalar.bitXor" or "scalar.bitNot")
             return Composite(call, binding, field, numeric, parentGroup);
         return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
     }
 
-    private ScalarExpressionPlan? Leaf(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    private ScalarExpressionPlan? Leaf(IInvocationOperation call, MethodBinding binding, int? parentGroup, ScalarValueType type)
     {
         var arguments = call.Arguments;
         var value = arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0);
-        if (arguments.Length is not (1 or 2) || value?.Parameter?.Type.SpecialType != SpecialType.System_Int32 ||
+        if (arguments.Length is not (1 or 2) || value?.Parameter?.Type.SpecialType != type.Carrier ||
             arguments.Any(a => a.Parameter?.RefKind != RefKind.None) ||
-            arguments.Length == 2 && !KnownInt32Descriptor(arguments.Single(a => a.Parameter!.Ordinal == 1).Value))
-            return Reject(call, "ORMPC012", "The closed Int32 descriptor and capture policy must be proved.");
+            arguments.Length == 2 && !KnownDescriptor(arguments.Single(a => a.Parameter!.Ordinal == 1).Value, type.Member))
+            return Reject(call, "ORMPC012", "The built-in scalar descriptor and capture policy must be proved.");
 
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
@@ -97,9 +102,9 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
     }
 
     private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol? field,
-        bool acceptsRawRight, int? parentGroup)
+        bool acceptsRawRight, int? parentGroup, SpecialType childCarrier = SpecialType.System_Int32, int? fieldArity = null)
     {
-        int arity = binding.OperationId is "scalar.bitNot" or "select.projection" or "atom.a04.not" ? 1 : 2;
+        int arity = fieldArity ?? (binding.OperationId is "scalar.bitNot" or "select.projection" or "atom.a04.not" ? 1 : 2);
         if (call.Arguments.Length != arity || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
             return Reject(call, "ORMPC012", "Unexpected scalar operation inputs.");
         int id = nextGroup++;
@@ -116,9 +121,9 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
-            if (field is not null && (parameter.Type is not INamedTypeSymbol { TypeArguments: [{ SpecialType: SpecialType.System_Int32 }] } childType ||
+            if (field is not null && (parameter.Type is not INamedTypeSymbol { TypeArguments: [var childValue] } childType || childValue.SpecialType != childCarrier ||
                 !SymbolEqualityComparer.Default.Equals(childType.OriginalDefinition, field)))
-                return Reject(argument.Value, "ORMPC012", "The operation requires closed Int32 field operands.");
+                return Reject(argument.Value, "ORMPC012", "The field operand must match the registered scalar type.");
             int start = Steps.Count;
             int group = nextGroup;
             var child = Build(argument.Value, id);
@@ -158,14 +163,17 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         var capture = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers("Capture").OfType<IMethodSymbol>().Single().Construct(value.ParameterType);
         Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
             [.. inputs.Select(i => i.EvaluationStepOrdinal)], value.ParameterType));
-        Captures.Add(new(ordinal, value.ParameterType, Int32Descriptor, value.Expression, operation, parameterOrdinal, capture, null, step));
+        var type = ScalarValueType.Find(value.ParameterType.SpecialType)!.Descriptor;
+        var identity = ClrIdentityBuilder.FromSymbol(value.ParameterType, model.Compilation);
+        var descriptor = SqlTypeDescriptor.FromMetadata(type.Id, identity, type.Nullability, type.Facets);
+        Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, parameterOrdinal, capture, null, step));
         groups.Add(new(group, operation, call.Syntax.Span, parentGroup, inputs.ToImmutable(), binding.EvaluationRecipeId,
-            [step], new(group, GroupName(group), [new(0, ordinal, value.ParameterType, Int32Descriptor)])));
+            [step], new(group, GroupName(group), [new(0, ordinal, value.ParameterType, descriptor)])));
         return ordinal;
     }
 
-    private bool KnownInt32Descriptor(IOperation input) =>
-        input is IPropertyReferenceOperation { Instance: null, Property.Name: "Int32" } property &&
+    private bool KnownDescriptor(IOperation input, string member) =>
+        input is IPropertyReferenceOperation { Instance: null } property && property.Property.Name == member &&
         property.Property.ContainingAssembly.Name == "Korda.Orm.Types" &&
         SymbolEqualityComparer.Default.Equals(property.Property.ContainingType,
             model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlTypes"));

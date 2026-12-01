@@ -26,6 +26,23 @@ internal static class ScalarBindingCases
             new("Sql.BitAnd(f, f)", "scalar.bitAnd", "Korda.Orm.Sql.BitAnd", child, child),
             new("Sql.BitOr(right: f, left: f)", "scalar.bitOr", "Korda.Orm.Sql.BitOr", child, child),
             new("Sql.BitXor(f, f)", "scalar.bitXor", "Korda.Orm.Sql.BitXor", child, child),
+            new("Sql.Value((long)i)", "atom.a02.value", "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured", value),
+            new("Sql.Value(true)", "atom.a02.value", "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured", value),
+            new("Sql.Value(i.ToString())", "atom.a02.value", "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured", value),
+            new("Sql.Value((double)i)", "atom.a02.value", "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured", value),
+            new("Sql.Value((decimal)i)", "atom.a02.value", "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured", value),
+            new("Sql.Concat(textField, textField)", "scalar.concat", "Korda.Orm.Sql.Concat", child, child),
+            new("Sql.Lower(textField)", "scalar.lower", "Korda.Orm.Sql.Lower", child),
+            new("Sql.Ltrim(textField)", "scalar.ltrim", "Korda.Orm.Sql.Ltrim", child),
+            new("Sql.Ltrim(textField, textField)", "scalar.ltrim", "Korda.Orm.Sql.Ltrim", child, child),
+            new("Sql.Replace(textField, textField)", "scalar.replace", "Korda.Orm.Sql.Replace", child, child),
+            new("Sql.Replace(textField, textField, textField)", "scalar.replace", "Korda.Orm.Sql.Replace", child, child, child),
+            new("Sql.Reverse(textField)", "scalar.reverse", "Korda.Orm.Sql.Reverse", child),
+            new("Sql.Rtrim(textField)", "scalar.rtrim", "Korda.Orm.Sql.Rtrim", child),
+            new("Sql.Rtrim(textField, textField)", "scalar.rtrim", "Korda.Orm.Sql.Rtrim", child, child),
+            new("Sql.Trim(textField)", "scalar.trim", "Korda.Orm.Sql.Trim", child),
+            new("Sql.Trim(textField, textField)", "scalar.trim", "Korda.Orm.Sql.Trim", child, child),
+            new("Sql.Upper(textField)", "scalar.upper", "Korda.Orm.Sql.Upper", child),
             new("Sql.BitNot(f)", "scalar.bitNot", "Korda.Orm.Sql.BitNot", child),
             new("Sql.BitAnd(i, f)", null, null),
             new("Sql.BitXor(f, i)", null, null),
@@ -43,7 +60,7 @@ internal static class ScalarBindingCases
             new("Sql.Value(p)", null, null),
             new("Sql.Value(SqlTypes.Int32)", null, null),
         ];
-        var methods = cases.Select((c, index) => $"object Case{index}(int i, Field<int> f, Param<int> p) => {c.Call};");
+        var methods = cases.Select((c, index) => $"object Case{index}(int i, Field<int> f, Param<int> p, Field<string> textField) => {c.Call};");
         var tree = CSharpSyntaxTree.ParseText("using Korda.Orm; class Scalars {\n" + string.Join("\n", methods) + "\n}");
         var input = compilation.AddSyntaxTrees(tree);
         var errors = input.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
