@@ -19,29 +19,36 @@ def verify(project, sqlite_asset, env, run):
     alternate = {**primary, "name": "alternate", "settings": dict(rules)}
     config = {"formatVersion": 1, "defaultProfiles": ["primary"], "profiles": [primary, alternate]}
 
-    def publish(expected):
+    def publish(expected, matching_limit):
         run("dotnet", "publish", project, "-c", "Release", "-m:1", "--no-restore", env=env)
-        run(native, expected, env=env)
+        run(native, expected, str(matching_limit), env=env)
         generation = store / "generations" / json.loads(current.read_bytes())["inputHash"]
         manifest_file = generation / "manifest.json"
         manifest = json.loads(manifest_file.read_bytes())
-        site, = (s for s in manifest["sites"] if s["classification"] == "Compiled")
-        template, = site["templates"]
-        candidate, = site["candidates"]
-        assert template["profileIdentity"] == candidate["profileIdentity"] and candidate["provenance"] == policy.name
+        sites = [site for site in manifest["sites"] if site["classification"] == "Compiled"]
+        assert sorted(binding for site in sites for binding in site["bindingIds"] if binding.startswith("execution.")) == [
+            "execution.first", "execution.single-async"]
         generated = [obj / f["ownedRelativePath"] for f in manifest["generatedFiles"]]
-        helper, = (obj / f["ownedRelativePath"] for f in manifest["generatedFiles"] if f["kind"] == "Plan")
-        marker = re.escape('TemplateId("' + template["templateId"] + '"), ')
-        sql, = re.findall(marker + r'("(?:\\.|[^"\\])*")', helper.read_text(encoding="utf-8-sig"))
+        helpers = {path.name: path for path in generated if path.name.startswith("Site_")}
+        assert set(helpers) == {"Site_" + site["siteId"] + ".g.cs" for site in sites}
+        sql_by_site = {}
+        for site in sites:
+            template, = site["templates"]
+            candidate, = site["candidates"]
+            assert template["profileIdentity"] == candidate["profileIdentity"] and candidate["provenance"] == policy.name
+            helper = helpers["Site_" + site["siteId"] + ".g.cs"]
+            marker = re.escape('TemplateId("' + template["templateId"] + '"), ')
+            sql, = re.findall(marker + r'("(?:\\.|[^"\\])*")', helper.read_text(encoding="utf-8-sig"))
+            sql_by_site[site["siteId"]] = json.loads(sql)
         files = {}
         for path in (stamp, current, managed, native, manifest_file, *generated):
             with path.open("rb") as content:
                 files[path] = (hashlib.file_digest(content, "sha256").digest(), path.stat().st_mtime_ns)
-        return json.loads(sql), files
+        return sql_by_site, files
 
-    def change(expected, previous=None):
+    def change(expected, matching_limit, previous=None):
         policy.write_text(json.dumps(config))
-        sql, state = publish(expected)
+        sql, state = publish(expected, matching_limit)
         if previous is not None:
             old_sql, old_state = previous
             assert old_sql == sql
@@ -49,11 +56,11 @@ def verify(project, sqlite_asset, env, run):
                 assert state[file][0] != old_state[file][0], file
         return sql, state
 
-    state = change("Auto")
+    state = change("Auto", 32766)
     primary["settings"]["max_parameters"] = "41"
-    state = change("ProfileFallback", state)
+    state = change("ProfileFallback", 41, state)
     config["defaultProfiles"] = ["alternate"]
-    state = change("Auto", state)
+    state = change("Auto", 32766, state)
     alternate["minimumVersion"] = "3.46"
-    state = change("ProfileFallback", state)
-    assert publish("ProfileFallback") == state, "Unchanged profile republished a generated, managed or native output."
+    state = change("ProfileFallback", 0, state)
+    assert publish("ProfileFallback", 0) == state, "Unchanged profile republished a generated, managed or native output."

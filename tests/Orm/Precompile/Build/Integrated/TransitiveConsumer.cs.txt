@@ -33,8 +33,10 @@ internal static class Program
         long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
         int value = Scalar(connection, services, seed);
         long after = Sql.Param("probe", SqlTypes.Int32).Id.Value;
-        if (value != seed || (after - before == 1) != (args.Single() == "Auto"))
+        if (value != seed || (after - before == 1) != (args[0] == "Auto"))
             throw new Exception("Wrong scalar value or compilation mode");
+        int matchingLimit = args.Length > 1 ? int.Parse(args[1], System.Globalization.CultureInfo.InvariantCulture)
+            : args[0] == "Auto" ? 32766 : 0;
         foreach (int limit in new[] { 32766, 41 })
         {
             var effects = new List<string>();
@@ -42,9 +44,9 @@ internal static class Program
             before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
             int awaited = AwaitLocal(connection, configured, seed, limit, default, effects).GetAwaiter().GetResult();
             after = Sql.Param("probe", SqlTypes.Int32).Id.Value;
-            if (awaited != seed || (after - before == 1) != (args[0] == "Auto" && limit == 32766) ||
+            if (awaited != seed || after - before - 1 != (limit == matchingLimit ? 0 : 1) ||
                 string.Join(",", effects) != "capture,changed,token,profile")
-                throw new Exception("Awaited local changed its row, route or source order.");
+                throw new Exception($"Awaited local returned {awaited}, allocated {after - before - 1} slots with limit {limit} / selected {matchingLimit}, effects {string.Join(',', effects)}.");
             effects.Clear();
             var canceled = new CancellationToken(canceled: true);
             var task = AwaitLocal(connection, configured, seed, limit, canceled, effects);
