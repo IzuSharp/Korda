@@ -168,6 +168,9 @@ internal static partial class Program
         {
             switch (node)
             {
+                case MergeNode merge:
+                    MergeRenderer.Write(merge, this);
+                    break;
                 case SqlFragmentNode fragment:
                     SqlFragmentWriter.Write(fragment, this);
                     break;
