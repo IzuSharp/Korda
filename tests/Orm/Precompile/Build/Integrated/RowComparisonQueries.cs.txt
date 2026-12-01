@@ -70,7 +70,7 @@ internal static class CompiledRows
     internal static int VariableSubquery(Func<string, int> number, Func<string, string> text, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(
             right: Sql.SelectDynamic(Sql.Value(number("right id")).As("id"), Sql.Value(text("right text"), SqlTypes.Text).As("name")),
-            comparison: ComparisonKind.Eq,
+            op: ComparisonKind.Eq,
             left: Sql.Row(new IField[] { Sql.Value(number("left id")), Sql.Value(text("left text"), SqlTypes.Text) })))
             .FirstOrDefault(session());
 
