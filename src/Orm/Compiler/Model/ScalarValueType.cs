@@ -15,6 +15,10 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         new(SpecialType.System_Decimal, "decimal", nameof(SqlTypes.Decimal), SqlTypes.Decimal.Descriptor)
     ];
 
+    internal static bool UsesInferredText(MethodBinding binding, IMethodSymbol method) =>
+        binding.OperationId is "atom.a02.value" or "atom.a02.literal" &&
+        method is { Parameters.Length: 1, TypeArguments: [{ SpecialType: SpecialType.System_String }] };
+
     internal static ScalarValueType? Find(SpecialType type) => Array.Find(Types, entry => entry.Carrier == type);
     internal static ScalarValueType Of(SqlTypeDescriptor descriptor) =>
         Array.Find(Types, entry => entry.Descriptor.ClrIdentity == descriptor.ClrIdentity) ??
