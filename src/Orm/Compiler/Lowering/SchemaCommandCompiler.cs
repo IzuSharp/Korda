@@ -27,7 +27,9 @@ internal static class SchemaCommandCompiler
         if (operand is not IInvocationOperation clause) return null;
         var (outer, error) = matcher.Match(clause.TargetMethod);
         if (error is not null) { reason = error; return null; }
-        bool insert = outer!.OperationId == "insert.defaults";
+        if (outer!.OperationId == "update.confirm-all-rows")
+            return SchemaUpdateCompiler.Prove(clause, outer, matcher, schemas, out reason);
+        bool insert = outer.OperationId == "insert.defaults";
         if (!insert && outer.OperationId != "delete.where") return null;
         if (clause.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation target ||
             target.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is not IPropertyReferenceOperation table ||
@@ -79,18 +81,11 @@ internal static class SchemaCommandCompiler
         foreach (var argument in terminal.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue))
         {
             if (argument.Parameter!.Ordinal != 0) { planner.TerminalArgument(argument); continue; }
-            foreach (var part in command.Clause.Arguments)
-            {
-                if (part.Parameter!.Ordinal == 0)
-                {
-                    var evaluations = planner.Steps;
-                    evaluations.Add(new(evaluations.Count, EvaluationStepKind.SchemaBarrier, command.Table.Syntax.Span, [], command.Table.Type));
-                }
-                else if (command.Comparison is { } comparison) planner.CaptureColumnComparison(comparison);
-            }
+            Evaluate(command, planner);
         }
         Mutation? mutation = command.PredicateRecipe switch
         {
+            null when command.Assignment is { } assignment => new UpdateBuilder(SchemaUpdateCompiler.Apply(table.Node, assignment), ParameterValues.Empty),
             null => Sql.InsertInto(table).DefaultValues(),
             "Korda.Orm.Sql.True" => Sql.DeleteFrom(table).Where(Sql.True()),
             "Korda.Orm.Sql.False" => Sql.DeleteFrom(table).Where(Sql.False()),
@@ -109,16 +104,7 @@ internal static class SchemaCommandCompiler
         {
             templates.Add(profile.Name, new(t.Id, t.Sql, t.Profile, t.Parameters, t.ListParameters, null)
                 { AppliedRuleIds = t.AppliedRuleIds, SessionRequirement = t.SessionRequirement, RequiresZeroRowsets = t.RequiresZeroRowsets });
-            var occurrences = ImmutableArray.CreateBuilder<OccurrenceTokenBinding>();
-            if (captures.IsEmpty != t.Parameters.IsEmpty)
-                throw new InvalidOperationException("The mutation layout does not represent its proved values.");
-            foreach (var occurrence in t.Parameters)
-            {
-                if (captures is not [var capture] || occurrence.Slot.Value != 1 || occurrence.Type != capture.Descriptor || occurrence.ElementIndex != -1)
-                    throw new InvalidOperationException("The rendered comparison has no corresponding frozen column operand.");
-                occurrences.Add(new(occurrence.Ordinal, 0, -1, TokenSourceKind.CaptureSlot, 0, capture.ResultOrdinal));
-            }
-            layouts.Add(new(0, profile.Name), new([], occurrences.ToImmutable()));
+            layouts.Add(new(0, profile.Name), CaptureLayout(captures, t.Parameters));
         }
         var steps = planner.Steps;
         int bind = steps.Count;
@@ -145,5 +131,33 @@ internal static class SchemaCommandCompiler
             };
             return Sql.DeleteFrom(table).Where(predicate);
         }
+    }
+
+    internal static void Evaluate(SchemaCommand command, ScalarExpressionPlanner planner)
+    {
+        if (command.Assignment is { } assignment)
+        {
+            planner.CaptureAssignment(assignment, command.Table);
+            return;
+        }
+        foreach (var part in command.Clause.Arguments)
+        {
+            if (part.Parameter!.Ordinal == 0) planner.SchemaBarrier(command.Table);
+            else if (command.Comparison is { } comparison) planner.CaptureColumnComparison(comparison);
+        }
+    }
+
+    internal static BoundaryLayout CaptureLayout(ImmutableArray<CaptureSlot> captures, ImmutableArray<ParameterOccurrence> parameters)
+    {
+        if (captures.IsEmpty != parameters.IsEmpty)
+            throw new InvalidOperationException("The mutation layout does not represent its proved values.");
+        var occurrences = ImmutableArray.CreateBuilder<OccurrenceTokenBinding>();
+        foreach (var occurrence in parameters)
+        {
+            if (captures is not [var capture] || occurrence.Slot.Value != 1 || occurrence.Type != capture.Descriptor || occurrence.ElementIndex != -1)
+                throw new InvalidOperationException("The rendered mutation has no corresponding frozen operand.");
+            occurrences.Add(new(occurrence.Ordinal, 0, -1, TokenSourceKind.CaptureSlot, 0, capture.ResultOrdinal));
+        }
+        return new([], occurrences.ToImmutable());
     }
 }

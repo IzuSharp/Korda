@@ -23,6 +23,7 @@
     <EmbeddedResource Include="Catalog/method-bindings.json" LogicalName="Korda.Orm.Compiler.MethodBindings" />
     <EmbeddedResource Include="../Language/Catalog/catalog.json" LogicalName="Korda.Orm.Compiler.SourceCatalog" />
     <InternalsVisibleTo Include="Korda.Orm.Precompile.Coverage.Tests" />
+    <Compile Include="../Generation/Analysis/TerminalMappingAnalyzer.cs;../Generation/Discovery/ResultUsageDiscovery.cs;../Generation/Analysis/RowPlanBuilder.cs" Link="Generation/%(Filename)%(Extension)" />
     <Compile Include="../Generation/Analysis/SchemaMappingContextBuilder.cs;../Generation/Compatibility/PortableTypeIdentity.cs;../Generation/Diagnostics/OrmGeneratorDiagnostics.cs" Link="Generation/%(Filename)%(Extension)" />
     <InternalsVisibleTo Include="Korda.Orm.Precompile.Build.Schema.Tests" />
     <InternalsVisibleTo Include="Korda.Orm.Compiler.Model.Tests" />

@@ -3,7 +3,7 @@ using System.Globalization;
 namespace Korda.Orm;
 
 // The pinned JSONValue/JSONQuery SQLite visitors extract a JSON1 path but omit explicit
-// outcome options. This lowering admits only a single fixed target and the nullable JSON carrier.
+// outcome options. Keep the JSON lexeme until the requested return type is known.
 internal static class SqliteJsonPathWriter
 {
     internal static void Write(JsonConstructionNode node, ISqlWriter writer)
@@ -11,8 +11,10 @@ internal static class SqliteJsonPathWriter
         if (writer.Profile.MinimumVersion < new Version(3, 45) || writer.Profile.MaximumExclusive > new Version(4, 0, 0, 0)
             || !writer.Profile.Settings.TryGetValue("json", out var json) || json != "required")
             throw Reject("profile", "This lowering requires the SQLite 3.45 JSON1 profile.");
-        if (node.ResultType != Sql.NullableJsonType.Descriptor)
-            throw Reject("returning", "The verified result is nullable JsonText.");
+        bool query = node.Operation == FunctionId.JsonQuery;
+        bool text = !query && node.ResultType == SqlTypes.NullableText.Descriptor;
+        if (!text && node.ResultType != Sql.NullableJsonType.Descriptor)
+            throw Reject("returning", "JSON_QUERY requires nullable JsonText. JSON_VALUE accepts nullable JsonText or text.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
             || pathNode.Type != SqlTypes.Text.Descriptor || !SingleTarget(path.Value))
             throw Reject("path", "A fixed root, simple member or nonnegative array index is required.");
@@ -29,20 +31,23 @@ internal static class SqliteJsonPathWriter
             throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
         if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
             throw Reject("default", "This fallback requires an unverified SQL evaluation phase.");
-        bool query = node.Operation == FunctionId.JsonQuery;
         if (!query && node.Wrapper != JsonWrapper.Default)
             throw Reject("wrapper", "A JSON_VALUE result cannot have an array wrapper.");
 
-        // Valid JSON text is never the empty string or '!'. Reserve them for a SQL NULL
-        // input/result and an error. A SQL NULL match denotes a missing path. Apply the
-        // lazy outcomes outside both derived tables so correlated fallbacks retain their
-        // original scope. Protect SQL NULL from a selected empty fallback against ON ERROR.
-        writer.Write("nullif(coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN '' " +
-            "WHEN typeof(d) <> 'text' OR instr(d, char(0)) <> 0 OR NOT json_valid(d) THEN '!' ELSE (SELECT ");
+        // Both result carriers use SQLite TEXT. Integer 0 marks a present SQL/JSON null
+        // and integer 1 an error. A SQL NULL match denotes a missing path. These markers
+        // cannot collide with text such as '0', '1' or ''. Apply fallbacks outside the
+        // derived tables to retain their outer scope and evaluate only the selected branch.
+        writer.Write("nullif(coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN 0 " +
+            "WHEN typeof(d) <> 'text' OR instr(d, char(0)) <> 0 OR NOT json_valid(d) THEN 1 ELSE (SELECT ");
         if (query)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
         else
-            writer.Write("CASE json_type(j) WHEN 'null' THEN '' WHEN 'array' THEN '!' WHEN 'object' THEN '!' ELSE j END");
+        {
+            writer.Write("CASE json_type(j) WHEN 'null' THEN 0 WHEN 'array' THEN 1 WHEN 'object' THEN 1 ");
+            if (text) writer.Write("WHEN 'text' THEN j ->> '$' ");
+            writer.Write("ELSE j END");
+        }
         // OFFSET prevents flattening: the document and extracted item each evaluate once.
         // The derived-table aliases aren't in scope inside their input SELECTs.
         writer.Write(" FROM (SELECT d -> ");
@@ -51,9 +56,9 @@ internal static class SqliteJsonPathWriter
         writer.Visit(document, 0);
         writer.Write(" AS d LIMIT 1 OFFSET 0)), coalesce(");
         Outcome(node.OnEmpty, "empty");
-        writer.Write(", '')), '!'), ");
+        writer.Write(", 0)), 1), ");
         Outcome(node.OnError, "error");
-        writer.Write("), '')");
+        writer.Write("), 0)");
 
         void Outcome(DocumentOutcome outcome, string role)
         {

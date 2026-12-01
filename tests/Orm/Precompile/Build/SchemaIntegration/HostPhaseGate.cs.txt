@@ -1,0 +1,51 @@
+namespace Korda.Orm.Compiler;
+
+// Only compiled into the fixture's private host. All cancellation decisions remain with the real host.
+internal static class HostPhaseGate
+{
+    private static readonly string? DirectoryPath = Environment.GetEnvironmentVariable("KORDA_TEST_HOST_GATE");
+
+    internal static SqlProfile Observe(SqlProfile profile, CancellationToken token)
+        => DirectoryPath is not null && Path.GetFileName(DirectoryPath) == "render"
+            ? profile with { Rules = new ObservedRules(profile.Rules!, token) } : profile;
+
+    private sealed class ObservedRules(IDialectRules rules, CancellationToken token) : IDialectRules
+    {
+        public DialectCapabilitySet DescribeCapabilities(SqlProfile profile) => rules.DescribeCapabilities(profile);
+        public SqlNode Lower(SqlNode root, SqlProfile profile) => rules.Lower(root, profile);
+        public SqlNode Lower(SqlNode root, SqlProfile profile, Action<string> appliedRule)
+            => rules.Lower(root, profile, appliedRule);
+
+        public void Write(SqlNode node, ISqlWriter writer, int parentPrecedence)
+        {
+            Pause(token, "render");
+            rules.Write(node, writer, parentPrecedence);
+        }
+    }
+
+    internal static void Write(string path, byte[] bytes, CancellationToken token)
+    {
+        if (DirectoryPath is null || Path.GetFileName(DirectoryPath) != "write" || bytes.Length < 2)
+        {
+            File.WriteAllBytes(path, bytes);
+            return;
+        }
+        using var output = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.Read);
+        int split = bytes.Length / 2;
+        output.Write(bytes.AsSpan(0, split));
+        output.Flush();
+        Pause(token, Path.GetFileName(path) + "\n" + bytes.Length);
+        output.Write(bytes.AsSpan(split));
+    }
+
+    private static void Pause(CancellationToken token, string observation)
+    {
+        string marker = Path.Combine(DirectoryPath!, "ready");
+        if (File.Exists(marker)) return;
+        File.WriteAllText(marker + ".tmp", observation);
+        File.Move(marker + ".tmp", marker);
+        if (!token.WaitHandle.WaitOne(TimeSpan.FromSeconds(30)))
+            throw new TimeoutException("The host did not receive cancellation inside the observed phase.");
+        File.WriteAllText(Path.Combine(DirectoryPath!, "ack"), "cancelled");
+    }
+}

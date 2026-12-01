@@ -26,6 +26,21 @@ internal static partial class Program
     private static async Task LifecycleAsync(SqliteConnection connection, TestServices services)
     {
         await using var session = OrmSession.Borrow(connection, services.Profile, services);
+        var profile = services.Profile;
+        var metadataOnly = new SqlProfile(profile.Family, profile.MinimumVersion, profile.MaximumExclusive,
+            profile.Placeholders, profile.Settings);
+        var otherRules = RenderProfiles.Sqlite();
+        Require(profile.Equals(otherRules) && OrmSession.MatchesCompiledProfile(session, profile with { }) &&
+            !OrmSession.MatchesCompiledProfile(session, otherRules) &&
+            !OrmSession.MatchesCompiledProfile(session, profile with { Settings = profile.Settings.SetItem("test", "other") }) &&
+            !OrmSession.MatchesCompiledProfile(session, metadataOnly) && !OrmSession.MatchesCompiledProfile(null, profile),
+            "Compiled profile dispatch must match both the immutable metadata and the provider rules.");
+        await using (var metadataSession = OrmSession.Borrow(connection, metadataOnly, services))
+        {
+            Require(!OrmSession.MatchesCompiledProfile(metadataSession, metadataOnly) &&
+                !OrmSession.MatchesCompiledProfile(metadataSession, profile), "A metadata-only session cannot select a compiled candidate.");
+        }
+
         await OverlappingStreamAsync(session);
         var literal = Sql.Select(Sql.Literal(13L, SqlTypes.Int64).As("Value1"));
         Require(literal.First(session) == 13L && await literal.SingleAsync(session) == 13L,
