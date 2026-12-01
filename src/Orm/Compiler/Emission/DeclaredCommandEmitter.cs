@@ -41,8 +41,8 @@ internal static class DeclaredCommandEmitter
             wrappers.Add($"internal static {group.Type} {helper}({group.Type} field) => field;");
             replayArgs.Add(orm + "SqlTemplatePart.From(" + group.Replay + ")");
         }
-        var parameters = slots.Select(s => orm + "CapturedParameter<" + ScalarValueType.Of(site.Captures[s.Ordinal].Descriptor).Keyword + "> c" + s.Ordinal);
-        var members = slots.Select(s => $"internal readonly {orm}CapturedParameter<{ScalarValueType.Of(site.Captures[s.Ordinal].Descriptor).Keyword}> C{s.Ordinal} = c{s.Ordinal};");
+        var parameters = slots.Select(s => orm + "CapturedParameter<" + ScalarValueType.CaptureKeyword(site.Captures[s.Ordinal]) + "> c" + s.Ordinal);
+        var members = slots.Select(s => $"internal readonly {orm}CapturedParameter<{ScalarValueType.CaptureKeyword(site.Captures[s.Ordinal])}> C{s.Ordinal} = c{s.Ordinal};");
         var values = slots.Select(s => Name(s.Input) + ".C" + s.Ordinal);
         string helpers = emitter.Helpers + $$"""
                 internal readonly struct Args({{string.Join(", ", new[] { orm + "SqlProfile profile" }.Concat(parameters))}})
