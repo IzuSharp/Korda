@@ -12,7 +12,7 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static class ScalarFunctionCases
 {
-    private sealed record Shape(string Name, string Arguments, IField Field, int FieldOnlyOperands = 0);
+    private sealed record Shape(string Name, string Arguments, IField Field, int FieldOnlyOperands = 0, string? ModelFactory = null);
 
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
@@ -24,7 +24,7 @@ internal static class ScalarFunctionCases
             } });
         profiles = [.. profiles, .. advertised];
         var indices = new Dictionary<SlotId, int>();
-        Field<T>[] Fields<T>(SqlType<T> type) => Enumerable.Range(0, 4).Select(index =>
+        Field<T>[] Fields<T>(SqlType<T> type) => Enumerable.Range(0, 5).Select(index =>
         {
             var parameter = Sql.Param("p" + index, type);
             indices.Add(parameter.Id, index);
@@ -59,6 +59,135 @@ internal static class ScalarFunctionCases
         var decimals = Fields(SqlTypes.Decimal);
         var nullableDecimals = Fields(SqlTypes.NullableDecimal);
         Shape[] shapes = [
+            new("WithAbsValue", "dd", Sql.Abs(doubles[0]).WithAbsValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Abs"),
+            new("WithAcosValue", "dd", Sql.Acos(doubles[0]).WithAcosValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Acos"),
+            new("WithAcoshValue", "dd", Sql.Acosh(doubles[0]).WithAcoshValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Acosh"),
+            new("WithAcotValue", "dd", Sql.Acot(doubles[0]).WithAcotValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Acot"),
+            new("WithAcothValue", "dd", Sql.Acoth(doubles[0]).WithAcothValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Acoth"),
+            new("WithAsciiString", "ss", Sql.Ascii(texts[0]).WithAsciiString(texts[1]), FieldOnlyOperands: 3, ModelFactory: "Ascii"),
+            new("WithAsinValue", "dd", Sql.Asin(doubles[0]).WithAsinValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Asin"),
+            new("WithAsinhValue", "dd", Sql.Asinh(doubles[0]).WithAsinhValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Asinh"),
+            new("WithAtan2X", "ddd", Sql.Atan2(doubles[0], doubles[1]).WithAtan2X(doubles[2]), FieldOnlyOperands: 7, ModelFactory: "Atan2"),
+            new("WithAtan2Y", "ddd", Sql.Atan2(doubles[0], doubles[1]).WithAtan2Y(doubles[2]), FieldOnlyOperands: 7, ModelFactory: "Atan2"),
+            new("WithAtanValue", "dd", Sql.Atan(doubles[0]).WithAtanValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Atan"),
+            new("WithAtanhValue", "dd", Sql.Atanh(doubles[0]).WithAtanhValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Atanh"),
+            new("WithBinToUuidBytes", "bb", Sql.BinToUuid(binaries[0]).WithBinToUuidBytes(binaries[1]), FieldOnlyOperands: 3, ModelFactory: "BinToUuid"),
+            new("WithBinaryBitLengthBytes", "bb", Sql.BinaryBitLength(binaries[0]).WithBinaryBitLengthBytes(binaries[1]), FieldOnlyOperands: 3, ModelFactory: "BinaryBitLength"),
+            new("WithBinaryConcatBytes1", "bbb", Sql.BinaryConcat(binaries[0], binaries[1]).WithBinaryConcatBytes1(binaries[2]), FieldOnlyOperands: 7, ModelFactory: "BinaryConcat"),
+            new("WithBinaryConcatBytes2", "bbb", Sql.BinaryConcat(binaries[0], binaries[1]).WithBinaryConcatBytes2(binaries[2]), FieldOnlyOperands: 7, ModelFactory: "BinaryConcat"),
+            new("WithBinaryLengthBytes", "bb", Sql.BinaryLength(binaries[0]).WithBinaryLengthBytes(binaries[1]), FieldOnlyOperands: 3, ModelFactory: "BinaryLength"),
+            new("WithBinaryLtrimBytes", "bbb", Sql.BinaryLtrim(binaries[0], binaries[1]).WithBinaryLtrimBytes(binaries[2]), FieldOnlyOperands: 7, ModelFactory: "BinaryLtrim"),
+            new("WithBinaryLtrimCharacters", "bbb", Sql.BinaryLtrim(binaries[0], binaries[1]).WithBinaryLtrimCharacters(binaries[2]), FieldOnlyOperands: 7, ModelFactory: "BinaryLtrim"),
+            new("WithBinaryMd5Bytes", "bb", Sql.BinaryMd5(binaries[0]).WithBinaryMd5Bytes(binaries[1]), FieldOnlyOperands: 3, ModelFactory: "BinaryMd5"),
+            new("WithBinaryOctetLengthBytes", "bb", Sql.BinaryOctetLength(binaries[0]).WithBinaryOctetLengthBytes(binaries[1]), FieldOnlyOperands: 3, ModelFactory: "BinaryOctetLength"),
+            new("WithBinaryOverlayIn", "bbib", Sql.BinaryOverlay(binaries[0], binaries[1], integers[2]).WithBinaryOverlayIn(binaries[3]), FieldOnlyOperands: 15, ModelFactory: "BinaryOverlay"),
+            new("WithBinaryOverlayLength", "bbiii", Sql.BinaryOverlay(binaries[0], binaries[1], integers[2], integers[3]).WithBinaryOverlayLength(integers[4]), FieldOnlyOperands: 31, ModelFactory: "BinaryOverlay"),
+            new("WithBinaryOverlayPlacing", "bbib", Sql.BinaryOverlay(binaries[0], binaries[1], integers[2]).WithBinaryOverlayPlacing(binaries[3]), FieldOnlyOperands: 15, ModelFactory: "BinaryOverlay"),
+            new("WithBinaryOverlayStartIndex", "bbii", Sql.BinaryOverlay(binaries[0], binaries[1], integers[2]).WithBinaryOverlayStartIndex(integers[3]), FieldOnlyOperands: 15, ModelFactory: "BinaryOverlay"),
+            new("WithBinaryPositionIn", "bbb", Sql.BinaryPosition(binaries[0], binaries[1]).WithBinaryPositionIn(binaries[2]), FieldOnlyOperands: 7, ModelFactory: "BinaryPosition"),
+            new("WithBinaryPositionSearch", "bbb", Sql.BinaryPosition(binaries[0], binaries[1]).WithBinaryPositionSearch(binaries[2]), FieldOnlyOperands: 7, ModelFactory: "BinaryPosition"),
+            new("WithBinaryPositionStartIndex", "bbii", Sql.BinaryPosition(binaries[0], binaries[1], integers[2]).WithBinaryPositionStartIndex(integers[3]), FieldOnlyOperands: 15, ModelFactory: "BinaryPosition"),
+            new("WithBinaryRtrimBytes", "bbb", Sql.BinaryRtrim(binaries[0], binaries[1]).WithBinaryRtrimBytes(binaries[2]), FieldOnlyOperands: 7, ModelFactory: "BinaryRtrim"),
+            new("WithBinaryRtrimCharacters", "bbb", Sql.BinaryRtrim(binaries[0], binaries[1]).WithBinaryRtrimCharacters(binaries[2]), FieldOnlyOperands: 7, ModelFactory: "BinaryRtrim"),
+            new("WithBinarySubstringLength", "biii", Sql.BinarySubstring(binaries[0], integers[1], integers[2]).WithBinarySubstringLength(integers[3]), FieldOnlyOperands: 15, ModelFactory: "BinarySubstring"),
+            new("WithBinarySubstringStartingPosition", "bii", Sql.BinarySubstring(binaries[0], integers[1]).WithBinarySubstringStartingPosition(integers[2]), FieldOnlyOperands: 7, ModelFactory: "BinarySubstring"),
+            new("WithBinarySubstringString", "bib", Sql.BinarySubstring(binaries[0], integers[1]).WithBinarySubstringString(binaries[2]), FieldOnlyOperands: 7, ModelFactory: "BinarySubstring"),
+            new("WithBinaryTrimBytes", "bbb", Sql.BinaryTrim(binaries[0], binaries[1]).WithBinaryTrimBytes(binaries[2]), FieldOnlyOperands: 7, ModelFactory: "BinaryTrim"),
+            new("WithBinaryTrimCharacters", "bbb", Sql.BinaryTrim(binaries[0], binaries[1]).WithBinaryTrimCharacters(binaries[2]), FieldOnlyOperands: 7, ModelFactory: "BinaryTrim"),
+            new("WithBitCountValue", "ii", Sql.BitCount(integers[0]).WithBitCountValue(integers[1]), FieldOnlyOperands: 3, ModelFactory: "BitCount"),
+            new("WithBitLengthString", "ss", Sql.BitLength(texts[0]).WithBitLengthString(texts[1]), FieldOnlyOperands: 3, ModelFactory: "BitLength"),
+            new("WithCbrtValue", "dd", Sql.Cbrt(doubles[0]).WithCbrtValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Cbrt"),
+            new("WithCeilValue", "dd", Sql.Ceil(doubles[0]).WithCeilValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Ceil"),
+            new("WithCharLengthString", "ss", Sql.CharLength(texts[0]).WithCharLengthString(texts[1]), FieldOnlyOperands: 3, ModelFactory: "CharLength"),
+            new("WithChrValue", "ii", Sql.Chr(integers[0]).WithChrValue(integers[1]), FieldOnlyOperands: 3, ModelFactory: "Chr"),
+            new("WithCosValue", "dd", Sql.Cos(doubles[0]).WithCosValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Cos"),
+            new("WithCoshValue", "dd", Sql.Cosh(doubles[0]).WithCoshValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Cosh"),
+            new("WithCotValue", "dd", Sql.Cot(doubles[0]).WithCotValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Cot"),
+            new("WithCothValue", "dd", Sql.Coth(doubles[0]).WithCothValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Coth"),
+            new("WithDateAddDate", "aia", Sql.DateAdd(dates[0], integers[1]).WithDateAddDate(dates[2]), FieldOnlyOperands: 7, ModelFactory: "DateAdd"),
+            new("WithDateAddInterval", "aii", Sql.DateAdd(dates[0], integers[1]).WithDateAddInterval(integers[2]), FieldOnlyOperands: 7, ModelFactory: "DateAdd"),
+            new("WithDegreesRadians", "dd", Sql.Deg(doubles[0]).WithDegreesRadians(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Deg"),
+            new("WithDigitsValue", "ii", Sql.Digits(integers[0]).WithDigitsValue(integers[1]), FieldOnlyOperands: 3, ModelFactory: "Digits"),
+            new("WithExpValue", "dd", Sql.Exp(doubles[0]).WithExpValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Exp"),
+            new("WithFloorValue", "dd", Sql.Floor(doubles[0]).WithFloorValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Floor"),
+            new("WithLeftLength", "sii", Sql.Left(texts[0], integers[1]).WithLeftLength(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Left"),
+            new("WithLeftString", "sis", Sql.Left(texts[0], integers[1]).WithLeftString(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Left"),
+            new("WithLnValue", "dd", Sql.Ln(doubles[0]).WithLnValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Ln"),
+            new("WithLog10Value", "dd", Sql.Log10(doubles[0]).WithLog10Value(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Log10"),
+            new("WithLogBase", "dii", Sql.Log(doubles[0], integers[1]).WithLogBase(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Log"),
+            new("WithLogValue", "did", Sql.Log(doubles[0], integers[1]).WithLogValue(doubles[2]), FieldOnlyOperands: 7, ModelFactory: "Log"),
+            new("WithLowerString", "ss", Sql.Lower(texts[0]).WithLowerString(texts[1]), FieldOnlyOperands: 3, ModelFactory: "Lower"),
+            new("WithLpadCharacter", "siss", Sql.Lpad(texts[0], integers[1], texts[2]).WithLpadCharacter(texts[3]), FieldOnlyOperands: 15, ModelFactory: "Lpad"),
+            new("WithLpadLength", "sii", Sql.Lpad(texts[0], integers[1]).WithLpadLength(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Lpad"),
+            new("WithLpadString", "sis", Sql.Lpad(texts[0], integers[1]).WithLpadString(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Lpad"),
+            new("WithLtrimCharacters", "sss", Sql.Ltrim(texts[0], texts[1]).WithLtrimCharacters(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Ltrim"),
+            new("WithLtrimString", "ss", Sql.Ltrim(texts[0]).WithLtrimString(texts[1]), FieldOnlyOperands: 3, ModelFactory: "Ltrim"),
+            new("WithMd5String", "ss", Sql.Md5(texts[0]).WithMd5String(texts[1]), FieldOnlyOperands: 3, ModelFactory: "Md5"),
+            new("WithOctetLengthString", "ss", Sql.OctetLength(texts[0]).WithOctetLengthString(texts[1]), FieldOnlyOperands: 3, ModelFactory: "OctetLength"),
+            new("WithOverlayIn", "ssis", Sql.Overlay(texts[0], texts[1], integers[2]).WithOverlayIn(texts[3]), FieldOnlyOperands: 15, ModelFactory: "Overlay"),
+            new("WithOverlayLength", "ssiii", Sql.Overlay(texts[0], texts[1], integers[2], integers[3]).WithOverlayLength(integers[4]), FieldOnlyOperands: 31, ModelFactory: "Overlay"),
+            new("WithOverlayPlacing", "ssis", Sql.Overlay(texts[0], texts[1], integers[2]).WithOverlayPlacing(texts[3]), FieldOnlyOperands: 15, ModelFactory: "Overlay"),
+            new("WithOverlayStartIndex", "ssii", Sql.Overlay(texts[0], texts[1], integers[2]).WithOverlayStartIndex(integers[3]), FieldOnlyOperands: 15, ModelFactory: "Overlay"),
+            new("WithPositionIn", "sss", Sql.Position(texts[0], texts[1]).WithPositionIn(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Position"),
+            new("WithPositionSearch", "sss", Sql.Position(texts[0], texts[1]).WithPositionSearch(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Position"),
+            new("WithPositionStartIndex", "ssii", Sql.Position(texts[0], texts[1], integers[2]).WithPositionStartIndex(integers[3]), FieldOnlyOperands: 15, ModelFactory: "Position"),
+            new("WithPowerBase", "ddd", Sql.Power(doubles[0], doubles[1]).WithPowerBase(doubles[2]), FieldOnlyOperands: 7, ModelFactory: "Power"),
+            new("WithPowerExponent", "ddd", Sql.Power(doubles[0], doubles[1]).WithPowerExponent(doubles[2]), FieldOnlyOperands: 7, ModelFactory: "Power"),
+            new("WithRadiansDegrees", "dd", Sql.Rad(doubles[0]).WithRadiansDegrees(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Rad"),
+            new("WithRepeatCount", "sii", Sql.Repeat(texts[0], integers[1]).WithRepeatCount(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Repeat"),
+            new("WithRepeatString", "sis", Sql.Repeat(texts[0], integers[1]).WithRepeatString(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Repeat"),
+            new("WithReplaceReplace", "ssss", Sql.Replace(texts[0], texts[1], texts[2]).WithReplaceReplace(texts[3]), FieldOnlyOperands: 15, ModelFactory: "Replace"),
+            new("WithReplaceSearch", "sss", Sql.Replace(texts[0], texts[1]).WithReplaceSearch(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Replace"),
+            new("WithReplaceString", "sss", Sql.Replace(texts[0], texts[1]).WithReplaceString(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Replace"),
+            new("WithReverseString", "ss", Sql.Reverse(texts[0]).WithReverseString(texts[1]), FieldOnlyOperands: 3, ModelFactory: "Reverse"),
+            new("WithRightLength", "sii", Sql.Right(texts[0], integers[1]).WithRightLength(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Right"),
+            new("WithRightString", "sis", Sql.Right(texts[0], integers[1]).WithRightString(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Right"),
+            new("WithRootDegree", "ddd", Sql.Root(doubles[0], doubles[1]).WithRootDegree(doubles[2]), FieldOnlyOperands: 7, ModelFactory: "Root"),
+            new("WithRootValue", "ddd", Sql.Root(doubles[0], doubles[1]).WithRootValue(doubles[2]), FieldOnlyOperands: 7, ModelFactory: "Root"),
+            new("WithRoundDecimals", "dii", Sql.Round(doubles[0], integers[1]).WithRoundDecimals(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Round"),
+            new("WithRoundValue", "dd", Sql.Round(doubles[0]).WithRoundValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Round"),
+            new("WithRpadCharacter", "siss", Sql.Rpad(texts[0], integers[1], texts[2]).WithRpadCharacter(texts[3]), FieldOnlyOperands: 15, ModelFactory: "Rpad"),
+            new("WithRpadLength", "sii", Sql.Rpad(texts[0], integers[1]).WithRpadLength(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Rpad"),
+            new("WithRpadString", "sis", Sql.Rpad(texts[0], integers[1]).WithRpadString(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Rpad"),
+            new("WithRtrimCharacters", "sss", Sql.Rtrim(texts[0], texts[1]).WithRtrimCharacters(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Rtrim"),
+            new("WithRtrimString", "ss", Sql.Rtrim(texts[0]).WithRtrimString(texts[1]), FieldOnlyOperands: 3, ModelFactory: "Rtrim"),
+            new("WithSignValue", "dd", Sql.Sign(doubles[0]).WithSignValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Sign"),
+            new("WithSinValue", "dd", Sql.Sin(doubles[0]).WithSinValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Sin"),
+            new("WithSinhValue", "dd", Sql.Sinh(doubles[0]).WithSinhValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Sinh"),
+            new("WithSpaceCount", "ii", Sql.Space(integers[0]).WithSpaceCount(integers[1]), FieldOnlyOperands: 3, ModelFactory: "Space"),
+            new("WithSplitPartDelimiter", "ssis", Sql.SplitPart(texts[0], texts[1], integers[2]).WithSplitPartDelimiter(texts[3]), FieldOnlyOperands: 15, ModelFactory: "SplitPart"),
+            new("WithSplitPartN", "ssii", Sql.SplitPart(texts[0], texts[1], integers[2]).WithSplitPartN(integers[3]), FieldOnlyOperands: 15, ModelFactory: "SplitPart"),
+            new("WithSplitPartString", "ssis", Sql.SplitPart(texts[0], texts[1], integers[2]).WithSplitPartString(texts[3]), FieldOnlyOperands: 15, ModelFactory: "SplitPart"),
+            new("WithSqrtValue", "dd", Sql.Sqrt(doubles[0]).WithSqrtValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Sqrt"),
+            new("WithSquareValue", "dd", Sql.Square(doubles[0]).WithSquareValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Square"),
+            new("WithSubstringIndexDelimiter", "ssis", Sql.SubstringIndex(texts[0], texts[1], integers[2]).WithSubstringIndexDelimiter(texts[3]), FieldOnlyOperands: 15, ModelFactory: "SubstringIndex"),
+            new("WithSubstringIndexN", "ssii", Sql.SubstringIndex(texts[0], texts[1], integers[2]).WithSubstringIndexN(integers[3]), FieldOnlyOperands: 15, ModelFactory: "SubstringIndex"),
+            new("WithSubstringIndexString", "ssis", Sql.SubstringIndex(texts[0], texts[1], integers[2]).WithSubstringIndexString(texts[3]), FieldOnlyOperands: 15, ModelFactory: "SubstringIndex"),
+            new("WithSubstringLength", "siii", Sql.Substring(texts[0], integers[1], integers[2]).WithSubstringLength(integers[3]), FieldOnlyOperands: 15, ModelFactory: "Substring"),
+            new("WithSubstringStartingPosition", "sii", Sql.Substring(texts[0], integers[1]).WithSubstringStartingPosition(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Substring"),
+            new("WithSubstringString", "sis", Sql.Substring(texts[0], integers[1]).WithSubstringString(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Substring"),
+            new("WithTanValue", "dd", Sql.Tan(doubles[0]).WithTanValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Tan"),
+            new("WithTanhValue", "dd", Sql.Tanh(doubles[0]).WithTanhValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Tanh"),
+            new("WithToCharFormatMask", "ass", Sql.ToChar(dates[0], texts[1]).WithToCharFormatMask(texts[2]), FieldOnlyOperands: 7, ModelFactory: "ToChar"),
+            new("WithToCharValue", "aa", Sql.ToChar(dates[0]).WithToCharValue(dates[1]), FieldOnlyOperands: 3, ModelFactory: "ToChar"),
+            new("WithToDateFormatMask", "sss", Sql.ToDate(texts[0], texts[1]).WithToDateFormatMask(texts[2]), FieldOnlyOperands: 7, ModelFactory: "ToDate"),
+            new("WithToDateValue", "sss", Sql.ToDate(texts[0], texts[1]).WithToDateValue(texts[2]), FieldOnlyOperands: 7, ModelFactory: "ToDate"),
+            new("WithToHexValue", "ii", Sql.ToHex(integers[0]).WithToHexValue(integers[1]), FieldOnlyOperands: 3, ModelFactory: "ToHex"),
+            new("WithToTimestampFormatMask", "sss", Sql.ToTimestamp(texts[0], texts[1]).WithToTimestampFormatMask(texts[2]), FieldOnlyOperands: 7, ModelFactory: "ToTimestamp"),
+            new("WithToTimestampValue", "sss", Sql.ToTimestamp(texts[0], texts[1]).WithToTimestampValue(texts[2]), FieldOnlyOperands: 7, ModelFactory: "ToTimestamp"),
+            new("WithTranslateFrom", "ssss", Sql.Translate(texts[0], texts[1], texts[2]).WithTranslateFrom(texts[3]), FieldOnlyOperands: 15, ModelFactory: "Translate"),
+            new("WithTranslateString", "ssss", Sql.Translate(texts[0], texts[1], texts[2]).WithTranslateString(texts[3]), FieldOnlyOperands: 15, ModelFactory: "Translate"),
+            new("WithTranslateTo", "ssss", Sql.Translate(texts[0], texts[1], texts[2]).WithTranslateTo(texts[3]), FieldOnlyOperands: 15, ModelFactory: "Translate"),
+            new("WithTrimCharacters", "sss", Sql.Trim(texts[0], texts[1]).WithTrimCharacters(texts[2]), FieldOnlyOperands: 7, ModelFactory: "Trim"),
+            new("WithTrimString", "ss", Sql.Trim(texts[0]).WithTrimString(texts[1]), FieldOnlyOperands: 3, ModelFactory: "Trim"),
+            new("WithTruncDecimals", "dii", Sql.Trunc(doubles[0], integers[1]).WithTruncDecimals(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Trunc"),
+            new("WithTruncValue", "dd", Sql.Trunc(doubles[0]).WithTruncValue(doubles[1]), FieldOnlyOperands: 3, ModelFactory: "Trunc"),
+            new("WithUpperString", "ss", Sql.Upper(texts[0]).WithUpperString(texts[1]), FieldOnlyOperands: 3, ModelFactory: "Upper"),
+            new("WithUuidToBinUuid", "gg", Sql.UuidToBin(uuids[0]).WithUuidToBinUuid(uuids[1]), FieldOnlyOperands: 3, ModelFactory: "UuidToBin"),
+            new("WithWidthBucketBuckets", "dddii", Sql.WidthBucket(doubles[0], doubles[1], doubles[2], integers[3]).WithWidthBucketBuckets(integers[4]), FieldOnlyOperands: 31, ModelFactory: "WidthBucket"),
+            new("WithWidthBucketField", "dddid", Sql.WidthBucket(doubles[0], doubles[1], doubles[2], integers[3]).WithWidthBucketField(doubles[4]), FieldOnlyOperands: 31, ModelFactory: "WidthBucket"),
+            new("WithWidthBucketHigh", "dddid", Sql.WidthBucket(doubles[0], doubles[1], doubles[2], integers[3]).WithWidthBucketHigh(doubles[4]), FieldOnlyOperands: 31, ModelFactory: "WidthBucket"),
+            new("WithWidthBucketLow", "dddid", Sql.WidthBucket(doubles[0], doubles[1], doubles[2], integers[3]).WithWidthBucketLow(doubles[4]), FieldOnlyOperands: 31, ModelFactory: "WidthBucket"),
             new("ApproxCountDistinct", "i", Sql.ApproxCountDistinct(integers[0]), FieldOnlyOperands: 1),
             new("ApproxCountLargeDistinct", "i", Sql.ApproxCountLargeDistinct(integers[0]), FieldOnlyOperands: 1),
             new("Avg", "D", Sql.Avg(liftedDoubles[0]), FieldOnlyOperands: 1),
@@ -589,6 +718,7 @@ internal static class ScalarFunctionCases
             .Select(mask => (Shape: shape, Mask: mask)));
         foreach (var batch in calls.Chunk(80))
             CheckOverloads(basis, profiles, batch, indices);
+        VerifyModelReplacement(basis, profiles);
         VerifyTemporalUnits(basis, profiles);
         VerifyTextDescriptorMismatch(basis, profiles);
     }
@@ -627,7 +757,10 @@ internal static class ScalarFunctionCases
                 Field<int> => "int", Field<int?> => "int?", Field<double> => "double",
                 Field<double?> => "double?", Field<string> => call.Shape.Field.TypeDescriptor.Nullability == SqlNullability.Nullable ? "string?" : "string", _ => throw new InvalidOperationException()
             };
-            return $"{result} Q{index}({string.Join(", ", parameters)}) => Sql.Select(Sql.{call.Shape.Name}({string.Join(", ", arguments)})).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));";
+            string expression = call.Shape.ModelFactory is { } factory
+                ? $"Sql.{factory}({string.Join(", ", arguments.SkipLast(1))}).{call.Shape.Name}({arguments.Last()})"
+                : $"Sql.{call.Shape.Name}({string.Join(", ", arguments)})";
+            return $"{result} Q{index}({string.Join(", ", parameters)}) => Sql.Select({expression}).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));";
         });
         var text = SourceText.From("#nullable enable\nusing System; using Korda.Orm; using Korda.Orm.Execution; class Cases {" + string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("ScalarFunctions.cs"));
@@ -701,6 +834,32 @@ internal static class ScalarFunctionCases
                 throw new Exception($"Unexpected scalar miss for {call.Shape.Name}: {site.Diagnostic?.Message}");
         }
         RewriteVerifier.Apply(compilation, replacements);
+    }
+
+    private static void VerifyModelReplacement(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        var source = SourceText.From("""
+            #nullable enable
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            class Cases {
+                string Remove(OrmSession s) => Sql.Select(Sql.Substring(Sql.Value("abcd"), Sql.Value(2), Sql.Value(1))
+                    .WithSubstringLength((Field<int>?)null)).Single(s);
+                string WrongModel(OrmSession s) => Sql.Select(Sql.Upper(Sql.Value("abcd"))
+                    .WithSubstringLength(Sql.Value(2))).Single(s);
+            }
+            """, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(source, path: "ScalarModelReplacements.cs");
+        var compilation = basis.AddSyntaxTrees(tree);
+        var catalog = MethodBindingCatalog.Core;
+        var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath,
+            Convert.ToHexStringLower(source.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, profiles,
+            catalog.Bindings, catalog.Matches, default);
+        if (sites.Length != 2 || sites[0].Plan is not { } removal || sites[1].Diagnostic?.Code != "ORMPC008")
+            throw new Exception($"Optional operand removal or mismatched source model: {string.Join(", ", sites.Select(s => s.Diagnostic?.Message))}");
+        if (!CompiledSiteEmitter.TryEmit(compilation, removal, out var replacement, out var reason))
+            throw new Exception($"Cannot emit optional operand removal: {reason}");
+        RewriteVerifier.Apply(compilation, [replacement]);
     }
 
     private static void VerifyTemporalUnits(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)

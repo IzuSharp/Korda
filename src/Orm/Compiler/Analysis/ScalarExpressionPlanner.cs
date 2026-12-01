@@ -62,7 +62,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
-        if ((TemporalFieldRecipes.Function(binding).HasValue || AggregateFieldRecipes.Function(binding).HasValue) &&
+        if ((TemporalFieldRecipes.Function(binding).HasValue || AggregateFieldRecipes.Function(binding).HasValue ||
+            ScalarModelSlot.Replacement(binding) is not null) &&
             ScalarValueType.Find(carrier) is not null)
             return Composite(call, binding, field, call.TargetMethod.Parameters.Length, false, parentGroup, scalarOperands: true);
         if (ScalarFunctionRecipes.TryGet(binding, out var function) && ScalarFunctionRecipes.Signature(function, call.TargetMethod) is { } signature)
@@ -152,6 +153,12 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
+            if (parameter.Ordinal == 1 && ScalarModelSlot.Replacement(binding) is { Optional: true } &&
+                argument.Value.ConstantValue is { HasValue: true, Value: null })
+            {
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             if (scalarOperands && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
             {
                 if (!SymbolEqualityComparer.Default.Equals(parameter.Type, model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlDatePart")) ||

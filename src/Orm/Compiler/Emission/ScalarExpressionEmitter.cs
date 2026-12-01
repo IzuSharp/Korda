@@ -29,6 +29,7 @@ internal sealed class ScalarExpressionEmitter
 
     internal static bool Supports(ScalarExpressionPlan node) => (ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
+        ScalarModelSlot.Replacement(node.Binding) is not null ||
         ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -196,6 +197,14 @@ internal sealed class ScalarExpressionEmitter
                     sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
+            }
+            else if (i == 1 && ScalarModelSlot.Replacement(node.Binding) is { Optional: true } && node.Operands.Length == 1 &&
+                call.Arguments.Single(a => a.Parameter!.Ordinal == i).Value.ConstantValue is { HasValue: true, Value: null } &&
+                parameter.Type is INamedTypeSymbol { TypeArguments: [var element] } && ScalarValueType.Find(element) is { } optional)
+            {
+                string field = Orm + "Field<" + optional.SourceKeyword(element) + ">?";
+                parameters.Add(field + " " + name);
+                replayOperands.Add("(" + field + ")null");
             }
             else if (child < children.Length)
             {

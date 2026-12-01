@@ -59,8 +59,29 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             new(field, expression => Query(expression, field));
     }
 
+    private Field<T> ReplacedOperand<T>(ScalarExpressionPlan expression, ScalarModelSlot slot)
+    {
+        IField Child(ScalarExpressionPlan operand)
+        {
+            var symbol = (INamedTypeSymbol)operand.Invocation.Type!;
+            return For(ScalarValueType.Find(symbol.TypeArguments[0])!).Field(operand);
+        }
+
+        try
+        {
+            var original = (Field<T>)Child(expression.Operands[0]);
+            IField? replacement = expression.Operands.Length == 1 && slot.Optional ? null : Child(expression.Operands[1]);
+            return ScalarModel.Replace(original, slot.Function, slot.Ordinal, replacement, slot.Optional);
+        }
+        catch (Exception error) when (error is KordaOrmException or ArgumentException)
+        {
+            throw new ScalarValidationException(expression.Invocation, error);
+        }
+    }
+
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<T>(expression, slot);
         if (AggregateFieldRecipes.Function(expression.Binding) is { } aggregate) return Aggregate(expression, aggregate, type);
         if (TemporalFieldRecipes.Function(expression.Binding) is { } temporal)
             return new(type, TemporalNode(expression, temporal, type.Descriptor), ParameterValues.Empty);
@@ -85,6 +106,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     }
 
     private static SqlType<string> TextType(ScalarExpressionPlan expression) =>
+        ScalarModelSlot.Replacement(expression.Binding) is not null ? TextType(expression.Operands[0]) :
         (expression.Binding.ResultRuleId == "scalar.nullable-text" ||
         ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod)) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
@@ -96,6 +118,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
+        if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<string>(expression, slot).Node;
         var type = TextType(expression);
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, type.Descriptor);
         if (expression.Binding.OperationId == "atom.a02.literal")
@@ -204,6 +227,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
+        if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<int>(expression, slot).Node;
         if (TemporalFieldRecipes.Function(expression.Binding) is { } temporal) return TemporalNode(expression, temporal, int32);
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, int32);
         if (expression.ConstantValue is int value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Int32), int32);

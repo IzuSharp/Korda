@@ -625,6 +625,7 @@ internal static partial class Program
                     string.Join(",", Events) != "profile,snapshot,session") throw new Exception("Explicit nullable double lost its value or binding order.");
             }
             CheckLiftedNumbers(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
+            CheckReplacedSearch(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckNumericAggregates(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckTemporalScalars(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckBinarySnapshots(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
@@ -1037,6 +1038,40 @@ internal static partial class Program
                 throw new Exception("The byte array was frozen at the wrong expression.");
             if (string.Join(",", Events) != "right,left,session" || slots != (original || !matched ? 2 : 0))
                 throw new Exception("The binary query changed its capture or evaluation order.");
+        }
+    }
+
+    private static string ReplacedSearch(OrmSession session, bool fail) =>
+        Sql.Select(ScalarModelOperations.WithReplaceSearch(
+            value: Sql.Value(Read("b", "new")),
+            model: Sql.Replace(Sql.Value(Read("abc", "input")), Sql.Value(DiscardedSearch(fail)), Sql.Value(Read("!", "suffix")))))
+            .Single(Read(session, "session"));
+
+    private static string DiscardedSearch(bool fail)
+    {
+        Read(0, "discarded");
+        return fail ? throw new FormatException("discarded getter") : "x";
+    }
+
+    private static void CheckReplacedSearch(OrmSession session, bool matched)
+    {
+        foreach (bool ordinary in new[] { true, false })
+        {
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            string text = ordinary ? OriginalReplacedSearch(session, false) : ReplacedSearch(session, false);
+            long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (text != "a!c" || slots != (ordinary || !matched ? 4 : 0) ||
+                string.Join(",", Events) != "new,input,discarded,suffix,session")
+                throw new Exception("Replacing an operand changed the surviving value, capture count or evaluation order.");
+            Events.Clear();
+            try
+            {
+                _ = ordinary ? OriginalReplacedSearch(session, true) : ReplacedSearch(session, true);
+                throw new Exception("A discarded operand's throwing getter was skipped.");
+            }
+            catch (FormatException error) when (error.Message == "discarded getter") { }
+            if (string.Join(",", Events) != "new,input,discarded") throw new Exception("Evaluation continued past the failing getter.");
         }
     }
 

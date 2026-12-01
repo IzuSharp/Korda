@@ -12,8 +12,8 @@ internal static class ScalarModel
         throw Invalid();
     }
 
-    internal static Field<TResult> Replace<TResult, TValue>(Field<TResult> model, FunctionId operation, int index,
-        Field<TValue>? value, bool optional)
+    internal static Field<TResult> Replace<TResult>(Field<TResult> model, FunctionId operation, int index,
+        IField? value, bool optional)
     {
         var node = Require(model, operation);
         if (!optional) ArgumentNullException.ThrowIfNull(value);
@@ -25,9 +25,15 @@ internal static class ScalarModel
             if (index == args.Length) return model;
             args = args.RemoveAt(index);
         }
-        else args = index == args.Length ? args.Add(value.Node) : args.SetItem(index, value.Node);
+        var captures = ParameterValues.Empty;
+        if (value is not null)
+        {
+            var replacement = QueryProjection.Payload(value);
+            args = index == args.Length ? args.Add(replacement.Node) : args.SetItem(index, replacement.Node);
+            captures = replacement.Captured;
+        }
         var retained = ModelCaptures.From(model.Captured, node.Arguments.Where((_, ordinal) => ordinal != index));
-        return Rebuild(model, node.Function, args, ParameterValues.MergeCaptured(retained, value?.Captured ?? ParameterValues.Empty));
+        return Rebuild(model, node.Function, args, ParameterValues.MergeCaptured(retained, captures));
     }
 
     internal static ImmutableArray<SqlFieldOperand> Values<TResult>(Field<TResult> model)
