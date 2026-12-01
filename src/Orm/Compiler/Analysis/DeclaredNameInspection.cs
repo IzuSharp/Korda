@@ -28,6 +28,8 @@ internal static partial class NameInspectionLiteral
             };
         }
         if (method is null || matcher.Match(method).Binding is not { } binding) return null;
+        if (binding.ResultRuleId == "metadata.column-declaration" && call is not null)
+            return ColumnDeclaration(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.record-shape")
             return RecordShape(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.cte-definition" && property?.Instance is { } clause)

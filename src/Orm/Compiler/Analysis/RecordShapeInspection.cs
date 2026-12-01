@@ -7,17 +7,23 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
-    private sealed class MissingRecordMember
+    private sealed class MissingMetadataMember
     {
-        internal static readonly MissingRecordMember Value = new();
+        internal static readonly MissingMetadataMember Value = new();
     }
 
     private static object? RecordResult(IOperation operand, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {
         if (operand is IIsPatternOperation { Pattern: IConstantPatternOperation { Value.ConstantValue: { HasValue: true, Value: null } } or
                 INegatedPatternOperation { Pattern: IConstantPatternOperation { Value.ConstantValue: { HasValue: true, Value: null } } } } pattern &&
-            Declaration(pattern.Value, matcher, bindings) is { } member && member is Type or IField or MissingRecordMember)
-            return (member is MissingRecordMember) == (pattern.Pattern is IConstantPatternOperation);
+            Declaration(pattern.Value, matcher, bindings) is { } member && member is Type or IField or MissingMetadataMember or SqlFieldOperand or SqlNamedDeclaration or Collation or Enum)
+            return (member is MissingMetadataMember) == (pattern.Pattern is IConstantPatternOperation);
+        if (operand is IPropertyReferenceOperation { Property.Name: "HasValue", Instance: { } nullable } &&
+            nullable.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } &&
+            Declaration(nullable, matcher, bindings) is { } optional && optional is MissingMetadataMember or Enum)
+            return optional is Enum;
+        if (operand is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32 } numeric &&
+            Declaration(numeric.Operand, matcher, bindings) is Enum flag) return Convert.ToInt32(flag);
         if (operand is IArrayElementReferenceOperation { Indices: [{ ConstantValue: { HasValue: true, Value: int ordinal } }] } read &&
             Declaration(read.ArrayReference, matcher, bindings) is Type[] types)
             return (uint)ordinal < (uint)types.Length ? types[ordinal] : throw new UnprovenOperand();
@@ -68,7 +74,7 @@ internal static partial class NameInspectionLiteral
                     { HasValue: true, Value: string name } => record.Type(name),
                     _ => record.Type(Name(key, matcher, bindings) ?? throw new UnprovenOperand())
                 };
-                return (object?)value ?? MissingRecordMember.Value;
+                return (object?)value ?? MissingMetadataMember.Value;
             }
             IField? field = lookup.TargetMethod.TypeArguments.Single().SpecialType switch
             {
@@ -78,7 +84,7 @@ internal static partial class NameInspectionLiteral
                 SpecialType.System_String => Find<string>(),
                 _ => throw new UnprovenOperand()
             };
-            return (object?)field ?? MissingRecordMember.Value;
+            return (object?)field ?? MissingMetadataMember.Value;
 
             Field<T>? Find<T>() => key.ConstantValue switch
             {
