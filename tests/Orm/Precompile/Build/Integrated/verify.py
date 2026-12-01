@@ -149,7 +149,11 @@ def verify(root):
         assert {t["variantIndex"] for t in conditional["templates"]} == {0, 1}
         assert any({"scalar.position", "scalar.charLength", "select.where"} <= set(site["bindingIds"]) for site in compiled)
         assert any(site["classification"].startswith("Runtime") for site in manifest["sites"])
-        return folder, {intermediate / item["ownedRelativePath"] for item in manifest["generatedFiles"]}
+        files = manifest["generatedFiles"]
+        plans = {Path(f["ownedRelativePath"]).name for f in files if f["kind"] == "Plan"}
+        assert plans == {f"Site_{site['siteId']}.g.cs" for site in compiled}
+        assert len(files) == len(plans) + 1 and sum(f["kind"] == "Replacement" for f in files) == 1
+        return folder, {intermediate / item["ownedRelativePath"] for item in files}
     sdk("build")
     restored = root / "isolated-packages/korda.orm" / VERSION
     assert Path(json.loads((restored / ".nupkg.metadata").read_bytes())["source"]) == feed
@@ -166,7 +170,7 @@ def verify(root):
     failed_host.verify(root, env)
     runtime_closure.provider_only(root, ORM, env)
     build_folder, build_files = generation()
-    assert len(build_files) == 8 and all(path.is_file() for path in build_files)
+    assert all(path.is_file() for path in build_files)
     from overlapping_builds import verify as verify_overlapping_builds
     verify_overlapping_builds(root, env)
 
