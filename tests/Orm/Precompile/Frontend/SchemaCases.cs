@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Security.Cryptography;
 using Korda.Orm.Compiler.Metadata;
+using Korda.Orm.Compiler.Model;
 using Korda.Orm.Generation.Emission;
 using Korda.Orm.Precompile.Protocol;
 using Korda.Orm.Schema;
@@ -10,7 +11,7 @@ using Microsoft.CodeAnalysis.Emit;
 
 internal static class SchemaCases
 {
-    internal static void Run(CSharpCompilation basis)
+    internal static void Run(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         var file = Path.Combine(AppContext.BaseDirectory, "Archive.korda-schema.json");
         var snapshot = SchemaSnapshotCodec.Read(File.ReadAllBytes(file)).Snapshot!;
@@ -39,6 +40,8 @@ internal static class SchemaCases
             throw new InvalidOperationException("Member map differs between source and metadata.");
 
         ProfileCases.Verify(source, fromReference);
+        SchemaProjectionCases.Verify(producer, [], [original], profiles);
+        SchemaProjectionCases.Verify(consumer, [first.Input, second.Input], [], profiles);
 
         Reject(Replaced("public global::Korda.Orm.Field<global::System.Int64> Id { get; }",
             "public global::Korda.Orm.Field<global::System.Int64> Id { get; set; }"));

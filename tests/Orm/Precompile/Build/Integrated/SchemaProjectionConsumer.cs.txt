@@ -1,0 +1,47 @@
+using System.Runtime.CompilerServices;
+using Example.Archive;
+using Fixture;
+using Barrier = Fixture.Barrier;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+internal static class Consumer
+{
+    private static long Read(SqliteConnection db, SqliteServices services, int limit) =>
+        QueryExecutionExtensions.Single(session: OrmSession.Borrow(db, SqliteProfile.Create(Barrier.Mark(limit)), services),
+            query: QueryOperations.From(table: Tables.Archive.Table, query: Sql.Select(field: Tables.Archive.Id)));
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare the compiled plan to the unchanged runtime renderer")]
+    private static string RuntimeTemplate() => SqlRenderer.Render(Sql.Select(Tables.Archive.Id).From(Tables.Archive.Table),
+        SqliteProfile.Create()).Id.Value;
+
+    public static void Main(string[] args)
+    {
+        if (args[2] == "native" && RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Expected Native AOT.");
+        bool initialize = args[0] == "read";
+        Barrier.Enabled = initialize;
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var create = db.CreateCommand();
+        create.CommandText = "CREATE TABLE Archive(Id INTEGER NOT NULL); INSERT INTO Archive VALUES(4294967307);";
+        create.ExecuteNonQuery();
+        foreach (int limit in new[] { 32766, 41 })
+        {
+            var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            if (!initialize)
+            {
+                try { Read(db, services, limit); throw new Exception("The schema initializer should have thrown."); }
+                catch (TypeInitializationException e) when (e.InnerException?.Message == "model initialization") { }
+                if (string.Join(",", Barrier.Events) != "session,schema") throw new Exception("Initialization crossed an original argument.");
+                return;
+            }
+            long row = Read(db, services, limit);
+            if (row != 4294967307 || ModelReader.Read(db, services, limit) != row) throw new Exception("Wrong projected Int64 row.");
+        }
+        if (string.Join(",", Barrier.Events) != "session,schema,session,session,session")
+            throw new Exception("The generated schema should initialize exactly once: " + string.Join(",", Barrier.Events));
+        if (RuntimeTemplate() != args[1]) throw new Exception("The staged TemplateId differs from the runtime table projection.");
+    }
+}

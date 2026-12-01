@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Precompile.Protocol;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -17,7 +18,8 @@ internal static class FluentFrontend
     internal static ImmutableArray<FrontendSite> Analyze(CSharpCompilation compilation, SyntaxTree tree,
         string logicalPath, string sourceChecksum, SqlPrecompilePolicy policy, ImmutableArray<ProfileCandidate> profiles,
         IEnumerable<MethodBinding> bindings, Func<IMethodSymbol, MethodBinding, bool> signatureMatches, CancellationToken token,
-        ImmutableArray<string>? defaultProfiles = null, ImmutableArray<Diagnostic> missingInputs = default)
+        ImmutableArray<string>? defaultProfiles = null, ImmutableArray<Diagnostic> missingInputs = default,
+        ImmutableArray<CompiledSchemaModel> schemas = default)
     {
         var model = compilation.GetSemanticModel(tree);
         var matcher = new KnownMethodMatcher(bindings, signatureMatches);
@@ -47,7 +49,7 @@ internal static class FluentFrontend
                 result.Add(Reject(site, terminal, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan));
             }
             else
-                result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token, missingInputs));
+                result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token, missingInputs, schemas));
             if (result[^1].Plan?.ExplicitScalar is { } binding)
             {
                 owned.Add(binding.Bind.Syntax);
@@ -84,7 +86,8 @@ internal static class FluentFrontend
             d.Id is "CS0103" or "CS0246" or "CS0234" or "CS0117" or "CS1061")];
 
     private static FrontendSite AnalyzeSite(SemanticModel model, IInvocationOperation terminal, QuerySite site,
-        ImmutableArray<ProfileCandidate> profiles, KnownMethodMatcher matcher, CancellationToken token, ImmutableArray<Diagnostic> missingInputs)
+        ImmutableArray<ProfileCandidate> profiles, KnownMethodMatcher matcher, CancellationToken token, ImmutableArray<Diagnostic> missingInputs,
+        ImmutableArray<CompiledSchemaModel> schemas)
     {
         var (endpoint, error) = matcher.Match(terminal.TargetMethod);
         if (error is not null) return Reject(site, terminal, error, "The terminal needs one exact catalogue binding.");
@@ -117,6 +120,17 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
+        if (projection!.OperationId == "select.from")
+        {
+            if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            var schema = SchemaProjectionCompiler.Prove(select, projection, matcher, schemas, out var reason);
+            if (schema is null) return Reject(site, select, reason, "The FROM and projected column require one verified generated schema relation.");
+            var plan = SchemaProjectionCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, schema, profiles, token);
+            return plan is null ? Reject(site, select, "ORMPC012", "The generated relation requires a static descriptor outside the supported schema carriers.") :
+                new(site, plan, null);
+        }
         IOperation expressionRoot;
         if (projection!.OperationId == "select.where") expressionRoot = select;
         else if (projection.OperationId == "select.projection" && select.Arguments is [{ Value: IInvocationOperation field }])
