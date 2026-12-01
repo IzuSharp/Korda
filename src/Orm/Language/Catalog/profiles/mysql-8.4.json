@@ -41860,6 +41860,20 @@
     },
     {
       "OperationId": "relation.values",
+      "AvailabilityId": "boolean",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
       "AvailabilityId": "date",
       "State": "Emulated",
       "ValidatorIds": [

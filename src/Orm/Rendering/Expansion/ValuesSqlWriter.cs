@@ -47,6 +47,7 @@ internal static class ValuesSqlWriter
         }
         var target = type.Id.Value switch
         {
+            "boolean" when type == SqlTypes.Boolean.Descriptor || type == SqlTypes.NullableBoolean.Descriptor => "SIGNED",
             "int8" when type == SqlTypes.Int8.Descriptor || type == SqlTypes.NullableInt8.Descriptor => "SIGNED",
             "uint8" when type == SqlTypes.UInt8.Descriptor || type == SqlTypes.NullableUInt8.Descriptor => "UNSIGNED",
             "uint16" when type == SqlTypes.UInt16.Descriptor || type == SqlTypes.NullableUInt16.Descriptor => "UNSIGNED",
@@ -68,7 +69,7 @@ internal static class ValuesSqlWriter
         };
         var availability = type.Id.Value switch
         {
-            "int8" or "uint8" or "uint16" or "uint32" or "decimal-integer" or "float64" => type.Id.Value,
+            "boolean" or "int8" or "uint8" or "uint16" or "uint32" or "decimal-integer" or "float64" => type.Id.Value,
             "int64" or "uint64" => "integral",
             _ => null
         };
