@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "59d002395241d3805b56f6c9b404347a06bf328eb384fb5ca23e9de2fb64905f";
+    internal const string Hash = "b1631ab2b1abd1d38c551e6f21435d9b14a599bf93531e2737b7973ad55fa286";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -18594,6 +18594,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "default", SqlCapabilityState.Unimplemented,
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, "values.parameter-result-wire", [], CommandTransportRequirement.Any),
+        new("relation.values", "float64", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "int16", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("relation.values", "int32", SqlCapabilityState.Emulated,
@@ -25359,6 +25361,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "default", SqlCapabilityState.Unimplemented,
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, "values.parameter-result-wire", [], CommandTransportRequirement.Any),
+        new("relation.values", "float64", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "int16", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("relation.values", "int32", SqlCapabilityState.Emulated,
