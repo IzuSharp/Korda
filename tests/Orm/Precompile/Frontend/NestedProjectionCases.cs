@@ -36,12 +36,24 @@ internal static class NestedProjectionCases
             string query = queries[i].Expression;
             source.AppendLine($"public static object Read{i}(int[] values, OrmSession s) => {query}.Single(s);");
             source.AppendLine($"public static (TemplateId, string, ResultShape, ImmutableArray<ParameterOccurrence>) Make{i}(int[] values, SqlProfile p) {{");
-            source.AppendLine($"var t = SqlRenderer.Render({query}, p); return (t.Id, t.Sql, t.Result, t.Parameters); }}");
+            source.AppendLine($"return Ordinary.Render({query}, p); }}");
         }
         source.AppendLine("}");
         var text = SourceText.From(source.ToString(), Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: "NestedProjection.cs");
-        var compilation = basis.WithAssemblyName("NestedProjection").AddSyntaxTrees(tree);
+        var helper = CSharpSyntaxTree.ParseText("""
+            using Korda.Orm;
+            using System.Collections.Immutable;
+            public static class Ordinary
+            {
+                public static (TemplateId, string, ResultShape, ImmutableArray<ParameterOccurrence>) Render<T>(Query<T> query, SqlProfile profile)
+                {
+                    var template = SqlRenderer.Render(query, profile);
+                    return (template.Id, template.Sql, template.Result, template.Parameters);
+                }
+            }
+            """, path: "OrdinaryRenderer.cs");
+        var compilation = basis.WithAssemblyName("NestedProjection").AddSyntaxTrees(tree, helper);
         using var image = new MemoryStream();
         var emit = compilation.Emit(image);
         if (!emit.Success) throw new InvalidOperationException(string.Join("\n", emit.Diagnostics));
