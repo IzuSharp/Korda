@@ -12,6 +12,13 @@ internal static class MultisetDistinctLowering
         if (aggregates.Length != 1) return query;
         var item = aggregates[0];
         var aggregate = (AggregateCallNode)item.Expression;
+        // A SELECT with no relation or filter has one input row. Removing DISTINCT here
+        // preserves its positional values and their SQL types without duplicating any cell.
+        if (query is { From: null, Joins.IsEmpty: true, Where: null, Having: null, GroupBy.IsEmpty: true,
+                Windows.IsEmpty: true, Qualify: null, OmittedFrom: false, Projection.Length: 1 } &&
+            aggregate.Filter is null && aggregate.WithinGroup.IsEmpty &&
+            aggregate.Arguments.All(argument => argument is ParameterNode or LiteralNode))
+            return query with { Projection = [item with { Expression = aggregate with { Operation = AggregateId.MultisetAgg, Distinct = false } }] };
         if (query.From is null || query.Having is not null || query.Qualify is not null || query.Windows.Length != 0 ||
             query.LockClause is not null || query.Seek is not null || query.Hint is not null || query.GroupByDistinct ||
             query.ViewAccess != default || query.OmittedFrom || query.Distinct.Kind == SelectDistinctKind.On ||

@@ -159,12 +159,15 @@ if (suite is "all" or "semantics")
     StaticDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     DeclaredCommandCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     TextMeasureCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    VariableRowCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     RowComparisonCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     RowSubqueryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PromotedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarValueCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     DtoProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    NestedProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    RowOperandReadCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ConditionalProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarLiteralCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     SchemaCases.Run(compilation.RemoveAllSyntaxTrees(), profiles);

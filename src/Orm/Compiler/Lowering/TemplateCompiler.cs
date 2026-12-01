@@ -22,9 +22,8 @@ internal static class TemplateCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
-        var carrier = dto?.ColumnType ?? ScalarValueType.Find(rowType)
-            ?? throw new InvalidOperationException("Unknown scalar projection carrier.");
-        var (root, shape) = Render(fields.For(carrier));
+        var (root, shape) = dto?.WholeProject is not null ? RenderPart(fields.MappedDto(expression, dto, model.Compilation)) :
+            Render(fields.For(dto?.ColumnType ?? ScalarValueType.Find(rowType) ?? throw new InvalidOperationException("Unknown scalar projection carrier.")));
         var steps = planner.Steps;
         var inputs = Enumerable.Range(0, steps.Count).ToImmutableArray();
         int bind = steps.Count;
@@ -34,7 +33,7 @@ internal static class TemplateCompiler
             inputs, bind, null, -1, [], layouts.ToImmutable(), 0, site.QueryLocal?.Span ?? site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
         var identity = ClrIdentityBuilder.FromSymbol(rowType, model.Compilation);
         var recipes = expression.ReplayRecipes();
-        if (dto is not null) recipes = recipes.Append(dto.AliasBinding.ReplayRecipeId!).Append(dto.ProjectBinding.ReplayRecipeId!);
+        if (dto is { WholeProject: null }) recipes = recipes.Append(dto.AliasBinding.ReplayRecipeId!).Append(dto.ProjectBinding.ReplayRecipeId!);
         if (!expression.IsQuery) recipes = recipes.Append(projection.ReplayRecipeId!);
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, [.. recipes],
             [.. captures.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. inputs, bind], [],
@@ -47,10 +46,7 @@ internal static class TemplateCompiler
         (SqlNode, ResultShape) Render(ScalarFieldCompiler.Builders builders)
         {
             IStatementPart part;
-            if (dto is null)
-            {
-                part = builders.Query(expression);
-            }
+            if (dto is null) part = builders.Query(expression);
             else
             {
                 var field = builders.Field(expression);
@@ -60,6 +56,11 @@ internal static class TemplateCompiler
                 var query = SqlSemanticBuilder.SelectProjection([new(SqlSemanticBuilder.Unalias(alias), column.Alias, type)]);
                 part = new CompiledStatement(query, ResultShape.Flat([column]));
             }
+            return RenderPart(part);
+        }
+
+        (SqlNode, ResultShape) RenderPart(IStatementPart part)
+        {
             var known = SessionProfileFacts.ExactProfile(terminal, model, token);
             foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
                 p => SqlRenderer.Compile(part, p, null), rejected, token))

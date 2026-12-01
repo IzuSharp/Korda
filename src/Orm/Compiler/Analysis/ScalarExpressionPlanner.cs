@@ -11,7 +11,7 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal sealed record ScalarProblem(IOperation Origin, string Code, string Reason);
 
-internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token)
+internal sealed partial class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token, DtoProjection? dto = null)
 {
     internal SqlTypeDescriptor Int32Descriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_Int32), model.Compilation);
     internal SqlTypeDescriptor TextDescriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_String), model.Compilation);
@@ -50,17 +50,71 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         string? id = binding.OperationId;
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
+        if (id == "select.projection" && call.TargetMethod.Name == nameof(Sql.SelectDynamic) &&
+            call.TargetMethod.Parameters is [var dynamicFields] && FixedRowComparison.FieldSequence(dynamicFields.Type) is not null)
+            return Composite(call, binding, null, 1, false, parentGroup);
+        if (id == "model.n01.multisetsource.read-query" && NestedQueryProof.Recovery(call.TargetMethod))
+        {
+            if (NestedQueryProof.OriginalQuery(call, matcher) is null || call.Arguments is not [{ Value: IInvocationOperation shape }] ||
+                matcher.Match(shape.TargetMethod).Binding?.OperationId != "select.projection-shape")
+                return Reject(call, "ORMPC003", "Recovering a multiset requires its original query and an explicit projection.");
+            return Composite(call, binding, null, 1, false, parentGroup);
+        }
+        if (id == "model.n01.multiset.read-table" && call.Arguments is [{ Value: IInvocationOperation nested }] && NestedQueryProof.Collection(nested.TargetMethod))
+            return Composite(call, binding, null, 1, false, parentGroup);
+        if (id == "select.projection-shape" && call.Parent is IArgumentOperation { Parent: IInvocationOperation recovery } &&
+            NestedQueryProof.Recovery(recovery.TargetMethod))
+            return Composite(call, binding, null, 1, false, parentGroup);
+        if (id == "select.projection-shape" && (dto?.WholeProject?.Syntax == call.Syntax || dto is not null && dto.NestedProjects.Any(p => p.Syntax == call.Syntax)))
+            return Composite(call, binding, null, 1, false, parentGroup);
+        if (id == "select.projection-shape" && call.TargetMethod.TypeArguments is [INamedTypeSymbol shape] &&
+            FixedRowComparison.IsRecord(shape) && shape.Arity == 1 && call.TargetMethod.Parameters is [var allFields] &&
+            FixedRowComparison.FieldSequence(allFields.Type) is not null)
+            return Composite(call, binding, null, 1, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" && binding.ResultRuleId == "projection.row" &&
             FixedRowComparison.RowSubqueryKind(call.TargetMethod.ReturnType) == "Query")
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id == "nested.multiset" && NestedQueryProof.Collection(call.TargetMethod))
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+        if (id == "row.components" && ScalarFieldCompiler.OperandRead(call.TargetMethod))
+        {
+            bool multisetFields = call.Instance is IPropertyReferenceOperation { Property.GetMethod: { } getter, Instance: IInvocationOperation get } &&
+                matcher.Match(getter).Binding?.OperationId == "model.n01.multisetsource.read-fields" &&
+                matcher.Match(get.TargetMethod).Binding?.OperationId == "model.n01.multiset.read-table";
+            if (!multisetFields && (call.Instance is not IInvocationOperation receiver || receiver.TargetMethod.ContainingType.Name != nameof(ExtendedRowOperations) ||
+                receiver.TargetMethod.Name is not (nameof(ExtendedRowOperations.GetNullTestRow) or nameof(ExtendedRowOperations.GetRow))))
+                return Reject(call, "ORMPC003", "The typed operand requires a proved original set of row fields.");
+            return Composite(call, binding, null, 2, false, parentGroup);
+        }
+        if (id is "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row")
+        {
+            if (call.Arguments is not [{ Value: IInvocationOperation source }]) return Reject(call, "ORMPC003", "The original row was not proved.");
+            bool supported = id == "model.n01.rowisnull.read-field" ? matcher.Match(source.TargetMethod).Binding?.OperationId == "row.null-test" :
+                FixedRowComparison.PositionalAggregate(source.TargetMethod) || ScalarFieldCompiler.VariableAggregate(source.TargetMethod);
+            if (!supported) return Reject(call, "ORMPC012", "This row-model source has no frozen field proof.");
+            return Composite(call, binding, null, 1, false, parentGroup);
+        }
+        if (id is "nested.multiset-agg" or "nested.multiset-agg-distinct" && ScalarFieldCompiler.VariableAggregate(call.TargetMethod))
+            return Composite(call, binding, null, 1, false, parentGroup);
+        if (id == "row.static-mapping" && RowMappingProof.Matches(call.TargetMethod))
+            return Composite(call, binding, null, 2, false, parentGroup);
+        if (id is "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" && DtoProjectionProof.DeclaredNested(call.TargetMethod))
+            return Composite(call, binding, null, 3, false, parentGroup);
+        if (id is "nested.multiset-agg" or "nested.multiset-agg-distinct" && FixedRowComparison.PositionalAggregate(call.TargetMethod))
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+        if (id == "row.collector") return Collector(call, binding, parentGroup);
         if (FixedRowComparison.IsOperation(id))
         {
             if (!FixedRowComparison.Supports(binding, call.TargetMethod))
                 return Reject(call, "ORMPC012", "The row operation requires fixed SQL fields with typed scalar recipes.");
             int arity = call.TargetMethod.Parameters.Length;
-            return Composite(call, binding, null, arity, false, parentGroup);
+            var row = Composite(call, binding, null, arity, false, parentGroup);
+            if (row is null || !FixedRowComparison.DegreeAccessor(call.TargetMethod)) return row;
+            var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
+            try { return row with { ConstantValue = fields.Row(row.Operands.Single()).Types.Length }; }
+            catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
         if (ScalarComparisonRecipe.Matches(id))
         {
@@ -114,10 +168,21 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        int id = binding.OperationId == "atom.a02.value" ? nextGroup++ : -1;
+        ScalarExpressionPlan? degree = null;
         foreach (var argument in arguments)
         {
             var kind = argument.Parameter!.Ordinal == 0 ? EvaluationInputKind.RawValue : EvaluationInputKind.Barrier;
-            inputs.Add(Input(argument, operation, inputs.Count, kind, [], null));
+            int start = Steps.Count;
+            if (id >= 0 && kind == EvaluationInputKind.RawValue && argument.Value is IInvocationOperation size &&
+                FixedRowComparison.DegreeAccessor(size.TargetMethod))
+            {
+                // An unproved receiver still works as a normal C# scalar value. Probe without
+                // changing the existing captures or recording failures on that ordinary path.
+                var probe = new ScalarExpressionPlanner(model, site, matcher, token);
+                if (probe.Build(size) is { ConstantValue: int }) degree = Build(size, id);
+            }
+            inputs.Add(Input(argument, operation, inputs.Count, kind, [.. Enumerable.Range(start, Steps.Count - start)], null));
         }
         if (binding.OperationId == "atom.a02.literal")
         {
@@ -131,9 +196,18 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 return Reject(value.Value, "ORMPC008", "NULL cannot be a structural literal of a required SQL type.");
             return new(binding, call, constant.Value, null, [], []);
         }
-        int id = nextGroup++;
         int captured = FinishGroup(call, binding, operation, inputs, id, parentGroup).Single().CaptureOrdinal;
-        return new(binding, call, null, captured, [], []);
+        return new(binding, call, null, captured, degree is null ? [] : [degree], []);
+    }
+
+    private ScalarExpressionPlan? ProjectedField(IOperation expression, int parentGroup)
+    {
+        expression = FixedRowComparison.UnwrapField(expression);
+        if (expression is not IInvocationOperation call || call.TargetMethod.Name != "As") return Build(expression, parentGroup);
+        var (binding, error) = matcher.Match(call.TargetMethod);
+        if (error is not null || binding?.OperationId != "metadata.a01.field.as" || call.TargetMethod.Parameters is not [_, var alias] ||
+            alias.Type.SpecialType != SpecialType.System_String) return Build(expression, parentGroup);
+        return Composite(call, binding, null, 2, false, parentGroup);
     }
 
     private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol? field,
@@ -145,13 +219,22 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         int id = nextGroup++;
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) ? 1 : 0;
+        int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) || ScalarFieldCompiler.OperandRead(call.TargetMethod) || NestedQueryProof.Recovery(call.TargetMethod) ? 1 : 0;
         var children = new ScalarExpressionPlan?[arity + receiverCount];
+        MethodBinding? receiverProperty = null;
         if (receiverCount == 1)
         {
             var receiver = call.Instance!;
+            var original = receiver;
+            if (receiver is IPropertyReferenceOperation { Property.GetMethod: { } getter, Instance: { } instance })
+            {
+                receiverProperty = matcher.Match(getter).Binding;
+                if (receiverProperty?.OperationId != "model.n01.multisetsource.read-fields" || receiverProperty.ReplayRecipeId is null)
+                    return Reject(receiver, "ORMPC003", "This row operand has no bound source field list.");
+                original = instance;
+            }
             int start = Steps.Count, group = nextGroup;
-            var stage = Build(receiver, id);
+            var stage = Build(original, id);
             if (stage is null) return null;
             children[0] = stage;
             int step = Steps.Count;
@@ -160,37 +243,114 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 model.GetConversion((ExpressionSyntax)receiver.Syntax, token), -1, null, group, null));
         }
         var rowList = ImmutableArray.CreateBuilder<ScalarExpressionPlan>();
-        ComparisonKind? rowComparator = null;
+        object? structural = null;
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
+            if (ScalarFieldCompiler.OperandRead(call.TargetMethod))
+            {
+                if (parameter.Ordinal == 0)
+                {
+                    if (argument.Value.ConstantValue is not { HasValue: true, Value: int index })
+                        return Reject(argument.Value, "ORMPC004", "A typed row operand requires a constant zero-based index.");
+                    structural = index;
+                }
+                else if (ScalarValueType.Find(call.TargetMethod.TypeArguments.Single()) is not { } declared || !KnownDescriptor(model, argument.Value, declared.Member))
+                    return Reject(argument.Value, "ORMPC004", "The SQL type of the requested row field must be known.");
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null, receiverInputs: 1));
+                continue;
+            }
+            if (binding.OperationId == "row.static-mapping" && parameter.Ordinal == 1)
+            {
+                if (RowMappingProof.Identity(call, out var diagnostic) is not { } mapping)
+                    return Reject(argument.Value, diagnostic, "A row mapping requires its generated closed target identity.");
+                structural = mapping;
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
+            if ((DtoProjectionProof.DeclaredNested(call.TargetMethod) || call.TargetMethod.Name == nameof(Sql.Multiset) && NestedQueryProof.Collection(call.TargetMethod)) && parameter.Ordinal is 1 or 2)
+            {
+                if (argument.Value.ConstantValue is not { HasValue: true, Value: null })
+                    return Reject(argument.Value, "ORMPC004", "A mapped nested projection requires known mapping and budget arguments.");
+                if (argument.ArgumentKind != ArgumentKind.DefaultValue)
+                    inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             if (binding.OperationId is "row.compare" or "row.quantified" or "row.subquery-compare" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
             {
                 if (argument.Value.ConstantValue is not { HasValue: true, Value: int value })
                     return Reject(argument.Value, "ORMPC004", "A row comparator requires a C# constant.");
-                rowComparator = (ComparisonKind)value;
-                if (!Enum.IsDefined(rowComparator.Value))
+                var rowComparator = (ComparisonKind)value;
+                structural = rowComparator;
+                if (!Enum.IsDefined(rowComparator))
                     return Reject(argument.Value, "ORMPC008", SqlSemanticBuilder.UnsupportedType("Row.Compare").Message);
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
-            if (binding.OperationId == "row.membership" && FixedRowComparison.RecordSequence(parameter.Type) is not null)
+            if ((binding.OperationId == "metadata.a01.field.as" || binding.OperationId == "nested.multiset" && call.TargetMethod.Name == nameof(Sql.AsMultiset)) && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_String)
+            {
+                if (argument.Value.ConstantValue is not { HasValue: true } constant)
+                    return Reject(argument.Value, "ORMPC004", "A projected field alias requires a C# constant.");
+                string? alias = (string?)constant.Value;
+                try { _ = Sql.One().As(alias!); }
+                catch (Exception invalid) when (invalid is KordaOrmException || invalid is ArgumentException && invalid.Data["KordaCode"] is string)
+                { return Reject(argument.Value, "ORMPC008", invalid.Message); }
+                structural = alias;
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
+            if (binding.OperationId == "row.membership" && (FixedRowComparison.RecordSequence(parameter.Type) is not null ||
+                FixedRowComparison.DynamicRecordSequence(parameter.Type)))
             {
                 if (FixedRowComparison.RecordSequenceLength(argument.Value) is null)
                     return Reject(argument.Value, "ORMPC004", "A row list requires a statically proved finite array.");
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
-            if (binding.OperationId == "row.membership" && FixedRowComparison.SqlRowSequence(parameter.Type) is not null)
+            if (FixedRowComparison.ObjectSequence(parameter.Type) && binding.OperationId is "row.range" or "row.compare" or "row.constructor")
             {
+                if (FixedRowComparison.ObjectCarriers(argument.Value) is not { } carriers)
+                    return Reject(argument.Value, "ORMPC004", "A finite row value array must prove each boxed CLR carrier.");
+                if (binding.OperationId == "row.constructor" && carriers.Any(t => t.SpecialType is not
+                    (SpecialType.System_Boolean or SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 or
+                     SpecialType.System_Double or SpecialType.System_Decimal)))
+                    return Reject(argument.Value, "ORMPC004", "The untyped value constructor requires a known non-null built-in carrier.");
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
+                continue;
+            }
+            bool fieldSequence = FixedRowComparison.FieldSequence(parameter.Type) is not null;
+            if (fieldSequence || binding.OperationId == "row.membership" && FixedRowComparison.SqlRowSequence(parameter.Type) is not null)
+            {
+                var converted = argument.Value is IConversionOperation { IsImplicit: true, OperatorMethod: null } c ? c.Operand : argument.Value;
+                if (!fieldSequence && converted is IInvocationOperation collector && collector.TargetMethod.ContainingType.Name == nameof(SqlRows))
+                {
+                    int begin = Steps.Count, groupId = nextGroup;
+                    var contribution = Build(collector, id);
+                    if (contribution is null) return null;
+                    if (contribution.Collector is null) return Reject(collector, "ORMPC004", "The collector has unproved selectors.");
+                    children[parameter.Ordinal + receiverCount] = contribution;
+                    inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.NestedResult,
+                        [.. Enumerable.Range(begin, Steps.Count - begin)], groupId));
+                    continue;
+                }
+                if (fieldSequence && converted is IInvocationOperation getFields && FixedRowComparison.FieldAccessor(getFields.TargetMethod))
+                {
+                    int begin = Steps.Count, groupId = nextGroup;
+                    var fields = Build(getFields, id);
+                    if (fields is null) return null;
+                    children[parameter.Ordinal + receiverCount] = fields;
+                    inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.NestedResult,
+                        [.. Enumerable.Range(begin, Steps.Count - begin)], groupId));
+                    continue;
+                }
                 if (FixedRowComparison.SequenceElements(argument.Value) is not { } elements)
                     return Reject(argument.Value, "ORMPC004", "A SQL row list requires a statically proved finite array.");
                 int firstStep = Steps.Count;
                 foreach (var element in elements)
                 {
-                    var row = Build(element, id);
+                    var row = fieldSequence ? ProjectedField(element, id) : Build(element, id);
                     if (row is null) return null;
-                    if (row.Binding.OperationId != "row.constructor")
+                    if (!fieldSequence && row.Binding.OperationId != "row.constructor")
                         return Reject(element, "ORMPC003", "A SQL row list requires a proved row construction.");
                     rowList.Add(row);
                 }
@@ -200,7 +360,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             }
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                (binding.OperationId is "row.constructor" or "row.compare" or "row.range" or "row.record" ||
+                (binding.OperationId is "row.constructor" or "row.compare" or "row.overlaps" or "row.range" or "row.record" ||
                  (signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
                  allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == expected))
             {
@@ -212,7 +372,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 return Reject(argument.Value, "ORMPC012", "The field operand must match the registered scalar type.");
             int start = Steps.Count;
             int group = nextGroup;
-            var child = Build(argument.Value, id);
+            var child = binding.OperationId == "row.constructor" || binding.OperationId == "nested.multiset" && parameter.Type.Name == nameof(IField)
+                ? ProjectedField(argument.Value, id) : Build(argument.Value, id);
             if (child is null) return null;
             children[parameter.Ordinal + receiverCount] = child;
             bool nested = nextGroup != group;
@@ -222,21 +383,38 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         }
         // Ordinary scalar and row comparisons use the left field descriptors to snapshot raw operands.
         ImmutableArray<SqlTypeDescriptor> receiverTypes = default;
+        ImmutableArray<string?> recordConversions = default;
         if (inputs.Any(i => i.Kind == EvaluationInputKind.RawValue) &&
-            (binding.OperationId is "row.compare" or "row.range" or "row.record" or "row.membership" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
+            (binding.OperationId is "row.compare" or "row.overlaps" or "row.range" or "row.record" or "row.membership" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
         {
             var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
             try
             {
                 var receiver = children[0]!;
                 if (binding.OperationId == "row.range" && call.TargetMethod.Name == "And") receiver = receiver.Operands[0];
-                receiverTypes = binding.OperationId is "row.compare" or "row.range" or "row.record" or "row.membership" ? fields.Row(receiver).Types :
-                    [fields.Text(receiver).TypeDescriptor];
+                if (binding.OperationId is "row.compare" or "row.overlaps" or "row.range" or "row.record" or "row.membership")
+                {
+                    var row = fields.Row(receiver);
+                    receiverTypes = row.Types;
+                    if (inputs.Any(input => FixedRowComparison.IsDynamicRecord(input.ParameterType) || FixedRowComparison.DynamicRecordSequence(input.ParameterType)))
+                        recordConversions = row.ConversionIds;
+                }
+                else receiverTypes = [fields.Text(receiver).TypeDescriptor];
             }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
+        foreach (var input in inputs.Where(input => !receiverTypes.IsDefault && FixedRowComparison.ObjectSequence(input.ParameterType)))
+        {
+            var carriers = FixedRowComparison.ObjectCarriers(input.Expression)!.Value;
+            try { ExtendedRowOperations.RequireVariableDegree(receiverTypes.Length, carriers.Length); }
+            catch (KordaOrmException invalid) { return Reject(input.Expression, "ORMPC008", invalid.Message); }
+            for (int i = 0; i < carriers.Length; i++)
+                if (ScalarValueType.Find(carriers[i])!.Descriptor.ClrIdentity != receiverTypes[i].ClrIdentity)
+                    return Reject(input.Expression, "ORMPC004", "The boxed value does not prove the declared SQL field carrier.");
+        }
         var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, receiverTypes);
-        return new(binding, call, rowComparator, null, [.. children.OfType<ScalarExpressionPlan>(), .. rowList], rawCaptures);
+        return new(binding, call, structural, null, [.. children.OfType<ScalarExpressionPlan>(), .. rowList], rawCaptures)
+            { RecordConversions = recordConversions, ReceiverProperty = receiverProperty };
     }
 
     internal void CaptureColumnComparison(SchemaComparison comparison)
@@ -309,8 +487,13 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             // The CLR row is one C# argument. Its readonly components are frozen after every argument was evaluated.
             var sequence = FixedRowComparison.RecordSequence(value.ParameterType);
             var record = sequence ?? (FixedRowComparison.IsRecord(value.ParameterType) ? (INamedTypeSymbol)value.ParameterType : null);
-            ImmutableArray<ITypeSymbol> components = record?.TypeArguments ?? [value.ParameterType];
-            int count = sequence is null ? 1 : FixedRowComparison.RecordSequenceLength(value.Expression)!.Value;
+            bool dynamicRows = FixedRowComparison.DynamicRecordSequence(value.ParameterType);
+            bool dynamicRecord = dynamicRows || FixedRowComparison.IsDynamicRecord(value.ParameterType);
+            ImmutableArray<ITypeSymbol> components = dynamicRecord
+                ? [.. receiverTypes.Select(type => ScalarValueType.Of(type).Symbol(model.Compilation))]
+                : FixedRowComparison.ObjectSequence(value.ParameterType) ? FixedRowComparison.ObjectCarriers(value.Expression)!.Value
+                : record?.TypeArguments ?? [value.ParameterType];
+            int count = sequence is null && !dynamicRows ? 1 : FixedRowComparison.RecordSequenceLength(value.Expression)!.Value;
             for (int offset = 0; offset < count * components.Length; offset++)
             {
                 int index = offset % components.Length;
@@ -320,7 +503,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                     [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], component));
                 var descriptor = Metadata(component, model.Compilation,
-                    receiverTypes.IsDefault ? inferredType : receiverTypes[record is not null ? index : result.Count]);
+                    receiverTypes.IsDefault ? inferredType : receiverTypes[record is not null || dynamicRecord ? index : result.Count]);
                 Captures.Add(new(ordinal, component, descriptor, value.Expression, operation, value.ParameterOrdinal,
                     capture, null, step, result.Count));
                 result.Add(new(result.Count, ordinal, component, descriptor));

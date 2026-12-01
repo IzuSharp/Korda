@@ -134,6 +134,10 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         var operands = expression.Operands;
         switch (expression.Binding.OperationId)
         {
+            case "model.operator-converse":
+                try { return Predicate(operands.Single()).Converse(); }
+                catch (KordaOrmException invalid) { throw new ScalarValidationException(expression.Invocation, invalid); }
+            case "row.overlaps":
             case "row.compare":
             case "row.subquery-compare":
             case "row.quantified":
