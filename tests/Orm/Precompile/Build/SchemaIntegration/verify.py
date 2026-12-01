@@ -9,6 +9,7 @@ import sys
 import time
 from xml.etree import ElementTree as XML
 
+import cancellation
 import capability_selection
 import provider_assets
 
@@ -215,7 +216,10 @@ while not (root / "resume-physical").exists():
             XML.SubElement(items, "KordaOrmProviderCatalog", Include=str(asset), KordaOrmProviderFamily=family,
                            KordaOrmCohort="0.4.0", KordaOrmCatalogSha256=hashlib.sha256(asset.read_bytes()).hexdigest())
         XML.ElementTree(project).write(path, encoding="utf-8")
+        previous = root / "cancel-previous"
+        cancellation.preserve(obj, previous)
         build("--no-restore")
+        cancellation.verify(obj, previous, host / "Korda.Orm.Compiler.dll", schema, private_config)
         selected = json.loads((store / "current.json").read_bytes())
         combined = json.loads((store / "generations" / selected["inputHash"] / "manifest.json").read_bytes())
         assert combined["sites"][0]["candidates"] == [candidate]

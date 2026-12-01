@@ -41,10 +41,30 @@ def rendering_abi(row):
     return (actual == methods.get(row["DocumentationId"]) and row["GenericArity"] == 1 and
             row["RefKinds"] == ["none"] * len(row["ParameterTypes"]))
 
-def inspect(root, binding_path=BINDINGS):
+def verify_source_boundaries(family):
+    # The pin exposes a QOM interface for Convert and a no-type implementation file.
+    # The similarly named Java conversion utility does not implement this SQL operator.
+    if family["FamilyId"] == "E05":
+        entries = {row["Id"]: row for row in family["SourceEntries"]}
+        for source_id, kind, file in (
+                ("qom.Convert", "qom", "QOM.java"),
+                ("no-type.impl.ConvertDateTime", "no-type-file", "ConvertDateTime.java")):
+            row = entries.get(source_id)
+            if (row is None or row["Disposition"] != "source-unavailable" or row["Kind"] != kind or
+                    row["File"] != "jOOQ/src/main/java/org/jooq/impl/" + file):
+                raise ValueError(f"Incorrect pinned source evidence for {source_id}")
+    elif family["FamilyId"] == "X05":
+        absent = {"boundary.match-recognize", "boundary.model", "boundary.unpivot"}
+        documented = {row["Id"]: row for row in family["SourceEntries"] if row["Kind"] == "documented-boundary"}
+        classified_absent = {key for key, row in documented.items() if row["Disposition"] == "absent-in-pin"}
+        if classified_absent != absent:
+            raise ValueError(f"Incorrect absent-in-pin sources: {sorted(classified_absent ^ absent)}")
+
+
+def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     dispositions = source_catalog.verify(root)
     source, source_hash = source_catalog.read(root / "catalog.json")
-    bindings, _ = source_catalog.read(binding_path)
+    bindings, binding_hash = source_catalog.read(binding_path)
     source_catalog.keys(bindings, "FormatVersion", "Bindings")
     source_catalog.require(bindings["FormatVersion"] == 1, "Unknown binding format")
     registered = {}
@@ -59,6 +79,9 @@ def inspect(root, binding_path=BINDINGS):
         registered[key] = row
         doc_ids.add(doc)
     operations = defaultdict(set)
+    profile_cells = []
+    operation_families = defaultdict(set)
+    method_metadata = {}
     core_names = set()
     dialect_names = set()
     qom_names = set()
@@ -70,11 +93,18 @@ def inspect(root, binding_path=BINDINGS):
         path = Path(entry["Path"])
         data = json.loads((root / path).read_bytes())
         if path.parts[0] == "profiles":
+            profile_cells.append({(r["OperationId"], r["AvailabilityId"]) for r in data["Entries"]})
             unfinished[path.stem] = sum(r["State"] == "Unimplemented" for r in data["Entries"])
             continue
+        verify_source_boundaries(data)
         for operation in data["Operations"]:
+            if missing_report is not None:
+                operation_families[operation["OperationId"]].add(data["FamilyId"])
             for method in operation["CSharpMethods"]:
-                operations[source_catalog.public_method_key(method)].add(operation["OperationId"])
+                key = source_catalog.public_method_key(method)
+                operations[key].add(operation["OperationId"])
+                if missing_report is not None:
+                    method_metadata.setdefault(key, method)
         for signature in data["Signatures"]:
             owner = signature["DeclaringType"]
             method = signature["Id"][len(owner) + 1:].rsplit(".", 1)[0]
@@ -103,7 +133,17 @@ def inspect(root, binding_path=BINDINGS):
     }
     if tuple(denominator.values()) != (552, 41, 20, 433, 173, 74, 124):
         raise ValueError(f"Unexpected jOOQ declaration, renderer or no-type denominator: {denominator}")
+    kinds = ("delete", "insert", "update")
+    pairs = [{"ReceiverKind": kind, "OperationId": f"returning.{kind}.fixed", "AvailabilityId": f"returning.{kind}.fixed"}
+             for kind in kinds]
+    expected = {entry["OperationId"] for entry in pairs}
     for key, row in registered.items():
+        if operations.get(key) == expected or "ReceiverOperations" in row:
+            if (operations.get(key) != expected or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or
+                    row["AvailabilityId"] is not None or row.get("ReceiverOperations") != pairs or
+                    any((entry["OperationId"], entry["AvailabilityId"]) not in cells for cells in profile_cells for entry in pairs)):
+                raise ValueError(f"ORMPC026 invalid RETURNING receiver entries {row['DocumentationId']}")
+            continue
         if row["Assembly"].startswith("Korda.Orm.Execution,"):
             # Terminals belong to the C07 ABI. Resolve them against the real execution reference in the host test.
             continue
@@ -112,6 +152,18 @@ def inspect(root, binding_path=BINDINGS):
         if row["OperationId"] not in operations.get(key, ()):
             raise ValueError(f"ORMPC026 wrong method or operation {row['DocumentationId']}")
     missing = operations.keys() - registered.keys()
+    if missing_report is not None:
+        signatures = []
+        for key in sorted(missing):
+            owners = [{"OperationId": op, "Families": sorted(operation_families[op])} for op in sorted(operations[key])]
+            signatures.append({**method_metadata[key], "Operations": owners})
+        report = {"SourceCatalogHash": source_hash, "MethodBindingsHash": binding_hash,
+                  "PublicSqlSignatures": len(operations), "MissingBindings": signatures}
+        missing_report.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=missing_report.parent) as directory:
+            file = Path(directory) / "report.json"
+            file.write_bytes(source_catalog.canonical(report))
+            file.replace(missing_report)
     return source, source_hash, {"FormatVersion": 1, "Families": families}, {
         "PinnedSurface": denominator,
         "PublicSqlSignatures": len(operations),
@@ -154,13 +206,14 @@ def stage(root, destination, source, source_hash, coverage):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, default=source_catalog.ROOT)
+    parser.add_argument("--missing-bindings", type=Path, metavar="FILE", help="write the exact missing CLR signatures and their SQL operations, including on strict failure")
     parser.add_argument("--strict", action="store_true", help="require complete implementation and binding coverage")
     parser.add_argument("--upstream", type=Path, help="audit the pinned local jOOQ checkout")
     parser.add_argument("--package-output", type=Path, help="stage a new host catalogue from the checked source")
     args = parser.parse_args()
     if args.upstream:
         audit_upstream(args.upstream.resolve())
-    source, digest, coverage, summary = inspect(args.catalog)
+    source, digest, coverage, summary = inspect(args.catalog, missing_report=args.missing_bindings)
     print(json.dumps(summary, indent=2))
     if args.strict and (summary["MissingBindings"] or summary["SignatureDispositions"].get("required-planned")
                         or any(summary["UnimplementedProfileCells"].values())):

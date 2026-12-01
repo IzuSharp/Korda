@@ -19,6 +19,25 @@ internal static class SchemaCommands
     private static int Keep(SqliteConnection db, SqliteServices services, int limit) =>
         DmlOperations.Where(predicate: Sql.False(), command: Sql.DeleteFrom(Tables.Archive.Table)).Execute(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
 
+    private static T Mark<T>(List<string> events, string name, T value) { events.Add(name); return value; }
+
+    private static int DeleteByKey(SqliteConnection db, SqliteServices services, int limit, decimal key, List<string> events) =>
+        Sql.DeleteFrom(Tables.Archive.Table).Where(Tables.Archive.Id.Eq(checked((long)Mark(events, "key", key))))
+            .Execute(OrmSession.Borrow(db, SqliteProfile.Create(Mark(events, "profile", limit)), services));
+
+    private static Task<int> DeleteRange(SqliteConnection db, SqliteServices services, int limit, long threshold,
+        List<string> events, CancellationToken token) =>
+        MutationExecutionExtensions.ExecuteAsync(cancellationToken: Mark(events, "token", token),
+            mutation: DmlOperations.Where(predicate: FieldOperations.Ge(right: Mark(events, "key", threshold), left: Tables.Archive.Id),
+                command: Sql.DeleteFrom(Tables.Archive.Table)), session: OrmSession.Borrow(db, SqliteProfile.Create(Mark(events, "profile", limit)), services));
+
+    private static long ReturningInsert(SqliteConnection db, SqliteServices services, int limit) =>
+        Sql.InsertInto(Tables.Archive.Table).DefaultValues().ReturningResult(Tables.Archive.Id).Single(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+
+    private static Task<long> ReturningDelete(SqliteConnection db, SqliteServices services, int limit, CancellationToken token) =>
+        QueryExecutionExtensions.FirstOrDefaultAsync(cancellationToken: token, session: OrmSession.Borrow(db, SqliteProfile.Create(limit), services), mutation:
+            DmlOperations.ReturningResult(f1: Tables.Archive.Id, command: (Mutation)Sql.DeleteFrom(Tables.Archive.Table).Where(Sql.True())));
+
     internal static void Verify(SqliteConnection db)
     {
         long Count(string predicate)
@@ -31,6 +50,31 @@ internal static class SchemaCommands
         {
             var profile = SqliteProfile.Create(limit);
             var services = new SqliteServices(profile, SqliteServices.DefaultCodecs);
+            using var seed = db.CreateCommand();
+            seed.CommandText = "INSERT INTO Archive(Id) VALUES(7100000001),(7100000002),(7100000003)";
+            seed.ExecuteNonQuery();
+            var events = new List<string>();
+            try { DeleteByKey(db, services, limit, decimal.MaxValue, events); throw new Exception("Expected a checked overflow."); }
+            catch (OverflowException) { }
+            if (string.Join(",", events) != "key" || Count("WHERE Id >= 7100000001") != 3)
+                throw new Exception("The failing conversion crossed the session or changed a row.");
+            events.Clear();
+            long initialSlot = Sql.Param("probe", SqlTypes.Int64).Id.Value;
+            int removed = DeleteByKey(db, services, limit, 7100000002, events);
+            long allocated = Sql.Param("probe", SqlTypes.Int64).Id.Value - initialSlot - 1;
+            if (removed != 1 || Count("WHERE Id = 7100000002") != 0 || Count("WHERE Id >= 7100000001") != 2 ||
+                string.Join(",", events) != "key,profile" || allocated != (limit == 32766 ? 0 : 1))
+                throw new Exception($"Keyed deletion lost its row, typed capture or expected route: {removed}, {allocated}.");
+            events.Clear();
+            var cancellation = new CancellationToken(canceled: true);
+            try { _ = DeleteRange(db, services, limit, 7100000003, events, cancellation); throw new Exception("Expected cancellation."); }
+            catch (OperationCanceledException error) when (error.CancellationToken == cancellation) { }
+            if (string.Join(",", events) != "token,key,profile" || Count("WHERE Id = 7100000003") != 1)
+                throw new Exception("Cancellation changed the database or named argument order.");
+            events.Clear();
+            if (DeleteRange(db, services, limit, 7100000003, events, default).GetAwaiter().GetResult() != 1 ||
+                string.Join(",", events) != "token,key,profile" || Count("WHERE Id >= 7100000001") != 1)
+                throw new Exception("The range, evaluation count or reusable connection changed.");
             long before = Count("");
             long defaults = Count("WHERE Id = 19");
             var canceled = new CancellationToken(canceled: true);
@@ -40,6 +84,13 @@ internal static class SchemaCommands
                 Count("WHERE Id = 19") != defaults + 2 || Keep(db, services, limit) != 0 || Count("") != before + 2 ||
                 Delete(db, services, limit).GetAwaiter().GetResult() != before + 2 || Count("") != 0)
                 throw new Exception("A nonquery changed the affected-row count, selected SQL target, or database contents.");
+            if (ReturningInsert(db, services, limit) != 19 || Count("WHERE Id = 19") != 1)
+                throw new Exception("RETURNING lost the inserted database default or inserted an extra row.");
+            try { _ = ReturningDelete(db, services, limit, canceled); throw new Exception("Expected pre-return cancellation."); }
+            catch (OperationCanceledException error) when (error.CancellationToken == canceled) { }
+            if (Count("") != 1 || ReturningDelete(db, services, limit, default).GetAwaiter().GetResult() != 19 ||
+                ReturningDelete(db, services, limit, default).GetAwaiter().GetResult() != 0 || Count("") != 0)
+                throw new Exception("DELETE RETURNING changed cancellation, empty-result cardinality or database state.");
         }
     }
 }

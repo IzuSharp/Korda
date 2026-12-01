@@ -129,6 +129,20 @@ var first = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>(
     .First(call => call.Expression.ToString().EndsWith(".First", StringComparison.Ordinal));
 var firstSymbol = (IMethodSymbol)model.GetSymbolInfo(first).Symbol!;
 string? firstId = (firstSymbol.ReducedFrom ?? firstSymbol).OriginalDefinition.GetDocumentationCommentId();
+foreach (Action<JsonObject> corrupt in new Action<JsonObject>[] {
+    row => row["ReceiverOperations"]!.AsArray().RemoveAt(2),
+    row => row["ReceiverOperations"]![1]!["ReceiverKind"] = "delete",
+    row => row["ReceiverOperations"]![2]!["OperationId"] = "returning.insert.fixed",
+    row => row["ReceiverOperations"]![1]!["AvailabilityId"] = "returning.delete.fixed",
+    row => row["OperationId"] = "returning.insert.fixed",
+    row => row.Remove("ReceiverOperations"),
+    row => row["ReturnType"] = "System.Void" })
+{
+    var metadata = Bindings();
+    var fixedDegree = metadata["Bindings"]!.AsArray().Single(row => row!["ReceiverOperations"] != null)!.AsObject();
+    corrupt(fixedDegree);
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadata.ToJsonString())), "malformed fixed RETURNING receiver metadata");
+}
 var wrong = Bindings();
 wrong["Bindings"]!.AsArray().Single(row => (string?)row!["DocumentationId"] == firstId)!["ReturnType"] = "System.Void";
 var altered = MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrong.ToJsonString()));
