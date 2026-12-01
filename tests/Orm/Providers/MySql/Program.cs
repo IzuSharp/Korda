@@ -37,6 +37,7 @@ await using (var wrong = new MySqlConnection(wrongClient.ConnectionString))
 }
 await IntegerValueCases.Run(session, db, services);
 await IntegerValuesTableTests.Run(session, db, services.Profile);
+await BooleanResultTests.Run(session, db, services);
 await DurationCases.Run(db, services);
 await DurationCases.CheckFluent(session, services.Profile);
 await ScalarTests.Run(db,services);
