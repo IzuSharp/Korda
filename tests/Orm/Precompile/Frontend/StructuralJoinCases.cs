@@ -26,6 +26,35 @@ internal static partial class StructuralJoinCases
         VerifyCases(basis, profiles, Cases(), "relation.closed-join");
     }
 
+    internal static void VerifySources(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        const string code = """
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            using System.Collections.Generic;
+            class UnprovedSources
+            {
+                int RuntimeName(OrmSession session, string alias) =>
+                    Sql.Select(Sql.One()).From(TableAliases.As(Table.Define(Sql.Name("data")), alias)).First(session);
+                int UnprovedTables(OrmSession session, IEnumerable<TableLike> tables) =>
+                    SelectRelations.From(Sql.Select(Sql.One()), tables).First(session);
+            }
+            """;
+        var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("UnprovedSources.cs"));
+        var catalog = MethodBindingCatalog.Core;
+        var compilation = basis.AddSyntaxTrees(tree);
+        foreach (var policy in new[] { SqlPrecompilePolicy.Auto, SqlPrecompilePolicy.Require })
+        {
+            var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+                policy, profiles, catalog.Bindings, catalog.Matches, default);
+            if (sites.Length != 2 || sites.Any(site => site.Plan is not null ||
+                policy == SqlPrecompilePolicy.Require && site.Diagnostic?.Code != "ORMPC004"))
+                throw new InvalidDataException($"Unproved alias or table collection disposition changed under {policy}.");
+        }
+        VerifyCases(basis, profiles, SourceCases(), "relation.closed-source");
+    }
+
     internal static void VerifyFilters(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         const string code = """

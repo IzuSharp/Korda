@@ -60,6 +60,24 @@ internal sealed partial class StructuralSqlOperand
         else if (binding.OperationId == "declared.fragment" && id == "Korda.Orm.Sql.Fragment" &&
             ReadArguments() is [SqlProfile profile, string text, SqlTemplatePart[] children])
             result = Sql.Fragment(profile, text, children);
+        else if (binding.ResultRuleId == "relation.closed-source" && id == binding.SemanticRecipeId &&
+            id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
+        {
+            var receiver = call.Instance is null ? null : Read(call.Instance, call.Instance.Type!);
+            var args = ReadArguments();
+            result = method.ContainingType.Name switch
+            {
+                nameof(SelectRelations) => StructuralTableOperations.SelectRelationsCall(method.Name, args),
+                nameof(TableAliases) => StructuralTableOperations.TableAliasesCall(method.Name, args),
+                nameof(TableSampling) => StructuralTableOperations.TableSamplingCall(method.Name, args),
+                nameof(Sql) => StructuralTableOperations.SqlCall(method.Name, args),
+                nameof(SampleTable) when receiver is SampleTable sample => StructuralTableOperations.SampleTableCall(sample, method.Name, args),
+                _ => throw new Unproved(call, "ORMPC004", "The table source requires a known receiver.")
+            };
+            IncludesStructuralQuery = true;
+            recipes.Add(id);
+            return true;
+        }
         else if (binding.ResultRuleId == "query.closed-filter" && id == binding.SemanticRecipeId &&
             id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
         {

@@ -10,15 +10,15 @@ internal static class StructuralQueryCompiler
 {
     internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher)
     {
-        if (binding.ResultRuleId is "relation.closed-join" or "query.closed-filter") return true;
+        if (binding.ResultRuleId is "relation.closed-join" or "query.closed-filter" or "relation.closed-source") return true;
         if (binding.OperationId == "query.order" && source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value
             is IInvocationOperation before && matcher.Match(before.TargetMethod).Binding is { } prior)
             return IsStructural(before, prior, matcher);
         return binding.OperationId == "select.from" && source.Arguments.Any(arg =>
             arg.Parameter?.Ordinal == 1 && Unwrap(arg.Value) switch
             {
-                IInvocationOperation relation => matcher.Match(relation.TargetMethod).Binding?.ResultRuleId == "relation.closed-join",
-                IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.ResultRuleId == "relation.closed-join",
+                IInvocationOperation relation => matcher.Match(relation.TargetMethod).Binding?.ResultRuleId is "relation.closed-join" or "relation.closed-source",
+                IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.ResultRuleId is "relation.closed-join" or "relation.closed-source",
                 _ => false
             });
     }
