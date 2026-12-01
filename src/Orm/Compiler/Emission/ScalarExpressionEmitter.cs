@@ -334,7 +334,8 @@ internal sealed class ScalarExpressionEmitter
         if (!node.ConstantBindings.IsEmpty)
         {
             var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
-            var matcher = new KnownMethodMatcher(node.ConstantBindings, MethodBindingCatalog.Core.Matches);
+            // Repeated calls share one declaration while every occurrence remains in the replay proof below.
+            var matcher = new KnownMethodMatcher(node.ConstantBindings.Distinct(), MethodBindingCatalog.Core.Matches);
             var metadata = StructuralMetadataLiteral.Read(argument.Value, matcher, out _);
             if (metadata is null || !metadata.Bindings.SequenceEqual(node.ConstantBindings) || !Equals(metadata.Value, node.ConstantValue) ||
                 recipe != "Korda.Orm.Sql.Literal")
