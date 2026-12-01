@@ -482238,6 +482238,216 @@
           "AvailabilityId": "model.e13.jsonobjectagg.replace-onnull"
         }
       ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Array``2(Korda.Orm.SqlArrayType{``0,``1},System.Collections.Generic.IEnumerable{``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Array",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+        "System.Collections.Generic.IEnumerable`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "array.construct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Array",
+      "ResultRuleId": "array.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Array",
+      "AvailabilityId": "array.construct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ArrayFill``2(Korda.Orm.SqlArrayType{``0,``1},``1,System.Int32[],System.Int32[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ArrayFill",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+        "!!1",
+        "System.Int32[]",
+        "System.Int32[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "array.fill",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValueList",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ArrayFill",
+      "ResultRuleId": "array.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.ArrayFill",
+      "AvailabilityId": "array.fill"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ArrayFill``2(Korda.Orm.SqlArrayType{``0,``1},Korda.Orm.Field{``1},System.Int32[],System.Int32[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ArrayFill",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+        "Korda.Orm.Field`1<!!1>",
+        "System.Int32[]",
+        "System.Int32[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "array.fill",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValueList",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ArrayFill",
+      "ResultRuleId": "array.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.ArrayFill",
+      "AvailabilityId": "array.fill"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.StringToArray``1(Korda.Orm.SqlArrayType{``0,System.String},Korda.Orm.Field{System.String},System.String,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "StringToArray",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlArrayType`2<!!0,System.String>",
+        "Korda.Orm.Field`1<System.String>",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "array.from-string",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValue",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.StringToArray",
+      "ResultRuleId": "array.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.StringToArray",
+      "AvailabilityId": "array.from-string"
     }
   ]
 }

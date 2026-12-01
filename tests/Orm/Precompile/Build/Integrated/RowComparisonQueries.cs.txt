@@ -330,6 +330,35 @@ internal static class CompiledRows
     internal static int? RawSplitArray(Func<string> marker, Func<OrmSession> open) =>
         Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.NullableText),
             Sql.StringToArray(Sql.ArrayType(SqlTypes.NullableText), "red,green", ",", marker()))).First(open());
+
+    internal static int? RawSequence(Func<int, int> value, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32),
+            Sql.Array(values: new int[] { value(1), value(2) }, type: Sql.ArrayType(SqlTypes.Int32)),
+            Sql.Two(), SqlTypes.NullableInt32)).First(open());
+
+    internal static int? NonNullSequence(Func<int, string?> value, Func<OrmSession> open) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Text),
+            Sql.Array(Sql.ArrayType(SqlTypes.Text), new string[] { value(1)!, value(2)! }))).First(open());
+
+    internal static int? RawEmptySequence(OrmSession session) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), new int[0]))).First(session);
+
+    internal static int? RawVectorFill(Func<int, int> value, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayFill(bounds: new[] { value(0) },
+            value: value(7), dimensions: new[] { value(2) }, type: Sql.ArrayType(SqlTypes.Int32)), Sql.Zero(), SqlTypes.NullableInt32)).First(open());
+
+    internal static int? FieldVectorFill(OrmSession session) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayFill(Sql.ArrayType(SqlTypes.Int32), Sql.One(), [3]))).First(session);
+
+    internal static string? SplitMarker(OrmSession session) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.NullableText),
+            Sql.StringToArray(Sql.ArrayType(SqlTypes.NullableText), Sql.Literal("a|_"), "|", "_"),
+            Sql.Two(), SqlTypes.NullableText)).First(session);
+
+    internal static string? SplitWithoutMarker(OrmSession session) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.NullableText),
+            Sql.StringToArray(Sql.ArrayType(SqlTypes.NullableText), Sql.Literal("a|_"), "|"),
+            Sql.Two(), SqlTypes.NullableText)).First(session);
 #endif
 
     internal static int FrozenLimit(in CapturedParameter<int> count, Func<OrmSession> open) =>

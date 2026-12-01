@@ -24,9 +24,9 @@ internal static class ArrayInputPlanner
         try
         {
             if (reader.Read(root, root.Type!) is not Query<object> query || !reader.IncludesStructuralQuery ||
-                reader.TableReads.Count != 0 || ids.Used != 0 || reader.ArrayInputSlots.IsEmpty) return null;
+                reader.TableReads.Count != 0 || ids.Used != 0 || reader.ArrayInputSlots.IsDefault || !ReferenceEquals(query.Captured, ParameterValues.Empty)) return null;
             foreach (var slot in reader.ArrayInputSlots)
-                if (ClrIdentityBuilder.FromSymbol(slot.Argument.Parameter!.Type, model.Compilation) != slot.Descriptor.ClrIdentity)
+                if (ClrIdentityBuilder.FromSymbol(slot.Carrier, model.Compilation) != slot.Descriptor.ClrIdentity)
                     return null;
             if (reader.IncludesArrayLambda) QueryValidator.Validate(query.Node);
             problem = null;
@@ -47,13 +47,32 @@ internal sealed partial class ScalarExpressionPlanner
     internal void FreezeArrayInputs(ArrayInputQuery source)
     {
         var operation = RuntimeValuePlanner.Describe(source.Call, source.Method, model, token);
-        var descriptors = source.Slots.ToDictionary(slot => slot.Argument.Parameter!.Ordinal, slot => slot.Descriptor);
+        var raw = source.Method.ParameterRoles.Where(r => ArrayInputQuery.IsRaw(r.Role)).Select(r => r.ParameterOrdinal).ToHashSet();
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
         foreach (var argument in source.Arguments)
         {
-            var kind = descriptors.ContainsKey(argument.Parameter!.Ordinal) ? EvaluationInputKind.RawValue : EvaluationInputKind.Barrier;
+            var kind = raw.Contains(argument.Parameter!.Ordinal) ? EvaluationInputKind.RawValue : EvaluationInputKind.Barrier;
             inputs.Add(Input(argument, operation, inputs.Count, kind, [], null));
         }
-        FinishGroup(source.Call, source.Method, operation, inputs, nextGroup++, null, rawTypes: descriptors);
+        // Each fresh sequence is a single C# operand. Its elements are snapshotted
+        // only after all C# arguments, in the order used by the ordinary array body.
+        var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
+        var capture = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers(nameof(ParameterCapture.Capture)).OfType<IMethodSymbol>().Single();
+        var steps = ImmutableArray.CreateBuilder<int>();
+        var result = ImmutableArray.CreateBuilder<GroupResultSlot>();
+        foreach (var slot in source.Slots)
+        {
+            var carrier = slot.Carrier;
+            int index = Captures.Count, step = Steps.Count;
+            Steps.Add(new(step, EvaluationStepKind.Capture, source.Call.Syntax.Span, [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], carrier));
+            var descriptor = Metadata(carrier, model.Compilation, slot.Descriptor);
+            Captures.Add(new(index, carrier, descriptor, slot.Argument.Value, operation, slot.Argument.Parameter!.Ordinal,
+                capture.Construct(carrier), null, step, result.Count));
+            result.Add(new(result.Count, index, carrier, descriptor));
+            steps.Add(step);
+        }
+        int group = nextGroup++;
+        groups.Add(new(group, operation, source.Call.Syntax.Span, null, inputs.ToImmutable(), source.Method.EvaluationRecipeId,
+            steps.ToImmutable(), new(group, GroupName(group), result.ToImmutable())));
     }
 }

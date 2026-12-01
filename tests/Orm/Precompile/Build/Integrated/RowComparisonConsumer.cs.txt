@@ -304,6 +304,36 @@ internal static class RowComparisonConsumer
             }
             catch (KordaOrmException e) when (e.Code == "KORM-BIND-004" && e.Operation == "Capture") { }
             if (arrayTrace.Count != 0) throw new Exception("A failed split marker advanced to the session.");
+            var shapeTrace = new List<int>();
+            int ReadShape(int value) { shapeTrace.Add(value); return value; }
+            OrmSession ShapeSession() { shapeTrace.Add(-1); return session; }
+            int? Sequence(Func<int, int> read) => original ? OriginalRows.RawSequence(read, ShapeSession) : CompiledRows.RawSequence(read, ShapeSession);
+            VerifyArrayResult<int?>(() => Sequence(ReadShape), 2, "ArrayGet");
+            if (!shapeTrace.SequenceEqual([1, 2, -1])) throw new Exception("Sequence elements must be evaluated exactly once before the session.");
+            shapeTrace.Clear();
+            try
+            {
+                Sequence(x => { shapeTrace.Add(x); return x == 2 ? throw new FormatException("second") : x; });
+                throw new Exception("A failing array element was accepted.");
+            }
+            catch (FormatException e) when (e.Message == "second") { }
+            if (!shapeTrace.SequenceEqual([1, 2])) throw new Exception("An element getter advanced to the session.");
+            shapeTrace.Clear();
+            string? MissingText(int i) { shapeTrace.Add(i); return i == 1 ? null : "second"; }
+            try
+            {
+                _ = original ? OriginalRows.NonNullSequence(MissingText, ShapeSession) : CompiledRows.NonNullSequence(MissingText, ShapeSession);
+                throw new Exception("An SQL array accepted a null for its non-null text element.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && error.Operation == "Capture") { }
+            if (!shapeTrace.SequenceEqual([1, 2])) throw new Exception("The array element was snapshotted before the C# initializer finished.");
+            shapeTrace.Clear();
+            VerifyArrayResult<int?>(() => original ? OriginalRows.RawVectorFill(ReadShape, ShapeSession) : CompiledRows.RawVectorFill(ReadShape, ShapeSession), 7, "ArrayGet");
+            if (!shapeTrace.SequenceEqual([0, 7, 2, -1])) throw new Exception("Named lower bound, element and dimension arguments were reordered.");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.RawEmptySequence(session) : CompiledRows.RawEmptySequence(session), 0, "Cardinality");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.FieldVectorFill(session) : CompiledRows.FieldVectorFill(session), 3, "Cardinality");
+            VerifyArrayResult<string?>(() => original ? OriginalRows.SplitMarker(session) : CompiledRows.SplitMarker(session), null, "ArrayGet");
+            VerifyArrayResult<string?>(() => original ? OriginalRows.SplitWithoutMarker(session) : CompiledRows.SplitWithoutMarker(session), "_", "ArrayGet");
             void VerifyArrayResult<T>(Func<T> read, T expected, string operation)
             {
                 try
