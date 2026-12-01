@@ -283,6 +283,14 @@ internal static class RowComparisonConsumer
             try { RawAccess(Document, () => { accessTrace.Add("key"); return null!; }); throw new Exception("A null JSON key was accepted."); }
             catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && error.Operation == "Capture") { }
             if (!accessTrace.SequenceEqual(["key", "document"])) throw new Exception("A null JSON key crossed the ordinary capture boundary.");
+            accessTrace.Clear();
+            try
+            {
+                RawAccess(() => { accessTrace.Add("document"); return default; }, () => { accessTrace.Add("key"); return null!; });
+                throw new Exception("Invalid JSON document and key both passed their snapshot policies.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-005" && error.Operation == "Capture") { }
+            if (!accessTrace.SequenceEqual(["key", "document"])) throw new Exception("JSON capture must check the document before the already evaluated null key.");
             JsonText? element = original ? OriginalRows.CapturedJsonElement(() => JsonText.Parse("[3,7]"), () => 1, AccessSession) :
                 CompiledRows.CapturedJsonElement(() => JsonText.Parse("[3,7]"), () => 1, AccessSession);
             string? nullableKey = original ? OriginalRows.CapturedNullableDocumentKey(() => "name", AccessSession) :
