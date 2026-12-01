@@ -119,7 +119,7 @@ internal static class CompiledSiteEmitter
             return false;
         }
         string resultType = plan.SchemaReturning is { Fields.Length: > 1 } ? terminal!.RowType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) :
-            plan.DtoProjection?.ResultTypeName ?? (command is null ? ScalarValueType.Find(terminal!.RowType.SpecialType)!.Keyword : "int");
+            plan.DtoProjection?.ResultTypeName ?? (command is null ? ScalarValueType.Find(terminal!.RowType)!.Keyword : "int");
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (command is not null)

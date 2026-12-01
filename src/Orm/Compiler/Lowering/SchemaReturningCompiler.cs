@@ -49,7 +49,7 @@ internal static class SchemaReturningCompiler
         var columns = proof.Fields.Select(field => declared[field.Column.Column.Name]).ToImmutableArray();
         var carriers = proof.Call.TargetMethod.TypeArguments;
         for (int i = 0; i < columns.Length; i++)
-            if (ScalarValueType.Find(carriers[i].SpecialType)?.Descriptor.ClrIdentity != columns[i].Type.ClrIdentity)
+            if (ScalarValueType.Find(carriers[i])?.Descriptor.ClrIdentity != columns[i].Type.ClrIdentity)
                 return null;
         DmlNode mutation = command.PredicateRecipe switch
         {

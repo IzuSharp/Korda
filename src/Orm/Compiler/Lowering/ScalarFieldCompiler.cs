@@ -10,6 +10,9 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
     {
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function))
             return new(type, ScalarNode(expression, function, type.Descriptor), ParameterValues.Empty);
+        if (expression.Binding.OperationId == "atom.a02.literal" && expression.ConstantValue is null &&
+            type.Descriptor.Nullability == SqlNullability.Nullable)
+            return Sql.Literal(default!, type);
         if (expression.ConstantValue is T constant) return Sql.Literal(constant, type);
         if (expression.CaptureOrdinal is not int ordinal) throw new InvalidOperationException("Missing scalar projection capture.");
         return new(type, Captured(ordinal, type.Descriptor), ParameterValues.Empty);

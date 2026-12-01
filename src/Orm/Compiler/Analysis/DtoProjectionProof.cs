@@ -25,7 +25,7 @@ internal static class DtoProjectionProof
         if (projectBinding!.OperationId != "select.projection-shape" || aliasBinding!.OperationId != "metadata.a01.field.as" ||
             !SymbolEqualityComparer.Default.Equals(project.TargetMethod.TypeArguments.Single(), row) ||
             alias.Arguments.SingleOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is not IInvocationOperation field ||
-            alias.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier.SpecialType) is not { } type)
+            alias.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } type)
             return null;
         if (alias.Arguments.Single(a => a.Parameter?.Ordinal == 1).Value.ConstantValue is not { HasValue: true, Value: string name })
         { reason = "ORMPC004"; return null; }
