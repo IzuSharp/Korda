@@ -31,8 +31,7 @@ internal static class CompiledSiteEmitter
         if (plan.Site.Root is not IInvocationOperation call || call.Syntax is not InvocationExpressionSyntax original ||
             !compilation.ContainsSyntaxTree(original.SyntaxTree) || original.ContainsDirectives ||
             original.ArgumentList.Arguments.Count is < 1 or > 3 ||
-            plan.Site.Policy == SqlPrecompilePolicy.Off || plan.Variants is not [var variant] ||
-            variant.VariantIndex != 0 || !variant.SelectorPath.IsEmpty || !plan.ExplicitInputs.IsEmpty ||
+            plan.Site.Policy == SqlPrecompilePolicy.Off || plan.Variants.IsEmpty || !plan.ExplicitInputs.IsEmpty ||
             !plan.RuntimeValidations.IsEmpty || plan.CaptureReplayPlan is not { ExplicitInputs.IsEmpty: true, ListShapes.IsEmpty: true } replay ||
             plan.BindingBoundaries is not [{ Kind: BindingBoundaryKind.TerminalInternalBind, RequiresValidationMarker: false } boundary] ||
             !ScalarTerminal.TryResolve(call, compilation, out var terminal) || !terminal.HasSupportedRow ||
@@ -45,21 +44,24 @@ internal static class CompiledSiteEmitter
             !SymbolEqualityComparer.Default.Equals(read.Local, local.Local)))
             throw RewriteVerifier.Invalid("The query local does not match its proved terminal use.");
         if ((local?.Initializer ?? queryOperand) is not IInvocationOperation queryCall ||
-            queryCall.Syntax is not InvocationExpressionSyntax query || queryCall.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" ||
-            plan.ScalarExpression is not { } expression || !ScalarExpressionEmitter.Supports(expression))
+            queryCall.Syntax is not InvocationExpressionSyntax query || queryCall.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language")
             return false;
-        bool filtered = expression.Binding.OperationId == "select.where";
-        var root = queryCall;
+        var expression = plan.ScalarExpression;
+        var choice = plan.Conditional;
+        if (choice is null && (expression is null || !ScalarExpressionEmitter.Supports(expression) ||
+            plan.Variants is not [{ VariantIndex: 0, SelectorPath.IsEmpty: true }])) return false;
+        bool filtered = expression?.Binding.OperationId == "select.where";
+        IOperation root = queryCall;
         if (!filtered)
         {
             if (queryCall.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != SelectField ||
-                queryCall.Arguments is not [{ Value: IInvocationOperation atom }]) return false;
+                queryCall.Arguments is not [{ Value: var atom }]) return false;
             root = atom;
         }
-        if (expression.Invocation.Syntax != root.Syntax) return false;
+        if ((choice?.Source.Syntax ?? expression?.Invocation.Syntax) != root.Syntax) return false;
         if (plan.Site.SiteId.Length != 64 || plan.Site.SiteId.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')) ||
             original.Span != plan.Site.SourceSpan || plan.ProfileCandidates.IsEmpty || boundary.TerminalSiteId != plan.Site.SiteId ||
-            variant.Templates.Count != plan.ProfileCandidates.Length ||
+            plan.Variants.Any(v => v.Templates.Count != plan.ProfileCandidates.Length) ||
             plan.Site.TerminalSymbolId != call.TargetMethod.OriginalDefinition.GetDocumentationCommentId() ||
             replay.MethodIdentity != plan.Site.TerminalSymbolId || replay.ResultMappingId != plan.ResultMappingId)
             throw RewriteVerifier.Invalid("Incomplete site, profile or replay identity.");
@@ -85,7 +87,8 @@ internal static class CompiledSiteEmitter
             missReason = "The query is not a direct terminal operand.";
             return false;
         }
-        var scalar = ScalarExpressionEmitter.Build(expression, plan, variant, replay, qualified);
+        var scalar = choice is null ? ScalarExpressionEmitter.Build(expression!, plan, plan.Variants[0], replay, qualified) :
+            ScalarExpressionEmitter.BuildConditional(choice, plan, replay, qualified);
         LocalQueryReplacement? localReplacement = null;
         InvocationExpressionSyntax replacement;
         if (local is null)
@@ -94,13 +97,13 @@ internal static class CompiledSiteEmitter
             (replacement, localReplacement) = QueryExpressionRewriter.ReplaceLocal(original, qualified, local, scalar.Edits,
                 operand.Rewrite, staticCall, filtered);
         string resultType = ScalarValueType.Find(terminal.RowType.SpecialType)!.Keyword;
-        var source = EmitClass(className, plan, variant, boundary, operand, scalar, resultType, call.TargetMethod.Name, terminal.IsAsync);
+        var source = EmitClass(className, plan, boundary, operand, scalar, resultType, call.TargetMethod.Name, terminal.IsAsync);
         output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement };
         missReason = null;
         return true;
     }
 
-    private static string EmitClass(string name, CompiledSitePlan plan, VariantPlan variant,
+    private static string EmitClass(string name, CompiledSitePlan plan,
         BindingBoundaryPlan boundary, SessionConstruction.Operand operand, ScalarExpressionEmitter scalar, string resultType, string terminal, bool isAsync)
     {
         var fields = new StringBuilder();
@@ -113,19 +116,23 @@ internal static class CompiledSiteEmitter
         string sessionType = guarded ? Exec + "OrmSession" : $"({Exec}OrmSession Session, {Orm}SqlProfile Profile)";
         string actual = guarded ? "session" : "session.Session";
         int index = 0;
-        foreach (var candidate in plan.ProfileCandidates.OrderBy(c => c.Name, StringComparer.Ordinal))
+        foreach (var variant in plan.Variants)
         {
-            if (!variant.Templates.TryGetValue(candidate.Name, out var template) || template.Profile != candidate.Profile ||
-                !boundary.Layouts.TryGetValue(new(variant.VariantIndex, candidate.Name), out var layout))
-                throw RewriteVerifier.Invalid("The template, layout and dispatch profiles differ.");
-            string profile = "Profile" + index;
-            fields.AppendLine($"    private static readonly {Orm}SqlProfile {profile} = {StaticTemplateEmitter.Profile(template.Profile, guarded)};");
-            fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {StaticTemplateEmitter.Scalar(template, profile, resultType)};");
-            fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
-            fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures));
-            string matches = guarded ? $"{Exec}OrmSession.MatchesCompiledProfile(session, {profile})" : $"session.Profile == {profile}";
-            dispatch.AppendLine($"        if ({matches}) return Plan{index}.{terminal}({actual}, field{tokenArgument});");
-            index++;
+            foreach (var candidate in plan.ProfileCandidates.OrderBy(c => c.Name, StringComparer.Ordinal))
+            {
+                if (!variant.Templates.TryGetValue(candidate.Name, out var template) || template.Profile != candidate.Profile ||
+                    !boundary.Layouts.TryGetValue(new(variant.VariantIndex, candidate.Name), out var layout))
+                    throw RewriteVerifier.Invalid("The template, layout and dispatch profiles differ.");
+                string profile = "Profile" + index;
+                fields.AppendLine($"    private static readonly {Orm}SqlProfile {profile} = {StaticTemplateEmitter.Profile(template.Profile, guarded)};");
+                fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {StaticTemplateEmitter.Scalar(template, profile, resultType)};");
+                fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
+                fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures));
+                string matches = guarded ? $"{Exec}OrmSession.MatchesCompiledProfile(session, {profile})" : $"session.Profile == {profile}";
+                if (plan.Conditional != null) matches = (variant.VariantIndex == 0 ? "field.First" : "!field.First") + " && " + matches;
+                dispatch.AppendLine($"        if ({matches}) return Plan{index}.{terminal}({actual}, field{tokenArgument});");
+                index++;
+            }
         }
         return $$"""
             #nullable enable

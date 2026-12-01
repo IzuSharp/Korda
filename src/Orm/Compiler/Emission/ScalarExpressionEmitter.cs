@@ -56,6 +56,36 @@ internal sealed class ScalarExpressionEmitter
         return emitter;
     }
 
+    internal static ScalarExpressionEmitter BuildConditional(ConditionalProjection choice, CompiledSitePlan site,
+        CaptureReplayPlan replay, string owner)
+    {
+        if (site.Variants.Length != 2 || !site.Captures.IsEmpty || !replay.FrozenCaptures.IsEmpty ||
+            (uint)choice.SelectorStep >= (uint)site.EvaluationSteps.Length ||
+            site.EvaluationSteps[choice.SelectorStep] is not { Kind: EvaluationStepKind.Selector } selector ||
+            selector.SourceSpan != choice.Source.Condition.Syntax.Span ||
+            !replay.ReplayRecipeIds.SequenceEqual([choice.WhenTrue.Binding.ReplayRecipeId!, choice.WhenFalse.Binding.ReplayRecipeId!, "Korda.Orm.Sql.Select"]))
+            throw RewriteVerifier.Invalid("The conditional selector or frozen recipes differ from the plan.");
+        var emitter = new ScalarExpressionEmitter(site, owner);
+        string Arm(ScalarExpressionPlan arm, int index)
+        {
+            var variant = site.Variants[index];
+            var symbol = arm.Invocation.TargetMethod;
+            if (variant.VariantIndex != index || variant.SelectorPath is not [var decision] ||
+                decision != new SelectorDecision(choice.SelectorStep, index) || !variant.UsedCaptureOrdinals.IsEmpty ||
+                arm.Invocation.Syntax != (index == 0 ? choice.Source.WhenTrue : choice.Source.WhenFalse)!.Syntax ||
+                symbol.OriginalDefinition.GetDocumentationCommentId() != arm.Binding.DocumentationId ||
+                symbol.ContainingAssembly.Name != "Korda.Orm.Language" || !symbol.Parameters.IsEmpty ||
+                symbol.Name is not ("Zero" or "One" or "Two") || arm.Binding.ReplayRecipeId != "Korda.Orm.Sql." + symbol.Name)
+                throw RewriteVerifier.Invalid("Invalid structural arm or variant dispatch.");
+            emitter.edits.Add(new(arm.Invocation.Syntax.Span, "new " + owner + ".Args(" + (index == 0 ? "true" : "false") + ")"));
+            return Orm + "Sql." + symbol.Name + "()";
+        }
+        string first = Arm(choice.WhenTrue, 0), second = Arm(choice.WhenFalse, 1);
+        emitter.helpers.AppendLine("    internal readonly struct Args(bool first) { internal readonly bool First = first; }");
+        emitter.Replay = Orm + "Sql.Select(field.First ? " + first + " : " + second + ")";
+        return emitter;
+    }
+
     private static string LiteralOperand(object value) => value switch
     {
         int integer => integer.ToString(CultureInfo.InvariantCulture),

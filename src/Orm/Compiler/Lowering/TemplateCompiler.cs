@@ -96,6 +96,49 @@ internal static class TemplateCompiler
         }
     }
 
+    internal static CompiledSitePlan CompileConditional(SemanticModel model, QuerySite site, IInvocationOperation terminal,
+        MethodBinding endpoint, ITypeSymbol rowType, IConditionalOperation choice, ScalarExpressionPlan whenTrue,
+        ScalarExpressionPlan whenFalse, MethodBinding projection, KnownMethodMatcher matcher, ImmutableArray<ProfileCandidate> profiles,
+        ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
+    {
+        int selector = -1;
+        CompiledSitePlan LowerArm(ScalarExpressionPlan arm, ImmutableArray<ProfileCandidate> candidates)
+        {
+            var planner = new ScalarExpressionPlanner(model, site, matcher, token);
+            foreach (var argument in terminal.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue))
+            {
+                if (argument.Parameter!.Ordinal != 0) planner.TerminalArgument(argument);
+                else
+                {
+                    selector = planner.Steps.Count;
+                    planner.Steps.Add(new(selector, EvaluationStepKind.Selector, choice.Condition.Syntax.Span, [], choice.Condition.Type));
+                }
+            }
+            return CompileScalar(model, site, terminal, endpoint, rowType, arm, projection, planner, candidates, rejected, token);
+        }
+        var first = LowerArm(whenTrue, profiles);
+        var second = LowerArm(whenFalse, first.ProfileCandidates);
+        var admitted = second.ProfileCandidates;
+        var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
+        VariantPlan Variant(CompiledSitePlan arm, int index)
+        {
+            var original = arm.Variants.Single();
+            var templates = admitted.ToImmutableDictionary(p => p.Name, p => original.Templates[p.Name], StringComparer.Ordinal);
+            foreach (var p in admitted)
+                layouts.Add(new(index, p.Name), arm.BindingBoundaries.Single().Layouts[new(0, p.Name)]);
+            return new([new(selector, index)], index, original.Root, [], templates);
+        }
+        ImmutableArray<VariantPlan> variants = [Variant(first, 0), Variant(second, 1)];
+        var boundary = first.BindingBoundaries.Single() with { Layouts = layouts.ToImmutable() };
+        var sourceReplay = first.CaptureReplayPlan!;
+        var replay = new CaptureReplayPlan(site.TerminalSymbolId,
+            [whenTrue.Binding.ReplayRecipeId!, whenFalse.Binding.ReplayRecipeId!, projection.ReplayRecipeId!],
+            [], [], [], [boundary], sourceReplay.RetainedEvaluationSteps, [], first.ResultMappingId);
+        return new(site, [], first.EvaluationSteps, [], [], [boundary], variants, first.GeneratedArgumentType,
+            first.ResultShape, first.ResultMappingId, [], admitted, replay, first.GeneratedEntrypoint)
+            { Conditional = new(choice, whenTrue, whenFalse, selector) };
+    }
+
     private static Query<T> ScalarQuery<T>(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, SqlTypeDescriptor, Field<T>> field,
         SqlTypeDescriptor descriptor) => expression.Binding.OperationId switch
     {

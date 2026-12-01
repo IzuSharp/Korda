@@ -19,7 +19,7 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
 var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
 var originalMethods = consumer.Members.OfType<MethodDeclarationSyntax>()
-    .Where(m => m.Identifier.ValueText is "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow")
+    .Where(m => m.Identifier.ValueText is "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue")
     .Select(m => m.WithIdentifier(SyntaxFactory.Identifier("Original" + m.Identifier.ValueText)));
 // Derive the fixture expectation independently from the real execution assembly loaded
 // by this host. The generated native consumer itself needs no reflection.
@@ -36,7 +36,7 @@ var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
 var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, SqlPrecompilePolicy.Auto,
     [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
-if (sites.Length != 68) throw new Exception("Expected all original scalar terminal and expression sites.");
+if (sites.Length != 70) throw new Exception("Expected all original scalar terminal and expression sites.");
 var replacements = new List<SiteReplacement>();
 foreach (var site in sites)
 {
@@ -64,12 +64,17 @@ foreach (var replacement in replacements)
     var model = output.GetSemanticModel(document);
     var calls = document.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>().ToArray();
     var methods = calls.Select(node => model.GetSymbolInfo(node).Symbol).OfType<IMethodSymbol>().ToArray();
-    var template = calls.Single(node => model.GetSymbolInfo(node).Symbol is IMethodSymbol
-        { Name: "FromCompiled", ContainingType.Name: "SqlTemplates" });
-    var rules = ((CollectionExpressionSyntax)template.ArgumentList.Arguments.Last().Expression).Elements
-        .Cast<ExpressionElementSyntax>().Select(element => (string)model.GetConstantValue(element.Expression).Value!);
-    if (!rules.SequenceEqual(site.Plan!.Variants.Single().Templates["sqlite"].AppliedRuleIds))
-        throw new Exception("Restoring the compiled template lost the shared renderer's lowering rule identities.");
+    var templates = calls.Where(node => model.GetSymbolInfo(node).Symbol is IMethodSymbol
+        { Name: "FromCompiled", ContainingType.Name: "SqlTemplates" }).ToArray();
+    var variants = site.Plan!.Variants;
+    if (templates.Length != variants.Length) throw new Exception("The generated variant count differs from the shared model.");
+    foreach (var (template, variant) in templates.Zip(variants))
+    {
+        var rules = ((CollectionExpressionSyntax)template.ArgumentList.Arguments.Last().Expression).Elements
+            .Cast<ExpressionElementSyntax>().Select(element => (string)model.GetConstantValue(element.Expression).Value!);
+        if (!rules.SequenceEqual(variant.Templates["sqlite"].AppliedRuleIds))
+            throw new Exception("Restoring the compiled template lost the shared renderer's lowering rule identities.");
+    }
     if (site.Plan!.ExplicitScalar is { } explicitBinding)
     {
         var layout = site.Plan.BindingBoundaries.Single().Layouts[new(0, "sqlite")];
@@ -82,12 +87,12 @@ foreach (var replacement in replacements)
             throw new Exception("Explicit binding did not use its single frozen token, compiled terminal and original bound replay.");
         continue;
     }
-    var compiled = methods.Single(method => method.ContainingType.OriginalDefinition.GetDocumentationCommentId() ==
-        "T:Korda.Orm.Execution.CompiledQuery`2");
+    var compiled = methods.Where(method => method.ContainingType.OriginalDefinition.GetDocumentationCommentId() ==
+        "T:Korda.Orm.Execution.CompiledQuery`2").ToArray();
     var replay = methods.Single(method => method.ContainingType.GetDocumentationCommentId() ==
         "T:Korda.Orm.Execution.QueryExecutionExtensions");
-    if (compiled.Name != expected.Name || replay.OriginalDefinition.GetDocumentationCommentId() != expected.GetDocumentationCommentId())
-        throw new Exception($"The {expected.Name} site dispatched to {compiled.Name} or replayed {replay.Name}.");
+    if (compiled.Length != variants.Length || compiled.Any(m => m.Name != expected.Name) || replay.OriginalDefinition.GetDocumentationCommentId() != expected.GetDocumentationCommentId())
+        throw new Exception($"The {expected.Name} site lost a compiled dispatch or replayed {replay.Name}.");
 }
 foreach (var document in output.SyntaxTrees)
     File.WriteAllText(Path.Combine(args[1], Path.GetFileName(document.FilePath)), document.GetRoot().ToFullString());
