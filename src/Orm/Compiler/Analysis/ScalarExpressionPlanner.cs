@@ -6,8 +6,6 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
-using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Korda.Orm.Compiler.Analysis;
 
@@ -98,7 +96,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 receiver.Span, model.GetConversion(receiver, token), -1, null, null, null));
             var valueInput = Input(argument, operation, 0, EvaluationInputKind.RawValue, [receiverStep], null);
             inputs.Add(valueInput with { InputIndex = 1 });
-            int captured = FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup, declaration.ValueType.Descriptor).Single().CaptureOrdinal;
+            int captured = FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup, [declaration.ValueType.Descriptor]).Single().CaptureOrdinal;
             return new ScalarExpressionPlan(binding, call, null, captured, [], []) { Declaration = declaration };
         }
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
