@@ -119,6 +119,19 @@ class OrmImpactTests(unittest.TestCase):
         self.assertTrue(all(m.startswith("orm-") for m in plan["modules"] + plan["module_packages"]))
         self.assertTrue(all(a.startswith("orm.") for a in actions(plan)))
 
+    def test_dto_mapping_sources_select_the_frontend_that_compiles_them(self):
+        for path in (
+            "src/Orm/Generation/Analysis/RowPlanBuilder.cs",
+            "src/Orm/Generation/Analysis/TerminalMappingAnalyzer.cs",
+            "src/Orm/Generation/Discovery/ResultUsageDiscovery.cs",
+            "src/Orm/Generation/Emission/RegistrationWriter.cs",
+        ):
+            with self.subTest(path=path):
+                p = self.plan(path)
+                self.assertIn("orm-generator", p["modules"])
+                self.assertEqual("orm.precompile.frontend.binding" in actions(p), "/Emission/" not in path)
+                self.no_legacy(p)
+
     def test_nested_mapping_fixture_selects_its_native_consumer(self):
         module = "orm-nested-mapping-tests"
         for path, expected in (

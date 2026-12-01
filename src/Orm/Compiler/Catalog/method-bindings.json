@@ -5564,6 +5564,105 @@
       "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.DmlOperations.Set",
       "AvailabilityId": "update.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Select``1(Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Select",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.projection",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Select",
+      "ResultRuleId": "projection.dto",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Select",
+      "AvailabilityId": "select.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Project``1(Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Project",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Projection`1<!!0>",
+      "OperationId": "select.projection-shape",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 1,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Project",
+      "ResultRuleId": "projection.dto",
+      "EvaluationRecipeId": "evaluate-ordered-children",
+      "ReplayRecipeId": "Korda.Orm.Sql.Project",
+      "AvailabilityId": "select.projection-shape"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},System.String)",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "As",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "metadata.a01.field.as",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.alias"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.As",
+      "ResultRuleId": "field.alias",
+      "EvaluationRecipeId": "evaluate-ordered-children",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.As",
+      "AvailabilityId": "metadata.a01.field.as"
     }
   ]
 }
