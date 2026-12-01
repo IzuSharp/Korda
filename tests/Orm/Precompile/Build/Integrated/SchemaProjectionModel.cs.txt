@@ -1,0 +1,33 @@
+using System.Data.Common;
+using Example.Archive;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+namespace Fixture;
+
+public static class Barrier
+{
+    public static readonly List<string> Events = [];
+    public static bool Enabled;
+    public static SqlType<long> Descriptor
+    {
+        get
+        {
+            Events.Add("schema");
+            return Enabled ? SqlTypes.Int64 : throw new InvalidOperationException("model initialization");
+        }
+    }
+
+    public static int Mark(int limit) { Events.Add("session"); return limit; }
+}
+
+public static class ModelReader
+{
+    public static long Custom(DbConnection db, ProviderServices services) =>
+        Sql.Select(Tables.Trigger.Id).From(Tables.Trigger.Table)
+            .Single(OrmSession.Borrow(db, SqliteProfile.Create(), services));
+
+    public static long Read(DbConnection db, ProviderServices services, int limit) =>
+        Sql.Select(Tables.Archive.Id).From(Tables.Archive.Table)
+            .Single(OrmSession.Borrow(db, SqliteProfile.Create(Barrier.Mark(limit)), services));
+}

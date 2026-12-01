@@ -11,7 +11,7 @@ namespace Korda.Orm.Compiler.Metadata;
 
 internal static class SchemaSymbolResolver
 {
-    internal static (ImmutableDictionary<ISymbol, SchemaId>, string) Resolve(CSharpCompilation compilation,
+    internal static (ImmutableDictionary<ISymbol, SchemaId>, string, ImmutableDictionary<SchemaId, SchemaTablePlan>) Resolve(CSharpCompilation compilation,
         IAssemblySymbol owner, IAssemblySymbol contracts, SchemaSnapshot snapshot)
     {
         SchemaPlan plan;
@@ -59,7 +59,7 @@ internal static class SchemaSymbolResolver
             Append(entry.Name);
             Append(entry.Type);
         }
-        return (members.ToImmutable(), Convert.ToHexStringLower(hash.GetHashAndReset()));
+        return (members.ToImmutable(), Convert.ToHexStringLower(hash.GetHashAndReset()), plan.Tables.ToImmutableDictionary(t => t.Relation.Id));
 
         void Append(string value)
         {
