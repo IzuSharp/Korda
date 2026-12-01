@@ -136,7 +136,8 @@ internal static class DocumentFieldCases
         var textSource = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class Doc {" + string.Join("\n", methods) + rejected + "}",
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(textSource, path: Path.GetFullPath("DocumentFields.cs"));
-        var compilation = basis.AddSyntaxTrees(tree);
+        var options = basis.Options.WithSpecificDiagnosticOptions(basis.Options.SpecificDiagnosticOptions.SetItem("CS8602", ReportDiagnostic.Error));
+        var compilation = basis.WithOptions(options).AddSyntaxTrees(tree);
         var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
         if (errors.Length != 0) throw new InvalidOperationException(string.Join("\n", errors.Select(d => d.ToString())));
         var catalog = MethodBindingCatalog.Core;
