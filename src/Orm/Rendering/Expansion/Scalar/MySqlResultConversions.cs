@@ -43,7 +43,7 @@ internal static class MySqlResultConversions
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
                 case FunctionNode { Function: FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime }
                     when typeId == "timestamptz":
-                case CastNode { ValuesParameterType: true, ResultType.Id.Value: var id } when id == typeId && id is "float32" or "uuid":
+                case CastNode { ValuesParameterType: true, ResultType.Id.Value: var id } when id == typeId && id is "float32" or "uuid" or "timestamptz":
                     return true;
                 case NullabilityNode lift:
                     return Carries(lift.Value);

@@ -24,6 +24,22 @@ internal static class ValuesSqlWriter
         var facets = type.Facets;
         if (facets.Domain is not null || facets.ElementType is not null || cell.ConversionId is not null)
             throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+        if (type == SqlTypes.TimestampTz.Descriptor || type == SqlTypes.NullableTimestampTz.Descriptor ||
+            type == SqlTypes.DayToSecond.Descriptor || type == SqlTypes.NullableDayToSecond.Descriptor)
+        {
+            bool elapsed = type.Id.Value == "interval-day-second";
+            string codec = (elapsed, writer.Profile.Family) switch
+            {
+                (false, _) => "clock.utc-datetime",
+                (true, DatabaseFamily.MySql) => "mysql.interval-day-second.micros.v1",
+                _ => "mariadb.interval-day-second.micros.v1"
+            };
+            var row = capabilities.Require("relation.values", type.Id.Value);
+            if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.Contains(codec))
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+            WriteCast(elapsed ? "SIGNED" : "DATETIME(6)");
+            return;
+        }
         if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor)
         {
             var row = capabilities.Require("relation.values", "uuid");
