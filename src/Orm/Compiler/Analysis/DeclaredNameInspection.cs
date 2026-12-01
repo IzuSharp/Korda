@@ -13,8 +13,11 @@ internal static partial class NameInspectionLiteral
             operand = conversion.Operand;
         if (operand is ILocalReferenceOperation local && local.Type is INamedTypeSymbol { ContainingNamespace.Name: "Orm" } carrier &&
             carrier.ContainingAssembly.Name is "Korda.Orm.Contracts" or "Korda.Orm.Language" &&
-            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(UpdateBuilder) or nameof(DeleteBuilder) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(ConflictBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(InsertSetRows) or nameof(InsertConflictUpdate) or nameof(Asterisk))
+            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(UpdateBuilder) or nameof(DeleteBuilder) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(ConflictBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(InsertSetRows) or nameof(InsertConflictUpdate) or nameof(Asterisk) or
+                nameof(RoutineParameter<int>) or nameof(RoutineParameterMetadata) or nameof(RoutineMetadata))
             return RetainedLocal(local, matcher, bindings);
+        if (operand is IObjectCreationOperation creation && RoutineConstruction(creation, matcher, bindings) is { } routine) return routine;
+        if (RoutineTypeId(operand, matcher, bindings) is { } typeId) return typeId;
         if (RecordResult(operand, matcher, bindings) is { } recordResult) return recordResult;
         if (operand is IInvocationOperation { TargetMethod.Name: nameof(Enumerable.Count), Arguments: [var source], SemanticModel: { } model } count &&
             SymbolEqualityComparer.Default.Equals(count.TargetMethod.ContainingType, model.Compilation.GetTypeByMetadataName("System.Linq.Enumerable")))
@@ -26,6 +29,7 @@ internal static partial class NameInspectionLiteral
                 IEnumerable<SqlDomain> domains => domains.Count(),
                 IEnumerable<SqlTableMetadata> tables => tables.Count(),
                 IEnumerable<SqlConstraintMetadata> keys => keys.Count(),
+                IEnumerable<RoutineParameterMetadata> parameters => parameters.Count(),
                 IEnumerable<ISqlSequenceDeclaration> sequences => sequences.Count(),
                 _ => null
             };
@@ -57,10 +61,12 @@ internal static partial class NameInspectionLiteral
                 ImmutableArray<MutationAssignment> assignments => ItemOrLength(assignments),
                 ImmutableArray<MutationRow> rows => ItemOrLength(rows),
                 ImmutableArray<SqlTypeDescriptor> types => ItemOrLength(types),
+                ImmutableArray<RoutineParameterMetadata> parameters => ItemOrLength(parameters),
                 _ => null
             };
         }
         if (method is null || matcher.Match(method).Binding is not { } binding) return null;
+        if (binding.ResultRuleId == "metadata.routine") return RoutineMember(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.query-order") return QueryOrderMetadata(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.sort-inspection") return OrderMetadata(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.star")
