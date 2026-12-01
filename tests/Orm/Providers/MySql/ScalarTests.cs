@@ -89,12 +89,26 @@ internal static class ScalarTests
 
     internal static async Task PromotedIntegerResults(OrmSession session, MySqlConnection connection, MySqlServices services)
     {
+        string? signed = session.Profile.Family == DatabaseFamily.MariaDb ? "mariadb.signed.int64" : null;
+        var narrow = Sql.Select(Sql.Literal(3).Cast(SqlTypes.Int64));
+        var wide = Sql.Select(Sql.Literal(long.MaxValue).Cast(SqlTypes.Int64));
+        var derived = Sql.Select(Sql.Literal(-7).Cast(SqlTypes.Int64).As("n")).AsTable("casts");
+        var nested = Sql.Select(derived.Column("n", SqlTypes.Int64)).From(derived);
+        if (SqlRenderer.Render(narrow, session.Profile).Result.Columns[0].ConversionId != signed ||
+            SqlRenderer.Render(wide, session.Profile).Result.Columns[0].ConversionId != signed ||
+            SqlRenderer.Render(nested, session.Profile).Result.Columns[0].ConversionId != signed ||
+            await narrow.SingleAsync(session) != 3L || await wide.SingleAsync(session) != long.MaxValue ||
+            await nested.SingleAsync(session) != -7L)
+            throw new InvalidOperationException("The signed integer literal CAST lost its value, width or derived projection origin.");
+        var physical = Table.Define(Sql.Name("physical"));
+        if (SqlRenderer.Render(Sql.Select(physical.Column("n", SqlTypes.Int64)).From(physical), session.Profile).Result.Columns[0].ConversionId is not null)
+            throw new InvalidOperationException("An ordinary BIGINT column acquired a signed expression conversion.");
         foreach (var (value, divisor, quotient, remainder) in new (long?, long, long?, long?)[]
             { (-17, 5, -3, -2), (long.MaxValue, 1, long.MaxValue, 0), (long.MinValue, 1, long.MinValue, 0), (null, 3, null, null) })
         {
             var quotientQuery = Sql.Select(Sql.Value(value).IntegerDivide(divisor));
             var remainderQuery = Sql.Select(Sql.Value(value).Modulo(divisor));
-            string? expectedCodec = session.Profile.Family == DatabaseFamily.MariaDb ? "mariadb.arithmetic.int64" : null;
+            string? expectedCodec = session.Profile.Family == DatabaseFamily.MariaDb ? "mariadb.signed.int64" : null;
             if (SqlRenderer.Render(quotientQuery, session.Profile).Result.Columns[0].ConversionId != expectedCodec ||
                 await quotientQuery.SingleAsync(session) != quotient || await remainderQuery.SingleAsync(session) != remainder)
                 throw new Exception("Promoted Int64 arithmetic did not retain its signed result.");
@@ -106,7 +120,7 @@ internal static class ScalarTests
             command.CommandText = "SELECT CAST(17 AS DECIMAL(8,0)) AS total";
             await using var reader = await command.ExecuteReaderAsync();
             if (!await reader.ReadAsync()) throw new Exception("Expected the decimal control row.");
-            var declared = new ResultColumn(0, "total", SqlTypes.Int64.Descriptor, "mariadb.arithmetic.int64");
+            var declared = new ResultColumn(0, "total", SqlTypes.Int64.Descriptor, "mariadb.signed.int64");
             Reject("KORM-MAP-002", () => services.ValidateReaderColumn(reader, 0, declared, new(0, "total", typeof(long), false)));
         }
     }

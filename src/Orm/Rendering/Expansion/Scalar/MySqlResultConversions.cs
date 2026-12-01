@@ -29,7 +29,7 @@ internal static class MySqlResultConversions
             {
                 ConversionId = typeId switch
                 {
-                    "int64" => "mariadb.arithmetic.int64",
+                    "int64" => "mariadb.signed.int64",
                     "float32" => "values.float32.exact",
                     _ => SqlSemanticBuilder.CheckedIntegerConversion(column.Type)
                 }
@@ -47,6 +47,8 @@ internal static class MySqlResultConversions
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
                 // MariaDB reports a signed LONG or LONGLONG according to the promoted expression's value range.
                 case ArithmeticNode { ResultType.Id.Value: "int64" } when typeId == "int64":
+                case CastNode { ValuesParameterType: false, ResultType.Id.Value: "int64",
+                    Value: LiteralNode { Value: TypedLiteral.IntegerValue } } when typeId == "int64":
                 case CastNode { ValuesParameterType: true, ResultType.Id.Value: "float32" } when typeId == "float32":
                     return true;
                 case NullabilityNode lift:
