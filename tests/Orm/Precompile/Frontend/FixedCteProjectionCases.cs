@@ -39,6 +39,17 @@ internal static class FixedCteProjectionCases
             foreach (string projection in new[] { "Select", "SelectDistinct" })
                 AddPrefixedCase($"{header}.{projection}({values})", aliases, $"out{degree}");
         }
+        for (int degree = 1; degree <= 22; degree++)
+        {
+            string aliases = string.Join(", ", Enumerable.Range(1, degree).Select(i => $"\"out{i}\""));
+            string values = string.Join(", ", Enumerable.Range(1, degree).Select(i => $"Sql.Literal({i + 11})"));
+            string slots = string.Join(", ", Enumerable.Range(1, degree).Select(i => $"Sql.Literal({i + 100}).As(\"logical{i}\")"));
+            AddPrefixedCase($"Sql.Select({values}).Coerce({slots})", aliases, $"out{degree}");
+        }
+        AddPrefixedCase("Sql.Select(Sql.Literal(23)).Coerce(Sql.Select(Sql.Literal(1000)).Projection)", "\"n\"", "n");
+        foreach (string mapped in new[] { "new IField[] { Sql.Literal(91), Sql.Literal(92) }",
+            "(System.Collections.Generic.IEnumerable<IField>)new IField[] { Sql.Literal(91), Sql.Literal(92) }" })
+            AddPrefixedCase($"Sql.Select(Sql.Literal(31), Sql.Literal(32)).Coerce({mapped})", "new string[] { \"a\", \"b\" }", "b");
         AddPrefixedCase(header + ".SelectOne()", "\"one\"", "one");
         AddPrefixedCase(header + ".SelectZero()", "\"zero\"", "zero");
         void AddPrefixedCase(string body, string aliases, string selected)
