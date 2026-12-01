@@ -135,7 +135,7 @@ internal static class CompiledSiteEmitter
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
         string resultType = plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
             ? terminal!.RowType.ToDisplayString(rowFormat)
-            : plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : terminal!.ValueType!.Keyword);
+            : plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : terminal!.ValueType!.SourceKeyword(terminal.RowType));
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (command is not null)
@@ -202,12 +202,12 @@ internal static class CompiledSiteEmitter
                 }
                 else
                 {
-                    string? columnType = plan.ResultShape is { Columns.Length: > 1 } ? null : plan.DtoProjection?.ColumnType.Keyword ?? resultType;
+                    string? columnType = plan.ResultShape is { Columns.Length: > 1 } ? null : plan.DtoProjection?.ColumnType.Keyword ?? (resultType is "string?" or "byte[]?" ? resultType[..^1] : resultType);
                     string initializer = StaticTemplateEmitter.Flat(template, profile, resultType, columnType);
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
                 }
-                fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures));
+                fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures, scalarExpression: plan.ScalarExpression is not null));
                 string matches = guarded ? $"{Exec}OrmSession.MatchesCompiledProfile(session, {profile})" : $"session.Profile == {profile}";
                 if (plan.Conditional != null) matches = (variant.VariantIndex == 0 ? "field.First" : "!field.First") + " && " + matches;
                 dispatch.AppendLine($"        if ({matches}) return Plan{index}.{terminal}({actual}, field{tokenArgument});");

@@ -35,6 +35,9 @@ internal static partial class Program
                 break;
             }
             Check(await query.SingleAsync(session) == 13L);
+            Check(await Sql.Select(Sql.CurrentCatalog()).SingleAsync(session) == connection.Database);
+            Check(await Sql.Select(Sql.CurrentSchema()).SingleAsync(session) == schema);
+            Check(await Sql.Select(Sql.CurrentUser()).SingleAsync(session) == settings.Username);
             await Scalar(connection, services);
             await IntegerValues(session, connection, services);
             await Outputs(connection, services);

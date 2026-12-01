@@ -4,13 +4,17 @@ namespace Korda.Orm;
 
 internal static class MySqlResultConversions
 {
-    // MySQL-family bit operators produce unsigned BIGINT. The writer casts the
-    // signed Int32 results to SIGNED, whose wire width can still be BIGINT.
+    // These expressions return signed LONG or LONGLONG on the wire for a logical Int32.
+    // This includes the explicitly signed bit operators and the emulated WIDTH_BUCKET.
     private static bool Signed(FunctionId function) => function is FunctionId.BitAnd or FunctionId.BitCount or
         FunctionId.BitGet or FunctionId.BitNand or FunctionId.BitNor or FunctionId.BitNot or FunctionId.BitOr or
-        FunctionId.BitSet or FunctionId.BitXNor or FunctionId.BitXor or FunctionId.Shl or FunctionId.Shr;
+        FunctionId.Ascii or FunctionId.Sign or FunctionId.CharLength or FunctionId.BitLength or FunctionId.OctetLength or
+        FunctionId.Position or FunctionId.BinaryLength or FunctionId.BinaryBitLength or FunctionId.BinaryOctetLength or
+        FunctionId.BinaryPosition or FunctionId.VendorUncompressedLength or FunctionId.WidthBucket or FunctionId.BitSet or
+        FunctionId.Hour or FunctionId.Minute or FunctionId.Second or FunctionId.Year or FunctionId.Month or FunctionId.Day or
+        FunctionId.BitXNor or FunctionId.BitXor or FunctionId.Shl or FunctionId.Shr;
 
-    internal static ResultShape Apply(SqlNode root, ImmutableArray<ProjectionItem> items, ResultShape shape)
+    internal static ResultShape Apply(SqlNode root, ImmutableArray<ProjectionItem> items, ResultShape shape, DatabaseFamily family)
     {
         ImmutableArray<ResultColumn>.Builder? physical = null;
         ProjectionOrigins? origins = null;
@@ -20,18 +24,24 @@ internal static class MySqlResultConversions
         {
             var column = shape.Columns[i];
             typeId = column.Type.Id.Value;
-            if (column.ConversionId is not null || typeId is not ("int32" or "float32" or "uuid" or "timestamptz")) continue;
+            if (column.ConversionId is not null ||
+                typeId is not ("int32" or "float32" or "uuid" or "timestamptz") &&
+                !(family == DatabaseFamily.MariaDb && typeId == "int64")) continue;
             visited?.Clear();
             bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
             if (!requiresConversion) continue;
             physical ??= shape.Columns.ToBuilder();
-            physical[i] = column with { ConversionId = typeId switch
+            physical[i] = column with
             {
-                "float32" => "values.float32.exact",
-                "uuid" => "values.uuid.canonical",
-                "timestamptz" => "clock.utc-datetime",
-                _ => SqlSemanticBuilder.CheckedIntegerConversion(column.Type)
-            } };
+                ConversionId = typeId switch
+                {
+                    "int64" => "mariadb.signed.int64",
+                    "uuid" => "values.uuid.canonical",
+                    "timestamptz" => "clock.utc-datetime",
+                    "float32" => "values.float32.exact",
+                    _ => SqlSemanticBuilder.CheckedIntegerConversion(column.Type)
+                }
+            };
         }
         return physical is null ? shape : shape with { Columns = physical.MoveToImmutable() };
 
@@ -40,7 +50,13 @@ internal static class MySqlResultConversions
             node = SqlSemanticBuilder.Unalias(node);
             switch (node)
             {
+                // Signed integer literals can use BIGINT on the wire even when their declared type is Int32.
+                case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: "int32" } when typeId == "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
+                // MariaDB reports a signed LONG or LONGLONG according to the promoted expression's value range.
+                case ArithmeticNode { ResultType.Id.Value: "int64" } when typeId == "int64":
+                case CastNode { ValuesParameterType: false, ResultType.Id.Value: "int64",
+                    Value: LiteralNode { Value: TypedLiteral.IntegerValue } } when typeId == "int64":
                 case LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.TimestampValue { Value.Kind: DateTimeKind.Utc } }
                     when typeId == "timestamptz":
                 case FunctionNode { Function: FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime }
