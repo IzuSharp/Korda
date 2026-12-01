@@ -634,7 +634,17 @@ internal static class RowComparisonConsumer
         if (BoundValueRow() != 1 || Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 2) ||
             !events.SequenceEqual(["record", "text", "session"]))
             throw new Exception("The dynamic record row lost its captured value, schema, or evaluation order.");
+        events.Clear();
+        int FromTable() => original ? OriginalRows.TableRecordValue(Read, Text, Session) : CompiledRows.TableRecordValue(Read, Text, Session);
+        long tableStart = Sql.Param("before_table_record", SqlTypes.Int32).Id.Value;
+        if (FromTable() != 1 || !events.SequenceEqual(["record", "text", "session"]) ||
+            Sql.Param("after_table_record", SqlTypes.Int32).Id.Value - tableStart - 1 != (!original && hit ? 0 : 2))
+            throw new Exception("Capturing the qualified table record changed its value, arguments or runtime slots.");
         record = invalid;
+        events.Clear();
+        try { _ = FromTable(); throw new Exception("The table record accepted the wrong physical width."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002" && error.Operation == "Membership") { }
+        if (!events.SequenceEqual(["record"])) throw new Exception("The second operand ran after table-record validation failed.");
         events.Clear();
         try { _ = BoundValueRow(); throw new Exception("An incompatible dynamic record reached the database."); }
         catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002" && error.Operation == "Membership") { }

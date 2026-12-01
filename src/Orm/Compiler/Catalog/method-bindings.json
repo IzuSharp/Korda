@@ -394430,6 +394430,54 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlTableRow`1.AsMultiset",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableRecord`1.get_Row",
+      "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+      "MethodName": "get_Row",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlRowRecord`1<Korda.Orm.RowExpressionN>",
+      "OperationId": "row.record",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableRecord`1.get_Row",
+      "ResultRuleId": "row.record",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableRecord`1.get_Row",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableRow`1.Record(Korda.Orm.DynamicRecord)",
+      "DeclaringType": "Korda.Orm.SqlTableRow`1",
+      "MethodName": "Record",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DynamicRecord"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTableRecord`1<!0>",
+      "OperationId": "row.record",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableRow`1.Record",
+      "ResultRuleId": "row.record",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableRow`1.Record",
+      "AvailabilityId": "default"
     }
   ]
 }

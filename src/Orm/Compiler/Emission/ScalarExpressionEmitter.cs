@@ -176,6 +176,7 @@ internal sealed partial class ScalarExpressionEmitter
         int number = nextGroup++;
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
+        if (node.ConstantValue is RetainedRecordSource tableRecord) return EmitTableRecord(node, tableRecord, syntax, function, type);
         if (node.Collector is { } collector) return EmitCollector(node, collector, syntax, function, type);
         var declaration = node.Declaration;
         bool instanceRangeEnd = FixedRowComparison.IsInstanceRangeEnd(method);

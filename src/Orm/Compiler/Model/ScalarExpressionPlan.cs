@@ -67,6 +67,8 @@ internal sealed record ScalarCastModel(ScalarValueType Receiver, string TargetMe
 internal sealed record RecordPredicateField(ScalarValueType Type, string? ConversionId);
 internal sealed record RecordPredicate(ImmutableArray<RecordPredicateField> Fields);
 
+internal sealed record RetainedRecordSource(ILocalReferenceOperation Handle, ImmutableArray<IField> Columns);
+
 internal sealed record RetainedTableBag(ILocalReferenceOperation Source, Query<DynamicRecord> Query, string? Alias, ImmutableArray<MethodBinding> AliasBindings);
 
 internal sealed record MultisetAlias(string Segment, ImmutableArray<MethodBinding> Bindings);
@@ -85,6 +87,7 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     internal PostgresDeclarationRecipe? ProjectionDeclaration => IsQuery ? Operands[0].ProjectionDeclaration : Declaration;
     internal FiniteRowCollector? Collector { get; init; }
     internal MethodBinding? ReceiverProperty { get; init; }
+    internal MethodBinding? TableRecordRow { get; init; }
     internal MethodBinding? RecordRowProperty { get; init; }
     internal ImmutableArray<string?> RecordConversions { get; init; }
 
@@ -119,6 +122,7 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
             foreach (var selector in collector.Selectors) yield return selector.Binding.ReplayRecipeId!;
         if (ReceiverProperty is { } property) yield return property.ReplayRecipeId!;
         yield return Binding.ReplayRecipeId!;
+        if (TableRecordRow is { } tableRow) yield return tableRow.ReplayRecipeId!;
         if (RecordRowProperty is { } recordProperty) yield return recordProperty.ReplayRecipeId!;
     }
 }

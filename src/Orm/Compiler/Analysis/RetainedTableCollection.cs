@@ -7,6 +7,17 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
+    internal static Query<DynamicRecord>? ReadTableRow(ILocalReferenceOperation source, KnownMethodMatcher matcher)
+    {
+        try
+        {
+            var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+            return (RetainedLocal(source, matcher, bindings) as SqlTableRow<DynamicRecord>)?.Query();
+        }
+        catch (UnprovenOperand) { return null; }
+        catch (Exception error) when (error is KordaOrmException or ArgumentException) { return null; }
+    }
+
     internal static bool TableCollection(IMethodSymbol method) => method.ContainingAssembly.Name == "Korda.Orm.Language" &&
         (method.ContainingType is { Name: "SqlTableRow", Arity: 1 } && method.Name == nameof(SqlTableRow<int>.AsMultiset) ||
          method.ContainingType.Name == nameof(Sql) && method.Name == nameof(Sql.Multiset) &&

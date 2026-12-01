@@ -228,6 +228,14 @@ internal static class CompiledRows
         Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(right: read("record"), op: ComparisonKind.Eq,
             left: Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) }))).FirstOrDefault(session());
 
+    internal static int TableRecordValue(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> open)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var row = Sql.TableRow(table, Sql.Select(table.Column("label", SqlTypes.Text)).Projection);
+        return Sql.Select(Sql.One()).Where(row.Record(read("record")).Row.ValuesRow.Eq(Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) })))
+            .FirstOrDefault(open());
+    }
+
     internal static int PhysicalValueRow(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(ExtendedRowOperations.Record(values: read("record"),
             columns: Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) })).ValuesRow

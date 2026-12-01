@@ -110,6 +110,9 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(call, "ORMPC008", SqlSemanticBuilder.TypeMismatch("RangeContains").Message);
             return Composite(call, binding, null, 3, false, parentGroup, rangeDeclaration: declaration);
         }
+        if (id == "row.record" && call.TargetMethod.ContainingType is { Name: "SqlTableRow", Arity: 1 } &&
+            call.TargetMethod.Name == nameof(SqlTableRow<int>.Record))
+            return BuildTableRecord(call, binding, parentGroup);
         if (id == "nested.multiset" && NameInspectionLiteral.TableCollection(call.TargetMethod))
         {
             if (dto?.OutputFields is not [{ Field: var member }] || member.Syntax != call.Syntax)
@@ -993,12 +996,21 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 SymbolEqualityComparer.Default.Equals(valueType.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1")) &&
                 ScalarValueType.Find(witnessed) is not null)
                 value = fieldConversion.Operand;
-            MethodBinding? recordRowProperty = null;
+            MethodBinding? recordRowProperty = null, tableRecordRow = null;
             if (parameter.Ordinal == 0 && (binding.OperationId == "row.components" ||
                 FixedRowComparison.IsVariableRow(parameter.Type)) && value is IPropertyReferenceOperation
-                { Property.GetMethod: { } getter, Instance: IInvocationOperation record })
+                { Property.GetMethod: { } getter, Instance: { } owner })
             {
                 recordRowProperty = matcher.Match(getter).Binding;
+                if (owner is IPropertyReferenceOperation { Property.GetMethod: { ContainingType.Name: "SqlTableRecord" } rowGetter,
+                        Instance: IInvocationOperation tableRecord } && matcher.Match(rowGetter).Binding is { OperationId: "row.record" } rowBinding)
+                {
+                    if (recordRowProperty?.OperationId != "model.n01.record.read-valuesrow")
+                        return Reject(value, "ORMPC003", "Reading the table's physical fields requires their declaring SQL scope.");
+                    tableRecordRow = rowBinding;
+                    owner = tableRecord;
+                }
+                if (owner is not IInvocationOperation record) return Reject(value, "ORMPC003", "The record must have a proved construction.");
                 if (recordRowProperty?.OperationId is not ("model.n01.record.read-fieldsrow" or "model.n01.record.read-valuesrow") ||
                     matcher.Match(record.TargetMethod).Binding?.OperationId != "row.record")
                     return Reject(value, "ORMPC003", "The requested record row requires a closed record construction.");
@@ -1008,7 +1020,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 binding.OperationId == "nested.multiset" && parameter.Type.Name == nameof(IField)
                 ? ProjectedField(value, id) : Build(value, id);
             if (child is null) return null;
-            if (recordRowProperty is not null) child = child with { RecordRowProperty = recordRowProperty };
+            if (recordRowProperty is not null) child = child with { RecordRowProperty = recordRowProperty, TableRecordRow = tableRecordRow };
             children[parameter.Ordinal + receiverCount] = child;
             bool nested = nextGroup != group;
             var kind = nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier;

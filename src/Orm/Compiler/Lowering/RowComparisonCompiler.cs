@@ -414,7 +414,7 @@ internal sealed partial class ScalarFieldCompiler
     {
         if (expression.Binding.OperationId == "row.record")
         {
-            var schema = RowFields(expression.Operands.Single());
+            var schema = expression.ConstantValue is RetainedRecordSource retained ? retained.Columns.ToArray() : RowFields(expression.Operands.Single());
             if (expression.RecordRowProperty?.OperationId != "model.n01.record.read-valuesrow") return schema;
             return [.. expression.RawOperands.Select((cell, index) => QueryProjection.Payload(schema[index])
                 .WithExpression(Captured(cell.CaptureOrdinal, schema[index].TypeDescriptor), ParameterValues.Empty))];
