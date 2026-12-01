@@ -37,7 +37,7 @@ internal static partial class ExplicitBindingProof
             !SymbolEqualityComparer.Default.Equals(param.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Param`1")) ||
             ScalarValueType.Find(parameterType) is not { } valueType) return null;
         var argumentRecipes = ImmutableArray.CreateBuilder<string>();
-        var operands = new StructuralDdlArgument(matcher, argumentRecipes);
+        var operands = new StructuralSqlOperand(matcher, argumentRecipes);
         (ControlStatementKind Kind, SqlName Name) set;
         if (binding!.OperationId is "r02.entry.set" or "r02.entry.set-local")
         {
