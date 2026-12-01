@@ -53,6 +53,14 @@ internal static partial class StructuralDdlCases
 
     private static void VerifySequenceAllocations(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        foreach (var profile in profiles.Where(p => p.Profile.Family is DatabaseFamily.PostgreSql or DatabaseFamily.MariaDb))
+        {
+            var create = Sql.CreateSequence("wide_option").StartWith(Sql.Literal(-3000000000L)).ToCommand();
+            var alter = Sql.AlterSequence("wide_option").RestartWith(Sql.Literal(4000000000L)).ToCommand();
+            if (!SqlRenderer.Render(create, profile.Profile).Sql.EndsWith(" START WITH -3000000000", StringComparison.Ordinal) ||
+                !SqlRenderer.Render(alter, profile.Profile).Sql.EndsWith(" RESTART WITH 4000000000", StringComparison.Ordinal))
+                throw new Exception("Sequence options must render signed integer tokens across CLR widths.");
+        }
         const string code = """
             using Korda.Orm;
             using Korda.Orm.Execution;

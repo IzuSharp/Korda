@@ -497,8 +497,14 @@ internal sealed partial class DdlStatementRenderer
 
     private void SequenceValue(string keyword, SqlNode value)
     {
-        Need(value is LiteralNode { Value: TypedLiteral.IntegerValue }, "sequence.literal-option");
-        Text(" "); Text(keyword); Text(" "); Child(value);
+        if (value is not LiteralNode { Value: TypedLiteral.IntegerValue integer })
+        {
+            Need(false, "sequence.literal-option");
+            return;
+        }
+        // Sequence option grammar takes a signed integer token even when the field
+        // would need a width-preserving cast in a SELECT expression.
+        Text(" "); Text(keyword); Text(" "); Text(integer.Value.ToString(CultureInfo.InvariantCulture));
     }
 
     private void SequenceCycle(bool enabled) =>
@@ -716,11 +722,7 @@ internal sealed partial class DdlStatementRenderer
             case ChangeNamespace n: Words("SET SCHEMA ", n.NewNamespace); break;
             case RestartSequence s:
                 Text("RESTART");
-                if (s.WithValue is not null)
-                {
-                    Need(s.WithValue is LiteralNode { Value: TypedLiteral.IntegerValue }, "sequence.literal-option");
-                    Text(" WITH "); Child(s.WithValue);
-                }
+                if (s.WithValue is not null) SequenceValue("WITH", s.WithValue);
                 break;
             case ChangeTableComment c when Mysql && kind == DdlObject.Table && c.Comment is not null:
                 Text("COMMENT "); Literal(c.Comment); break;
