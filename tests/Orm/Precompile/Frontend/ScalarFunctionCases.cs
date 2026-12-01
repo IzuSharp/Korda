@@ -16,6 +16,13 @@ internal static class ScalarFunctionCases
 
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        var advertised = profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            .Select(p => p with { Name = p.Name + "-vendor", Profile = p.Profile with
+            {
+                Settings = p.Profile.Settings.SetItem("block_encryption_mode", "aes-128-ecb")
+                    .SetItem("have_compress", "YES").SetItem("old_passwords", "0")
+            } });
+        profiles = [.. profiles, .. advertised];
         var indices = new Dictionary<SlotId, int>();
         Field<T>[] Fields<T>(SqlType<T> type) => Enumerable.Range(0, 4).Select(index =>
         {
@@ -23,6 +30,8 @@ internal static class ScalarFunctionCases
             indices.Add(parameter.Id, index);
             return Sql.Value(parameter);
         }).ToArray();
+        var binaries = Fields(SqlTypes.Binary);
+        var nullableBinaries = Fields(SqlTypes.NullableBinary);
         var texts = Fields(SqlTypes.Text);
         var nullableTexts = Fields(SqlTypes.NullableText);
         var integers = Fields(SqlTypes.Int32);
@@ -30,6 +39,68 @@ internal static class ScalarFunctionCases
         var liftedIntegers = Fields(SqlTypes.NullableInt32);
         var liftedDoubles = Fields(SqlTypes.NullableFloat64);
         Shape[] shapes = [
+            new("BinaryBitLength", "b", Sql.BinaryBitLength(binaries[0])),
+            new("BinaryBitLengthNullable", "B", Sql.BinaryBitLengthNullable(nullableBinaries[0])),
+            new("BinaryConcat", "bb", Sql.BinaryConcat(binaries[0], binaries[1])),
+            new("BinaryConcatNullable", "BB", Sql.BinaryConcatNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("BinaryLength", "b", Sql.BinaryLength(binaries[0])),
+            new("BinaryLengthNullable", "B", Sql.BinaryLengthNullable(nullableBinaries[0])),
+            new("BinaryLtrim", "bb", Sql.BinaryLtrim(binaries[0], binaries[1])),
+            new("BinaryLtrimNullable", "BB", Sql.BinaryLtrimNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("BinaryMd5", "b", Sql.BinaryMd5(binaries[0])),
+            new("BinaryMd5Nullable", "B", Sql.BinaryMd5Nullable(nullableBinaries[0])),
+            new("BinaryOctetLength", "b", Sql.BinaryOctetLength(binaries[0])),
+            new("BinaryOctetLengthNullable", "B", Sql.BinaryOctetLengthNullable(nullableBinaries[0])),
+            new("BinaryOverlay", "bbi", Sql.BinaryOverlay(binaries[0], binaries[1], integers[2])),
+            new("BinaryOverlay", "bbii", Sql.BinaryOverlay(binaries[0], binaries[1], integers[2], integers[3])),
+            new("BinaryOverlayNullable", "BBI", Sql.BinaryOverlayNullable(nullableBinaries[0], nullableBinaries[1], liftedIntegers[2])),
+            new("BinaryOverlayNullable", "BBII", Sql.BinaryOverlayNullable(nullableBinaries[0], nullableBinaries[1], liftedIntegers[2], liftedIntegers[3])),
+            new("BinaryPosition", "bb", Sql.BinaryPosition(binaries[0], binaries[1])),
+            new("BinaryPosition", "bbi", Sql.BinaryPosition(binaries[0], binaries[1], integers[2])),
+            new("BinaryPositionNullable", "BB", Sql.BinaryPositionNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("BinaryPositionNullable", "BBI", Sql.BinaryPositionNullable(nullableBinaries[0], nullableBinaries[1], liftedIntegers[2])),
+            new("BinaryRtrim", "bb", Sql.BinaryRtrim(binaries[0], binaries[1])),
+            new("BinaryRtrimNullable", "BB", Sql.BinaryRtrimNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("BinarySubstring", "bi", Sql.BinarySubstring(binaries[0], integers[1])),
+            new("BinarySubstring", "bii", Sql.BinarySubstring(binaries[0], integers[1], integers[2])),
+            new("BinarySubstringNullable", "BI", Sql.BinarySubstringNullable(nullableBinaries[0], liftedIntegers[1])),
+            new("BinarySubstringNullable", "BII", Sql.BinarySubstringNullable(nullableBinaries[0], liftedIntegers[1], liftedIntegers[2])),
+            new("BinaryTrim", "bb", Sql.BinaryTrim(binaries[0], binaries[1])),
+            new("BinaryTrimNullable", "BB", Sql.BinaryTrimNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorAesDecrypt", "bb", Sql.VendorAesDecrypt(binaries[0], binaries[1])),
+            new("VendorAesDecryptNullable", "BB", Sql.VendorAesDecryptNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorAesEncrypt", "bb", Sql.VendorAesEncrypt(binaries[0], binaries[1])),
+            new("VendorAesEncryptNullable", "BB", Sql.VendorAesEncryptNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorCompress", "b", Sql.VendorCompress(binaries[0])),
+            new("VendorCompressNullable", "B", Sql.VendorCompressNullable(nullableBinaries[0])),
+            new("VendorDecode", "bb", Sql.VendorDecode(binaries[0], binaries[1])),
+            new("VendorDecodeNullable", "BB", Sql.VendorDecodeNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorDesDecrypt", "b", Sql.VendorDesDecrypt(binaries[0])),
+            new("VendorDesDecrypt", "bb", Sql.VendorDesDecrypt(binaries[0], binaries[1])),
+            new("VendorDesDecryptNullable", "B", Sql.VendorDesDecryptNullable(nullableBinaries[0])),
+            new("VendorDesDecryptNullable", "BB", Sql.VendorDesDecryptNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorDesEncrypt", "b", Sql.VendorDesEncrypt(binaries[0])),
+            new("VendorDesEncrypt", "bb", Sql.VendorDesEncrypt(binaries[0], binaries[1])),
+            new("VendorDesEncryptNullable", "B", Sql.VendorDesEncryptNullable(nullableBinaries[0])),
+            new("VendorDesEncryptNullable", "BB", Sql.VendorDesEncryptNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorEncode", "bb", Sql.VendorEncode(binaries[0], binaries[1])),
+            new("VendorEncodeNullable", "BB", Sql.VendorEncodeNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorPassword", "b", Sql.VendorPassword(binaries[0])),
+            new("VendorPassword", "s", Sql.VendorPassword(texts[0])),
+            new("VendorPasswordNullable", "B", Sql.VendorPasswordNullable(nullableBinaries[0])),
+            new("VendorPasswordNullable", "S", Sql.VendorPasswordNullable(nullableTexts[0])),
+            new("VendorSha1", "b", Sql.VendorSha1(binaries[0])),
+            new("VendorSha1", "s", Sql.VendorSha1(texts[0])),
+            new("VendorSha1Nullable", "B", Sql.VendorSha1Nullable(nullableBinaries[0])),
+            new("VendorSha1Nullable", "S", Sql.VendorSha1Nullable(nullableTexts[0])),
+            new("VendorSha2", "bi", Sql.VendorSha2(binaries[0], integers[1])),
+            new("VendorSha2", "si", Sql.VendorSha2(texts[0], integers[1])),
+            new("VendorSha2Nullable", "BI", Sql.VendorSha2Nullable(nullableBinaries[0], liftedIntegers[1])),
+            new("VendorSha2Nullable", "SI", Sql.VendorSha2Nullable(nullableTexts[0], liftedIntegers[1])),
+            new("VendorUncompress", "b", Sql.VendorUncompress(binaries[0])),
+            new("VendorUncompressNullable", "B", Sql.VendorUncompressNullable(nullableBinaries[0])),
+            new("VendorUncompressedLength", "b", Sql.VendorUncompressedLength(binaries[0])),
+            new("VendorUncompressedLengthNullable", "B", Sql.VendorUncompressedLengthNullable(nullableBinaries[0])),
             new("Abs", "d", Sql.Abs(doubles[0])),
             new("Ceil", "d", Sql.Ceil(doubles[0])),
             new("Floor", "d", Sql.Floor(doubles[0])),
@@ -211,14 +282,15 @@ internal static class ScalarFunctionCases
         ];
         var calls = shapes.SelectMany(shape => Enumerable.Range(0, 1 << shape.Arguments.Length)
             .Select(mask => (Shape: shape, Mask: mask))).ToArray();
-        string Keyword(char kind) => kind switch { 's' => "string", 'S' => "string?", 'i' => "int", 'I' => "int?", 'd' => "double", 'D' => "double?", _ => throw new InvalidOperationException() };
+        string Keyword(char kind) => kind switch { 'b' => "byte[]", 'B' => "byte[]?", 's' => "string", 'S' => "string?", 'i' => "int", 'I' => "int?", 'd' => "double", 'D' => "double?", _ => throw new InvalidOperationException() };
         var methods = calls.Select((call, index) =>
         {
             var parameters = call.Shape.Arguments.Select((kind, i) => Keyword(kind) + " p" + i);
             var arguments = call.Shape.Arguments.Select((_, i) => (call.Mask & (1 << i)) != 0 ? $"p{i}" :
-                call.Shape.Arguments[i] == 'S' ? $"Sql.Value<string?>(p{i})" : $"Sql.Value(p{i})");
+                call.Shape.Arguments[i] == 'B' ? $"Sql.Value<byte[]?>(p{i})" : call.Shape.Arguments[i] == 'S' ? $"Sql.Value<string?>(p{i})" : $"Sql.Value(p{i})");
             string result = call.Shape.Field switch
             {
+                Field<byte[]> => call.Shape.Field.TypeDescriptor.Nullability == SqlNullability.Nullable ? "byte[]?" : "byte[]",
                 Field<int> => "int", Field<int?> => "int?", Field<double> => "double",
                 Field<double?> => "double?", Field<string> => call.Shape.Field.TypeDescriptor.Nullability == SqlNullability.Nullable ? "string?" : "string", _ => throw new InvalidOperationException()
             };
@@ -244,6 +316,7 @@ internal static class ScalarFunctionCases
                         case Field<int?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<double> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<double?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<byte[]> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<string> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         default: throw new InvalidOperationException();
                     }
@@ -271,7 +344,9 @@ internal static class ScalarFunctionCases
                 if (!CompiledSiteEmitter.TryEmit(compilation, accepted, out var replacement, out var reason)) throw new Exception(reason);
                 replacements.Add(replacement);
             }
-            else if (site.Diagnostic?.Code != "ORMPC009") throw new Exception($"Unexpected scalar miss for {call.Shape.Name}: {site.Diagnostic?.Message}");
+            else if (site.Diagnostic?.Code != "ORMPC009" &&
+                !(site.Diagnostic?.Code == "ORMPC027" && site.RejectedProfiles.Length == profiles.Length))
+                throw new Exception($"Unexpected scalar miss for {call.Shape.Name}: {site.Diagnostic?.Message}");
         }
         RewriteVerifier.Apply(compilation, replacements);
         VerifyTextDescriptorMismatch(basis, profiles);

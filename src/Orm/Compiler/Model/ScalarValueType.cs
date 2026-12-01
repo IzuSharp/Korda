@@ -5,8 +5,10 @@ namespace Korda.Orm.Compiler.Model;
 // The compiler knows these provider-independent scalar capture contracts without loading application types.
 internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, string Member, SqlTypeDescriptor Descriptor)
 {
+    private static readonly ScalarValueType Binary = new(SpecialType.System_Array, "byte[]", nameof(SqlTypes.Binary), SqlTypes.Binary.Descriptor);
     private static readonly ScalarValueType[] Types =
     [
+        Binary,
         new(SpecialType.System_SByte, "sbyte", nameof(SqlTypes.Int8), SqlTypes.Int8.Descriptor),
         new(SpecialType.System_SByte, "sbyte?", nameof(SqlTypes.NullableInt8), SqlTypes.NullableInt8.Descriptor),
         new(SpecialType.System_Byte, "byte", nameof(SqlTypes.UInt8), SqlTypes.UInt8.Descriptor),
@@ -29,12 +31,18 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         new(SpecialType.System_Decimal, "decimal", nameof(SqlTypes.Decimal), SqlTypes.Decimal.Descriptor)
     ];
 
-    internal static bool UsesInferredText(MethodBinding binding, IMethodSymbol method) =>
+    internal static bool IsBinary(ITypeSymbol type) =>
+        type is IArrayTypeSymbol { IsSZArray: true, ElementType.SpecialType: SpecialType.System_Byte };
+
+    internal static bool UsesInferredReference(MethodBinding binding, IMethodSymbol method) =>
         binding.OperationId is "atom.a02.value" or "atom.a02.literal" &&
-        method is { Parameters.Length: 1, TypeArguments: [{ SpecialType: SpecialType.System_String }] };
+        method is { Parameters.Length: 1, TypeArguments: [var carrier] } &&
+        (carrier.SpecialType == SpecialType.System_String || IsBinary(carrier));
 
     internal static ScalarValueType? Find(ITypeSymbol type)
     {
+        if (IsBinary(type)) return Binary;
+        if (type.SpecialType == SpecialType.System_Array) return null;
         var nullable = type as INamedTypeSymbol;
         bool lifted = nullable?.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T;
         var carrier = lifted ? nullable!.TypeArguments[0] : type;

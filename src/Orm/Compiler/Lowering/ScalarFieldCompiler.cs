@@ -31,9 +31,13 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private static SqlType<string> TextType(ScalarExpressionPlan expression) =>
         (expression.Binding.ResultRuleId == "scalar.nullable-text" ||
-        ScalarValueType.UsesInferredText(expression.Binding, expression.Invocation.TargetMethod)) ? Sql.GetDataType<string>() : SqlTypes.Text;
+        ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod)) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
     internal Field<string> Text(ScalarExpressionPlan expression) => new(TextType(expression), TextNode(expression), ParameterValues.Empty);
+
+    internal Field<byte[]> Binary(ScalarExpressionPlan expression) => Leaf(expression,
+        expression.Binding.ResultRuleId == "scalar.nullable-binary" || ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod)
+            ? Sql.GetDataType<byte[]>() : SqlTypes.Binary);
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
@@ -59,7 +63,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode ScalarNode(ScalarExpressionPlan expression, FunctionId function, SqlTypeDescriptor result)
     {
-        var signature = ScalarFunctions.Signature(function)!;
+        var signature = ScalarFunctionRecipes.Signature(function, expression.Invocation.TargetMethod)!;
         var operands = ImmutableArray.CreateBuilder<SqlNode>(expression.Binding.ParameterRoles.Length);
         int child = 0;
         for (int i = 0; i < expression.Binding.ParameterRoles.Length; i++)
@@ -79,6 +83,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
                 {
                     (ScalarType.Int32, false) => Int32Node(input),
                     (ScalarType.Int32, true) => Leaf(input, SqlTypes.NullableInt32).Node,
+                    (ScalarType.Binary, false) => Binary(input).Node,
                     (ScalarType.Text, false) => TextNode(input),
                     (ScalarType.Int64, false) => Int64(input).Node,
                     (ScalarType.Float64, false) => Leaf(input, SqlTypes.Float64).Node,

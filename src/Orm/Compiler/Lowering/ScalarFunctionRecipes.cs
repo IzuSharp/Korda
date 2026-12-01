@@ -18,6 +18,17 @@ internal static class ScalarFunctionRecipes
         ["scalar.atan"] = FunctionId.Atan,
         ["scalar.atan2"] = FunctionId.Atan2,
         ["scalar.atanh"] = FunctionId.Atanh,
+        ["scalar.binaryBitLength"] = FunctionId.BinaryBitLength,
+        ["scalar.binaryConcat"] = FunctionId.BinaryConcat,
+        ["scalar.binaryLength"] = FunctionId.BinaryLength,
+        ["scalar.binaryLtrim"] = FunctionId.BinaryLtrim,
+        ["scalar.binaryMd5"] = FunctionId.BinaryMd5,
+        ["scalar.binaryOctetLength"] = FunctionId.BinaryOctetLength,
+        ["scalar.binaryOverlay"] = FunctionId.BinaryOverlay,
+        ["scalar.binaryPosition"] = FunctionId.BinaryPosition,
+        ["scalar.binaryRtrim"] = FunctionId.BinaryRtrim,
+        ["scalar.binarySubstring"] = FunctionId.BinarySubstring,
+        ["scalar.binaryTrim"] = FunctionId.BinaryTrim,
         ["scalar.bitAnd"] = FunctionId.BitAnd,
         ["scalar.bitCount"] = FunctionId.BitCount,
         ["scalar.bitLength"] = FunctionId.BitLength,
@@ -82,12 +93,37 @@ internal static class ScalarFunctionRecipes
         ["scalar.trim"] = FunctionId.Trim,
         ["scalar.trunc"] = FunctionId.Trunc,
         ["scalar.upper"] = FunctionId.Upper,
+        ["scalar.vendorAesDecrypt"] = FunctionId.VendorAesDecrypt,
+        ["scalar.vendorAesEncrypt"] = FunctionId.VendorAesEncrypt,
+        ["scalar.vendorCompress"] = FunctionId.VendorCompress,
+        ["scalar.vendorDecode"] = FunctionId.VendorDecode,
+        ["scalar.vendorDesDecrypt"] = FunctionId.VendorDesDecrypt,
+        ["scalar.vendorDesEncrypt"] = FunctionId.VendorDesEncrypt,
+        ["scalar.vendorEncode"] = FunctionId.VendorEncode,
+        ["scalar.vendorPassword"] = FunctionId.VendorPassword,
+        ["scalar.vendorSha1"] = FunctionId.VendorSha1,
+        ["scalar.vendorSha2"] = FunctionId.VendorSha2,
+        ["scalar.vendorUncompress"] = FunctionId.VendorUncompress,
+        ["scalar.vendorUncompressedLength"] = FunctionId.VendorUncompressedLength,
         ["scalar.widthBucket"] = FunctionId.WidthBucket,
     };
 
-    internal static bool HasNullableTextInput(MethodBinding binding, IParameterSymbol parameter) =>
-        parameter.Type.SpecialType == SpecialType.System_String && parameter.NullableAnnotation == NullableAnnotation.Annotated &&
-        TryGet(binding, out _);
+    internal static SqlTypeDescriptor? ReferenceCapture(MethodBinding binding, IMethodSymbol method, IParameterSymbol parameter)
+    {
+        if (!ScalarValueType.UsesInferredReference(binding, method) &&
+            !(parameter.NullableAnnotation == NullableAnnotation.Annotated && TryGet(binding, out _))) return null;
+        if (parameter.Type.SpecialType == SpecialType.System_String) return SqlTypes.NullableText.Descriptor;
+        return ScalarValueType.IsBinary(parameter.Type) ? SqlTypes.NullableBinary.Descriptor : null;
+    }
+
+    internal static ScalarFunctionSignature? Signature(FunctionId function, IMethodSymbol method)
+    {
+        var ordinary = ScalarFunctions.Signature(function);
+        if (ordinary is not null && function is (FunctionId.VendorPassword or FunctionId.VendorSha1 or FunctionId.VendorSha2) &&
+            method.ReturnType is INamedTypeSymbol { TypeArguments: [{ SpecialType: SpecialType.System_String }] })
+            return ordinary with { Inputs = ordinary.Inputs.SetItem(0, ScalarType.Text), Result = ScalarType.Text };
+        return ordinary;
+    }
 
     internal static ScalarType Input(ScalarFunctionSignature signature, int ordinal) =>
         signature.Inputs[signature.Variadic ? 0 : ordinal];

@@ -619,6 +619,7 @@ internal static partial class Program
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckScalarComparisons(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckLiftedNumbers(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
+            CheckBinarySnapshots(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckBoundRows(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckExplicitTypes(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckBinding(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
@@ -951,6 +952,52 @@ internal static partial class Program
             Events.Clear();
             try { Bits(13, long.MaxValue); throw new Exception("Missing checked conversion overflow."); }
             catch (OverflowException) when (string.Join(",", Events) == "right") { }
+        }
+    }
+
+    private static byte[]? WriteByte(byte[]? buffer, byte value, string label)
+    {
+        Events.Add(label);
+        if (buffer is not null) buffer[0] = value;
+        return buffer;
+    }
+
+    private static OrmSession AfterBinary(byte[]? buffer, OrmSession session)
+    {
+        WriteByte(buffer, 3, "session");
+        return session;
+    }
+
+    private static byte[]? NestedBinary(OrmSession session, byte[]? buffer) =>
+        Sql.Select(Sql.BinaryConcatNullable(right: Sql.Value<byte[]?>(WriteByte(buffer, 1, "right")),
+            left: WriteByte(buffer, 2, "left"))).Single(AfterBinary(buffer, session));
+
+    private static byte[]? RawBinary(OrmSession session, byte[]? buffer) =>
+        Sql.Select(Sql.BinaryConcatNullable(right: WriteByte(buffer, 1, "right"),
+            left: WriteByte(buffer, 2, "left"))).Single(AfterBinary(buffer, session));
+
+    private static void CheckBinarySnapshots(OrmSession session, bool matched)
+    {
+        foreach (bool original in new[] { true, false })
+        foreach (bool nested in new[] { true, false })
+        foreach (bool missing in new[] { true, false })
+        {
+            byte[]? input = missing ? null : [0, 255];
+            Events.Clear();
+            long first = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            byte[]? actual = (original, nested) switch
+            {
+                (true, true) => OriginalNestedBinary(session, input),
+                (true, false) => OriginalRawBinary(session, input),
+                (false, true) => NestedBinary(session, input),
+                (false, false) => RawBinary(session, input)
+            };
+            long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - first - 1;
+            if (missing ? actual is not null : actual is null || input![0] != 3 ||
+                !actual.AsSpan().SequenceEqual(new byte[] { 2, 255, (byte)(nested ? 1 : 2), 255 }))
+                throw new Exception("The byte array was frozen at the wrong expression.");
+            if (string.Join(",", Events) != "right,left,session" || slots != (original || !matched ? 2 : 0))
+                throw new Exception("The binary query changed its capture or evaluation order.");
         }
     }
 
