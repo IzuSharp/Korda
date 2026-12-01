@@ -6,7 +6,7 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
-    private static ImmutableArray<TableKeyDefinition> ReadDeclaredKeys(IOperation input, Compilation compilation)
+    private static ImmutableArray<TableKeyDefinition> ReadDeclaredKeys(IOperation input, Microsoft.CodeAnalysis.Compilation compilation)
     {
         static ImmutableArray<IOperation> Entries(IOperation source)
         {
