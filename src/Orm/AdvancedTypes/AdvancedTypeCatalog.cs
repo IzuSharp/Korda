@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Net;
 using System.Net.Sockets;
 
@@ -11,6 +12,19 @@ public static class AdvancedTypeCatalog
 
     /// <summary>PostgreSQL JSONB intent backed by validated text.</summary>
     public static SqlType<JsonbText> Jsonb { get; } = Sql.GetDataType<JsonbText>();
+
+    /// <summary>Case-preserving text with the public.citext extension's comparison semantics.</summary>
+    public static PostgresTypeDeclaration<string> Citext { get; } = Sql.PostgresType<string>(
+        PostgresTypeFamily.Citext, Sql.Name("public", "citext"), "postgresql.public.citext.v1", static text => text);
+
+    /// <summary>A path of labels stored as the public.ltree extension type.</summary>
+    public static PostgresTypeDeclaration<string> Ltree { get; } = Sql.PostgresType<string>(
+        PostgresTypeFamily.Ltree, Sql.Name("public", "ltree"), "postgresql.public.ltree.v1", static path => path);
+
+    /// <summary>A public.hstore value with ordinal keys and distinct missing and SQL-null entries.</summary>
+    public static PostgresTypeDeclaration<ImmutableDictionary<string,string?>> Hstore { get; } =
+        Sql.PostgresType<ImmutableDictionary<string,string?>>(PostgresTypeFamily.Hstore, Sql.Name("public", "hstore"),
+            "postgresql.public.hstore.v1", static entries => entries.WithComparers(StringComparer.Ordinal));
 
     /// <summary>The complete host address and prefix of a PostgreSQL pg_catalog.inet value.</summary>
     public static PostgresTypeDeclaration<SqlInet> Inet { get; } = Sql.PostgresType<SqlInet>(
