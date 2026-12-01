@@ -24,6 +24,11 @@ internal static class TemplateCompiler
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
         var (root, shape) = rowType.SpecialType switch
         {
+            SpecialType.System_SByte => Render(fields.Query(expression, e => fields.Leaf(e, SqlTypes.Int8))),
+            SpecialType.System_Byte => Render(fields.Query(expression, e => fields.Leaf(e, SqlTypes.UInt8))),
+            SpecialType.System_Int16 => Render(fields.Query(expression, e => fields.Leaf(e, SqlTypes.Int16))),
+            SpecialType.System_UInt16 => Render(fields.Query(expression, e => fields.Leaf(e, SqlTypes.UInt16))),
+            SpecialType.System_UInt32 => Render(fields.Query(expression, e => fields.Leaf(e, SqlTypes.UInt32))),
             SpecialType.System_Int32 => Render(fields.Query(expression, fields.Int32)),
             SpecialType.System_Int64 => Render(fields.Query(expression, fields.Int64)),
             SpecialType.System_Boolean => Render(fields.Query(expression, e => fields.Leaf(e, SqlTypes.Boolean))),
