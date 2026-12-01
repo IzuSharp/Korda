@@ -35,7 +35,9 @@ internal static class MySqlResultConversions
             node = SqlSemanticBuilder.Unalias(node);
             switch (node)
             {
-                // Signed literals may use INT or BIGINT on the wire regardless of their declared Korda width.
+                // Direct result parameters and literals may use a wider signed protocol type.
+                case ParameterNode { Type.Id.Value: var parameterType }
+                    when typeId == parameterType && typeId is "int16" or "int32":
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
                     when typeId == literalType && typeId is "int16" or "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):

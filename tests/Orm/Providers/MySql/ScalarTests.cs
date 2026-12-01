@@ -70,6 +70,17 @@ internal static class ScalarTests
 
     internal static async Task SignedIntegerLiterals(OrmSession session, SqlProfile profile)
     {
+        foreach (int value in new[] { 2, int.MinValue, int.MaxValue })
+        {
+            if (await Sql.Select(Sql.Value(value, SqlTypes.Int32)).SingleAsync(session) != value)
+                throw new InvalidOperationException("A projected Int32 parameter lost its signed value.");
+        }
+        foreach (short value in new short[] { 2, short.MinValue, short.MaxValue })
+        {
+            var input = Sql.Select(Sql.Value(value, SqlTypes.Int16).As("value")).AsTable("signed_input");
+            if (await Sql.Select(input.Column("value", SqlTypes.Int16)).From(input).SingleAsync(session) != value)
+                throw new InvalidOperationException("A derived Int16 parameter lost its signed value.");
+        }
         foreach (int value in new[] { 1, -1, int.MaxValue, int.MinValue })
         {
             var query = Sql.Select(Sql.Literal(value, SqlTypes.Int32).As("number"));

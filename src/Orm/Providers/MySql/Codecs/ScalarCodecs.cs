@@ -54,7 +54,7 @@ internal static class ScalarCodecs
         Register(new ScalarCodec<byte[]>("binary", MySqlDbType.Blob, Binary, (r,i) => r.GetFieldValue<byte[]>(i).ToArray(),
             v => v, v => ((byte[])v).ToArray()), "binary");
         static bool SignedCast(MySqlDbColumn column) => column.ProviderType is MySqlDbType.Int32 or MySqlDbType.Int64;
-        Add("int16", MySqlDbType.Int64, (r,i) => checked((short)r.GetInt64(i)), accepts: SignedCast, readOnly: "cast.int16.checked");
+        Add("int16", MySqlDbType.Int64, (r,i) => checked((short)r.GetInt64(i)), accepts: c => c.ProviderType == MySqlDbType.Int16 || SignedCast(c), readOnly: "cast.int16.checked");
         Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)),
             accepts: SignedCast, readOnly: "cast.int32.checked");
 
