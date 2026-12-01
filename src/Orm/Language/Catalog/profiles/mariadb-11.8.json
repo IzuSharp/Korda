@@ -14179,6 +14179,51 @@
     },
     {
       "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.float32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.float32.bound-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.float32.outer-column-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
       "AvailabilityId": "maria.json-value.singular-path.int16",
       "State": "Emulated",
       "ValidatorIds": [
@@ -14658,6 +14703,51 @@
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.float32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.float32.bound-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.float32.outer-column-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -15158,6 +15248,21 @@
     },
     {
       "OperationId": "document.error-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.float32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
       "AvailabilityId": "maria.json-value.singular-path.int16",
       "State": "Emulated",
       "ValidatorIds": [
@@ -15408,6 +15513,21 @@
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.float32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -16362,6 +16482,51 @@
     },
     {
       "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.singular-path.float32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.singular-path.float32.bound-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.singular-path.float32.outer-column-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
       "AvailabilityId": "maria.json-value.singular-path.int16",
       "State": "Emulated",
       "ValidatorIds": [
@@ -17131,6 +17296,21 @@
     },
     {
       "OperationId": "document.null-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.float32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
       "AvailabilityId": "maria.json-value.singular-path.int16",
       "State": "Emulated",
       "ValidatorIds": [
@@ -17381,6 +17561,21 @@
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.float32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -17674,6 +17869,21 @@
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "maria.json-value.singular-path.float32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-float32",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {

@@ -4,6 +4,8 @@ namespace Korda.Orm;
 
 internal static class MariaJsonNumberWriter
 {
+    private const string NumberPattern = "^[[:space:]]*[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?[[:space:]]*$";
+
     internal static void Write(JsonConstructionNode node, SqlNode document, string sqlPath,
         JsonNumberTarget target, ISqlWriter writer)
     {
@@ -12,16 +14,32 @@ internal static class MariaJsonNumberWriter
         string prefix = LocalPrefix(node, target, writer);
         string? empty = Outcome(node.OnEmpty, target, prefix);
         string? error = Outcome(node.OnError, target, prefix);
-        writer.Write($"(SELECT CAST(CASE WHEN {prefix}j.present=0 THEN ");
+        bool single = target.Store == "DOUBLE";
+        writer.Write(single ? "(SELECT CAST(CAST(" : "(SELECT CAST(");
+        writer.Write($"CASE WHEN {prefix}j.present=0 THEN ");
         WriteOutcome(empty, node.OnEmpty, target, writer);
-        writer.Write($" WHEN {prefix}j.v IS NULL OR JSON_TYPE({prefix}j.v)='NULL' THEN NULL WHEN {prefix}k.n IS NULL OR {prefix}k.n NOT BETWEEN " +
-            target.Minimum + " AND " + target.Maximum + " THEN ");
+        writer.Write($" WHEN {prefix}j.v IS NULL OR JSON_TYPE({prefix}j.v)='NULL' THEN NULL WHEN ");
+        if (single)
+        {
+            // JSON_TABLE substitutes a saturated number on overflow and accepts partial numeric strings.
+            // Its wider DOUBLE discriminates binary32 overflow before the final server-side rounding.
+            writer.Write($"{prefix}j.w IS NULL OR ABS({prefix}j.w)>{target.Maximum} OR " +
+                $"(JSON_TYPE({prefix}j.v)<>'BOOLEAN' AND (JSON_TYPE({prefix}j.v) NOT IN ('INTEGER','DOUBLE','STRING') " +
+                $"OR NOT (BINARY {prefix}j.t REGEXP BINARY '{NumberPattern}'))) THEN ");
+        }
+        else
+            writer.Write($"{prefix}k.n IS NULL OR {prefix}k.n NOT BETWEEN {target.Minimum} AND {target.Maximum} THEN ");
         WriteOutcome(error, node.OnError, target, writer);
-        writer.Write($" ELSE {prefix}k.n END AS " + target.Store + ") FROM JSON_TABLE(");
+        // A FLOAT sent directly as text loses low bits. The existing checked Single reader accepts its exact widening.
+        writer.Write(single ? $" ELSE {prefix}j.w END AS FLOAT) AS DOUBLE)" : $" ELSE {prefix}k.n END AS {target.Store})");
+        writer.Write(" FROM JSON_TABLE(");
         writer.Visit(document, 0);
         writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + sqlPath + "', v JSON PATH '" + sqlPath +
-            "' NULL ON EMPTY NULL ON ERROR, t LONGTEXT PATH '" + sqlPath + $"' NULL ON EMPTY NULL ON ERROR)) AS {prefix}j");
-        WriteNumber(target, prefix, writer);
+            "' NULL ON EMPTY NULL ON ERROR, t LONGTEXT PATH '" + sqlPath + "' NULL ON EMPTY NULL ON ERROR");
+        if (single) writer.Write(", w DOUBLE PATH '" + sqlPath + "' NULL ON EMPTY NULL ON ERROR");
+        writer.Write($")) AS {prefix}j");
+        if (single) writer.Write(")");
+        else WriteNumber(target, prefix, writer);
     }
 
     private static string LocalPrefix(JsonConstructionNode node, JsonNumberTarget target, ISqlWriter writer)
@@ -48,7 +66,12 @@ internal static class MariaJsonNumberWriter
     }
 
     private static KordaOrmException UnsupportedDefault(JsonNumberTarget target) => new("KORM-DIALECT-001",
-        target.Store is "SIGNED" or "UNSIGNED" ? "document.maria.json-value.integer-default" : "document.maria.json-value.decimal-default",
+        target.Store switch
+        {
+            "SIGNED" or "UNSIGNED" => "document.maria.json-value.integer-default",
+            "DOUBLE" => "document.maria.json-value.float-default",
+            _ => "document.maria.json-value.decimal-default"
+        },
         "The numeric outcome requires a typed literal, parameter or qualified outer column.");
 
     private static void WriteNumber(JsonNumberTarget target, string prefix, ISqlWriter writer)
@@ -65,10 +88,9 @@ internal static class MariaJsonNumberWriter
         string digits = "REPLACE(" + mantissa + ",'.','')";
         string exponent = $"REGEXP_SUBSTR({prefix}j.t,'[eE][+-]?[0-9]+')";
         string exponentDigits = "TRIM(LEADING '0' FROM REGEXP_SUBSTR(" + exponent + ",'[0-9]+'))";
-        const string numeric = "^[[:space:]]*[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?[[:space:]]*$";
         // Clip exponent digits before the cast. Any 11-digit magnitude exceeds the largest possible document length.
         writer.Write($" CROSS JOIN JSON_TABLE(CASE WHEN JSON_TYPE({prefix}j.v) IN ('INTEGER','DOUBLE','STRING') " +
-            $"AND BINARY {prefix}j.t REGEXP BINARY '" + numeric + "' THEN JSON_ARRAY(" +
+            $"AND BINARY {prefix}j.t REGEXP BINARY '" + NumberPattern + "' THEN JSON_ARRAY(" +
             "LEFT(TRIM(LEADING '0' FROM " + digits + ")," + retained + "),CHAR_LENGTH(REGEXP_SUBSTR(" + mantissa + ",'^[0-9]+'))" +
             "-CHAR_LENGTH(REGEXP_SUBSTR(" + digits + ",'^0+'))-1," +
             "IF(" + exponent + " LIKE 'e-%' OR " + exponent + " LIKE 'E-%',-1,1)" +
