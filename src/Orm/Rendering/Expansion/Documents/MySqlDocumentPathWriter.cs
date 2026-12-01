@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text.Json;
 
 namespace Korda.Orm;
 
@@ -30,11 +29,11 @@ internal static class MySqlDocumentPathWriter
             throw Guard("returning", "This path requires nullable JSON for JSON_QUERY or nullable JSON/LONGTEXT for JSON_VALUE.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
             throw Guard("path-parameter", "JSON_TABLE requires a fixed path at preparation.");
-        if (!Singular(path.Value))
+        if (SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } normalized)
             throw Guard("path-cardinality", "An array wildcard, range or unverified path may select a sequence.");
-        if (path.Value.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
+        if (normalized.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
             throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
-        string sqlPath = path.Value.Replace("'", "''", StringComparison.Ordinal);
+        string sqlPath = normalized.Replace("'", "''", StringComparison.Ordinal);
         string empty = scalarJson ? ScalarPolicy(node.OnEmpty) : Outcome(node.OnEmpty, query, writer.Profile);
         string error = scalarJson ? ScalarPolicy(node.OnError) : Outcome(node.OnError, query, writer.Profile);
 
@@ -134,55 +133,6 @@ internal static class MySqlDocumentPathWriter
                 throw Guard("default", "An escaped JSON default requires the declared SQL mode.");
         }
         return "DEFAULT '" + value.Replace("'", "''", StringComparison.Ordinal) + "'";
-    }
-
-    // A root followed by simple member/index steps yields at most one item in
-    // the local path grammar. Conditional wrapping therefore leaves that item intact.
-    private static bool Singular(string path)
-    {
-        if (!path.StartsWith('$')) return false;
-        for (int i = 1; i < path.Length;)
-        {
-            char step = path[i++];
-            int start = i;
-            if (step == '.')
-            {
-                if (i < path.Length && path[i] == '"')
-                {
-                    int quotedStart = i++;
-                    while (i < path.Length && path[i] != '"')
-                    {
-                        if (path[i] == '\\') i++;
-                        i++;
-                    }
-                    if (i >= path.Length) return false;
-                    i++;
-                    try
-                    {
-                        // Reading the token also rejects unpaired surrogate escapes before SQL is emitted.
-                        using var token = JsonDocument.Parse(path.AsMemory(quotedStart, i - quotedStart));
-                        _ = token.RootElement.GetString();
-                    }
-                    catch (Exception error) when (error is JsonException or ArgumentException or InvalidOperationException)
-                    {
-                        return false;
-                    }
-                }
-                else
-                {
-                    if (i >= path.Length || !(char.IsAsciiLetter(path[i]) || path[i] == '_')) return false;
-                    while (i < path.Length && (char.IsAsciiLetterOrDigit(path[i]) || path[i] == '_')) i++;
-                }
-            }
-            else if (step == '[')
-            {
-                while (i < path.Length && char.IsAsciiDigit(path[i])) i++;
-                if (!int.TryParse(path.AsSpan(start, i - start), NumberStyles.None, CultureInfo.InvariantCulture, out _) ||
-                    (i - start > 1 && path[start] == '0') || i >= path.Length || path[i++] != ']') return false;
-            }
-            else return false;
-        }
-        return true;
     }
 
     private static KordaOrmException Guard(string role, string reason) =>
