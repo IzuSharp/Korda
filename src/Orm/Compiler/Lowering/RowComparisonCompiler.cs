@@ -329,7 +329,8 @@ internal sealed partial class ScalarFieldCompiler
     internal RowValueNode Row(ScalarExpressionPlan expression)
     {
         try { return RowSemantics.Row(RowFields(expression)); }
-        catch (KordaOrmException error) when (error.Code is "KORM-TYPE-003" or "KORM-TYPE-004" or "KORM-QUERY-002")
+        catch (Exception error) when (error is KordaOrmException { Code: "KORM-TYPE-003" or "KORM-TYPE-004" or "KORM-QUERY-002" } ||
+            error is ArgumentException && error.Data["KordaCode"] is string)
         { throw new ScalarValidationException(expression.Invocation, error); }
     }
 
@@ -393,24 +394,29 @@ internal sealed partial class ScalarFieldCompiler
             child = child.Operands.Single();
         }
         Field<T> Named<T>(Field<T> field) => alias is null ? field : field.As(alias);
-        return child.Invocation.TargetMethod.ReturnType switch
+        if (child.Invocation.TargetMethod.ReturnType is not INamedTypeSymbol { TypeArguments: [var carrier] } ||
+            ScalarValueType.Find(carrier) is not { } scalar) throw new InvalidOperationException("Expected a known typed row field.");
+        return scalar.Member switch
         {
-            INamedTypeSymbol { TypeArguments: [{ SpecialType: var carrier }] } => carrier switch
-            {
-                SpecialType.System_SByte => Named(Leaf(child, SqlTypes.Int8)),
-                SpecialType.System_Byte => Named(Leaf(child, SqlTypes.UInt8)),
-                SpecialType.System_Int16 => Named(Leaf(child, SqlTypes.Int16)),
-                SpecialType.System_UInt16 => Named(Leaf(child, SqlTypes.UInt16)),
-                SpecialType.System_UInt32 => Named(Leaf(child, SqlTypes.UInt32)),
-                SpecialType.System_Int32 => Named(Int32(child)),
-                SpecialType.System_Int64 => Named(Int64(child)),
-                SpecialType.System_String => Named(Text(child)),
-                SpecialType.System_Boolean => Named(Leaf(child, SqlTypes.Boolean)),
-                SpecialType.System_Double => Named(Leaf(child, SqlTypes.Float64)),
-                SpecialType.System_Decimal => Named(Leaf(child, SqlTypes.Decimal)),
-                _ => throw new InvalidOperationException("Unknown scalar row component.")
-            },
-            _ => throw new InvalidOperationException("Expected a typed row field.")
+            nameof(SqlTypes.Int8) => Named(Leaf(child, SqlTypes.Int8)),
+            nameof(SqlTypes.NullableInt8) => Named(Leaf(child, SqlTypes.NullableInt8)),
+            nameof(SqlTypes.UInt8) => Named(Leaf(child, SqlTypes.UInt8)),
+            nameof(SqlTypes.NullableUInt8) => Named(Leaf(child, SqlTypes.NullableUInt8)),
+            nameof(SqlTypes.Int16) => Named(Leaf(child, SqlTypes.Int16)),
+            nameof(SqlTypes.NullableInt16) => Named(Leaf(child, SqlTypes.NullableInt16)),
+            nameof(SqlTypes.UInt16) => Named(Leaf(child, SqlTypes.UInt16)),
+            nameof(SqlTypes.NullableUInt16) => Named(Leaf(child, SqlTypes.NullableUInt16)),
+            nameof(SqlTypes.UInt32) => Named(Leaf(child, SqlTypes.UInt32)),
+            nameof(SqlTypes.NullableUInt32) => Named(Leaf(child, SqlTypes.NullableUInt32)),
+            nameof(SqlTypes.DecimalInteger) => Named(Leaf(child, SqlTypes.DecimalInteger)),
+            nameof(SqlTypes.NullableDecimalInteger) => Named(Leaf(child, SqlTypes.NullableDecimalInteger)),
+            nameof(SqlTypes.Int32) => Named(Int32(child)),
+            nameof(SqlTypes.Int64) => Named(Int64(child)),
+            nameof(SqlTypes.Text) => Named(Text(child)),
+            nameof(SqlTypes.Boolean) => Named(Leaf(child, SqlTypes.Boolean)),
+            nameof(SqlTypes.Float64) => Named(Leaf(child, SqlTypes.Float64)),
+            nameof(SqlTypes.Decimal) => Named(Leaf(child, SqlTypes.Decimal)),
+            _ => throw new InvalidOperationException("Unknown scalar row component.")
         };
     }
 }
