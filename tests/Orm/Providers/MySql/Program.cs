@@ -43,6 +43,7 @@ await ScalarTests.Run(db,services);
 await ScalarTests.FloatingFunctions(session);
 await AdvancedTests.RoundTrip(db,services);
 await SignedBitTests.Run(session);
+await FloatingValuesTests.Run(session);
 await ScalarTests.VendorBinary(session,family);
 await SessionTests.CallerTransaction(db, services, session);
 var caps = services.GetExecutionCapabilities(db);

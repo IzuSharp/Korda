@@ -595,6 +595,7 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
                 return;
             case ParameterNode n:
                 Fields(n.Slot, n.Type, n.Constraint);
+                if (n.ConversionId is not null) Fields(n.ConversionId);
                 return;
             case PendingDdlSelection n:
                 Fields(nameof(PendingDdlSelection), n.Selection, n.Name, n.Label, n.Existence,

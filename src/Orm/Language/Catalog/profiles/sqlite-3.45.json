@@ -39466,15 +39466,15 @@
     {
       "OperationId": "scalar.currentInstant",
       "AvailabilityId": "scalar.currentInstant",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "sqlite.utc-instant.exact-provider-pending",
+      "LoweringRuleId": "scalar.currentInstant.sqlite.utc-text",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
