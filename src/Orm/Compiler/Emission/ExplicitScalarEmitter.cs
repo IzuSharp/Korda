@@ -128,7 +128,7 @@ internal static partial class ExplicitScalarEmitter
         if (binding.Declaration is { } declaration)
         {
             if (binding.Receiver is null || binding.Handles.Length != 1) throw RewriteVerifier.Invalid("Invalid declared parameter receiver.");
-            replay = Orm + "AdvancedTypeCatalog." + declaration.Member + ".Value(query)";
+            replay = StaticTemplateEmitter.DeclarationReference(declaration) + ".Value(query)";
             receiverParameter = Orm + "PostgresTypeDeclaration<" + row + "> declaration, ";
         }
         string replayQuery = $"{Orm}Sql.Select({replay})";

@@ -32,6 +32,11 @@ internal static partial class StaticTemplateEmitter
             $"MaximumExclusive = {maximum}, Placeholders = {style}, Settings = {settings} }}";
     }
 
+    internal static string DeclarationReference(PostgresDeclarationRecipe declaration) =>
+        declaration.DomainName is { } name
+            ? $"{Orm}LogicalDataTypes.AsDomainDataType({Orm}Sql.Domain({Orm}Sql.Name({Literal(name.Segments[0])}, {Literal(name.Segments[1])}), {Orm}SqlTypes.{declaration.ValueType.Member}), {Literal(declaration.CodecId)})"
+            : Orm + "AdvancedTypeCatalog." + declaration.Member;
+
     private static readonly Dictionary<ClrTypeIdentity, string> NullableColumnTypes = new()
     {
         [SqlTypes.NullableInt32.Descriptor.ClrIdentity] = "int?",

@@ -255,6 +255,14 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     {
         TResult Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField) => reader.Read(
             operand.ConstantValue is WindowValueCall ? (Field<T>)ValueWindow(operand) : makeField(operand));
+        if (operand.Declaration is { DomainName: { } name } domain)
+        {
+            if (type.Member == nameof(SqlTypes.Int32))
+                return reader.Read(Declared(operand, Sql.Domain(name, SqlTypes.Int32).AsDomainDataType(domain.CodecId)));
+            if (type.Member == nameof(SqlTypes.Int64))
+                return reader.Read(Declared(operand, Sql.Domain(name, SqlTypes.Int64).AsDomainDataType(domain.CodecId)));
+            throw new InvalidOperationException("Unproved domain store type.");
+        }
         return type.Member switch
         {
             nameof(Sql.JsonType) => Project<JsonText>(e => Leaf(e, Sql.JsonType)),

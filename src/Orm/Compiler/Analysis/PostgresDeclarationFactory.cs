@@ -12,13 +12,20 @@ internal static class PostgresDeclarationFactory
     {
         proof = [];
         if (PostgresDeclarationRecipe.FromReceiver(source, compilation) is { } known) return known;
-        if (source is not IInvocationOperation call ||
-            matcher.Match(call.TargetMethod).Binding is not { OperationId: "pg-type.declaration", ResultRuleId: "postgres.closed-declaration" } factory)
-            return null;
+        if (source is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } factory) return null;
+        if (factory.ResultRuleId == "postgres.named-domain") return DeclaredDomain(call, matcher, factory, out proof);
+        if (factory is not { OperationId: "pg-type.declaration", ResultRuleId: "postgres.closed-declaration" }) return null;
         var args = call.Arguments.ToDictionary(argument => argument.Parameter!.Name, argument => argument.Value);
         if (args["codecId"].ConstantValue is not { HasValue: true, Value: string codec } ||
             args["nullability"].ConstantValue is not { HasValue: true, Value: (int)SqlNullability.NonNull } ||
             NameInspectionLiteral.TryReadName(args["name"], matcher, out var names, out _) is not { Segments.Length: 2 } name) return null;
+        if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "domain.base" &&
+            args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Domain } &&
+            args["facets"].ConstantValue is { HasValue: true, Value: null })
+        {
+            proof = names.Add(factory);
+            return PostgresDeclarationRecipe.Domain(name, ScalarValueType.Find(call.TargetMethod.TypeArguments[0]));
+        }
         var recipe = PostgresDeclarationRecipe.Closed.FirstOrDefault(item => item.CodecId == codec &&
             name.Segments.SequenceEqual(item.AvailabilityId.Split('.'), StringComparer.Ordinal));
         var catalog = compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog");
@@ -44,5 +51,24 @@ internal static class PostgresDeclarationFactory
         methods.Add(factory);
         proof = methods.ToImmutable();
         return recipe;
+    }
+
+    private static PostgresDeclarationRecipe? DeclaredDomain(IInvocationOperation call, KnownMethodMatcher matcher,
+        MethodBinding factory, out ImmutableArray<MethodBinding> proof)
+    {
+        proof = [];
+        var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+        if (args is not [{ Value: IInvocationOperation domain }, { Value.ConstantValue: { HasValue: true, Value: "domain.base" } }] ||
+            matcher.Match(domain.TargetMethod).Binding is not { OperationId: "metadata.dsl.domain" } declaration) return null;
+        var fields = domain.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+        if (fields is not [var identifier, var store] ||
+            NameInspectionLiteral.TryReadName(identifier.Value, matcher, out var names, out _) is not { Segments.Length: 2 } name) return null;
+        var bindings = names.ToBuilder();
+        var scalar = ScalarValueType.Find(call.TargetMethod.TypeArguments[0]);
+        if (scalar is null || TypeInspectionLiteral.Descriptor(store.Value, matcher, bindings, out _) != scalar.Descriptor) return null;
+        bindings.Add(declaration);
+        bindings.Add(factory);
+        proof = bindings.ToImmutable();
+        return PostgresDeclarationRecipe.Domain(name, scalar);
     }
 }
