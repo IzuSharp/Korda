@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
@@ -24,12 +25,17 @@ internal sealed partial class ScalarFieldCompiler
             SqlTypeDescriptor descriptor;
             if (member.Member.Nested is not null)
             {
-                var collection = (INamedTypeSymbol)((INamedTypeSymbol)source.Invocation.Type!).TypeArguments.Single();
-                descriptor = SqlTypeDescriptor.FromMetadata(new("nested.collection"), ClrIdentityBuilder.FromSymbol(collection, compilation),
+                var carrier = ((INamedTypeSymbol)source.Invocation.Type!).TypeArguments.Single();
+                bool row = source.Binding.OperationId == "nested.row";
+                descriptor = SqlTypeDescriptor.FromMetadata(new(row ? "nested.row" : "nested.collection"), ClrIdentityBuilder.FromSymbol(carrier, compilation),
                     SqlNullability.NonNull, new());
-                var projection = QueryProjection.Create<DynamicRecord>([.. source.Operands.Select(Field)], ordinalAliases: true);
-                field = SqlSemanticBuilder.CollectionAggregate(QueryProjection.Items(projection), member.Member.Nested.ElementIdentity,
-                    null, descriptor, source.Binding.OperationId == "nested.multiset-agg-distinct");
+                bool declared = DtoProjectionProof.DeclaredNested(source.Invocation.TargetMethod);
+                var cells = declared ? source.Operands.Single().Operands : source.Operands;
+                var projected = QueryProjection.Create<DynamicRecord>([.. cells.Select(Field)], ordinalAliases: !declared);
+                var children = QueryProjection.Items(projected);
+                field = row ? SqlSemanticBuilder.NestedRow(children, member.Member.Nested.ElementIdentity, null) :
+                    SqlSemanticBuilder.CollectionAggregate(children, member.Member.Nested.ElementIdentity,
+                        null, descriptor, source.Binding.OperationId == "nested.multiset-agg-distinct");
             }
             else
             {

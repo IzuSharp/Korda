@@ -11,6 +11,18 @@ internal sealed record AggregatedSample([property: DbNested(ResultMemberKind.Col
 [DbRow]
 internal sealed record AggregatedPair([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Row<int, int>> Items);
 
+[DbRow]
+internal sealed record NestedItem(long Id, string Name);
+
+[DbRow]
+internal sealed record NestedResult([property: DbNested(ResultMemberKind.RequiredRow)] NestedItem Item);
+
+[DbRow]
+internal sealed record NestedResultSet([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<NestedItem> Items);
+
+[DbRow]
+internal sealed record DistinctResultSet([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Row<int, int>> Items);
+
 internal static class RowComparisonConsumer
 {
     internal static void Verify(OrmSession session, bool hit)
@@ -61,6 +73,7 @@ internal static class RowComparisonConsumer
             CheckOrderedPredicates(session, original, hit);
             CheckMappedFields(session, original, hit);
             CheckAggregatedFields(session, original, hit);
+            CheckDeclaredNested(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -362,6 +375,23 @@ internal static class RowComparisonConsumer
         slots = Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1;
         if (pair.Items is not [{ Value1: 1, Value2: 41 }] || slots != (!original && hit ? 0 : 1) ||
             !events.SequenceEqual(["number", "session"])) throw new Exception($"A distinct positional collection changed its generated mapping ({slots}).");
+    }
+
+    private static void CheckDeclaredNested(OrmSession session, bool original, bool hit)
+    {
+        var trace = new List<string>();
+        long ReadId() { trace.Add("id"); return 53; }
+        string ReadName() { trace.Add("name"); return "child"; }
+        OrmSession Open() { trace.Add("session"); return session; }
+        long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        var single = original ? OriginalRows.NestedSingle(ReadId, ReadName, Open) : CompiledRows.NestedSingle(ReadId, ReadName, Open);
+        var list = original ? OriginalRows.NestedList(ReadId, ReadName, Open) : CompiledRows.NestedList(ReadId, ReadName, Open);
+        var unique = original ? OriginalRows.NestedDistinct(Open) : CompiledRows.NestedDistinct(Open);
+        long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+        if (single.Item != new NestedItem(53, "child") || list.Items is not [{ Id: 53, Name: "child" }] ||
+            unique.Items is not [{ Value1: 7, Value2: 3 }] || slots != (!original && hit ? 0 : 4) ||
+            !trace.SequenceEqual(["name", "id", "session", "id", "name", "session", "session"]))
+            throw new Exception($"Declared nested row, collection or distinct mapping changed bound values or evaluation order ({slots}).");
     }
 
     private static void CheckMappedFields(OrmSession session, bool original, bool hit)

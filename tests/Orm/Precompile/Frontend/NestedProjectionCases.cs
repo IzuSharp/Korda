@@ -12,6 +12,7 @@ internal static class NestedProjectionCases
 {
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        VerifyDeclared(basis, profiles);
         var source = new StringBuilder("using Korda.Orm; using Korda.Orm.Execution; using System.Collections.Immutable;\n");
         var queries = new List<string>();
         for (int degree = 1; degree <= 22; degree++)
@@ -80,4 +81,50 @@ internal static class NestedProjectionCases
         }
         finally { context.Unload(); }
     }
+    private static void VerifyDeclared(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        const string code = """
+            using Korda.Orm; using Korda.Orm.Execution; using System.Collections.Immutable;
+            [DbRow] public sealed record Child(int Number, string Name);
+            public sealed record Single([property: DbNested(ResultMemberKind.RequiredRow)] Child Child);
+            public sealed record Multiple([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Child> Items);
+            public class Cases {
+                Single Valid(int n, string name, OrmSession s) => Sql.Select(Sql.Project<Single>(Sql.RowAsField(
+                    Sql.Project<Child>(Sql.Value(name, SqlTypes.Text).As("Name"), Sql.Value(n).As("Number"))).As("Child"))).Single(s);
+                Multiple List(int n, string name, OrmSession s) => Sql.Select(Sql.Project<Multiple>(Sql.MultisetAgg(
+                    budget: null, row: Sql.Project<Child>(Sql.Value(n).As("Number"), Sql.Value(name, SqlTypes.Text).As("Name")), mappingId: null).As("Items"))).Single(s);
+                Single Wrong(int n, OrmSession s) => Sql.Select(Sql.Project<Single>(Sql.RowAsField(
+                    Sql.Project<Child>(Sql.Value(n).As("Number"), Sql.Value(n).As("Name"))).As("Child"))).Single(s);
+                Single Missing(OrmSession s) => Sql.Select(Sql.Project<Single>(Sql.RowAsField(
+                    Sql.Project<Child>(Sql.One().As("Number"))).As("Child"))).Single(s);
+                Single Opaque(IField[] fields, OrmSession s) => Sql.Select(Sql.Project<Single>(Sql.RowAsField(Sql.Project<Child>(fields)).As("Child"))).Single(s);
+                Multiple Budget(NestedBudget budget, OrmSession s) => Sql.Select(Sql.Project<Multiple>(Sql.MultisetAgg(
+                    Sql.Project<Child>(Sql.One().As("Number"), Sql.Literal("x").As("Name")), budget: budget).As("Items"))).Single(s);
+                Single Unknown(string id, OrmSession s) => Sql.Select(Sql.Project<Single>(Sql.RowAsField(
+                    Sql.Project<Child>(Sql.One().As("Number"), Sql.Literal("x").As("Name")), mappingId: id).As("Child"))).Single(s);
+            }
+            """;
+        var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: "DeclaredNested.cs");
+        var compilation = basis.AddSyntaxTrees(tree);
+        var catalog = MethodBindingCatalog.Core;
+        var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
+        if (sites.Length != 7 || sites.Skip(2).Take(2).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
+            sites.Skip(4).Any(site => site.Diagnostic?.Code != "ORMPC004"))
+            throw new InvalidOperationException("A wrong nested mapping or unproved argument lost its source diagnostic.");
+        for (int i = 0; i < 2; i++)
+        {
+            var templates = sites[i].Plan?.Variants.Single().Templates ?? throw new InvalidOperationException(sites[i].Diagnostic?.Message);
+            foreach (var profile in profiles)
+            {
+                var member = templates[profile.Name].Result!.Members.Single();
+                if (member.Kind != (i == 0 ? ResultMemberKind.RequiredRow : ResultMemberKind.Collection) ||
+                    member.Nested is not { RowMembers.Length: 2 } child || member.Width != (i == 0 ? 2 : 1) ||
+                    !child.RowMembers.Select(m => m.Name).SequenceEqual(i == 0 ? new[] { "Name", "Number" } : new[] { "Number", "Name" }))
+                    throw new InvalidOperationException("The nested declaration changed its generated member layout.");
+            }
+        }
+    }
+
 }

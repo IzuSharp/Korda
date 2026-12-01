@@ -31,7 +31,7 @@ internal sealed partial class ScalarExpressionEmitter
 
     internal static bool Supports(ScalarExpressionPlan node) => (ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
-        ("nested.multiset-agg" or "nested.multiset-agg-distinct" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
+        ("nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "metadata.a01.field.as" or "select.where" or "select.projection" or "select.projection-shape" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
         "atom.a04.and" or "atom.a04.or" or "atom.a04.not") ||
         node.Collector is not null || FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
@@ -176,7 +176,12 @@ internal sealed partial class ScalarExpressionEmitter
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if (node.Binding.OperationId == "metadata.a01.field.as" && parameter.Ordinal == 1 && node.ConstantValue is string alias)
+            if (DtoProjectionProof.DeclaredNested(method) && i is 1 or 2)
+            {
+                parameters.Add((i == 1 ? "string?" : Orm + "NestedBudget?") + " " + name + " = null");
+                replayOperands.Add("null");
+            }
+            else if (node.Binding.OperationId == "metadata.a01.field.as" && parameter.Ordinal == 1 && node.ConstantValue is string alias)
             {
                 parameters.Add("string " + name);
                 replayOperands.Add(Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(alias, true));

@@ -12,5 +12,6 @@ internal sealed record DtoProjection(IInvocationOperation Select, IInvocationOpe
 {
     internal IInvocationOperation? WholeProject { get; init; }
     internal ImmutableArray<DtoField> OutputFields { get; init; } = [];
+    internal ImmutableArray<IInvocationOperation> NestedProjects { get; init; } = [];
     internal IInvocationOperation ExpressionRoot => WholeProject is null ? Field : Select;
 }

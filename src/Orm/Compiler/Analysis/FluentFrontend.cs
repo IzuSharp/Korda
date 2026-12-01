@@ -193,7 +193,7 @@ internal static class FluentFrontend
         static bool NamedConstant(ScalarExpressionPlan arm) =>
             arm.Binding.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && arm.Invocation.Arguments.IsEmpty;
 
-        var planner = new ScalarExpressionPlanner(model, site, matcher, token, dto?.WholeProject);
+        var planner = new ScalarExpressionPlanner(model, site, matcher, token, dto);
         ScalarExpressionPlan? expression = null;
         if (site.QueryLocal is not null && (expression = planner.Build(expressionRoot)) is null)
             return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);

@@ -70,6 +70,18 @@ internal static class CompiledRows
         Sql.Select(Sql.Project<AggregatedPair>(Sql.MultisetAggDistinct(
             f2: Sql.Value(number()), f1: Sql.One()).As("Items"))).Single(session());
 
+    internal static NestedResult NestedSingle(Func<long> id, Func<string> name, Func<OrmSession> open) =>
+        Sql.Select(Sql.Project<NestedResult>(Sql.RowAsField(Sql.Project<NestedItem>(
+            Sql.Value(name(), SqlTypes.Text).As("Name"), Sql.Value(id()).As("Id"))).As("Item"))).Single(open());
+
+    internal static NestedResultSet NestedList(Func<long> id, Func<string> name, Func<OrmSession> open) =>
+        Sql.Select(Sql.Project<NestedResultSet>(Sql.MultisetAgg(budget: null, row: Sql.Project<NestedItem>(
+            Sql.Value(id()).As("Id"), Sql.Value(name(), SqlTypes.Text).As("Name")), mappingId: null).As("Items"))).Single(open());
+
+    internal static DistinctResultSet NestedDistinct(Func<OrmSession> open) =>
+        Sql.Select(Sql.Project<DistinctResultSet>(Sql.MultisetAggDistinct(Sql.Project<Row<int, int>>(
+            Sql.Literal(7), Sql.Literal(3))).As("Items"))).Single(open());
+
     internal static MappedSample MappedFields(Func<string> text, Func<int> number, Func<OrmSession> session) =>
         Sql.Select(Sql.Project<MappedSample>(new IField[] {
             Sql.Value(text(), SqlTypes.Text).As("Label"), Sql.Value(number()).As("Id") })).Single(session());

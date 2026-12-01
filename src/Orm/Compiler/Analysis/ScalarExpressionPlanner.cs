@@ -11,7 +11,7 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal sealed record ScalarProblem(IOperation Origin, string Code, string Reason);
 
-internal sealed partial class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token, IInvocationOperation? dtoProject = null)
+internal sealed partial class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token, DtoProjection? dto = null)
 {
     internal SqlTypeDescriptor Int32Descriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_Int32), model.Compilation);
     internal SqlTypeDescriptor TextDescriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_String), model.Compilation);
@@ -53,7 +53,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         if (id == "select.projection" && call.TargetMethod.Name == nameof(Sql.SelectDynamic) &&
             call.TargetMethod.Parameters is [var dynamicFields] && FixedRowComparison.FieldSequence(dynamicFields.Type) is not null)
             return Composite(call, binding, null, 1, false, parentGroup);
-        if (id == "select.projection-shape" && dtoProject?.Syntax == call.Syntax)
+        if (id == "select.projection-shape" && (dto?.WholeProject?.Syntax == call.Syntax || dto is not null && dto.NestedProjects.Any(p => p.Syntax == call.Syntax)))
             return Composite(call, binding, null, 1, false, parentGroup);
         if (id == "select.projection-shape" && call.TargetMethod.TypeArguments is [INamedTypeSymbol shape] &&
             FixedRowComparison.IsRecord(shape) && shape.Arity == 1 && call.TargetMethod.Parameters is [var allFields] &&
@@ -64,6 +64,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id is "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" && DtoProjectionProof.DeclaredNested(call.TargetMethod))
+            return Composite(call, binding, null, 3, false, parentGroup);
         if (id is "nested.multiset-agg" or "nested.multiset-agg-distinct" && FixedRowComparison.PositionalAggregate(call.TargetMethod))
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id == "row.collector") return Collector(call, binding, parentGroup);
@@ -200,6 +202,14 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
+            if (DtoProjectionProof.DeclaredNested(call.TargetMethod) && parameter.Ordinal is 1 or 2)
+            {
+                if (argument.Value.ConstantValue is not { HasValue: true, Value: null })
+                    return Reject(argument.Value, "ORMPC004", "A mapped nested projection requires known mapping and budget arguments.");
+                if (argument.ArgumentKind != ArgumentKind.DefaultValue)
+                    inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             if (binding.OperationId is "row.compare" or "row.quantified" or "row.subquery-compare" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
             {
                 if (argument.Value.ConstantValue is not { HasValue: true, Value: int value })

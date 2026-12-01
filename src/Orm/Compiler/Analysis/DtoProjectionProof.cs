@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Generation.Discovery;
+using Korda.Orm.Generation.Model;
 using Korda.Orm.Generation.Compatibility;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
@@ -28,6 +29,7 @@ internal static class DtoProjectionProof
         var mapping = ResultUsageDiscovery.Demand(named, model.Compilation, select.Syntax.GetLocation(), terminal: true).Plan;
         if (mapping is null) return null;
         var columns = ImmutableArray.CreateBuilder<DtoField>(elements.Length);
+        var projects = ImmutableArray.CreateBuilder<IInvocationOperation>();
         var names = new HashSet<string>(StringComparer.Ordinal);
         foreach (var item in elements)
         {
@@ -47,9 +49,17 @@ internal static class DtoProjectionProof
             if (member.ConversionId is not null) return null;
             if (member.Nested is { } nested)
             {
-                if (nested.Kind != "Collection" || carrier is not INamedTypeSymbol { Name: "ImmutableArray", TypeArguments: [var element] }
-                    || nested.ElementIdentity != PortableTypeIdentity.FromSymbol(element) || !FixedRowComparison.PositionalAggregate(field.TargetMethod))
+                bool collection = nested.Kind == "Collection";
+                var element = collection && carrier is INamedTypeSymbol { Name: "ImmutableArray", TypeArguments: [var itemType] }
+                    ? itemType : carrier;
+                if (nested.Kind is not ("Collection" or "RequiredRow") || nested.ElementIdentity != PortableTypeIdentity.FromSymbol(element))
                     return null;
+                if (!FixedRowComparison.PositionalAggregate(field.TargetMethod))
+                {
+                    if (NestedProject(field, nested, matcher, out reason) is not { } child) return null;
+                    projects.Add(child);
+                }
+                else if (!collection) return null;
             }
             else if (type is null) return null;
             columns.Add(new(field, name, type, member, aliasBinding));
@@ -61,7 +71,48 @@ internal static class DtoProjectionProof
             first.AliasBinding, projectBinding)
         {
             WholeProject = whole ? project : null,
-            OutputFields = columns.MoveToImmutable()
+            OutputFields = columns.MoveToImmutable(),
+            NestedProjects = projects.ToImmutable()
         };
     }
+
+    private static IInvocationOperation? NestedProject(IInvocationOperation field, NestedMemberPlan nested,
+        KnownMethodMatcher matcher, out string reason)
+    {
+        reason = "ORMPC012";
+        if (!DeclaredNested(field.TargetMethod) || (nested.Kind == "RequiredRow") != (field.TargetMethod.Name == nameof(Sql.RowAsField)) ||
+            field.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation project ||
+            matcher.Match(project.TargetMethod).Binding?.OperationId != "select.projection-shape" ||
+            project.Arguments is not [var input] || nested.Row is not { } row)
+            return null;
+        foreach (var argument in field.Arguments.Where(a => a.Parameter?.Ordinal is 1 or 2))
+            if (argument.Value.ConstantValue is not { HasValue: true, Value: null })
+            { reason = "ORMPC004"; return null; }
+        if (FixedRowComparison.SequenceElements(input.Value) is not { } fields) { reason = "ORMPC004"; return null; }
+        if (fields.Length != row.Members.Length) { reason = "ORMPC014"; return null; }
+        var aliases = new HashSet<string>(StringComparer.Ordinal);
+        for (int i = 0; i < fields.Length; i++)
+        {
+            if (FixedRowComparison.UnwrapField(fields[i]) is not IInvocationOperation value ||
+                value.Type is not INamedTypeSymbol { Name: "Field", TypeArguments: [var type] }) return null;
+            var member = row.Members[i];
+            if (!nested.Positional)
+            {
+                if (matcher.Match(value.TargetMethod).Binding?.OperationId != "metadata.a01.field.as" ||
+                    value.Arguments.Single(a => a.Parameter?.Ordinal == 1).Value.ConstantValue is not { HasValue: true, Value: string alias })
+                    { reason = "ORMPC004"; return null; }
+                var named = row.Members.SingleOrDefault(m => m.Alias == alias);
+                if (named is null || !aliases.Add(alias)) { reason = "ORMPC014"; return null; }
+                member = named;
+            }
+            if (member.Nested is not null || member.ConversionId is not null || member.ClrIdentity != PortableTypeIdentity.FromSymbol(type))
+                { reason = "ORMPC014"; return null; }
+        }
+        return project;
+    }
+
+    internal static bool DeclaredNested(IMethodSymbol method) => method.ContainingType.Name == nameof(Sql) &&
+        method.Name is nameof(Sql.RowAsField) or nameof(Sql.MultisetAgg) or nameof(Sql.MultisetAggDistinct) &&
+        method.Parameters is [{ Type: INamedTypeSymbol { Name: "Projection", Arity: 1 } }, { Name: "mappingId" }, { Name: "budget" }];
+
 }
