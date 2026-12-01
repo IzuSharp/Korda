@@ -162,8 +162,11 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                       ("table-field", "model.n04.udtpathtablefield.read-getqualifier")]
             expected = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
             if (row.get("ReceiverOperations") != expected or row["OperationId"] is not None or row["AvailabilityId"] is not None or
-                    row["ResultRuleId"] != "composite.closed-path"):
+                    row["ReceiverRole"] != "Descriptor" or row["ResultRuleId"] != "composite.closed-path" or
+                    operations.get(key) != {op for _, op in routes} or
+                    any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
                 raise ValueError("ORMPC026 invalid composite qualifier routing")
+            continue
         if shared in {("Korda.Orm.SqlData", "get_Data"), ("Korda.Orm.AggregateModifierOperations", "OrderBy")}:
             data = shared[1] == "get_Data"
             routes = ([("serialized", "value.serialized-data"), ("xml", "document.xml-lexical")] if data else [
