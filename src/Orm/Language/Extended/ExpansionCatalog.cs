@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "f8236a6f18473c65554b0945afe58c9be992993a1482c97e81419c2bb8d9c25d";
+    internal const string Hash = "4233adc23e5796199e5b4e9f1770ac9bf56ba72b630ca42b09b4272ec2064301";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -5157,6 +5157,8 @@ internal static class ExpansionCatalog
             ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("pg-type.cidr", "default", SqlCapabilityState.Unimplemented,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
+        new("pg-type.cidr", "pg_catalog.cidr", SqlCapabilityState.Native,
+            ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["postgresql.cidr.exact.v1"], CommandTransportRequirement.Any),
         new("pg-type.citext", "default", SqlCapabilityState.Unimplemented,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
         new("pg-type.declaration", "pg-type.declaration", SqlCapabilityState.Native,
@@ -5169,10 +5171,16 @@ internal static class ExpansionCatalog
             ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
         new("pg-type.inet", "default", SqlCapabilityState.Unimplemented,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
+        new("pg-type.inet", "pg_catalog.inet", SqlCapabilityState.Native,
+            ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["postgresql.inet.exact.v1"], CommandTransportRequirement.Any),
         new("pg-type.ltree", "default", SqlCapabilityState.Unimplemented,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
         new("pg-type.range", "default", SqlCapabilityState.Unimplemented,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
+        new("pg-type.range", "pg_catalog.int4range", SqlCapabilityState.Native,
+            ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["pg.int4range"], CommandTransportRequirement.Any),
+        new("pg-type.range", "pg_catalog.int8range", SqlCapabilityState.Native,
+            ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["pg.int8range"], CommandTransportRequirement.Any),
         new("pg-type.range-contains", "default", SqlCapabilityState.Native,
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("postgresql.declared-oid", "default", SqlCapabilityState.Native,
@@ -11968,8 +11976,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], "scalar.currentCatalog.sqlite", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("scalar.currentDate", "scalar.currentDate", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("scalar.currentInstant", "scalar.currentInstant", SqlCapabilityState.Unimplemented,
-            ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, "sqlite.utc-instant.exact-provider-pending", [], CommandTransportRequirement.Any),
+        new("scalar.currentInstant", "scalar.currentInstant", SqlCapabilityState.Emulated,
+            ["scalar.arity", "scalar.operands", "scalar.result"], "scalar.currentInstant.sqlite.utc-text", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("scalar.currentLocalDate", "scalar.currentLocalDate", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.currentLocalDateTime", "scalar.currentLocalDateTime", SqlCapabilityState.Native,
@@ -18610,6 +18618,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "default", SqlCapabilityState.Unimplemented,
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, "values.parameter-result-wire", [], CommandTransportRequirement.Any),
+        new("relation.values", "float64", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "int16", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("relation.values", "int32", SqlCapabilityState.Emulated,
@@ -25375,6 +25385,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "default", SqlCapabilityState.Unimplemented,
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, "values.parameter-result-wire", [], CommandTransportRequirement.Any),
+        new("relation.values", "float64", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "int16", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("relation.values", "int32", SqlCapabilityState.Emulated,
