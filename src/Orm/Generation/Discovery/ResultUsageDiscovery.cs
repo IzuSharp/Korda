@@ -170,9 +170,11 @@ internal static class ResultUsageDiscovery
             || type.ToDisplayString() is "System.Guid" or "System.DateOnly" or "System.TimeOnly" or "System.TimeSpan" or "System.DateTimeOffset"
             || (type.ToDisplayString() == "System.Numerics.BigInteger" && type.ContainingAssembly.Name == "System.Runtime.Numerics")
             || (type.Name is "IPNetwork" && Platform(type, "System.Net.IPNetwork"))
-            || (type.Name == "ImmutableDictionary" && type.TypeArguments is [{ SpecialType: SpecialType.System_String }, { SpecialType: SpecialType.System_String }]
+            || (type.Name == "ImmutableDictionary" && type.TypeArguments.Length == 2 &&
+                type.TypeArguments[0].SpecialType == SpecialType.System_String && type.TypeArguments[1].SpecialType == SpecialType.System_String
                 && Platform(type, "System.Collections.Immutable.ImmutableDictionary`2"))
-            || (type.Name == "SqlRange" && type.TypeArguments is [{ SpecialType: SpecialType.System_Int32 or SpecialType.System_Int64 }]
+            || (type.Name == "SqlRange" && type.TypeArguments.Length == 1 &&
+                type.TypeArguments[0].SpecialType is SpecialType.System_Int32 or SpecialType.System_Int64
                 && type.ContainingAssembly.Name == "Korda.Orm.AdvancedTypes" &&
                 SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, type.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.SqlRange`1")))
             || (type.Name is "DynamicRecord" or "SqlTupleId" or "SqlOffsetTime" or "SqlInet" && type.ContainingType is null &&
