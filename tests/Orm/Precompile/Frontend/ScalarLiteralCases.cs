@@ -32,6 +32,7 @@ internal static class ScalarLiteralCases
         InsertRowCases.Verify(basis, profiles);
         InsertConflictModelCases.Verify(basis, profiles);
         InsertAssignmentCases.Verify(basis, profiles);
+        MutationPredicateCases.Verify(basis, profiles);
         MergeModelCases.Verify(basis, profiles);
         ColumnDeclarationCases.Verify(basis, profiles);
         FixedCteProjectionCases.Verify(basis, profiles);

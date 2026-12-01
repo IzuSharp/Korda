@@ -121,7 +121,7 @@ internal static class FluentFrontend
             var mutation = terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
             if (mutation is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) mutation = upcast.Operand;
             if (mutation is IInvocationOperation builder && matcher.Match(builder.TargetMethod).Binding is { } recipe &&
-                (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "merge.declaration" or "insert.closed-rows" or "merge.action-model" or "mutation.typed-values" or "insert.closed-model" or "mutation.assignment-stage" ||
+                (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "merge.declaration" or "insert.closed-rows" or "merge.action-model" or "mutation.typed-values" or "insert.closed-model" or "mutation.assignment-stage" or "mutation.condition" ||
                     recipe is { ResultRuleId: "metadata.cte-mutation", OperationId: "keyed-merge.values" or "keyed-merge.select" }))
             {
                 var proof = NameInspectionLiteral.ReadClosedMutationCommand(builder, matcher, out var diagnostic);
@@ -134,8 +134,12 @@ internal static class FluentFrontend
                             if (arg.Parameter!.Ordinal != 0) planner.TerminalArgument(arg);
                             else if (proof.Values is { } values) planner.FreezeWriteArguments(builder, values);
                         }
-                        return SchemaCommandCompiler.CompileNonQuery(model, site, terminal, endpoint, planner, proof.Mutation.Node, proof.Recipes,
-                            profile => SqlRenderer.Render(proof.Mutation, profile), profiles, rejected, token) with { ClosedMutationCommand = proof };
+                        try
+                        {
+                            return SchemaCommandCompiler.CompileNonQuery(model, site, terminal, endpoint, planner, proof.Mutation.Node, proof.Recipes,
+                                profile => SqlRenderer.Render(proof.Mutation, profile), profiles, rejected, token) with { ClosedMutationCommand = proof };
+                        }
+                        catch (KordaOrmException invalid) { throw new ScalarValidationException(builder, invalid); }
                     });
                 if (recipe.OperationId != "insert.defaults")
                     return Reject(site, builder, diagnostic, "This mutation requires retained relations and closed typed inputs.");

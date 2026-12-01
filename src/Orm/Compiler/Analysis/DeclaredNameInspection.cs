@@ -90,6 +90,8 @@ internal static partial class NameInspectionLiteral
             return InsertModel(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "mutation.field-operand" && call is not null)
             return MutationOperandField(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "mutation.condition" && call is not null)
+            return PredicateStage(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "mutation.assignment-stage" && call is not null)
             return AssignmentStage(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "ddl.constraint-model")
