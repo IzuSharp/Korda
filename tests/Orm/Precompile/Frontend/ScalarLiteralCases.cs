@@ -13,6 +13,7 @@ internal static class ScalarLiteralCases
 {
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        IntegerLiteralCases.Verify(basis, profiles);
         const string source = """
             using Korda.Orm;
             using Korda.Orm.Execution;
@@ -55,6 +56,12 @@ internal static class ScalarLiteralCases
                 static object UShort(OrmSession s) => Sql.Select(Sql.Literal(ushort.MaxValue)).First(s);
                 static object UInt(OrmSession s) => Sql.Select(Sql.Literal(uint.MaxValue)).First(s);
                 static object DynamicShort(short n, OrmSession s) => Sql.Select(Sql.Literal(n)).First(s);
+                static object NullSigned(OrmSession s) => Sql.Select(Sql.Literal((sbyte?)null)).First(s);
+                static object NullByte(OrmSession s) => Sql.Select(Sql.Literal((byte?)null)).First(s);
+                static object NullShort(OrmSession s) => Sql.Select(Sql.Literal((short?)null)).First(s);
+                static object NullUShort(OrmSession s) => Sql.Select(Sql.Literal((ushort?)null)).First(s);
+                static object NullUInt(OrmSession s) => Sql.Select(Sql.Literal((uint?)null)).First(s);
+                static object LiftedByte(OrmSession s) => Sql.Select(Sql.Literal((byte?)byte.MaxValue)).First(s);
             }
             """;
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -67,7 +74,7 @@ internal static class ScalarLiteralCases
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default)
             .Where(s => s.Site.TerminalSymbolId.Contains(".First``1(", StringComparison.Ordinal)).ToArray();
-        if (sites.Length != 20) throw new InvalidOperationException("Wrong structural literal site inventory.");
+        if (sites.Length != 26) throw new InvalidOperationException("Wrong structural literal site inventory.");
         Compare(sites[0], Sql.Select(Sql.Literal(-9000000001L)), profiles);
         Compare(sites[1], Sql.Select(Sql.Literal(true)), profiles);
         Compare(sites[2], Sql.Select(Sql.Upper(Sql.Literal("a'λ"))), profiles);
@@ -79,6 +86,12 @@ internal static class ScalarLiteralCases
         Compare(sites[17], Sql.Select(Sql.Literal(ushort.MaxValue)), profiles);
         Compare(sites[18], Sql.Select(Sql.Literal(uint.MaxValue)), profiles);
         if (sites[19].Diagnostic?.Code != "ORMPC004") throw new InvalidOperationException("A runtime Int16 became a structural constant.");
+        Compare(sites[20], Sql.Select(Sql.Literal((sbyte?)null)), profiles);
+        Compare(sites[21], Sql.Select(Sql.Literal((byte?)null)), profiles);
+        Compare(sites[22], Sql.Select(Sql.Literal((short?)null)), profiles);
+        Compare(sites[23], Sql.Select(Sql.Literal((ushort?)null)), profiles);
+        Compare(sites[24], Sql.Select(Sql.Literal((uint?)null)), profiles);
+        Compare(sites[25], Sql.Select(Sql.Literal((byte?)byte.MaxValue)), profiles);
         const string limit = "render.parameter-limit";
         if (!sites[4].RejectedProfiles.IsEmpty || sites[5].Diagnostic?.Code != "ORMPC004" ||
             sites[6].Diagnostic is not { Code: "ORMPC008", Severity: ProtocolSeverity.Error } ||
