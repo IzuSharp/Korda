@@ -92,6 +92,9 @@ internal static partial class Program
         Sqlite("concat-characters", Sql.Concat(Sql.Upper("a"), "😀".ToCharArray()));
         Expect("KORM-QUERY-002", () => Sql.ConcatWs(":", Array.Empty<string?>()));
         Sqlite("concat-null", Sql.ConcatNullable("a", (string?)null));
+        Sqlite("concat-number-text", NumberAndText(-42, "λ"));
+        Sqlite("concat-null-number", NumberAndText(null, "λ"));
+        Sqlite("concat-null-text", NumberAndText(-42, null));
         Sqlite("position-offset", Sql.Position("abcabc", "b", 4));
         Sqlite("position-absent", Sql.Position("abc", "d", 3));
         Sqlite("overlay", Sql.Overlay("abc", "z", 2));
@@ -444,12 +447,28 @@ internal static partial class Program
         }
     }
 
+    private static Field<string?> NumberAndText(int? number, string? suffix)
+    {
+        var numericField = Sql.Value(number, SqlTypes.NullableInt32);
+        var textField = Sql.Value(suffix, SqlTypes.NullableText);
+        return Sql.Concat(new[] { numericField.Cast(SqlTypes.NullableText), textField });
+    }
+
     private static void VerifyTextFactories()
     {
         var left = Sql.Value("Ab", SqlTypes.Text);
         var right = Sql.Value("Z", SqlTypes.Text);
         var nullable = Sql.Value((string?)null, SqlTypes.NullableText);
         var suffix = Sql.Value((string?)"z", SqlTypes.NullableText);
+        var mixed = NumberAndText(-42, "λ");
+        foreach (var family in Enum.GetValues<DatabaseFamily>())
+        {
+            var rendered = Render(mixed, family);
+            var castType = SqlTypes.NullableText.GetCastTypeName(rendered.Profile);
+            Check(rendered.Sql.Contains("CAST(? AS " + castType + ")", StringComparison.Ordinal) &&
+                rendered.Parameters.Select(p => p.Type).SequenceEqual([SqlTypes.NullableInt32.Descriptor, SqlTypes.NullableText.Descriptor]),
+                $"Mixed concatenation lost its explicit cast or ordered native parameters on {family}: {rendered.Sql}");
+        }
         Same(left.Upper(), Sql.Upper(left), FunctionId.Upper);
         Same(left.Lower(), Sql.Lower(left), FunctionId.Lower);
         Same(left.Concat(right), Sql.Concat(left, right), FunctionId.Concat);
@@ -499,18 +518,7 @@ internal static partial class Program
                 case ColumnNode { Name.Segments: ["scalar_value"] }: Write("fixture.scalar_value"); return;
                 case ParameterNode p: Write(NextParameter(p.Slot, -1, p.Type, ParameterValueConstraint.None)); return;
                 case ArithmeticNode arithmetic: ArithmeticScalarWriter.Write(arithmetic, this); return;
-                case CastNode c:
-                    string name = (c.ResultType.Id.Value, family) switch
-                    {
-                        ("int64", DatabaseFamily.PostgreSql) => "BIGINT",
-                        ("int64", DatabaseFamily.Sqlite) => "INTEGER",
-                        ("int64", _) => "SIGNED",
-                        ("float64", DatabaseFamily.PostgreSql) => "DOUBLE PRECISION",
-                        ("float64", DatabaseFamily.Sqlite) => "REAL",
-                        ("float64", _) => "DOUBLE",
-                        _ => throw new InvalidOperationException("Unexpected numeric fixture cast.")
-                    };
-                    Write("CAST("); Visit(c.Value, 0); Write(" AS " + name + ")"); return;
+                case CastNode cast when AtomSqlWriter.TryWrite(cast, this): return;
                 case FunctionNode f when ScalarFunctionWriter.TryWrite(f, this): return;
                 default: throw new InvalidOperationException("Unexpected scalar fixture node.");
             }

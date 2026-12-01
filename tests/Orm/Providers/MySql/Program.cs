@@ -38,7 +38,9 @@ await using (var wrong = new MySqlConnection(wrongClient.ConnectionString))
 await DurationCases.Run(db, services);
 await DurationCases.CheckFluent(session, services.Profile);
 await ScalarTests.Run(db,services);
+await ScalarTests.FloatingValues(session);
 await AdvancedTests.RoundTrip(db,services);
+await ScalarTests.SignedBitResults(session);
 await ScalarTests.VendorBinary(session,family);
 await SessionTests.CallerTransaction(db, services, session);
 var caps = services.GetExecutionCapabilities(db);

@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 import uuid
 
+import apply_cancellation
+
 HERE = Path(__file__).resolve().parent
 BUILD = HERE.parents[4] / "src/Orm/Precompile.Build"
 
@@ -133,6 +135,7 @@ def verify():
         msbuild("KordaOrmCleanGenerations", error="ORMPC018")
         assert unknown.is_file() and inventory.is_file()
         unknown.unlink()
+        apply_cancellation.verify(project, prepare, msbuild)
         msbuild("KordaOrmCleanGenerations")
         msbuild("KordaOrmCleanGenerations")
         assert not inventory.exists() and not current.exists() and (obj / "KordaOrm.Build.lock").is_file()

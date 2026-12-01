@@ -57,6 +57,7 @@ def main():
             "epoch-negative": -86400, "epoch-large": 4102444800, "last-hour": 23, "last-minute": 59, "last-second": 59,
             "ws-frozen": "a::b", "ws-null-separator": None, "ws-null-values": "",
             "empty-concat": None, "concat-many": "a😀b", "concat-only-null": None, "concat-characters": "A😀",
+            "concat-number-text": "-42λ", "concat-null-number": None, "concat-null-text": None,
             "digits": "0000000043", "digits-null": None, "digits-min": "2147483648", "length-alias": 3,
             "trim-chars": "inner", "ltrim-chars": "inner..", "rtrim-chars": "..inner",
             "format-date-text": "2000-02-29",
@@ -94,7 +95,7 @@ def main():
             "uuid-bytes": bytes.fromhex("00112233445566778899aabbccddeeff"),
             "uuid-roundtrip": "00112233-4455-6677-8899-aabbccddeeff", "uuid-null": None,
         }
-        clocks = {"server-instant": "UNIXEPOCH(CURRENT_TIMESTAMP)*1000000", "server-clock-precision": "CURRENT_TIMESTAMP", "server-date": "CURRENT_DATE", "server-time": "CURRENT_TIME", "server-local-time": "CURRENT_TIME",
+        clocks = {"server-instant": "STRFTIME('%Y-%m-%dT%H:%M:%S.000000Z','now')", "server-clock-precision": "CURRENT_TIMESTAMP", "server-date": "CURRENT_DATE", "server-time": "CURRENT_TIME", "server-local-time": "CURRENT_TIME",
                   "server-timestamp": "CURRENT_TIMESTAMP", "server-local-timestamp": "CURRENT_TIMESTAMP", "server-now": "CURRENT_TIMESTAMP"}
         expected.update(dict.fromkeys(clocks, True))
         encoded_cases = [case for case in json.loads(cases.read_text())
