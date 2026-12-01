@@ -43,7 +43,7 @@ def verify_published(app, env):
     sites = [s for s in sites if s not in document_access]
     documents = [s for s in sites if any(op.startswith(("document.json-", "model.e13.json")) for op in s["bindingIds"])]
     assert len(documents) == 7 and all(len(s["templates"]) == 1 for s in documents)
-    assert any("model.e13.jsonarray.replace-select" in s["bindingIds"] for s in documents)
+    assert any("model.e13.jsonarrayquery.replace-select" in s["bindingIds"] for s in documents)
     assert any("model.e13.jsonobjectagg.replace-entry" in s["bindingIds"] for s in documents)
     sites = [s for s in sites if s not in documents]
     arrays = [s for s in sites if "array.construct" in s["bindingIds"]]

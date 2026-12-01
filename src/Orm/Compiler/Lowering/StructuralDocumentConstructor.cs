@@ -4,6 +4,22 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal static class StructuralDocumentConstructor
 {
+    internal static string ReceiverKind(object? receiver, IOperation at)
+    {
+        if (receiver is not IField field) throw Unknown(at);
+        return QueryProjection.Payload(field).Node switch
+        {
+            JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonbArray, Arguments: [QueryNode] } => "jsonarrayquery",
+            JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonbArray } => "jsonarray",
+            JsonConstructionNode { Operation: FunctionId.JsonObject or FunctionId.JsonbObject } => "jsonobject",
+            JsonConstructionNode { Operation: FunctionId.JsonQuery or FunctionId.JsonbQuery } => "jsonquery",
+            JsonConstructionNode { Operation: FunctionId.JsonValue or FunctionId.JsonbValue } => "jsonvalue",
+            AggregateCallNode { Operation: AggregateId.JsonArrayAgg or AggregateId.JsonbArrayAgg } => "jsonarrayagg",
+            AggregateCallNode { Operation: AggregateId.JsonObjectAgg or AggregateId.JsonbObjectAgg } => "jsonobjectagg",
+            _ => throw Unknown(at)
+        };
+    }
+
     internal static object? Apply(string name, object? receiver, object?[] args, IOperation at)
     {
         if ((receiver ?? args.FirstOrDefault()) is SqlJsonEntry entry)
