@@ -6,6 +6,9 @@ internal static class SqliteTypeNames
 {
     internal static void Validate(SqlNode node, SqlProfile profile)
     {
+        if (SqlSemanticBuilder.RelationalFieldType(node)?.Id.Value == "pg.jsonb")
+            throw new KordaOrmException("KORM-DIALECT-001", "Sqlite.Type", "SQLite cannot preserve a PostgreSQL JSONB value.")
+                { Profile = profile, ExpressionPath = node.Kind.ToString() };
         bool rejected = node switch
         {
             CompareNode n => Decimal(n.Left) || Decimal(n.Right),
