@@ -199,6 +199,20 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                 raise ValueError(f"ORMPC026 invalid XML document test routes for {row['DocumentationId']}")
             continue
         if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and row["MethodName"] in {
+                "GetJsonOnEmpty", "WithJsonOnEmpty", "GetJsonOnError", "WithJsonOnError", "GetJsonReturning", "WithoutJsonReturning"}:
+            name = row["MethodName"]
+            returning = name.endswith("Returning")
+            kinds = (["jsonarray", "jsonarrayagg", "jsonarrayquery", "jsonobject", "jsonobjectagg", "jsonquery", "jsonvalue"]
+                     if returning else ["jsonquery", "jsonvalue"])
+            role = "returning" if returning else "onempty" if name.endswith("Empty") else "onerror"
+            verb = "read" if name.startswith("Get") else "replace"
+            ids = [f"model.e13.{kind}.{verb}-{role}" for kind in kinds]
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in zip(kinds, ids)]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or row["ResultRuleId"] != "document.closed-outcome" or operations.get(key) != set(ids)):
+                raise ValueError("Incomplete SQL/JSON result receiver routes: " + row["DocumentationId"])
+            continue
+        if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and row["MethodName"] in {
                 "GetJsonNullOption", "WithJsonNullOption", "GetJsonBaseType", "WithJsonBaseType"}:
             null_option = row["MethodName"].endswith("NullOption")
             kinds = (["jsonarray", "jsonarrayagg", "jsonarrayquery", "jsonobject", "jsonobjectagg"] if null_option

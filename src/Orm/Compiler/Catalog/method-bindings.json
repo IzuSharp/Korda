@@ -508937,6 +508937,335 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlXml.ValueOf",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JsonModelOperations.GetJsonOnEmpty``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.JsonModelOperations",
+      "MethodName": "GetJsonOnEmpty",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.JsonPathOutcome",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JsonModelOperations.GetJsonOnEmpty",
+      "ResultRuleId": "document.closed-outcome",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.JsonModelOperations.GetJsonOnEmpty",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "jsonquery",
+          "OperationId": "model.e13.jsonquery.read-onempty",
+          "AvailabilityId": "model.e13.jsonquery.read-onempty"
+        },
+        {
+          "ReceiverKind": "jsonvalue",
+          "OperationId": "model.e13.jsonvalue.read-onempty",
+          "AvailabilityId": "model.e13.jsonvalue.read-onempty"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JsonModelOperations.GetJsonOnError``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.JsonModelOperations",
+      "MethodName": "GetJsonOnError",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.JsonPathOutcome",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JsonModelOperations.GetJsonOnError",
+      "ResultRuleId": "document.closed-outcome",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.JsonModelOperations.GetJsonOnError",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "jsonquery",
+          "OperationId": "model.e13.jsonquery.read-onerror",
+          "AvailabilityId": "model.e13.jsonquery.read-onerror"
+        },
+        {
+          "ReceiverKind": "jsonvalue",
+          "OperationId": "model.e13.jsonvalue.read-onerror",
+          "AvailabilityId": "model.e13.jsonvalue.read-onerror"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JsonModelOperations.GetJsonReturning``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.JsonModelOperations",
+      "MethodName": "GetJsonReturning",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTypeDescriptor",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JsonModelOperations.GetJsonReturning",
+      "ResultRuleId": "document.closed-outcome",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.JsonModelOperations.GetJsonReturning",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "jsonarray",
+          "OperationId": "model.e13.jsonarray.read-returning",
+          "AvailabilityId": "model.e13.jsonarray.read-returning"
+        },
+        {
+          "ReceiverKind": "jsonarrayagg",
+          "OperationId": "model.e13.jsonarrayagg.read-returning",
+          "AvailabilityId": "model.e13.jsonarrayagg.read-returning"
+        },
+        {
+          "ReceiverKind": "jsonarrayquery",
+          "OperationId": "model.e13.jsonarrayquery.read-returning",
+          "AvailabilityId": "model.e13.jsonarrayquery.read-returning"
+        },
+        {
+          "ReceiverKind": "jsonobject",
+          "OperationId": "model.e13.jsonobject.read-returning",
+          "AvailabilityId": "model.e13.jsonobject.read-returning"
+        },
+        {
+          "ReceiverKind": "jsonobjectagg",
+          "OperationId": "model.e13.jsonobjectagg.read-returning",
+          "AvailabilityId": "model.e13.jsonobjectagg.read-returning"
+        },
+        {
+          "ReceiverKind": "jsonquery",
+          "OperationId": "model.e13.jsonquery.read-returning",
+          "AvailabilityId": "model.e13.jsonquery.read-returning"
+        },
+        {
+          "ReceiverKind": "jsonvalue",
+          "OperationId": "model.e13.jsonvalue.read-returning",
+          "AvailabilityId": "model.e13.jsonvalue.read-returning"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JsonModelOperations.WithJsonOnEmpty``1(Korda.Orm.Field{``0},Korda.Orm.JsonPathOutcome)",
+      "DeclaringType": "Korda.Orm.JsonModelOperations",
+      "MethodName": "WithJsonOnEmpty",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.JsonPathOutcome"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document.path-outcome"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JsonModelOperations.WithJsonOnEmpty",
+      "ResultRuleId": "document.closed-outcome",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.JsonModelOperations.WithJsonOnEmpty",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "jsonquery",
+          "OperationId": "model.e13.jsonquery.replace-onempty",
+          "AvailabilityId": "model.e13.jsonquery.replace-onempty"
+        },
+        {
+          "ReceiverKind": "jsonvalue",
+          "OperationId": "model.e13.jsonvalue.replace-onempty",
+          "AvailabilityId": "model.e13.jsonvalue.replace-onempty"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JsonModelOperations.WithJsonOnError``1(Korda.Orm.Field{``0},Korda.Orm.JsonPathOutcome)",
+      "DeclaringType": "Korda.Orm.JsonModelOperations",
+      "MethodName": "WithJsonOnError",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.JsonPathOutcome"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document.path-outcome"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JsonModelOperations.WithJsonOnError",
+      "ResultRuleId": "document.closed-outcome",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.JsonModelOperations.WithJsonOnError",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "jsonquery",
+          "OperationId": "model.e13.jsonquery.replace-onerror",
+          "AvailabilityId": "model.e13.jsonquery.replace-onerror"
+        },
+        {
+          "ReceiverKind": "jsonvalue",
+          "OperationId": "model.e13.jsonvalue.replace-onerror",
+          "AvailabilityId": "model.e13.jsonvalue.replace-onerror"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JsonModelOperations.WithoutJsonReturning``2(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1})",
+      "DeclaringType": "Korda.Orm.JsonModelOperations",
+      "MethodName": "WithoutJsonReturning",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlType`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JsonModelOperations.WithoutJsonReturning",
+      "ResultRuleId": "document.closed-outcome",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.JsonModelOperations.WithoutJsonReturning",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "jsonarray",
+          "OperationId": "model.e13.jsonarray.replace-returning",
+          "AvailabilityId": "model.e13.jsonarray.replace-returning"
+        },
+        {
+          "ReceiverKind": "jsonarrayagg",
+          "OperationId": "model.e13.jsonarrayagg.replace-returning",
+          "AvailabilityId": "model.e13.jsonarrayagg.replace-returning"
+        },
+        {
+          "ReceiverKind": "jsonarrayquery",
+          "OperationId": "model.e13.jsonarrayquery.replace-returning",
+          "AvailabilityId": "model.e13.jsonarrayquery.replace-returning"
+        },
+        {
+          "ReceiverKind": "jsonobject",
+          "OperationId": "model.e13.jsonobject.replace-returning",
+          "AvailabilityId": "model.e13.jsonobject.replace-returning"
+        },
+        {
+          "ReceiverKind": "jsonobjectagg",
+          "OperationId": "model.e13.jsonobjectagg.replace-returning",
+          "AvailabilityId": "model.e13.jsonobjectagg.replace-returning"
+        },
+        {
+          "ReceiverKind": "jsonquery",
+          "OperationId": "model.e13.jsonquery.replace-returning",
+          "AvailabilityId": "model.e13.jsonquery.replace-returning"
+        },
+        {
+          "ReceiverKind": "jsonvalue",
+          "OperationId": "model.e13.jsonvalue.replace-returning",
+          "AvailabilityId": "model.e13.jsonvalue.replace-returning"
+        }
+      ]
     }
   ]
 }

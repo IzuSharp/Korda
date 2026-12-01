@@ -162,6 +162,13 @@ Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonAccess.ToJsonS
 accessRow.AsObject().Remove("ReceiverOperations");
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonAccess.ToJsonString())), "missing JSON operand receiver routes");
 
+var jsonOutcome = rows.Single(r => (string?)r!["MethodName"] == "GetJsonReturning")!.DeepClone();
+var outcomeTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonOutcome) };
+jsonOutcome["ReceiverOperations"]!.AsArray().RemoveAt(4);
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(outcomeTable.ToJsonString())), "missing JSON object aggregate RETURNING receiver");
+jsonOutcome.AsObject().Remove("ReceiverOperations");
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(outcomeTable.ToJsonString())), "shared JSON RETURNING cannot use a direct operation");
+
 var jsonChange = rows.Single(r => (string?)r!["MethodName"] == "WithJsonReplaceValue")!.DeepClone();
 var changeTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonChange) };
 jsonChange["ReceiverOperations"]![1]!["OperationId"] = "model.e13.jsonreplace.replace-value";

@@ -134,7 +134,10 @@ if (suite is "all" or "evaluation")
     Check(plan.BindingBoundaries.Single().Operation.ParameterOrdinals.SequenceEqual([1, 0]), "Named argument order changed.");
 }
 if (suite is "all" or "semantics" or "documents")
+{
     DocumentFieldCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    ArrayQueryCases.VerifyDocumentOutcomeModels(compilation.RemoveAllSyntaxTrees(), profiles);
+}
 
 if (suite is "all" or "semantics" or "joins")
     StructuralJoinCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

@@ -88,6 +88,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 {
                     "Korda.Orm.XmlPassingMode" => (XmlPassingMode)number,
                     "Korda.Orm.JsonNullOption" => (JsonNullOption)number,
+                    "Korda.Orm.JsonPathOutcome" => (JsonPathOutcome)number,
                     "Korda.Orm.ConditionOperator" when Enum.IsDefined((ConditionOperator)number) => (ConditionOperator)number,
                     "Korda.Orm.SqlPrivilege" when Enum.IsDefined((SqlPrivilege)number) => (SqlPrivilege)number,
                     "Korda.Orm.SqlDependencyMode" when Enum.IsDefined((SqlDependencyMode)number) => (SqlDependencyMode)number,
