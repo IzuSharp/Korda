@@ -234,7 +234,9 @@ internal static class FluentFrontend
             expressionRoot = field;
         else return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");
 
-        if (!scalarTerminal.HasSupportedRow && dto is null)
+        if (!scalarTerminal.HasSupportedRow && dto is null &&
+            (projection.OperationId != "select.projection" ||
+             PostgresDeclarationFactory.EnumProjection(expressionRoot, scalarTerminal.RowType, matcher, model.Compilation) is null))
             return Reject(site, terminal, "ORMPC012", "This terminal has no proved scalar result recipe.");
         if (projection.ReplayRecipeId is null)
             return Reject(site, select, "ORMPC012", "The catalogue is missing a projection replay recipe.");

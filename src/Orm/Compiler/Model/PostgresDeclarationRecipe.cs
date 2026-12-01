@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Metadata;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -8,6 +9,8 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
     string CodecId, ScalarValueType ValueType)
 {
     internal SqlName? DomainName { get; init; }
+    internal SqlName? EnumName { get; init; }
+    internal static readonly ReceiverOperation RegisteredEnum = new("Enum", "pg-type.enum", "registered.enum.labels");
     internal static readonly ReceiverOperation RegisteredDomain = new("Domain", "pg-type.domain", "registered.domain.base");
 
     internal static PostgresDeclarationRecipe? Domain(SqlName name, ScalarValueType? store)
@@ -19,6 +22,20 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
         var descriptor = SqlTypeDescriptor.FromMetadata(id, store.Descriptor.ClrIdentity, store.Descriptor.Nullability, store.Descriptor.Facets);
         return new(RegisteredDomain.ReceiverKind, RegisteredDomain.OperationId, RegisteredDomain.AvailabilityId,
             "domain.base", store with { Descriptor = descriptor }) { DomainName = name };
+    }
+
+    internal static PostgresDeclarationRecipe? Enum(SqlName name, ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation)
+    {
+        if (carrier is not INamedTypeSymbol { TypeKind: TypeKind.Enum, IsFileLocal: false } type ||
+            !compilation.IsSymbolAccessibleWithin(type, compilation.Assembly)) return null;
+        for (var owner = type.ContainingType; owner is not null; owner = owner.ContainingType)
+            if (owner.IsGenericType || owner.IsFileLocal) return null;
+        SqlTypeId id;
+        try { id = SqlSemanticBuilder.QualifiedTypeId("pg.enum", name); }
+        catch (KordaOrmException error) when (error.Code == "KORM-TYPE-001") { return null; }
+        var descriptor = SqlTypeDescriptor.FromMetadata(id, ClrIdentityBuilder.FromSymbol(type, compilation), SqlNullability.NonNull, new());
+        var enumType = new ScalarValueType(SpecialType.None, type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), "Enum", descriptor);
+        return new(RegisteredEnum.ReceiverKind, RegisteredEnum.OperationId, RegisteredEnum.AvailabilityId, "enum.labels", enumType) { EnumName = name };
     }
 
     internal static readonly PostgresDeclarationRecipe[] Closed =

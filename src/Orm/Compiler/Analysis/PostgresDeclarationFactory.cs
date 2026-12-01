@@ -19,6 +19,13 @@ internal static class PostgresDeclarationFactory
         if (args["codecId"].ConstantValue is not { HasValue: true, Value: string codec } ||
             args["nullability"].ConstantValue is not { HasValue: true, Value: (int)SqlNullability.NonNull } ||
             NameInspectionLiteral.TryReadName(args["name"], matcher, out var names, out _) is not { Segments.Length: 2 } name) return null;
+        if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "enum.labels" &&
+            args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Enum } &&
+            args["facets"].ConstantValue is { HasValue: true, Value: null })
+        {
+            proof = names.Add(factory);
+            return PostgresDeclarationRecipe.Enum(name, call.TargetMethod.TypeArguments[0], compilation);
+        }
         if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "domain.base" &&
             args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Domain } &&
             args["facets"].ConstantValue is { HasValue: true, Value: null })
@@ -52,6 +59,13 @@ internal static class PostgresDeclarationFactory
         proof = methods.ToImmutable();
         return recipe;
     }
+
+    internal static ScalarValueType? EnumProjection(IOperation field, ITypeSymbol row, KnownMethodMatcher matcher,
+        Microsoft.CodeAnalysis.Compilation compilation) =>
+        row.TypeKind == TypeKind.Enum && field is IInvocationOperation call &&
+        matcher.Match(call.TargetMethod).Binding is { ReceiverRole: ReceiverRole.Descriptor, ResultRuleId: "declaration.descriptor" } &&
+        call.Type is INamedTypeSymbol { TypeArguments: [var projected] } && SymbolEqualityComparer.Default.Equals(projected, row) &&
+        Resolve(call.Instance, matcher, compilation, out _) is { EnumName: not null } declaration ? declaration.ValueType : null;
 
     private static PostgresDeclarationRecipe? DeclaredDomain(IInvocationOperation call, KnownMethodMatcher matcher,
         MethodBinding factory, out ImmutableArray<MethodBinding> proof)

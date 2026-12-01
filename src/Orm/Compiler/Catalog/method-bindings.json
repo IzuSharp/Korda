@@ -124608,6 +124608,11 @@
           "ReceiverKind": "Domain",
           "OperationId": "pg-type.domain",
           "AvailabilityId": "registered.domain.base"
+        },
+        {
+          "ReceiverKind": "Enum",
+          "OperationId": "pg-type.enum",
+          "AvailabilityId": "registered.enum.labels"
         }
       ]
     },
@@ -124680,6 +124685,11 @@
           "ReceiverKind": "Domain",
           "OperationId": "pg-type.domain",
           "AvailabilityId": "registered.domain.base"
+        },
+        {
+          "ReceiverKind": "Enum",
+          "OperationId": "pg-type.enum",
+          "AvailabilityId": "registered.enum.labels"
         }
       ]
     },
