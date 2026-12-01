@@ -71,6 +71,31 @@ def verify():
         assert current.stat().st_mtime_ns == time
         msbuild("Apply", prepare(), role="drift", error="ORMPC018")
         msbuild("Apply", prepare(), hash_override="0" * 64, error="ORMPC018")
+        # Two independent generated items must never take ownership of the same
+        # name, including names that differ only on case-sensitive file systems.
+        source = project / "B.cs"
+        saved = source.read_bytes()
+        kept = json.loads(inventory.read_bytes())["generations"][0]
+        protected = [inventory, current, project / "final.txt", obj / kept["manifestPath"], *(obj / f for f in kept["files"])]
+        before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in protected}
+        for name in ("Plan.cs", "plan.cs"):
+            source.write_text("// normal source edit: " + name)
+            invocation = prepare()
+            receipt = private / "requests" / invocation / "result.json"
+            result = json.loads(receipt.read_bytes())
+            plan, = (f for f in result["generatedFiles"] if f["kind"] == "Plan")
+            owned = Path(plan["ownedRelativePath"])
+            second = owned.with_name(name)
+            if second != owned:
+                (obj / second).write_bytes((obj / owned).read_bytes())
+            result["generatedFiles"].append(dict(plan, ownedRelativePath=str(second)))
+            manifest = obj / owned.parent / "manifest.json"
+            for record in (receipt, manifest):
+                record.write_text(json.dumps(result))
+            msbuild("Apply", invocation, error="ORMPC018")
+            assert source.read_text() == "// normal source edit: " + name
+            assert {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in protected} == before
+        source.write_bytes(saved)
         swapped = prepare()
         receipt = private / "requests" / swapped / "result.json"
         changes = json.loads(receipt.read_bytes())

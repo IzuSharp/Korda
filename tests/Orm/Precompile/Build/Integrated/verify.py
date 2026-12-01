@@ -12,7 +12,9 @@ import xml.etree.ElementTree as XML
 
 import failed_host
 import generated_input
+import schema_projection
 import reference_inputs
+import runtime_closure
 import source_edits
 import transitive
 
@@ -149,9 +151,11 @@ def verify(root):
     def check_pdb(algorithm="sha256"):
         run("dotnet", "run", "--file", reader, "--", app / "bin/Release/net11.0/linux-x64/Consumer.pdb", source_folder, algorithm)
     check_pdb()
+    schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
     transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)
     generated_input.verify(root, env)
     failed_host.verify(root, env)
+    runtime_closure.provider_only(root, ORM, env)
     build_folder, build_files = generation()
     assert len(build_files) == 6 and all(path.is_file() for path in build_files)
     from overlapping_builds import verify as verify_overlapping_builds
@@ -172,11 +176,7 @@ def verify(root):
                 check_pdb()
             stamp = json.loads((intermediate / "KordaOrmCompileState.cache").read_bytes())
             assert stamp["mode"] == mode
-            deps = json.loads((app / "bin/Release/net11.0/linux-x64/Consumer.deps.json").read_bytes())
-            forbidden = ("Korda.Orm.Compiler", "Microsoft.CodeAnalysis", "Korda.Orm.Precompile.Build", "Korda.Orm.Generators")
-            for target in deps["targets"].values():
-                for library in target.values():
-                    assert all(not Path(path).name.startswith(forbidden) for path in library.get("runtime", {}))
+            runtime_closure.check(native.parent.parent, "Consumer")
             if folder is None:
                 # The SDK's publish resolves additional runtime implementations. Compare like
                 # publish inputs across mode switches, and also retain the plain build's outputs.
