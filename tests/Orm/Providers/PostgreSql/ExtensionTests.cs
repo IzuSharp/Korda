@@ -1,3 +1,7 @@
+using System.Collections.Immutable;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.PostgreSql;
 using Npgsql;
 
 internal static partial class Program
@@ -20,6 +24,7 @@ internal static partial class Program
                     AND ('present=>NULL'::hstore -> 'present') IS NULL
                 """;
             Check(await check.ExecuteScalarAsync() is true);
+            await ExtensionCodecs(target.ConnectionString);
         }
         finally
         {
@@ -33,4 +38,54 @@ internal static partial class Program
             await cmd.ExecuteNonQueryAsync();
         }
     }
+
+    private static async Task ExtensionCodecs(string settings)
+    {
+        // Build after CREATE EXTENSION so the caller's binary mappings know these database-local OIDs.
+        await using var source = new NpgsqlSlimDataSourceBuilder(settings).EnableTransportSecurity().EnableLTree().Build();
+        await using var conn = await source.OpenConnectionAsync();
+        await using var session = await PostgreSqlSession.BorrowAsync(conn);
+        var services = new PostgreSqlServices(PostgreSqlProfile.Create(), PostgreSqlServices.DefaultCodecs);
+        var ci = AdvancedTypeCatalog.Citext;
+        var path = AdvancedTypeCatalog.Ltree;
+        var bag = AdvancedTypeCatalog.Hstore;
+        var entries = ImmutableDictionary<string,string?>.Empty.WithComparers(StringComparer.Ordinal)
+            .Add("Key", "l'île").Add("key", null).Add("empty", "");
+        await using (var namespaceCheck = conn.CreateCommand())
+        {
+            namespaceCheck.CommandText = "CREATE SCHEMA shadow; CREATE DOMAIN shadow.citext AS text; SET search_path TO shadow, public";
+            await namespaceCheck.ExecuteNonQueryAsync();
+        }
+        Check(await Sql.Select(ci.Value("MiXeD")).SingleAsync(session) == "MiXeD");
+        Check(await Sql.Select(ci.Value("MiXeD")).Where(ci.Value("MiXeD").Eq(ci.Value("mixed"))).SingleAsync(session) == "MiXeD");
+        Check(await Sql.Select(path.Value("Root.Leaf")).SingleAsync(session) == "Root.Leaf");
+        Check(await Sql.Select(path.Value("")).SingleAsync(session) == "");
+        var returned = await Sql.Select(bag.Value(entries)).SingleAsync(session);
+        Check(returned.Count == 3 && returned["Key"] == "l'île" && returned["key"] is null && returned["empty"] == "");
+        Check((await Sql.Select(bag.Value(entries.Clear())).SingleAsync(session)).IsEmpty);
+        await RoundTrip(conn, services, bag.Type.AsNullableReference(), null);
+        var invalid = entries.Add("bad\0key", "value");
+        try { await Sql.Select(bag.Value(invalid)).SingleAsync(session); throw new Exception("Invalid hstore key dispatched."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-005") { }
+        var unknown = Sql.PostgresType<string>(PostgresTypeFamily.Citext, Sql.Name("shadow","citext"), ci.CodecId, text => text);
+        try { await Sql.Select(unknown.Value("text")).SingleAsync(session); throw new Exception("A different qualified type used the public extension codec."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-005") { }
+        await using var cmd = conn.CreateCommand();
+        cmd.CommandText = """SELECT 'Upper'::public.citext, 'Root.Child'::public.ltree, '"Mixed" => NULL'::public.hstore, 'plain'::text""";
+        await using var data = await cmd.ExecuteReaderAsync();
+        Check(await data.ReadAsync() && data.GetPostgresType(0).Namespace == "public" &&
+            data.GetPostgresType(0).InternalName == "citext" && data.GetPostgresType(1).InternalName == "ltree" &&
+            data.GetPostgresType(2).InternalName == "hstore");
+        var ciReader = services.BindReader<string>(ci.Type.Descriptor, ci.CodecId);
+        Check(ciReader(data, 0) == "Upper");
+        Check(services.BindRawReader<string>(data, 1, new(1, "path", typeof(string), false))(data, 1) == "Root.Child");
+        Check(services.BindRawDynamicReader(data, 2)(data, 2) is DynamicCell<ImmutableDictionary<string,string?>> cell &&
+            cell.Value.ContainsKey("Mixed") && cell.Value["Mixed"] is null);
+        foreach (var ordinal in new[] { 1, 3 })
+        {
+            try { ciReader(data, ordinal); throw new Exception("A different physical type was accepted as citext."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-MAP-002") { }
+        }
+    }
+
 }

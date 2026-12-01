@@ -10,5 +10,7 @@ internal sealed class Capability(IDialectRules dialect, DialectCapabilitySet sna
     public SqlNode Lower(SqlNode root, SqlProfile profile) => dialect.Lower(root, profile);
     public SqlNode Lower(SqlNode root, SqlProfile profile, Action<string> appliedRule) =>
         dialect.Lower(root, profile, appliedRule);
+    public string FormatParameter(string placeholder, SqlTypeDescriptor type, ISqlWriter writer) =>
+        dialect.FormatParameter(placeholder, type, writer);
     public void Write(SqlNode node, ISqlWriter writer, int parentPrecedence) => dialect.Write(node, writer, parentPrecedence);
 }
