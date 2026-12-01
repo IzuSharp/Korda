@@ -39,6 +39,16 @@ internal static class ScalarLiteralCases
                     session = other;
                     return Sql.Select(Sql.BitXor(Sql.Value(1), Sql.Value(2))).First(session);
                 }
+                static object Explicit(OrmSession session, ParameterValues values) {
+                    var slot = Sql.Param("handle", SqlTypes.Int32);
+                    return SqlRenderer.Render(Sql.Select(Sql.BitXor(Sql.Value(slot), Sql.Value(slot))), SqliteProfile.Create(2))
+                        .Bind(values).First(session);
+                }
+                static object RunLimit(OrmSession session, ParameterValues values, int n) {
+                    var slot = Sql.Param("handle", SqlTypes.Int32);
+                    return SqlRenderer.Render(Sql.Select(Sql.BitXor(Sql.Value(slot), Sql.Value(slot))), SqliteProfile.Create(n))
+                        .Bind(values).First(session);
+                }
             }
             """;
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -49,8 +59,9 @@ internal static class ScalarLiteralCases
         var catalog = MethodBindingCatalog.Core;
         profiles = profiles.Add(new("limited", SqliteProfile.Create(1), "fixture"));
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
-            SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 12) throw new InvalidOperationException("Wrong structural literal site inventory.");
+            SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default)
+            .Where(s => s.Site.TerminalSymbolId.Contains(".First``1(", StringComparison.Ordinal)).ToArray();
+        if (sites.Length != 14) throw new InvalidOperationException("Wrong structural literal site inventory.");
         Compare(sites[0], Sql.Select(Sql.Literal(-9000000001L)), profiles);
         Compare(sites[1], Sql.Select(Sql.Literal(true)), profiles);
         Compare(sites[2], Sql.Select(Sql.Upper(Sql.Literal("a'λ"))), profiles);
@@ -66,7 +77,10 @@ internal static class ScalarLiteralCases
             sites[9].RejectedProfiles is not [{ Candidate.Name: "limited", Reason: limit }] ||
             sites[10].Diagnostic is not { Code: "ORMPC009", Severity: ProtocolSeverity.Error } ||
             !sites[10].RejectedProfiles.Any(r => r.Candidate.Provenance == "session" && r.Reason == limit) ||
-            sites[11].Plan?.ProfileCandidates.Length != profiles.Length - 1)
+            sites[11].Plan?.ProfileCandidates.Length != profiles.Length - 1 ||
+            sites[12].Diagnostic is not { Code: "ORMPC009", Severity: ProtocolSeverity.Error } ||
+            !sites[12].RejectedProfiles.Any(r => r.Candidate.Provenance == "render" && r.Reason == limit) ||
+            sites[13].Plan?.ExplicitScalar is null || sites[13].RejectedProfiles is not [{ Candidate.Name: "limited", Reason: limit }])
             throw new InvalidOperationException(string.Join("; ", sites.Select((s,i) =>
                 $"{i}: {s.Diagnostic?.Code}/{s.Plan?.ProfileCandidates.Length} [{string.Join(',', s.RejectedProfiles.Select(r => r.Reason))}]")));
 

@@ -12,7 +12,7 @@ internal static class ProfileLowering
 {
     internal static ImmutableArray<(ProfileCandidate Candidate, RenderedTemplate<T> Template)> Render<T>(
         ImmutableArray<ProfileCandidate> profiles, SqlProfile? known, Func<SqlProfile, RenderedTemplate<T>> render,
-        ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
+        ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token, string knownSource = "session")
     {
         var accepted = ImmutableArray.CreateBuilder<(ProfileCandidate, RenderedTemplate<T>)>();
         foreach (var candidate in profiles)
@@ -33,7 +33,7 @@ internal static class ProfileLowering
             try { render(known); }
             catch (KordaOrmException error) when (Unavailable(error))
             {
-                rejected.Add(new(new("session", known, "session"), error.Operation));
+                rejected.Add(new(new(knownSource, known, knownSource), error.Operation));
                 throw new ProfileLoweringException("ORMPC009", error.Message);
             }
         }

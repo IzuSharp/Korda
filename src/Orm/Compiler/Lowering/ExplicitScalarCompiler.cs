@@ -25,7 +25,7 @@ internal static class ExplicitScalarCompiler
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var known = SessionProfileFacts.ExactFactoryProfile(source.Profile, model, token);
-        foreach (var (profile, template) in ProfileLowering.Render(profiles, known, p => SqlRenderer.Render(query, p), rejected, token))
+        foreach (var (profile, template) in ProfileLowering.Render(profiles, known, p => SqlRenderer.Render(query, p), rejected, token, knownSource: "render"))
         {
             if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot != handle.Id || p.Type != descriptor || p.ElementIndex != -1))
                 throw new InvalidOperationException("Unexpected explicit scalar occurrence.");

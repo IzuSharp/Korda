@@ -1,4 +1,3 @@
-using Korda.Orm.Compiler.Analysis;
 using System.Diagnostics.CodeAnalysis;
 using Korda.Orm.Compiler.Analysis;
 using Microsoft.CodeAnalysis;
@@ -21,7 +20,7 @@ internal static class SessionLocalProof
             !SessionProfileFacts.IsSessionFactory(create, execution) ||
             create.Arguments.Single(a => a.Parameter?.Name == "profile").Value is not ILocalReferenceOperation profile ||
             Declaration(profile.Local) is not { } profileDeclaration ||
-            !Analysis.ProviderProfileFactory.IsTrusted(model.GetOperation(profileDeclaration.Initializer!.Value))) return false;
+            !ProviderProfileFactory.IsTrusted(model.GetOperation(profileDeclaration.Initializer!.Value))) return false;
 
         var sessionStatement = (LocalDeclarationStatementSyntax)sessionDeclaration.Parent!.Parent!;
         var profileStatement = (LocalDeclarationStatementSyntax)profileDeclaration.Parent!.Parent!;
