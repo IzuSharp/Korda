@@ -151,6 +151,9 @@ internal static class FixedRowComparison
         if (method.Arity == 0 && method.Parameters.Length > 0 && (IsVariableRow(method.ReturnType) ||
             IsVariableRow(method.Parameters[0].Type) || method.Parameters[0].Type is INamedTypeSymbol { Name: "RowBetweenAnd", TypeArguments: [var t] } && IsVariableRow(t)))
             return SupportsVariable(binding, method);
+        if (binding.OperationId == "row.constructor" && method.Name == nameof(Sql.Row) && method.Arity > 0)
+            return method.Parameters.Length == method.Arity && method.TypeArguments.All(t => ScalarValueType.Find(t) is not null) &&
+                method.Parameters.All(p => p.Type is INamedTypeSymbol { MetadataName: "Field`1", ContainingNamespace.Name: "Orm" });
         if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty ||
             method.TypeArguments.Any(t => t.SpecialType == SpecialType.None || ScalarValueType.Find(t) is null)) return false;
         if (binding.OperationId == "model.n01.record.read-field")
@@ -161,9 +164,6 @@ internal static class FixedRowComparison
         if (binding.OperationId == "row.constructor" && method.Name == nameof(Sql.RowValues))
             return method.Parameters.Length == method.Arity && method.Parameters.Select(p => p.Type)
                 .SequenceEqual(method.TypeArguments, SymbolEqualityComparer.Default);
-        if (binding.OperationId == "row.constructor")
-            return method.Parameters.Length == method.Arity && method.Parameters.All(p =>
-                p.Type is INamedTypeSymbol { MetadataName: "Field`1", ContainingNamespace.Name: "Orm" });
         if (binding.OperationId == "row.range" && method.Name == "And" && method.ContainingType.Name == nameof(ExtendedRowOperations))
             return method.Parameters[0].Type is INamedTypeSymbol { Name: "RowBetweenAnd", TypeArguments: [INamedTypeSymbol value] } &&
                 ScalarCarriers(value) && (FieldArguments(method) || RawArguments(method) || RecordOperand(method));
