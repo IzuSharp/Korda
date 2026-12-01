@@ -164,12 +164,40 @@ internal static class Program
             catch (OperationCanceledException e) when (e.CancellationToken == canceled) { }
             if (string.Join(',', Events) != "left,right,token,profile") throw new Exception("Canceled filter changed argument order.");
             var session = OrmSession.Borrow(connection, profile, services);
+            CheckDdl(connection, session);
             var reading = ReadDto(session);
             if (reading.Value != 1) throw new Exception("Ordinary generated DTO mapping failed.");
         }
         File.WriteAllText(args[1], CurrentDocument() + "\n" + caller);
         Console.WriteLine($"{args[0]} native routes, capture effects, checked overflow and ordinary DTO mapping passed.");
     }
+    private static void CheckDdl(SqliteConnection db, OrmSession session)
+    {
+        using var control = db.CreateCommand();
+        control.CommandText = "CREATE TABLE \"Mi x.ed\"(v INTEGER)";
+        control.ExecuteNonQuery();
+        control.CommandText = "CREATE VIEW \"Mi view\" AS SELECT v FROM \"Mi x.ed\"";
+        control.ExecuteNonQuery();
+        control.CommandText = "DROP VIEW IF EXISTS no_such_view";
+        int expected = control.ExecuteNonQuery();
+        int sync = Sql.DropViewIfExists("Mi view").ToCommand().Execute(session);
+        if (sync != expected) throw new Exception($"DDL changed the provider's result from {expected} to {sync}.");
+        using var canceled = new CancellationTokenSource();
+        canceled.Cancel();
+        try
+        {
+            DdlExecutionExtensions.ExecuteAsync(cancellationToken: canceled.Token, session: session,
+                command: Sql.DropTableIfExists("Mi x.ed").ToCommand()).GetAwaiter().GetResult();
+            throw new Exception("Canceled DDL completed.");
+        }
+        catch (OperationCanceledException error) when (error.CancellationToken == canceled.Token) { }
+        control.CommandText = "SELECT COUNT(*) FROM sqlite_schema WHERE name IN ('Mi view','Mi x.ed')";
+        if ((long)control.ExecuteScalar()! != 1L) throw new Exception("The table changed before cancellation.");
+        int asyncCount = Sql.DropTable("Mi x.ed").ToCommand().ExecuteAsync(session).GetAwaiter().GetResult();
+        if (asyncCount != expected || (long)control.ExecuteScalar()! != 0L)
+            throw new Exception("DDL did not preserve the provider count and table state.");
+    }
+
     private static int BoundScalar(OrmSession session, int limit, int input)
     {
         var slot = Sql.Param("input", SqlTypes.Int32);

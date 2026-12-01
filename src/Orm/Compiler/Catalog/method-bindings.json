@@ -8861,6 +8861,243 @@
       "AvailabilityId": "execution.execute-async"
     },
     {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.DdlExecutionExtensions.Execute(Korda.Orm.DdlCommand,Korda.Orm.Execution.OrmSession)",
+      "DeclaringType": "Korda.Orm.Execution.DdlExecutionExtensions",
+      "MethodName": "Execute",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlCommand",
+        "Korda.Orm.Execution.OrmSession"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Int32",
+      "OperationId": "execution.execute",
+      "ReceiverRole": "DdlCommand",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.DdlExecutionExtensions.Execute",
+      "ResultRuleId": "terminal.execute",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.execute"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.DdlExecutionExtensions.ExecuteAsync(Korda.Orm.DdlCommand,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)",
+      "DeclaringType": "Korda.Orm.Execution.DdlExecutionExtensions",
+      "MethodName": "ExecuteAsync",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlCommand",
+        "Korda.Orm.Execution.OrmSession",
+        "System.Threading.CancellationToken"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Threading.Tasks.Task`1<System.Int32>",
+      "OperationId": "execution.execute-async",
+      "ReceiverRole": "DdlCommand",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.DdlExecutionExtensions.ExecuteAsync",
+      "ResultRuleId": "terminal.execute-async",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.execute-async"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.ToCommand``2(Korda.Orm.DdlBuilder{``0,``1})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "ToCommand",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,!!1>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlCommand",
+      "OperationId": "public.d01.complete-command",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.ToCommand",
+      "ResultRuleId": "ddl.command",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.ToCommand",
+      "AvailabilityId": "public.d01.complete-command"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DropTable(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DropTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.entry.drop-table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segment"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DropTable",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.identifier",
+      "ReplayRecipeId": "Korda.Orm.Sql.DropTable",
+      "AvailabilityId": "d01.entry.drop-table"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DropTableIfExists(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DropTableIfExists",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.entry.drop-table-if-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segment"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DropTableIfExists",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.identifier",
+      "ReplayRecipeId": "Korda.Orm.Sql.DropTableIfExists",
+      "AvailabilityId": "d01.entry.drop-table-if-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DropView(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DropView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.drop-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segment"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DropView",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.identifier",
+      "ReplayRecipeId": "Korda.Orm.Sql.DropView",
+      "AvailabilityId": "d05.entry.drop-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DropViewIfExists(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DropViewIfExists",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.drop-view-if-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segment"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DropViewIfExists",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.identifier",
+      "ReplayRecipeId": "Korda.Orm.Sql.DropViewIfExists",
+      "AvailabilityId": "d05.entry.drop-view-if-exists"
+    },
+    {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.DmlOperations.DefaultValues(Korda.Orm.InsertBuilder)",
       "DeclaringType": "Korda.Orm.DmlOperations",
