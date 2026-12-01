@@ -45,6 +45,19 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
 PublicInventory.Verify(compilation, directory);
+foreach (var (id, operation) in new[]
+{
+    ("M:Korda.Orm.SqlRenderer.Render``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,Korda.Orm.RenderShape)", "execution.render"),
+    ("M:Korda.Orm.TemplateBindingExtensions.Bind``1(Korda.Orm.RenderedTemplate{``0},Korda.Orm.ParameterValues)", "execution.bind"),
+    ("M:Korda.Orm.Execution.QueryExecutionExtensions.First``1(Korda.Orm.BoundCommand{``0},Korda.Orm.Execution.OrmSession)", "execution.first"),
+    ("M:Korda.Orm.Sql.Param``1(System.String,Korda.Orm.SqlType{``0})", "atom.a02.param"),
+    ("M:Korda.Orm.Sql.Value``1(Korda.Orm.Param{``0})", "atom.a02.value")
+})
+{
+    var symbol = DocumentationCommentId.GetSymbolsForDeclarationId(id, compilation).OfType<IMethodSymbol>().Single();
+    var row = catalog.Bindings.Single(binding => catalog.Matches(symbol, binding));
+    Check(row.OperationId == operation, "Incorrect explicit scalar execution binding for " + id);
+}
 ScalarBindingCases.Verify(compilation, catalog);
 var model = compilation.GetSemanticModel(tree);
 var expected = test.GetProperty("Operations").EnumerateArray().Select(e => e.GetString()!).ToHashSet();

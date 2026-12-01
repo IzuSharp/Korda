@@ -57,7 +57,7 @@ internal static class ExplicitBindingProof
             recipes.Add(selectMethod!.ReplayRecipeId!);
             recipes.Add(renderMethod!.ReplayRecipeId!);
             recipes.Add(bindMethod!.ReplayRecipeId!);
-            return new(render, bind, query, factory, handles.ToImmutable(), profile, bind.Arguments[1].Value,
+            return new(render, bind, query, handles.ToImmutable(), profile, bind.Arguments[1].Value,
                 bindMethod, recipes.ToImmutable());
         }
 

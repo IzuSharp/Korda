@@ -16,7 +16,9 @@ internal static class ExplicitScalarCompiler
         var identity = ClrIdentityBuilder.FromSymbol(row, model.Compilation);
         var runtimeType = SqlTypes.Int32.Descriptor;
         var descriptor = SqlTypeDescriptor.FromMetadata(runtimeType.Id, identity, runtimeType.Nullability, runtimeType.Facets);
-        var handle = new Param<int>(new SlotId(1), (string)source.Factory.Arguments[0].Value.ConstantValue.Value!, SqlTypes.Int32);
+        // One proved source handle cannot conflict with a second diagnostic name. The
+        // runtime still evaluates and validates its real name at the original declaration.
+        var handle = new Param<int>(new SlotId(1), "explicit", SqlTypes.Int32);
         var field = Sql.Value(handle);
         var query = Sql.Select(source.Handles.Length == 2 ? Sql.BitXor(field, field) : field);
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
