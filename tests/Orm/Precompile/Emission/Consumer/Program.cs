@@ -92,6 +92,20 @@ internal static partial class Program
                 .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
             12 => Sql.Select(Sql.BitXor(right: Sql.Value((int)Read(right, "right")), left: Sql.Value((int)Read(left, "left"))))
                 .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            13 => Sql.Select(Sql.BitNand(Sql.Value(Read(13, "left")), Sql.Value(Read(2, "right"))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            14 => Sql.Select(Sql.BitNor(Sql.Value(Read(13, "left")), Sql.Value(Read(2, "right"))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            15 => Sql.Select(Sql.BitXNor(Sql.Value(Read(13, "left")), Sql.Value(Read(2, "right"))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            16 => Sql.Select(Sql.BitCount(Sql.Value(Read(13, "left"))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            17 => Sql.Select(Sql.BitGet(Sql.Value(Read(13, "left")), Sql.Value(Read(2, "right"))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            18 => Sql.Select(Sql.Shl(Sql.Value(Read(13, "left")), Sql.Value(Read(2, "right"))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+            19 => Sql.Select(Sql.Shr(Sql.Value(Read(13, "left")), Sql.Value(Read(2, "right"))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
             _ => throw new ArgumentOutOfRangeException(nameof(kind))
         };
 
@@ -103,7 +117,14 @@ internal static partial class Program
             ((long)left + right, "left,right,profile", 2), ((long)left - right, "right,left,profile", 2),
             ((long)left * right, "left,right,profile", 2), ((long)left + right, "left,right,profile", 2),
             ((long)left - right, "right,left,profile", 2), ((long)left * right, "left,right,profile", 2),
-            ((left | 9) & ~right, "left,right,profile", 2), (left ^ right, "right,left,profile", 2)
+            ((left | 9) & ~right, "left,right,profile", 2), (left ^ right, "right,left,profile", 2),
+            (~(13 & 2), "left,right,profile", 2),
+            (~(13 | 2), "left,right,profile", 2),
+            (~(13 ^ 2), "left,right,profile", 2),
+            (3, "left,profile", 1),
+            (1, "left,right,profile", 2),
+            (52, "left,right,profile", 2),
+            (3, "left,right,profile", 2)
         ];
         for (int kind = 0; kind < expected.Length; kind++)
         {

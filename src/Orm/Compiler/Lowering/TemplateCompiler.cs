@@ -7,6 +7,11 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Lowering;
 
+internal sealed class ScalarValidationException(IInvocationOperation origin, Exception cause) : Exception(cause.Message, cause)
+{
+    internal IInvocationOperation Origin { get; } = origin;
+}
+
 internal static class TemplateCompiler
 {
     internal static CompiledSitePlan CompileScalar(SemanticModel model, QuerySite site, IInvocationOperation terminal,
@@ -66,16 +71,18 @@ internal static class TemplateCompiler
     {
         if (expression.ConstantValue is { } value) return Sql.Literal(value, SqlTypes.Int32);
         if (expression.CaptureOrdinal is { } capture) return Parameter(capture, descriptor);
-        var children = expression.Operands;
-        var left = IntField(children[0], descriptor);
-        return expression.Binding.OperationId switch
+        if (!IntegerFieldRecipe.TryGet(expression.Binding, out var recipe) || recipe.Arity != expression.Operands.Length)
+            throw new InvalidOperationException("Unregistered Int32 field constructor.");
+        Field<int>[] operands = [.. expression.Operands.Select(operand => IntField(operand, descriptor))];
+        try
         {
-            "scalar.bitNot" => Sql.BitNot(left),
-            "scalar.bitAnd" => Sql.BitAnd(left, IntField(children[1], descriptor)),
-            "scalar.bitOr" => Sql.BitOr(left, IntField(children[1], descriptor)),
-            "scalar.bitXor" => Sql.BitXor(left, IntField(children[1], descriptor)),
-            _ => throw new InvalidOperationException("Unknown Int32 semantic recipe.")
-        };
+            return recipe.Construct(operands);
+        }
+        catch (Exception error) when (error is KordaOrmException { Code: "KORM-QUERY-002" or "KORM-TYPE-001" } ||
+            error is ArgumentException && error.Data["KordaCode"] is "KORM-QUERY-002")
+        {
+            throw new ScalarValidationException(expression.Invocation, error);
+        }
     }
 
     private static Field<long> WideField(ScalarExpressionPlan expression, SqlTypeDescriptor descriptor)
