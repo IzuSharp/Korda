@@ -171,6 +171,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     row["ReceiverRole"] != "Field" or row["ResultRuleId"] != "document.closed-query" or
                     operations.get(key) != {arm["OperationId"] for arm in arms}):
                 raise ValueError("Incomplete JSON query wrapper receivers: " + row["DocumentationId"])
+            continue
         if (row["ResultRuleId"] in {"xml.closed", "xml.captured-text", "xml.captured-value", "document.lexical", "document.runtime-value",
                                     "aggregate.closed-order"} and row["OperationId"] is not None and
                 any((row["OperationId"], row["AvailabilityId"]) not in cells for cells in profile_cells.values())):
