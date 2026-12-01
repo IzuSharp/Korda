@@ -21,6 +21,12 @@ internal sealed record DeclaredPredicate(SqlProfile Profile, string Text)
     };
 }
 
+internal sealed record ScalarConversion(ScalarValueType Source, string TargetMember)
+{
+    internal static bool IsOperation(string? id) => id is "atom.a03.cast" or "atom.a03.coerce" or "atom.a03.tryCast" or
+        "model.a03.field.nullable" or "model.a03.field.nullablereference";
+}
+
 internal sealed record RecordPredicate(ImmutableArray<ScalarValueType> Fields);
 
 internal sealed record ConditionMap(ScalarValueType ValueType, ImmutableArray<IOperation> Entries);

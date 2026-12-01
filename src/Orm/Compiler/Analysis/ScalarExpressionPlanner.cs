@@ -70,6 +70,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (id is "model.a00.field-operand.typed" or "declared.condition") return Witness(call, binding, parentGroup);
         if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
             return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
+        if (ScalarConversion.IsOperation(id)) return Conversion(call, binding, parentGroup);
         if (id == "model.a04.sql.condition") return Record(call, binding, parentGroup);
         if (BooleanRecipe.IsMap(binding)) return Map(call, binding, parentGroup);
         if (BooleanRecipe.IsFold(binding) || BooleanRecipe.IsDeclaredText(id)) return Fold(call, binding, parentGroup);
@@ -115,6 +116,37 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (IntegerFieldRecipe.TryGet(binding, out var recipe))
             return Composite(call, binding, field, recipe.Arity, allowRawRight: false, parentGroup);
         return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
+    }
+
+    private ScalarExpressionPlan? Conversion(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        if (call.Type is not INamedTypeSymbol { TypeArguments: [var targetCarrier] } || ScalarValueType.Find(targetCarrier) is not { } target)
+            return Reject(call, "ORMPC012", "This conversion requires a closed scalar result carrier.");
+        var sourceArg = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+        var field = sourceArg.Value is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } erased
+            ? erased.Operand : sourceArg.Value;
+        if (field.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } || ScalarValueType.Find(carrier) is not { } source)
+            return Reject(field, "ORMPC004", "The conversion source requires a proved typed field.");
+        string member = target.Member;
+        var descriptor = call.Arguments.SingleOrDefault(a => a.Parameter!.Ordinal == 1);
+        if (target.Carrier == SpecialType.System_String && (descriptor is null ||
+            KnownDescriptor(model, descriptor.Value, nameof(SqlTypes.NullableText)))) member = nameof(SqlTypes.NullableText);
+        if (descriptor is not null && !KnownDescriptor(model, descriptor.Value, member))
+            return Reject(descriptor.Value, "ORMPC004", "The target type needs a known scalar descriptor.");
+        int id = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        ScalarExpressionPlan? operand = null;
+        foreach (var arg in call.Arguments)
+        {
+            int start = Steps.Count, group = nextGroup;
+            if (arg == sourceArg && (operand = Build(field, id)) is null) return null;
+            bool nested = group != nextGroup;
+            inputs.Add(Input(arg, operation, inputs.Count, nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier,
+                [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
+        }
+        FinishGroup(call, binding, operation, inputs, id, parentGroup);
+        return new(binding, call, new ScalarConversion(source, member), null, [operand!], []);
     }
 
     private ScalarExpressionPlan? Record(IInvocationOperation call, MethodBinding binding, int? parentGroup)

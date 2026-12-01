@@ -14,6 +14,7 @@ internal static class ScalarLiteralCases
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         IntegerLiteralCases.Verify(basis, profiles);
+        ScalarConversionCases.Verify(basis, profiles);
         BooleanPredicateCases.Verify(basis, profiles);
         DeclaredPredicateCases.Verify(basis, profiles);
         const string source = """

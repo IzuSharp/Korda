@@ -9,6 +9,23 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 {
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (expression.ConstantValue is ScalarConversion conversion)
+        {
+            var input = ProjectedField(expression.Operands[0], conversion.Source, null);
+            var payload = QueryProjection.Payload(input);
+            try
+            {
+                var node = expression.Binding.OperationId switch
+                {
+                    "atom.a03.cast" => SqlSemanticBuilder.ExplicitCast(payload.Node, input.TypeDescriptor, type.Descriptor),
+                    "atom.a03.tryCast" => SqlSemanticBuilder.TryCastOperand(payload.Node, input.TypeDescriptor, type.Descriptor),
+                    "atom.a03.coerce" => Sql.CoerceTo(input, payload, type).Node,
+                    _ => ExpressionOperand.WithType(type, payload).Node
+                };
+                return new(type, node, ParameterValues.Empty);
+            }
+            catch (KordaOrmException error) { throw new ScalarValidationException(expression.Invocation, error); }
+        }
         if (expression.Binding.OperationId == "model.a00.field-operand.typed")
         {
             var witness = Witness(expression.Operands[0]);
@@ -39,12 +56,14 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
     }
 
     private static SqlType<string> TextType(ScalarExpressionPlan expression) =>
+        expression.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } ||
         ScalarValueType.UsesInferredText(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
     internal Field<string> Text(ScalarExpressionPlan expression) => new(TextType(expression), TextNode(expression), ParameterValues.Empty);
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
+        if (expression.ConstantValue is ScalarConversion) return Leaf(expression, TextType(expression)).Node;
         if (expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Text).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, text);
@@ -119,12 +138,16 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
             nameof(SqlTypes.NullableUInt16) => Project<ushort?>(e => Leaf(e, SqlTypes.NullableUInt16)),
             nameof(SqlTypes.UInt32) => Project<uint>(e => Leaf(e, SqlTypes.UInt32)),
             nameof(SqlTypes.NullableUInt32) => Project<uint?>(e => Leaf(e, SqlTypes.NullableUInt32)),
+            nameof(SqlTypes.NullableInt32) => Project<int?>(e => Leaf(e, SqlTypes.NullableInt32)),
             nameof(SqlTypes.Int32) => Project(Int32),
+            nameof(SqlTypes.NullableInt64) => Project<long?>(e => Leaf(e, SqlTypes.NullableInt64)),
             nameof(SqlTypes.Int64) => Project(Int64),
             nameof(SqlTypes.Boolean) => Project(Boolean),
             nameof(SqlTypes.NullableBoolean) => Project(NullableBoolean),
             nameof(SqlTypes.Text) => Project(Text),
+            nameof(SqlTypes.NullableFloat64) => Project<double?>(e => Leaf(e, SqlTypes.NullableFloat64)),
             nameof(SqlTypes.Float64) => Project<double>(e => Leaf(e, SqlTypes.Float64)),
+            nameof(SqlTypes.NullableDecimal) => Project<decimal?>(e => Leaf(e, SqlTypes.NullableDecimal)),
             nameof(SqlTypes.Decimal) => Project<decimal>(e => Leaf(e, SqlTypes.Decimal)),
             _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
         };
@@ -337,7 +360,7 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
-        if (expression.Binding.OperationId == "model.a00.field-operand.typed")
+        if (expression.ConstantValue is ScalarConversion || expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Int32).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, int32);
         if (expression.ConstantValue is int value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Int32), int32);

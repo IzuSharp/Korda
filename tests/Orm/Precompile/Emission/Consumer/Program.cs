@@ -837,6 +837,22 @@ internal static partial class Program
         catch (ArgumentNullException e) when (e.ParamName == "record" && Events[^1] == "last") { }
     }
 
+    private static void CheckScalarConversions(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        long converted = Sql.Select(Sql.Cast(target: SqlTypes.Int64, value: Sql.Value(Read(3, "cast"))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        int? lifted = Sql.Select(Sql.Coerce<int?>(Sql.Value(Read(4, "nullable")).Nullable()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        string? text = Sql.Select(Sql.Value(Read("text", "reference"), SqlTypes.Text).NullableReference())
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (converted != 3 || lifted != 4 || text != "text" || slots != (limit == 32766 ? 0 : 3) ||
+            string.Join(",", Events) != "cast,nullable,reference")
+            throw new Exception("Scalar conversion changed the source values, descriptors or runtime replay.");
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -870,6 +886,7 @@ internal static partial class Program
             CheckFragmentPredicate(connection, services, limit);
             CheckConditionMap(connection, services, limit);
             CheckRecordPredicate(connection, services, limit);
+            CheckScalarConversions(connection, services, limit);
             CheckAppendedConditions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);
