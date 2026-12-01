@@ -134,7 +134,6 @@ internal static class FluentFrontend
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
         if (projection!.ReceiverOperations.Length != 0)
         {
-            if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The RETURNING row needs a supported scalar carrier.");
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
