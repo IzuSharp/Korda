@@ -31,7 +31,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Replay { get; private set; } = "";
 
     internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is RecordPredicate or ScalarConversion or ScalarCastModel or ScalarPattern || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
-        ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
+        node.Binding.OperationId == "comparison.quantified" || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
         "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge") ||
@@ -253,6 +253,12 @@ internal sealed class ScalarExpressionEmitter
                 bool profile = parameter.Name == "profile";
                 parameters.Add((profile ? Orm + "SqlProfile" : "string") + " " + name);
                 replayOperands.Add(profile ? fragment.Factory : LiteralOperand(fragment.Text));
+            }
+            else if (node.Binding.OperationId == "model.a06.patternmodel.withpatternescape" && node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant)
+            {
+                char? escapeValue = ((ScalarPattern)node.ConstantValue!).Escape;
+                parameters.Add("char? " + name);
+                replayOperands.Add(escapeValue is char value ? Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(value, true) : "null");
             }
             else if (node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant && node.ConstantValue is ScalarPattern { Escape: char escape })
             {

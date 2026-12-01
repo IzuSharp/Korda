@@ -69,6 +69,18 @@ internal static class TextPatternCases
         Add(PatternPredicates.StartsWithIgnoreCase(Sql.Value("abc", SqlTypes.Text), Sql.Value("a%", SqlTypes.Text)));
         Add(PatternPredicates.StartsWithIgnoreCase(Sql.Value("abc", SqlTypes.Text), "a%"));
         Add(PatternPredicates.Contains(Sql.Value<string>("abc"), "a"));
+        Add(Sql.Value("abc", SqlTypes.Text).Like(Sql.Any(Sql.Select(Sql.Value("a%", SqlTypes.Text)))));
+        Add(Sql.Value("abc", SqlTypes.Text).NotLike(Sql.All(Sql.Select(Sql.Value("a%", SqlTypes.Text)).Where(Sql.False()))));
+        Add(Sql.Value("abc", SqlTypes.Text).SimilarTo(Sql.Any(Sql.Select(Sql.Value("a%", SqlTypes.Text)))));
+        Add(Sql.Value("abc", SqlTypes.Text).NotSimilarTo(Sql.All(Sql.Select(Sql.Value("a%", SqlTypes.Text)))));
+        Add(Sql.Value("abc", SqlTypes.Text).Like("a%").WithPattern(Sql.Value("b%", SqlTypes.Text)));
+        Add(Sql.Value("abc", SqlTypes.Text).Like("a%").WithPatternValue(Sql.Value("b", SqlTypes.Text)));
+        Add(Sql.Value("a_b", SqlTypes.Text).Like("a!_%").WithPatternEscape('!'));
+        Add(Sql.Value("a_b", SqlTypes.Text).Like("a!_%", '!').WithPatternEscape(null));
+        Add(Sql.Value("x", SqlTypes.Text).Contains("y").GetPatternValue().AsField(SqlTypes.Text).Like("x"));
+        Add(Sql.Value("x", SqlTypes.Text).Contains("y").GetPattern().AsField(SqlTypes.Text).Like("y"));
+        Add(Sql.Value("a_b", SqlTypes.Text).Like(Sql.Escape(Sql.Value("a_b", SqlTypes.Text), '!'), '!'));
+        Add(Sql.Value("a_b", SqlTypes.Text).Like(Sql.Literal(Sql.Escape("a_b", '!'), SqlTypes.Text), '!'));
         const string invalid = """
             object Invalid(char escape, OrmSession session) => Sql.Select(Sql.Field(Sql.Value("x", SqlTypes.Text).Like("x", escape))).First(session);
             object Wrong(OrmSession session) => Sql.Select(Sql.Field(Sql.True().Escape('!'))).First(session);

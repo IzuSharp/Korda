@@ -92,6 +92,11 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
+        if (expression.Binding.OperationId == "atom.a06.escape.field")
+        {
+            try { return Sql.Escape(Text(expression.Operands[0]), ((ScalarPattern)expression.ConstantValue!).Escape!.Value).Node; }
+            catch (KordaOrmException error) { throw new ScalarValidationException(expression.Invocation, error); }
+        }
         if (expression.ConstantValue is ScalarConversion or ScalarCastModel) return Leaf(expression, TextType(expression)).Node;
         if (expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Text).Node;
@@ -236,6 +241,8 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         {
             return expression.Binding.OperationId switch
             {
+                "model.a06.patternmodel.getpattern" => Predicate(operand).GetPattern(),
+                "model.a06.patternmodel.getpatternvalue" => Predicate(operand).GetPatternValue(),
                 "model.a03.castmodel.getcastfield" => new SqlFieldOperand(global::Korda.Orm.CastModel.Source(
                     QueryProjection.Payload(ProjectedField(operand, ((ScalarCastModel)expression.ConstantValue!).Receiver, null)).Node), ParameterValues.Empty),
                 "model.a00.field-operand.capture" => SqlFieldOperand.From(ProjectedField(operand, FieldCarrier(operand)!, null)),
@@ -367,7 +374,28 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         {
             if (expression.Binding.OperationId == "atom.a06.escape")
                 return Predicate(operands[0]).Escape(pattern.Escape!.Value);
+            switch (expression.Binding.OperationId)
+            {
+                case "model.a06.patternmodel.withpatternescape": return Predicate(operands[0]).WithPatternEscape(pattern.Escape);
+                case "model.a06.patternmodel.withpattern": return Predicate(operands[0]).WithPattern(ProjectedField(operands[1], FieldCarrier(operands[1])!, null));
+                case "model.a06.patternmodel.withpatternvalue": return Predicate(operands[0]).WithPatternValue(ProjectedField(operands[1], FieldCarrier(operands[1])!, null));
+            }
             var left = Text(operands[0]);
+            if (expression.Binding.OperationId?.EndsWith(".quantified", StringComparison.Ordinal) == true)
+            {
+                var quantified = operands[1];
+                var query = Subquery(quantified.Operands[0]);
+                var quantifiedOperation = expression.Binding.OperationId switch
+                {
+                    "atom.a06.like.quantified" => PredicateOperation.Like,
+                    "atom.a06.notLike.quantified" => PredicateOperation.NotLike,
+                    "atom.a06.similarTo.quantified" => PredicateOperation.Similar,
+                    "atom.a06.notSimilarTo.quantified" => PredicateOperation.NotSimilar,
+                    _ => throw new InvalidOperationException("Unknown quantified text pattern.")
+                };
+                var quantifier = quantified.Invocation.TargetMethod.Name == nameof(Sql.Any) ? Quantifier.Any : Quantifier.All;
+                return new(SqlSemanticBuilder.QuantifiedPattern(left.Node, left.TypeDescriptor, query.Node, query.Projection.Shape, quantifier, quantifiedOperation), ParameterValues.Empty);
+            }
             var right = expression.RawOperands is [{ CaptureOrdinal: var slot }]
                 ? new Field<string>(left.Type, Captured(slot, left.TypeDescriptor), ParameterValues.Empty)
                 : Text(operands[1]);

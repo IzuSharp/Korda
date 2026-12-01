@@ -29,7 +29,9 @@ internal sealed record ScalarConversion(ScalarValueType Source, string TargetMem
 
 internal sealed record ScalarPattern(char? Escape, string? RawTypeMember)
 {
-    internal static bool Matches(MethodBinding binding) => binding.OperationId?.StartsWith("atom.a06.", StringComparison.Ordinal) == true &&
+    internal static bool Matches(MethodBinding binding) => binding.OperationId == "atom.a06.escape.field" ||
+        binding.OperationId?.StartsWith("model.a06.patternmodel.", StringComparison.Ordinal) == true ||
+        binding.OperationId?.StartsWith("atom.a06.", StringComparison.Ordinal) == true &&
         binding.ReplayRecipeId is { } recipe && (recipe.StartsWith("Korda.Orm.PatternPredicates.", StringComparison.Ordinal) ||
             recipe.StartsWith("Korda.Orm.TextFields.", StringComparison.Ordinal));
 }

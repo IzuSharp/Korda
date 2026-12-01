@@ -10,6 +10,15 @@ internal sealed record ConnectiveText(string Text, ImmutableArray<MethodBinding>
     internal static ConnectiveText? Read(Microsoft.CodeAnalysis.IOperation value, KnownMethodMatcher matcher, out string? diagnostic)
     {
         diagnostic = null;
+        if (value is IInvocationOperation escaped && matcher.Match(escaped.TargetMethod).Binding is { OperationId: "atom.a06.escape.value" } binding)
+        {
+            var text = escaped.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value.ConstantValue;
+            var escape = escaped.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value.ConstantValue;
+            if (!text.HasValue || !escape.HasValue) { diagnostic = "ORMPC004"; return null; }
+            if (text.Value is not string input || escape.Value is not char character) { diagnostic = "ORMPC008"; return null; }
+            try { return new(Sql.Escape(input, character), [binding]); }
+            catch (KordaOrmException) { diagnostic = "ORMPC008"; return null; }
+        }
         var getter = value as IPropertyReferenceOperation;
         var call = (getter?.Instance ?? value) as IInvocationOperation;
         if (call is null || call.TargetMethod.ContainingType.ToDisplayString() != "Korda.Orm.OperatorMetadata" ||

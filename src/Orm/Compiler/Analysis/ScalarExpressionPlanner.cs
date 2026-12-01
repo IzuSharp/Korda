@@ -71,6 +71,12 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
             return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
         if (id?.StartsWith("model.a03.castmodel.", StringComparison.Ordinal) == true) return CastModel(call, binding, parentGroup);
+        if (id == "comparison.quantified" && call.TargetMethod.Name is "Any" or "All" && call.TargetMethod.TypeArguments is [{ SpecialType: SpecialType.System_String }])
+        {
+            var q = Composite(call, binding, null, 1, false, parentGroup);
+            if (q is null || q.Operands[0].IsQuery) return q;
+            return Reject(call, "ORMPC004", "A quantified pattern needs a proved scalar query.");
+        }
         if (ScalarPattern.Matches(binding)) return Pattern(call, binding, parentGroup);
         if (ScalarConversion.IsOperation(id)) return Conversion(call, binding, parentGroup);
         if (id == "model.a04.sql.condition") return Record(call, binding, parentGroup);
@@ -137,12 +143,17 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                     kind = EvaluationInputKind.RawValue;
                     break;
                 case ArgumentRole.StructuralConstant:
-                    if (argument.Value.ConstantValue is not { HasValue: true, Value: char character })
+                    if (binding.OperationId == "model.a06.patternmodel.withpatternescape" && argument.Value.ConstantValue is { HasValue: true, Value: null }) break;
+                    var escapeValue = argument.Value is IConversionOperation { IsImplicit: true, OperatorMethod: null } conversion ? conversion.Operand : argument.Value;
+                    if (escapeValue.ConstantValue is not { HasValue: true, Value: char character })
                         return Reject(argument.Value, "ORMPC004", "The pattern escape must be a constant character.");
                     escape = character;
                     break;
                 default:
-                    if ((children[ordinal] = Build(argument.Value, id)) is null) return null;
+                    var input = argument.Value;
+                    if (argument.Parameter.Type.Name == nameof(IField) && input is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } erased)
+                        input = erased.Operand;
+                    if ((children[ordinal] = Build(input, id)) is null) return null;
                     if (nextGroup != nested) kind = EvaluationInputKind.NestedResult;
                     break;
             }
