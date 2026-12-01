@@ -46,14 +46,21 @@ internal static class NarrowValuesCases
             wideWriter.Visit(wide.Node, 0);
             File.WriteAllText(Path.Combine(directory, $"wide-values-{profile.Family}.sql"), wideWriter.ToString());
 
-            RejectWidth(Sql.Value((sbyte)1, SqlTypes.Int8));
-            RejectWidth(Sql.Value((byte)1, SqlTypes.UInt8));
-            RejectWidth(Sql.Value((ushort)1, SqlTypes.UInt16));
-            RejectWidth(Sql.Value(1u, SqlTypes.UInt32));
+            CheckWidth(Sql.Value((sbyte)1, SqlTypes.Int8));
+            CheckWidth(Sql.Value((byte)1, SqlTypes.UInt8));
+            CheckWidth(Sql.Value((ushort)1, SqlTypes.UInt16));
+            CheckWidth(Sql.Value(1u, SqlTypes.UInt32));
         }
 
-        void RejectWidth<T>(Field<T> field) =>
-            Reject(() => new Writer(profile).Visit(Sql.Values(Sql.Row(field)).Node, 0));
+        void CheckWidth<T>(Field<T> field)
+        {
+            var row = Sql.Values(Sql.Row(field));
+            var checkedWriter = new Writer(profile);
+            checkedWriter.Visit(row.Node, 0);
+            if (checkedWriter.Slots is not [var slot] || slot != ((ParameterNode)field.Node).Slot)
+                throw new Exception("An integer VALUES conversion must preserve its one captured operand.");
+            Reject(() => new Writer(profile, noReadCodecs).Visit(row.Node, 0));
+        }
     }
 
     private static void Reject(Action action)
