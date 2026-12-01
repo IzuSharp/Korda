@@ -46,6 +46,7 @@ internal static partial class Program
                 Check(await Sql.Select(Sql.SumDistinct(Sql.Value((double?)number))).SingleAsync(session) == number);
             }
             await IntegerValues(session, connection, services);
+            JsonOutcomeDefaults(session);
             await Outputs(connection, services);
             await Advanced(connection, services);
             await Cidr(session, connection, services);
