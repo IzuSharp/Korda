@@ -27,7 +27,11 @@ await using (var settings = db.CreateCommand())
 }
 var services = new MySqlServices(profile,MySqlServices.DefaultCodecs(family));
 await JsonSingleTests.Run(session, family);
-if (family == DatabaseFamily.MariaDb) await JsonDecimalTests.Run(session);
+if (family == DatabaseFamily.MariaDb)
+{
+    await JsonDecimalTests.Run(session);
+    await MariaJsonTemporalTests.Run(session);
+}
 else await JsonTemporalTests.Run(session);
 await JsonIntegerTests.Run(session, family);
 var other = family == DatabaseFamily.MySql ? DatabaseFamily.MariaDb : DatabaseFamily.MySql;

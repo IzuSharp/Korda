@@ -23,13 +23,14 @@ internal static class MySqlDocumentPathWriter
         var type = node.Returning ?? node.ResultType;
         bool scalarJson = !query && type == Sql.NullableJsonType.Descriptor;
         var number = !mysql && !query ? JsonNumberTarget.ForMariaDb(type) : null;
+        var temporal = !mysql && !query ? MySqlJsonTemporal.Store(type) : null;
         if (!mysql && !query && number is null && type.Id.Value == "decimal")
             throw new KordaOrmException("KORM-DIALECT-001", "document.maria.json-value.decimal-facets",
                 "Numeric JSON requires a nullable DECIMAL with explicit precision up to 28 and scale within that precision.");
         if (!mysql && !query && number is null && type.Id.Value is "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64" or "uint64" or "float32" or "float64")
             throw new KordaOrmException("KORM-DIALECT-001", "document.maria.json-value.conversion-warning",
                 "MariaDB JSON_TABLE issues conversion warnings with a substituted number instead of applying the declared ON ERROR policy.");
-        if (query && type != Sql.NullableJsonType.Descriptor || !query && !scalarJson && number is null && type != SqlTypes.NullableText.Descriptor)
+        if (query && type != Sql.NullableJsonType.Descriptor || !query && !scalarJson && number is null && temporal is null && type != SqlTypes.NullableText.Descriptor)
             throw Guard("returning", "This path requires nullable JSON for JSON_QUERY or nullable JSON/LONGTEXT for JSON_VALUE.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
             throw Guard("path-parameter", "JSON_TABLE requires a fixed path at preparation.");
@@ -38,6 +39,11 @@ internal static class MySqlDocumentPathWriter
         if (normalized.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
             throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
         string sqlPath = normalized.Replace("'", "''", StringComparison.Ordinal);
+        if (temporal is not null)
+        {
+            MariaJsonTemporalWriter.Write(node, document, sqlPath, temporal, writer);
+            return;
+        }
         if (number is { } target)
         {
             MariaJsonNumberWriter.Write(node, document, sqlPath, target, writer);

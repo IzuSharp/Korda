@@ -4,8 +4,6 @@ namespace Korda.Orm;
 
 internal static class MySqlJsonValueWriter
 {
-    private static readonly DateTime LastLocalTimestamp = new(9999, 12, 31, 23, 59, 59, 499, 999);
-
     internal static void Write(JsonConstructionNode node, ISqlWriter writer)
     {
         if (writer.Profile.MinimumVersion < new Version(8, 4) || writer.Profile.MaximumExclusive > new Version(8, 5, 0, 0))
@@ -15,11 +13,8 @@ internal static class MySqlJsonValueWriter
         var type = node.Returning;
         bool single = type == SqlTypes.NullableFloat32.Descriptor;
         var narrow = JsonNumberTarget.NarrowInteger(type);
-        string result = narrow?.Store ?? (type == SqlTypes.NullableInt64.Descriptor ? "SIGNED" :
+        string result = narrow?.Store ?? MySqlJsonTemporal.Store(type) ?? (type == SqlTypes.NullableInt64.Descriptor ? "SIGNED" :
             type == SqlTypes.NullableUInt64.Descriptor ? "UNSIGNED" :
-            type == SqlTypes.NullableDate.Descriptor ? "DATE" :
-            type == SqlTypes.NullableTime.Descriptor ? "TIME(6)" :
-            type == SqlTypes.NullableTimestamp.Descriptor ? "DATETIME(6)" :
             single || type == SqlTypes.NullableFloat64.Descriptor ? "DOUBLE" :
             type?.Facets is { Precision: >= 1 and <= 28, Scale: not null, Domain: null, Length: null, ElementType: null } facets &&
                 type == (SqlTypes.NullableDecimal.Descriptor with { Facets = facets })
@@ -61,10 +56,10 @@ internal static class MySqlJsonValueWriter
                 ? "j.v<CAST('00:00:00' AS TIME(6)) OR j.v>=CAST('24:00:00' AS TIME(6))"
                 : "YEAR(j.v)<1000 OR MONTH(j.v)=0 OR DAY(j.v)=0 OR LAST_DAY(j.v) IS NULL OR DAY(j.v)>DAY(LAST_DAY(j.v))";
             if (result == "DATETIME(6)")
-                invalid += " OR j.v>CAST('" + TimestampText(LastLocalTimestamp) + "' AS DATETIME(6))";
+                invalid += " OR j.v>CAST('" + MySqlJsonTemporal.LastTimestampText + "' AS DATETIME(6))";
             string failure = node.OnError.Policy switch
             {
-                DocumentOnOutcome.Value when onError != "NULL" => "CAST('" + TemporalDefault(node.OnError, result) + "' AS " + result + ")",
+                DocumentOnOutcome.Value when onError != "NULL" => "CAST('" + MySqlJsonTemporal.Literal(node.OnError.DefaultValue, result) + "' AS " + result + ")",
                 DocumentOnOutcome.Error => "JSON_VALUE(JSON_ARRAY(j.v), '$' RETURNING " + result + " ERROR ON ERROR)",
                 _ => "NULL"
             };
@@ -134,7 +129,7 @@ internal static class MySqlJsonValueWriter
         DocumentOnOutcome.Null => "NULL",
         DocumentOnOutcome.Error => "ERROR",
         DocumentOnOutcome.Value when result is "DATE" or "TIME(6)" or "DATETIME(6)" && outcome.DefaultValue is LiteralNode { Value: TypedLiteral.NullValue } => "NULL",
-        DocumentOnOutcome.Value when result is "DATE" or "TIME(6)" or "DATETIME(6)" => "DEFAULT '" + TemporalDefault(outcome, result) + "'",
+        DocumentOnOutcome.Value when result is "DATE" or "TIME(6)" or "DATETIME(6)" => "DEFAULT '" + (MySqlJsonTemporal.Literal(outcome.DefaultValue, result) ?? throw Unsupported("document.mysql.json-value.default", "The temporal outcome requires a fixed literal in the declared provider domain.")) + "'",
         DocumentOnOutcome.Value when type == SqlTypes.NullableFloat32.Descriptor =>
             "DEFAULT '" + SingleDefault(outcome) + "'",
         DocumentOnOutcome.Value when result is "SIGNED" or "UNSIGNED" => "DEFAULT '" + IntegerDefault(outcome, result) + "'",
@@ -144,19 +139,6 @@ internal static class MySqlJsonValueWriter
             "DEFAULT '" + number.Value.ToString(CultureInfo.InvariantCulture) + "'",
         _ => throw Unsupported("document.mysql.json-value.default", "MySQL requires a finite fixed literal of the declared JSON_VALUE return type.")
     };
-
-    private static string TemporalDefault(DocumentOutcome outcome, string store) => (store, outcome.DefaultValue) switch
-    {
-        ("DATE", LiteralNode { Value: TypedLiteral.DateValue date }) when date.Value.Year >= 1000 =>
-            date.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-        ("TIME(6)", LiteralNode { Value: TypedLiteral.TimeValue time }) when time.Value.Ticks % 10 == 0 =>
-            time.Value.ToString("HH:mm:ss.ffffff", CultureInfo.InvariantCulture),
-        ("DATETIME(6)", LiteralNode { Value: TypedLiteral.TimestampValue stamp }) when stamp.Value.Kind == DateTimeKind.Unspecified &&
-            stamp.Value.Year >= 1000 && stamp.Value <= LastLocalTimestamp && stamp.Value.Ticks % 10 == 0 => TimestampText(stamp.Value),
-        _ => throw Unsupported("document.mysql.json-value.default", "The temporal outcome requires a fixed literal in the declared provider domain.")
-    };
-
-    private static string TimestampText(DateTime stamp) => stamp.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture);
 
     private static string SingleDefault(DocumentOutcome outcome) =>
         outcome.DefaultValue is LiteralNode { Value: TypedLiteral.FloatValue number } && float.IsFinite(number.Value)
