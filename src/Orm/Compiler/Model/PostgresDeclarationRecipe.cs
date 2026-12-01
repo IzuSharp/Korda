@@ -10,9 +10,12 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
     internal static readonly PostgresDeclarationRecipe[] Closed =
     [
         Known(nameof(AdvancedTypeCatalog.Cidr), "cidr", AdvancedTypeCatalog.Cidr, "global::System.Net.IPNetwork"),
+        Known(nameof(AdvancedTypeCatalog.Citext), "citext", AdvancedTypeCatalog.Citext, "string"),
+        Known(nameof(AdvancedTypeCatalog.Hstore), "hstore", AdvancedTypeCatalog.Hstore, "global::System.Collections.Immutable.ImmutableDictionary<string,string?>"),
         Known(nameof(AdvancedTypeCatalog.Inet), "inet", AdvancedTypeCatalog.Inet, "global::Korda.Orm.SqlInet"),
         Known(nameof(AdvancedTypeCatalog.Int4Range), "range", AdvancedTypeCatalog.Int4Range, "global::Korda.Orm.SqlRange<int>"),
-        Known(nameof(AdvancedTypeCatalog.Int8Range), "range", AdvancedTypeCatalog.Int8Range, "global::Korda.Orm.SqlRange<long>")
+        Known(nameof(AdvancedTypeCatalog.Int8Range), "range", AdvancedTypeCatalog.Int8Range, "global::Korda.Orm.SqlRange<long>"),
+        Known(nameof(AdvancedTypeCatalog.Ltree), "ltree", AdvancedTypeCatalog.Ltree, "string")
     ];
 
     private static PostgresDeclarationRecipe Known<T>(string member, string family, PostgresTypeDeclaration<T> declaration, string keyword) =>

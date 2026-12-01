@@ -31,6 +31,9 @@ internal static class ExplicitScalarCompiler
         switch (source.ValueType.Member)
         {
             case nameof(AdvancedTypeCatalog.Cidr): Render(AdvancedTypeCatalog.Cidr.Type); break;
+            case nameof(AdvancedTypeCatalog.Citext): Render(AdvancedTypeCatalog.Citext.Type); break;
+            case nameof(AdvancedTypeCatalog.Hstore): Render(AdvancedTypeCatalog.Hstore.Type); break;
+            case nameof(AdvancedTypeCatalog.Ltree): Render(AdvancedTypeCatalog.Ltree.Type); break;
             case nameof(AdvancedTypeCatalog.Inet): Render(AdvancedTypeCatalog.Inet.Type); break;
             case nameof(AdvancedTypeCatalog.Int4Range): Render(AdvancedTypeCatalog.Int4Range.Type); break;
             case nameof(AdvancedTypeCatalog.Int8Range): Render(AdvancedTypeCatalog.Int8Range.Type); break;

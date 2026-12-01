@@ -14,6 +14,9 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         return type.Member switch
         {
             nameof(AdvancedTypeCatalog.Cidr) => Typed<System.Net.IPNetwork>(e => Declared(e, AdvancedTypeCatalog.Cidr)),
+            nameof(AdvancedTypeCatalog.Citext) => Typed<string>(e => Declared(e, AdvancedTypeCatalog.Citext)),
+            nameof(AdvancedTypeCatalog.Hstore) => Typed<ImmutableDictionary<string,string?>>(e => Declared(e, AdvancedTypeCatalog.Hstore)),
+            nameof(AdvancedTypeCatalog.Ltree) => Typed<string>(e => Declared(e, AdvancedTypeCatalog.Ltree)),
             nameof(AdvancedTypeCatalog.Inet) => Typed<SqlInet>(e => Declared(e, AdvancedTypeCatalog.Inet)),
             nameof(AdvancedTypeCatalog.Int4Range) => Typed<SqlRange<int>>(e => Declared(e, AdvancedTypeCatalog.Int4Range)),
             nameof(AdvancedTypeCatalog.Int8Range) => Typed<SqlRange<long>>(e => Declared(e, AdvancedTypeCatalog.Int8Range)),

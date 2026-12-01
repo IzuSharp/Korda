@@ -45,7 +45,9 @@ internal static class ExplicitBindingProof
                 bool ordinary = Match(operand, "atom.a02.value", out var value) && value!.EvaluationRecipeId == "parameter.reference";
                 if (!ordinary && (operands.Length != 1 || value?.EvaluationRecipeId != "postgres.declaration.reference" ||
                     (declaration = PostgresDeclarationRecipe.FromReceiver(operand.Instance, model.Compilation)) is null ||
-                    declaration.ValueType != valueType || !value.ReceiverOperations.Contains(new(declaration.Member, declaration.OperationId, declaration.AvailabilityId)))) return null;
+                    operand.Type is not INamedTypeSymbol { TypeArguments: [var declaredRow] } ||
+                    !SymbolEqualityComparer.Default.Equals(endpoint.RowType, declaredRow) || !value.ReceiverOperations.Contains(new(declaration.Member, declaration.OperationId, declaration.AvailabilityId)))) return null;
+                if (declaration is not null) valueType = declaration.ValueType;
                 if (operand.Arguments is not [{ Value: ILocalReferenceOperation local }] || !Positional(operand) ||
                     handles.Count > 0 && !SymbolEqualityComparer.Default.Equals(handles[0].Local, local.Local)) return null;
                 handles.Add(local);

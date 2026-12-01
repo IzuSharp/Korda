@@ -22,7 +22,7 @@ internal static class TemplateCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
-        var carrier = dto?.ColumnType ?? ScalarValueType.Find(rowType) ?? PostgresDeclarationRecipe.Result(rowType, model.Compilation)
+        var carrier = dto?.ColumnType ?? expression.ProjectionDeclaration?.ValueType ?? ScalarValueType.Find(rowType) ?? PostgresDeclarationRecipe.Result(rowType, model.Compilation)
             ?? throw new InvalidOperationException("Unknown scalar projection carrier.");
         var (root, shape) = Render(fields.For(carrier));
         var steps = planner.Steps;

@@ -13,6 +13,7 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
     internal PostgresDeclarationRecipe? Declaration { get; init; }
+    internal PostgresDeclarationRecipe? ProjectionDeclaration => IsQuery ? Operands[0].ProjectionDeclaration : Declaration;
     internal bool IsQuery => Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where";
 
     internal void RequireDeclarations(SqlProfile profile)

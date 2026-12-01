@@ -23583,6 +23583,16 @@
           "AvailabilityId": "pg_catalog.cidr"
         },
         {
+          "ReceiverKind": "Citext",
+          "OperationId": "pg-type.citext",
+          "AvailabilityId": "public.citext"
+        },
+        {
+          "ReceiverKind": "Hstore",
+          "OperationId": "pg-type.hstore",
+          "AvailabilityId": "public.hstore"
+        },
+        {
           "ReceiverKind": "Inet",
           "OperationId": "pg-type.inet",
           "AvailabilityId": "pg_catalog.inet"
@@ -23596,6 +23606,11 @@
           "ReceiverKind": "Int8Range",
           "OperationId": "pg-type.range",
           "AvailabilityId": "pg_catalog.int8range"
+        },
+        {
+          "ReceiverKind": "Ltree",
+          "OperationId": "pg-type.ltree",
+          "AvailabilityId": "public.ltree"
         }
       ]
     },
@@ -23635,6 +23650,16 @@
           "AvailabilityId": "pg_catalog.cidr"
         },
         {
+          "ReceiverKind": "Citext",
+          "OperationId": "pg-type.citext",
+          "AvailabilityId": "public.citext"
+        },
+        {
+          "ReceiverKind": "Hstore",
+          "OperationId": "pg-type.hstore",
+          "AvailabilityId": "public.hstore"
+        },
+        {
           "ReceiverKind": "Inet",
           "OperationId": "pg-type.inet",
           "AvailabilityId": "pg_catalog.inet"
@@ -23648,6 +23673,11 @@
           "ReceiverKind": "Int8Range",
           "OperationId": "pg-type.range",
           "AvailabilityId": "pg_catalog.int8range"
+        },
+        {
+          "ReceiverKind": "Ltree",
+          "OperationId": "pg-type.ltree",
+          "AvailabilityId": "public.ltree"
         }
       ]
     }

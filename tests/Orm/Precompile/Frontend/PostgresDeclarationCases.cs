@@ -16,8 +16,9 @@ internal static class PostgresDeclarationCases
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         var closed = new[] { ("Cidr", "System.Net.IPNetwork"), ("Inet", "SqlInet"),
-            ("Int4Range", "SqlRange<int>"), ("Int8Range", "SqlRange<long>") };
-        var source = "using Korda.Orm; using Korda.Orm.Execution; class App {" + string.Join("\n",
+            ("Int4Range", "SqlRange<int>"), ("Int8Range", "SqlRange<long>"), ("Citext", "string"),
+            ("Hstore", "System.Collections.Immutable.ImmutableDictionary<string,string?>"), ("Ltree", "string") };
+        var source = "#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class App {" + string.Join("\n",
             closed.Select(c => $$"""
                 {{c.Item2}} Capture{{c.Item1}}(System.Func<{{c.Item2}}> read, OrmSession session) =>
                     Sql.Select(AdvancedTypeCatalog.{{c.Item1}}.Value(value: read())).Single(session);
@@ -41,13 +42,16 @@ internal static class PostgresDeclarationCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, selected, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 10 || sites.Skip(8).Any(site => site.Plan is not null || site.Diagnostic?.Code != "ORMPC012"))
+        if (sites.Length != 16 || sites.Skip(14).Any(site => site.Plan is not null || site.Diagnostic?.Code != "ORMPC012"))
             throw new InvalidOperationException("Unproved declarations or primitive value factories must retain their runtime route.");
         var edits = new List<SiteReplacement>();
         Compare(0, AdvancedTypeCatalog.Cidr);
         Compare(2, AdvancedTypeCatalog.Inet);
         Compare(4, AdvancedTypeCatalog.Int4Range);
         Compare(6, AdvancedTypeCatalog.Int8Range);
+        Compare(8, AdvancedTypeCatalog.Citext);
+        Compare(10, AdvancedTypeCatalog.Hstore);
+        Compare(12, AdvancedTypeCatalog.Ltree);
         RewriteVerifier.Apply(compilation, edits);
 
         void Compare<T>(int index, PostgresTypeDeclaration<T> declaration)

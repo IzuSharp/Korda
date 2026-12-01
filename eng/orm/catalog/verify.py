@@ -138,8 +138,10 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
              for kind in kinds]
     expected = {entry["OperationId"] for entry in pairs}
     declared_receivers = [
-        {"ReceiverKind": member, "OperationId": "pg-type." + family, "AvailabilityId": "pg_catalog." + member.lower()}
-        for member, family in (("Cidr", "cidr"), ("Inet", "inet"), ("Int4Range", "range"), ("Int8Range", "range"))
+        {"ReceiverKind": member, "OperationId": "pg-type." + family, "AvailabilityId": schema + "." + member.lower()}
+        for member, family, schema in (("Cidr", "cidr", "pg_catalog"), ("Citext", "citext", "public"),
+                                       ("Hstore", "hstore", "public"), ("Inet", "inet", "pg_catalog"),
+                                       ("Int4Range", "range", "pg_catalog"), ("Int8Range", "range", "pg_catalog"), ("Ltree", "ltree", "public"))
     ]
     partial = {}
     for key, row in registered.items():
