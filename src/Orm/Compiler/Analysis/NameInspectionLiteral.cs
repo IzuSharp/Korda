@@ -21,12 +21,15 @@ internal static partial class NameInspectionLiteral
             operand = quoted;
         if (operand is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
                 Operand: IPropertyReferenceOperation { Property.GetMethod: { } getter } member } &&
-            matcher.Match(getter).Binding?.OperationId is "order.operand.direction" or "order.operand.nulls")
+            matcher.Match(getter).Binding is { } binding &&
+            (binding.OperationId is "order.operand.direction" or "order.operand.nulls" ||
+             binding.ResultRuleId == "metadata.routine" && member.Property.Name == nameof(RoutineParameterMetadata.Mode)))
             operand = member;
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
         try
         {
             var declared = Declaration(operand, matcher, bindings);
+            if (declared is RoutineParameterMode mode) return new((int)mode, bindings.ToImmutable());
             if (declared is SortDirection direction) return new((int)direction, bindings.ToImmutable());
             if (declared is NullOrder nulls) return new((int)nulls, bindings.ToImmutable());
             if (declared is string or int or bool) return new(declared, bindings.ToImmutable());

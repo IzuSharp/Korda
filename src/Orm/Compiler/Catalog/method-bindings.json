@@ -514095,6 +514095,510 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.LogicalDataTypes.AsDomainDataType",
       "AvailabilityId": "metadata.a01.logical.domainDeclaration"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineMetadata.get_InParameters",
+      "DeclaringType": "Korda.Orm.RoutineMetadata",
+      "MethodName": "get_InParameters",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RoutineParameterMetadata>",
+      "OperationId": "r01.routine.get-in-parameters",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineMetadata.get_InParameters",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineMetadata.get_InParameters",
+      "AvailabilityId": "r01.routine.get-in-parameters"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineMetadata.get_OutParameters",
+      "DeclaringType": "Korda.Orm.RoutineMetadata",
+      "MethodName": "get_OutParameters",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RoutineParameterMetadata>",
+      "OperationId": "r01.routine.get-out-parameters",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineMetadata.get_OutParameters",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineMetadata.get_OutParameters",
+      "AvailabilityId": "r01.routine.get-out-parameters"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineMetadata.get_Parameters",
+      "DeclaringType": "Korda.Orm.RoutineMetadata",
+      "MethodName": "get_Parameters",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RoutineParameterMetadata>",
+      "OperationId": "r01.routine.get-parameters",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineMetadata.get_Parameters",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineMetadata.get_Parameters",
+      "AvailabilityId": "r01.routine.get-parameters"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineMetadata.get_ReturnParameter",
+      "DeclaringType": "Korda.Orm.RoutineMetadata",
+      "MethodName": "get_ReturnParameter",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.RoutineParameterMetadata",
+      "OperationId": "r01.routine.get-return-parameter",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineMetadata.get_ReturnParameter",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineMetadata.get_ReturnParameter",
+      "AvailabilityId": "r01.routine.get-return-parameter"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineParameterMetadata.get_IsDefaulted",
+      "DeclaringType": "Korda.Orm.RoutineParameterMetadata",
+      "MethodName": "get_IsDefaulted",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Boolean",
+      "OperationId": "r01.parameter.is-defaulted",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineParameterMetadata.get_IsDefaulted",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineParameterMetadata.get_IsDefaulted",
+      "AvailabilityId": "r01.parameter.is-defaulted"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineParameterMetadata.get_IsUnnamed",
+      "DeclaringType": "Korda.Orm.RoutineParameterMetadata",
+      "MethodName": "get_IsUnnamed",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Boolean",
+      "OperationId": "r01.parameter.is-unnamed",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineParameterMetadata.get_IsUnnamed",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineParameterMetadata.get_IsUnnamed",
+      "AvailabilityId": "r01.parameter.is-unnamed"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineParameterMetadata.get_Mode",
+      "DeclaringType": "Korda.Orm.RoutineParameterMetadata",
+      "MethodName": "get_Mode",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.RoutineParameterMode",
+      "OperationId": "r01.parameter.get-param-mode",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineParameterMetadata.get_Mode",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineParameterMetadata.get_Mode",
+      "AvailabilityId": "r01.parameter.get-param-mode"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineParameterMetadata.get_Name",
+      "DeclaringType": "Korda.Orm.RoutineParameterMetadata",
+      "MethodName": "get_Name",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlName",
+      "OperationId": "public.r01.routine-parameter.get-name",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineParameterMetadata.get_Name",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineParameterMetadata.get_Name",
+      "AvailabilityId": "public.r01.routine-parameter.get-name"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineParameterMetadata.get_Type",
+      "DeclaringType": "Korda.Orm.RoutineParameterMetadata",
+      "MethodName": "get_Type",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlTypeDescriptor",
+      "OperationId": "public.r01.routine-parameter.get-type",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineParameterMetadata.get_Type",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineParameterMetadata.get_Type",
+      "AvailabilityId": "public.r01.routine-parameter.get-type"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineParameter`1.get_IsDefaulted",
+      "DeclaringType": "Korda.Orm.RoutineParameter`1",
+      "MethodName": "get_IsDefaulted",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Boolean",
+      "OperationId": "r01.parameter.is-defaulted",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineParameter`1.get_IsDefaulted",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineParameter`1.get_IsDefaulted",
+      "AvailabilityId": "r01.parameter.is-defaulted"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineParameter`1.get_IsUnnamed",
+      "DeclaringType": "Korda.Orm.RoutineParameter`1",
+      "MethodName": "get_IsUnnamed",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Boolean",
+      "OperationId": "r01.parameter.is-unnamed",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineParameter`1.get_IsUnnamed",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineParameter`1.get_IsUnnamed",
+      "AvailabilityId": "r01.parameter.is-unnamed"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineParameter`1.get_Metadata",
+      "DeclaringType": "Korda.Orm.RoutineParameter`1",
+      "MethodName": "get_Metadata",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.RoutineParameterMetadata",
+      "OperationId": "public.r01.typed-routine-parameter.get-metadata",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineParameter`1.get_Metadata",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineParameter`1.get_Metadata",
+      "AvailabilityId": "public.r01.typed-routine-parameter.get-metadata"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineParameter`1.get_Mode",
+      "DeclaringType": "Korda.Orm.RoutineParameter`1",
+      "MethodName": "get_Mode",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.RoutineParameterMode",
+      "OperationId": "r01.parameter.get-param-mode",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineParameter`1.get_Mode",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineParameter`1.get_Mode",
+      "AvailabilityId": "r01.parameter.get-param-mode"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineParameter`1.get_Name",
+      "DeclaringType": "Korda.Orm.RoutineParameter`1",
+      "MethodName": "get_Name",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlName",
+      "OperationId": "public.r01.typed-routine-parameter.get-name",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineParameter`1.get_Name",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineParameter`1.get_Name",
+      "AvailabilityId": "public.r01.typed-routine-parameter.get-name"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RoutineParameter`1.get_Type",
+      "DeclaringType": "Korda.Orm.RoutineParameter`1",
+      "MethodName": "get_Type",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlType`1<!0>",
+      "OperationId": "public.r01.typed-routine-parameter.get-type",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.RoutineParameter`1.get_Type",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RoutineParameter`1.get_Type",
+      "AvailabilityId": "public.r01.typed-routine-parameter.get-type"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.InOut``1(Korda.Orm.SqlName,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "InOut",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>",
+      "OperationId": "r01.entry.in-out",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.InOut",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.InOut",
+      "AvailabilityId": "r01.entry.in-out"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.InOut``1(System.String,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "InOut",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>",
+      "OperationId": "r01.entry.in-out",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "metadata.identifier"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.InOut",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.InOut",
+      "AvailabilityId": "r01.entry.in-out"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.In``1(Korda.Orm.SqlName,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "In",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>",
+      "OperationId": "r01.entry.in",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.In",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.In",
+      "AvailabilityId": "r01.entry.in"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.In``1(System.String,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "In",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>",
+      "OperationId": "r01.entry.in",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "metadata.identifier"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.In",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.In",
+      "AvailabilityId": "r01.entry.in"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Out``1(Korda.Orm.SqlName,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Out",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>",
+      "OperationId": "r01.entry.out",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Out",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Out",
+      "AvailabilityId": "r01.entry.out"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Out``1(System.String,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Out",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>",
+      "OperationId": "r01.entry.out",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "metadata.identifier"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Out",
+      "ResultRuleId": "metadata.routine",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Out",
+      "AvailabilityId": "r01.entry.out"
     }
   ]
 }
