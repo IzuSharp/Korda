@@ -12,7 +12,9 @@ internal static partial class ArrayQueryCases
 {
     internal static void VerifyComposite(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        VerifyRecordKeys(basis, profiles);
         VerifyCases(basis, profiles, EnumIndexCases(), ["enum.closed-index"], "ClosedEnumIndex");
+        VerifyCases(basis, profiles, OptionCases(), ["sequence.closed-options"], "SequenceOptions");
         VerifyCases(basis, profiles, CapturedSequenceCases(), ["sequence.captured-size"], "SizedSequence", ", int SequenceSize");
         VerifyCases(basis, profiles, SequenceCases(), ["sequence.closed"], "ClosedSequence");
         VerifyCases(basis, profiles, DecfloatQueries(), ["value.closed-decfloat"], "ClosedDecfloat");

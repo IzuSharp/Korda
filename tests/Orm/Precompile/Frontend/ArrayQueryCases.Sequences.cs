@@ -2,6 +2,13 @@ using Korda.Orm;
 
 internal static partial class ArrayQueryCases
 {
+    private static IEnumerable<ArrayCase> OptionCases() =>
+    [
+        Case(() => Sql.Select(Sql.Literal(Sql.Sequence<int>(Sql.Name("s")).WithOptions(cycle: true).Cycle))),
+        Case(() => Sql.Select(Sql.Sequence<int>(Sql.Name("s")).WithOptions(start: Sql.Two(), min: Sql.One()).StartWith!)),
+        Case(() => Sql.Select(Sql.Sequence<long>(Sql.Name("s")).WithOptions(cycle: true).NextVal()))
+    ];
+
     private static IEnumerable<ArrayCase> EnumIndexCases() =>
     [
         Case(() => Sql.Select(Sql.Literal((int)Sql.EnumType(new[] { SortDirection.Descending, SortDirection.Ascending }, 2)!.Value))),

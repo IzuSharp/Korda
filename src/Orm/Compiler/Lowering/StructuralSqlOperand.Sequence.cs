@@ -36,11 +36,18 @@ internal sealed partial class StructuralSqlOperand
                 _ => throw UnknownSequence(input)
             };
         }
-        else if (binding.ResultRuleId is "sequence.closed" or "sequence.captured-size")
+        else if (binding.ResultRuleId is "sequence.closed" or "sequence.captured-size" or "sequence.closed-options")
         {
             var receiver = input is IInvocationOperation method ? method.Instance : ((IPropertyReferenceOperation)input).Instance;
             if (receiver is null) throw UnknownSequence(input);
             object? declaration = Read(receiver, receiver.Type!);
+            object?[]? options = null;
+            if (binding.ResultRuleId == "sequence.closed-options" && input is IInvocationOperation configured)
+            {
+                options = new object?[6];
+                foreach (var option in configured.Arguments)
+                    options[option.Parameter!.Ordinal] = Read(option.Value, option.Parameter.Type);
+            }
             object? argument = null;
             if (input is IInvocationOperation { Arguments: [var item] } count)
             {
@@ -63,6 +70,8 @@ internal sealed partial class StructuralSqlOperand
             };
             object? Apply<T>(SqlSequence<T> s) => symbol.Name switch
             {
+                nameof(SqlSequence<T>.WithOptions) when options is not null => s.WithOptions((Field<T>?)options[0],
+                    (Field<T>?)options[1], (Field<T>?)options[2], (Field<T>?)options[3], (Field<T>?)options[4], (bool)options[5]!),
                 "get_StartWith" => s.StartWith,
                 "get_IncrementBy" => s.IncrementBy,
                 "get_MinValue" => s.MinValue,
@@ -76,9 +85,31 @@ internal sealed partial class StructuralSqlOperand
             };
         }
         else return false;
+        if (!binding.ReceiverOperations.IsEmpty)
+            RecordReceiverOperation(binding, input, SequenceUse(input));
         IncludesStructuralQuery = true;
         recipes.Add(binding.ReplayRecipeId!);
         return true;
+    }
+
+    private string SequenceUse(IOperation source)
+    {
+        for (IOperation? use = source.Parent; use is not null; use = use.Parent)
+        {
+            if (use is IConversionOperation { OperatorMethod: null } or IArgumentOperation) continue;
+            if (use is IPropertyReferenceOperation { Property.GetMethod: { } getter } &&
+                matcher.Match(getter).Binding?.ResultRuleId == "sequence.closed") return "metadata";
+            if (use is IInvocationOperation call)
+            {
+                var parent = matcher.Match(call.TargetMethod).Binding;
+                if (parent?.ResultRuleId == "sequence.closed-options") continue;
+                if (parent?.ResultRuleId is "sequence.closed" or "sequence.captured-size") return "sequence";
+                if (parent is { ResultRuleId: "ddl.builder", OperationId: { } id } && id.StartsWith("d06.entry.", StringComparison.Ordinal))
+                    return "ddl";
+            }
+            break;
+        }
+        throw UnknownSequence(source);
     }
 
     private static SqlTypeDescriptor? DeclarationType(ITypeSymbol type)

@@ -45,7 +45,8 @@ internal static class StaticDdlCompiler
         {
             var command = result.Complete();
             recipes.Add(finish.ReplayRecipeId);
-            return new(completion, command, recipes.ToImmutable(), relations.Used, [.. operands.TableReads]);
+            return new(completion, command, recipes.ToImmutable(), relations.Used, [.. operands.TableReads])
+                { ReceiverOperations = operands.ReceiverOperations.ToImmutable() };
         }
         catch (KordaOrmException error)
         {

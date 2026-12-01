@@ -11,6 +11,7 @@ internal sealed partial record StructuralDdlBuilder(object Receiver, Func<DdlCom
     internal static StructuralDdlBuilder? Start(string operation, object?[] args) =>
         (operation, args) switch
         {
+            (_, [ISqlSequenceDeclaration sequence]) => StartSequence(operation, sequence),
             ("d02.entry.alter-database", [SqlName name]) => Bind(Sql.AlterDatabase(name)),
             ("d02.entry.alter-database", [string name]) => Bind(Sql.AlterDatabase(name)),
             ("d02.entry.alter-database-if-exists", [SqlName name]) => Bind(Sql.AlterDatabaseIfExists(name)),

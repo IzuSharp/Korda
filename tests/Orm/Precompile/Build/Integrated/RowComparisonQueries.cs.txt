@@ -563,12 +563,33 @@ internal static class CompiledRows
     }
 #endif
 
+    internal static int ConfiguredSequenceStart(OrmSession session) =>
+        Sql.Select(Sql.Sequence<int>(Sql.Name("orm_sequence")).WithOptions(start: Sql.Two()).StartWith!).First(session);
+
     internal static bool SequenceCycle(OrmSession session) =>
         Sql.Select(Sql.Literal(Sql.Sequence<int>(Sql.Name("orm_sequence")).Cycle)).First(session);
 
 #if !KORDA_ORM_SQLITE_FIXTURE
     internal static long? SequenceNext(OrmSession session) =>
-        Sql.Select(Sql.Sequence(Sql.Name("orm_sequence"), SqlTypes.NullableInt64).NextVal()).First(session);
+        Sql.Select(Sql.Sequence(Sql.Name("orm_sequence"), SqlTypes.NullableInt64).WithOptions(cycle: true).NextVal()).First(session);
+
+    internal static int CreateDeclaredSequence(OrmSession session) =>
+        Sql.CreateSequence(Sql.Sequence<long>(Sql.Name("orm_declared_n04")).WithOptions(cycle: true)).ToCommand().Execute(session);
+
+    internal static int CreateDeclaredSequenceIfMissing(OrmSession session) =>
+        Sql.CreateSequenceIfNotExists(Sql.Sequence<int>(Sql.Name("orm_declared_n04"))).ToCommand().Execute(session);
+
+    internal static int AlterDeclaredSequence(OrmSession session) =>
+        Sql.AlterSequence(Sql.Sequence<int>(Sql.Name("orm_declared_n04"))).Cycle().ToCommand().Execute(session);
+
+    internal static int AlterDeclaredSequenceIfPresent(OrmSession session) =>
+        Sql.AlterSequenceIfExists(Sql.Sequence<long>(Sql.Name("orm_declared_n04"))).NoCycle().ToCommand().Execute(session);
+
+    internal static int DropDeclaredSequence(OrmSession session) =>
+        Sql.DropSequence(Sql.Sequence<int>(Sql.Name("orm_declared_n04"))).ToCommand().Execute(session);
+
+    internal static int DropDeclaredSequenceIfPresent(OrmSession session) =>
+        Sql.DropSequenceIfExists(Sql.Sequence<long>(Sql.Name("orm_declared_n04"))).ToCommand().Execute(session);
 
     internal static long? SequenceCurrent(OrmSession session) =>
         Sql.Select(Sql.Sequence(Sql.Name("orm_sequence"), SqlTypes.NullableInt64).CurrVal()).First(session);
@@ -587,6 +608,15 @@ internal static class CompiledRows
 
     internal static bool EnumMissing(OrmSession session) => Sql.Select(Sql.Literal(
         Sql.EnumType<SequenceLabel>([SequenceLabel.Late], -1).HasValue)).First(session);
+
+    internal static int CompositeRecordKey(Func<DynamicRecord> record, Func<OrmSession> session)
+    {
+        var table = Table.Define(Sql.Name("declared_record"), [new TableKeyDefinition(["b", "a"], true, true)]);
+        var row = Sql.TableRow(table, Sql.SelectDynamic(table.Column("a", SqlTypes.Text),
+            table.Column("extra", SqlTypes.Text), table.Column("b", SqlTypes.Text)).Projection);
+        return Sql.Select(Sql.One()).Where(row.Record(record()).Key().ValuesRow.Eq(
+            Sql.Row(new IField[] { Sql.Literal("last"), Sql.Literal("first") }))).FirstOrDefault(session());
+    }
 
     internal static int ArrayAppendOperand(OrmSession session) =>
         Sql.Select(Sql.ArrayAppend(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()), Sql.Two())

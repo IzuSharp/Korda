@@ -621,10 +621,31 @@ internal static class RowComparisonConsumer
             }
             catch (KordaOrmException error) when (!postgresComposite && error.Code == "KORM-DIALECT-001" && error.Operation == "composite.member") { }
 #endif
+            int configuredStart = original ? OriginalRows.ConfiguredSequenceStart(session) : CompiledRows.ConfiguredSequenceStart(session);
+            if (configuredStart != 2) throw new Exception("The configured sequence lost its declared starting field.");
             bool cycle = original ? OriginalRows.SequenceCycle(session) : CompiledRows.SequenceCycle(session);
             if (cycle) throw new Exception("The unconfigured sequence unexpectedly cycles.");
 #if !KORDA_ORM_SQLITE_FIXTURE
             bool canSequence = postgresComposite || db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase);
+            string dropOperation = db.GetType().Namespace == "Microsoft.Data.Sqlite" ? "sqlite.drop.object" : "mysql.drop.object";
+            (Func<int> Execute, string Unsupported)[] declaredSequence =
+            [
+                (() => original ? OriginalRows.CreateDeclaredSequence(session) : CompiledRows.CreateDeclaredSequence(session), "create.sequence"),
+                (() => original ? OriginalRows.CreateDeclaredSequenceIfMissing(session) : CompiledRows.CreateDeclaredSequenceIfMissing(session), "create.sequence"),
+                (() => original ? OriginalRows.AlterDeclaredSequence(session) : CompiledRows.AlterDeclaredSequence(session), "alter.sequence"),
+                (() => original ? OriginalRows.AlterDeclaredSequenceIfPresent(session) : CompiledRows.AlterDeclaredSequenceIfPresent(session), "alter.sequence"),
+                (() => original ? OriginalRows.DropDeclaredSequence(session) : CompiledRows.DropDeclaredSequence(session), dropOperation),
+                (() => original ? OriginalRows.DropDeclaredSequenceIfPresent(session) : CompiledRows.DropDeclaredSequenceIfPresent(session), dropOperation)
+            ];
+            foreach (var command in declaredSequence)
+            {
+                try
+                {
+                    command.Execute();
+                    if (!canSequence) throw new Exception("An unsupported sequence command reached the database.");
+                }
+                catch (KordaOrmException error) when (!canSequence && error.Code == "KORM-DIALECT-004" && error.Operation == command.Unsupported) { }
+            }
             if (canSequence)
             {
                 using var createSequence = db.CreateCommand();
@@ -669,8 +690,19 @@ internal static class RowComparisonConsumer
             }
 #endif
             short label = original ? OriginalRows.EnumLabel(session) : CompiledRows.EnumLabel(session);
-            bool missing = original ? OriginalRows.EnumMissing(session) : CompiledRows.EnumMissing(session);
-            if (label != -4 || missing) throw new Exception("The declared enum label lost one-based order or NULL.");
+            bool missingSequenceLabel = original ? OriginalRows.EnumMissing(session) : CompiledRows.EnumMissing(session);
+            if (label != -4 || missingSequenceLabel) throw new Exception("The declared enum label lost one-based order or NULL.");
+            var keyTrace = new List<string>();
+            var keyInput = CompositeKeyInput(session, three: true);
+            DynamicRecord KeyInput() { keyTrace.Add("record"); return keyInput; }
+            OrmSession KeySession() { keyTrace.Add("session"); return session; }
+            int ReadCompositeKey() => original ? OriginalRows.CompositeRecordKey(KeyInput, KeySession) : CompiledRows.CompositeRecordKey(KeyInput, KeySession);
+            if (ReadCompositeKey() != 1 || !keyTrace.SequenceEqual(["record", "session"]))
+                throw new Exception("The composite primary key did not select b followed by a after freezing its source record.");
+            keyTrace.Clear();
+            keyInput = CompositeKeyInput(session, three: false);
+            try { ReadCompositeKey(); throw new Exception("The primary key accepted a record missing its non-key projection column."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002" && error.Operation == "Membership" && keyTrace.SequenceEqual(["record"])) { }
             int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
             int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
             if (arrayAppendOperand != 17 || arrayElements != 2) throw new Exception("Array inspection changed the typed value or field count.");
@@ -1364,6 +1396,12 @@ internal static class RowComparisonConsumer
     }
 
     [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Produce physical records for both predicate modes")]
+    private static DynamicRecord CompositeKeyInput(OrmSession session, bool three) => three ?
+        Sql.SelectDynamic(Sql.Value("first", SqlTypes.Text).As("a"), Sql.Value("ignored", SqlTypes.Text).As("extra"),
+            Sql.Value("last", SqlTypes.Text).As("b")).Single(session) :
+        Sql.SelectDynamic(Sql.Value("first", SqlTypes.Text).As("a"), Sql.Value("last", SqlTypes.Text).As("b")).Single(session);
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Read the ordinary dynamic record in the consumer")]
     private static DynamicRecord ReadPhysicalRecord(OrmSession session, bool pair) => pair
         ? Sql.SelectDynamic(Sql.Value("row", SqlTypes.Text).As("a"), Sql.Value("row", SqlTypes.Text).As("b")).Single(session)
         : Sql.SelectDynamic(Sql.Value("row", SqlTypes.Text).As("a")).Single(session);

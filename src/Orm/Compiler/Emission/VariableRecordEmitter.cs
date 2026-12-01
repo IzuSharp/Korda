@@ -46,7 +46,9 @@ internal sealed partial class ScalarExpressionEmitter
                 sources.Add(ordinal, $"{Orm}ParameterCapture.Capture({type}, {validated}.Get({column}, {type}))");
                 fields.Add($"global::{Frozen}(in field.C{ordinal})");
             }
-            rows.Add(Orm + "Sql.Row(new " + Orm + "IField[] { " + string.Join(", ", fields) + " })");
+            var selected = node.ConstantValue is RetainedRecordSource { KeyPositions.IsDefault: false } key ?
+                key.KeyPositions.Select(index => fields[index]) : fields;
+            rows.Add(Orm + "Sql.Row(new " + Orm + "IField[] { " + string.Join(", ", selected) + " })");
         }
         return list ? "new " + Orm + "RowExpressionN[] { " + string.Join(", ", rows) + " }" : rows.Single();
     }

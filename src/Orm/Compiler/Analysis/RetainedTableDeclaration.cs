@@ -39,11 +39,12 @@ internal static partial class NameInspectionLiteral
         var value = model.GetOperation(initializer.Value) ?? throw new UnprovenOperand();
         if (value is IInvocationOperation factory && factory.TargetMethod is { Name: nameof(Table.Define), IsStatic: true, ContainingAssembly.Name: "Korda.Orm.Contracts" } &&
             SymbolEqualityComparer.Default.Equals(factory.TargetMethod.ContainingType, model.Compilation.GetTypeByMetadataName("Korda.Orm.Table")) &&
-            factory.Arguments is [var argument] && Name(argument.Value, matcher, bindings) is { } identifier)
+            factory.Arguments.Length is 1 or 2 && Name(factory.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value, matcher, bindings) is { } identifier)
         {
             // This local initializer stays in the caller. Its declaration position identifies the same
             // relation on every host-side read without allocating or predicting an application ID.
-            return new Table(new RelationId(-1L - reference.Span.Start), identifier, null, []);
+            var keys = factory.Arguments.Length == 1 ? [] : ReadDeclaredKeys(factory.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value, model.Compilation);
+            return new Table(new RelationId(-1L - reference.Span.Start), identifier, null, keys);
         }
         if (physicalDefinitionOnly) throw new UnprovenOperand();
         if (value.Type is INamedTypeSymbol { Name: "Field" }) return ClosedField(value, matcher, bindings);
