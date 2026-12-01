@@ -14,9 +14,9 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
     internal SqlTypeDescriptor Int32Descriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_Int32), model.Compilation);
     internal SqlTypeDescriptor TextDescriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_String), model.Compilation);
 
-    private static SqlTypeDescriptor Metadata(ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation)
+    private static SqlTypeDescriptor Metadata(ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation, SqlTypeDescriptor? builtin = null)
     {
-        var builtin = ScalarValueType.Find(carrier.SpecialType)!.Descriptor;
+        builtin ??= ScalarValueType.Find(carrier.SpecialType)!.Descriptor;
         var identity = ClrIdentityBuilder.FromSymbol(carrier, compilation);
         return SqlTypeDescriptor.FromMetadata(builtin.Id, identity, builtin.Nullability, builtin.Facets);
     }
@@ -71,12 +71,20 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (carrier.SpecialType == SpecialType.System_String && TextFieldRecipes.Has(binding) ||
             carrier.SpecialType == SpecialType.System_Int32 && TextFieldRecipes.IsMeasure(binding))
             return Composite(call, binding, field, binding.ParameterRoles.Length, false, parentGroup, SpecialType.System_String);
-        bool numeric = id is "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply";
-        if (carrier.SpecialType != (numeric ? SpecialType.System_Int64 : SpecialType.System_Int32))
+        if (ArithmeticRecipe.Kind(binding) is { } kind)
+        {
+            var input = ArithmeticRecipe.Input(call.TargetMethod);
+            var result = input == SpecialType.System_Int32 ? SpecialType.System_Int64 : input;
+            if (result is not (SpecialType.System_Int64 or SpecialType.System_Double or SpecialType.System_Decimal) ||
+                carrier.SpecialType != result)
+                return Reject(call, "ORMPC012", "The promoted arithmetic result does not match the field.");
+            int count = kind is ArithmeticKind.Abs or ArithmeticKind.Negate ? 1 : 2;
+            return Composite(call, binding, field, count, allowRawRight: true, parentGroup, input);
+        }
+        if (carrier.SpecialType != SpecialType.System_Int32)
             return Reject(call, "ORMPC012", "This scalar carrier has no typed result recipe.");
         if (id is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && call.Arguments.IsEmpty)
             return new(binding, call, id == "atom.a02.zero" ? 0 : id == "atom.a02.one" ? 1 : 2, null, [], []);
-        if (numeric) return Composite(call, binding, field, 2, allowRawRight: true, parentGroup);
         if (IntegerFieldRecipe.TryGet(binding, out var recipe))
             return Composite(call, binding, field, recipe.Arity, allowRawRight: false, parentGroup);
         return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
@@ -102,7 +110,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         {
             if (!value.Value.ConstantValue.HasValue)
                 return Reject(value.Value, "ORMPC004", "A structural SQL literal requires a C# constant.");
-            if (value.Value.ConstantValue.Value is not { } constant)
+            var constant = value.Value.ConstantValue.Value;
+            if (constant is null && !ScalarValueType.UsesInferredText(binding, call.TargetMethod))
                 return Reject(value.Value, "ORMPC008", "NULL cannot be a structural literal of a required SQL type.");
             return new(binding, call, constant, null, [], []);
         }
@@ -127,7 +136,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
                 ((signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
-                 allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_Int32))
+                 allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == expected))
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
@@ -217,7 +226,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 .Single().Construct(value.ParameterType);
             Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                 [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
-            var descriptor = Metadata(value.ParameterType, model.Compilation);
+            var descriptor = Metadata(value.ParameterType, model.Compilation,
+                ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null);
             Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
                 capture, null, step, result.Count));
             result.Add(new(result.Count, ordinal, value.ParameterType, descriptor));

@@ -147,6 +147,18 @@ internal static class Program
                 .Single(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services));
             if (magnitude != 12.5 || string.Join(',', Events) != "number,profile")
                 throw new Exception("The installed numeric scalar changed the stored value or evaluated it twice.");
+            Events.Clear();
+            before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            long delta = Sql.Select(NumericFields.Subtract(right: Read(7L, "right"), left: Sql.Value(Read(-4294967300L, "left")).Negate()))
+                .Single(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services));
+            if (delta != 4294967293L || string.Join(',', Events) != "right,left,profile" ||
+                Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1 != (compiled ? 0 : 2))
+                throw new Exception("The promoted subtraction changed Int64 width, source order or capture route.");
+            Events.Clear();
+            double product = Sql.Select(Sql.Value(Read(-1.25, "left")).Abs().Multiply(Sql.Value(Read(-2.0, "right"))))
+                .Single(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services));
+            if (product != -2.5 || string.Join(',', Events) != "left,right,profile")
+                throw new Exception("Nested floating arithmetic changed value or evaluation order.");
             var canceled = new CancellationToken(canceled: true);
             Events.Clear();
             try { _ = Filtered(connection, services, limit, 4, canceled); throw new Exception("Canceled call returned a task."); }

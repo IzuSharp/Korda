@@ -143,9 +143,11 @@ def verify(root):
             "execution.execute", "execution.execute-async"}
         declared = [site for site in compiled if "declared.command" in site["bindingIds"]]
         assert len(declared) == 2 and all(site["templates"] and site["replay"] for site in declared)
-        assert len(compiled) == 10 + len(ddl) + len(declared), [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
+        assert len(compiled) == 12 + len(ddl) + len(declared), [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
         assert any({"scalar.substring", "scalar.lower", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
         assert any({"scalar.abs", "atom.a02.value", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
+        assert any({"arithmetic.subtract", "arithmetic.negate", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
+        assert any({"arithmetic.multiply", "arithmetic.abs", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
         assert all(site["templates"] and site["replay"] for site in compiled)
         assert any({"select.where", "atom.a05.ge", "execution.single-or-default-async"} <= set(site["bindingIds"])
                    for site in compiled)
