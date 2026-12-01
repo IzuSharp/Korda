@@ -11,7 +11,7 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal sealed record ScalarProblem(IOperation Origin, string Code, string Reason);
 
-internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token)
+internal sealed partial class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token)
 {
     internal SqlTypeDescriptor Int32Descriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_Int32), model.Compilation);
     internal SqlTypeDescriptor TextDescriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_String), model.Compilation);
@@ -62,6 +62,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id == "row.collector") return Collector(call, binding, parentGroup);
         if (FixedRowComparison.IsOperation(id))
         {
             if (!FixedRowComparison.Supports(binding, call.TargetMethod))
@@ -241,6 +242,17 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             if (fieldSequence || binding.OperationId == "row.membership" && FixedRowComparison.SqlRowSequence(parameter.Type) is not null)
             {
                 var converted = argument.Value is IConversionOperation { IsImplicit: true, OperatorMethod: null } c ? c.Operand : argument.Value;
+                if (!fieldSequence && converted is IInvocationOperation collector && collector.TargetMethod.ContainingType.Name == nameof(SqlRows))
+                {
+                    int begin = Steps.Count, groupId = nextGroup;
+                    var contribution = Build(collector, id);
+                    if (contribution is null) return null;
+                    if (contribution.Collector is null) return Reject(collector, "ORMPC004", "The collector has unproved selectors.");
+                    children[parameter.Ordinal + receiverCount] = contribution;
+                    inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.NestedResult,
+                        [.. Enumerable.Range(begin, Steps.Count - begin)], groupId));
+                    continue;
+                }
                 if (fieldSequence && converted is IInvocationOperation getFields && FixedRowComparison.FieldAccessor(getFields.TargetMethod))
                 {
                     int begin = Steps.Count, groupId = nextGroup;

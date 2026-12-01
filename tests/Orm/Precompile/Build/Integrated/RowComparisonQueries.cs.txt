@@ -62,6 +62,16 @@ internal static class CompiledRows
                 Sql.Row(Sql.Value(3), Sql.Value<string>(read("first"))), Sql.Row(Sql.Value(3), Sql.Value<string>(read("second"))) },
             left: Sql.Row(Sql.Value(3), Sql.Value<string>(read("left"))))).FirstOrDefault(session());
 
+    internal static int OrderedCollector(Func<int, int> item, Func<int, int> number, Func<int, string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value("row", SqlTypes.Text)).In(SqlRows.ToRowArray(
+            new[] { item(3), item(7) }, entry => Sql.Value(number(entry)), entry => Sql.Value(text(entry), SqlTypes.Text))))
+            .FirstOrDefault(session());
+
+    internal static int NamedCollector(Func<int, int> item, Func<int, int> number, Func<int, string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value("row", SqlTypes.Text)).In(SqlRows.ToRowList<int, int, string>(
+            get2: entry => Sql.Value(text(entry), SqlTypes.Text), source: new[] { item(3), item(7) },
+            get1: entry => Sql.Value(number(entry))))).FirstOrDefault(session());
+
     internal static int PhysicalRecord(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(right: read("record"), op: ComparisonKind.Eq,
             left: Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) }))).FirstOrDefault(session());

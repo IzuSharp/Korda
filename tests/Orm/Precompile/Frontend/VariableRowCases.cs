@@ -66,6 +66,16 @@ internal static class VariableRowCases
         cases.Add("Sql.Row(new IField[] { Sql.One(), Sql.Literal(\"value\") }).Eq(" +
             "Sql.SelectDynamic(Sql.Literal(\"value\").As(\"text\"), Sql.One().As(\"number\")))");
         RowSubqueryCases.VerifyCases(basis, profiles, "VariableRows", 22, cases);
+        for (int degree = 1; degree <= 22; degree++)
+        {
+            string source = "new[] { values[0], values[1] }";
+            string selectors = string.Join(", ", Enumerable.Range(0, degree).Select(i => $"entry => Sql.Value(entry + values[{i}])"));
+            string items = string.Join(", ", Enumerable.Range(0, degree).Select(i => $"Sql.Value(values[{i}])"));
+            string row = $"Sql.Row({items})";
+            RowSubqueryCases.VerifyCases(basis, profiles, $"RowCollector{degree}", Math.Max(2, degree),
+                [$"{row}.In(SqlRows.ToRowArray({source}, {selectors}))",
+                 $"{row}.NotIn(SqlRows.ToRowList({source}, {selectors}))"]);
+        }
         const string record = "Input(values)";
         var recordCases = new List<string>();
         foreach (string name in new[] { "Eq", "Ne", "Lt", "Le", "Gt", "Ge", "IsDistinctFrom", "IsNotDistinctFrom" })

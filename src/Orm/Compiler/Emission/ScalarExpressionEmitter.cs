@@ -34,7 +34,7 @@ internal sealed partial class ScalarExpressionEmitter
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "metadata.a01.field.as" or "select.where" or "select.projection" or "select.projection-shape" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
         "atom.a04.and" or "atom.a04.or" or "atom.a04.not") ||
-        FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
+        node.Collector is not null || FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
 
     internal static ScalarExpressionEmitter Build(ScalarExpressionPlan root, CompiledSitePlan site,
         VariantPlan variant, CaptureReplayPlan replay, string owner)
@@ -147,6 +147,7 @@ internal sealed partial class ScalarExpressionEmitter
         int number = nextGroup++;
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
+        if (node.Collector is { } collector) return EmitCollector(node, collector, syntax, function, type);
         bool instanceRangeEnd = FixedRowComparison.IsInstanceRangeEnd(method);
         if (syntax.Expression is MemberAccessExpressionSyntax access && (instanceRangeEnd ||
             method.IsExtensionMethod && call.Arguments.Any(a => a.Parameter?.Ordinal == 0 &&
@@ -218,6 +219,8 @@ internal sealed partial class ScalarExpressionEmitter
                     replayOperands.Add(rowDegreeReplay is null ? frozen : "(" + rowDegreeReplay + ", " + frozen + ").Item2");
                 }
             }
+            else if (FixedRowComparison.SqlRowSequence(parameter.Type) is not null && child < children.Length &&
+                node.Operands[child].Collector is not null) AddChild(name);
             else if (FixedRowComparison.FieldSequence(parameter.Type) is not null && child < children.Length &&
                 FixedRowComparison.FieldAccessor(node.Operands[child].Invocation.TargetMethod)) AddChild(name);
             else if ((FixedRowComparison.SqlRowSequence(parameter.Type) ?? FixedRowComparison.FieldSequence(parameter.Type)) is { } rowElement)

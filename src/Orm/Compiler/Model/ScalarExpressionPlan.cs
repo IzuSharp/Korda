@@ -6,12 +6,17 @@ namespace Korda.Orm.Compiler.Model;
 internal sealed record ConditionalProjection(IConditionalOperation Source, ScalarExpressionPlan WhenTrue,
     ScalarExpressionPlan WhenFalse, int SelectorStep);
 
+internal sealed record CollectorSelector(IInvocationOperation Value, MethodBinding Binding, ScalarValueType Carrier,
+    SqlTypeDescriptor Descriptor);
+internal sealed record FiniteRowCollector(int Count, ImmutableArray<CollectorSelector> Selectors);
+
 internal sealed record RawOperandCapture(int ParameterOrdinal, int CaptureOrdinal);
 
 // Operands follow parameter order. The evaluation groups retain source order independently.
 internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOperation Invocation,
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
+    internal FiniteRowCollector? Collector { get; init; }
     internal ImmutableArray<string?> RecordConversions { get; init; }
 
     internal bool IsQuery => Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where";
@@ -21,6 +26,8 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
         foreach (var operand in Operands)
             foreach (var recipe in operand.ReplayRecipes())
                 yield return recipe;
+        if (Collector is { } collector)
+            foreach (var selector in collector.Selectors) yield return selector.Binding.ReplayRecipeId!;
         yield return Binding.ReplayRecipeId!;
     }
 }
