@@ -21,7 +21,7 @@ public static partial class ExtendedRowOperations
         return RowSemantics.Compare(left, captured, op, right, other);
     }
 
-    private static Condition RowQuery<T>(RowValueNode left, ParameterValues captured, ComparisonKind op, Query<T> right)
+    internal static Condition RowQuery<T>(RowValueNode left, ParameterValues captured, ComparisonKind op, Query<T> right)
     {
         if (!Enum.IsDefined(op)) throw SqlSemanticBuilder.UnsupportedType("Row.Compare");
         SqlSemanticBuilder.RowMembership(left, right.Node, right.Projection.Shape, false);

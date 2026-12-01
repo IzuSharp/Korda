@@ -1,11 +1,13 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
+using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.Text;
 
 namespace Korda.Orm.Compiler.Emission;
@@ -146,8 +148,9 @@ internal sealed class ScalarExpressionEmitter
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
         bool instanceRangeEnd = FixedRowComparison.IsInstanceRangeEnd(method);
-        if ((instanceRangeEnd || method.IsExtensionMethod && syntax.ArgumentList.Arguments.Count + 1 == method.Parameters.Length) &&
-            syntax.Expression is MemberAccessExpressionSyntax access)
+        if (syntax.Expression is MemberAccessExpressionSyntax access && (instanceRangeEnd ||
+            method.IsExtensionMethod && call.Arguments.Any(a => a.Parameter?.Ordinal == 0 &&
+                access.Expression.Span.Contains(a.Value.Syntax.Span))))
         {
             edits.Add(new(new TextSpan(access.Expression.SpanStart, 0), owner + "." + function + "("));
             edits.Add(new(TextSpan.FromBounds(access.Expression.Span.End, syntax.ArgumentList.OpenParenToken.Span.End),
@@ -198,16 +201,48 @@ internal sealed class ScalarExpressionEmitter
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
             }
-            else if (parameter.Type is INamedTypeSymbol record && FixedRowComparison.IsRecord(record))
+            else if (FixedRowComparison.SqlRowSequence(parameter.Type) is { } rowElement)
             {
-                var captures = node.RawOperands.Where(r => r.ParameterOrdinal == i).ToArray();
-                if (captures.Length != record.Arity)
-                    throw RewriteVerifier.Invalid("The fixed row record has incomplete capture slots.");
-                parameters.Add(record.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " " + name);
-                var replayFields = new List<string>();
-                for (int component = 0; component < captures.Length; component++)
+                var argument = call.Arguments.Single(a => a.Parameter?.Ordinal == i);
+                var elements = FixedRowComparison.SequenceElements(argument.Value) ??
+                    throw RewriteVerifier.Invalid("The SQL row list has no finite source.");
+                var items = children.AsSpan(child, elements.Length).ToArray();
+                child += items.Length;
+                string listFunction = function + "List", listType = type + "List";
+                var listSources = new SortedDictionary<int, string>();
+                var listParameters = new List<string>();
+                for (int index = 0; index < items.Length; index++)
                 {
-                    int ordinal = captures[component].CaptureOrdinal;
+                    listParameters.Add(items[index].Type + " item" + index);
+                    foreach (int slot in items[index].Ordinals)
+                    {
+                        listSources.Add(slot, $"item{index}.C{slot}");
+                        sources.Add(slot, $"{name}.C{slot}");
+                    }
+                }
+                EmitHelper(listType, listFunction, listParameters, listSources);
+                RewriteRowList(argument, elements, owner + "." + listFunction);
+                parameters.Add(listType + " " + name);
+                replayOperands.Add("new " + rowElement.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) +
+                    "[] { " + string.Join(", ", items.Select(item => item.Replay)) + " }");
+            }
+            else if ((FixedRowComparison.RecordSequence(parameter.Type) ??
+                (FixedRowComparison.IsRecord(parameter.Type) ? (INamedTypeSymbol)parameter.Type : null)) is { } record)
+            {
+                bool list = !FixedRowComparison.IsRecord(parameter.Type);
+                int count = list ? FixedRowComparison.RecordSequenceLength(call.Arguments.Single(a => a.Parameter?.Ordinal == i).Value)
+                    ?? throw RewriteVerifier.Invalid("The row list has no proved finite source.") : 1;
+                var captures = node.RawOperands.Where(r => r.ParameterOrdinal == i).ToArray();
+                if (captures.Length != count * record.Arity)
+                    throw RewriteVerifier.Invalid("The fixed row records have incomplete capture slots.");
+                parameters.Add((parameter.IsParams ? "params " : "") + parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " " + name);
+                string array = parameter.Type is IArrayTypeSymbol ? name : "((" + record.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + "[])" + name + ")";
+                var replayFields = new List<string>();
+                for (int index = 0; index < captures.Length; index++)
+                {
+                    int component = index % record.Arity;
+                    string source = list ? array + "[" + (index / record.Arity) + "]" : name;
+                    int ordinal = captures[index].CaptureOrdinal;
                     var scalarType = ScalarValueType.Find(record.TypeArguments[component]);
                     if ((uint)ordinal >= (uint)site.Captures.Length || scalarType is null)
                         throw RewriteVerifier.Invalid("The fixed row record has an unknown component.");
@@ -220,12 +255,14 @@ internal sealed class ScalarExpressionEmitter
                             g.Result.Slots.Any(s => s.CaptureOrdinal == ordinal && s.ResultOrdinal == slot.ResultOrdinal)))
                         throw RewriteVerifier.Invalid("The fixed row record does not own its typed capture.");
                     string descriptor = inferredText ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalarType.Member;
-                    sources.Add(ordinal, $"{Orm}ParameterCapture.Capture({descriptor}, {name}.Value{component + 1})");
+                    sources.Add(ordinal, $"{Orm}ParameterCapture.Capture({descriptor}, {source}.Value{component + 1})");
                     replayFields.Add($"global::{Frozen}(in field.C{ordinal})");
                 }
-                replayOperands.Add(Orm + "Sql.Row(" + string.Join(", ", replayFields) + ")");
+                string[] rows = [.. replayFields.Chunk(record.Arity).Select(fields => Orm + "Sql.Row(" + string.Join(", ", fields) + ")")];
+                string rowType = Orm + "RowExpression<" + string.Join(", ", record.TypeArguments.Select(t => t.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat))) + ">";
+                replayOperands.Add(list ? "new " + rowType + "[] { " + string.Join(", ", rows) + " }" : rows.Single());
             }
-            else if (node.ConstantValue is ComparisonKind comparator && node.Binding.OperationId == "row.compare" &&
+            else if (node.ConstantValue is ComparisonKind comparator && node.Binding.OperationId is "row.compare" or "row.subquery-compare" or "row.quantified" &&
                 node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant)
             {
                 if (call.Arguments.Single(a => a.Parameter?.Ordinal == i).Value.ConstantValue.Value is not int value ||
@@ -266,6 +303,54 @@ internal sealed class ScalarExpressionEmitter
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
         };
         recipes.Add(recipe);
+        EmitHelper(type, function, parameters, sources);
+        return new(type, [.. sources.Keys], replay);
+    }
+
+    private void RewriteRowList(IArgumentOperation argument, ImmutableArray<IOperation> elements, string function)
+    {
+        bool expanded = argument.ArgumentKind == ArgumentKind.ParamArray;
+        var source = RuntimeValuePlanner.SourceExpression(argument);
+        // Erase only the converted container type. Surrounding checked/unchecked expressions
+        // still govern the arithmetic in the original element expressions.
+        if (!expanded)
+        {
+            while (true)
+            {
+                if (source is ParenthesizedExpressionSyntax grouped) source = grouped.Expression;
+                else if (source is CheckedExpressionSyntax checkedContext) source = checkedContext.Expression;
+                else if (source is PostfixUnaryExpressionSyntax suppressed &&
+                    suppressed.RawKind == (int)Microsoft.CodeAnalysis.CSharp.SyntaxKind.SuppressNullableWarningExpression)
+                    source = suppressed.Operand;
+                else if (source is CastExpressionSyntax cast)
+                {
+                    edits.Add(new(TextSpan.FromBounds(cast.OpenParenToken.SpanStart, cast.CloseParenToken.Span.End), ""));
+                    source = cast.Expression;
+                }
+                else break;
+            }
+            if (source is not (ArrayCreationExpressionSyntax or ImplicitArrayCreationExpressionSyntax or CollectionExpressionSyntax))
+                throw RewriteVerifier.Invalid("The SQL row list has no array construction to rewrite.");
+        }
+        if (elements.IsEmpty)
+        {
+            edits.Add(new(source.Span, function + "()"));
+            return;
+        }
+        static TextSpan ElementSpan(IOperation element)
+        {
+            var syntax = element.Syntax;
+            while (syntax.Parent is ParenthesizedExpressionSyntax or CheckedExpressionSyntax) syntax = syntax.Parent;
+            return syntax.Span;
+        }
+        var first = ElementSpan(elements[0]);
+        var last = ElementSpan(elements[^1]);
+        edits.Add(new(TextSpan.FromBounds(expanded ? first.Start : source.SpanStart, first.Start), function + "("));
+        edits.Add(new(TextSpan.FromBounds(last.End, expanded ? last.End : source.Span.End), ")"));
+    }
+
+    private void EmitHelper(string type, string function, List<string> parameters, SortedDictionary<int, string> sources)
+    {
         string Token(int i) => Orm + "CapturedParameter<" + ScalarValueType.Of(site.Captures[i].Descriptor).Keyword + ">";
         var ordinals = sources.Keys.ToImmutableArray();
         string fields = string.Join(" ", ordinals.Select(i => $"internal readonly {Token(i)} C{i} = c{i};"));
@@ -274,6 +359,5 @@ internal sealed class ScalarExpressionEmitter
         // The node's capture runs in the helper body, after C# evaluated every source operand.
         // This also applies when a static extension call puts a named raw right operand first.
         helpers.AppendLine($"    internal static {type} {function}({string.Join(", ", parameters)}) => new({string.Join(", ", sources.Values)});");
-        return new(type, ordinals, replay);
     }
 }

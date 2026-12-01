@@ -160,6 +160,7 @@ if (suite is "all" or "semantics")
     DeclaredCommandCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     TextMeasureCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     RowComparisonCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    RowSubqueryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PromotedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarValueCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

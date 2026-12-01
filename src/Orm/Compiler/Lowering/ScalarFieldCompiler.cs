@@ -135,6 +135,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         switch (expression.Binding.OperationId)
         {
             case "row.compare":
+            case "row.subquery-compare":
+            case "row.quantified":
             case "row.membership":
             case "row.null-test":
             case "row.range": return RowComparison(expression);
