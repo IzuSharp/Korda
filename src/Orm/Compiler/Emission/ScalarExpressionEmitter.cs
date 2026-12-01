@@ -28,10 +28,9 @@ internal sealed class ScalarExpressionEmitter
     internal string Replay { get; private set; } = "";
 
     internal static bool Supports(ScalarExpressionPlan node) => (ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
-        TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
+        ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
-        "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply" or
-        "select.where" or "select.projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
+        "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
         "atom.a04.and" or "atom.a04.or" or "atom.a04.not" or
         "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge") ||
         IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
@@ -54,7 +53,7 @@ internal sealed class ScalarExpressionEmitter
             string alias = Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(dto.Alias, true);
             emitter.Replay = $"{Orm}Sql.Select({Orm}Sql.Project<{dto.ResultTypeName}>({Orm}FieldOperations.As({result.Replay}, {alias})))";
         }
-        else if (root.Binding.OperationId != "select.where")
+        else if (!root.IsQuery)
         {
             emitter.recipes.Add("Korda.Orm.Sql.Select");
             emitter.Replay = Orm + "Sql.Select(" + result.Replay + ")";
