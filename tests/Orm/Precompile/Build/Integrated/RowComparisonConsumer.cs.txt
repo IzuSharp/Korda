@@ -46,6 +46,7 @@ internal static class RowComparisonConsumer
             CheckVariableRows(session, original, hit);
             CheckRowDegree(session, original, hit);
             CheckBoxedRows(session, original, hit);
+            CheckPhysicalRecord(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -327,6 +328,44 @@ internal static class RowComparisonConsumer
         unused = null;
         try { _ = Run(); throw new Exception("The unused record value bypassed its required descriptor."); }
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["values", "schema"])) { }
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Produce physical records for both predicate modes")]
+    private static DynamicRecord ReadPhysicalRecord(OrmSession session, bool pair) => pair
+        ? Sql.SelectDynamic(Sql.Value("row", SqlTypes.Text).As("a"), Sql.Value("row", SqlTypes.Text).As("b")).Single(session)
+        : Sql.SelectDynamic(Sql.Value("row", SqlTypes.Text).As("a")).Single(session);
+
+    private static void CheckPhysicalRecord(OrmSession session, bool original, bool hit)
+    {
+        DynamicRecord record = ReadPhysicalRecord(session, false);
+        DynamicRecord invalid = ReadPhysicalRecord(session, true);
+        var events = new List<string>();
+        DynamicRecord Read(string name) { events.Add(name); return record; }
+        string Text() { events.Add("text"); return "row"; }
+        OrmSession Session() { events.Add("session"); return session; }
+        int Query(int index) => (index, original) switch {
+            (0, true) => OriginalRows.PhysicalRecord(Read, Text, Session), (0, false) => CompiledRows.PhysicalRecord(Read, Text, Session),
+            (1, true) => OriginalRows.PhysicalBounds(Read, Text, Session), (1, false) => CompiledRows.PhysicalBounds(Read, Text, Session),
+            (_, true) => OriginalRows.PhysicalMembers(Read, Text, Session), _ => CompiledRows.PhysicalMembers(Read, Text, Session) };
+        string[] expected = ["record,text", "text,lower,upper", "text,first,second"];
+        for (int i = 0; i < expected.Length; i++)
+        {
+            events.Clear();
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int result = Query(i);
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if (result != 1 || slots != (!original && hit ? 0 : i == 0 ? 2 : 3) ||
+                string.Join(",", events) != expected[i] + ",session")
+                throw new Exception($"A record predicate changed its value, slots or C# order: {i}/{result}/{slots}.");
+        }
+        record = invalid;
+        for (int i = 0; i < expected.Length; i++)
+        {
+            events.Clear();
+            try { _ = Query(i); throw new Exception("The record layout guard was lost."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002" && error.Operation == "Membership") { }
+            if (string.Join(",", events) != expected[i]) throw new Exception("The session ran before record layout validation.");
+        }
     }
 
     private static void CheckBoxedRows(OrmSession session, bool original, bool hit)

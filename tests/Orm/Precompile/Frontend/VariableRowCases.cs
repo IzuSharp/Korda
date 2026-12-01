@@ -66,5 +66,28 @@ internal static class VariableRowCases
         cases.Add("Sql.Row(new IField[] { Sql.One(), Sql.Literal(\"value\") }).Eq(" +
             "Sql.SelectDynamic(Sql.Literal(\"value\").As(\"text\"), Sql.One().As(\"number\")))");
         RowSubqueryCases.VerifyCases(basis, profiles, "VariableRows", 22, cases);
+        const string record = "Input(values)";
+        var recordCases = new List<string>();
+        foreach (string name in new[] { "Eq", "Ne", "Lt", "Le", "Gt", "Ge", "IsDistinctFrom", "IsNotDistinctFrom" })
+        {
+            recordCases.Add($"{left}.{name}({record})");
+            recordCases.Add($"{left}.Compare(ComparisonKind.{name}, {record})");
+        }
+        foreach (string name in new[] { "Between", "BetweenSymmetric", "NotBetween", "NotBetweenSymmetric" })
+        {
+            recordCases.Add($"{left}.{name}({record}, {record})");
+            recordCases.Add($"{left}.{name}({record}).And({record})");
+        }
+        foreach (string name in new[] { "In", "NotIn" })
+        {
+            recordCases.Add($"{left}.{name}({record}, {record})");
+            recordCases.Add($"{left}.{name}((System.Collections.Generic.IEnumerable<DynamicRecord>)new[] {{ {record}, {record} }})");
+        }
+        const string makeRecord = """
+            private static DynamicRecord Input(int[] values) => new(
+                ResultShape.Flat([new ResultColumn(0, "a", SqlTypes.Int32.Descriptor), new ResultColumn(1, "b", SqlTypes.Int32.Descriptor)]),
+                [DynamicCells.Create(SqlTypes.Int32, values[0]), DynamicCells.Create(SqlTypes.Int32, values[1])]);
+            """;
+        RowSubqueryCases.VerifyCases(basis, profiles, "VariableRecords", 2, recordCases, makeRecord);
     }
 }

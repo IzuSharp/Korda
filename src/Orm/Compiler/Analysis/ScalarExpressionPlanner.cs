@@ -218,7 +218,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
-            if (binding.OperationId == "row.membership" && FixedRowComparison.RecordSequence(parameter.Type) is not null)
+            if (binding.OperationId == "row.membership" && (FixedRowComparison.RecordSequence(parameter.Type) is not null ||
+                FixedRowComparison.DynamicRecordSequence(parameter.Type)))
             {
                 if (FixedRowComparison.RecordSequenceLength(argument.Value) is null)
                     return Reject(argument.Value, "ORMPC004", "A row list requires a statically proved finite array.");
@@ -289,6 +290,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         }
         // Ordinary scalar and row comparisons use the left field descriptors to snapshot raw operands.
         ImmutableArray<SqlTypeDescriptor> receiverTypes = default;
+        ImmutableArray<string?> recordConversions = default;
         if (inputs.Any(i => i.Kind == EvaluationInputKind.RawValue) &&
             (binding.OperationId is "row.compare" or "row.range" or "row.record" or "row.membership" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
         {
@@ -297,8 +299,14 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             {
                 var receiver = children[0]!;
                 if (binding.OperationId == "row.range" && call.TargetMethod.Name == "And") receiver = receiver.Operands[0];
-                receiverTypes = binding.OperationId is "row.compare" or "row.range" or "row.record" or "row.membership" ? fields.Row(receiver).Types :
-                    [fields.Text(receiver).TypeDescriptor];
+                if (binding.OperationId is "row.compare" or "row.range" or "row.record" or "row.membership")
+                {
+                    var row = fields.Row(receiver);
+                    receiverTypes = row.Types;
+                    if (inputs.Any(input => FixedRowComparison.IsDynamicRecord(input.ParameterType) || FixedRowComparison.DynamicRecordSequence(input.ParameterType)))
+                        recordConversions = row.ConversionIds;
+                }
+                else receiverTypes = [fields.Text(receiver).TypeDescriptor];
             }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
@@ -312,7 +320,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                     return Reject(input.Expression, "ORMPC004", "The boxed value does not prove the declared SQL field carrier.");
         }
         var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, receiverTypes);
-        return new(binding, call, structural, null, [.. children.OfType<ScalarExpressionPlan>(), .. rowList], rawCaptures);
+        return new(binding, call, structural, null, [.. children.OfType<ScalarExpressionPlan>(), .. rowList], rawCaptures)
+            { RecordConversions = recordConversions };
     }
 
     internal void CaptureColumnComparison(SchemaComparison comparison)
@@ -385,9 +394,13 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             // The CLR row is one C# argument. Its readonly components are frozen after every argument was evaluated.
             var sequence = FixedRowComparison.RecordSequence(value.ParameterType);
             var record = sequence ?? (FixedRowComparison.IsRecord(value.ParameterType) ? (INamedTypeSymbol)value.ParameterType : null);
-            ImmutableArray<ITypeSymbol> components = FixedRowComparison.ObjectSequence(value.ParameterType)
-                ? FixedRowComparison.ObjectCarriers(value.Expression)!.Value : record?.TypeArguments ?? [value.ParameterType];
-            int count = sequence is null ? 1 : FixedRowComparison.RecordSequenceLength(value.Expression)!.Value;
+            bool dynamicRows = FixedRowComparison.DynamicRecordSequence(value.ParameterType);
+            bool dynamicRecord = dynamicRows || FixedRowComparison.IsDynamicRecord(value.ParameterType);
+            ImmutableArray<ITypeSymbol> components = dynamicRecord
+                ? [.. receiverTypes.Select(type => ScalarValueType.Of(type).Symbol(model.Compilation))]
+                : FixedRowComparison.ObjectSequence(value.ParameterType) ? FixedRowComparison.ObjectCarriers(value.Expression)!.Value
+                : record?.TypeArguments ?? [value.ParameterType];
+            int count = sequence is null && !dynamicRows ? 1 : FixedRowComparison.RecordSequenceLength(value.Expression)!.Value;
             for (int offset = 0; offset < count * components.Length; offset++)
             {
                 int index = offset % components.Length;
@@ -397,7 +410,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                     [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], component));
                 var descriptor = Metadata(component, model.Compilation,
-                    receiverTypes.IsDefault ? inferredType : receiverTypes[record is not null ? index : result.Count]);
+                    receiverTypes.IsDefault ? inferredType : receiverTypes[record is not null || dynamicRecord ? index : result.Count]);
                 Captures.Add(new(ordinal, component, descriptor, value.Expression, operation, value.ParameterOrdinal,
                     capture, null, step, result.Count));
                 result.Add(new(result.Count, ordinal, component, descriptor));

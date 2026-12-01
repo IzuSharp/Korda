@@ -12,7 +12,7 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace Korda.Orm.Compiler.Emission;
 
-internal sealed class ScalarExpressionEmitter
+internal sealed partial class ScalarExpressionEmitter
 {
     private const string Orm = "global::Korda.Orm.";
     private const string Frozen = "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured";
@@ -245,6 +245,11 @@ internal sealed class ScalarExpressionEmitter
                 replayOperands.Add("new " + rowElement.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) +
                     "[] { " + string.Join(", ", items.Select(item => item.Replay)) + " }");
             }
+            else if (FixedRowComparison.IsDynamicRecord(parameter.Type) || FixedRowComparison.DynamicRecordSequence(parameter.Type))
+            {
+                parameters.Add((parameter.IsParams ? "params " : "") + parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " " + name);
+                replayOperands.Add(EmitDynamicRows(node, parameter, name, function, sources));
+            }
             else if (FixedRowComparison.ObjectSequence(parameter.Type))
             {
                 var argument = call.Arguments.Single(a => a.Parameter?.Ordinal == i);
@@ -340,7 +345,7 @@ internal sealed class ScalarExpressionEmitter
             "row.record" when recipe == "Korda.Orm.ExtendedRowOperations.Record" && replayOperands.Count == 2 =>
                 "(" + replayOperands[0] + ", " + replayOperands[1] + ").Item1",
             "row.range" when replayOperands.Count == 2 && (instanceRangeEnd && recipe == "Korda.Orm.RowBetweenAnd.And" ||
-                recipe == "Korda.Orm.ExtendedRowOperations.And" && FixedRowComparison.IsRecord(method.Parameters[1].Type)) =>
+                recipe == "Korda.Orm.ExtendedRowOperations.And" && (FixedRowComparison.IsRecord(method.Parameters[1].Type) || FixedRowComparison.IsDynamicRecord(method.Parameters[1].Type))) =>
                 replayOperands[0] + ".And(" + replayOperands[1] + ")",
             "row.constructor" when method.Name == nameof(Sql.RowValues) && recipe == "Korda.Orm.Sql.Row" &&
                 (node.RawOperands.Length == method.Arity || FixedRowComparison.ObjectSequence(method.Parameters[0].Type)) =>

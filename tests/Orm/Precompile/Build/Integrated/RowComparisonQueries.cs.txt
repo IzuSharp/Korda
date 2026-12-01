@@ -62,6 +62,18 @@ internal static class CompiledRows
                 Sql.Row(Sql.Value(3), Sql.Value<string>(read("first"))), Sql.Row(Sql.Value(3), Sql.Value<string>(read("second"))) },
             left: Sql.Row(Sql.Value(3), Sql.Value<string>(read("left"))))).FirstOrDefault(session());
 
+    internal static int PhysicalRecord(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(right: read("record"), op: ComparisonKind.Eq,
+            left: Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) }))).FirstOrDefault(session());
+
+    internal static int PhysicalBounds(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) })
+            .Between(read("lower"), read("upper"))).FirstOrDefault(session());
+
+    internal static int PhysicalMembers(Func<string, DynamicRecord> read, Func<string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(new IField[] { Sql.Value(text(), SqlTypes.Text) })
+            .In((IEnumerable<DynamicRecord>)new[] { read("first"), read("second") })).FirstOrDefault(session());
+
     internal static int ReversedBoxedValues(Func<string, int> number, Func<string, string> text, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(
             right: new object?[] { number("right id"), text("right text") }, op: ComparisonKind.IsNotDistinctFrom,

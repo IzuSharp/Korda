@@ -44,6 +44,11 @@ internal static class FixedRowComparison
     internal static INamedTypeSymbol? FieldSequence(ITypeSymbol type) => SequenceElement(type) is
         { Name: nameof(IField), ContainingAssembly.Name: "Korda.Orm.Contracts" } field ? field : null;
 
+    internal static bool IsDynamicRecord(ITypeSymbol type) => type is INamedTypeSymbol
+        { Name: nameof(DynamicRecord), Arity: 0, ContainingAssembly.Name: "Korda.Orm.Contracts", ContainingNamespace.Name: "Orm" };
+
+    internal static bool DynamicRecordSequence(ITypeSymbol type) => SequenceElement(type) is { } element && IsDynamicRecord(element);
+
     internal static bool ObjectSequence(ITypeSymbol type) => SequenceElement(type)?.SpecialType == SpecialType.System_Object;
 
     internal static ImmutableArray<ITypeSymbol>? ObjectCarriers(IOperation input)
@@ -91,11 +96,11 @@ internal static class FixedRowComparison
             "row.components" => FieldAccessor(method) || DegreeAccessor(method),
             "row.null-test" => method.Parameters.Length == 1 && method.Name is "IsNull" or "IsNotNull",
             "row.membership" => method.Name is "In" or "NotIn" && (method.Parameters.Length == 1 ||
-                method.Parameters is [_, var sequence] && SqlRowSequence(sequence.Type) is not null),
+                method.Parameters is [_, var sequence] && (SqlRowSequence(sequence.Type) is not null || DynamicRecordSequence(sequence.Type))),
             "row.compare" => method.Parameters.Length == (method.Name == "Compare" ? 3 : 2) &&
-                (IsVariableRow(method.Parameters[^1].Type) || FieldSequence(method.Parameters[^1].Type) is not null || ObjectSequence(method.Parameters[^1].Type)),
+                (IsVariableRow(method.Parameters[^1].Type) || FieldSequence(method.Parameters[^1].Type) is not null || ObjectSequence(method.Parameters[^1].Type) || IsDynamicRecord(method.Parameters[^1].Type)),
             "row.range" => method.Parameters.Length is 2 or 3 && (IsVariableRow(method.Parameters[^1].Type) ||
-                FieldSequence(method.Parameters[^1].Type) is not null || ObjectSequence(method.Parameters[^1].Type)),
+                FieldSequence(method.Parameters[^1].Type) is not null || ObjectSequence(method.Parameters[^1].Type) || IsDynamicRecord(method.Parameters[^1].Type)),
             _ => false
         };
     }
@@ -342,7 +347,7 @@ internal sealed partial class ScalarFieldCompiler
                 ? RowSemantics.Row([.. expression.Operands.Skip(1).Select(Field)]) : Row(expression.Operands[operand]);
         // A direct range has two record arguments. Each group of frozen components forms a distinct SQL row.
         var captures = method.Name is "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric" &&
-            method.Parameters.Length == 3 && FixedRowComparison.IsRecord(method.Parameters[1].Type)
+            method.Parameters.Length == 3 && (FixedRowComparison.IsRecord(method.Parameters[1].Type) || FixedRowComparison.IsDynamicRecord(method.Parameters[1].Type))
             ? expression.RawOperands.Where(raw => raw.ParameterOrdinal == operand) : expression.RawOperands;
         var items = captures.Select((raw, index) =>
             (SqlNode)Captured(raw.CaptureOrdinal, left.Types[index])).ToImmutableArray();

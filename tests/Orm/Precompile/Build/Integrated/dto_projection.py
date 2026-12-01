@@ -30,12 +30,12 @@ def verify(root, config, version, env, run):
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
-    assert len(rows) == 17 and all("row.constructor" in s["bindingIds"] for s in rows)
+    assert len(rows) == 18 and all("row.constructor" in s["bindingIds"] for s in rows)
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
-    assert len(ranges) == 9 and len(nulls) == 2
+    assert len(ranges) == 10 and len(nulls) == 2
     memberships = [s for s in sites if "row.membership" in s["bindingIds"]]
-    assert len(memberships) == 10
+    assert len(memberships) == 11
     subqueries = [s for s in sites if "row.subquery-compare" in s["bindingIds"] or "row.quantified" in s["bindingIds"]]
     assert len(subqueries) == 4
     components = [s for s in sites if "row.components" in s["bindingIds"]]

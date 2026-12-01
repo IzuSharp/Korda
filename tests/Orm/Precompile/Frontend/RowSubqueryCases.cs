@@ -39,9 +39,10 @@ internal static class RowSubqueryCases
     }
 
     internal static void VerifyCases(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles,
-        string fixture, int valueCount, List<string> conditions)
+        string fixture, int valueCount, List<string> conditions, string? recordMethod = null)
     {
         var code = new StringBuilder("using Korda.Orm; using Korda.Orm.Execution; public static class Cases {\n");
+        if (recordMethod is not null) code.AppendLine(recordMethod);
         for (int i = 0; i < conditions.Count; i++)
         {
             string expression = $"Sql.Select(Sql.One()).Where({conditions[i]})";
@@ -51,7 +52,7 @@ internal static class RowSubqueryCases
         code.AppendLine("}");
         var source = SourceText.From(code.ToString(), Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(source, path: $"{fixture}.cs");
-        var compilation = basis.WithAssemblyName(fixture).AddSyntaxTrees(tree);
+        var compilation = basis.WithAssemblyName(recordMethod is null ? fixture : "Korda.Orm.Query.Tests").AddSyntaxTrees(tree);
         using var image = new MemoryStream();
         var emit = compilation.Emit(image);
         if (!emit.Success) throw new InvalidOperationException(string.Join("\n", emit.Diagnostics));

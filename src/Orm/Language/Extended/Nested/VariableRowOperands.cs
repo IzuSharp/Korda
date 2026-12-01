@@ -57,12 +57,18 @@ public static partial class ExtendedRowOperations
         return Sql.Row(fields);
     }
 
+    internal static void RequireRecordLayout(DynamicRecord row, ReadOnlySpan<SqlTypeDescriptor> types,
+        ReadOnlySpan<string?> conversions)
+    {
+        SqlSemanticBuilder.RequireFlat(row.Shape, types.Length);
+        for (int i = 0; i < types.Length; i++)
+            if (row.Shape.Columns[i].Type != types[i] || row.Shape.Columns[i].ConversionId != conversions[i])
+                throw SqlSemanticBuilder.TypeMismatch("Row.Record");
+    }
+
     private static RowExpressionN BindVariable(RowExpressionN left, DynamicRecord row)
     {
-        SqlSemanticBuilder.RequireFlat(row.Shape, left.Degree);
-        for (int i = 0; i < left.Degree; i++)
-            if (row.Shape.Columns[i].Type != left.Types[i] || row.Shape.Columns[i].ConversionId != left.Node.ConversionIds[i])
-                throw SqlSemanticBuilder.TypeMismatch("Row.Record");
+        RequireRecordLayout(row, left.Types.AsSpan(), left.Node.ConversionIds.AsSpan());
         var columns = Fields(left);
         var values = new IField[columns.Length];
         for (int i = 0; i < columns.Length; i++)
