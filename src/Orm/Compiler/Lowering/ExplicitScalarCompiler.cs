@@ -30,6 +30,11 @@ internal static class ExplicitScalarCompiler
         var node = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
         switch (source.ValueType.Carrier)
         {
+            case SpecialType.System_SByte: Render(SqlTypes.Int8); break;
+            case SpecialType.System_Byte: Render(SqlTypes.UInt8); break;
+            case SpecialType.System_Int16: Render(SqlTypes.Int16); break;
+            case SpecialType.System_UInt16: Render(SqlTypes.UInt16); break;
+            case SpecialType.System_UInt32: Render(SqlTypes.UInt32); break;
             case SpecialType.System_Int32: Render(SqlTypes.Int32); break;
             case SpecialType.System_Int64: Render(SqlTypes.Int64); break;
             case SpecialType.System_String: Render(SqlTypes.Text); break;
