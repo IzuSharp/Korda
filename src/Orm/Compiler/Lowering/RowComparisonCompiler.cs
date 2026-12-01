@@ -21,6 +21,8 @@ internal static class FixedRowComparison
                 nameof(ExtendedRowOperations) => method.Name is "IsDistinctFrom" or "IsNotDistinctFrom",
                 _ => false
             },
+            "row.components" => method.Parameters.Length == 1 && method.ContainingType.Name == nameof(ExtendedRowOperations) &&
+                ComponentOrdinal(method) is int index && method.Name == $"Field{index + 1}",
             "row.membership" => method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters.Length == 1 &&
                 method.Name is "In" or "NotIn",
             "row.null-test" => method.ContainingType.Name == nameof(RowOperations) && method.Parameters.Length == 1 &&
@@ -30,6 +32,9 @@ internal static class FixedRowComparison
             _ => false
         };
     }
+    internal static int? ComponentOrdinal(IMethodSymbol method) => method.OriginalDefinition.ReturnType is
+        INamedTypeSymbol { Name: "Field", TypeArguments: [ITypeParameterSymbol { TypeParameterKind: TypeParameterKind.Method } component] }
+        ? component.Ordinal : null;
 }
 
 internal sealed partial class ScalarFieldCompiler
@@ -66,11 +71,23 @@ internal sealed partial class ScalarFieldCompiler
         }
     }
 
-    private RowValueNode Row(ScalarExpressionPlan expression)
+    private RowValueNode Row(ScalarExpressionPlan expression) => RowSemantics.Row(RowFields(expression));
+
+    private Field<T> Component<T>(ScalarExpressionPlan expression)
+    {
+        var fields = RowFields(expression.Operands.Single());
+        // Construct every component before selecting one, just as the public row constructor does.
+        _ = RowSemantics.Row(fields);
+        int index = FixedRowComparison.ComponentOrdinal(expression.Invocation.TargetMethod)
+            ?? throw new InvalidOperationException("A typed row accessor must return its declared component.");
+        return (Field<T>)fields[index];
+    }
+
+    private IField[] RowFields(ScalarExpressionPlan expression)
     {
         if (expression.Binding.OperationId != "row.constructor")
-            throw new InvalidOperationException("A row comparison requires a proved constructor.");
-        return RowSemantics.Row([.. expression.Operands.Select(Field)]);
+            throw new InvalidOperationException("A fixed row requires a proved constructor.");
+        return [.. expression.Operands.Select(Field)];
 
         IField Field(ScalarExpressionPlan child) => child.Invocation.TargetMethod.ReturnType switch
         {

@@ -8,6 +8,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 {
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (expression.Binding.OperationId == "row.components") return Component<T>(expression);
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function))
             return new(type, ScalarNode(expression, function, type.Descriptor), ParameterValues.Empty);
         if (expression.ConstantValue is T constant) return Sql.Literal(constant, type);
@@ -26,10 +27,12 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     private static SqlType<string> TextType(ScalarExpressionPlan expression) =>
         ScalarValueType.UsesInferredText(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
-    internal Field<string> Text(ScalarExpressionPlan expression) => new(TextType(expression), TextNode(expression), ParameterValues.Empty);
+    internal Field<string> Text(ScalarExpressionPlan expression) => expression.Binding.OperationId == "row.components"
+        ? Component<string>(expression) : new(TextType(expression), TextNode(expression), ParameterValues.Empty);
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
+        if (expression.Binding.OperationId == "row.components") return Component<string>(expression).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, text);
         var type = TextType(expression);
         if (expression.Binding.OperationId == "atom.a02.literal")
@@ -124,6 +127,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
+        if (expression.Binding.OperationId == "row.components") return Component<int>(expression).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, int32);
         if (expression.ConstantValue is int value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Int32), int32);
         if (expression.CaptureOrdinal is { } capture) return Captured(capture, int32);
@@ -144,6 +148,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Field<long> Int64(ScalarExpressionPlan expression)
     {
+        if (expression.Binding.OperationId == "row.components") return Component<long>(expression);
         if (expression.CaptureOrdinal.HasValue || expression.ConstantValue is not null || ScalarFunctionRecipes.TryGet(expression.Binding, out _))
             return Leaf(expression, SqlTypes.Int64);
         var left = Int32(expression.Operands[0]);

@@ -36,7 +36,9 @@ def verify(root, config, version, env, run):
     assert len(ranges) == 4 and len(nulls) == 2
     empty = [s for s in sites if "row.membership" in s["bindingIds"]]
     assert len(empty) == 2
-    sites = [s for s in sites if s not in rows + ranges + nulls + empty]
+    components = [s for s in sites if "row.components" in s["bindingIds"]]
+    assert len(components) == 1
+    sites = [s for s in sites if s not in rows + ranges + nulls + empty + components]
     assert len(sites) == 7 and len({s["replay"]["resultMappingId"] for s in sites}) == 7
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])

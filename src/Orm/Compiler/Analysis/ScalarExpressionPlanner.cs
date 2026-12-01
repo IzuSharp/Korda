@@ -50,7 +50,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return new(binding, call, null, null, [], []);
         if (id is "select.projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
-        if (id is "row.constructor" or "row.compare" or "row.null-test" or "row.range" or "row.membership")
+        if (id is "row.constructor" or "row.compare" or "row.null-test" or "row.range" or "row.membership" or "row.components")
         {
             if (!FixedRowComparison.Supports(binding, call.TargetMethod))
                 return Reject(call, "ORMPC012", "The row operation requires fixed SQL fields with typed scalar recipes.");

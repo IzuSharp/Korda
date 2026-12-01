@@ -40,6 +40,27 @@ internal static class RowComparisonConsumer
 
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
+            foreach (string? expected in new[] { "chosen", null })
+            {
+                var reads = new List<string>();
+                string? Text() { reads.Add("selected"); return expected; }
+                int Number() { reads.Add("discarded"); return 7; }
+                OrmSession Session() { reads.Add("session"); return session; }
+                int Fail() { reads.Add("failed"); throw new FormatException("unselected"); }
+                long start = Sql.Param("start", SqlTypes.Int32).Id.Value;
+                string? value = original ? OriginalRows.SecondField(Text, Number, Session) : CompiledRows.SecondField(Text, Number, Session);
+                long slots = Sql.Param("end", SqlTypes.Int32).Id.Value - start - 1;
+                if (value != expected || slots != (!original && hit ? 0 : 2) || string.Join(",", reads) != "selected,discarded,session")
+                    throw new Exception("Projecting one component changed its type, evaluation order or capture dispatch.");
+                reads.Clear();
+                try
+                {
+                    _ = original ? OriginalRows.SecondField(Text, Fail, Session) : CompiledRows.SecondField(Text, Fail, Session);
+                    throw new Exception("An unused row component swallowed the source exception.");
+                }
+                catch (FormatException error) when (error.Message == "unselected") { }
+                if (string.Join(",", reads) != "selected,failed") throw new Exception("The session ran after a discarded component failed.");
+            }
             foreach (var (left, right, expected) in new[] { (2, 1, 1), (2, 2, 0), (1, 2, 0) })
             {
                 long before = Sql.Param("before", SqlTypes.Int32).Id.Value;

@@ -21,7 +21,8 @@ internal static class RowComparisonCases
             var code = new StringBuilder("using Korda.Orm; using Korda.Orm.Execution; public static class Cases {\n");
             string Row(string side) => "Sql.Row(" + string.Join(", ", Enumerable.Range(1, degree).Reverse().Select(i =>
                 $"f{i}: Sql.Value({side}[{i - 1}])")) + ")";
-            foreach (var op in comparisons)
+            string[] operations = [.. comparisons, .. Enumerable.Range(1, degree).Select(i => $"Field{i}")];
+            foreach (var op in operations)
             {
                 string condition = op switch
                 {
@@ -30,7 +31,8 @@ internal static class RowComparisonCases
                         $"{Row("a")}.{op}(upper: {Row("b")}, lower: {Row("a")})",
                     _ => $"{Row("a")}.{op}({Row("b")})"
                 };
-                string query = $"Sql.Select(Sql.One()).Where({condition})";
+                string query = op.StartsWith("Field", StringComparison.Ordinal)
+                    ? $"Sql.Select({Row("a")}.{op}())" : $"Sql.Select(Sql.One()).Where({condition})";
                 code.AppendLine($"public static Query<int> Make{op}(int[] a, int[] b) => {query};");
                 code.AppendLine($"public static int {op}(int[] a, int[] b, OrmSession s) => {query}.FirstOrDefault(s);");
             }
@@ -50,11 +52,11 @@ internal static class RowComparisonCases
                 var catalog = MethodBindingCatalog.Core;
                 var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
                     SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-                if (sites.Length != comparisons.Length) throw new InvalidOperationException($"Missing comparison for degree {degree}.");
-                foreach (var (site, op) in sites.Zip(comparisons))
+                if (sites.Length != operations.Length) throw new InvalidOperationException($"Missing comparison for degree {degree}.");
+                foreach (var (site, op) in sites.Zip(operations))
                 {
                     var plan = site.Plan ?? throw new InvalidOperationException(site.Diagnostic?.Message);
-                    int rowCount = op is "IsNull" or "IsNotNull" or "In" or "NotIn" ? 1 : op.Contains("Between", StringComparison.Ordinal) ? 3 : 2;
+                    int rowCount = op.StartsWith("Field", StringComparison.Ordinal) || op is "IsNull" or "IsNotNull" or "In" or "NotIn" ? 1 : op.Contains("Between", StringComparison.Ordinal) ? 3 : 2;
                     if (plan.Captures.Length != degree * rowCount) throw new InvalidOperationException("Distinct row captures were lost.");
                     var make = ordinary.GetMethod("Make" + op)!.CreateDelegate<Func<int[], int[], Query<int>>>();
                     var values = Enumerable.Range(1, degree).ToArray();

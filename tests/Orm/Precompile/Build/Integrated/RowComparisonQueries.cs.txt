@@ -16,6 +16,9 @@ internal static class CompiledRows
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(a), Sql.Value<string>(first!))
             .Ne(Sql.Row(Sql.Value(b), Sql.Value<string>(second!)))).SingleOrDefault(session);
 
+    internal static string? SecondField(Func<string?> text, Func<int> number, Func<OrmSession> session) =>
+        Sql.Select(Sql.Row(f2: Sql.Value<string>(text()!), f1: Sql.Value(number())).Field2()).Single(session());
+
     internal static int EmptyMembership(bool negate, Func<int> value, Func<OrmSession> session) => negate
         ? Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(value())).NotIn()).FirstOrDefault(session())
         : Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(value())).In()).FirstOrDefault(session());
