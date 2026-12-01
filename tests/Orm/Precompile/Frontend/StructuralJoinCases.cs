@@ -38,6 +38,13 @@ internal static partial class StructuralJoinCases
                     Sql.Select(Sql.One()).From(TableAliases.As(Table.Define(Sql.Name("data")), alias)).First(session);
                 int UnprovedTables(OrmSession session, IEnumerable<TableLike> tables) =>
                     SelectRelations.From(Sql.Select(Sql.One()), tables).First(session);
+                int UnknownRows(OrmSession session, RowExpression<int>[] entries) =>
+                    Sql.Select(Sql.One()).From(Sql.Values(entries)).First(session);
+                int Empty(OrmSession session) =>
+                    Sql.Select(Sql.One()).From(Sql.Values(new RowExpression<int>[] { })).First(session);
+                int DifferentColumnTypes(OrmSession session) =>
+                    Sql.Select(Sql.One()).From(Sql.Values(Sql.Row(new IField[] { Sql.One() }),
+                        Sql.Row(new IField[] { Sql.Literal("other type") }))).First(session);
             }
             """;
         var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -48,9 +55,10 @@ internal static partial class StructuralJoinCases
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 policy, profiles, catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 2 || sites.Any(site => site.Plan is not null ||
-                policy == SqlPrecompilePolicy.Require && site.Diagnostic?.Code != "ORMPC004"))
-                throw new InvalidDataException($"Unproved alias or table collection disposition changed under {policy}.");
+            if (sites.Length != 5 || sites.Any(site => site.Plan is not null) || policy == SqlPrecompilePolicy.Require &&
+                !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008"]))
+                throw new InvalidDataException($"Unproved table, empty VALUES, or incompatible row disposition changed under {policy}: " +
+                    string.Join(", ", sites.Select(site => site.Diagnostic?.Code)));
         }
         VerifyCases(basis, profiles, SourceCases(), "relation.closed-source");
     }

@@ -49,6 +49,8 @@ internal static class StructuralTableOperations
             (nameof(Sql.GenerateSeries), [Field<int> start, Field<int> end]) => Sql.GenerateSeries(start, end),
             (nameof(Sql.GenerateSeries), [Field<int> start, Field<int> end, Field<int> step]) => Sql.GenerateSeries(start, end, step),
             (nameof(Sql.Lateral), [TableLike table]) => Sql.Lateral(table),
+            (nameof(Sql.RowsFrom), [TableFunction[] inputs]) => Sql.RowsFrom(inputs),
+            (nameof(Sql.Values), [RowExpressionN[] rows]) => Sql.Values(rows),
             (nameof(Sql.NoPath), []) => Sql.NoPath(),
             (nameof(Sql.NoTable), []) => Sql.NoTable(),
             (nameof(Sql.Only), [Table table]) => Sql.Only(table),
@@ -94,6 +96,27 @@ internal static class StructuralTableOperations
             (nameof(TableAliases.WhereNotExists), [TableLike source, TableLike table]) => TableAliases.WhereNotExists(source, table),
             (nameof(TableAliases.WhereNotExists), [TableLike source, Query<object> query]) => TableAliases.WhereNotExists(source, query),
             _ => throw new ArgumentException("Invalid operands for TableAliases.")
+        };
+
+    internal static object Function(TableFunction table, string method, object?[] arguments) =>
+        (method, arguments) switch
+        {
+            (nameof(TableFunction.As), [string alias, string[] columns]) => table.As(alias, columns),
+            (nameof(TableFunction.WithOrdinality), [string column]) => table.WithOrdinality(column),
+            (nameof(TableFunction.Lateral), []) => table.Lateral(),
+            _ => throw new ArgumentException("Invalid table function operands.")
+        };
+
+    internal static object? FunctionOperand(string method, object?[] arguments) =>
+        (method, arguments) switch
+        {
+            (nameof(TableFunctionOperands.GetFrom), [TableFunction source]) => source.GetFrom(),
+            (nameof(TableFunctionOperands.GetTo), [TableFunction source]) => source.GetTo(),
+            (nameof(TableFunctionOperands.GetStep), [TableFunction source]) => source.GetStep(),
+            (nameof(TableModifierOperands.GetOrdinalityTable), [TableFunction source]) => source.GetOrdinalityTable(),
+            (nameof(TableModifierOperands.WithOrdinalityTable), [TableFunction source, TableFunction replacement]) =>
+                source.WithOrdinalityTable(replacement),
+            _ => throw new ArgumentException("Invalid table function operands.")
         };
 
     internal static object? TableSamplingCall(string method, object?[] operands) =>
