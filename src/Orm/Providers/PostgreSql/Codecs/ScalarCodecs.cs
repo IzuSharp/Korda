@@ -32,6 +32,8 @@ internal sealed partial class ScalarCodecs
         Add<SqlTupleId?, NpgsqlTid?>("postgresql.tid", NpgsqlDbType.Tid, ["tid"],
             v => new(v!.Value.BlockNumber, v.Value.OffsetNumber), v => new(v!.Value.BlockNumber, v.Value.OffsetNumber),
             ["postgresql.tid.exact.v1"], read: (reader, ordinal) => ReadTupleId(reader, ordinal));
+        Identity<System.Net.IPNetwork>(AdvancedTypeCatalog.Cidr.Type.Descriptor.Id.Value, NpgsqlDbType.Cidr, "cidr",
+            AdvancedTypeCatalog.Cidr.CodecId);
         RegisterJson();
         RegisterTemporal();
         RegisterArrays();

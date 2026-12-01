@@ -35352,6 +35352,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "pg-type.cidr",
+      "AvailabilityId": "pg_catalog.cidr",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.cidr.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "pg-type.citext",
       "AvailabilityId": "default",
       "State": "Unimplemented",
@@ -35453,6 +35468,36 @@
       "Phase": "None",
       "ReasonId": "postgresql.closed-provider-codec",
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "pg-type.range",
+      "AvailabilityId": "pg_catalog.int4range",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "pg.int4range"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "pg-type.range",
+      "AvailabilityId": "pg_catalog.int8range",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "pg.int8range"
+      ],
       "Transport": "Any"
     },
     {
