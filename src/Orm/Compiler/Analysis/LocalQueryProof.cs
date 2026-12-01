@@ -34,8 +34,13 @@ internal static class LocalQueryProof
         for (int i = first; i <= last; i++)
         {
             var statement = statements[i];
-            if (statement is not (LocalDeclarationStatementSyntax or ExpressionStatementSyntax or ReturnStatementSyntax) ||
-                statement.ContainsDirectives || statement.DescendantNodes().Any(n => n is AnonymousFunctionExpressionSyntax ||
+            SyntaxNode? executed = statement switch
+            {
+                LocalDeclarationStatementSyntax or ExpressionStatementSyntax or ReturnStatementSyntax => statement,
+                IfStatementSyntax guard when statement == consume && guard.Condition.Span.Contains(terminal.Syntax.Span) => guard.Condition,
+                _ => null
+            };
+            if (executed is null || executed.ContainsDirectives || executed.DescendantNodesAndSelf().Any(n => n is AnonymousFunctionExpressionSyntax ||
                     n is AwaitExpressionSyntax awaited && awaited != terminalAwait))
                 return null;
         }
