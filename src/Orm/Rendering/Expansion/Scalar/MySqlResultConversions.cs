@@ -25,7 +25,7 @@ internal static class MySqlResultConversions
             var column = shape.Columns[i];
             typeId = column.Type.Id.Value;
             if (column.ConversionId is not null ||
-                typeId is not ("int32" or "float32" or "uuid" or "timestamptz") &&
+                typeId is not ("int16" or "int32" or "float32" or "uuid" or "timestamptz") &&
                 !(family == DatabaseFamily.MariaDb && typeId == "int64")) continue;
             visited?.Clear();
             bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
@@ -50,13 +50,18 @@ internal static class MySqlResultConversions
             node = SqlSemanticBuilder.Unalias(node);
             switch (node)
             {
-                // Signed integer literals can use BIGINT on the wire even when their declared type is Int32.
-                case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: "int32" } when typeId == "int32":
+                // Direct result parameters and literals may use a wider signed protocol type.
+                case ParameterNode { Type.Id.Value: var parameterType }
+                    when typeId == parameterType && typeId is "int16" or "int32":
+                case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
+                    when typeId == literalType && typeId is "int16" or "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
                 // MariaDB reports a signed LONG or LONGLONG according to the promoted expression's value range.
                 case ArithmeticNode { ResultType.Id.Value: "int64" } when typeId == "int64":
                 case CastNode { ValuesParameterType: false, ResultType.Id.Value: "int64",
                     Value: LiteralNode { Value: TypedLiteral.IntegerValue } } when typeId == "int64":
+                case JsonConstructionNode { Operation: FunctionId.JsonValue, Returning: var target }
+                    when typeId == "float32" && target == SqlTypes.NullableFloat32.Descriptor:
                 case LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.TimestampValue { Value.Kind: DateTimeKind.Utc } }
                     when typeId == "timestamptz":
                 case FunctionNode { Function: FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime }

@@ -79,6 +79,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
                 throw new ScalarValidationException(expression.Invocation, error);
             }
         }
+        if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<T>(expression);
         if (ArithmeticRecipe.Kind(expression.Binding) is { } kind)
             return new(type, Arithmetic(expression, kind, type.Descriptor), ParameterValues.Empty);
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function))
@@ -104,7 +105,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         expression.Binding.ResultRuleId == "scalar.nullable-text" ||
         ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
-    internal Field<string> Text(ScalarExpressionPlan expression) => new(TextType(expression), TextNode(expression), ParameterValues.Empty);
+    internal Field<string> Text(ScalarExpressionPlan expression) => FixedRowComparison.IsComponent(expression.Binding.OperationId)
+        ? Component<string>(expression) : new(TextType(expression), TextNode(expression), ParameterValues.Empty);
 
     internal Field<byte[]> Binary(ScalarExpressionPlan expression) => Leaf(expression,
         expression.Binding.ResultRuleId == "scalar.nullable-binary" || ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod)
@@ -120,6 +122,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         if (expression.ConstantValue is ScalarConversion or ScalarCastModel or ScalarConditional or ScalarCaseStage) return Leaf(expression, TextType(expression)).Node;
         if (expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Text).Node;
+        if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<string>(expression).Node;
         var type = TextType(expression);
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, type.Descriptor);
         if (expression.Binding.OperationId == "atom.a02.literal")
@@ -387,6 +390,10 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "model.a04.conditionoperations.and.template": return ConditionOperand(operands[0]).And(Fragment(operands[1]));
             case "model.a04.conditionoperations.or.template": return ConditionOperand(operands[0]).Or(Fragment(operands[1]));
             case "model.a04.conditionoperations.xor.template": return ConditionOperand(operands[0]).Xor(Fragment(operands[1]));
+            case "row.compare":
+            case "row.membership":
+            case "row.null-test":
+            case "row.range": return RowComparison(expression);
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();
@@ -560,6 +567,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     {
         if (expression.ConstantValue is ScalarConversion or ScalarCastModel or ScalarConditional or ScalarCaseStage || expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Int32).Node;
+        if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<int>(expression).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, int32);
         if (expression.ConstantValue is int value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Int32), int32);
         if (expression.CaptureOrdinal is { } capture) return Captured(capture, int32);
