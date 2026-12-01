@@ -281,5 +281,92 @@
       "ReturnType": "Korda.Orm.ResultShape"
     },
     "Reason": "Reads the static output shape of the typed record relation."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "CaptureRequiredRecordCell",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "record",
+          "Type": "Korda.Orm.DynamicRecord",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "degree",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "ordinal",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "type",
+          "Type": "Korda.Orm.SqlType`1<!!0>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<!!0>"
+    },
+    "Reason": "Freezes one required typed record cell for a compiled parameter after validating its degree, position and default representation."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "CaptureRequiredRecordCell",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "record",
+          "Type": "Korda.Orm.DynamicRecord",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "degree",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "ordinal",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "type",
+          "Type": "Korda.Orm.SqlType`1<!!0>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "conversionId",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<!!0>"
+    },
+    "Reason": "Validates the declared record-cell conversion and freezes its value in a compiled parameter for replay."
   }
 ]
