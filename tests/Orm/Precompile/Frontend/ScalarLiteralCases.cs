@@ -22,6 +22,7 @@ internal static class ScalarLiteralCases
         IdentifierInspectionCases.Verify(basis, profiles);
         CteDeclarationCases.Verify(basis, profiles);
         WithClauseListCases.Verify(basis, profiles);
+        RecordShapeCases.Verify(basis, profiles);
         FixedCteProjectionCases.Verify(basis, profiles);
         BooleanPredicateCases.Verify(basis, profiles);
         DeclaredPredicateCases.Verify(basis, profiles);

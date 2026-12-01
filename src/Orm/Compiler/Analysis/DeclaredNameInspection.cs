@@ -11,6 +11,7 @@ internal static partial class NameInspectionLiteral
     {
         if (operand is IConversionOperation { IsImplicit: true, OperatorMethod: null, Conversion.IsReference: true } conversion)
             operand = conversion.Operand;
+        if (RecordResult(operand, matcher, bindings) is { } recordResult) return recordResult;
         var call = operand as IInvocationOperation;
         var property = operand as IPropertyReferenceOperation;
         var method = call?.TargetMethod ?? property?.Property.GetMethod;
@@ -22,10 +23,13 @@ internal static partial class NameInspectionLiteral
             {
                 ImmutableArray<SqlName> names => ItemOrLength(names),
                 ImmutableArray<Cte> definitions => ItemOrLength(definitions),
+                ImmutableArray<IField> fields => ItemOrLength(fields),
                 _ => null
             };
         }
         if (method is null || matcher.Match(method).Binding is not { } binding) return null;
+        if (binding.ResultRuleId == "metadata.record-shape")
+            return RecordShape(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.cte-definition" && property?.Instance is { } clause)
         {
             if (Declaration(clause, matcher, bindings) is not WithClause<DynamicRecord> prefix) throw new UnprovenOperand();
