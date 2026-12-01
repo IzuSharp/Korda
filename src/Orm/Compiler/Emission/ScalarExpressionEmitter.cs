@@ -260,12 +260,12 @@ internal sealed class ScalarExpressionEmitter
                 {
                     int ordinal = captures[index].CaptureOrdinal;
                     var slot = site.Captures[ordinal];
-                    var scalar = ScalarValueType.Find(carriers[index])!;
-                    if (slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != scalar || slot.Operation.SourceSpan != syntax.Span)
+                    var boxedType = ScalarValueType.Find(carriers[index])!;
+                    if (slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != boxedType || slot.Operation.SourceSpan != syntax.Span)
                         throw RewriteVerifier.Invalid("The boxed component has no capture at its source boundary.");
-                    string descriptor = scalar.Carrier == SpecialType.System_String && slot.Descriptor == SqlTypes.NullableText.Descriptor
-                        ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalar.Member;
-                    sources.Add(ordinal, $"{Orm}ParameterCapture.Capture({descriptor}, ({scalar.Keyword}){array}[{index}]!)");
+                    string descriptor = boxedType.Carrier == SpecialType.System_String && slot.Descriptor == SqlTypes.NullableText.Descriptor
+                        ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + boxedType.Member;
+                    sources.Add(ordinal, $"{Orm}ParameterCapture.Capture({descriptor}, ({boxedType.Keyword}){array}[{index}]!)");
                     replayFields.Add($"global::{Frozen}(in field.C{ordinal})");
                 }
                 replayOperands.Add("new " + Orm + "IField[] { " + string.Join(", ", replayFields) + " }");
