@@ -27,7 +27,7 @@ internal static class SchemaProjectionEmitter
         if (parameters.Length != shape.Columns.Length || parameters.Length != schema.Fields.Length)
             throw RewriteVerifier.Invalid("The fixed SELECT arguments differ from the projected columns.");
         var columns = shape.Columns.Select((column, i) =>
-            (Type: $"{Orm}Field<{ScalarValueType.Of(column.Type).Keyword}>", Parameter: "@" + parameters[i].Name, Member: $"C{i}")).ToArray();
+            (Type: $"{Orm}Field<{StaticTemplateEmitter.FieldType(column.Type)}>", Parameter: "@" + parameters[i].Name, Member: $"C{i}")).ToArray();
         string signature = string.Join(", ", columns.Select(c => $"{c.Type} {c.Parameter}"));
         string values = string.Join(", ", columns.Select(c => c.Parameter));
         string members = string.Join("\n", columns.Select(c => $"internal readonly {c.Type} {c.Member} = {c.Parameter};"));
