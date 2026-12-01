@@ -6,8 +6,6 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
-using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Korda.Orm.Compiler.Analysis;
 
@@ -102,6 +100,12 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(call, "ORMPC008", SqlSemanticBuilder.TypeMismatch("RangeContains").Message);
             return Composite(call, binding, null, 3, false, parentGroup, rangeDeclaration: declaration);
         }
+        if (FixedRowComparison.IsOperation(id))
+        {
+            if (!FixedRowComparison.Supports(binding, call.TargetMethod))
+                return Reject(call, "ORMPC012", "The row operation requires fixed SQL fields with typed scalar recipes.");
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+        }
         if (ScalarComparisonRecipe.Matches(id))
         {
             if (field is null || call.TargetMethod.TypeArguments is not [var operand] ||
@@ -129,7 +133,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 receiver.Span, model.GetConversion(receiver, token), -1, null, null, null));
             var valueInput = Input(argument, operation, 0, EvaluationInputKind.RawValue, [receiverStep], null);
             inputs.Add(valueInput with { InputIndex = 1 });
-            int captured = FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup, declaration.ValueType.Descriptor).Single().CaptureOrdinal;
+            int captured = FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup, scalarType: declaration.ValueType.Descriptor).Single().CaptureOrdinal;
             return new ScalarExpressionPlan(binding, call, null, captured, [], []) { Declaration = declaration };
         }
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
@@ -651,7 +655,21 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         int id = nextGroup++;
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        var children = new ScalarExpressionPlan?[arity];
+        int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) ? 1 : 0;
+        var children = new ScalarExpressionPlan?[arity + receiverCount];
+        if (receiverCount == 1)
+        {
+            var receiver = call.Instance!;
+            int start = Steps.Count, group = nextGroup;
+            var stage = Build(receiver, id);
+            if (stage is null) return null;
+            children[0] = stage;
+            int step = Steps.Count;
+            Steps.Add(new(step, EvaluationStepKind.Value, receiver.Syntax.Span, [.. Enumerable.Range(start, step - start)], receiver.Type!));
+            inputs.Add(new(0, step, EvaluationInputKind.NestedResult, receiver.Type!, receiver, receiver.Syntax.Span,
+                model.GetConversion((ExpressionSyntax)receiver.Syntax, token), -1, null, group, null));
+        }
+        ComparisonKind? rowComparator = null;
         SqlDatePart? unit = null;
         foreach (var argument in call.Arguments)
         {
@@ -676,12 +694,23 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
+            if (binding.OperationId == "row.compare" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
+            {
+                if (argument.Value.ConstantValue is not { HasValue: true, Value: int comparatorValue })
+                    return Reject(argument.Value, "ORMPC004", "A row comparator requires a C# constant.");
+                rowComparator = (ComparisonKind)comparatorValue;
+                if (!Enum.IsDefined(rowComparator.Value))
+                    return Reject(argument.Value, "ORMPC008", SqlSemanticBuilder.UnsupportedType("Row.Compare").Message);
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             bool MatchesCarrier(ITypeSymbol value) =>
                 scalarOperands ? ScalarValueType.Find(value) is not null :
                 signature is not null ? MatchesScalarType(value, ScalarFunctionRecipes.Input(signature, parameter.Ordinal)) :
                 liftedArithmetic ? ScalarValueType.Find(value)?.Carrier == childCarrier : value.SpecialType == childCarrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                (binding.OperationId == "atom.a04.condition" && ScalarValueType.Find(parameter.Type)?.Member == nameof(SqlTypes.NullableBoolean) ||
+                (binding.OperationId is "row.constructor" or "row.compare" or "row.range" or "row.record" ||
+                 binding.OperationId == "atom.a04.condition" && ScalarValueType.Find(parameter.Type)?.Member == nameof(SqlTypes.NullableBoolean) ||
                  MatchesCarrier(parameter.Type) &&
                  (scalarOperands || signature is not null || childCarrier == SpecialType.System_String || allowRawRight && parameter.Ordinal == 1)))
             {
@@ -702,25 +731,31 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 value = converted.Operand;
             var child = Build(value, id);
             if (child is null) return null;
-            children[parameter.Ordinal] = child;
+            children[parameter.Ordinal + receiverCount] = child;
             bool nested = nextGroup != group;
             var kind = nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier;
             inputs.Add(Input(argument, operation, inputs.Count, kind,
                 [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
         }
-        // The raw overload snapshots with left.Type; inferred SQL text can accept NULL.
-        SqlTypeDescriptor? receiverType = null;
-        if (childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId) &&
-            inputs.Any(i => i.Kind == EvaluationInputKind.RawValue))
+        // Ordinary scalar and row comparisons use the left field descriptors to snapshot raw operands.
+        ImmutableArray<SqlTypeDescriptor> receiverTypes = default;
+        if (inputs.Any(i => i.Kind == EvaluationInputKind.RawValue) &&
+            (binding.OperationId is "row.compare" or "row.range" or "row.record" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
         {
             var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
-            try { receiverType = fields.Text(children[0]!).TypeDescriptor; }
+            try
+            {
+                var receiver = children[0]!;
+                if (binding.OperationId == "row.range" && call.TargetMethod.Name == "And") receiver = receiver.Operands[0];
+                receiverTypes = binding.OperationId is "row.compare" or "row.range" or "row.record" ? fields.Row(receiver).Types :
+                    [fields.Text(receiver).TypeDescriptor];
+            }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
-        var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, scalarType: receiverType);
+        var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, receiverTypes: receiverTypes);
         if (rangeDeclaration is not null && children[1]?.Declaration != rangeDeclaration)
             return Reject(call, "ORMPC012", "The range operand must retain the proved PostgreSQL declaration.");
-        return new ScalarExpressionPlan(binding, call, null, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures)
+        return new ScalarExpressionPlan(binding, call, rowComparator, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures)
             { RangePredicate = rangeDeclaration, DatePart = unit };
     }
 
@@ -778,7 +813,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
 
     private ImmutableArray<RawOperandCapture> FinishGroup(IInvocationOperation call, MethodBinding binding,
         BoundOperation operation, ImmutableArray<EvaluationGroupInput>.Builder inputs, int group, int? parentGroup,
-        IReadOnlyList<SqlTypeDescriptor>? elementTypes = null, SqlTypeDescriptor? scalarType = null, IReadOnlyDictionary<int, SqlTypeDescriptor>? rawTypes = null)
+        IReadOnlyList<SqlTypeDescriptor>? elementTypes = null, SqlTypeDescriptor? scalarType = null, IReadOnlyDictionary<int, SqlTypeDescriptor>? rawTypes = null,
+        ImmutableArray<SqlTypeDescriptor> receiverTypes = default)
     {
         // All operands have been evaluated in C# source order. The registered Fluent body
         // snapshots its raw arguments in declared parameter order, even for named calls.
@@ -787,21 +823,30 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         var raw = ImmutableArray.CreateBuilder<RawOperandCapture>();
         foreach (var value in inputs.Where(i => i.Kind == EvaluationInputKind.RawValue).OrderBy(i => i.ParameterOrdinal))
         {
-            int ordinal = Captures.Count, step = Steps.Count;
             var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
-            var capture = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers("Capture").OfType<IMethodSymbol>()
-                .Single().Construct(value.ParameterType);
-            Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
-                [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
-            var descriptor = Metadata(value.ParameterType, model.Compilation,
-                elementTypes is not null ? elementTypes[value.ExpandedElementIndex!.Value] :
-                rawTypes?.GetValueOrDefault(value.ParameterOrdinal) ?? scalarType ??
-                ScalarFunctionRecipes.ReferenceCapture(binding, call.TargetMethod, call.TargetMethod.Parameters[value.ParameterOrdinal]));
-            Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
-                capture, null, step, result.Count));
-            result.Add(new(result.Count, ordinal, value.ParameterType, descriptor));
-            steps.Add(step);
-            raw.Add(new(value.ParameterOrdinal, ordinal));
+            var captureMethod = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers("Capture").OfType<IMethodSymbol>().Single();
+            // The CLR row is one C# argument. Its readonly components are frozen after every argument was evaluated.
+            bool record = FixedRowComparison.IsRecord(value.ParameterType);
+            ImmutableArray<ITypeSymbol> components = record ? ((INamedTypeSymbol)value.ParameterType).TypeArguments : [value.ParameterType];
+            for (int index = 0; index < components.Length; index++)
+            {
+                var component = components[index];
+                int ordinal = Captures.Count, step = Steps.Count;
+                var capture = captureMethod.Construct(component);
+                Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
+                    [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], component));
+                var descriptor = Metadata(component, model.Compilation,
+                    elementTypes is not null ? elementTypes[value.ExpandedElementIndex!.Value] :
+                    rawTypes?.GetValueOrDefault(value.ParameterOrdinal) ?? scalarType ??
+                    (receiverTypes.IsDefault ?
+                        ScalarFunctionRecipes.ReferenceCapture(binding, call.TargetMethod, call.TargetMethod.Parameters[value.ParameterOrdinal]) :
+                        receiverTypes[record ? index : result.Count]));
+                Captures.Add(new(ordinal, component, descriptor, value.Expression, operation, value.ParameterOrdinal,
+                    capture, null, step, result.Count));
+                result.Add(new(result.Count, ordinal, component, descriptor));
+                steps.Add(step);
+                raw.Add(new(value.ParameterOrdinal, ordinal));
+            }
         }
         groups.Add(new(group, operation, call.Syntax.Span, parentGroup, inputs.ToImmutable(), binding.EvaluationRecipeId,
             steps.ToImmutable(), new(group, GroupName(group), result.ToImmutable())));

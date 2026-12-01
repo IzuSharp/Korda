@@ -11,22 +11,7 @@ internal static class FixedCteEmitter
 
     internal static string Helpers(FixedCteProjection proof)
     {
-        var cte = proof.Cte;
-        var fields = cte.BodyProjection.Fields.Select(field => QueryProjection.Payload(field).Node is LiteralNode { Value: TypedLiteral.IntegerValue n }
-            ? Orm + "Sql.Literal(" + checked((int)n.Value).ToString(CultureInfo.InvariantCulture) + ")"
-            : throw RewriteVerifier.Invalid("Expected the proved CTE field."));
-        var aliases = cte.Node.Columns.Columns.Select(c => Quote(c.Alias));
-        string method = cte.Node.Materialization switch
-        {
-            CteMaterialization.Materialized => "AsMaterialized",
-            CteMaterialization.NotMaterialized => "AsNotMaterialized",
-            _ => "As"
-        };
-        string select = Orm + "Sql.Select(" + string.Join(", ", fields) + ")";
-        string name = Orm + "Sql.Name(" + Quote(cte.Node.Name) + ")";
-        string definition = cte.Node.HasDeclaredColumnNames
-            ? Orm + "NameOperations.Fields(" + name + ", new string[] { " + string.Join(", ", aliases) + " })." + method + "(" + select + ")"
-            : Orm + "NameOperations." + method + "(" + name + ", " + select + ")";
+        string definition = Definition(proof.Cte.Node);
         return $$"""
                 internal readonly struct Args { }
                 private static {{Orm}}Query<int> Replay()
@@ -37,6 +22,33 @@ internal static class FixedCteEmitter
                     return {{Orm}}RelationalOperations.With({{Orm}}QueryOperations.From(output, table), body);
                 }
             """;
+    }
+
+    private static string Definition(CteDefinitionNode cte)
+    {
+        if (cte.Body is not SelectNode query) throw RewriteVerifier.Invalid("Expected the proved CTE query.");
+        var fields = query.Projection.Select(item => item.Expression is LiteralNode { Value: TypedLiteral.IntegerValue n }
+            ? Orm + "Sql.Literal(" + checked((int)n.Value).ToString(CultureInfo.InvariantCulture) + ")"
+            : throw RewriteVerifier.Invalid("Expected the proved CTE literal."));
+        string prefix = Orm + "Sql";
+        if (!query.Ctes.IsEmpty)
+        {
+            string header = query.Ctes[0].ExplicitRecursiveKeyword ? "WithRecursive" : "With";
+            prefix += "." + header + "(new " + Orm + "Cte[] { " + string.Join(", ", query.Ctes.Select(Definition)) + " })";
+        }
+        string choice = query.Distinct.Kind == SelectDistinctKind.Distinct ? "SelectDistinct" : "Select";
+        string body = prefix + "." + choice + "(" + string.Join(", ", fields) + ")";
+        string name = Orm + "Sql.Name(" + Quote(cte.Name) + ")";
+        string method = cte.Materialization switch
+        {
+            CteMaterialization.Materialized => "AsMaterialized",
+            CteMaterialization.NotMaterialized => "AsNotMaterialized",
+            _ => "As"
+        };
+        if (!cte.HasDeclaredColumnNames)
+            return Orm + "NameOperations." + method + "(" + name + ", " + body + ")";
+        var aliases = cte.Columns.Columns.Select(column => Quote(column.Alias));
+        return Orm + "NameOperations.Fields(" + name + ", new string[] { " + string.Join(", ", aliases) + " })." + method + "(" + body + ")";
     }
 
     private static string Quote(string text) => SymbolDisplay.FormatLiteral(text, quote: true);

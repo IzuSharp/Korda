@@ -914,6 +914,36 @@ internal static partial class Program
             throw new Exception("Staged CASE changed value/result pairing, NULL subquery results, capture count or C# source order.");
     }
 
+    private static int ReadNestedCte(OrmSession session)
+    {
+        var definition = Sql.Name("outer_cte").Fields("one", "two").As(
+            Sql.WithRecursive("prior", "seed").As(Sql.Select(Sql.Literal(9))).SelectDistinct(Sql.Literal(7), Sql.Literal(-41)));
+        var rows = definition.As("output");
+        return Sql.Select(rows.Column("two", SqlTypes.Int32)).From(rows).With(definition).Single(session);
+    }
+
+    private static int ReadRetainedAsterisk(OrmSession session)
+    {
+        long before = Table.Define(Sql.Name("before")).Id.Value;
+        var table = Table.Define(Sql.Name("items"));
+        var first = table.Column("first", SqlTypes.Int32);
+        var second = table.Column("second", SqlTypes.Int32);
+        var star = table.Asterisk(first, second);
+        int count = Sql.Select(Sql.Literal(star.Except("first").Fields.Length)).Single(session);
+        long after = Table.Define(Sql.Name("after")).Id.Value;
+        if (after - before != 2) throw new InvalidOperationException("The retained table initializer did not allocate its original relation ID.");
+        return count;
+    }
+
+    private static int ReadCoercedCte(OrmSession session)
+    {
+        var definition = Sql.Name("coerced").Fields("first", "second").As(
+            Sql.Select(Sql.Literal(98), Sql.Literal(16))
+                .Coerce(Sql.Literal(9).As("logicalFirst"), Sql.Literal(18).As("logicalSecond")));
+        var rows = definition.As("result");
+        return Sql.Select(rows.Column("second", SqlTypes.Int32)).From(rows).With(definition).Single(session);
+    }
+
     private static int ReadCte(OrmSession session)
     {
         var definition = Sql.Name("read_cte").Fields("one", "two").AsMaterialized(Sql.Select(Sql.Literal(11), Sql.Literal(39)));
@@ -1079,6 +1109,12 @@ internal static partial class Program
             CheckConversionOperands(connection, services, limit);
             CheckStagedCases(connection, services, limit);
             CheckInspectedTypes(connection, services, limit);
+            if (ReadRetainedAsterisk(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 1)
+                throw new InvalidOperationException("The declared asterisk lost its physical exclusion.");
+            if (ReadCoercedCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 16)
+                throw new Exception("Result coercion replaced the source column expression with its logical target.");
+            if (ReadNestedCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != -41)
+                throw new Exception("A nested WITH changed its result on a compiled hit or ordinary replay.");
             if (ReadCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 39)
                 throw new Exception("The second declared CTE column did not come from the original SELECT.");
             var quoted = Sql.Select(Sql.Literal((int)Sql.Name("abc").Append(Sql.UnquotedName("def")).Quoted()))

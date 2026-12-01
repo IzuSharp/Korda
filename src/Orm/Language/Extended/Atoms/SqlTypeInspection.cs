@@ -29,6 +29,23 @@ internal static class SqlTypeInspection
     internal static bool ScaleDefined(SqlTypeDescriptor type) => HasScale(type) && type.Facets.Scale.HasValue;
     internal static bool Nullable(SqlTypeDescriptor type) => type.Nullability != SqlNullability.NonNull;
 
+    internal static bool HasFixedLength(SqlTypeDescriptor type) => type.Id.Value is "char" or "nchar";
+    internal static bool IsNString(SqlTypeDescriptor type) => type.Id.Value is "nchar" or "nvarchar" or "longnvarchar" or "nclob";
+    internal static bool IsLob(SqlTypeDescriptor type) => type.Id.Value is "blob" or "clob" or "nclob";
+    internal static bool IsOther(SqlTypeDescriptor type) => type.ClrType == typeof(object);
+    internal static bool IsEnum(SqlTypeDescriptor type) => type.Id.Value.StartsWith("pg.enum|", StringComparison.Ordinal);
+    internal static bool IsSpatial(SqlTypeDescriptor type) => type.ClrType == typeof(SqlGeometry) || type.ClrType == typeof(SqlGeography);
+    internal static bool IsMultiset(SqlTypeDescriptor type) => type.Id.Value == "nested.collection";
+    internal static bool IsQualifiedRecord(SqlTypeDescriptor type) => type.Id.Value.StartsWith("pg.composite|", StringComparison.Ordinal);
+    internal static bool IsUdtRecord(SqlTypeDescriptor type) => IsQualifiedRecord(type);
+    internal static bool IsUdt(SqlTypeDescriptor type) => IsQualifiedRecord(type);
+    internal static bool IsRecord(SqlTypeDescriptor type) => IsQualifiedRecord(type) || type.Id.Value == "nested.row";
+    internal static bool IsRowId(SqlTypeDescriptor type) => type.Id.Value == "postgresql.tid";
+    internal static bool IsArray(SqlTypeDescriptor type) => type.Id.Value is "array";
+    internal static bool IsJson(SqlTypeDescriptor type) => type.Id.Value is "json" or "pg.jsonb";
+    internal static bool IsXml(SqlTypeDescriptor type) => type.Id.Value is "xml";
+    internal static bool IsAssociativeArray(SqlTypeDescriptor type) => false;
+
     internal static SqlTypeDescriptor SetLength(SqlTypeDescriptor type, int length)
     {
         if (!HasLength(type)) throw SqlSemanticBuilder.UnsupportedType("DataType.Length");
