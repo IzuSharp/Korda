@@ -38,6 +38,17 @@ internal static class ConditionalFunctionCases
         Add(Sql.Value(0).Decode(Sql.Value(1), Sql.Value(10), Sql.Value(2), Sql.Value(20), Sql.Value(30)));
         Add(Sql.DecodeReference(Sql.Value(3), Sql.Value(2), Sql.Value("yes", SqlTypes.Text), new IField[] {}));
         Add(Sql.Value(3).DecodeReference(Sql.Value(2), Sql.Value("yes", SqlTypes.Text), Sql.Value("no", SqlTypes.Text)));
+        Add(Sql.Value((int?)null).Coalesce(4));
+        Add(Sql.Value<string?>((string?)null).CoalesceReference("fallback"));
+        Add(Sql.Value(3).Coalesce(4, 5, 6));
+        Add(Sql.Coalesce(type: SqlTypes.NullableInt32, rest: new int?[] { 8 }, second: (int?)6, first: null));
+        Add(Sql.Value(7).Greatest(3, 9));
+        Add(Sql.Greatest(SqlTypes.Int64, 2L, 7L, 6L));
+        Add(Sql.Value(3).Least());
+        Add(Sql.Least(SqlTypes.NullableText, "r", "p", null));
+        Add(Sql.FirstNonNull<string?>(null, "other", null));
+        Add(Sql.IfNull(Sql.ChooseReference(Sql.Zero(), Sql.Value("unused", SqlTypes.Text)), "ok"));
+        Add(Sql.Field(Sql.Value(2).Eq(Sql.Greatest(Sql.Value(1), Sql.Value(2)))));
         Add(Sql.Greatest(Sql.Value(7)));
         Add(Sql.Greatest(Sql.Value(7), Sql.Value(11), Sql.Value(9)));
         Add(Sql.Least(Sql.Literal("z",SqlTypes.Text), new[]{Sql.Literal("a",SqlTypes.Text),Sql.Literal("m",SqlTypes.Text)}));
@@ -112,6 +123,8 @@ internal static class ConditionalFunctionCases
             object ChooseType(OrmSession s, SqlType<int?> type) => Sql.Select(Sql.Choose<int, int?>(Sql.Value(3), type, Sql.One())).First(s);
             object ChooseNonNull(OrmSession s) => Sql.Select(Sql.Choose<int, int>(Sql.One(), SqlTypes.Int32, Sql.One())).First(s);
             object DecodeTail(OrmSession s) => Sql.Select(Sql.Decode(Sql.One(), Sql.One(), Sql.One(), new IField[] { Sql.Value("bad", SqlTypes.Text) })).First(s);
+            object UnknownRawList(OrmSession s, int[] a) => Sql.Select(Sql.Greatest(SqlTypes.Int32, 3, a)).First(s);
+            object UnknownRawType(OrmSession s, SqlType<string> type) => Sql.Select(Sql.Least(type, "a", "b")).First(s);
             object UnknownType(OrmSession s, SqlType<int> type) => Sql.Select(Sql.Iif(Sql.True(), 1, 2, type)).First(s);
             """;
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
@@ -123,8 +136,8 @@ internal static class ConditionalFunctionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 9 || !sites.Skip(cases.Count).Select(site => site.Diagnostic?.Code)
-            .SequenceEqual(["ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004"]))
+        if (sites.Length != cases.Count + 11 || !sites.Skip(cases.Count).Select(site => site.Diagnostic?.Code)
+            .SequenceEqual(["ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC004"]))
             throw new InvalidOperationException("Unexpected conditional diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         var replacements = new List<SiteReplacement>();
         foreach (var (site, test) in sites.Zip(cases))

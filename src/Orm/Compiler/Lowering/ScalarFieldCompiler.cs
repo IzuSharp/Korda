@@ -129,6 +129,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     }
 
     internal static SqlType<string> TextType(ScalarExpressionPlan expression) =>
+        expression.ConditionalResult is { } conditional ? new(conditional) :
         expression.ConstantValue is ScalarFieldModel || ScalarModelSlot.Replacement(expression.Binding) is not null ? TextType(expression.Operands[0]) :
         expression.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) } or ScalarConditional { ResultMember: nameof(SqlTypes.NullableText) } or ScalarCaseStage { Result.Nullability: SqlNullability.Nullable } ||
         expression.Binding.ResultRuleId == "scalar.nullable-text" ||
@@ -144,6 +145,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
+        if (ConditionalFieldRecipe.Matches(expression.Binding)) return ConditionalFields<string>(expression).Node;
         if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<string>(expression, slot).Node;
         if (expression.Binding.OperationId == "atom.a06.escape.field")
         {
@@ -636,6 +638,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
+        if (ConditionalFieldRecipe.Matches(expression.Binding)) return ConditionalFields<int>(expression).Node;
         if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<int>(expression, slot).Node;
         if (TemporalFieldRecipes.Function(expression.Binding) is { } temporal) return TemporalNode(expression, temporal, int32);
         if (expression.ConstantValue is ScalarConversion or ScalarCastModel or ScalarConditional or ScalarCaseStage or ScalarFieldModel || expression.Binding.OperationId == "model.a00.field-operand.typed")

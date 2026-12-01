@@ -192,6 +192,7 @@ internal sealed partial class ScalarExpressionEmitter
         }
         else edits.Add(new(syntax.Expression.Span, owner + "." + function));
 
+        if (ConditionalFieldRecipe.Raw(node.Binding)) return EmitConditionalValues(node, syntax, function, type);
         if (node.ConstantValue is RecordPredicate predicate) return EmitRecord(node, predicate, type, function);
         if (node.ConstantValue is ConditionMap map) return EmitMap(node, map, type, function);
         var children = node.Operands.Select(child => Emit(child, root: false)).ToArray();

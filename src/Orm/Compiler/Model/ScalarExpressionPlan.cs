@@ -41,7 +41,9 @@ internal sealed record ScalarCaseStage(SqlTypeDescriptor? Value, SqlTypeDescript
 
 internal static class ConditionalFieldRecipe
 {
-    internal static bool Matches(MethodBinding binding) => binding.ResultRuleId is "scalar.field-list" or "scalar.required-fallback" or "scalar.decode-fields" or "scalar.decode-tail" or "scalar.choose-fields";
+    internal static bool Raw(MethodBinding binding) => binding.ResultRuleId is "scalar.conditional-values" or "scalar.required-value";
+
+    internal static bool Matches(MethodBinding binding) => Raw(binding) || binding.ResultRuleId is "scalar.field-list" or "scalar.required-fallback" or "scalar.decode-fields" or "scalar.decode-tail" or "scalar.choose-fields";
 
     internal static INamedTypeSymbol? ArrayElement(MethodBinding binding, ITypeSymbol type) =>
         binding.ResultRuleId is "scalar.field-list" or "scalar.choose-fields" && type is IArrayTypeSymbol { Rank: 1, ElementType: INamedTypeSymbol { Name: "Field", Arity: 1 } field }
@@ -83,6 +85,7 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
     internal SqlDatePart? DatePart { get; init; }
+    internal SqlTypeDescriptor? ConditionalResult { get; init; }
 
     internal ImmutableArray<MethodBinding> ConstantBindings { get; init; } = [];
     internal PostgresDeclarationRecipe? Declaration { get; init; }

@@ -24,18 +24,25 @@ internal sealed partial class ScalarFieldCompiler
             }
             if (expression.Binding.ResultRuleId == "scalar.decode-fields")
                 return DecodeFields<T>(expression);
+            if (expression.Binding.ResultRuleId == "scalar.required-value")
+            {
+                var raw = expression.RawOperands.Single();
+                var alternative = RawRowField<T>(raw.CaptureOrdinal, captures[raw.CaptureOrdinal].Descriptor);
+                return VisitField(operands[0], FieldCarrier(operands[0])!, new RequiredFallback<T>(alternative));
+            }
             if (expression.Binding.ResultRuleId == "scalar.required-fallback")
             {
                 var alternative = (Field<T>)Field(operands[1]);
                 return VisitField(operands[0], FieldCarrier(operands[0])!, new RequiredFallback<T>(alternative));
             }
-            var fields = operands.Select(item => (Field<T>)Field(item)).ToArray();
+            var fields = operands.Select(item => (Field<T>)Field(item)).Concat(expression.RawOperands.Select(raw =>
+                RawRowField<T>(raw.CaptureOrdinal, captures[raw.CaptureOrdinal].Descriptor))).ToArray();
             return expression.Binding.OperationId switch
             {
                 "atom.a07.coalesce" => Sql.Coalesce(fields),
                 "atom.a07.greatest" => Sql.Greatest(fields[0], fields[1..]),
                 "atom.a07.least" => Sql.Least(fields[0], fields[1..]),
-                "model.a07.sql.firstnonnull.fields" => Sql.FirstNonNull(fields[0], fields[1..]),
+                "model.a07.sql.firstnonnull.fields" or "model.a07.sql.firstnonnull.values" => Sql.FirstNonNull(fields[0], fields[1..]),
                 _ => throw new InvalidOperationException("Unknown conditional field-list operation.")
             };
         }

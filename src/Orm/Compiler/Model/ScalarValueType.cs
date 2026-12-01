@@ -50,6 +50,16 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         new(SpecialType.System_Decimal, "decimal?", nameof(SqlTypes.NullableDecimal), SqlTypes.NullableDecimal.Descriptor)
     ];
 
+    internal SqlTypeDescriptor InferredDescriptor => Carrier switch
+    {
+        SpecialType.System_String => SqlTypes.NullableText.Descriptor,
+        SpecialType.System_Array => SqlTypes.NullableBinary.Descriptor,
+        _ => Descriptor
+    };
+
+    internal string DescriptorMember(SqlTypeDescriptor descriptor) => descriptor == SqlTypes.NullableText.Descriptor ? nameof(SqlTypes.NullableText) :
+        descriptor == SqlTypes.NullableBinary.Descriptor ? nameof(SqlTypes.NullableBinary) : Member;
+
     internal static bool IsBinary(ITypeSymbol type) =>
         type is IArrayTypeSymbol { IsSZArray: true, ElementType.SpecialType: SpecialType.System_Byte };
 
