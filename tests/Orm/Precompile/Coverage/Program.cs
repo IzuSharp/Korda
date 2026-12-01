@@ -125,13 +125,14 @@ Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(duplicate.ToJsonSt
 var bad = Bindings();
 bad["Bindings"]![0]!["GenericArity"] = -1;
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(bad.ToJsonString())), "negative arity");
-var wrong = Bindings();
-wrong["Bindings"]!.AsArray().Single(row => (string?)row!["OperationId"] == "execution.first")!["ReturnType"] = "System.Void";
-var altered = MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrong.ToJsonString()));
 var first = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
     .First(call => call.Expression.ToString().EndsWith(".First", StringComparison.Ordinal));
-Check(!altered.Bindings.Any(b => altered.Matches((IMethodSymbol)model.GetSymbolInfo(first).Symbol!, b)),
-    "Return-type substitution satisfied the ABI");
+var firstSymbol = (IMethodSymbol)model.GetSymbolInfo(first).Symbol!;
+string? firstId = (firstSymbol.ReducedFrom ?? firstSymbol).OriginalDefinition.GetDocumentationCommentId();
+var wrong = Bindings();
+wrong["Bindings"]!.AsArray().Single(row => (string?)row!["DocumentationId"] == firstId)!["ReturnType"] = "System.Void";
+var altered = MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrong.ToJsonString()));
+Check(!altered.Bindings.Any(b => altered.Matches(firstSymbol, b)), "Return-type substitution satisfied the ABI");
 
 Tamper("catalog.json", data => Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(data).Replace("0.4.0", "0.4.1")));
 Tamper("catalog.json", data => Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(data).Replace("\"Kind\":", "\"Kind\": \"package\",\n  \"Kind\":")));
