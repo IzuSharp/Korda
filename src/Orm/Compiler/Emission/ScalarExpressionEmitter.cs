@@ -225,7 +225,7 @@ internal sealed class ScalarExpressionEmitter
                 }
                 replayOperands.Add(Orm + "Sql.Row(" + string.Join(", ", replayFields) + ")");
             }
-            else if (node.ConstantValue is ComparisonKind comparator && node.Binding.OperationId == "row.compare" &&
+            else if (node.ConstantValue is ComparisonKind comparator && node.Binding.OperationId is "row.compare" or "row.subquery-compare" or "row.quantified" &&
                 node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant)
             {
                 if (call.Arguments.Single(a => a.Parameter?.Ordinal == i).Value.ConstantValue.Value is not int value ||

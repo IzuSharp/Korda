@@ -6,7 +6,7 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal static class FixedRowComparison
 {
-    internal static bool IsOperation(string? id) => id is "row.constructor" or "row.compare" or "row.null-test" or "row.range" or "row.membership" or "row.components" or "row.record" or "model.n01.record.read-field";
+    internal static bool IsOperation(string? id) => id is "row.constructor" or "row.compare" or "row.null-test" or "row.range" or "row.membership" or "row.components" or "row.record" or "model.n01.record.read-field" or "row.subquery-compare" or "row.quantified" or "comparison.quantified";
 
     internal static bool IsComponent(string? id) => id is "row.components" or "model.n01.record.read-field";
 
@@ -29,6 +29,9 @@ internal static class FixedRowComparison
 
     internal static bool Supports(MethodBinding binding, IMethodSymbol method)
     {
+        if (binding.OperationId == "comparison.quantified")
+            return method.ContainingType.Name == nameof(Sql) && method.Name is nameof(Sql.Any) or nameof(Sql.All) &&
+                method.Parameters is [var argument] && RowSubqueryKind(argument.Type) == "Query";
         if (IsInstanceRangeEnd(method))
             return binding.OperationId == "row.range" && method.Parameters is [var upper] &&
                 upper.Type is INamedTypeSymbol endpoint && ScalarCarriers(endpoint) &&
@@ -51,6 +54,16 @@ internal static class FixedRowComparison
                 ScalarCarriers(value) && (FieldArguments(method) || RawArguments(method) || RecordOperand(method));
         if (method.Parameters[0].Type is not INamedTypeSymbol { Name: "RowExpression" } row ||
             row.Arity != method.Arity) return false;
+        if (RowSubqueryKind(method.Parameters[^1].Type) is { } subquery)
+        {
+            if (binding.OperationId == "row.membership")
+                return subquery == "Query" && method.Parameters.Length == 2 && method.Name is "In" or "NotIn";
+            if (binding.OperationId == "row.subquery-compare" && subquery == "Query" ||
+                binding.OperationId == "row.quantified" && subquery == "QuantifiedQuery")
+                return method.Name == "Compare" ? method.Parameters.Length == 3 :
+                    method.Parameters.Length == 2 && method.Name is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge" or "IsDistinctFrom" or "IsNotDistinctFrom";
+            return false;
+        }
         if (binding.OperationId == "row.record")
             return method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Name == "Record" && RecordOperand(method);
         if (binding.OperationId == "row.range" && method.ReturnType is INamedTypeSymbol { Name: "RowBetweenAnd" } &&
@@ -94,6 +107,11 @@ internal static class FixedRowComparison
         };
     }
 
+    internal static string? RowSubqueryKind(ITypeSymbol type) => type is INamedTypeSymbol
+        { Name: "Query" or "QuantifiedQuery", TypeArguments: [INamedTypeSymbol result] } query &&
+        IsRecord(result) && result.Arity >= 2 && result.TypeArguments.All(t => ScalarValueType.Find(t) is not null)
+        ? query.Name : null;
+
     private static bool RawArguments(IMethodSymbol method)
     {
         int start = method.Name == nameof(ExtendedRowOperations.Compare) ? 2 : 1;
@@ -131,6 +149,17 @@ internal sealed partial class ScalarFieldCompiler
         var empty = ParameterValues.Empty;
         try
         {
+            if (FixedRowComparison.RowSubqueryKind(expression.Invocation.TargetMethod.Parameters[^1].Type) is { } subquery)
+            {
+                var operand = operands[1];
+                var query = Subquery(subquery == "QuantifiedQuery" ? operand.Operands.Single() : operand);
+                if (expression.Binding.OperationId == "row.membership")
+                    return RowSemantics.In(left, empty, query, name == "NotIn");
+                var comparison = RowComparisonKind(expression);
+                if (subquery == "Query") return ExtendedRowOperations.RowQuery(left, empty, comparison, query);
+                var quantified = operand.Invocation.TargetMethod.Name == nameof(Sql.Any) ? Sql.Any(query) : Sql.All(query);
+                return ExtendedRowOperations.Quantified(comparison, left, left.Types, left.ConversionIds, empty, quantified);
+            }
             if (expression.Binding.OperationId == "row.membership")
                 return name == "NotIn" ? Sql.True() : Sql.False();
             if (expression.Binding.OperationId == "row.null-test")
@@ -143,7 +172,16 @@ internal sealed partial class ScalarFieldCompiler
                 return ExtendedRowOperations.RowRange(left, empty, right, empty, upper, empty,
                     range is "BetweenSymmetric" or "NotBetweenSymmetric", range is "NotBetween" or "NotBetweenSymmetric");
             }
-            var kind = expression.ConstantValue is ComparisonKind token ? token : name switch
+            return RowSemantics.Compare(left, empty, RowComparisonKind(expression), right, empty);
+        }
+        catch (KordaOrmException error) when (error.Code is "KORM-QUERY-002" or "KORM-TYPE-001" or "KORM-TYPE-003" or "KORM-TYPE-004")
+        {
+            throw new ScalarValidationException(expression.Invocation, error);
+        }
+    }
+
+    private static ComparisonKind RowComparisonKind(ScalarExpressionPlan expression) =>
+        expression.ConstantValue is ComparisonKind token ? token : expression.Invocation.TargetMethod.Name switch
             {
                 "Eq" => ComparisonKind.Eq, "Ne" => ComparisonKind.Ne,
                 "Lt" => ComparisonKind.Lt, "Le" => ComparisonKind.Le,
@@ -151,12 +189,16 @@ internal sealed partial class ScalarFieldCompiler
                 "IsDistinctFrom" => ComparisonKind.IsDistinctFrom, "IsNotDistinctFrom" => ComparisonKind.IsNotDistinctFrom,
                 _ => throw new InvalidOperationException("Unknown row comparison binding.")
             };
-            return RowSemantics.Compare(left, empty, kind, right, empty);
-        }
-        catch (KordaOrmException error) when (error.Code is "KORM-QUERY-002" or "KORM-TYPE-001" or "KORM-TYPE-003" or "KORM-TYPE-004")
-        {
-            throw new ScalarValidationException(expression.Invocation, error);
-        }
+
+    private Query<object> Subquery(ScalarExpressionPlan expression)
+    {
+        if (expression.Binding.OperationId == "select.where")
+            return Subquery(expression.Operands[0]).Where(Predicate(expression.Operands[1]));
+        if (expression.Binding.OperationId is not ("select.projection" or "select.distinct-projection") ||
+            expression.Binding.ResultRuleId != "projection.row")
+            throw new InvalidOperationException("A fixed row subquery requires a proved typed SELECT.");
+        var query = Sql.Select(QueryProjection.Create<object>([.. expression.Operands.Select(Field)], ordinalAliases: true));
+        return expression.Binding.OperationId == "select.distinct-projection" ? query.Distinct() : query;
     }
 
     private RowValueNode RightRow(ScalarExpressionPlan expression, RowValueNode left, int operand = 1)

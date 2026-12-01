@@ -50,6 +50,9 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         string? id = binding.OperationId;
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
+        if (id is "select.projection" or "select.distinct-projection" && binding.ResultRuleId == "projection.row" &&
+            FixedRowComparison.RowSubqueryKind(call.TargetMethod.ReturnType) == "Query")
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
         if (FixedRowComparison.IsOperation(id))
@@ -160,7 +163,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
-            if (binding.OperationId == "row.compare" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
+            if (binding.OperationId is "row.compare" or "row.quantified" or "row.subquery-compare" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
             {
                 if (argument.Value.ConstantValue is not { HasValue: true, Value: int value })
                     return Reject(argument.Value, "ORMPC004", "A row comparator requires a C# constant.");

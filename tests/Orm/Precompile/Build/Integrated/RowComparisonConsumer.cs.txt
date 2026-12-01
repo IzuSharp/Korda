@@ -41,6 +41,7 @@ internal static class RowComparisonConsumer
             CheckFixedRecord(session, original, hit);
             CheckRecordRange(session, original, hit);
             CheckRecordField(session, original, hit);
+            CheckRowSubqueries(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -322,6 +323,29 @@ internal static class RowComparisonConsumer
         unused = null;
         try { _ = Run(); throw new Exception("The unused record value bypassed its required descriptor."); }
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["values", "schema"])) { }
+    }
+
+    private static void CheckRowSubqueries(OrmSession session, bool original, bool hit)
+    {
+        foreach (bool equal in new[] { false, true })
+        {
+            var trace = new List<string>();
+            int Read(string name) { trace.Add(name); return name == "left second" && !equal ? 2 : 1; }
+            OrmSession Session() { trace.Add("session"); return session; }
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int row = original ? OriginalRows.SubqueryEqual(Read, Session) : CompiledRows.SubqueryEqual(Read, Session);
+            int quantified = original ? OriginalRows.QuantifiedMember(2, equal ? 2 : 1, session) :
+                CompiledRows.QuantifiedMember(2, equal ? 2 : 1, session);
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if (row != (equal ? 1 : 0) || quantified != row || slots != (!original && hit ? 0 : 8) ||
+                !trace.SequenceEqual(["right first", "right second", "left first", "left second", "session"]))
+                throw new Exception("A fixed row subquery lost its truth value or named capture order.");
+        }
+        foreach (var (value, other, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("b", "a", 0), (null, null, 0) })
+        {
+            int row = original ? OriginalRows.SubqueryMember(value, other, session) : CompiledRows.SubqueryMember(value, other, session);
+            if (row != expected) throw new Exception("Typed row membership changed SQL NULL or a value.");
+        }
     }
 
     private static void CheckMembershipAndDistinct(OrmSession session, bool original, bool hit)
