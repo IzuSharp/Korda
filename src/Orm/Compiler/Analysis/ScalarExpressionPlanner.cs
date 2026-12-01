@@ -154,6 +154,33 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         FinishGroup(call, comparison.Binding, operation, inputs, nextGroup++, null);
     }
 
+    internal int SchemaBarrier(IPropertyReferenceOperation property)
+    {
+        int step = Steps.Count;
+        Steps.Add(new(step, EvaluationStepKind.SchemaBarrier, property.Syntax.Span, [], property.Type));
+        return step;
+    }
+
+    internal void CaptureAssignment(SchemaAssignment assignment, IPropertyReferenceOperation table)
+    {
+        var operation = RuntimeValuePlanner.Describe(assignment.Call, assignment.Binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        foreach (var argument in assignment.Call.Arguments)
+        {
+            int ordinal = argument.Parameter!.Ordinal;
+            if (ordinal == 0)
+            {
+                int step = SchemaBarrier(table);
+                inputs.Add(new(inputs.Count, step, EvaluationInputKind.Barrier, table.Type!, table, table.Syntax.Span,
+                    operation.Conversions[inputs.Count], ordinal, null, null, null));
+            }
+            else
+                inputs.Add(Input(argument, operation, inputs.Count, ordinal == 1 ? EvaluationInputKind.Barrier : EvaluationInputKind.RawValue,
+                    [], null, ordinal == 1 ? EvaluationStepKind.SchemaBarrier : EvaluationStepKind.Value));
+        }
+        FinishGroup(assignment.Call, assignment.Binding, operation, inputs, nextGroup++, null);
+    }
+
     private EvaluationGroupInput Input(IArgumentOperation argument, BoundOperation operation, int index,
         EvaluationInputKind kind, ImmutableArray<int> dependencies, int? nestedGroup, EvaluationStepKind valueKind = EvaluationStepKind.Value)
     {
