@@ -59,6 +59,13 @@ def main():
         app.mkdir()
         private = directory / "tools"
         shutil.copytree(SRC / "Compiler/bin/Release/net11.0", private)
+        compiler = private / "Korda.Orm.Compiler.dll"
+        request, response = str(directory / "request.json"), str(directory / "response.json")
+        for args in ([], ["--request", request], ["--result", response, "--request", request],
+                     ["--request", "relative.json", "--result", response], ["--request", request, "--result", "relative.json"],
+                     ["--request", request, "--result", response, "--extra"]):
+            assert "ORMPC019" in run("dotnet", compiler, *args, expected=64)
+            assert not Path(response).exists()
         (private / "catalog").mkdir(exist_ok=True)
         source_hash = hashlib.sha256((SRC / "Language/Catalog/catalog.json").read_bytes()).hexdigest()
         (private / "catalog/catalog.json").write_text(json.dumps({"SourceCatalogHash": source_hash}))
