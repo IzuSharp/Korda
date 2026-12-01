@@ -23,6 +23,7 @@ internal static partial class NameInspectionLiteral
             {
                 case nameof(WithClause.InsertInto) when args.Length == 1: result = prefix.InsertInto(target); break;
                 case nameof(WithClause.InsertInto): result = prefix.InsertInto(target, Fields(1)); break;
+                case nameof(WithClause.MergeInto) when args.Length == 1: result = prefix.MergeInto(target); break;
                 case nameof(WithClause.MergeInto) when args.Length > 1: result = prefix.MergeInto(target, Fields(1)); break;
                 case nameof(WithClause.Update): result = prefix.Update(target); break;
                 case nameof(WithClause.DeleteFrom): result = prefix.DeleteFrom(target); break;

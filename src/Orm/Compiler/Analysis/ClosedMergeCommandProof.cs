@@ -7,13 +7,13 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
-    internal static KeyedCommand? ReadKeyedCommand(IInvocationOperation call, KnownMethodMatcher matcher, out string diagnostic)
+    internal static ClosedMergeCommand? ReadClosedMergeCommand(IInvocationOperation call, KnownMethodMatcher matcher, out string diagnostic)
     {
         diagnostic = "ORMPC004";
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
         try
         {
-            if (Declaration(call, matcher, bindings) is not KeyedMerge command ||
+            if (Declaration(call, matcher, bindings) is not Mutation command || command is not (KeyedMerge or MergeBuilder) ||
                 !ReferenceEquals(command.Captured, ParameterValues.Empty)) return null;
 
             var reads = ImmutableArray.CreateBuilder<ILocalReferenceOperation>();

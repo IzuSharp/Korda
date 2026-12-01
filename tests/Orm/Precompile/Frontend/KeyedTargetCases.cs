@@ -30,9 +30,10 @@ internal static class KeyedTargetCases
         foreach (var collection in new [] { "new IField[]{id,tag}", "(System.Collections.Generic.IEnumerable<IField>)new IField[]{id,tag}" })
             foreach (var stage in new [] { $"Sql.MergeInto(table,{collection})", $"Sql.MergeInto(table).Columns({collection})" })
                 samples.Add((mixed, stage + ".Key(id).Select(Sql.Select(Sql.Literal(7),Sql.Literal(\"label\",SqlTypes.Text)))"));
+        AddStandardMerge(samples);
         var code = string.Join("\n", samples.Select((s,i) =>
             $"static int Q{i}(OrmSession session) {{ {s.Setup} return {s.Command}.Execute(session); }}\n" +
-            $"public static KeyedMerge Original{i}() {{ {s.Setup} return {s.Command}; }}"));
+            $"public static Mutation Original{i}() {{ {s.Setup} return {s.Command}; }}"));
         var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class KeyedTargets {" + code + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("KeyedTargets.cs"));
         var compilation = basis.WithAssemblyName("KeyedTargetOracle").AddSyntaxTrees(tree);
@@ -49,7 +50,7 @@ internal static class KeyedTargetCases
         var postgres = profiles.Single(p => p.Profile.Family == DatabaseFamily.PostgreSql);
         for (int i = 0; i < samples.Count; i++)
         {
-            var command = (KeyedMerge)original.GetMethod("Original" + i)!.Invoke(null,null)!;
+            var command = (Mutation)original.GetMethod("Original" + i)!.Invoke(null,null)!;
             var plan = analysis[i].Plan ?? throw new InvalidOperationException(samples[i].Command + ": " + analysis[i].Diagnostic?.Message);
             var actual = plan.Variants.Single().Templates.Single();
             if (actual.Key != postgres.Name || actual.Value.TemplateId != SqlRenderer.Render(command,postgres.Profile).Id ||
@@ -59,5 +60,54 @@ internal static class KeyedTargetCases
             replacements.Add(replacement);
         }
         _ = RewriteVerifier.Apply(compilation,replacements);
+    }
+
+    private static void AddStandardMerge(List<(string Setup, string Command)> samples)
+    {
+        const string setup = """
+            var table = Table.Define(Sql.Name("pairs"));
+            var source = Table.Define(Sql.Name("incoming"));
+            var id = table.Column("id",SqlTypes.Int32); var other=source.Column("id",SqlTypes.Int32);
+            var prefix = Sql.With("names","n").As(Sql.Select(Sql.Literal(1)));
+            """;
+        const string match = "Sql.MergeInto(table).Using(source).On(id.Eq(other))";
+        const string empty = ".WhenMatched().ThenDoNothing()";
+        for (int degree = 1; degree <= 22; degree++)
+        {
+            var ordinals = Enumerable.Range(1,degree).ToArray();
+            string declarations = setup + string.Join(" ",ordinals.Select(i => $"var c{i}=table.Column(\"c{i}\",SqlTypes.Int32);"));
+            string columns = string.Join(",",ordinals.Select(i => "c"+i));
+            string values = string.Join(",",ordinals.Select(i => $"Sql.Literal({i})"));
+            samples.Add((declarations, match + $".WhenNotMatchedThenInsert({columns}).Values({values})"));
+            samples.Add((declarations, match + $".WhenNotMatchedByTarget().ThenInsert({columns}).Values({values})"));
+        }
+        foreach (string cols in new [] { "new IField[]{id}", "(System.Collections.Generic.IEnumerable<IField>)new IField[]{id}" })
+        {
+            samples.Add((setup, match + $".WhenNotMatchedThenInsert({cols}).Values(new IField[]{{Sql.Literal(2)}})"));
+            samples.Add((setup, match + $".WhenNotMatchedByTarget().ThenInsert({cols}).Values(new IField[]{{Sql.Literal(2)}})"));
+        }
+        samples.Add((setup,"prefix.MergeInto(table).Using(source).On(Sql.True()).WhenMatchedThenDelete()"));
+        samples.Add((setup,"Sql.MergeInto(table).Using(source).On(new[]{Sql.True(),Sql.False()})"+empty));
+        samples.Add((setup,match + ".WhenNotMatchedByTarget().ThenInsertDefaultValues()"));
+        samples.Add((setup,match + ".WhenNotMatchedByTarget().ThenDoNothing()"));
+        samples.Add((setup,match + ".WhenNotMatchedBySource().ThenDelete()"));
+        samples.Add((setup,match+".WhenMatchedThenUpdate().Set(Sql.Set(id,other))"));
+        samples.Add((setup,match+".WhenMatched().ThenUpdate(new[]{Sql.Set(id, other)})"));
+        samples.Add((setup,match+".WhenNotMatchedByTarget().ThenInsert().Set(id,other)"));
+        samples.Add((setup,match+".WhenNotMatchedThenInsert().Set(new[]{Sql.Set(id,other)})"));
+        const string withTag = setup + "var tag=table.Column(\"tag\",SqlTypes.Text);";
+        samples.Add((withTag,match+".WhenMatched().ThenUpdate().Set(id,other).Set(tag,Sql.Literal(\"changed\",SqlTypes.Text))"));
+        samples.Add((withTag,match+".WhenMatchedThenUpdate().Set(id,other).Set(new[]{Sql.Set(tag,Sql.Literal(\"changed\",SqlTypes.Text))})"));
+        foreach (string condition in new [] { "Sql.True()", "Sql.Literal(true)", "Sql.Literal((bool?)null)" })
+        {
+            samples.Add((setup, "Sql.MergeInto(table).Using(source).On(" + condition + ")" + empty));
+            foreach(string predicate in new[]{"And","Or","AndNot","OrNot"})
+                samples.Add((setup, match+"."+predicate+"("+condition+")"+empty));
+            samples.Add((setup,match+".WhenMatched("+condition+").ThenDoNothing()"));
+            samples.Add((setup,match+".WhenNotMatchedByTarget("+condition+").ThenDoNothing()"));
+            samples.Add((setup,match+".WhenNotMatchedBySource("+condition+").ThenDelete()"));
+            samples.Add((setup,match+".WhenMatched().ThenDelete().Where("+condition+")"));
+            samples.Add((setup,match+".WhenMatchedThenUpdate().Set(id,other).DeleteWhere("+condition+")"));
+        }
     }
 }

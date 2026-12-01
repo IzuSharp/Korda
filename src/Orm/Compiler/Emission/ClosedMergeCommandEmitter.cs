@@ -5,9 +5,9 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace Korda.Orm.Compiler.Emission;
 
-internal static class KeyedCommandEmitter
+internal static class ClosedMergeCommandEmitter
 {
-    internal static (IReadOnlyList<TextChange>, string, string) Build(KeyedCommand command, string qualified, string siteId)
+    internal static (IReadOnlyList<TextChange>, string, string) Build(ClosedMergeCommand command, string qualified, string siteId)
     {
         const string mutation = "global::Korda.Orm.Mutation";
         var locals = new Dictionary<ILocalSymbol, int>(SymbolEqualityComparer.Default);

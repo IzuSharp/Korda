@@ -22,8 +22,17 @@ internal static partial class NameInspectionLiteral
         if (binding.OperationId != "atom.a02.literal") throw new UnprovenOperand();
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
         if (args[0].ConstantValue is not { HasValue: true } constant) throw new UnprovenOperand();
+        var carrier = call.TargetMethod.ReturnType is INamedTypeSymbol { TypeArguments: [var fieldType] } ? fieldType : null;
+        var nullable = carrier is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var underlying] }
+            ? underlying.SpecialType : SpecialType.None;
         IField field = (constant.Value, args.Length) switch
         {
+            (int i, 1) when nullable == SpecialType.System_Int32 => Sql.Literal((int?)i),
+            (long n, 1) when nullable == SpecialType.System_Int64 => Sql.Literal((long?)n),
+            (bool b, 1) when nullable == SpecialType.System_Boolean => Sql.Literal((bool?)b),
+            (null, 1) when nullable == SpecialType.System_Int32 => Sql.Literal((int?)null),
+            (null, 1) when nullable == SpecialType.System_Int64 => Sql.Literal((long?)null),
+            (null, 1) when nullable == SpecialType.System_Boolean => Sql.Literal((bool?)null),
             (int i, 1) => Sql.Literal(i),
             (long n, 1) => Sql.Literal(n),
             (bool b, 1) => Sql.Literal(b),

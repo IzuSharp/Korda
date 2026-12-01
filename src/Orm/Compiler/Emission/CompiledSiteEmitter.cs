@@ -49,7 +49,7 @@ internal static class CompiledSiteEmitter
             plan.Ddl is not null ? StaticDdlCompiler.IsTerminal(call, boundary.Operation.BindingId) : SchemaCommandCompiler.IsTerminal(call, boundary.Operation.BindingId)))
             return false;
         var queryOperand = call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value;
-        if ((command is not null || plan.KeyedCommand is not null) && queryOperand is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast)
+        if ((command is not null || plan.ClosedMergeCommand is not null) && queryOperand is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast)
             queryOperand = upcast.Operand;
         var local = plan.Site.QueryLocal;
         if (local is not null && (queryOperand is not ILocalReferenceOperation read || read.Syntax != local.Use ||
@@ -66,7 +66,7 @@ internal static class CompiledSiteEmitter
         {
             if (cte.With.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(cte.Recipes)) return false;
         }
-        else if (plan.KeyedCommand is { } keyed)
+        else if (plan.ClosedMergeCommand is { } keyed)
         {
             if (keyed.Call.Syntax != query || !plan.Captures.IsEmpty || plan.ResultShape is not null ||
                 !replay.ReplayRecipeIds.SequenceEqual(keyed.Recipes)) return false;
@@ -154,8 +154,8 @@ internal static class CompiledSiteEmitter
             helpers = FixedCteEmitter.Helpers(fixedCte);
             replayQuery = "Replay()";
         }
-        else if (plan.KeyedCommand is { } keyedCommand)
-            (edits, helpers, replayQuery) = KeyedCommandEmitter.Build(keyedCommand, qualified, plan.Site.SiteId);
+        else if (plan.ClosedMergeCommand is { } keyedCommand)
+            (edits, helpers, replayQuery) = ClosedMergeCommandEmitter.Build(keyedCommand, qualified, plan.Site.SiteId);
         else if (command is not null)
             (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(command, plan, replay, qualified);
         else if (plan.DeclaredCommand is { } sql)
@@ -216,7 +216,7 @@ internal static class CompiledSiteEmitter
                 if (plan.IsNonQuery)
                 {
                     fields.AppendLine($"    private static readonly {Orm}RenderedMutationTemplate Template{index} = {StaticTemplateEmitter.Command(template, profile)};");
-                    string commandFactory = plan.KeyedCommand?.Mutation.Node is KeyedMergeNode { Source: QuerySource }
+                    string commandFactory = plan.ClosedMergeCommand?.Mutation.Node is KeyedMergeNode { Source: QuerySource }
                         ? Exec + "CompiledCommand<Args>.ForKeyedQuery" : "new";
                     fields.AppendLine($"    private static readonly {Exec}CompiledCommand<Args> Plan{index} = {commandFactory}(Template{index}, Validate{index}, static s => new Factory{index}(s));");
                 }

@@ -49,6 +49,7 @@ internal static partial class NameInspectionLiteral
                 ImmutableArray<SqlFieldOperand> operands => ItemOrLength(operands),
                 ImmutableArray<ISqlSequenceDeclaration> sequences => ItemOrLength(sequences),
                 ImmutableArray<SqlConstraint> constraints => ItemOrLength(constraints),
+                ImmutableArray<SqlKeyColumn> keyColumns => ItemOrLength(keyColumns),
                 ImmutableArray<SqlTypeDescriptor> types => ItemOrLength(types),
                 _ => null
             };
@@ -76,6 +77,10 @@ internal static partial class NameInspectionLiteral
             bindings.Add(binding);
             return name.Parts();
         }
+        if (binding.ResultRuleId == "ddl.constraint-model")
+            return ConstraintModel(operand, binding, matcher, bindings);
+        if (binding.ResultRuleId == "merge.declaration" && call is not null)
+            return StandardMerge(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.cte-mutation" && call is not null)
             return CteMutation(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "ddl.foreign-key" && call is not null)

@@ -121,7 +121,7 @@ internal static partial class NameInspectionLiteral
         else if (method.Name == nameof(SchemaMetadata.GetTable) && method.ContainingType.Name == nameof(SchemaMetadata))
             result = ClosedField(args[0], matcher, bindings) is Field<int> field ? field.GetTable() : throw new UnprovenOperand();
         else if (method.Name == nameof(DdlModel.WithEnforced)) result = Known<SqlConstraint>(args[0]).WithEnforced(args[1].ConstantValue is { HasValue: true, Value: bool enforced } ? enforced : throw new UnprovenOperand());
-        else if (method.Name == nameof(DdlModel.WithName)) result = Known<SqlConstraint>(args[0]).WithName(Name(args[1], matcher, bindings) ?? throw new UnprovenOperand());
+        else if (method.Name == nameof(DdlModel.WithName)) result = Known<SqlConstraint>(args[0]).WithName(IsNull(args[1]) ? null : Name(args[1], matcher, bindings) ?? throw new UnprovenOperand());
         else if (receiver is null) throw new UnprovenOperand();
         else
         {
