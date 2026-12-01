@@ -11,6 +11,7 @@ internal static class MySqlResultConversions
         FunctionId.Ascii or FunctionId.Sign or FunctionId.CharLength or FunctionId.BitLength or FunctionId.OctetLength or
         FunctionId.Position or FunctionId.BinaryLength or FunctionId.BinaryBitLength or FunctionId.BinaryOctetLength or
         FunctionId.BinaryPosition or FunctionId.VendorUncompressedLength or FunctionId.WidthBucket or FunctionId.BitSet or
+        FunctionId.Hour or FunctionId.Minute or FunctionId.Second or FunctionId.Year or FunctionId.Month or FunctionId.Day or
         FunctionId.BitXNor or FunctionId.BitXor or FunctionId.Shl or FunctionId.Shr;
 
     internal static ResultShape Apply(SqlNode root, ImmutableArray<ProjectionItem> items, ResultShape shape, DatabaseFamily family)

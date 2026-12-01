@@ -144,6 +144,23 @@ internal static class ScalarTests
             throw new Exception("SUBSTRING of a typed NULL text literal returned a value.");
     }
 
+    internal static async Task TemporalScalars(OrmSession session)
+    {
+        foreach (DateOnly? date in new DateOnly?[] { new(2024, 2, 28), null })
+        {
+            TimeOnly? time = date.HasValue ? new(23, 58, 57) : null;
+            if (await Sql.Select(Sql.DateAddNullable(date, 1)).SingleAsync(session) != date?.AddDays(1) ||
+                await Sql.Select(Sql.LocalDateSubNullable(date, 1)).SingleAsync(session) != date?.AddDays(-1) ||
+                await Sql.Select(Sql.HourNullable(time)).SingleAsync(session) != time?.Hour ||
+                await Sql.Select(Sql.MinuteNullable(time)).SingleAsync(session) != time?.Minute ||
+                await Sql.Select(Sql.SecondNullable(time)).SingleAsync(session) != time?.Second ||
+                await Sql.Select(Sql.YearNullable(date)).SingleAsync(session) != date?.Year ||
+                await Sql.Select(Sql.MonthNullable(date)).SingleAsync(session) != date?.Month ||
+                await Sql.Select(Sql.DayNullable(date)).SingleAsync(session) != date?.Day)
+                throw new Exception("Date arithmetic or a date/time part lost its value or SQL NULL.");
+        }
+    }
+
     internal static async Task ScalarMeasures(OrmSession session, SqlProfile profile)
     {
         foreach (bool missing in new[] { false, true })

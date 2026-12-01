@@ -31,6 +31,16 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         new(SpecialType.System_Single, "float?", nameof(SqlTypes.NullableFloat32), SqlTypes.NullableFloat32.Descriptor),
         new(SpecialType.System_Double, "double", nameof(SqlTypes.Float64), SqlTypes.Float64.Descriptor),
         new(SpecialType.System_Double, "double?", nameof(SqlTypes.NullableFloat64), SqlTypes.NullableFloat64.Descriptor),
+        new(SpecialType.None, "global::System.DateOnly", nameof(SqlTypes.Date), SqlTypes.Date.Descriptor),
+        new(SpecialType.None, "global::System.DateOnly?", nameof(SqlTypes.NullableDate), SqlTypes.NullableDate.Descriptor),
+        new(SpecialType.None, "global::System.TimeOnly", nameof(SqlTypes.Time), SqlTypes.Time.Descriptor),
+        new(SpecialType.None, "global::System.TimeOnly?", nameof(SqlTypes.NullableTime), SqlTypes.NullableTime.Descriptor),
+        new(SpecialType.System_DateTime, "global::System.DateTime", nameof(SqlTypes.Timestamp), SqlTypes.Timestamp.Descriptor),
+        new(SpecialType.System_DateTime, "global::System.DateTime?", nameof(SqlTypes.NullableTimestamp), SqlTypes.NullableTimestamp.Descriptor),
+        new(SpecialType.None, "global::System.DateTimeOffset", nameof(SqlTypes.TimestampTz), SqlTypes.TimestampTz.Descriptor),
+        new(SpecialType.None, "global::System.DateTimeOffset?", nameof(SqlTypes.NullableTimestampTz), SqlTypes.NullableTimestampTz.Descriptor),
+        new(SpecialType.None, "global::System.Guid", nameof(SqlTypes.Uuid), SqlTypes.Uuid.Descriptor),
+        new(SpecialType.None, "global::System.Guid?", nameof(SqlTypes.NullableUuid), SqlTypes.NullableUuid.Descriptor),
         new(SpecialType.System_Decimal, "decimal", nameof(SqlTypes.Decimal), SqlTypes.Decimal.Descriptor),
         new(SpecialType.System_Decimal, "decimal?", nameof(SqlTypes.NullableDecimal), SqlTypes.NullableDecimal.Descriptor)
     ];
@@ -50,8 +60,21 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         var nullable = type as INamedTypeSymbol;
         bool lifted = nullable?.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T;
         var carrier = lifted ? nullable!.TypeArguments[0] : type;
-        if (carrier.SpecialType == SpecialType.None && !ScalarLiteralConstant.PlatformType(carrier, "System.Numerics.BigInteger"))
-            return null;
+        if (carrier.SpecialType == SpecialType.None)
+        {
+            string? platform = carrier.Name switch
+            {
+                "BigInteger" => "System.Numerics.BigInteger",
+                "DateOnly" => "System.DateOnly",
+                "TimeOnly" => "System.TimeOnly",
+                "DateTimeOffset" => "System.DateTimeOffset",
+                "Guid" => "System.Guid",
+                _ => null
+            };
+            if (platform is null || !ScalarLiteralConstant.PlatformType(carrier, platform)) return null;
+            string keyword = "global::" + platform + (lifted ? "?" : "");
+            return Array.Find(Types, entry => entry.Keyword == keyword);
+        }
         return Array.Find(Types, entry => entry.Carrier == carrier.SpecialType &&
             (entry.Descriptor.Nullability == SqlNullability.Nullable) == lifted);
     }
