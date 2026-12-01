@@ -19,8 +19,11 @@ internal static class RowComparisonCases
         for (int degree = 1; degree <= 22; degree++)
         {
             var code = new StringBuilder("using Korda.Orm; using Korda.Orm.Execution; public static class Cases {\n");
-            string Row(string side) => "Sql.Row(" + string.Join(", ", Enumerable.Range(1, degree).Reverse().Select(i =>
-                $"f{i}: Sql.Value({side}[{i - 1}])")) + ")";
+            string[] carriers = ["sbyte", "byte", "short", "ushort", "uint"];
+            string Value(string side, int i, bool mixed) => mixed && degree == carriers.Length
+                ? $"({carriers[i - 1]}){side}[{i - 1}]" : $"{side}[{i - 1}]";
+            string Row(string side, bool mixed = true) => "Sql.Row(" + string.Join(", ", Enumerable.Range(1, degree).Reverse().Select(i =>
+                $"f{i}: Sql.Value({Value(side, i, mixed)})")) + ")";
             string[] operations = [.. comparisons, .. Enumerable.Range(1, degree).Select(i => $"Field{i}")];
             foreach (var op in operations)
             {
@@ -32,7 +35,7 @@ internal static class RowComparisonCases
                     _ => $"{Row("a")}.{op}({Row("b")})"
                 };
                 string query = op.StartsWith("Field", StringComparison.Ordinal)
-                    ? $"Sql.Select({Row("a")}.{op}())" : $"Sql.Select(Sql.One()).Where({condition})";
+                    ? $"Sql.Select({Row("a", mixed: false)}.{op}())" : $"Sql.Select(Sql.One()).Where({condition})";
                 code.AppendLine($"public static Query<int> Make{op}(int[] a, int[] b) => {query};");
                 code.AppendLine($"public static int {op}(int[] a, int[] b, OrmSession s) => {query}.FirstOrDefault(s);");
             }
@@ -55,13 +58,19 @@ internal static class RowComparisonCases
                 if (sites.Length != operations.Length) throw new InvalidOperationException($"Missing comparison for degree {degree}.");
                 foreach (var (site, op) in sites.Zip(operations))
                 {
+                    var make = ordinary.GetMethod("Make" + op)!.CreateDelegate<Func<int[], int[], Query<int>>>();
+                    var values = Enumerable.Range(1, degree).ToArray();
+                    Query<int> query;
+                    try { query = make(values, values); }
+                    catch (KordaOrmException error) when (error.Code == "KORM-TYPE-004")
+                    {
+                        if (site.Plan is not null || site.Diagnostic is not { Code: "ORMPC008" } diagnostic || diagnostic.Message != error.Message)
+                            throw new InvalidOperationException($"Row {degree} {op} hid ordinary type validation.");
+                        continue;
+                    }
                     var plan = site.Plan ?? throw new InvalidOperationException(site.Diagnostic?.Message);
                     int rowCount = op.StartsWith("Field", StringComparison.Ordinal) || op is "IsNull" or "IsNotNull" or "In" or "NotIn" ? 1 : op.Contains("Between", StringComparison.Ordinal) ? 3 : 2;
                     if (plan.Captures.Length != degree * rowCount) throw new InvalidOperationException("Distinct row captures were lost.");
-                    var make = ordinary.GetMethod("Make" + op)!.CreateDelegate<Func<int[], int[], Query<int>>>();
-                    var values = Enumerable.Range(1, degree).ToArray();
-                    long firstSlot = Sql.Param("first", SqlTypes.Int32).Id.Value + 1;
-                    var query = make(values, values);
                     foreach (var profile in profiles)
                     {
                         var expected = SqlRenderer.Render(query, profile.Profile);
