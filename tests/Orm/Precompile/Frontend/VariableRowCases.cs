@@ -46,6 +46,8 @@ internal static class VariableRowCases
             string items = string.Join(", ", Enumerable.Range(0, degree).Select(i => $"Sql.Value(values[{i}])"));
             string typed = $"Sql.Row({items})";
             string variable = $"Sql.Row(new IField[] {{ {items} }})";
+            cases.Add($"Sql.Value({typed}.Size()).Eq({degree})");
+            cases.Add($"Sql.Value({variable}.Size()).Eq({degree})");
             cases.Add($"Sql.Row({typed}.Fields()).Eq({variable})");
             cases.Add($"Sql.Row({variable}.Fields()).Eq({variable})");
         }

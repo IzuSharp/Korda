@@ -62,6 +62,13 @@ internal static class CompiledRows
                 Sql.Row(Sql.Value(3), Sql.Value<string>(read("first"))), Sql.Row(Sql.Value(3), Sql.Value<string>(read("second"))) },
             left: Sql.Row(Sql.Value(3), Sql.Value<string>(read("left"))))).FirstOrDefault(session());
 
+    internal static int FixedDegree(Func<string> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.Value(Sql.Row(Sql.Value(3), Sql.Value(read(), SqlTypes.Text)).Size())).Single(session());
+
+    internal static int VariableDegree(Func<string> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.Value(Sql.Row(new IField[] { Sql.Value(read(), SqlTypes.Text), Sql.Value(3) }).Size(), SqlTypes.Int32))
+            .Single(session());
+
     internal static int VariableFields(Func<string, int> read, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(
             Sql.Row(Sql.Row(Sql.Value(read("left")), Sql.Value("wire", SqlTypes.Text)).Fields())

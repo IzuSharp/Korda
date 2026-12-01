@@ -51,7 +51,12 @@ internal static class FixedRowComparison
         return value;
     }
 
-    internal static bool FieldAccessor(IMethodSymbol method) => method.Name == "Fields" &&
+    internal static bool FieldAccessor(IMethodSymbol method) => method.Name == "Fields" && RowAccessor(method);
+
+    internal static bool DegreeAccessor(IMethodSymbol method) => method.Name == "Size" &&
+        method.ReturnType.SpecialType == SpecialType.System_Int32 && RowAccessor(method);
+
+    private static bool RowAccessor(IMethodSymbol method) =>
         method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters is [var p] &&
         p.Type is INamedTypeSymbol row && (ScalarCarriers(row) || IsVariableRow(row));
 
@@ -65,7 +70,7 @@ internal static class FixedRowComparison
             return subquery == "Query" ? binding.OperationId is "row.membership" or "row.subquery-compare" : binding.OperationId == "row.quantified";
         return binding.OperationId switch
         {
-            "row.components" => FieldAccessor(method),
+            "row.components" => FieldAccessor(method) || DegreeAccessor(method),
             "row.null-test" => method.Parameters.Length == 1 && method.Name is "IsNull" or "IsNotNull",
             "row.membership" => method.Name is "In" or "NotIn" && (method.Parameters.Length == 1 ||
                 method.Parameters is [_, var sequence] && SqlRowSequence(sequence.Type) is not null),
@@ -107,7 +112,7 @@ internal static class FixedRowComparison
         if (binding.OperationId == "comparison.quantified")
             return method.ContainingType.Name == nameof(Sql) && method.Name is nameof(Sql.Any) or nameof(Sql.All) &&
                 method.Parameters is [var argument] && RowSubqueryKind(argument.Type) == "Query";
-        if (binding.OperationId == "row.components" && FieldAccessor(method)) return true;
+        if (binding.OperationId == "row.components" && (FieldAccessor(method) || DegreeAccessor(method))) return true;
         if (IsInstanceRangeEnd(method))
             return binding.OperationId == "row.range" && method.Parameters is [var upper] &&
                 upper.Type is INamedTypeSymbol endpoint && (ScalarCarriers(endpoint) || IsVariableRow(endpoint)) &&

@@ -44,6 +44,7 @@ internal static class RowComparisonConsumer
             CheckRowSubqueries(session, original, hit);
             CheckFiniteRowLists(session, original, hit);
             CheckVariableRows(session, original, hit);
+            CheckRowDegree(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -325,6 +326,31 @@ internal static class RowComparisonConsumer
         unused = null;
         try { _ = Run(); throw new Exception("The unused record value bypassed its required descriptor."); }
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["values", "schema"])) { }
+    }
+
+    private static void CheckRowDegree(OrmSession session, bool original, bool hit)
+    {
+        foreach (bool variable in new[] { false, true })
+        {
+            var trace = new List<string>();
+            string? value = "unused";
+            string Read() { trace.Add("field"); return value!; }
+            OrmSession Session() { trace.Add("session"); return session; }
+            int Degree() => (original, variable) switch {
+                (true, true) => OriginalRows.VariableDegree(Read, Session),
+                (true, false) => OriginalRows.FixedDegree(Read, Session),
+                (false, true) => CompiledRows.VariableDegree(Read, Session),
+                _ => CompiledRows.FixedDegree(Read, Session) };
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int actual = Degree();
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if (actual != 2 || !trace.SequenceEqual(["field", "session"]) || slots != (!original && hit ? 0 : 3))
+                throw new Exception("A row degree changed its C# receiver evaluation or its captured size.");
+            trace.Clear();
+            value = null;
+            try { _ = Degree(); throw new Exception("An unselected field escaped its required check."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["field"])) { }
+        }
     }
 
     private static void CheckVariableRows(OrmSession session, bool original, bool hit)

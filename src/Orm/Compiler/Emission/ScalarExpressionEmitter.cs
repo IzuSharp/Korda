@@ -182,7 +182,18 @@ internal sealed class ScalarExpressionEmitter
             }
             else if (ScalarValueType.Find(parameter.Type) is { } scalar)
             {
-                parameters.Add(scalar.Keyword + " " + name);
+                string value = name;
+                string? rowDegreeReplay = null;
+                if (i == 0 && node.Binding.OperationId == "atom.a02.value" && node.Operands is [var size] &&
+                    FixedRowComparison.DegreeAccessor(size.Invocation.TargetMethod) && size.ConstantValue is int degree)
+                {
+                    var nested = children[child++];
+                    parameters.Add(nested.Type + " " + name);
+                    foreach (int slot in nested.Ordinals) sources.Add(slot, name + ".C" + slot);
+                    value = degree.ToString(CultureInfo.InvariantCulture);
+                    rowDegreeReplay = nested.Replay;
+                }
+                else parameters.Add(scalar.Keyword + " " + name);
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
                 if (capture is int ordinal)
                 {
@@ -202,8 +213,9 @@ internal sealed class ScalarExpressionEmitter
                         throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
                     string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" :
                         inferredText ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalar.Member;
-                    sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
-                    replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
+                    sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + value + ")");
+                    string frozen = "global::" + Frozen + "(in field.C" + ordinal + ")";
+                    replayOperands.Add(rowDegreeReplay is null ? frozen : "(" + rowDegreeReplay + ", " + frozen + ").Item2");
                 }
             }
             else if (FixedRowComparison.FieldSequence(parameter.Type) is not null && child < children.Length &&

@@ -67,7 +67,11 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             if (!FixedRowComparison.Supports(binding, call.TargetMethod))
                 return Reject(call, "ORMPC012", "The row operation requires fixed SQL fields with typed scalar recipes.");
             int arity = call.TargetMethod.Parameters.Length;
-            return Composite(call, binding, null, arity, false, parentGroup);
+            var row = Composite(call, binding, null, arity, false, parentGroup);
+            if (row is null || !FixedRowComparison.DegreeAccessor(call.TargetMethod)) return row;
+            var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
+            try { return row with { ConstantValue = fields.Row(row.Operands.Single()).Types.Length }; }
+            catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
         if (ScalarComparisonRecipe.Matches(id))
         {
@@ -121,10 +125,21 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        int id = binding.OperationId == "atom.a02.value" ? nextGroup++ : -1;
+        ScalarExpressionPlan? degree = null;
         foreach (var argument in arguments)
         {
             var kind = argument.Parameter!.Ordinal == 0 ? EvaluationInputKind.RawValue : EvaluationInputKind.Barrier;
-            inputs.Add(Input(argument, operation, inputs.Count, kind, [], null));
+            int start = Steps.Count;
+            if (id >= 0 && kind == EvaluationInputKind.RawValue && argument.Value is IInvocationOperation size &&
+                FixedRowComparison.DegreeAccessor(size.TargetMethod))
+            {
+                // An unproved receiver still works as a normal C# scalar value. Probe without
+                // changing the existing captures or recording failures on that ordinary path.
+                var probe = new ScalarExpressionPlanner(model, site, matcher, token);
+                if (probe.Build(size) is { ConstantValue: int }) degree = Build(size, id);
+            }
+            inputs.Add(Input(argument, operation, inputs.Count, kind, [.. Enumerable.Range(start, Steps.Count - start)], null));
         }
         if (binding.OperationId == "atom.a02.literal")
         {
@@ -138,9 +153,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 return Reject(value.Value, "ORMPC008", "NULL cannot be a structural literal of a required SQL type.");
             return new(binding, call, constant.Value, null, [], []);
         }
-        int id = nextGroup++;
         int captured = FinishGroup(call, binding, operation, inputs, id, parentGroup).Single().CaptureOrdinal;
-        return new(binding, call, null, captured, [], []);
+        return new(binding, call, null, captured, degree is null ? [] : [degree], []);
     }
 
     private ScalarExpressionPlan? ProjectedField(IOperation expression, int parentGroup)
