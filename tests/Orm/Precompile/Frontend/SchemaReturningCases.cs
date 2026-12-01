@@ -29,14 +29,19 @@ internal static class SchemaReturningCases
                 long Other(Field<long> f, OrmSession s) => Sql.InsertInto(Tables.Archive.Table).DefaultValues().ReturningResult(f).First(s);
             }
             """;
-        var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        string[] terminals = ["First", "FirstOrDefault", "Single", "SingleOrDefault",
+            "FirstAsync", "FirstOrDefaultAsync", "SingleAsync", "SingleOrDefaultAsync"];
+        var cardinalities = terminals.Select(name => (name.EndsWith("Async", StringComparison.Ordinal) ? "Task<long>" : "long") +
+            $" M{name}(DbConnection db, ProviderServices services, int limit) => Sql.InsertInto(Tables.Archive.Table).DefaultValues()" +
+            $".ReturningResult(Tables.Archive.Id).{name}(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));");
+        var text = SourceText.From(code + "\nclass EndpointCases {" + string.Join("\n", cardinalities) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("Returning.cs"));
         var compilation = basis.AddSyntaxTrees(tree);
         var catalog = MethodBindingCatalog.Core;
         var schemas = CompiledSchemaReader.Read(compilation, references, inputs, default);
         var alternatives = profiles.Select(p => p with { Opportunistic = true }).ToImmutableArray();
         var sites = Analyze(alternatives);
-        if (sites.Length != 5 || sites.Skip(2).Any(s => s.Diagnostic?.Code != "ORMPC003"))
+        if (sites.Length != 5 + terminals.Length || sites.Skip(2).Take(3).Any(s => s.Diagnostic?.Code != "ORMPC003"))
             throw new Exception("A caller-owned mutation or returning field was accepted: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         var declaration = Table.Define(new SqlName(["Archive"]));
         var id = declaration.Column("Id", SqlTypes.Int64);
@@ -72,6 +77,13 @@ internal static class SchemaReturningCases
             throw new Exception("Required MySQL RETURNING must reject its unsupported operation.");
         var missing = Analyze(alternatives, catalog.Bindings.Where(b => b.ReceiverOperations.IsEmpty));
         if (missing[0].Diagnostic?.Code != "ORMPC002") throw new Exception("Missing the exact method row must remain a coverage miss.");
+        foreach (var (name, item) in terminals.Zip(sites.Skip(5)))
+        {
+            if (item.Plan is not { } plan || !plan.Site.TerminalSymbolId.Contains("." + name + "``1(Korda.Orm.ReturningMutation", StringComparison.Ordinal) ||
+                !CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out _))
+                throw new Exception("The exact returning-row endpoint failed to bind and emit for " + name);
+            replacements.Add(replacement);
+        }
         RewriteVerifier.Apply(compilation, replacements);
 
         ImmutableArray<FrontendSite> Analyze(ImmutableArray<ProfileCandidate> candidates, IEnumerable<MethodBinding>? bindings = null) =>

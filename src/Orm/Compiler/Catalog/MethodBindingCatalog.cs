@@ -8,6 +8,10 @@ namespace Korda.Orm.Compiler.Catalog;
 
 internal sealed class MethodBindingCatalog
 {
+    private static readonly string[] DirectKeys = ["Assembly", "DocumentationId", "DeclaringType", "MethodName", "GenericArity",
+        "ParameterTypes", "RefKinds", "ReturnType", "OperationId", "ReceiverRole", "ParameterRoles", "SemanticRecipeId",
+        "ResultRuleId", "EvaluationRecipeId", "ReplayRecipeId", "AvailabilityId"];
+    private static readonly string[] ReceiverKeys = [.. DirectKeys, "ReceiverOperations"];
     private readonly FrozenDictionary<(AssemblyIdentity, string), SignatureIdentity> identities;
     internal ImmutableArray<MethodBinding> Bindings { get; }
     internal static MethodBindingCatalog Core { get; } = Read(CatalogLoader.Resource("MethodBindings"));
@@ -35,9 +39,7 @@ internal sealed class MethodBindingCatalog
             foreach (var row in root.GetProperty("Bindings").EnumerateArray())
             {
                 bool contextual = row.TryGetProperty("ReceiverOperations", out _);
-                CatalogValidator.Keys(row, ["Assembly", "DocumentationId", "DeclaringType", "MethodName", "GenericArity",
-                    "ParameterTypes", "RefKinds", "ReturnType", "OperationId", "ReceiverRole", "ParameterRoles",
-                    "SemanticRecipeId", "ResultRuleId", "EvaluationRecipeId", "ReplayRecipeId", "AvailabilityId", .. contextual ? (string[])["ReceiverOperations"] : []]);
+                CatalogValidator.Keys(row, contextual ? ReceiverKeys : DirectKeys);
                 string Get(string key) => CatalogValidator.Text(row.GetProperty(key));
                 string[] List(string key) => row.GetProperty(key).EnumerateArray().Select(CatalogValidator.Text).ToArray();
                 var signature = new SignatureIdentity(Get("Assembly"), Get("DocumentationId"), Get("DeclaringType"),

@@ -85,6 +85,13 @@ def verify():
         removed = rows[keys.index(binding_key(value))]
         assert {"OperationId": "atom.a02.value", "Families": ["A02"]} in removed["Operations"]
         assert any(len(row["Operations"]) > 1 for row in rows), "Lost shared operation ownership"
+        missing_fixed = {row["GenericArity"] for row in rows
+                         if row["DeclaringType"] == "Korda.Orm.DmlOperations" and
+                         any(op["OperationId"] == "returning.insert.fixed" for op in row["Operations"])}
+        bound_fixed = {row["GenericArity"] for row in bindings["Bindings"] if "ReceiverOperations" in row and
+                       any(arm["OperationId"] == "returning.insert.fixed" for arm in row["ReceiverOperations"])}
+        if not missing_fixed.isdisjoint(bound_fixed) or missing_fixed | bound_fixed != set(range(1, 23)):
+            raise ValueError("The fixed RETURNING gap report lost a degree or marked one as both bound and missing")
         if summary["MissingBindings"] != original["MissingBindings"] + 1:
             raise ValueError("Removing an available method did not reduce binding coverage")
         bindings["Bindings"].append({**value, "ReturnType": "System.Void"})

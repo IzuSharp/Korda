@@ -83,7 +83,9 @@ internal static class SchemaReturningCompiler
 
         RenderedPlan Render(SqlProfile profile)
         {
-            var cell = ExpansionCatalog.Describe(profile).Require(operation.OperationId, operation.AvailabilityId);
+            var rules = profile.Rules ?? throw new KordaOrmException("KORM-DIALECT-001", operation.OperationId,
+                "RETURNING requires the rules belonging to its selected profile.") { Profile = profile };
+            var cell = rules.DescribeCapabilities(profile).Require(operation.OperationId, operation.AvailabilityId);
             if (cell.State is SqlCapabilityState.Unsupported or SqlCapabilityState.Unimplemented)
                 throw new KordaOrmException("KORM-DIALECT-001", cell.ReasonId ?? operation.OperationId, $"Unavailable {operation.OperationId} for {profile.Family}.") { Profile = profile };
             return column switch
