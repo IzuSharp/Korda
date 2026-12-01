@@ -1,9 +1,16 @@
 """Verify mixed-carrier DTOs and row queries through the installed precompiler, generated mapper and SQLite."""
 from collections import Counter
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
+
+
+SQLITE_DOCUMENT_TABLES = {
+    "CapturedJsonTable", "CapturedBinaryTable", "CapturedXmlTable",
+    "DocumentTableValue", "BinaryTableOrdinal", "XmlTableValue",
+}
 
 
 def verify(root, config, version, env, run):
@@ -14,7 +21,14 @@ def verify(root, config, version, env, run):
     shutil.copy2(Path(__file__).with_name("MixedIntegerProjection.cs.txt"), app / "MixedIntegerProjection.cs")
     shutil.copy2(Path(__file__).with_name("RowComparisonConsumer.cs.txt"), app / "RowComparisonConsumer.cs")
     queries = Path(__file__).with_name("RowComparisonQueries.cs.txt").read_text()
-    (app / "CompiledRows.cs").write_text(queries)
+    # SQLite has no document-table routes. Auto preserves the ordinary diagnostics
+    # and evaluation order for those six sites in this otherwise Require-only fixture.
+    methods = "|".join(sorted(SQLITE_DOCUMENT_TABLES))
+    compiled_queries, count = re.subn(
+        rf"^(    internal static [^ ]+ (?:{methods})\()", r"    [SqlPrecompile(SqlPrecompilePolicy.Auto)]\n\1",
+        queries, flags=re.MULTILINE)
+    assert count == len(SQLITE_DOCUMENT_TABLES)
+    (app / "CompiledRows.cs").write_text(compiled_queries)
     (app / "OriginalRows.cs").write_text(queries.replace("internal static class CompiledRows",
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary row comparison control.")]\ninternal static class OriginalRows'))
     shutil.copy2(Path(__file__).with_name("TemporalConsumer.cs.txt"), app / "TemporalConsumer.cs")
@@ -39,6 +53,14 @@ def verify_published(app, env):
     store = obj / "KordaOrm"
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
+    source = (app / "CompiledRows.cs").read_text().splitlines()
+    fallbacks = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "CompiledRows.cs"
+                 and s["classification"] == "RuntimeProfileUnknown"]
+    methods = {next(name for name in SQLITE_DOCUMENT_TABLES if name + "(" in
+                    next(line for line in reversed(source[:s["source"]["startLine"]]) if "internal static " in line))
+               for s in fallbacks}
+    assert methods == SQLITE_DOCUMENT_TABLES and len(fallbacks) == len(methods)
+    assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
     temporal = [s for s in sites if s["source"]["logicalPath"].endswith("CompiledTemporalQueries.cs")]
     assert len(temporal) == 13 and all(len(s["templates"]) == 1 for s in temporal)

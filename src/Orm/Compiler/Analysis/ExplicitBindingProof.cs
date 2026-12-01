@@ -49,9 +49,9 @@ internal static partial class ExplicitBindingProof
                 pageHandle = count;
                 query = select;
             }
-            if (page is null && query.Descendants().OfType<IInvocationOperation>().Any(call =>
+            if (page is null && endpoint.ValueType is { } expressionType && query.Descendants().OfType<IInvocationOperation>().Any(call =>
                 matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed"))
-                return ExplicitQueryProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, valueType, model, matcher, token);
+                return ExplicitQueryProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, expressionType, model, matcher, token);
             if (!Match(query, "select.projection", out var selectMethod) || !Positional(query) ||
                 query.Arguments is not [{ Value: IInvocationOperation field }]) return null;
 
