@@ -42,6 +42,7 @@ internal static class RowComparisonConsumer
             CheckRecordRange(session, original, hit);
             CheckRecordField(session, original, hit);
             CheckRowSubqueries(session, original, hit);
+            CheckFiniteRowLists(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -323,6 +324,51 @@ internal static class RowComparisonConsumer
         unused = null;
         try { _ = Run(); throw new Exception("The unused record value bypassed its required descriptor."); }
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["values", "schema"])) { }
+    }
+
+    private static void CheckFiniteRowLists(OrmSession session, bool original, bool hit)
+    {
+        foreach (bool reversed in new[] { false, true })
+        {
+            var trace = new List<string>();
+            string? second = "other";
+            string Read(string key) { trace.Add(key); return key == "second" ? second! : "match"; }
+            Row<int, string> Record(string key) => new(3, Read(key));
+            OrmSession Session() { trace.Add("session"); return session; }
+            int Records() => (original, reversed) switch {
+                (true, true) => OriginalRows.ReversedRecordMembers(Record, () => Read("left"), Session),
+                (true, false) => OriginalRows.RecordMembers(Record, () => Read("left"), Session),
+                (false, true) => CompiledRows.ReversedRecordMembers(Record, () => Read("left"), Session),
+                _ => CompiledRows.RecordMembers(Record, () => Read("left"), Session) };
+            int Rows() => (original, reversed) switch {
+                (true, true) => OriginalRows.ReversedSqlMembers(Read, Session),
+                (true, false) => OriginalRows.SqlMembers(Read, Session),
+                (false, true) => CompiledRows.ReversedSqlMembers(Read, Session),
+                _ => CompiledRows.SqlMembers(Read, Session) };
+            string[] expected = reversed ? ["first", "second", "left"] : ["left", "first", "second"];
+            foreach (Func<int> run in new Func<int>[] { Records, Rows })
+            {
+                trace.Clear();
+                long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int result = run();
+                long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+                if (result != (reversed ? 0 : 1) || slots != (!original && hit ? 0 : 6) || !trace.SequenceEqual(expected.Append("session")))
+                    throw new Exception("Finite row membership lost a capture, source order or matching SQL row.");
+            }
+            trace.Clear();
+            second = null;
+            try { _ = Records(); throw new Exception("An earlier match bypassed a later required record value."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(expected)) { }
+            trace.Clear();
+            if (Rows() != (reversed ? 0 : 1) || !trace.SequenceEqual(expected.Append("session")))
+                throw new Exception("A nullable SQL row changed an earlier match.");
+        }
+        var empty = new List<string>();
+        int Value() { empty.Add("value"); return 7; }
+        OrmSession Open() { empty.Add("session"); return session; }
+        int resultForEmpty = original ? OriginalRows.EmptySqlMembers(Value, Open) : CompiledRows.EmptySqlMembers(Value, Open);
+        if (resultForEmpty != 1 || !empty.SequenceEqual(["value", "session"]))
+            throw new Exception("An empty SQL array lost its receiver.");
     }
 
     private static void CheckRowSubqueries(OrmSession session, bool original, bool hit)

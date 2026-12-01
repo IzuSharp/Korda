@@ -169,7 +169,7 @@ public static partial class ExtendedRowOperations
         return new(negated ? SqlSemanticBuilder.Not(node) : node, ParameterValues.MergeCaptured(ParameterValues.MergeCaptured(captures, first), last));
     }
 
-    private static Condition RowList(RowValueNode value, ParameterValues captures, IEnumerable<(RowValueNode, ParameterValues)> rows, bool negated)
+    internal static Condition RowList(RowValueNode value, ParameterValues captures, IEnumerable<(RowValueNode, ParameterValues)> rows, bool negated)
     {
         var items = ImmutableArray.CreateBuilder<SqlNode>();
         items.Add(value);
