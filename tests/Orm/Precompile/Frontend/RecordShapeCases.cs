@@ -30,10 +30,10 @@ internal static class RecordShapeCases
         methods.Add(($"{record}.Field<bool>(Sql.Name(\"flag\")) is not null", true));
         methods.Add(($"{record}.Field<long>(3) is not null", false));
         methods.Add(("Sql.RecordType().Fields.Length", 0));
-        const string catalog = "Sql.Catalog(\"cat\").WithSchemas(Sql.Schema(\"first\"), Sql.Schema(\"second\"))";
+        const string declaredCatalog = "Sql.Catalog(\"cat\").WithSchemas(Sql.Schema(\"first\"), Sql.Schema(\"second\"))";
         const string schema = "Sql.Schema(\"s\").WithContents(domains: new SqlDomain[] { Sql.Domain<int>(\"a\"), Sql.Domain(Sql.Name(\"b\"), SqlTypes.Int32) }, sequences: new ISqlSequenceDeclaration[] { Sql.Sequence(Sql.Name(\"a\")), Sql.Sequence<int>(Sql.Name(\"b\")), Sql.Sequence(Sql.Name(\"d\"), SqlTypes.Int32) })";
-        methods.Add(($"{catalog}.GetSchemas()[1].GetName()", "second"));
-        methods.Add(($"{catalog}.SchemaStream().Count()", 2));
+        methods.Add(($"{declaredCatalog}.GetSchemas()[1].GetName()", "second"));
+        methods.Add(($"{declaredCatalog}.SchemaStream().Count()", 2));
         methods.Add(($"{schema}.GetDomains()[1].GetUnqualifiedName().Last()", "b"));
         methods.Add(($"{schema}.DomainStream().Count()", 2));
         methods.Add(($"{schema}.GetSequences().Length", 3));
