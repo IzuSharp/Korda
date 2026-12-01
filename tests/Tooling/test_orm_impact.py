@@ -167,9 +167,9 @@ class OrmImpactTests(unittest.TestCase):
         self.assertFalse(actions(p))
 
     def test_postgres_tool_build_rechecks_only_its_orm_driver(self):
-        plan = self.plan("eng/postgres-tools.sh")
-        self.assertEqual({name for name in actions(plan) if name.startswith("orm.")}, {"orm.postgres.driver"})
-        self.assertFalse(any(name.startswith("orm-") for name in plan["module_packages"]))
+        plan = self.plan("tests/Orm/Providers/PostgreSql/prepare_contrib.py")
+        self.assertEqual(actions(plan), {"orm.postgres.driver"})
+        self.assertFalse(plan["packages"] or plan["module_packages"])
         self.assertIn("orm-postgres-server", plan["resources"]["orm.postgres.driver"])
 
     def test_provider_ownership_and_family_services(self):
