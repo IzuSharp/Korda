@@ -52,6 +52,15 @@ def verify(client, directory, env=None):
         ("time-default-null", {}, "NULL"), ("time-default-null", {"n": "24:00:00"}, "NULL"),
         ("time-error", {"n": "-00:00:00.000001"}, "1690 (22003)"), ("time-error", {}, "3966 (22035)"),
     ])
+    cases.extend([
+        ("stamp", {}, "1000-01-01 00:00:00.000000"), ("stamp-null", {"n": "2024-02-29 12:34:56.123456"}, "2024-02-29 12:34:56.123456"),
+        ("stamp-null", {"n": "9999-12-31 23:59:59.499999"}, "9999-12-31 23:59:59.499999"),
+        ("stamp-null", {"n": "9999-12-31 23:59:59.500000"}, "NULL"), ("stamp-null", {"n": "0999-12-31 23:59:59"}, "NULL"),
+        ("stamp", {"n": "0000-00-00 12:34:56"}, "9999-12-31 23:59:59.499999"),
+        ("stamp", {"n": "2023-02-29 01:00:00"}, "9999-12-31 23:59:59.499999"),
+        ("stamp-default-null", {"n": "not a timestamp"}, "NULL"), ("stamp", {"n": None}, "NULL"), ("stamp", None, "NULL"),
+        ("stamp-error", {}, "3966 (22035)"), ("stamp-error", {"n": "9999-12-31 23:59:59.500000"}, "1690 (22003)"),
+    ])
     upper = (2**54 - 1) * 2**970
     cases.extend([
         ("double", {"n": str(upper - 1)}, "1.7976931348623157e308"),
@@ -96,7 +105,7 @@ def verify(client, directory, env=None):
             assert result.returncode and expected in result.stderr, (label, result.stderr)
         else:
             assert result.returncode == 0 and result.stdout.strip() == expected, (label, result.stdout, result.stderr)
-    wire_types = [("ordinary", "bigint"), ("single", "double"), ("double", "double"), ("date", "date"), ("time", "time(6)")]
+    wire_types = [("ordinary", "bigint"), ("single", "double"), ("double", "double"), ("date", "date"), ("time", "time(6)"), ("stamp", "datetime(6)")]
     wire_types += [("defaults-" + target, "bigint unsigned" if target.startswith("u") else "bigint")
                    for target in ("int8", "uint8", "int16", "uint16", "int32", "uint32")]
     for label, sql_type in wire_types:

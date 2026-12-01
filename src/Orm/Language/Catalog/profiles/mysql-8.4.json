@@ -14001,6 +14001,19 @@
     },
     {
       "OperationId": "document.default-on-empty",
+      "AvailabilityId": "mysql.json-value.fixed-path.datetime6",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-datetime6",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
       "AvailabilityId": "mysql.json-value.fixed-path.decimal-facets",
       "State": "Native",
       "ValidatorIds": [
@@ -14272,6 +14285,19 @@
         "document.json-options"
       ],
       "LoweringRuleId": "mysql.json-value.checked-date",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "mysql.json-value.fixed-path.datetime6",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-datetime6",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -14609,6 +14635,19 @@
     },
     {
       "OperationId": "document.error-on-empty",
+      "AvailabilityId": "mysql.json-value.fixed-path.datetime6",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-datetime6",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
       "AvailabilityId": "mysql.json-value.fixed-path.decimal-facets",
       "State": "Native",
       "ValidatorIds": [
@@ -14890,6 +14929,19 @@
         "document.json-options"
       ],
       "LoweringRuleId": "mysql.json-value.checked-date",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "mysql.json-value.fixed-path.datetime6",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-datetime6",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -15935,6 +15987,19 @@
     },
     {
       "OperationId": "document.json-value",
+      "AvailabilityId": "mysql.json-value.fixed-path.datetime6",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-datetime6",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
       "AvailabilityId": "mysql.json-value.fixed-path.decimal-facets",
       "State": "Native",
       "ValidatorIds": [
@@ -16490,6 +16555,19 @@
     },
     {
       "OperationId": "document.null-on-empty",
+      "AvailabilityId": "mysql.json-value.fixed-path.datetime6",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-datetime6",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
       "AvailabilityId": "mysql.json-value.fixed-path.decimal-facets",
       "State": "Native",
       "ValidatorIds": [
@@ -16771,6 +16849,19 @@
         "document.json-options"
       ],
       "LoweringRuleId": "mysql.json-value.checked-date",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "mysql.json-value.fixed-path.datetime6",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-datetime6",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -17098,6 +17189,19 @@
         "document.json-options"
       ],
       "LoweringRuleId": "mysql.json-value.checked-date",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "mysql.json-value.fixed-path.datetime6",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-datetime6",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],

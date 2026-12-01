@@ -263,7 +263,7 @@
     },
     {
       "Path": "profiles/mysql-8.4.json",
-      "Sha256": "6e65dba72ccf4f954034ae8b583abfd632d21b37d3dd16cc67cc471ca5f37c29"
+      "Sha256": "c60b15e112989c86cafde6481f335c36ac00c1e86d6a6f8acabf0cd3203c0f0a"
     },
     {
       "Path": "profiles/postgresql-18.json",

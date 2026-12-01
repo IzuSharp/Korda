@@ -68,6 +68,11 @@ internal static class MySqlJsonValueCases
         var time = Sql.JsonValue(input, path).Returning(SqlTypes.NullableTime);
         EmitTemporal("time", time, Sql.Literal<TimeOnly?>(new TimeOnly(0, 0, 0).Add(TimeSpan.FromTicks(10)), SqlTypes.NullableTime),
             Sql.Literal<TimeOnly?>(new TimeOnly(23, 59, 59, 999, 999), SqlTypes.NullableTime), Sql.Literal<TimeOnly?>(null, SqlTypes.NullableTime));
+        var stamp = Sql.JsonValue(input, path).Returning(SqlTypes.NullableTimestamp);
+        var lastStamp = new DateTime(9999, 12, 31, 23, 59, 59, 499, 999);
+        EmitTemporal("stamp", stamp, Sql.Literal<DateTime?>(new DateTime(1000, 1, 1), SqlTypes.NullableTimestamp),
+            Sql.Literal<DateTime?>(lastStamp, SqlTypes.NullableTimestamp), Sql.Literal<DateTime?>(null, SqlTypes.NullableTimestamp));
+        Reject(stamp.DefaultOnError(Sql.Literal<DateTime?>(lastStamp.AddMicroseconds(1), SqlTypes.NullableTimestamp)), "document.mysql.json-value.default");
         Reject(date.DefaultOnError(Sql.Literal<DateOnly?>(DateOnly.MinValue, SqlTypes.NullableDate)), "document.mysql.json-value.default");
         Reject(date.DefaultOnEmpty(Sql.Value<DateOnly?>(new DateOnly(2000, 1, 1), SqlTypes.NullableDate)), "document.mysql.json-value.default");
         Reject(time.DefaultOnError(Sql.Value<TimeOnly?>(new TimeOnly(1, 2, 3), SqlTypes.NullableTime)), "document.mysql.json-value.default");
@@ -94,6 +99,9 @@ internal static class MySqlJsonValueCases
             var timeRow = caps.Require(id, "mysql.json-value.fixed-path.time6");
             if (timeRow.State != SqlCapabilityState.Emulated || timeRow.LoweringRuleId != "mysql.json-value.checked-time6")
                 throw new Exception("Missing checked TIME(6) outcome " + id);
+            var stampRow = caps.Require(id, "mysql.json-value.fixed-path.datetime6");
+            if (stampRow.State != SqlCapabilityState.Emulated || stampRow.LoweringRuleId != "mysql.json-value.checked-datetime6")
+                throw new Exception("Missing checked DATETIME(6) outcome " + id);
             var doubleRow = caps.Require(id, "mysql.json-value.fixed-path.double");
             if (doubleRow.State != SqlCapabilityState.Emulated || doubleRow.LoweringRuleId != "mysql.json-value.checked-double")
                 throw new Exception("Missing checked DOUBLE outcome " + id);

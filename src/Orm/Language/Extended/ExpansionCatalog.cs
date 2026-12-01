@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "84366b40cd13076ad8f8b0d958352249fe435102ff9b966f57b35f66a3c0f7a4";
+    internal const string Hash = "50fc6ff2c492c4d780ae112a5333d60cd49c874f039c18ca5c3d01a0fa2c5b06";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -14584,6 +14584,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.scalar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "mysql.json-value.fixed-path.date", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-date", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.default-on-empty", "mysql.json-value.fixed-path.datetime6", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-datetime6", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "mysql.json-value.fixed-path.decimal-facets", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "mysql.json-value.fixed-path.double", SqlCapabilityState.Emulated,
@@ -14624,6 +14626,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.scalar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-error", "mysql.json-value.fixed-path.date", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-date", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.default-on-error", "mysql.json-value.fixed-path.datetime6", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-datetime6", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-error", "mysql.json-value.fixed-path.decimal-facets", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.default-on-error", "mysql.json-value.fixed-path.double", SqlCapabilityState.Emulated,
@@ -14672,6 +14676,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.scalar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.error-on-empty", "mysql.json-value.fixed-path.date", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-date", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.error-on-empty", "mysql.json-value.fixed-path.datetime6", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-datetime6", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.error-on-empty", "mysql.json-value.fixed-path.decimal-facets", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.error-on-empty", "mysql.json-value.fixed-path.double", SqlCapabilityState.Emulated,
@@ -14714,6 +14720,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.scalar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.error-on-error", "mysql.json-value.fixed-path.date", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-date", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.error-on-error", "mysql.json-value.fixed-path.datetime6", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-datetime6", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.error-on-error", "mysql.json-value.fixed-path.decimal-facets", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.error-on-error", "mysql.json-value.fixed-path.double", SqlCapabilityState.Emulated,
@@ -14864,6 +14872,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, "document.mysql.json-value.decimal-facets", [], CommandTransportRequirement.Any),
         new("document.json-value", "mysql.json-value.fixed-path.date", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-date", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.json-value", "mysql.json-value.fixed-path.datetime6", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-datetime6", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "mysql.json-value.fixed-path.decimal-facets", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "mysql.json-value.fixed-path.double", SqlCapabilityState.Emulated,
@@ -14948,6 +14958,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.scalar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-empty", "mysql.json-value.fixed-path.date", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-date", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.null-on-empty", "mysql.json-value.fixed-path.datetime6", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-datetime6", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-empty", "mysql.json-value.fixed-path.decimal-facets", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.null-on-empty", "mysql.json-value.fixed-path.double", SqlCapabilityState.Emulated,
@@ -14990,6 +15002,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.json-table-path.packet-width"], "document.json-table-path.scalar", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-error", "mysql.json-value.fixed-path.date", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-date", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.null-on-error", "mysql.json-value.fixed-path.datetime6", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-datetime6", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-error", "mysql.json-value.fixed-path.decimal-facets", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.null-on-error", "mysql.json-value.fixed-path.double", SqlCapabilityState.Emulated,
@@ -15038,6 +15052,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], null, ExpansionPhase.None, "document.mysql.json-value.decimal-facets", [], CommandTransportRequirement.Any),
         new("document.returning", "mysql.json-value.fixed-path.date", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-date", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "mysql.json-value.fixed-path.datetime6", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-datetime6", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "mysql.json-value.fixed-path.decimal-facets", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.returning", "mysql.json-value.fixed-path.double", SqlCapabilityState.Emulated,
