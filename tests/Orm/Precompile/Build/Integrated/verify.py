@@ -138,7 +138,7 @@ def verify(root):
         assert manifest["outcome"] == "Completed" and manifest["inputHash"] == pointer["inputHash"]
         compiled = [site for site in manifest["sites"] if site["classification"] == "Compiled"]
         ddl = [site for site in compiled if "public.d01.complete-command" in site["bindingIds"]]
-        assert len(ddl) == 4 and all(site["templates"] and site["replay"] for site in ddl)
+        assert len(ddl) == 8 and all(site["templates"] and site["replay"] for site in ddl)
         assert {operation for site in ddl for operation in site["bindingIds"] if operation.startswith("execution.")} == {
             "execution.execute", "execution.execute-async"}
         declared = [site for site in compiled if "declared.command" in site["bindingIds"]]

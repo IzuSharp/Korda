@@ -27,13 +27,14 @@ internal static class StaticDdlCompiler
             completion.Arguments is not [{ Value: IInvocationOperation builder }]) return null;
 
         var recipes = ImmutableArray.CreateBuilder<string>();
-        var result = Builder(builder, matcher, recipes, out problem);
+        var operands = new StructuralDdlArgument(matcher, recipes);
+        var result = Builder(builder, matcher, recipes, operands, out problem);
         if (result is null) return null;
         try
         {
             var command = result.Complete();
             recipes.Add(finish.ReplayRecipeId);
-            return new(completion, command, recipes.ToImmutable());
+            return new(completion, command, recipes.ToImmutable(), [.. operands.Tables.OrderBy(table => table.Syntax.SpanStart)]);
         }
         catch (KordaOrmException error)
         {
@@ -43,11 +44,11 @@ internal static class StaticDdlCompiler
     }
 
     private static StructuralDdlBuilder? Builder(IInvocationOperation call, KnownMethodMatcher matcher,
-        ImmutableArray<string>.Builder recipes, out ScalarProblem? problem)
+        ImmutableArray<string>.Builder recipes, StructuralDdlArgument operands, out ScalarProblem? problem)
     {
         var (binding, diagnostic) = matcher.Match(call.TargetMethod);
         problem = new(call, diagnostic ?? "ORMPC003", "The DDL builder needs a proved structural recipe.");
-        if (diagnostic is not null || binding is not { ResultRuleId: "ddl.builder", OperationId: { } operation } ||
+        if (diagnostic is not null || binding is not { ResultRuleId: "ddl.builder" } ||
             binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != call.TargetMethod.ContainingType.ToDisplayString() + "." + call.TargetMethod.Name) return null;
         bool entry = binding.ReceiverRole == ReceiverRole.None;
@@ -56,42 +57,38 @@ internal static class StaticDdlCompiler
         if (!entry)
         {
             if (binding.ReceiverRole != ReceiverRole.DdlBuilder || arguments is not [{ Value: IInvocationOperation receiver }, ..]) return null;
-            parent = Builder(receiver, matcher, recipes, out problem);
+            parent = Builder(receiver, matcher, recipes, operands, out problem);
             if (parent is null) return null;
         }
 
         var values = new List<object?>();
         foreach (var arg in arguments.Skip(entry ? 0 : 1))
         {
-            if (arg.Parameter!.Type.SpecialType == SpecialType.System_String)
-            {
-                if (!arg.Value.ConstantValue.HasValue)
-                {
-                    problem = new(arg.Value, "ORMPC004", "DDL text requires a structural string constant.");
-                    return null;
-                }
-                if (arg.Value.ConstantValue.Value is not string && arg.Parameter.NullableAnnotation != NullableAnnotation.Annotated)
-                {
-                    problem = new(arg.Value, "ORMPC008", "This DDL argument requires a non-null string.");
-                    return null;
-                }
-                values.Add(arg.Value.ConstantValue.Value);
-            }
-            else
-            {
-                var names = ImmutableArray.CreateBuilder<MethodBinding>();
-                var name = NameInspectionLiteral.ReadIdentifier(arg.Value, matcher, names, out string reason);
-                if (name is null)
-                {
-                    problem = new(arg.Value, reason, "The DDL identifier needs a structural declaration.");
-                    return null;
-                }
-                recipes.AddRange(names.Select(b => b.ReplayRecipeId!));
-                values.Add(name);
-            }
+            if (!operands.TryRead(arg, out var value, out problem)) return null;
+            values.Add(value);
         }
         try
         {
+            string? operation = binding.OperationId;
+            if (operation is null && parent?.Receiver is DdlBuilder<Ddl.Alter, Ddl.Table> alter &&
+                alter.Node.Actions is [PendingDdlSelection pending])
+            {
+                string? receiver = pending.Selection switch
+                {
+                    DdlSelection.AlterColumn => "alter-column",
+                    DdlSelection.ChangeColumn => "change-column",
+                    DdlSelection.RenameColumn => "rename-column",
+                    DdlSelection.RenameConstraint => "rename-constraint",
+                    DdlSelection.RenameIndex => "rename-index",
+                    _ => null
+                };
+                operation = binding.ReceiverOperations.SingleOrDefault(route => route.ReceiverKind == receiver)?.OperationId;
+            }
+            if (operation is null)
+            {
+                problem = new(call, "ORMPC008", "The selected DDL action cannot apply this operation.");
+                return null;
+            }
             var result = entry ? StructuralDdlBuilder.Start(operation, [.. values]) : parent!.Apply(operation, [.. values]);
             if (result is null) { problem = new(call, "ORMPC026", "The bound DDL operation has no matching builder recipe."); return null; }
             recipes.Add(binding.ReplayRecipeId);

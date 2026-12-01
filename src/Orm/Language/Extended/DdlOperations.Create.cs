@@ -6,11 +6,15 @@ namespace Korda.Orm;
 public static partial class DdlOperations
 {
     /// <summary>Sets the CREATE TABLE AS query.</summary>
-    public static DdlBuilder<D.Create, D.Table> As<T>(this DdlBuilder<D.Create, D.Table> b, Query<T> query)
+    public static DdlBuilder<D.Create, D.Table> As<T>(this DdlBuilder<D.Create, D.Table> b, Query<T> query) =>
+        AsQuery(b, query.Node, query.Projection.Shape, query.Captured);
+
+    internal static DdlBuilder<D.Create, D.Table> AsQuery(DdlBuilder<D.Create, D.Table> b, QueryNode query, ResultShape shape,
+        ParameterValues captures)
     {
         var t = State<DefineTable>(b.Node);
         Require(t.As is null, "The SELECT body was already selected.");
-        return With(b, t with { As = query.Node, SourceShape = query.Projection.Shape }, query.Captured);
+        return With(b, t with { As = query, SourceShape = shape }, captures);
     }
 
     /// <summary>Requests CTAS data population.</summary>

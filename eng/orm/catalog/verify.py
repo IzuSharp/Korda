@@ -137,7 +137,21 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     pairs = [{"ReceiverKind": kind, "OperationId": f"returning.{kind}.fixed", "AvailabilityId": f"returning.{kind}.fixed"}
              for kind in kinds]
     expected = {entry["OperationId"] for entry in pairs}
+    builder = "Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table}"
+    set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"
+    rename_ids = {f"M:Korda.Orm.DdlOperations.To({builder},{value})" for value in ("Korda.Orm.SqlName", "System.String")}
     for key, row in registered.items():
+        set_column = row["DocumentationId"] == set_id
+        rename = row["DocumentationId"] in rename_ids
+        if set_column or rename:
+            routes = ([(f"{kind}-column", f"d01.alter-table-{kind}.set") for kind in ("alter", "change")] if set_column else
+                      [(f"rename-{kind}", f"d01.alter-table-rename-{kind}-to.to") for kind in ("column", "constraint", "index")])
+            ddl = [{"ReceiverKind": kind, "OperationId": operation, "AvailabilityId": operation} for kind, operation in routes]
+            if (row["OperationId"] is not None or row["AvailabilityId"] is not None or row["ReceiverRole"] != "DdlBuilder" or
+                    row.get("ReceiverOperations") != ddl or operations.get(key) != {arm["OperationId"] for arm in ddl} or
+                    any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells for arm in ddl)):
+                raise ValueError(f"ORMPC026 invalid DDL table action receivers {row['DocumentationId']}")
+            continue
         if operations.get(key) == expected or "ReceiverOperations" in row:
             if (operations.get(key) != expected or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or
                     row["AvailabilityId"] is not None or row.get("ReceiverOperations") != pairs or

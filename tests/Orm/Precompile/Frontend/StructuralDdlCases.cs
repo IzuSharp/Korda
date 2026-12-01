@@ -11,7 +11,7 @@ using Korda.Orm.Precompile.Protocol;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
 
-internal static class StructuralDdlCases
+internal static partial class StructuralDdlCases
 {
     private sealed record Fixture(string Expression, Func<DdlCommand> Ordinary);
 
@@ -226,7 +226,7 @@ internal static class StructuralDdlCases
             Case(() => Sql.CommentOnTable(Sql.Name("mixed schema", "name")).Is((string?)null).ToCommand()),
             Case(() => Sql.DropTable(Sql.Name("mixed schema", "table").QuotedName()).ToCommand())
         ];
-        foreach (var batch in fixtures.Chunk(50))
+        foreach (var batch in fixtures.Concat(OperandFixtures()).Chunk(50))
         {
             var methods = batch.Select((f, i) => $"int Site{i}(OrmSession s) => {f.Expression}.Execute(s);");
             var source = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class Cases {" +
@@ -257,7 +257,7 @@ internal static class StructuralDdlCases
                     catch (KordaOrmException error) when (error.Code is "KORM-DIALECT-001" or "KORM-DIALECT-002" or "KORM-DIALECT-004")
                     {
                         if (!site.RejectedProfiles.Any(r => r.Candidate.Name == p.Name && r.Reason == error.Operation))
-                            throw new Exception("Missing refusal on " + p.Name + ": " + test.Expression, error);
+                            throw new Exception($"Missing refusal on {p.Name} for {test.Expression} ({site.Diagnostic?.Code} {site.Diagnostic?.Message}).", error);
                     }
                 }
                 if (site.Plan is { } compiled)

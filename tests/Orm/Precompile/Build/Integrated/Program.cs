@@ -245,6 +245,32 @@ internal static class Program
 
     private static void CheckDdl(SqliteConnection db, OrmSession session)
     {
+        long before = Sql.NamedTable(Sql.Name("probe")).Id.Value;
+        Sql.CreateTable(Sql.NamedTable(Sql.Name("operand table"))).Column(Sql.Name("v"), SqlTypes.Int32)
+            .PrimaryKey("v").ToCommand().Execute(session);
+        long after = Sql.NamedTable(Sql.Name("probe")).Id.Value;
+        if (after != before + 2) throw new Exception("Creating a physical table did not evaluate the original table declaration once.");
+        Sql.DropTable(Sql.NamedTable(Sql.Name("operand table"))).ToCommand().Execute(session);
+
+        static OrmSession FailSession() => throw new InvalidOperationException("DDL session probe");
+        long mark = Sql.NamedTable(Sql.Name("probe")).Id.Value;
+        try
+        {
+            DdlExecutionExtensions.Execute(session: FailSession(), command: Sql.DropTable(Sql.NamedTable(Sql.Name("unused"))).ToCommand());
+            throw new Exception("The failing session returned.");
+        }
+        catch (InvalidOperationException error) when (error.Message == "DDL session probe") { }
+        if (Sql.NamedTable(Sql.Name("probe")).Id.Value != mark + 1) throw new Exception("A later named argument ran before the failing session.");
+
+        mark = Sql.NamedTable(Sql.Name("probe")).Id.Value;
+        try
+        {
+            DdlExecutionExtensions.Execute(command: Sql.DropTable(Sql.NamedTable(Sql.Name("unused"))).ToCommand(), session: FailSession());
+            throw new Exception("The failing session returned.");
+        }
+        catch (InvalidOperationException error) when (error.Message == "DDL session probe") { }
+        if (Sql.NamedTable(Sql.Name("probe")).Id.Value != mark + 2) throw new Exception("A preceding table declaration did not run exactly once.");
+
         using var control = db.CreateCommand();
         control.CommandText = "CREATE TABLE \"Mi x.ed\"(v INTEGER)";
         control.ExecuteNonQuery();

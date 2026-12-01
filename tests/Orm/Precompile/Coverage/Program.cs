@@ -146,6 +146,14 @@ foreach (Action<JsonObject> corrupt in new Action<JsonObject>[] {
     corrupt(fixedDegree);
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadata.ToJsonString())), "malformed fixed RETURNING receiver metadata");
 }
+foreach (string method in new[] { "Set", "To" })
+{
+    var metadata = Bindings();
+    var ddl = metadata["Bindings"]!.AsArray().First(row => (string?)row!["ReceiverRole"] == "DdlBuilder" &&
+        (string?)row["MethodName"] == method && row["ReceiverOperations"] is JsonArray)!;
+    ddl["ReceiverOperations"]!.AsArray().RemoveAt(0);
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadata.ToJsonString())), "missing DDL " + method + " receiver");
+}
 var wrong = Bindings();
 wrong["Bindings"]!.AsArray().Single(row => (string?)row!["DocumentationId"] == firstId)!["ReturnType"] = "System.Void";
 var altered = MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrong.ToJsonString()));

@@ -3,7 +3,7 @@ using D = Korda.Orm.Ddl;
 namespace Korda.Orm.Compiler.Lowering;
 
 // Dispatch only catalogue-bound, closed overloads to the ordinary fluent builders.
-internal sealed record StructuralDdlBuilder(object Receiver, Func<DdlCommand> Complete)
+internal sealed partial record StructuralDdlBuilder(object Receiver, Func<DdlCommand> Complete)
 {
     private static StructuralDdlBuilder Bind<V, O>(DdlBuilder<V, O> builder) =>
         new(builder, builder.ToCommand);
@@ -124,7 +124,7 @@ internal sealed record StructuralDdlBuilder(object Receiver, Func<DdlCommand> Co
             ("d05.entry.drop-view-if-exists", [string name]) => Bind(Sql.DropViewIfExists(name)),
             ("d01.entry.truncate-table", [SqlName name]) => Bind(Sql.TruncateTable(name)),
             ("d01.entry.truncate-table", [string name]) => Bind(Sql.TruncateTable(name)),
-            _ => null
+            _ => StartWithOperands(operation, args)
         };
 
     internal StructuralDdlBuilder? Apply(string operation, object?[] args) =>
@@ -232,6 +232,6 @@ internal sealed record StructuralDdlBuilder(object Receiver, Func<DdlCommand> Co
             ("d03.alter-domain-rename-constraint.to", DdlBuilder<D.Alter, D.Domain> parent, [SqlName name]) => Bind(parent.To(name)),
             ("d03.alter-domain-rename-constraint.to", DdlBuilder<D.Alter, D.Domain> parent, [string name]) => Bind(parent.To(name)),
             ("d03.alter-type-rename-value-to.to", DdlBuilder<D.Alter, D.Type> parent, [string name]) => Bind(parent.To(name)),
-            _ => null
+            _ => ApplyWithOperands(operation, args)
         };
 }

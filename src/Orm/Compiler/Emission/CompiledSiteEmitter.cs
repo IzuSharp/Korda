@@ -152,12 +152,9 @@ internal static class CompiledSiteEmitter
             (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(command, plan, replay, qualified);
         else if (plan.DeclaredCommand is { } sql)
             (edits, helpers, replayQuery) = DeclaredCommandEmitter.Build(plan, sql, replay, qualified);
-        else if (plan.Ddl is not null)
+        else if (plan.Ddl is { } structuralDdl)
         {
-            // The caller's lexical scope retains aliases and local constants on a profile miss.
-            // The structural proof excludes application code and the matching path never constructs the command.
-            edits = [new(query.Span, "new " + qualified + ".Args(static () => " + query + ")")];
-            helpers = $"    internal readonly struct Args(global::System.Func<{Orm}DdlCommand> replay) {{ internal {Orm}DdlCommand Replay() => replay(); }}";
+            (edits, helpers) = StructuralDdlEmitter.Build(structuralDdl, query, qualified);
             replayQuery = "field.Replay()";
         }
         else if (plan.SchemaReturning is { } rowMutation)
