@@ -184,6 +184,7 @@ internal sealed class ScalarExpressionEmitter
         }
         else edits.Add(new(syntax.Expression.Span, owner + "." + function));
 
+        if (node.ConstantValue is ConditionMap map) return EmitMap(node, map, type, function);
         var children = node.Operands.Select(child => Emit(child, root: false)).ToArray();
         var sources = new SortedDictionary<int, string>();
         var parameters = new List<string>();
@@ -334,6 +335,52 @@ internal sealed class ScalarExpressionEmitter
         recipes.Add(recipe);
         var ordinals = sources.Keys.ToImmutableArray();
         AppendGroup(type, function, ordinals, parameters, sources.Values);
+        return new(type, ordinals, replay);
+    }
+
+    private Group EmitMap(ScalarExpressionPlan node, ConditionMap map, string type, string function)
+    {
+        var sources = new SortedDictionary<int, string>();
+        var groupTypes = new List<string>();
+        string replay = Orm + "Sql.NoCondition()";
+        var array = RuntimeValuePlanner.SourceExpression(node.Invocation.Arguments.Single()).Span;
+        int position = array.Start;
+        for (int i = 0; i < map.Entries.Length; i++)
+        {
+            var entry = map.Entries[i].Syntax;
+            var arguments = entry switch
+            {
+                BaseObjectCreationExpressionSyntax { ArgumentList: { } args } => args,
+                InvocationExpressionSyntax invoke => invoke.ArgumentList,
+                _ => throw RewriteVerifier.Invalid("Unknown condition map entry syntax.")
+            };
+            string helper = function + "Pair" + i;
+            edits.Add(new(TextSpan.FromBounds(position, entry.SpanStart), i == 0 ? "(" : ", "));
+            edits.Add(new(TextSpan.FromBounds(entry.SpanStart, arguments.OpenParenToken.SpanStart), owner + "." + helper));
+            position = entry.Span.End;
+            var key = Emit(node.Operands[i], root: false);
+            string pair = "(" + key.Type + " Key, " + map.ValueType.Keyword + " Value)";
+            groupTypes.Add(pair);
+            helpers.AppendLine($"    internal static {pair} {helper}({key.Type} key, {map.ValueType.Keyword} value) => (key, value);");
+            string item = map.Entries.Length == 1 ? "entries" : "entries.Item" + (i + 1);
+            foreach (int slot in key.Ordinals) sources.Add(slot, item + ".Key.C" + slot);
+            int ordinal = node.RawOperands[i].CaptureOrdinal;
+            var descriptor = site.Captures[ordinal].Descriptor;
+            string member = map.ValueType.Carrier == SpecialType.System_String && descriptor.Nullability == SqlNullability.Nullable
+                ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + map.ValueType.Member;
+            sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + member + ", " + item + ".Value)");
+            replay = Orm + "ConditionOperations.And(" + replay + ", " + Orm + "FieldOperations.Eq(" + key.Replay +
+                ", global::" + Frozen + "(in field.C" + ordinal + ")))";
+        }
+        if (groupTypes.Count == 0) edits.Add(new(array, "default(global::System.ValueTuple)"));
+        else edits.Add(new(TextSpan.FromBounds(position, array.End), ")"));
+        string input = groupTypes.Count switch
+        {
+            0 => "global::System.ValueTuple", 1 => groupTypes[0], _ => "(" + string.Join(", ", groupTypes) + ")"
+        };
+        var ordinals = sources.Keys.ToImmutableArray();
+        recipes.Add(node.Binding.ReplayRecipeId!);
+        AppendGroup(type, function, ordinals, [input + " entries"], sources.Values);
         return new(type, ordinals, replay);
     }
 

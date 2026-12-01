@@ -761,6 +761,42 @@ internal static partial class Program
             throw new Exception("Declared typed holes must retain original source order independently of their physical occurrences.");
     }
 
+    private static void CheckConditionMap(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        bool? match = Sql.Select(Sql.Field(Sql.Condition(new KeyValuePair<Field<int>, int>[] {
+            new(value: Read(3, "first-value"), key: Sql.Value(Read(3, "first-key"))),
+            KeyValuePair.Create(Sql.Value(Read(4, "second-key")), Read(4, "second-value")) })))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? nullable = Sql.Select(Sql.Field(Sql.Condition(new[] {
+            KeyValuePair.Create(Sql.Value<string>(Read("present", "text-key")), Read((string)null!, "text-value")) })))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? different = Sql.Select(Sql.Field(Sql.Condition(new[] { KeyValuePair.Create(Sql.Literal((short)5), (short)-5) })))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (match != true || nullable.HasValue || different != false || slots != (limit == 32766 ? 0 : 7) ||
+            string.Join(",", Events) != "first-value,first-key,second-key,second-value,text-key,text-value")
+            throw new Exception("The condition map must preserve field descriptors, enumeration order and SQL equality results.");
+        Events.Clear();
+        try
+        {
+            _ = Sql.Select(Sql.Field(Sql.Condition(new KeyValuePair<Field<int>, int>[] {
+                new(Sql.Value(Read(1, "first-key")), Read(1, "first-value")),
+                new(value: FailingValue(), key: Sql.Value(Read(2, "unreached-key"))) })))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            throw new Exception("The second map value should throw before its key.");
+        }
+        catch (ArithmeticException) when (string.Join(",", Events) == "first-key,first-value,failure") { }
+
+        static int FailingValue()
+        {
+            Events.Add("failure");
+            throw new ArithmeticException();
+        }
+
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -792,6 +828,7 @@ internal static partial class Program
             CheckConditionModel(connection, services, limit);
             CheckSubqueryPredicates(connection, services, limit);
             CheckFragmentPredicate(connection, services, limit);
+            CheckConditionMap(connection, services, limit);
             CheckAppendedConditions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);

@@ -218,6 +218,19 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
     private Condition Predicate(ScalarExpressionPlan expression)
     {
         var operands = expression.Operands;
+        if (expression.ConstantValue is ConditionMap map)
+        {
+            var condition = Sql.NoCondition();
+            foreach (var (operand, raw) in operands.Zip(expression.RawOperands))
+            {
+                var field = ProjectedField(operand, map.ValueType, null);
+                var captured = Captured(raw.CaptureOrdinal, field.TypeDescriptor);
+                var comparison = SqlSemanticBuilder.CheckedCompare(ComparisonKind.Eq, QueryProjection.Payload(field).Node,
+                    field.TypeDescriptor, captured, captured.Type);
+                condition = condition.And(new Condition(comparison, ParameterValues.Empty));
+            }
+            return condition;
+        }
         if (BooleanRecipe.IsFold(expression.Binding))
         {
             if (expression.Binding.OperationId == "model.a04.conditionoperations.addconditions")

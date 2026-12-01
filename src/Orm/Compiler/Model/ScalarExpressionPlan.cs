@@ -1,3 +1,4 @@
+using Microsoft.CodeAnalysis;
 using System.Collections.Immutable;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -19,6 +20,8 @@ internal sealed record DeclaredPredicate(SqlProfile Profile, string Text)
         _ => throw new InvalidOperationException("Unknown declared fragment profile.")
     };
 }
+
+internal sealed record ConditionMap(ScalarValueType ValueType, ImmutableArray<IOperation> Entries);
 
 // Operands follow parameter order. The evaluation groups retain source order independently.
 internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOperation Invocation,

@@ -70,6 +70,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (id is "model.a00.field-operand.typed" or "declared.condition") return Witness(call, binding, parentGroup);
         if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
             return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
+        if (BooleanRecipe.IsMap(binding)) return Map(call, binding, parentGroup);
         if (BooleanRecipe.IsFold(binding) || BooleanRecipe.IsDeclaredText(id)) return Fold(call, binding, parentGroup);
         if (BooleanRecipe.Arity(id) is int arity)
             return Composite(call, binding, null, arity, false, parentGroup);
@@ -113,6 +114,61 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (IntegerFieldRecipe.TryGet(binding, out var recipe))
             return Composite(call, binding, field, recipe.Arity, allowRawRight: false, parentGroup);
         return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
+    }
+
+    private ScalarExpressionPlan? Map(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        var list = call.Arguments.Single();
+        var sequence = list.Value;
+        if (sequence is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } converted) sequence = converted.Operand;
+        if (call.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } type ||
+            sequence is not IArrayCreationOperation { Type: IArrayTypeSymbol { ElementType: INamedTypeSymbol pair }, Initializer: { } items } ||
+            !SymbolEqualityComparer.Default.Equals(pair.OriginalDefinition, model.Compilation.GetTypeByMetadataName("System.Collections.Generic.KeyValuePair`2")))
+            return Reject(list.Value, "ORMPC004", "The condition map requires a fresh finite sequence of typed field/value pairs.");
+        int id = nextGroup++;
+        var keys = ImmutableArray.CreateBuilder<ScalarExpressionPlan>(items.ElementValues.Length);
+        var descriptors = new List<SqlTypeDescriptor>();
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        for (int index = 0; index < items.ElementValues.Length; index++)
+        {
+            var pairSource = items.ElementValues[index];
+            // Roslyn wraps target-typed new(...) in an implicit object-creation conversion.
+            if (pairSource is IConversionOperation { IsImplicit: true, OperatorMethod: null,
+                    Syntax: ImplicitObjectCreationExpressionSyntax, Operand: IObjectCreationOperation created }) pairSource = created;
+            var arguments = pairSource switch
+            {
+                IObjectCreationOperation { Constructor: { } constructor, Arguments: var args } when
+                    SymbolEqualityComparer.Default.Equals(constructor.ContainingType, pair) => args,
+                IInvocationOperation { TargetMethod: { IsStatic: true, Name: "Create" } create, Arguments: var args } when
+                    SymbolEqualityComparer.Default.Equals(create.ContainingType, model.Compilation.GetTypeByMetadataName("System.Collections.Generic.KeyValuePair")) => args,
+                _ => default
+            };
+            if (arguments.IsDefault || arguments.Length != 2)
+                return Reject(pairSource, "ORMPC004", "Each condition map element requires a direct key/value construction.");
+            foreach (var arg in arguments)
+            {
+                var syntax = RuntimeValuePlanner.SourceExpression(arg);
+                int start = Steps.Count, group = nextGroup;
+                bool key = arg.Parameter!.Ordinal == 0;
+                if (key)
+                {
+                    var operand = Build(arg.Value, id);
+                    if (operand is null) return null;
+                    keys.Add(operand);
+                    descriptors.Add(ScalarValueType.UsesInferredText(operand.Binding, operand.Invocation.TargetMethod)
+                        ? SqlTypes.NullableText.Descriptor : type.Descriptor);
+                }
+                bool nested = nextGroup != group;
+                int step = Steps.Count;
+                var kind = !key ? EvaluationInputKind.RawValue : nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier;
+                Steps.Add(new(step, EvaluationStepKind.Value, syntax.Span, [.. Enumerable.Range(start, step - start)], arg.Parameter.Type));
+                inputs.Add(new(inputs.Count, step, kind, arg.Parameter.Type, arg.Value, syntax.Span, model.GetConversion(syntax, token), 0,
+                    index, nested ? group : null, null));
+            }
+        }
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var raw = FinishGroup(call, binding, operation, inputs, id, parentGroup, descriptors);
+        return new(binding, call, new ConditionMap(type, items.ElementValues), null, keys.MoveToImmutable(), raw);
     }
 
     private ScalarExpressionPlan? Witness(IInvocationOperation call, MethodBinding binding, int? parentGroup)
@@ -358,7 +414,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
     }
 
     private ImmutableArray<RawOperandCapture> FinishGroup(IInvocationOperation call, MethodBinding binding,
-        BoundOperation operation, ImmutableArray<EvaluationGroupInput>.Builder inputs, int group, int? parentGroup)
+        BoundOperation operation, ImmutableArray<EvaluationGroupInput>.Builder inputs, int group, int? parentGroup,
+        IReadOnlyList<SqlTypeDescriptor>? elementTypes = null)
     {
         // All operands have been evaluated in C# source order. The registered Fluent body
         // snapshots its raw arguments in declared parameter order, even for named calls.
@@ -374,6 +431,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                 [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
             var descriptor = Metadata(value.ParameterType, model.Compilation,
+                elementTypes is not null ? elementTypes[value.ExpandedElementIndex!.Value] :
                 ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null);
             Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
                 capture, null, step, result.Count));
