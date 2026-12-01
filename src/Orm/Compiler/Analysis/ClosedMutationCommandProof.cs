@@ -7,13 +7,13 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
-    internal static ClosedMergeCommand? ReadClosedMergeCommand(IInvocationOperation call, KnownMethodMatcher matcher, out string diagnostic)
+    internal static ClosedMutationCommand? ReadClosedMutationCommand(IInvocationOperation call, KnownMethodMatcher matcher, out string diagnostic)
     {
         diagnostic = "ORMPC004";
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
         try
         {
-            if (Declaration(call, matcher, bindings) is not Mutation command || command is not (KeyedMerge or MergeBuilder) ||
+            if (Declaration(call, matcher, bindings) is not Mutation command || command is not (KeyedMerge or MergeBuilder or InsertBuilder) ||
                 !ReferenceEquals(command.Captured, ParameterValues.Empty)) return null;
 
             var reads = ImmutableArray.CreateBuilder<ILocalReferenceOperation>();
@@ -24,7 +24,7 @@ internal static partial class NameInspectionLiteral
                     // Only pre-existing immutable declarations may move into the frozen replay arguments.
                     if (local.Local.RefKind != RefKind.None || local.Type is not INamedTypeSymbol type ||
                         type.ContainingNamespace.ToDisplayString() != "Korda.Orm" ||
-                        type.Name is not ("Field" or nameof(WithClause) or nameof(Table))) return null;
+                        type.Name is not ("Field" or nameof(WithClause) or nameof(Table) or nameof(MergeBuilder) or nameof(MergeModelAction))) return null;
                     reads.Add(local);
                 }
                 else if (part is IPropertyReferenceOperation prop &&
