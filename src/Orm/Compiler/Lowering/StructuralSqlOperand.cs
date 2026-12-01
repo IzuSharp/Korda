@@ -121,6 +121,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
+        if (TryReadLocator(input, out var physical)) return physical;
         if (TryReadTemporal(input, out var dateValue)) return dateValue;
         if (TryReadEnumIndex(input, out var enumValue)) return enumValue;
         if (TryReadSequence(input, out var sequenceValue)) return sequenceValue;
@@ -188,7 +189,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (input is ILocalReferenceOperation { Type: { } localType } local && localType.ToDisplayString() == "Korda.Orm.Table")
         {
             var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
-            var retained = NameInspectionLiteral.ReadRetainedPhysicalTable(local, matcher, bindings)
+            var retained = NameInspectionLiteral.ReadRetainedPhysicalTable(local, matcher, bindings) ?? ReadLocatorDeclaration(local)
                 ?? throw new Unproved(local, "ORMPC004", "The table must be an unchanged physical declaration.");
             recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
             TableReads.Add(local);

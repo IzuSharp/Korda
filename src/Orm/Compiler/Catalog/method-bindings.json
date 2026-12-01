@@ -527880,6 +527880,369 @@
       "EvaluationRecipeId": "capture-value",
       "ReplayRecipeId": "Korda.Orm.Sql.PercentileDisc",
       "AvailabilityId": "aggregate.percentileDisc"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PhysicalRowLocators.GetRowIdTable``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+      "MethodName": "GetRowIdTable",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Table",
+      "OperationId": "relation.rowid.get-row-id-table",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PhysicalRowLocators.GetRowIdTable",
+      "ResultRuleId": "relation.physical-locator",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.PhysicalRowLocators.GetRowIdTable",
+      "AvailabilityId": "relation.rowid.get-row-id-table"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PhysicalRowLocators.PostgresOid(Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+      "MethodName": "PostgresOid",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "postgresql.declared-oid",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PhysicalRowLocators.PostgresOid",
+      "ResultRuleId": "relation.physical-locator",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.PhysicalRowLocators.PostgresOid",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PhysicalRowLocators.PostgresTupleId``1(Korda.Orm.Table,Korda.Orm.SqlType{``0},System.String)",
+      "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+      "MethodName": "PostgresTupleId",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.SqlType`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "relation.rowid",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "table.metadata"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PhysicalRowLocators.PostgresTupleId",
+      "ResultRuleId": "relation.physical-locator",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.PhysicalRowLocators.PostgresTupleId",
+      "AvailabilityId": "postgresql.tid"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PhysicalRowLocators.RowId(Korda.Orm.Table,Korda.Orm.SqlType{Korda.Orm.SqlTupleId})",
+      "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+      "MethodName": "RowId",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.SqlType`1<Korda.Orm.SqlTupleId>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.SqlTupleId>",
+      "OperationId": "relation.rowid",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PhysicalRowLocators.RowId",
+      "ResultRuleId": "relation.physical-locator",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.PhysicalRowLocators.RowId",
+      "AvailabilityId": "postgresql.tid"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PhysicalRowLocators.RowId(Korda.Orm.Table,Korda.Orm.SqlType{System.Int64})",
+      "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+      "MethodName": "RowId",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.SqlType`1<System.Int64>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "relation.rowid",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PhysicalRowLocators.RowId",
+      "ResultRuleId": "relation.physical-locator",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.PhysicalRowLocators.RowId",
+      "AvailabilityId": "sqlite.rowid"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PhysicalRowLocators.SqliteRowId(Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+      "MethodName": "SqliteRowId",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "sqlite.unqualified-rowid",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PhysicalRowLocators.SqliteRowId",
+      "ResultRuleId": "relation.physical-locator",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.PhysicalRowLocators.SqliteRowId",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PhysicalRowLocators.WithPostgresHeap(Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+      "MethodName": "WithPostgresHeap",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Table",
+      "OperationId": "relation.physical-witness",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PhysicalRowLocators.WithPostgresHeap",
+      "ResultRuleId": "relation.physical-locator",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.PhysicalRowLocators.WithPostgresHeap",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PhysicalRowLocators.WithPostgresRowIdTable``1(Korda.Orm.Field{``0},Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+      "MethodName": "WithPostgresRowIdTable",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "relation.rowid",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PhysicalRowLocators.WithPostgresRowIdTable",
+      "ResultRuleId": "relation.physical-locator",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.PhysicalRowLocators.WithPostgresRowIdTable",
+      "AvailabilityId": "postgresql.tid"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PhysicalRowLocators.WithRowIdTable(Korda.Orm.Field{System.Int64},Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+      "MethodName": "WithRowIdTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Int64>",
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "relation.rowid",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PhysicalRowLocators.WithRowIdTable",
+      "ResultRuleId": "relation.physical-locator",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.PhysicalRowLocators.WithRowIdTable",
+      "AvailabilityId": "sqlite.rowid"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PhysicalRowLocators.WithSqliteRowId(Korda.Orm.Table,System.Boolean)",
+      "DeclaringType": "Korda.Orm.PhysicalRowLocators",
+      "MethodName": "WithSqliteRowId",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "System.Boolean"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Table",
+      "OperationId": "relation.physical-witness",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "boolean"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PhysicalRowLocators.WithSqliteRowId",
+      "ResultRuleId": "relation.physical-locator",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.PhysicalRowLocators.WithSqliteRowId",
+      "AvailabilityId": "default"
     }
   ]
 }
