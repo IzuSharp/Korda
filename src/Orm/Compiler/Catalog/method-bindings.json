@@ -478518,6 +478518,186 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.JsonModelOperations.WithIsJsonField",
       "AvailabilityId": "model.e13.isjson.replace-field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Json(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Json",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.JsonText",
+      "OperationId": "document.json-data",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Json",
+      "ResultRuleId": "structural.document",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Json",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonData(Korda.Orm.JsonText)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonData",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonText"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "document.json-data",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document.json-data"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonData",
+      "ResultRuleId": "structural.text",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonData",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonOrNull(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonOrNull",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Nullable`1<Korda.Orm.JsonText>",
+      "OperationId": "document.json-data",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonOrNull",
+      "ResultRuleId": "structural.document",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonOrNull",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonData(Korda.Orm.JsonbText)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonData",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonbText"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "document.jsonb-data",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document.json-data"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonData",
+      "ResultRuleId": "structural.text",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonData",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Jsonb(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Jsonb",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.JsonbText",
+      "OperationId": "document.jsonb-data",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Jsonb",
+      "ResultRuleId": "structural.document",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Jsonb",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbOrNull(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbOrNull",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Nullable`1<Korda.Orm.JsonbText>",
+      "OperationId": "document.jsonb-data",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbOrNull",
+      "ResultRuleId": "structural.document",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbOrNull",
+      "AvailabilityId": "default"
     }
   ]
 }
