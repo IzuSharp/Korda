@@ -59,6 +59,15 @@ internal static class ConditionalFunctionCases
         Add(Sql.IfNull(Sql.Value(3m), 7m));
         Add(Sql.If(Sql.True(), Sql.Value(true), false));
 
+        Add(Sql.Value((int?)int.MinValue));
+        Add(Sql.Literal((int?)null));
+        Add(Sql.Value((long?)long.MaxValue));
+        Add(Sql.Literal((long?)-1L));
+        Add(Sql.Value((double?)2.25));
+        Add(Sql.Literal((double?)null));
+        Add(Sql.Value((decimal?)decimal.MinValue));
+        Add(Sql.Literal((decimal?)3.50m));
+
         var methods = cases.Select((test,i) => $"object Q{i}(OrmSession s) => Sql.Select({test.Source}).First(s);");
         const string negatives = """
             object Mismatched(OrmSession s) => Sql.Select(Sql.If(Sql.Unknown(), Sql.Value("v", SqlTypes.Text), Sql.Value<string?>("b"))).First(s);
