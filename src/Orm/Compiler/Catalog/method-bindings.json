@@ -488261,6 +488261,296 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.EnumType",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableRecord`1.Key",
+      "DeclaringType": "Korda.Orm.SqlTableRecord`1",
+      "MethodName": "Key",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlRowRecord`1<Korda.Orm.RowExpressionN>",
+      "OperationId": "row.record-key",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableRecord`1.Key",
+      "ResultRuleId": "row.record-key",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableRecord`1.Key",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.AlterSequence``1(Korda.Orm.SqlSequence{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "AlterSequence",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlSequence`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+      "OperationId": "d06.entry.alter-sequence",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.AlterSequence",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.AlterSequence",
+      "AvailabilityId": "d06.entry.alter-sequence"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.AlterSequenceIfExists``1(Korda.Orm.SqlSequence{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "AlterSequenceIfExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlSequence`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Sequence>",
+      "OperationId": "d06.entry.alter-sequence-if-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.AlterSequenceIfExists",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.AlterSequenceIfExists",
+      "AvailabilityId": "d06.entry.alter-sequence-if-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateSequence``1(Korda.Orm.SqlSequence{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateSequence",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlSequence`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+      "OperationId": "d06.entry.create-sequence",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateSequence",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateSequence",
+      "AvailabilityId": "d06.entry.create-sequence"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateSequenceIfNotExists``1(Korda.Orm.SqlSequence{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateSequenceIfNotExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlSequence`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Sequence>",
+      "OperationId": "d06.entry.create-sequence-if-not-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateSequenceIfNotExists",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateSequenceIfNotExists",
+      "AvailabilityId": "d06.entry.create-sequence-if-not-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DropSequence``1(Korda.Orm.SqlSequence{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DropSequence",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlSequence`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Sequence>",
+      "OperationId": "d06.entry.drop-sequence",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DropSequence",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.DropSequence",
+      "AvailabilityId": "d06.entry.drop-sequence"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DropSequenceIfExists``1(Korda.Orm.SqlSequence{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DropSequenceIfExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlSequence`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Sequence>",
+      "OperationId": "d06.entry.drop-sequence-if-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DropSequenceIfExists",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.DropSequenceIfExists",
+      "AvailabilityId": "d06.entry.drop-sequence-if-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlSequence`1.WithOptions(Korda.Orm.Field{`0},Korda.Orm.Field{`0},Korda.Orm.Field{`0},Korda.Orm.Field{`0},Korda.Orm.Field{`0},System.Boolean)",
+      "DeclaringType": "Korda.Orm.SqlSequence`1",
+      "MethodName": "WithOptions",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!0>",
+        "Korda.Orm.Field`1<!0>",
+        "Korda.Orm.Field`1<!0>",
+        "Korda.Orm.Field`1<!0>",
+        "Korda.Orm.Field`1<!0>",
+        "System.Boolean"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlSequence`1<!0>",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "literal.boolean"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlSequence`1.WithOptions",
+      "ResultRuleId": "sequence.closed-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlSequence`1.WithOptions",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "ddl",
+          "OperationId": "public.d06.sequence.options",
+          "AvailabilityId": "public.d06.sequence.options"
+        },
+        {
+          "ReceiverKind": "metadata",
+          "OperationId": "metadata.sequence.replace-options",
+          "AvailabilityId": "metadata.sequence.replace-options"
+        },
+        {
+          "ReceiverKind": "sequence",
+          "OperationId": "sequence.declaration",
+          "AvailabilityId": "default"
+        }
+      ]
     }
   ]
 }

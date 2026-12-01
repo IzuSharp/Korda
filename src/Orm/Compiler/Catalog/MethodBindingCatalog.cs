@@ -58,13 +58,14 @@ internal sealed class MethodBindingCatalog
                 bool jsonAccess = JsonAccessBinding.NeedsReceivers(signature);
                 bool jsonMetadata = JsonConstructorBinding.NeedsReceivers(signature);
                 bool sharedData = SharedDataBinding.NeedsReceivers(signature);
+                bool sequenceOptions = SequenceOptionsBinding.Requires(signature);
                 bool compositeQualifier = CompositeQualifierBinding.Requires(signature);
                 bool xmlModel = XmlDocumentBinding.NeedsReceivers(signature);
-                if (!contextual && (compositeQualifier || sharedData || xmlModel || declaredValue || ddl || control || jsonAccess || jsonMetadata || ReturningBinding.IsFixed(signature)))
+                if (!contextual && (sequenceOptions || compositeQualifier || sharedData || xmlModel || declaredValue || ddl || control || jsonAccess || jsonMetadata || ReturningBinding.IsFixed(signature)))
                     throw CatalogValidator.Invalid("The operation requires its receiver table.");
                 var receivers = !contextual ? [] : declaredValue ? PostgresValueBinding.Read(row, signature) :
                     ddl ? DdlReceiverBinding.Read(row, signature) : control ? ControlNameBinding.Read(row, signature) :
-                    compositeQualifier ? CompositeQualifierBinding.Read(row, signature) : sharedData ? SharedDataBinding.Read(row, signature) : xmlModel ? XmlDocumentBinding.Read(row, signature) : jsonAccess ? JsonAccessBinding.Read(row, signature) : jsonMetadata ? JsonConstructorBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
+                    sequenceOptions ? SequenceOptionsBinding.Read(row, signature) : compositeQualifier ? CompositeQualifierBinding.Read(row, signature) : sharedData ? SharedDataBinding.Read(row, signature) : xmlModel ? XmlDocumentBinding.Read(row, signature) : jsonAccess ? JsonAccessBinding.Read(row, signature) : jsonMetadata ? JsonConstructorBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
                 entries.Add((new(contextual ? null : Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,
                     CatalogValidator.EnumValue<ReceiverRole>(row.GetProperty("ReceiverRole")), roles, Get("SemanticRecipeId"),
                     Get("ResultRuleId"), Get("EvaluationRecipeId"), replay, contextual ? null : Get("AvailabilityId")) { ReceiverOperations = receivers }, signature));

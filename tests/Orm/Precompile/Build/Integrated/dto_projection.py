@@ -35,6 +35,12 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    keyed = [site for site in sites if "row.record-key" in site["bindingIds"]]
+    assert len(keyed) == 1 and len(keyed[0]["templates"]) == 1
+    sites = [site for site in sites if site not in keyed]
+    options = [site for site in sites if "metadata.sequence.replace-options" in site["bindingIds"]]
+    assert len(options) == 1 and len(options[0]["templates"]) == 1
+    sites = [site for site in sites if site not in options]
     enum_indices = [site for site in sites if "enum.index" in site["bindingIds"]]
     assert len(enum_indices) == 2 and all(len(site["templates"]) == 1 for site in enum_indices)
     sites = [site for site in sites if site not in enum_indices]

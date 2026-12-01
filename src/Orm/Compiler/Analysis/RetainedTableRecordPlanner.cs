@@ -18,6 +18,12 @@ internal sealed partial class ScalarExpressionPlanner
         var types = projection.Shape.Columns.Select(column => column.Type).ToImmutableArray();
         if (types.Any(type => type != ScalarValueType.Of(type).Descriptor && type != SqlTypes.NullableText.Descriptor))
             return Reject(call, "ORMPC012", "The retained record component needs its exact portable capture descriptor.");
+        var retained = new RetainedRecordSource(source, projection.Fields);
+        if (call.Parent is IInvocationOperation key && matcher.Match(key.TargetMethod).Binding?.OperationId == "row.record-key")
+        {
+            try { retained = retained with { KeyPositions = [.. SqlTableRecord<DynamicRecord>.PrimaryKeyOrdinals((query.Node as SelectNode)?.From, projection.Fields)] }; }
+            catch (KordaOrmException error) { return Reject(key, "ORMPC008", error.Message); }
+        }
         int group = nextGroup++;
         var evaluation = RuntimeValuePlanner.Describe(call, binding, model, token);
         int read = Steps.Count;
@@ -27,7 +33,7 @@ internal sealed partial class ScalarExpressionPlanner
             model.GetConversion((ExpressionSyntax)source.Syntax, token), -1, null, null, null));
         inputs.Add(Input(argument, evaluation, 1, EvaluationInputKind.RawValue, [], null));
         var captures = FinishGroup(call, binding, evaluation, inputs, group, parentGroup, receiverTypes: types);
-        return new(binding, call, new RetainedRecordSource(source, projection.Fields), null, [], captures)
+        return new(binding, call, retained, null, [], captures)
             { RecordConversions = [.. projection.Shape.Columns.Select(column => column.ConversionId)] };
     }
 }

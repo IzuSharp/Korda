@@ -1043,6 +1043,14 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                     tableRecordRow = rowBinding;
                     owner = tableRecord;
                 }
+                else if (owner is IInvocationOperation { Instance: IInvocationOperation tableRecordCall } key &&
+                    matcher.Match(key.TargetMethod).Binding is { OperationId: "row.record-key" } keyBinding)
+                {
+                    if (recordRowProperty?.OperationId != "model.n01.record.read-valuesrow")
+                        return Reject(value, "ORMPC003", "Reading the key's physical fields requires their declaring SQL scope.");
+                    tableRecordRow = keyBinding;
+                    owner = tableRecordCall;
+                }
                 if (owner is not IInvocationOperation record) return Reject(value, "ORMPC003", "The record must have a proved construction.");
                 if (recordRowProperty?.OperationId is not ("model.n01.record.read-fieldsrow" or "model.n01.record.read-valuesrow") ||
                     matcher.Match(record.TargetMethod).Binding?.OperationId != "row.record")

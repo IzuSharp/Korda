@@ -141,6 +141,11 @@ var orderRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonA
 aggregateOrder["ReceiverOperations"]![2]!["AvailabilityId"] = "aggregate.modifier.orderBy";
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(orderRows.ToJsonString())), "the ordered aggregate requires the combined-aggregate availability");
 
+var sequenceOptionsRow = rows.Single(row => (string?)row!["DeclaringType"] == "Korda.Orm.SqlSequence`1" && (string?)row["MethodName"] == "WithOptions")!.DeepClone();
+var optionRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(sequenceOptionsRow) };
+sequenceOptionsRow["ReceiverOperations"]![0]!["OperationId"] = sequenceOptionsRow["ReceiverOperations"]![1]!["OperationId"]!.DeepClone();
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(optionRows.ToJsonString())), "a sequence DDL target cannot claim a metadata use");
+
 var qualifierRow = rows.Single(row => (string?)row!["DocumentationId"] == "M:Korda.Orm.SqlCompositePath.get_Qualifier")!.DeepClone();
 var qualifierRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(qualifierRow) };
 qualifierRow["ReceiverOperations"]![0]!["OperationId"] = qualifierRow["ReceiverOperations"]![1]!["OperationId"]!.DeepClone();

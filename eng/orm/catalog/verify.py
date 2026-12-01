@@ -157,6 +157,16 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                 any((row["OperationId"], row["AvailabilityId"]) not in cells for cells in profile_cells.values())):
             raise ValueError(f"ORMPC026 unavailable SQL/XML or aggregate binding for {row['DocumentationId']}")
         shared = (row["DeclaringType"], row["MethodName"])
+        if shared == ("Korda.Orm.SqlSequence`1", "WithOptions"):
+            routes = [("ddl", "public.d06.sequence.options", "public.d06.sequence.options"),
+                      ("metadata", "metadata.sequence.replace-options", "metadata.sequence.replace-options"),
+                      ("sequence", "sequence.declaration", "default")]
+            expected = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": cell} for kind, op, cell in routes]
+            if (row.get("ReceiverOperations") != expected or row["ReceiverRole"] != "Descriptor" or row["ResultRuleId"] != "sequence.closed-options" or
+                    row["OperationId"] is not None or row["AvailabilityId"] is not None or operations.get(key) != {op for _, op, _ in routes} or
+                    any((op, cell) not in cells for cells in profile_cells.values() for _, op, cell in routes)):
+                raise ValueError("ORMPC026 invalid declared sequence option routes")
+            continue
         if shared == ("Korda.Orm.SqlCompositePath", "get_Qualifier"):
             routes = [("path-field", "model.n04.udtpathfield.read-getqualifier"),
                       ("table-field", "model.n04.udtpathtablefield.read-getqualifier")]
