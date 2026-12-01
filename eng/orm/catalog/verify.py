@@ -26,6 +26,18 @@ def binding_key(row):
 
 def rendering_abi(row):
     # These C07 boundaries consume a query/template. They do not contribute SQL signatures.
+    nonquery = {
+        "M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)":
+            ("Rendering", "Korda.Orm.SqlRenderer", "Render", ["Korda.Orm.SqlStatement", "Korda.Orm.SqlProfile", "Korda.Orm.RenderShape"],
+             "Korda.Orm.RenderedMutationTemplate", "execution.render"),
+        "M:Korda.Orm.RenderedMutationTemplate.Bind(Korda.Orm.ParameterValues)":
+            ("Contracts", "Korda.Orm.RenderedMutationTemplate", "Bind", ["Korda.Orm.ParameterValues"], "Korda.Orm.BoundMutation", "execution.bind"),
+    }
+    if row["DocumentationId"] in nonquery:
+        assembly, *expected = nonquery[row["DocumentationId"]]
+        return (row["Assembly"] == f"Korda.Orm.{assembly}, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null" and
+                [row[key] for key in ("DeclaringType", "MethodName", "ParameterTypes", "ReturnType", "OperationId")] == expected and
+                row["GenericArity"] == 0 and row["RefKinds"] == ["none"] * len(row["ParameterTypes"]))
     if row["Assembly"] != "Korda.Orm.Rendering, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null":
         return False
     generic = "`1<!!0>"
