@@ -62,6 +62,11 @@ internal static partial class Program
         return result;
     }
 
+    private static string? ReplacedJsonPredicate(OrmSession session, string source, string? text) =>
+        Sql.Select(Sql.Literal<string>("row")).Where(Sql.Value(Read(source, "original"), SqlTypes.Text)
+            .IsNotJson().WithIsJsonField(Sql.Value(Read(text, "replacement"))))
+            .FirstOrDefault(Read(session, "session"));
+
     private static string? WideScalarComparison(OrmSession session, long left, long right) =>
         Sql.Select(Sql.Literal<string>("row")).Where(FieldOperations.Lt<long>(
             right: Sql.Value(Read(right, "B")), left: Sql.Value(Read(left, "A")))).FirstOrDefault(Read(session, "session"));

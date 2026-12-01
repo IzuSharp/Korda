@@ -59,6 +59,9 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         }
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or "atom.a04.noCondition" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
+        if (id is "document.is-json" or "document.is-not-json" or "model.e13.isjson.replace-field" &&
+            call.TargetMethod.TypeArguments is not [{ SpecialType: SpecialType.System_String }])
+            return Reject(call, "ORMPC012", "The compiled JSON test requires a proved text operand.");
         if (id is "atom.a04.isTrue" or "atom.a04.isFalse" &&
             (call.TargetMethod.TypeArguments is not [var truthCarrier] || ScalarValueType.Find(truthCarrier)?.Descriptor.Id.Value
                 is not ("boolean" or "int16" or "int32" or "int64" or "float64" or "decimal" or "text")))

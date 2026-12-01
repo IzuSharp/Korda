@@ -478389,6 +478389,135 @@
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.Sql.StringToArray",
       "AvailabilityId": "array.from-string"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.IsJson``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "IsJson",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "document.is-json",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.IsJson",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.IsJson",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.IsNotJson``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "IsNotJson",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "document.is-not-json",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.IsNotJson",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.IsNotJson",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JsonModelOperations.GetIsJsonField(Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.JsonModelOperations",
+      "MethodName": "GetIsJsonField",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.e13.isjson.read-field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JsonModelOperations.GetIsJsonField",
+      "ResultRuleId": "field.retain-descriptor",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.JsonModelOperations.GetIsJsonField",
+      "AvailabilityId": "model.e13.isjson.read-field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JsonModelOperations.WithIsJsonField``1(Korda.Orm.Condition,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.JsonModelOperations",
+      "MethodName": "WithIsJsonField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.e13.isjson.replace-field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JsonModelOperations.WithIsJsonField",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.JsonModelOperations.WithIsJsonField",
+      "AvailabilityId": "model.e13.isjson.replace-field"
     }
   ]
 }

@@ -356,6 +356,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             return expression.Binding.OperationId switch
             {
                 _ when expression.ConstantValue is ScalarFieldModel => (SqlFieldOperand)ReadConditionalModel(expression),
+                "model.e13.isjson.read-field" => Predicate(operand).GetIsJsonField(),
                 "model.a06.patternmodel.getpattern" => Predicate(operand).GetPattern(),
                 "model.a06.patternmodel.getpatternvalue" => Predicate(operand).GetPatternValue(),
                 "model.a03.castmodel.getcastfield" => new SqlFieldOperand(global::Korda.Orm.CastModel.Source(
@@ -366,7 +367,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
                 _ => throw new InvalidOperationException("Unplanned scalar operand source.")
             };
         }
-        catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002")
+        catch (KordaOrmException error) when (error.Code is "KORM-QUERY-002" or "KORM-QUERY-004")
         {
             throw new ScalarValidationException(expression.Invocation, error);
         }
@@ -442,6 +443,11 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "model.a04.conditionoperations.and.template": return ConditionOperand(operands[0]).And(Fragment(operands[1]));
             case "model.a04.conditionoperations.or.template": return ConditionOperand(operands[0]).Or(Fragment(operands[1]));
             case "model.a04.conditionoperations.xor.template": return ConditionOperand(operands[0]).Xor(Fragment(operands[1]));
+            case "document.is-json": return Text(operands[0]).IsJson();
+            case "document.is-not-json": return Text(operands[0]).IsNotJson();
+            case "model.e13.isjson.replace-field":
+                try { return Predicate(operands[0]).WithIsJsonField(Text(operands[1])); }
+                catch (KordaOrmException invalid) { throw new ScalarValidationException(expression.Invocation, invalid); }
             case "pg-type.range-contains": return PostgresRangeContains(expression);
             case "model.operator-converse":
                 try { return Predicate(operands.Single()).Converse(); }

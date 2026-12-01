@@ -70,6 +70,12 @@ internal static class BooleanPredicateCases
         cases.Add(("Sql.Value(0L).IsFalse()", Sql.Value(0L).IsFalse()));
         cases.Add(("Sql.Value((short?)null).IsTrue()", Sql.Value((short?)null).IsTrue()));
         cases.Add(("Sql.Value(\"yes\").IsTrue()", Sql.Value("yes").IsTrue()));
+        cases.Add(("Sql.Value(\"{}\",SqlTypes.Text).IsJson()", Sql.Value("{}", SqlTypes.Text).IsJson()));
+        cases.Add(("Sql.Value((string?)null).IsNotJson()", Sql.Value((string?)null).IsNotJson()));
+        cases.Add(("Sql.Value(\"{}\",SqlTypes.Text).IsNotJson().WithIsJsonField(Sql.Value(\"bad\",SqlTypes.Text))",
+            Sql.Value("{}", SqlTypes.Text).IsNotJson().WithIsJsonField(Sql.Value("bad", SqlTypes.Text))));
+        cases.Add(("Sql.Value(\"[1]\",SqlTypes.Text).IsNotJson().GetIsJsonField().AsField(SqlTypes.Text).IsJson()",
+            Sql.Value("[1]", SqlTypes.Text).IsNotJson().GetIsJsonField().AsField(SqlTypes.Text).IsJson()));
         foreach (ConditionOperator op in Enum.GetValues<ConditionOperator>())
             cases.Add(($"ConditionOperator.{op}.Identity()", op.Identity()));
         cases.Add(("Sql.Condition(Sql.Condition(Sql.Value(true)).GetBooleanField().AsField(SqlTypes.Boolean))",
@@ -142,6 +148,9 @@ internal static class BooleanPredicateCases
             object EscapedFields(OrmSession s, DynamicRecord row, IField[] fields) => Sql.Select(Sql.Field(Sql.Condition(row, fields))).First(s);
             object UnprovedCell(OrmSession s, DynamicRecord row) => Sql.Select(Sql.Field(Sql.Condition(row, Sql.One().Add(Sql.One())))).First(s);
             object InvalidOperator(OrmSession s) => Sql.Select(Sql.Field(Sql.Condition((ConditionOperator)77))).First(s);
+            object WrongJsonOperand(OrmSession s) => Sql.Select(Sql.Field(Sql.One().IsJson())).First(s);
+            object WrongJsonGetter(OrmSession s) => Sql.Select(Sql.True().GetIsJsonField().AsField(SqlTypes.Text)).First(s);
+            object WrongJsonRebuild(OrmSession s) => Sql.Select(Sql.Field(Sql.True().WithIsJsonField(Sql.Value("[]")))).First(s);
             """;
         var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" + string.Join("\n", methods) + dynamicSites + "}",
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -152,9 +161,9 @@ internal static class BooleanPredicateCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Skip(cases.Count).Select(result => result.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC012", "ORMPC008"]))
+        if (!sites.Skip(cases.Count).Select(result => result.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC012", "ORMPC008", "ORMPC012", "ORMPC008", "ORMPC008"]))
             throw new InvalidOperationException("Dynamic condition arrays and unproved connectives must retain their own diagnostics.");
-        if (sites.Length != cases.Count + 21) throw new InvalidOperationException("Boolean projection sites changed.");
+        if (sites.Length != cases.Count + 24) throw new InvalidOperationException("Boolean projection sites changed.");
         foreach (var (site, expected) in sites.Zip(cases))
         {
             var plan = site.Plan ?? throw new InvalidOperationException(expected.Source + ": " + site.Diagnostic?.Message);
