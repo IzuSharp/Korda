@@ -15,8 +15,9 @@ internal static partial class NameInspectionLiteral
     internal static RetainedTableBag? ReadTableBag(IInvocationOperation call, KnownMethodMatcher matcher, out string reason)
     {
         reason = "ORMPC003";
+        if (!TableCollection(call.TargetMethod)) return null;
         var source = call.Instance ?? call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value;
-        if (!TableCollection(call.TargetMethod) || source is not ILocalReferenceOperation local ||
+        if (source is not ILocalReferenceOperation local ||
             local.Type is not INamedTypeSymbol { Name: "SqlTableRow", TypeArguments: [var item] })
             return null;
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();

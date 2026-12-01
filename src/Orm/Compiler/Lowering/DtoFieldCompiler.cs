@@ -31,7 +31,7 @@ internal sealed partial class ScalarFieldCompiler
                     SqlNullability.NonNull, new());
                 if (source.ConstantValue is RetainedTableBag tableBag)
                 {
-                    field = SqlSemanticBuilder.NestedCollection(tableBag.Query.Node, member.Member.Nested.ElementIdentity, null);
+                    field = SqlSemanticBuilder.NestedCollection(tableBag.Query.Node, member.Member.Nested.ElementIdentity, null, ordered: false);
                     if (tableBag.Alias is { } retainedAlias) field = SqlSemanticBuilder.Alias(field, retainedAlias);
                 }
                 else if (NestedQueryProof.Collection(source.Invocation.TargetMethod))
