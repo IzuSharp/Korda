@@ -208,6 +208,26 @@ internal static class RowComparisonConsumer
                 catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
                 if (openCalls != 1) throw new Exception("A missing window parameter advanced to the session.");
             }
+            var memberTrace = new List<string>();
+            int MemberValue() { memberTrace.Add("value"); return 21; }
+            string MemberKey() { memberTrace.Add("key"); return "a.b"; }
+            OrmSession MemberSession() { memberTrace.Add("session"); return session; }
+            JsonText namedMember = original ? OriginalRows.CapturedJsonMember(MemberValue, MemberKey, MemberSession) :
+                CompiledRows.CapturedJsonMember(MemberValue, MemberKey, MemberSession);
+            using (var member = System.Text.Json.JsonDocument.Parse(namedMember.JsonData()))
+                if (member.RootElement.GetProperty("a.b").GetInt32() != 21 || !memberTrace.SequenceEqual(["value", "key", "session"]))
+                    throw new Exception("A named JSON member lost its key, typed value or source evaluation order.");
+            memberTrace.Clear();
+            var nestedMember = original ? OriginalRows.CapturedJsonMemberQuery(MemberKey, MemberSession) :
+                CompiledRows.CapturedJsonMemberQuery(MemberKey, MemberSession);
+            int? NullMember() { memberTrace.Add("value"); return null; }
+            var stagedMember = original ? OriginalRows.CapturedStagedJsonMember(NullMember, MemberSession) :
+                CompiledRows.CapturedStagedJsonMember(NullMember, MemberSession);
+            using (var nested = System.Text.Json.JsonDocument.Parse(nestedMember.JsonData()))
+            using (var staged = System.Text.Json.JsonDocument.Parse(stagedMember.JsonData()))
+                if (nested.RootElement.GetProperty("a.b").GetInt32() != 2 ||
+                    staged.RootElement.GetProperty("n").ValueKind != System.Text.Json.JsonValueKind.Null ||
+                    !memberTrace.SequenceEqual(["key", "session", "value", "session"])) throw new Exception("The scalar subquery member or staged SQL NULL changed.");
             var mutationTrace = new List<string>();
             int ReadReplacement() { mutationTrace.Add("value"); return 29; }
             string ReadPath() { mutationTrace.Add("path"); return "$.n"; }

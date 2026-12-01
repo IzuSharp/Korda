@@ -67,7 +67,7 @@ internal static class StructuralInputEmitter
             }
             else names[ordinal] = source;
         }
-        if (declaredType is not null)
+        if (declaredType is not null && input.Method.ResultRuleId == "array.captured")
         {
             fields.Add($"internal readonly {declaredType} Declaration;");
             assignments.Add("Declaration = declaration;");

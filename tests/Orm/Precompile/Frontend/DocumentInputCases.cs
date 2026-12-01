@@ -21,6 +21,8 @@ internal static partial class ArrayQueryCases
             ", JsonText RuntimeJson, JsonbText RuntimeJsonb, string RuntimeKey, int RuntimeIndex");
         VerifyCases(basis, profiles, DocumentChangeInputs(), ["document.captured-query", "document.captured-change"], "JsonMutationInputs",
             ", JsonText RuntimeJson, JsonbText RuntimeJsonb, string RuntimePath, int RuntimeIndex");
+        VerifyCases(basis, profiles, DocumentMemberInputs(), ["document.captured-constructor"], "JsonMemberInputs",
+            ", string RuntimeKey, int RuntimeIndex");
         const string methods = """
             #nullable enable
             using Korda.Orm; using Korda.Orm.Execution;
@@ -46,6 +48,20 @@ internal static partial class ArrayQueryCases
                 throw new InvalidDataException("Unexpected diagnostics for unproved JSON input ownership: " + string.Join(", ", sites.Select(s => s.Diagnostic)));
         }
     }
+
+    private static IEnumerable<ArrayCase> DocumentMemberInputs() =>
+    [
+        Case(() => Sql.Select(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("k"), RuntimeIndex, SqlTypes.Int32)))),
+        Case(() => Sql.Select(Sql.JsonObject(Sql.JsonEntry(RuntimeKey, RuntimeIndex, SqlTypes.Int32)))),
+        Case(() => Sql.Select(Sql.JsonObject(Sql.JsonEntry(RuntimeKey, Sql.One())))),
+        Case(() => Sql.Select(Sql.JsonObject(Sql.JsonEntry(RuntimeKey, Sql.Select(Sql.Two()), SqlTypes.NullableInt32)))),
+        Case(() => Sql.Select(Sql.JsonObject(RuntimeKey, Sql.One()))),
+        Case(() => Sql.Select(Sql.JsonObjectAgg(RuntimeKey, Sql.One()))),
+        Case(() => Sql.Select(Sql.JsonbObject(RuntimeKey, Sql.One()))),
+        Case(() => Sql.Select(Sql.JsonbObjectAgg(RuntimeKey, Sql.One()))),
+        Case(() => Sql.Select(Sql.JsonObject(Sql.Key(RuntimeKey).Value(Sql.Two())))),
+        Case(() => Sql.Select(Sql.JsonObject(Sql.Key(Sql.Literal("k")).Value(RuntimeIndex, SqlTypes.Int32)))),
+    ];
 
     private static IEnumerable<ArrayCase> DocumentChangeInputs() =>
     [
