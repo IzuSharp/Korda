@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as XML
 
+import generated_input
 import reference_inputs
 import source_edits
 
@@ -122,8 +123,12 @@ def verify(root):
     restored_package, = restored.glob("*.nupkg")
     with local_package.open("rb") as candidate, restored_package.open("rb") as consumed:
         assert hashlib.file_digest(candidate, "sha256").digest() == hashlib.file_digest(consumed, "sha256").digest()
+    generated_input.verify(root, env)
     build_folder, build_files = generation()
     assert len(build_files) == 3 and all(path.is_file() for path in build_files)
+    from overlapping_builds import verify as verify_overlapping_builds
+    verify_overlapping_builds(root, env)
+
     def modes(enabled, *options):
         folder = None
         requests = set()

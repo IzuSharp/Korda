@@ -1,10 +1,12 @@
 using System.Collections.Immutable;
+using System.Diagnostics;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text.Json.Nodes;
 using Korda.Orm.Precompile.Build;
 using Korda.Orm.Precompile.Protocol;
 
+if (args is ["--hold", var lockPath]) return await HostOutcomes.Hold(lockPath);
 if (args.Length != 0) return await Child(args);
 var root = Directory.CreateTempSubdirectory("orm protocol ").FullName;
 try { await Run(root); }
@@ -30,6 +32,7 @@ static async Task Run(string root)
         [new(doc, "utf-8", map)], [], [], new([], [], []), [],
         new(Path.Combine(root, "profiles.json"), "profiles.json", false, false, null),
         new(root, invocation, Path.Combine(owned, "result.json"), "", []));
+    HostOutcomes.Verify(sample);
     var first = CompilerProtocol.Fingerprint(sample);
     Check(first == CompilerProtocol.Fingerprint(sample with { Output = sample.Output with { InvocationId = "other" } }), "Invocation leaked into semantic hash");
     Check(first != CompilerProtocol.Fingerprint(sample with { Mode = "Require" }), "Mode omitted from semantic hash");
@@ -47,7 +50,7 @@ static async Task Run(string root)
     foreach (var (mode, code) in new (string, string?)[]
         { ("completed", null), ("rejected", "ORMPC002"), ("failed", "ORMPC025"), ("invalid-cli", "ORMPC019"),
           ("wrong-host", "ORMPC001"), ("wrong-build-task", "ORMPC001"),
-          ("wrong-exit", "ORMPC019"), ("completed-error", "ORMPC019"), ("missing", "ORMPC019"), ("corrupt", "ORMPC019"),
+          ("abrupt-exit", "ORMPC019"), ("wrong-exit", "ORMPC019"), ("completed-error", "ORMPC019"), ("missing", "ORMPC019"), ("corrupt", "ORMPC019"),
           ("wrong-hash", "ORMPC018"), ("wrong-id", "ORMPC018"), ("cancelled", "ORMPC019"), ("unknown-field", "ORMPC019"),
           ("duplicate-field", "ORMPC019"), ("null-metadata", "ORMPC019"), ("missing-field", "ORMPC019"), ("unknown-enum", "ORMPC019"), ("edited-input", "ORMPC018") })
     {
@@ -55,6 +58,9 @@ static async Task Run(string root)
         Check(task.Execute() == (code is null), $"Wrong success status for {mode}");
         if (code is not null)
             Check(engine.Errors.Any(e => e.Code == code), $"Wrong diagnostic for {mode}: {string.Join(", ", engine.Errors.Select(e => e.Code + " " + e.Message))}");
+        if (mode == "abrupt-exit")
+            Check(!File.Exists(request.Output.ResultManifestPath) && engine.Errors.All(e => e.Message!.Length < 512),
+                "An abruptly terminated host supplied outputs or unbounded diagnostics.");
         if (mode is "wrong-host" or "wrong-build-task")
             Check(!File.Exists(request.Output.ResultManifestPath), "Launched an incompatible compiler tool: " + mode);
         if (mode == "rejected")
@@ -70,9 +76,21 @@ static async Task Run(string root)
         var ready = Path.Combine(root, mode + ".ready");
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         while (!File.Exists(ready)) await Task.Delay(30, deadline.Token);
+        var unrelatedPath = Path.Combine(root, mode + ".unrelated");
+        using var unrelated = await HostOutcomes.StartLockHolder(unrelatedPath);
+        var elapsed = Stopwatch.StartNew();
         task.Cancel();
         Check(!await running.WaitAsync(deadline.Token) && engine.Errors.Any(e => e.Code == "ORMPC019"), "Cancellation accepted " + mode);
         Check(File.Exists(Path.Combine(root, mode + ".ack")), "Child did not receive the exact cancellation line " + mode);
+        Check(!unrelated.HasExited, "The MSBuild task stopped a different invocation.");
+        if (mode == "ignore")
+        {
+            Check(elapsed.Elapsed >= TimeSpan.FromSeconds(4.8), "The host lost its five-second cancellation grace.");
+            // A zombie may still have a PID; reacquiring its exclusive file proves the descendant released it.
+            using var acquired = File.Open(Path.Combine(root, "owned-child.lock"), FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+        }
+        unrelated.StandardInput.Close();
+        await unrelated.WaitForExitAsync(deadline.Token);
         File.Delete(sample.Output.ResultManifestPath);
     }
     Console.WriteLine("Private compiler argument, result, fingerprint, stale-input and cancellation checks passed.");
@@ -122,6 +140,11 @@ static async Task<int> Child(string[] args)
         case "cancelled": result = WithDiagnostics(CompilerOutcome.Cancelled, Error("ORMPC019")); code = 130; break;
         case "completed-error": result = WithDiagnostics(CompilerOutcome.Completed, Error("ORMPC002")); break;
         case "wrong-exit": code = 2; break;
+        case "abrupt-exit":
+            Console.Error.Write(new string('e', 200_000));
+            Console.Error.Flush();
+            Process.GetCurrentProcess().Kill();
+            return 137;
         case "invalid-cli": return 64;
         case "missing": return 0;
         case "corrupt": File.WriteAllText(resultFile, "{"); return 0;
@@ -129,11 +152,15 @@ static async Task<int> Child(string[] args)
         case "wrong-hash": result = result with { InputHash = new string('0', 64) }; break;
         case "edited-input": File.AppendAllText(r.Sources[0].File.FullPath, " edit"); break;
         case "cooperate" or "ignore" or "race":
-            File.WriteAllText(Path.Combine(r.Output.IntermediateRoot, mode + ".ready"), "");
-            Check(await Console.In.ReadLineAsync() == "cancel", "Unexpected control line");
-            File.WriteAllText(Path.Combine(r.Output.IntermediateRoot, mode + ".ack"), "");
-            if (mode == "ignore") await Task.Delay(Timeout.Infinite);
-            if (mode == "cooperate") return 130;
+            using (var descendant = mode == "ignore" ?
+                await HostOutcomes.StartLockHolder(Path.Combine(r.Output.IntermediateRoot, "owned-child.lock")) : null)
+            {
+                File.WriteAllText(Path.Combine(r.Output.IntermediateRoot, mode + ".ready"), "");
+                Check(await Console.In.ReadLineAsync() == "cancel", "Unexpected control line");
+                File.WriteAllText(Path.Combine(r.Output.IntermediateRoot, mode + ".ack"), "");
+                if (mode == "ignore") await Task.Delay(Timeout.Infinite);
+                if (mode == "cooperate") return 130;
+            }
             break;
     }
     CompilerProtocol.WriteResult(resultFile, result);
