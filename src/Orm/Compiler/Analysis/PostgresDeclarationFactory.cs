@@ -17,10 +17,10 @@ internal static class PostgresDeclarationFactory
         if (factory is not { OperationId: "pg-type.declaration", ResultRuleId: "postgres.closed-declaration" }) return null;
         var args = call.Arguments.ToDictionary(argument => argument.Parameter!.Name, argument => argument.Value);
         if (args["codecId"].ConstantValue is not { HasValue: true, Value: string codec } ||
-            args["nullability"].ConstantValue is not { HasValue: true, Value: (int)SqlNullability.NonNull } ||
+            args["nullability"].ConstantValue is not { HasValue: true, Value: int nullability } ||
             NameInspectionLiteral.TryReadName(args["name"], matcher, out var names, out _) is not { Segments.Length: 2 } name) return null;
         if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "enum.labels" &&
-            args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Enum } &&
+            nullability == (int)SqlNullability.NonNull && args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Enum } &&
             args["facets"].ConstantValue is { HasValue: true, Value: null })
         {
             proof = names.Add(factory);
@@ -31,8 +31,10 @@ internal static class PostgresDeclarationFactory
             args["facets"].ConstantValue is { HasValue: true, Value: null })
         {
             proof = names.Add(factory);
-            return PostgresDeclarationRecipe.Domain(name, ScalarValueType.Find(call.TargetMethod.TypeArguments[0]));
+            var store = ScalarValueType.Find(call.TargetMethod.TypeArguments[0]);
+            return store is not null && (int)store.Descriptor.Nullability == nullability ? PostgresDeclarationRecipe.Domain(name, store) : null;
         }
+        if (nullability != (int)SqlNullability.NonNull) return null;
         var recipe = PostgresDeclarationRecipe.Closed.FirstOrDefault(item => item.CodecId == codec &&
             name.Segments.SequenceEqual(item.AvailabilityId.Split('.'), StringComparer.Ordinal));
         var catalog = compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog");
