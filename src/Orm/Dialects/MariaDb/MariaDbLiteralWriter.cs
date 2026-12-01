@@ -24,6 +24,12 @@ internal static class MariaDbLiteralWriter
                 if (local.Value.Year < 1000) throw Unsupported();
                 Temporal("DATETIME", local.Value.Ticks, local.Value.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture));
                 break;
+            case TypedLiteral.InstantValue instant when literal.Type.Id.Value == "timestamptz" && instant.Value.Offset == TimeSpan.Zero:
+                Instant(instant.Value.UtcDateTime);
+                break;
+            case TypedLiteral.TimestampValue { Value.Kind: DateTimeKind.Utc } utc when literal.Type.Id.Value == "timestamptz":
+                Instant(utc.Value);
+                break;
             case TypedLiteral.GuidValue uuid when literal.Type.Id.Value == "uuid":
                 writer.Write("CAST('" + uuid.Value.ToString("D") + "' AS UUID)");
                 break;
@@ -31,6 +37,13 @@ internal static class MariaDbLiteralWriter
                 return false;
         }
         return true;
+
+        void Instant(DateTime value)
+        {
+            if (value < DateTime.UnixEpoch.AddSeconds(1) || value > DateTime.UnixEpoch.AddSeconds(int.MaxValue).AddMicroseconds(499999))
+                throw Unsupported();
+            Temporal("DATETIME", value.Ticks, value.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture));
+        }
 
         void Temporal(string target, long ticks, string text)
         {
