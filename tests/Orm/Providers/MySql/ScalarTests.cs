@@ -37,6 +37,18 @@ internal static class ScalarTests
         Reject("KORM-MAP-002", () => readMicros(reader,2));
     }
 
+    internal static async Task NullableTextFunctions(OrmSession session)
+    {
+        foreach (var (input, expected) in new (string?, string?)[] { ("abçx", "b界"), (null, null), ("", "") })
+        {
+            var replace = Sql.ReplaceNullable(Sql.Value<string?>(input), "ç", "界");
+            if (await Sql.Select(Sql.SubstringNullable(replace, 2, 2)).SingleAsync(session) != expected)
+                throw new Exception("SUBSTRING of REPLACE lost its nullable character result.");
+        }
+        if (await Sql.Select(Sql.SubstringNullable(Sql.Literal<string?>(null), 1, 1)).SingleAsync(session) is not null)
+            throw new Exception("SUBSTRING of a typed NULL text literal returned a value.");
+    }
+
     internal static async Task WidthBuckets(OrmSession session)
     {
         foreach (var (value, expected) in new (double?, int?)[] { (-1, 0), (9, 3), (16, 5), (null, null) })
