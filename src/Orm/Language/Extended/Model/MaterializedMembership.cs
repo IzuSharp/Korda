@@ -17,16 +17,27 @@ public static partial class FieldOperations
         var captured=field.Captured;
         foreach(var record in records)
         {
-            if(record.Cells is not [var cell])throw SqlSemanticBuilder.TypeMismatch("In.RecordDegree");
-            SqlSemanticBuilder.RequireMatch(field.TypeDescriptor,cell.Type,"In.RecordType",allowNullablePair:true);
-            if(record.Shape.Columns[0].ConversionId!=SqlSemanticBuilder.EffectiveConversion(field.Node))
-                throw SqlSemanticBuilder.TypeMismatch("In.RecordConversion");
+            var cell = MembershipCell(field, record);
             var part=QueryProjection.Payload(DeclaredFieldInputs.Capture(cell));
             items.Add(part.Node);
             captured=ParameterValues.MergeCaptured(captured,part.Captured);
         }
-        if(items.Count==1)return negate?Sql.True():Sql.False();
-        var node=new PredicateNode(PredicateOperation.InFields,items.ToImmutable(),PatternQuantifier.One,null);
-        return new(negate?SqlSemanticBuilder.Not(node):node,captured);
+        return MembershipResult(items.ToImmutable(), captured, negate);
+    }
+
+    internal static DynamicCell MembershipCell<T>(Field<T> field, DynamicRecord record)
+    {
+        if (record.Cells is not [var cell]) throw SqlSemanticBuilder.TypeMismatch("In.RecordDegree");
+        SqlSemanticBuilder.RequireMatch(field.TypeDescriptor, cell.Type, "In.RecordType", allowNullablePair: true);
+        if (record.Shape.Columns[0].ConversionId != SqlSemanticBuilder.EffectiveConversion(field.Node))
+            throw SqlSemanticBuilder.TypeMismatch("In.RecordConversion");
+        return cell;
+    }
+
+    internal static Condition MembershipResult(ImmutableArray<SqlNode> items, ParameterValues captures, bool negate)
+    {
+        if (items.Length == 1) return negate ? Sql.True() : Sql.False();
+        var node = new PredicateNode(PredicateOperation.InFields, items, PatternQuantifier.One, null);
+        return new(negate ? SqlSemanticBuilder.Not(node) : node, captures);
     }
 }

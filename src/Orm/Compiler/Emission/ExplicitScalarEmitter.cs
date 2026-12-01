@@ -17,6 +17,7 @@ internal static partial class ExplicitScalarEmitter
 
     internal static SiteReplacement Write(CSharpCompilation compilation, CompiledSitePlan plan, ExplicitScalarBinding binding)
     {
+        if (binding.Membership is { } membership) return ExplicitListEmitter.Write(compilation, plan, binding, membership);
         bool setting = binding.Setting.HasValue;
         bool combined = binding.Combined;
         if (plan.Site.Root.Syntax is not InvocationExpressionSyntax original || !compilation.ContainsSyntaxTree(original.SyntaxTree) ||

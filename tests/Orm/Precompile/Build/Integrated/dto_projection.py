@@ -52,6 +52,29 @@ def verify(root, config, version, env, run):
     verify_published(app, env)
 
 
+def verify_membership(app, sites, profiles):
+    source = (app / "CompiledMembershipQueries.cs").read_text().splitlines()
+    operations = {
+        "Raw": "atom.a05.in", "Nullable": "atom.a05.notIn", "Empty": "atom.a05.notIn",
+        "Frozen": "atom.a05.in", "FrozenEmpty": "atom.a05.notIn", "Staged": "atom.a05.and.upper",
+        "Declared": "atom.a05.in", "DeclaredEmpty": "atom.a05.notIn", "Combined": "atom.a05.notIn",
+        "PhysicalRecord": "model.a05.fieldoperations.in", "LiteralRecord": "model.a05.fieldoperations.notin",
+        "NoRecords": "model.a05.fieldoperations.notin",
+    }
+    found = []
+    for site in sites:
+        line = site["source"]["startLine"]
+        method = next(text.split("bool? ")[1].split("(")[0] for text in reversed(source[:line])
+                      if "internal static bool? " in text)
+        assert len(site["templates"]) == profiles, (method, site["templates"])
+        if "Sql.SelectDynamic" in source[line - 1]:
+            assert method in {"PhysicalRecord", "LiteralRecord"}
+            continue
+        assert operations[method] in site["bindingIds"], (method, site["bindingIds"])
+        found.append(method)
+    assert sorted(found) == sorted(operations), found
+
+
 def verify_published(app, env):
     native = app / "bin/Release/net11.0/linux-x64/publish/App"
     runtime_id, row_identity = subprocess.check_output([native], env=env, text=True).splitlines()
@@ -69,10 +92,7 @@ def verify_published(app, env):
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
     membership = [s for s in sites if s["source"]["logicalPath"] == "CompiledMembershipQueries.cs"]
-    assert len(membership) == 6 and all(len(s["templates"]) == 1 for s in membership)
-    assert sum("atom.a05.and.upper" in s["bindingIds"] for s in membership) == 1
-    assert sum("atom.a05.in" in s["bindingIds"] for s in membership) == 2
-    assert sum("atom.a05.notIn" in s["bindingIds"] for s in membership) == 3
+    verify_membership(app, membership, 1)
     sites = [s for s in sites if s not in membership]
     temporal = [s for s in sites if s["source"]["logicalPath"].endswith("CompiledTemporalQueries.cs")]
     assert len(temporal) == 21 and all(len(s["templates"]) == 1 for s in temporal)

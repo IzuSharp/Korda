@@ -15,7 +15,9 @@ internal static class FixedMembershipEmitter
     internal static (IReadOnlyList<TextChange>, string, string) Build(StructuralInputQuery source, CompiledSitePlan site, string owner, string row)
     {
         var query = (ExpressionSyntax)source.Root.Syntax;
-        if (source.MembershipList is not { } list || source.Slots.Length != list.Count || source.Call.Syntax is not InvocationExpressionSyntax operation ||
+        bool records = source.Method.ResultRuleId == "comparison.fixed-records";
+        var list = source.MembershipList;
+        if (!records && (list is null || source.Slots.Length != list.Count) || source.Call.Syntax is not InvocationExpressionSyntax operation ||
             source.Call.TargetMethod.TypeArguments is not [var type]) throw RewriteVerifier.Invalid("The fixed membership layout is inconsistent.");
         string carrier = type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier));
@@ -28,20 +30,22 @@ internal static class FixedMembershipEmitter
             string name = argument.Parameter!.Ordinal == 0 ? "subject" : "items";
             arguments.Add(name + ": " + RuntimeValuePlanner.SourceExpression(argument));
         }
-        string replay = "global::" + source.Method.ReplayRecipeId + $"({state}.Subject, {state}.Items)";
+        string extraArgument = records ? (source.Call.TargetMethod.Name == nameof(FieldOperations.NotIn) ? ", true" : ", false") : "";
+        string replay = "global::" + source.Method.ReplayRecipeId + $"({state}.Subject, {state}.Items{extraArgument})";
         var body = query.ReplaceNode(operation, SyntaxFactory.ParseExpression(replay));
         arguments.Add($"replay: static {state} => {body}");
         string token = Orm + $"CapturedParameter<{carrier}>";
         string items = $"global::System.Collections.Immutable.ImmutableArray<{token}>";
         bool frozen = source.Method.ResultRuleId == "comparison.fixed-tokens";
-        string input = frozen ? items : $"global::System.Collections.Generic.IEnumerable<{carrier}>";
-        string capture = frozen ? "FreezeList" : "CaptureList";
+        string input = records ? "global::System.Collections.Generic.IEnumerable<global::Korda.Orm.DynamicRecord>" : frozen ? items : $"global::System.Collections.Generic.IEnumerable<{carrier}>";
+        string capture = records ? Orm + "Compilation.CompiledSqlReplay.CaptureMembershipRecords(subject, items)" :
+            Orm + "ParameterCapture." + (frozen ? "FreezeList" : "CaptureList") + "(subject.Type, items)";
         string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
         var fields = new List<string>();
         var assignments = new List<string>();
         foreach (var slot in source.Slots)
         {
-            if (slot.ElementIndex != slot.Ordinal || slot.Descriptor != list.ElementType || site.Captures[slot.Ordinal].Descriptor != slot.Descriptor)
+            if (slot.ElementIndex != slot.Ordinal || !records && slot.Descriptor != list!.ElementType || site.Captures[slot.Ordinal].Descriptor != slot.Descriptor)
                 throw RewriteVerifier.Invalid("The list element does not match its captured token.");
             fields.Add($"internal readonly {token} C{slot.Ordinal};");
             assignments.Add($"C{slot.Ordinal} = Items[{slot.Ordinal}];");
@@ -56,7 +60,7 @@ internal static class FixedMembershipEmitter
                 internal Args({{Orm}}Field<{{carrier}}> subject, {{input}} items, {{callback}} replay)
                 {
                     Subject = subject;
-                    Items = {{Orm}}ParameterCapture.{{capture}}(subject.Type, items);
+                    Items = {{capture}};
                     {{string.Join("\n", assignments)}}
                     this.replay = replay;
                 }
