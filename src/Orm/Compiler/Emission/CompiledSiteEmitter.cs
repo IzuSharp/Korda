@@ -133,7 +133,7 @@ internal static class CompiledSiteEmitter
             return false;
         }
         string resultType = plan.ResultShape is { Columns.Length: > 1 } ? terminal!.RowType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) :
-            plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarValueType.Find(terminal!.RowType)!.Keyword);
+            plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarResultType(terminal!.RowType));
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (command is not null)
@@ -229,4 +229,10 @@ internal static class CompiledSiteEmitter
             }
             """;
     }
+    private static string ScalarResultType(ITypeSymbol row)
+    {
+        var name = ScalarValueType.Find(row)!.Keyword;
+        return row.IsReferenceType && row.NullableAnnotation == NullableAnnotation.Annotated ? name + "?" : name;
+    }
+
 }
