@@ -248,6 +248,28 @@ internal static class RowComparisonConsumer
                 CompiledRows.ScalarRawOperator(ReadOperand, BoundSession);
             if (rawCompare != 1 || !boundTrace.SequenceEqual(["operand", "session"]))
                 throw new Exception("A comparison operand was evaluated twice or after session access.");
+
+            bool sqliteTables = db is Microsoft.Data.Sqlite.SqliteConnection;
+            bool postgresTables = db.GetType().Namespace == "Npgsql";
+            try
+            {
+                var value = original ? OriginalRows.DocumentTableValue(session) : CompiledRows.DocumentTableValue(session);
+                if (sqliteTables || value != 29) throw new Exception("JSON_TABLE lost its typed scalar value.");
+            }
+            catch (KordaOrmException e) when (sqliteTables && e.Code == "KORM-DIALECT-001" && e.Operation == "json-table.sqlite") { }
+            try
+            {
+                var position = original ? OriginalRows.BinaryTableOrdinal(session) : CompiledRows.BinaryTableOrdinal(session);
+                if (!postgresTables || position != 1) throw new Exception("JSONB table ordinality changed.");
+            }
+            catch (KordaOrmException e) when (!postgresTables && e.Code == "KORM-DIALECT-001" &&
+                e.Operation == (sqliteTables ? "Sqlite.Type" : "json-table.jsonb")) { }
+            try
+            {
+                var value = original ? OriginalRows.XmlTableValue(session) : CompiledRows.XmlTableValue(session);
+                if (!postgresTables || value != 53) throw new Exception("XMLTABLE lost its typed attribute path.");
+            }
+            catch (KordaOrmException e) when (!postgresTables && e.Code == "KORM-DIALECT-001" && e.Operation == "xml-table.profile") { }
             int stagedRange = original ? OriginalRows.ScalarStagedRange(session) : CompiledRows.ScalarStagedRange(session);
             bool? unknownRange = original ? OriginalRows.ScalarUnknownRange(session) : CompiledRows.ScalarUnknownRange(session);
             int quantified = original ? OriginalRows.ScalarQuantifiedComparison(session) : CompiledRows.ScalarQuantifiedComparison(session);

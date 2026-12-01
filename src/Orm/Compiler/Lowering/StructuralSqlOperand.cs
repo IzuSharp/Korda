@@ -126,6 +126,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadDecfloat(input, out var decfloatValue)) return decfloatValue;
         if (TryReadXml(input, out var xml)) return xml;
         if (TryReadComparison(input, out var comparison)) return comparison;
+        if (TryReadDocumentTable(input, out var rowSource)) return rowSource;
         if (TryReadDocument(input, out var document)) return document;
         if (TryReadArray(input, out var arrayValue)) return arrayValue;
         if (TryReadWindow(input, out var window)) return window;
@@ -273,6 +274,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             "Korda.Orm.NamedWindow" => Materialize<NamedWindow>(),
             "Korda.Orm.SqlCompositeAttribute" => Materialize<SqlCompositeAttribute>(),
             "Korda.Orm.SqlJsonEntry" => Materialize<SqlJsonEntry>(),
+            "Korda.Orm.SqlDocumentColumn" => values.Select(value => value is DeclaredColumn column ? column.Value : throw UnknownDocumentColumn(input)).ToArray(),
             "Korda.Orm.JoinColumnPair" => Materialize<JoinColumnPair>(),
             "Korda.Orm.SqlTemplatePart" => Materialize<SqlTemplatePart>(),
             "Korda.Orm.SqlName" => Materialize<SqlName>(),

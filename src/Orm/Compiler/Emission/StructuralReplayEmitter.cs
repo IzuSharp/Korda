@@ -29,11 +29,11 @@ internal static class StructuralReplayEmitter
     private static (IReadOnlyList<TextChange> Edits, string Helpers) WithTables(int relationCount,
         ImmutableArray<ILocalReferenceOperation> tableReads, ExpressionSyntax query, string qualified, string resultType)
     {
-        const string table = "global::Korda.Orm.Table";
         var groups = tableReads.GroupBy(read => read.Local, SymbolEqualityComparer.Default).ToArray();
         var names = groups.Select(group => group.First().Syntax.ToString()).ToArray();
         var members = groups.Select((_, i) => "Table" + i).ToArray();
-        string stateType = groups.Length == 1 ? table : "(" + string.Join(", ", members.Select(m => table + " " + m)) + ")";
+        var types = groups.Select(group => group.First().Local.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)).ToArray();
+        string stateType = groups.Length == 1 ? types[0] : "(" + string.Join(", ", types.Zip(members, (type, member) => type + " " + member)) + ")";
         string state = groups.Length == 1 ? names[0] : "(" + string.Join(", ", names) + ")";
         string parameter = "__kordaTables";
         var identifiers = query.SyntaxTree.GetRoot().DescendantTokens().Where(t => t.IsKind(SyntaxKind.IdentifierToken))
