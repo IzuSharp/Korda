@@ -7,6 +7,8 @@ import subprocess
 import tempfile
 from xml.etree import ElementTree as XML
 
+import provider_assets
+
 ROOT = Path(__file__).resolve().parents[5]
 ORM = ROOT / "src/Orm"
 
@@ -165,6 +167,8 @@ public class App {
         combined = json.loads((store / "generations" / selected["inputHash"] / "manifest.json").read_bytes())
         assert combined["sites"][0]["candidates"] == [candidate]
         assert combined["sites"][0]["templates"] == site["templates"]
+
+        provider_assets.verify(root, project, ORM, run)
 
         # Change only the referenced model. The consumer source and project stay byte-identical.
         setting = next(v for v in snapshot["profile"]["settings"] if v["name"] == "max_parameters")

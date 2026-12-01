@@ -13,6 +13,7 @@ import xml.etree.ElementTree as XML
 import generated_input
 import reference_inputs
 import source_edits
+import transitive
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -141,6 +142,7 @@ def verify(root):
     def check_pdb(algorithm="sha256"):
         run("dotnet", "run", "--file", reader, "--", app / "bin/Release/net11.0/linux-x64/Consumer.pdb", source_folder, algorithm)
     check_pdb()
+    transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)
     generated_input.verify(root, env)
     build_folder, build_files = generation()
     assert len(build_files) == 2 and all(path.is_file() for path in build_files)
