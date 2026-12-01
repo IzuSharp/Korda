@@ -134,6 +134,18 @@ internal static class Program
                 .First(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services));
             if (position != 2 || string.Join(',', Events) != "search,source,profile")
                 throw new Exception("The installed package changed a Position operand or its nested text predicate.");
+            Events.Clear();
+            before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            string slice = Sql.Select(Sql.Substring(length: Read(3, "length"), text: Sql.Lower(Sql.Value(Read("aBcDe", "text"))),
+                start: Read(2, "start"))).Single(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services));
+            if (slice != "bcd" || string.Join(',', Events) != "length,text,start,profile" ||
+                Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1 != (compiled ? 0 : 3))
+                throw new Exception("Substring lost a named operand, capture boundary or profile route.");
+            Events.Clear();
+            double magnitude = Sql.Select(Sql.Abs(Sql.Value(Read(-12.5, "number"))))
+                .Single(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services));
+            if (magnitude != 12.5 || string.Join(',', Events) != "number,profile")
+                throw new Exception("The installed numeric scalar changed the stored value or evaluated it twice.");
             var canceled = new CancellationToken(canceled: true);
             Events.Clear();
             try { _ = Filtered(connection, services, limit, 4, canceled); throw new Exception("Canceled call returned a task."); }
