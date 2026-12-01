@@ -13,6 +13,9 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             return new(type, Arithmetic(expression, kind, type.Descriptor), ParameterValues.Empty);
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function))
             return new(type, ScalarNode(expression, function, type.Descriptor), ParameterValues.Empty);
+        if (expression.Binding.OperationId == "atom.a02.literal" && expression.ConstantValue is null &&
+            type.Descriptor.Nullability == SqlNullability.Nullable)
+            return Sql.Literal(default!, type);
         if (expression.ConstantValue is T constant) return Sql.Literal(constant, type);
         if (expression.CaptureOrdinal is not int ordinal) throw new InvalidOperationException("Missing scalar projection capture.");
         return new(type, Captured(ordinal, type.Descriptor), ParameterValues.Empty);
@@ -150,9 +153,9 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode Arithmetic(ScalarExpressionPlan expression, ArithmeticKind kind, SqlTypeDescriptor result)
     {
-        var carrier = ArithmeticRecipe.Input(expression.Invocation.TargetMethod);
+        var carrier = ArithmeticRecipe.Input(expression.Invocation.TargetMethod)!;
         var input = ScalarValueType.Find(carrier)!.Descriptor;
-        SqlNode Child(ScalarExpressionPlan operand) => carrier switch
+        SqlNode Child(ScalarExpressionPlan operand) => carrier.SpecialType switch
         {
             SpecialType.System_Int32 => Int32Node(operand),
             SpecialType.System_Int64 => Int64(operand).Node,
