@@ -176,7 +176,7 @@ internal static class CompiledSiteEmitter
                 }
                 else
                 {
-                    fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {StaticTemplateEmitter.Scalar(template, profile, resultType)};");
+                    fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {StaticTemplateEmitter.Scalar(template, profile, resultType, plan.DtoProjection?.ColumnType.Keyword)};");
                     fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
                 }
                 fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures));

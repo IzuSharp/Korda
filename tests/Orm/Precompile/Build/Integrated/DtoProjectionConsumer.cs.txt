@@ -5,6 +5,12 @@ using Korda.Orm.Sqlite;
 using Microsoft.Data.Sqlite;
 
 public sealed record Reading(int Value);
+public readonly record struct Twin(int Value);
+public sealed record Total(long Value);
+public sealed record Label(string Value);
+public sealed record Flag(bool Value);
+public sealed record Rate(double Value);
+public sealed record Amount(decimal Value);
 
 internal static class Program
 {
@@ -27,6 +33,19 @@ internal static class Program
         Sql.Select(Sql.Project<Reading>(Sql.Value(Read()).As("Value"))).First(
             OrmSession.Borrow(Open(db), SqliteProfile.Create(limit), services));
 
+    private static void CheckCarriers(OrmSession session, int x, int y, string text, bool flag, double rate, decimal amount)
+    {
+        var twin = Sql.Select(Sql.Project<Twin>(Sql.Literal(11).As("Value"))).First(session);
+        var total = Sql.Select(Sql.Project<Total>(Sql.Value(x).Add(Sql.Value(y)).As("Value"))).Single(session);
+        var label = Sql.Select(Sql.Project<Label>(Sql.Upper(Sql.Value(text)).As("Value"))).First(session);
+        var enabled = Sql.Select(Sql.Project<Flag>(Sql.Value(flag).As("Value"))).FirstOrDefault(session);
+        var observedRate = Sql.Select(Sql.Project<Rate>(Sql.Value(rate).As("Value"))).Single(session);
+        var observedAmount = Sql.Select(Sql.Project<Amount>(Sql.Value(amount).As("Value"))).SingleAsync(session).GetAwaiter().GetResult();
+        if (twin != new Twin(11) || total != new Total((long)x + y) || label != new Label("ALPHA") ||
+            enabled != new Flag(flag) || observedRate != new Rate(rate) || observedAmount != new Amount(amount))
+            throw new Exception("A compiled or replayed DTO changed its physical scalar or generated mapper.");
+    }
+
     [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare the runtime renderer with the stored compiled template.")]
     private static string RuntimeTemplate() =>
         SqlRenderer.Render(Sql.Select(Sql.Project<Reading>(Sql.Value(0).As("Value"))), SqliteProfile.Create()).Id.Value;
@@ -46,6 +65,12 @@ internal static class Program
             long after = Sql.Param("after", SqlTypes.Int32).Id.Value;
             if (row != new Reading(limit) || (after == before + 1) != (limit == 32766) ||
                 string.Join(",", Events) != "read,session") throw new Exception("Incorrect result, path or capture order.");
+            var session = OrmSession.Borrow(db, SqliteProfile.Create(limit), services);
+            before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            CheckCarriers(session, int.MaxValue, 3, "alpha", true, 13.125, 4294967299.125m);
+            after = Sql.Param("after", SqlTypes.Int32).Id.Value;
+            if (after - before != (limit == 32766 ? 1 : 7)) throw new Exception("Unexpected DTO dispatch route.");
+            session.DisposeAsync().GetAwaiter().GetResult();
             fail = true;
             Events.Clear();
             try { Query(db, services, limit); throw new Exception("Expected the source exception."); }

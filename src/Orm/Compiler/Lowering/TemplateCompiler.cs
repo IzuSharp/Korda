@@ -22,14 +22,14 @@ internal static class TemplateCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
-        var (root, shape) = dto is not null ? RenderDto(dto) : rowType.SpecialType switch
+        var (root, shape) = (dto?.ColumnType.Carrier ?? rowType.SpecialType) switch
         {
-            SpecialType.System_Int32 => Render(fields.Query(expression, fields.Int32)),
-            SpecialType.System_Int64 => Render(fields.Query(expression, fields.Int64)),
-            SpecialType.System_Boolean => Render(fields.Query(expression, e => fields.Leaf(e, SqlTypes.Boolean))),
-            SpecialType.System_String => Render(fields.Query(expression, fields.Text)),
-            SpecialType.System_Double => Render(fields.Query(expression, e => fields.Leaf(e, SqlTypes.Float64))),
-            SpecialType.System_Decimal => Render(fields.Query(expression, e => fields.Leaf(e, SqlTypes.Decimal))),
+            SpecialType.System_Int32 => Render(fields.Int32),
+            SpecialType.System_Int64 => Render(fields.Int64),
+            SpecialType.System_Boolean => Render<bool>(e => fields.Leaf(e, SqlTypes.Boolean)),
+            SpecialType.System_String => Render(fields.Text),
+            SpecialType.System_Double => Render<double>(e => fields.Leaf(e, SqlTypes.Float64)),
+            SpecialType.System_Decimal => Render<decimal>(e => fields.Leaf(e, SqlTypes.Decimal)),
             _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
         };
         var steps = planner.Steps;
@@ -51,33 +51,28 @@ internal static class TemplateCompiler
             [new([], 0, root, [.. usedCaptures], templates.ToImmutable())], "Args_" + site.SiteId,
             shape, identity.CanonicalName, [], [.. profiles.Where(p => templates.ContainsKey(p.Name))], replay, "Entry_" + site.SiteId) { ScalarExpression = expression, DtoProjection = dto };
 
-        (SqlNode, ResultShape) Render<T>(Query<T> query)
+        (SqlNode, ResultShape) Render<T>(Func<ScalarExpressionPlan, Field<T>> buildField)
         {
-            var known = SessionProfileFacts.ExactProfile(terminal, model, token);
-            foreach (var (profile, template) in ProfileLowering.Render(profiles, known, p => SqlRenderer.Render(query, p), rejected, token))
+            IStatementPart part;
+            if (dto is null)
             {
-                Record(profile, new(template.Id, template.Sql, profile.Profile, template.Parameters, template.ListParameters,
-                    template.Result) { AppliedRuleIds = template.AppliedRuleIds });
+                part = fields.Query(expression, buildField);
             }
-            return (query.Node, query.Projection.Shape);
-        }
-        (SqlNode, ResultShape) RenderDto(DtoProjection projection)
-        {
-            var type = planner.Int32Descriptor;
-            SqlNode field = expression.CaptureOrdinal is int ordinal
-                ? SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1L), type)
-                : SqlSemanticBuilder.Literal(new TypedLiteral.IntegerValue((int)expression.ConstantValue!), type);
-            var alias = SqlSemanticBuilder.Alias(field, projection.Alias);
-            var column = SqlSemanticBuilder.ProjectColumn(alias, type, 0, ordinalAliases: false);
-            var shape = ResultShape.Flat([column]);
-            var query = SqlSemanticBuilder.SelectProjection([new(SqlSemanticBuilder.Unalias(alias), column.Alias, type)]);
-            var part = new DtoStatement(query, shape);
+            else
+            {
+                var field = buildField(expression);
+                var type = field.Type.Descriptor;
+                var alias = SqlSemanticBuilder.Alias(field.Node, dto.Alias);
+                var column = SqlSemanticBuilder.ProjectColumn(alias, type, 0, ordinalAliases: false);
+                var query = SqlSemanticBuilder.SelectProjection([new(SqlSemanticBuilder.Unalias(alias), column.Alias, type)]);
+                part = new DtoStatement(query, ResultShape.Flat([column]));
+            }
             var known = SessionProfileFacts.ExactProfile(terminal, model, token);
             foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
                 p => SqlRenderer.Compile(part, p, null), rejected, token))
                 Record(profile, new(template.Id, template.Sql, profile.Profile, template.Parameters, template.Lists,
                     template.Result) { AppliedRuleIds = template.AppliedRules });
-            return (query, shape);
+            return (part.StatementNode, part.DeclaredResult!);
         }
 
         void Record(ProfileCandidate profile, RenderedPlan template)

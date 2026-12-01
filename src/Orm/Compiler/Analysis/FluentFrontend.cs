@@ -206,8 +206,6 @@ internal static class FluentFrontend
             else if (site.QueryLocal is null && (expression = planner.Build(expressionRoot)) is null)
                 return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
         }
-        if (dto is not null && expression is not { CaptureOrdinal: not null } and not { ConstantValue: int })
-            return Reject(site, dto.Field, "ORMPC012", "This DTO column requires an integer parameter or literal.");
         if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
             return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
         if (profiles.IsEmpty)

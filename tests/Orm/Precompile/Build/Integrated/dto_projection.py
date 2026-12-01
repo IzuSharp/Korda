@@ -1,4 +1,4 @@
-"""Run a one-column DTO query through the installed precompiler, mapper and SQLite."""
+"""Run one-column DTO queries through the installed precompiler, mapper and SQLite."""
 import json
 from pathlib import Path
 import shutil
@@ -23,11 +23,13 @@ def verify(root, config, version, env, run):
     store = obj / "KordaOrm"
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
-    site, = (s for s in manifest["sites"] if s["classification"] == "Compiled")
-    assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(site["bindingIds"])
-    template, = site["templates"]
+    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    assert len(sites) == 7 and len({s["replay"]["resultMappingId"] for s in sites}) == 7
+    reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
+    assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])
+    template, = reading["templates"]
     assert template["templateId"] == runtime_id
-    assert site["replay"]["resultMappingId"] == row_identity
-    helper, = (obj / f["ownedRelativePath"] for f in manifest["generatedFiles"] if f["kind"] == "Plan")
-    code = helper.read_text(encoding="utf-8-sig")
-    assert "CompiledQuery<Args,global::Reading>" in code and "PreparedParameterWriter<int>" in code
+    helpers = [(obj / f["ownedRelativePath"]).read_text(encoding="utf-8-sig")
+               for f in manifest["generatedFiles"] if f["kind"] == "Plan"]
+    assert any("CompiledQuery<Args,global::Reading>" in code and "PreparedParameterWriter<int>" in code for code in helpers)
+    assert any("CompiledQuery<Args,global::Total>" in code and "PreparedParameterWriter<int>" in code for code in helpers)
