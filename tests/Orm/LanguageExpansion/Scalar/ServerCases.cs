@@ -101,6 +101,9 @@ internal static partial class Program
             Add("concat-many", Sql.Concat(new string?[] { "a", "😀", "b" }), "a😀b");
             Add("concat-characters", Sql.Concat(Sql.Upper("a"), "😀".ToCharArray()), "A😀");
             Add("concat-null", Sql.ConcatNullable("x", (string?)null), null);
+            Add("concat-number-text", NumberAndText(-42, "λ"), "-42λ");
+            Add("concat-null-number", NumberAndText(null, "λ"), null);
+            Add("concat-null-text", NumberAndText(-42, null), null);
             Add("position", Sql.Position("abcabc", "b", 4), "5");
             Add("overlay", Sql.Overlay("abc", "z", 2), "azc");
             Add("digits", Sql.Digits(-43), "0000000043");
