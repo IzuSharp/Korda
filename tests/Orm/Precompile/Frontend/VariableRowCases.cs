@@ -10,9 +10,12 @@ internal static class VariableRowCases
         string array = "new IField[] { " + string.Join(", ", fields) + " }";
         string left = $"Sql.Row({array})";
         string sequence = $"(System.Collections.Generic.IEnumerable<IField>){array}";
+        const string boxed = "new object?[] { values[0], values[1] }";
         string right = $"Sql.Row({sequence})";
         var cases = new List<string> { $"{left}.IsNull()", $"{right}.IsNotNull()", $"{left}.In()", $"{right}.NotIn()" };
         string query = "Sql.SelectDynamic(Sql.Value(values[0]).As(\"first\"), Sql.Value(values[1]).As(\"second\")).Where(Sql.True())";
+        cases.Add($"Sql.RowValues({boxed}).Eq({right})");
+        cases.Add($"Sql.RowValues((System.Collections.Generic.IEnumerable<object?>){boxed}).Eq({right})");
         cases.Add($"{left}.In({query})");
         cases.Add($"{left}.NotIn({query})");
         foreach (string name in new[] { "Eq", "Ne", "Lt", "Le", "Gt", "Ge", "IsDistinctFrom", "IsNotDistinctFrom" })
@@ -27,6 +30,8 @@ internal static class VariableRowCases
                     cases.Add($"{left}.Compare(ComparisonKind.{name}, Sql.{quantifier}({query}))");
                 }
             cases.Add($"{left}.{name}({array})");
+            cases.Add($"{left}.{name}({boxed})");
+            cases.Add($"{left}.Compare(ComparisonKind.{name}, {boxed})");
             cases.Add($"{left}.Compare(ComparisonKind.{name}, {right})");
             cases.Add($"{left}.Compare(ComparisonKind.{name}, {array})");
         }
@@ -35,6 +40,7 @@ internal static class VariableRowCases
             cases.Add($"{left}.{name}({right}, {left})");
             cases.Add($"{left}.{name}({right}).And({left})");
             cases.Add($"{left}.{name}({array}).And({array})");
+            cases.Add($"{left}.{name}({boxed}).And({boxed})");
         }
         foreach (string name in new[] { "In", "NotIn" })
         {
@@ -54,6 +60,7 @@ internal static class VariableRowCases
         foreach (string cell in new[] { "Sql.Value((short?)values[0], SqlTypes.NullableInt16)",
             "Sql.Value((uint?)values[0], SqlTypes.NullableUInt32)" })
             cases.Add($"Sql.Row(new IField[] {{ {cell} }}).Eq(Sql.SelectDynamic({cell}.As(\"value\")))");
+        cases.Add($"{left}.Eq(new object?[] {{ values[0] }})");
         cases.Add($"{left}.Eq(Sql.SelectDynamic(Sql.Value(values[0])))");
         cases.Add($"{left}.In(Sql.SelectDynamic(new IField[] {{ }}))");
         cases.Add("Sql.Row(new IField[] { Sql.One(), Sql.Literal(\"value\") }).Eq(" +

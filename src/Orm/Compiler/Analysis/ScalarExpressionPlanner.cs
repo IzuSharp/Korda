@@ -225,6 +225,17 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
+            if (FixedRowComparison.ObjectSequence(parameter.Type) && binding.OperationId is "row.range" or "row.compare" or "row.constructor")
+            {
+                if (FixedRowComparison.ObjectCarriers(argument.Value) is not { } carriers)
+                    return Reject(argument.Value, "ORMPC004", "A finite row value array must prove each boxed CLR carrier.");
+                if (binding.OperationId == "row.constructor" && carriers.Any(t => t.SpecialType is not
+                    (SpecialType.System_Boolean or SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 or
+                     SpecialType.System_Double or SpecialType.System_Decimal)))
+                    return Reject(argument.Value, "ORMPC004", "The untyped value constructor requires a known non-null built-in carrier.");
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
+                continue;
+            }
             bool fieldSequence = FixedRowComparison.FieldSequence(parameter.Type) is not null;
             if (fieldSequence || binding.OperationId == "row.membership" && FixedRowComparison.SqlRowSequence(parameter.Type) is not null)
             {
@@ -290,6 +301,15 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                     [fields.Text(receiver).TypeDescriptor];
             }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
+        }
+        foreach (var input in inputs.Where(input => !receiverTypes.IsDefault && FixedRowComparison.ObjectSequence(input.ParameterType)))
+        {
+            var carriers = FixedRowComparison.ObjectCarriers(input.Expression)!.Value;
+            try { ExtendedRowOperations.RequireVariableDegree(receiverTypes.Length, carriers.Length); }
+            catch (KordaOrmException invalid) { return Reject(input.Expression, "ORMPC008", invalid.Message); }
+            for (int i = 0; i < carriers.Length; i++)
+                if (ScalarValueType.Find(carriers[i])!.Descriptor.ClrIdentity != receiverTypes[i].ClrIdentity)
+                    return Reject(input.Expression, "ORMPC004", "The boxed value does not prove the declared SQL field carrier.");
         }
         var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, receiverTypes);
         return new(binding, call, structural, null, [.. children.OfType<ScalarExpressionPlan>(), .. rowList], rawCaptures);
@@ -365,7 +385,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             // The CLR row is one C# argument. Its readonly components are frozen after every argument was evaluated.
             var sequence = FixedRowComparison.RecordSequence(value.ParameterType);
             var record = sequence ?? (FixedRowComparison.IsRecord(value.ParameterType) ? (INamedTypeSymbol)value.ParameterType : null);
-            ImmutableArray<ITypeSymbol> components = record?.TypeArguments ?? [value.ParameterType];
+            ImmutableArray<ITypeSymbol> components = FixedRowComparison.ObjectSequence(value.ParameterType)
+                ? FixedRowComparison.ObjectCarriers(value.Expression)!.Value : record?.TypeArguments ?? [value.ParameterType];
             int count = sequence is null ? 1 : FixedRowComparison.RecordSequenceLength(value.Expression)!.Value;
             for (int offset = 0; offset < count * components.Length; offset++)
             {

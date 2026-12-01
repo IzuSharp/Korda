@@ -245,6 +245,31 @@ internal sealed class ScalarExpressionEmitter
                 replayOperands.Add("new " + rowElement.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) +
                     "[] { " + string.Join(", ", items.Select(item => item.Replay)) + " }");
             }
+            else if (FixedRowComparison.ObjectSequence(parameter.Type))
+            {
+                var argument = call.Arguments.Single(a => a.Parameter?.Ordinal == i);
+                var carriers = FixedRowComparison.ObjectCarriers(argument.Value) ??
+                    throw RewriteVerifier.Invalid("The boxed row has no known scalar carriers.");
+                var captures = node.RawOperands.Where(r => r.ParameterOrdinal == i).ToArray();
+                if (captures.Length != carriers.Length)
+                    throw RewriteVerifier.Invalid("The boxed row does not match its capture inventory.");
+                parameters.Add((parameter.IsParams ? "params " : "") + parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " " + name);
+                string array = parameter.Type is IArrayTypeSymbol ? name : "((object?[])" + name + ")";
+                var replayFields = new List<string>();
+                for (int index = 0; index < carriers.Length; index++)
+                {
+                    int ordinal = captures[index].CaptureOrdinal;
+                    var slot = site.Captures[ordinal];
+                    var scalar = ScalarValueType.Find(carriers[index])!;
+                    if (slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != scalar || slot.Operation.SourceSpan != syntax.Span)
+                        throw RewriteVerifier.Invalid("The boxed component has no capture at its source boundary.");
+                    string descriptor = scalar.Carrier == SpecialType.System_String && slot.Descriptor == SqlTypes.NullableText.Descriptor
+                        ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalar.Member;
+                    sources.Add(ordinal, $"{Orm}ParameterCapture.Capture({descriptor}, ({scalar.Keyword}){array}[{index}]!)");
+                    replayFields.Add($"global::{Frozen}(in field.C{ordinal})");
+                }
+                replayOperands.Add("new " + Orm + "IField[] { " + string.Join(", ", replayFields) + " }");
+            }
             else if ((FixedRowComparison.RecordSequence(parameter.Type) ??
                 (FixedRowComparison.IsRecord(parameter.Type) ? (INamedTypeSymbol)parameter.Type : null)) is { } record)
             {
@@ -318,7 +343,8 @@ internal sealed class ScalarExpressionEmitter
                 recipe == "Korda.Orm.ExtendedRowOperations.And" && FixedRowComparison.IsRecord(method.Parameters[1].Type)) =>
                 replayOperands[0] + ".And(" + replayOperands[1] + ")",
             "row.constructor" when method.Name == nameof(Sql.RowValues) && recipe == "Korda.Orm.Sql.Row" &&
-                node.RawOperands.Length == method.Arity => Orm + "Sql.Row(" + string.Join(", ", replayOperands) + ")",
+                (node.RawOperands.Length == method.Arity || FixedRowComparison.ObjectSequence(method.Parameters[0].Type)) =>
+                Orm + "Sql.Row(" + string.Join(", ", replayOperands) + ")",
             _ when replayOperands.Count > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")

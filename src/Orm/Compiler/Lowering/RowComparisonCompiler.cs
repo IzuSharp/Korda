@@ -44,6 +44,23 @@ internal static class FixedRowComparison
     internal static INamedTypeSymbol? FieldSequence(ITypeSymbol type) => SequenceElement(type) is
         { Name: nameof(IField), ContainingAssembly.Name: "Korda.Orm.Contracts" } field ? field : null;
 
+    internal static bool ObjectSequence(ITypeSymbol type) => SequenceElement(type)?.SpecialType == SpecialType.System_Object;
+
+    internal static ImmutableArray<ITypeSymbol>? ObjectCarriers(IOperation input)
+    {
+        if (SequenceElements(input) is not { } elements) return null;
+        var carriers = ImmutableArray.CreateBuilder<ITypeSymbol>(elements.Length);
+        foreach (var item in elements)
+        {
+            IOperation value = item;
+            while (value is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Object } box)
+                value = box.Operand;
+            if (value.Type is not { } type || ScalarValueType.Find(type) is null) return null;
+            carriers.Add(type);
+        }
+        return carriers.MoveToImmutable();
+    }
+
     internal static IOperation UnwrapField(IOperation value)
     {
         while (value is IConversionOperation { OperatorMethod: null } c &&
@@ -63,8 +80,9 @@ internal static class FixedRowComparison
     private static bool SupportsVariable(MethodBinding binding, IMethodSymbol method)
     {
         if (method.ContainingType.Name == nameof(Sql))
-            return binding.OperationId == "row.constructor" && method.Name == "Row" &&
-                method.Parameters is [var list] && FieldSequence(list.Type) is not null;
+            return binding.OperationId == "row.constructor" && method.Parameters is [var list] &&
+                (method.Name == nameof(Sql.Row) && FieldSequence(list.Type) is not null ||
+                 method.Name == nameof(Sql.RowValues) && ObjectSequence(list.Type));
         if (method.ContainingType.Name != nameof(ExtendedRowOperations)) return false;
         if (RowSubqueryKind(method.Parameters[^1].Type) is { } subquery)
             return subquery == "Query" ? binding.OperationId is "row.membership" or "row.subquery-compare" : binding.OperationId == "row.quantified";
@@ -75,7 +93,7 @@ internal static class FixedRowComparison
             "row.membership" => method.Name is "In" or "NotIn" && (method.Parameters.Length == 1 ||
                 method.Parameters is [_, var sequence] && SqlRowSequence(sequence.Type) is not null),
             "row.compare" => method.Parameters.Length == (method.Name == "Compare" ? 3 : 2) &&
-                (IsVariableRow(method.Parameters[^1].Type) || FieldSequence(method.Parameters[^1].Type) is not null),
+                (IsVariableRow(method.Parameters[^1].Type) || FieldSequence(method.Parameters[^1].Type) is not null || ObjectSequence(method.Parameters[^1].Type)),
             "row.range" => method.Parameters.Length is 2 or 3 && (IsVariableRow(method.Parameters[^1].Type) ||
                 FieldSequence(method.Parameters[^1].Type) is not null),
             _ => false
@@ -360,7 +378,7 @@ internal sealed partial class ScalarFieldCompiler
         try
         {
             return [.. expression.RawOperands.Select(raw =>
-                RawRowField(expression.Invocation.TargetMethod.Parameters[raw.ParameterOrdinal].Type.SpecialType, raw.CaptureOrdinal))];
+                RawRowField(captures[raw.CaptureOrdinal].ValueType.SpecialType, raw.CaptureOrdinal))];
         }
         catch (KordaOrmException error) when (error.Code == "KORM-TYPE-004")
         {

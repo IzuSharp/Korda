@@ -188261,6 +188261,621 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Size",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.And(Korda.Orm.RowBetweenAnd{Korda.Orm.RowExpressionN},System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "And",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpressionN>",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.range",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.And",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.And",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Between(Korda.Orm.RowExpressionN,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Between",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpressionN>",
+      "OperationId": "row.range",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Between",
+      "ResultRuleId": "row.range-stage",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Between",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.BetweenSymmetric(Korda.Orm.RowExpressionN,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "BetweenSymmetric",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpressionN>",
+      "OperationId": "row.range",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.BetweenSymmetric",
+      "ResultRuleId": "row.range-stage",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.BetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Compare(Korda.Orm.RowExpressionN,Korda.Orm.ComparisonKind,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Compare",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "Korda.Orm.ComparisonKind",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.compare",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "row.comparison-kind"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Compare",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Compare",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Eq(Korda.Orm.RowExpressionN,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Eq",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.compare",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Eq",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Eq",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Ge(Korda.Orm.RowExpressionN,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Ge",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.compare",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Ge",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Ge",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Gt(Korda.Orm.RowExpressionN,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Gt",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.compare",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Gt",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Gt",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.IsDistinctFrom(Korda.Orm.RowExpressionN,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "IsDistinctFrom",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.compare",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.IsDistinctFrom",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.IsDistinctFrom",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.IsNotDistinctFrom(Korda.Orm.RowExpressionN,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "IsNotDistinctFrom",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.compare",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.IsNotDistinctFrom",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.IsNotDistinctFrom",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Le(Korda.Orm.RowExpressionN,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Le",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.compare",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Le",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Le",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Lt(Korda.Orm.RowExpressionN,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Lt",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.compare",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Lt",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Lt",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Ne(Korda.Orm.RowExpressionN,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Ne",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.compare",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Ne",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Ne",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.NotBetween(Korda.Orm.RowExpressionN,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "NotBetween",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpressionN>",
+      "OperationId": "row.range",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.NotBetween",
+      "ResultRuleId": "row.range-stage",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.NotBetween",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.NotBetweenSymmetric(Korda.Orm.RowExpressionN,System.Object[])",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "NotBetweenSymmetric",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpressionN>",
+      "OperationId": "row.range",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.NotBetweenSymmetric",
+      "ResultRuleId": "row.range-stage",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.NotBetweenSymmetric",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowValues(System.Object[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowValues",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RowExpressionN",
+      "OperationId": "row.constructor",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowValues",
+      "ResultRuleId": "row.constructor",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Row",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowValues(System.Collections.Generic.IEnumerable{System.Object})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowValues",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<System.Object>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RowExpressionN",
+      "OperationId": "row.constructor",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowValues",
+      "ResultRuleId": "row.constructor",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Row",
+      "AvailabilityId": "default"
     }
   ]
 }

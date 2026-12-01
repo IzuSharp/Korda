@@ -42,10 +42,15 @@ public static partial class ExtendedRowOperations
     /// <summary>Returns the runtime degree.</summary>
     public static int Size(this RowExpressionN row) => row.Degree;
 
+    internal static void RequireVariableDegree(int declared, int supplied)
+    {
+        if (declared != supplied) throw new KordaOrmException("KORM-QUERY-002", "Row", "Both SQL rows must have the same degree.");
+    }
+
     private static RowExpressionN BindVariable(RowExpressionN left, params object?[] values)
     {
         var types = Fields(left);
-        if (values.Length != types.Length) throw new KordaOrmException("KORM-QUERY-002", "Row", "Both SQL rows must have the same degree.");
+        RequireVariableDegree(types.Length, values.Length);
         var fields = new IField[types.Length];
         for (int i = 0; i < fields.Length; i++)
             fields[i] = DeclaredFieldInputs.Capture(types[i], values[i]);
