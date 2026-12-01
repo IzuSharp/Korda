@@ -65,6 +65,7 @@ internal static class TemporalConsumer
                 CompiledTemporalQueries.NullableOffsetClock(null, session);
             var expectedClock = new SqlOffsetTime(54_245_000_000_000, 7200);
             (Func<SqlOffsetTime?> Read, SqlOffsetTime? Expected)[] offsets = [(() => ReadOffset(), expectedClock), (ReadNullOffset, null)];
+            string offsetDiagnostic = db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? "mariadb.type" : "OffsetTime";
             foreach (var offset in offsets)
             {
                 try
@@ -72,7 +73,7 @@ internal static class TemporalConsumer
                     if (offset.Read() != offset.Expected || !postgres)
                         throw new Exception("The offset clock did not preserve its wall time, offset or NULL.");
                 }
-                catch (KordaOrmException error) when (!postgres && error.Code == "KORM-DIALECT-001" && error.Operation == "OffsetTime") { }
+                catch (KordaOrmException error) when (!postgres && error.Code == "KORM-DIALECT-001" && error.Operation == offsetDiagnostic) { }
             }
 #endif
         }
