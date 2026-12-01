@@ -30,8 +30,7 @@ internal static partial class SqlSemanticBuilder
 
     internal static void RequireOrderable(SqlTypeDescriptor type)
     {
-        if (type.Facets.Domain is not null || type.Id.Value is not (
-            "int16" or "int32" or "int64" or "uint64" or "decimal" or "float32" or "float64" or
+        if (type.Facets.Domain is not null || !IsNumericType(type.Id.Value) && type.Id.Value is not (
             "text" or "binary" or "uuid" or "date" or "time" or "timestamp" or "timestamptz" or "boolean"))
             throw UnsupportedType("Order");
     }

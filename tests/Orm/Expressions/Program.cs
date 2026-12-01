@@ -21,6 +21,7 @@ internal static class ExpressionChecks
     internal static void Run()
     {
         Conditions();
+        OrderedIntegers();
         FrozenValues();
         ArithmeticAndFunctions();
         CasesAndRows();
@@ -37,6 +38,32 @@ internal static class ExpressionChecks
         try { attempt(); }
         catch (KordaOrmException e) when (e.Code == code) { return e; }
         throw new Exception($"Expected {code}.");
+    }
+
+    private static void OrderedIntegers()
+    {
+        Verify((sbyte)-128, (sbyte)127, SqlTypes.Int8);
+        Verify((byte)127, byte.MaxValue, SqlTypes.UInt8);
+        Verify((ushort)32768, ushort.MaxValue, SqlTypes.UInt16);
+        Verify(2147483648u, uint.MaxValue, SqlTypes.UInt32);
+        Verify(System.Numerics.BigInteger.MinusOne << 112, System.Numerics.BigInteger.One << 113, SqlTypes.DecimalInteger);
+
+        var domain = SqlTypes.Define<int>(SqlTypes.Int32.Descriptor with { Facets = new(Domain: "rating") });
+        var custom = Users.Column("rating", domain);
+        Failure("KORM-TYPE-004", () => custom.Gt(custom));
+
+        static void Verify<T>(T lower, T upper, SqlType<T> type) where T : struct
+        {
+            var first = Sql.Literal(lower, type);
+            var last = Sql.Literal(upper, type);
+            var nullable = Sql.Literal<T?>(null, SqlTypes.Nullable(type));
+            Check(first.Lt(last).Node is CompareNode { Comparison: ComparisonKind.Lt } &&
+                last.Ge(first).Node is CompareNode { Comparison: ComparisonKind.Ge }, "Scalar integer order");
+            Check(nullable.Between((T?)lower, (T?)upper).Node is BetweenNode { Negated: false }, "Nullable integer interval");
+            Check(Sql.Row(first, last).Lt(Sql.Row(first, first)).Node is RowCompareNode { Comparison: ComparisonKind.Lt },
+                "Lexicographic integer order");
+            Check(Sql.Min(first).TypeDescriptor == SqlTypes.Nullable(type).Descriptor, "Ordered aggregate retains the nullable SQL identity");
+        }
     }
 
     private static void Conditions()

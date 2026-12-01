@@ -1,0 +1,110 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Lowering;
+
+internal static class DeclaredCommandCompiler
+{
+    internal static bool IsTerminal(IInvocationOperation call, string? operation)
+    {
+        const string prefix = "M:Korda.Orm.Execution.MutationExecutionExtensions.";
+        return call.TargetMethod.ContainingAssembly.Name == "Korda.Orm.Execution" &&
+            (operation, call.TargetMethod.OriginalDefinition.GetDocumentationCommentId()) is
+            ("execution.execute", prefix + "Execute(Korda.Orm.DeclaredSqlCommand,Korda.Orm.Execution.OrmSession)") or
+            ("execution.execute-async", prefix + "ExecuteAsync(Korda.Orm.DeclaredSqlCommand,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)");
+    }
+
+    internal static CompiledSitePlan? Compile(SemanticModel model, QuerySite site, IInvocationOperation terminal, MethodBinding endpoint,
+        KnownMethodMatcher matcher, ImmutableArray<ProfileCandidate> profiles, ImmutableArray<RejectedProfile>.Builder rejected,
+        CancellationToken token)
+    {
+        if (terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is not IInvocationOperation constructor)
+            throw new ProfileLoweringException("ORMPC003", "The declared command has no proved construction.");
+        var (binding, error) = matcher.Match(constructor.TargetMethod);
+        if (error is not null) throw new ProfileLoweringException(error, "The declared command needs an exact binding.");
+        bool templateParts = constructor.TargetMethod.Parameters is [_, _, { Name: "parts", IsParams: true }];
+        if (binding!.OperationId != "declared.command" || binding.ReplayRecipeId != "Korda.Orm.Sql.Command" ||
+            !templateParts && constructor.TargetMethod.Parameters is not [_, _, { Name: "firstBinding" }, { IsParams: true }]) return null;
+        var profileOperand = constructor.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
+        var profile = SessionProfileFacts.ExactFactoryProfile(profileOperand, model, token) ??
+            throw new ProfileLoweringException("ORMPC004", "The declared SQL needs an exact provider profile.");
+        var textOperand = constructor.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value;
+        if (!textOperand.ConstantValue.HasValue) throw new ProfileLoweringException("ORMPC004", "The SQL text must be a structural constant.");
+        if (textOperand.ConstantValue.Value is not string text || string.IsNullOrWhiteSpace(text))
+            throw new ScalarValidationException(constructor, new ArgumentException("The SQL text must have a value."));
+
+        var planner = new ScalarExpressionPlanner(model, site, matcher, token);
+        var operands = ImmutableArray.CreateBuilder<DeclaredCommandOperand>();
+        foreach (var argument in terminal.Arguments)
+        {
+            if (argument.Parameter!.Ordinal == 0)
+            {
+                foreach (var child in constructor.Arguments)
+                {
+                    switch (child.Parameter!.Ordinal)
+                    {
+                        case 0 or 1:
+                            planner.Steps.Add(new(planner.Steps.Count, EvaluationStepKind.Value, child.Value.Syntax.Span, [], child.Value.Type));
+                            break;
+                        case 2 when !templateParts:
+                            // Plan captures in caller order and address SQL holes in formal parameter order.
+                            operands.Insert(0, Build(child.Value, null));
+                            break;
+                        case 2 or 3 when child.ArgumentKind == ArgumentKind.ParamArray &&
+                            child.Value is IArrayCreationOperation { IsImplicit: true, Initializer: { } array }:
+                            foreach (var item in array.ElementValues)
+                            {
+                                if (templateParts) AddTemplatePart(item);
+                                else operands.Add(Build(item, null));
+                            }
+                            break;
+                        default:
+                            throw new ProfileLoweringException("ORMPC003", "The declared SQL field list must have a proved expansion.");
+                    }
+                }
+            }
+            else if (argument.ArgumentKind != ArgumentKind.DefaultValue) planner.TerminalArgument(argument);
+        }
+        var compiler = new ScalarFieldCompiler(planner.Captures.ToImmutable(), planner.Int32Descriptor, planner.TextDescriptor);
+        IField[] children = [.. operands.Select(operand => compiler.Int32(operand.Field))];
+        DeclaredSqlCommand command;
+        try
+        {
+            command = templateParts ? Sql.Command(profile, text, [.. children.Select(SqlTemplatePart.From)]) :
+                Sql.Command(profile, text, children[0], children[1..]);
+        }
+        catch (KordaOrmException invalid) when (invalid.Code is "KORM-MODEL-001" or "KORM-QUERY-002" or "KORM-QUERY-003" or "KORM-SCOPE-001")
+        { throw new ScalarValidationException(constructor, invalid); }
+        var recipes = operands.SelectMany(o => o.ReplayRecipes()).Append(binding.ReplayRecipeId).ToImmutableArray();
+        return SchemaCommandCompiler.CompileNonQuery(model, site, terminal, endpoint, planner, command.Node, recipes,
+            target => SqlRenderer.Render(command, target), profiles, rejected, token) with
+            { DeclaredCommand = new(constructor, binding, text, operands.ToImmutable()) };
+
+        void AddTemplatePart(IOperation item)
+        {
+            if (item is not IInvocationOperation call)
+                throw new ProfileLoweringException("ORMPC003", "The declared SQL part must have a proved construction.");
+            var (part, problem) = matcher.Match(call.TargetMethod);
+            if (problem is not null) throw new ProfileLoweringException(problem, "The SQL template part needs an exact binding.");
+            if (part is not { OperationId: "declared.template-child", ReplayRecipeId: "Korda.Orm.SqlTemplatePart.From",
+                    DocumentationId: "M:Korda.Orm.SqlTemplatePart.From(Korda.Orm.IField)" } || call.Arguments is not [var field])
+                throw new ProfileLoweringException("ORMPC012", "The SQL part requires a proved field replay recipe.");
+            operands.Add(Build(field.Value, new(call, part)));
+        }
+
+        DeclaredCommandOperand Build(IOperation part, DeclaredTemplatePart? wrapper)
+        {
+            if (part is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) part = upcast.Operand;
+            var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
+            if (part.Type is not INamedTypeSymbol { TypeArguments: [{ SpecialType: SpecialType.System_Int32 }] } type ||
+                !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, field))
+                throw new ProfileLoweringException("ORMPC012", "The declared binding requires a known Int32 SQL field.");
+            var expression = planner.Build(part);
+            if (expression is null) throw new ProfileLoweringException(planner.Problem!.Code, planner.Problem.Reason);
+            return new(expression, wrapper);
+        }
+    }
+}
