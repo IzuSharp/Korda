@@ -249,6 +249,23 @@ internal static partial class Program
         catch (InvalidOperationException) { }
     }
 
+    private static void CheckStructuralLiterals(SqliteConnection db, SqliteServices services, int limit)
+    {
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        long wide = Sql.Select(Sql.Literal(-9_000_000_001L)).Where(Sql.Value(1).Eq(1))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool flag = Sql.Select(Sql.Literal<bool>(true)).Single(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        string text = Sql.Select(Sql.Literal(type: SqlTypes.Text, value: "a'λ\n\""))
+            .Single(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        double number = Sql.Select(Sql.Literal<double>(-451.125d, SqlTypes.Float64))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        decimal exact = Sql.Select(Sql.Literal(99.1250m)).Single(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long runtimeSlots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (exact != 99.1250m || wide != -9_000_000_001L || !flag || text != "a'λ\n\"" || number != -451.125d ||
+            runtimeSlots != (limit == 32766 ? 0 : 2))
+            throw new InvalidOperationException("Structural constant changed during dispatch or frozen replay.");
+    }
+
     private static void CheckTextFunctions(SqliteConnection db, SqliteServices services, int limit)
     {
         (string Value, string Trace)[] expected = [
@@ -344,6 +361,7 @@ internal static partial class Program
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             CheckTypedValues(connection, services, limit);
             CheckTextFunctions(connection, services, limit);
+            CheckStructuralLiterals(connection, services, limit);
             CheckExpressions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);

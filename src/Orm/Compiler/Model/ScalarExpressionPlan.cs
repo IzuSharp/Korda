@@ -5,7 +5,7 @@ namespace Korda.Orm.Compiler.Model;
 
 // Operands follow parameter order. The evaluation groups retain source order independently.
 internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOperation Invocation,
-    int? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, int? RawOperandCaptureOrdinal)
+    object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, int? RawOperandCaptureOrdinal)
 {
     internal IEnumerable<string> ReplayRecipes()
     {

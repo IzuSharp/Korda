@@ -3,7 +3,8 @@ using System.Collections.Immutable;
 namespace Korda.Orm.Compiler.Model;
 
 internal sealed record SelectorDecision(int EvaluationStepOrdinal, int SelectedArm);
-internal sealed record ProfileCandidate(string Name, SqlProfile Profile, string Provenance);
+internal sealed record ProfileCandidate(string Name, SqlProfile Profile, string Provenance, bool Opportunistic = false);
+internal sealed record RejectedProfile(ProfileCandidate Candidate, string Reason);
 internal sealed record RenderedPlan(TemplateId TemplateId, string Sql, SqlProfile Profile,
     ImmutableArray<ParameterOccurrence> Parameters, ImmutableArray<ListParameterShape> ListParameters,
     ResultShape? Result)

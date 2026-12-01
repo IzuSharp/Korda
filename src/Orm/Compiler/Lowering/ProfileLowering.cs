@@ -1,0 +1,47 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Model;
+
+namespace Korda.Orm.Compiler.Lowering;
+
+internal sealed class ProfileLoweringException(string code, string message) : Exception(message)
+{
+    internal string Code { get; } = code;
+}
+
+internal static class ProfileLowering
+{
+    internal static ImmutableArray<(ProfileCandidate Candidate, RenderedTemplate<T> Template)> Render<T>(
+        ImmutableArray<ProfileCandidate> profiles, SqlProfile? known, Func<SqlProfile, RenderedTemplate<T>> render,
+        ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
+    {
+        var accepted = ImmutableArray.CreateBuilder<(ProfileCandidate, RenderedTemplate<T>)>();
+        foreach (var candidate in profiles)
+        {
+            token.ThrowIfCancellationRequested();
+            try { accepted.Add((candidate, render(candidate.Profile))); }
+            catch (KordaOrmException error) when (Unavailable(error))
+            {
+                rejected.Add(new(candidate, error.Operation));
+                if (!candidate.Opportunistic || candidate.Profile == known)
+                    throw new ProfileLoweringException("ORMPC009", error.Message);
+            }
+        }
+        if (known is not null && !profiles.Any(p => p.Profile == known))
+        {
+            // A constant factory can select settings outside the installed template identities.
+            token.ThrowIfCancellationRequested();
+            try { render(known); }
+            catch (KordaOrmException error) when (Unavailable(error))
+            {
+                rejected.Add(new(new("session", known, "session"), error.Operation));
+                throw new ProfileLoweringException("ORMPC009", error.Message);
+            }
+        }
+        if (accepted.Count == 0)
+            throw new ProfileLoweringException("ORMPC027", "No discovered profile can render the query.");
+        return accepted.ToImmutable();
+    }
+
+    private static bool Unavailable(KordaOrmException error) => error.Code is "KORM-DIALECT-001" or "KORM-DIALECT-002" ||
+        error is { Code: "KORM-TYPE-005", Operation: "Literal.Text" };
+}

@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 from xml.etree import ElementTree as XML
 
+import capability_selection
 import provider_assets
 
 ROOT = Path(__file__).resolve().parents[5]
@@ -169,6 +170,7 @@ public class App {
         assert combined["sites"][0]["templates"] == site["templates"]
 
         provider_assets.verify(root, project, ORM, run)
+        capability_selection.verify(root, project, run)
 
         # Change only the referenced model. The consumer source and project stay byte-identical.
         setting = next(v for v in snapshot["profile"]["settings"] if v["name"] == "max_parameters")

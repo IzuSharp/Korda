@@ -16,7 +16,7 @@ internal static class TemplateCompiler
 {
     internal static CompiledSitePlan CompileScalar(SemanticModel model, QuerySite site, IInvocationOperation terminal,
         MethodBinding endpoint, ITypeSymbol rowType, ScalarExpressionPlan expression, MethodBinding projection, ScalarExpressionPlanner planner,
-        ImmutableArray<ProfileCandidate> profiles, CancellationToken token)
+        ImmutableArray<ProfileCandidate> profiles, ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
@@ -24,21 +24,22 @@ internal static class TemplateCompiler
         var (root, shape) = rowType.SpecialType switch
         {
             SpecialType.System_Int32 => Render(ScalarQuery(expression, IntField, planner.Int32Descriptor)),
-            SpecialType.System_Int64 => Render(ScalarQuery<long>(expression, (e, d) => e.CaptureOrdinal.HasValue
-                ? CapturedField(e, SqlTypes.Int64) : WideField(e, d), planner.Int32Descriptor)),
-            SpecialType.System_Boolean => RenderCaptured(SqlTypes.Boolean),
+            SpecialType.System_Int64 => Render(ScalarQuery<long>(expression, (e, d) => e.CaptureOrdinal.HasValue || e.ConstantValue is not null
+                ? LeafField(e, SqlTypes.Int64) : WideField(e, d), planner.Int32Descriptor)),
+            SpecialType.System_Boolean => RenderLeaf(SqlTypes.Boolean),
             SpecialType.System_String => Render(ScalarQuery<string>(expression, (e, _) => TextField(e), planner.Int32Descriptor)),
-            SpecialType.System_Double => RenderCaptured(SqlTypes.Float64),
-            SpecialType.System_Decimal => RenderCaptured(SqlTypes.Decimal),
+            SpecialType.System_Double => RenderLeaf(SqlTypes.Float64),
+            SpecialType.System_Decimal => RenderLeaf(SqlTypes.Decimal),
             _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
         };
-        Field<string> TextField(ScalarExpressionPlan e) => e.CaptureOrdinal.HasValue
-            ? CapturedField(e, SqlTypes.Text)
+        Field<string> TextField(ScalarExpressionPlan e) => e.CaptureOrdinal.HasValue || e.ConstantValue is not null
+            ? LeafField(e, SqlTypes.Text)
             : TextFieldRecipes.Construct(e.Binding, [.. e.Operands.Select(TextField)]);
-        (SqlNode, ResultShape) RenderCaptured<T>(SqlType<T> type) =>
-            Render(ScalarQuery(expression, (e, _) => CapturedField(e, type), planner.Int32Descriptor));
-        Field<T> CapturedField<T>(ScalarExpressionPlan e, SqlType<T> type)
+        (SqlNode, ResultShape) RenderLeaf<T>(SqlType<T> type) =>
+            Render(ScalarQuery(expression, (e, _) => LeafField(e, type), planner.Int32Descriptor));
+        Field<T> LeafField<T>(ScalarExpressionPlan e, SqlType<T> type)
         {
+            if (e.ConstantValue is T constant) return Sql.Literal(constant, type);
             if (e.CaptureOrdinal is not int ordinal || captures[ordinal].Descriptor != type.Descriptor)
                 throw new InvalidOperationException("Projection capture differs from its planned type.");
             return new(type, SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1L), captures[ordinal].Descriptor), ParameterValues.Empty);
@@ -59,14 +60,13 @@ internal static class TemplateCompiler
         var usedCaptures = layouts.Values.SelectMany(l => l.OccurrenceTokenMap).Select(o => o.SourceId).Distinct().Order();
         return new(site, captures, steps.ToImmutable(), planner.Groups, [], [boundary],
             [new([], 0, root, [.. usedCaptures], templates.ToImmutable())], "Args_" + site.SiteId,
-            shape, identity.CanonicalName, [], profiles, replay, "Entry_" + site.SiteId) { ScalarExpression = expression };
+            shape, identity.CanonicalName, [], [.. profiles.Where(p => templates.ContainsKey(p.Name))], replay, "Entry_" + site.SiteId) { ScalarExpression = expression };
 
         (SqlNode, ResultShape) Render<T>(Query<T> query)
         {
-            foreach (var profile in profiles)
+            var known = SessionProfileFacts.ExactProfile(terminal, model, token);
+            foreach (var (profile, template) in ProfileLowering.Render(profiles, known, p => SqlRenderer.Render(query, p), rejected, token))
             {
-                token.ThrowIfCancellationRequested();
-                var template = SqlRenderer.Render(query, profile.Profile);
                 templates.Add(profile.Name, new(template.Id, template.Sql, template.Profile,
                     template.Parameters, template.ListParameters, template.Result) { AppliedRuleIds = template.AppliedRuleIds });
                 var occurrences = ImmutableArray.CreateBuilder<OccurrenceTokenBinding>();
@@ -125,7 +125,7 @@ internal static class TemplateCompiler
 
     private static Field<int> IntField(ScalarExpressionPlan expression, SqlTypeDescriptor descriptor)
     {
-        if (expression.ConstantValue is { } value) return Sql.Literal(value, SqlTypes.Int32);
+        if (expression.ConstantValue is int value) return Sql.Literal(value, SqlTypes.Int32);
         if (expression.CaptureOrdinal is { } capture) return Parameter(capture, descriptor);
         if (!IntegerFieldRecipe.TryGet(expression.Binding, out var recipe) || recipe.Arity != expression.Operands.Length)
             throw new InvalidOperationException("Unregistered Int32 field constructor.");

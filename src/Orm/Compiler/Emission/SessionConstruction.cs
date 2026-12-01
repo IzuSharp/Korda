@@ -1,3 +1,4 @@
+using static Korda.Orm.Compiler.Analysis.SessionProfileFacts;
 using System.Diagnostics.CodeAnalysis;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
@@ -31,17 +32,6 @@ internal static class SessionConstruction
         reason = null;
         return true;
     }
-
-    internal static bool IsSessionFactory(IInvocationOperation call, IAssemblySymbol execution) =>
-        call.TargetMethod is { Name: "Borrow" or "Own", IsStatic: true } &&
-        SymbolEqualityComparer.Default.Equals(call.TargetMethod.ContainingType, execution.GetTypeByMetadataName("Korda.Orm.Execution.OrmSession"));
-
-    // Equal public metadata alone does not prove the internal dialect rules that permit rendering.
-    internal static bool IsDialectFactory(IOperation? operation) => operation is IInvocationOperation
-        { TargetMethod: { Name: "Create", IsStatic: true } method } &&
-        method.ContainingType.ToDisplayString() is ("Korda.Orm.SqliteProfile" or "Korda.Orm.PostgreSqlProfile" or
-            "Korda.Orm.MySqlProfile" or "Korda.Orm.MariaDbProfile") &&
-        method.ContainingAssembly.Name == "Korda.Orm.Dialects." + method.ContainingType.Name[..^"Profile".Length];
 
     private static string OpenHelper(IInvocationOperation call)
     {
