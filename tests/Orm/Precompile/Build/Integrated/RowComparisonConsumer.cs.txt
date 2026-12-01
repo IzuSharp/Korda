@@ -74,6 +74,7 @@ internal static class RowComparisonConsumer
             CheckMappedFields(session, original, hit);
             CheckAggregatedFields(session, original, hit);
             CheckDeclaredNested(session, original, hit);
+            CheckModelOperands(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -395,6 +396,30 @@ internal static class RowComparisonConsumer
             slots != (!original && hit ? 0 : 8) || !trace.SequenceEqual(["name", "id", "session", "id", "name", "session",
                 "session", "name", "id", "session", "id", "name", "session"]))
             throw new Exception($"Declared nested row, collection or distinct mapping changed bound values or evaluation order ({slots}).");
+    }
+
+    private static void CheckModelOperands(OrmSession session, bool original, bool hit)
+    {
+        var events = new List<string>();
+        int Number() { events.Add("number"); return 17; }
+        string Text() { events.Add("text"); return "model"; }
+        OrmSession Open() { events.Add("session"); return session; }
+        long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        int number = original ? OriginalRows.OperandNull(Number, Text, Open) : CompiledRows.OperandNull(Number, Text, Open);
+        string value = original ? OriginalRows.OperandSet(Number, Text, Open) : CompiledRows.OperandSet(Number, Text, Open);
+        long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+        if (number != 17 || value != "model" || slots != (!original && hit ? 0 : 4) ||
+            !events.SequenceEqual(["text", "number", "session", "number", "text", "session"]))
+            throw new Exception($"Reading a row-model operand changed the prior row construction, chosen field or hot slots ({slots}).");
+        events.Clear();
+        string Fail() { events.Add("fail"); throw new FormatException("discarded cell"); }
+        try
+        {
+            _ = original ? OriginalRows.OperandNull(Number, Fail, Open) : CompiledRows.OperandNull(Number, Fail, Open);
+            throw new Exception("An unselected row-model field swallowed its source exception.");
+        }
+        catch (FormatException error) when (error.Message == "discarded cell") { }
+        if (!events.SequenceEqual(["fail"])) throw new Exception("A discarded field failure moved across the row-model accessor.");
     }
 
     private static void CheckMappedFields(OrmSession session, bool original, bool hit)

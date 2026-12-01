@@ -91,6 +91,14 @@ internal static class CompiledRows
             mapping: new SqlRowMapping<DynamicRecord, NestedItem>(ClrTypeIdentity.FromRuntime(typeof(NestedItem)).CanonicalName),
             left: Sql.Row(new IField[] { Sql.Value(id()).As("Id"), Sql.Value(name(), SqlTypes.Text).As("Name") })).As("Item"))).Single(open());
 
+    internal static int OperandNull(Func<int> number, Func<string> text, Func<OrmSession> open) => Sql.Select(
+        Sql.Row(f2: Sql.Value(text(), SqlTypes.Text), f1: Sql.Value(number())).IsNotNull().GetNullTestRow()
+            .Field(type: SqlTypes.Int32, index: 0)).Single(open());
+
+    internal static string OperandSet(Func<int> number, Func<string> text, Func<OrmSession> open) => Sql.Select(
+        Sql.MultisetAggDistinct((IEnumerable<IField>)new IField[] { Sql.Value(number()), Sql.Value(text(), SqlTypes.Text) })
+            .GetRow().Field(1, SqlTypes.Text)).Single(open());
+
     internal static MappedSample MappedFields(Func<string> text, Func<int> number, Func<OrmSession> session) =>
         Sql.Select(Sql.Project<MappedSample>(new IField[] {
             Sql.Value(text(), SqlTypes.Text).As("Label"), Sql.Value(number()).As("Id") })).Single(session());

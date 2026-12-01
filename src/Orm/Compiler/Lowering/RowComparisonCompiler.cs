@@ -388,6 +388,7 @@ internal sealed partial class ScalarFieldCompiler
 
     private Field<T> Component<T>(ScalarExpressionPlan expression)
     {
+        if (OperandRead(expression.Invocation.TargetMethod)) return ReadOperandField<T>(expression);
         var receiver = expression.Operands.Single();
         var fields = RowFields(receiver.Binding.OperationId == "row.record" ? receiver.Operands.Single() : receiver);
         // Construct every component before selecting one, just as the public row constructor does.

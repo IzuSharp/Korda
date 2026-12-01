@@ -33,7 +33,7 @@ def verify(root, config, version, env, run):
     assert len(rows) == 19 and all("row.constructor" in s["bindingIds"] for s in rows)
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
-    assert len(ranges) == 10 and len(nulls) == 2
+    assert len(ranges) == 10 and len(nulls) == 3
     memberships = [s for s in sites if "row.membership" in s["bindingIds"]]
     assert len(memberships) == 15
     subqueries = [s for s in sites if "row.subquery-compare" in s["bindingIds"] or "row.quantified" in s["bindingIds"]]
@@ -41,10 +41,12 @@ def verify(root, config, version, env, run):
     components = [s for s in sites if "row.components" in s["bindingIds"]]
     record_fields = [s for s in sites if "model.n01.record.read-field" in s["bindingIds"]]
     assert len(record_fields) == 1 and "row.record" in record_fields[0]["bindingIds"]
-    assert len(components) == 4
+    assert len(components) == 6
+    operands = [s for s in components if any(op in s["bindingIds"] for op in ("model.n01.rowisnull.read-field", "model.n01.multisetagg.read-row"))]
+    assert len(operands) == 2
     overlaps = [s for s in sites if "row.overlaps" in s["bindingIds"]]
     assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
-    nested = [s for s in sites if any(op in s["bindingIds"] for op in ("nested.row", "row.static-mapping", "nested.multiset-agg", "nested.multiset-agg-distinct"))]
+    nested = [s for s in sites if s not in operands and any(op in s["bindingIds"] for op in ("nested.row", "row.static-mapping", "nested.multiset-agg", "nested.multiset-agg-distinct"))]
     assert len(nested) == 7 and len({s["replay"]["resultMappingId"] for s in nested}) == 5
     sites = [s for s in sites if s not in nested + overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
     assert len(sites) == 8 and len({s["replay"]["resultMappingId"] for s in sites}) == 8

@@ -64,6 +64,23 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id == "row.components" && ScalarFieldCompiler.OperandRead(call.TargetMethod))
+        {
+            if (call.Instance is not IInvocationOperation receiver || receiver.TargetMethod.ContainingType.Name != nameof(ExtendedRowOperations) ||
+                receiver.TargetMethod.Name is not (nameof(ExtendedRowOperations.GetNullTestRow) or nameof(ExtendedRowOperations.GetRow)))
+                return Reject(call, "ORMPC003", "The typed operand requires a proved original set of row fields.");
+            return Composite(call, binding, null, 2, false, parentGroup);
+        }
+        if (id is "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row")
+        {
+            if (call.Arguments is not [{ Value: IInvocationOperation source }]) return Reject(call, "ORMPC003", "The original row was not proved.");
+            bool supported = id == "model.n01.rowisnull.read-field" ? matcher.Match(source.TargetMethod).Binding?.OperationId == "row.null-test" :
+                FixedRowComparison.PositionalAggregate(source.TargetMethod) || ScalarFieldCompiler.VariableAggregate(source.TargetMethod);
+            if (!supported) return Reject(call, "ORMPC012", "This row-model source has no frozen field proof.");
+            return Composite(call, binding, null, 1, false, parentGroup);
+        }
+        if (id is "nested.multiset-agg" or "nested.multiset-agg-distinct" && ScalarFieldCompiler.VariableAggregate(call.TargetMethod))
+            return Composite(call, binding, null, 1, false, parentGroup);
         if (id == "row.static-mapping" && RowMappingProof.Matches(call.TargetMethod))
             return Composite(call, binding, null, 2, false, parentGroup);
         if (id is "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" && DtoProjectionProof.DeclaredNested(call.TargetMethod))
@@ -185,7 +202,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         int id = nextGroup++;
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) ? 1 : 0;
+        int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) || ScalarFieldCompiler.OperandRead(call.TargetMethod) ? 1 : 0;
         var children = new ScalarExpressionPlan?[arity + receiverCount];
         if (receiverCount == 1)
         {
@@ -204,6 +221,19 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
+            if (ScalarFieldCompiler.OperandRead(call.TargetMethod))
+            {
+                if (parameter.Ordinal == 0)
+                {
+                    if (argument.Value.ConstantValue is not { HasValue: true, Value: int index })
+                        return Reject(argument.Value, "ORMPC004", "A typed row operand requires a constant zero-based index.");
+                    structural = index;
+                }
+                else if (ScalarValueType.Find(call.TargetMethod.TypeArguments.Single()) is not { } declared || !KnownDescriptor(model, argument.Value, declared.Member))
+                    return Reject(argument.Value, "ORMPC004", "The SQL type of the requested row field must be known.");
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null, receiverInputs: 1));
+                continue;
+            }
             if (binding.OperationId == "row.static-mapping" && parameter.Ordinal == 1)
             {
                 if (RowMappingProof.Identity(call, out var diagnostic) is not { } mapping)
