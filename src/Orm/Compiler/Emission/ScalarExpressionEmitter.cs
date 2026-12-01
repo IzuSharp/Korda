@@ -41,7 +41,19 @@ internal sealed class ScalarExpressionEmitter
         var emitter = new ScalarExpressionEmitter(site, owner);
         var result = emitter.Emit(root, root: true);
         emitter.Replay = result.Replay;
-        if (root.Binding.OperationId != "select.where")
+        if (site.DtoProjection is { } dto)
+        {
+            var field = dto.Field.Syntax.Span;
+            var select = dto.Select.Syntax.Span;
+            emitter.edits.Add(new(TextSpan.FromBounds(select.Start, field.Start), ""));
+            emitter.edits.Add(new(TextSpan.FromBounds(field.End, select.End), ""));
+            emitter.recipes.Add(dto.AliasBinding.ReplayRecipeId!);
+            emitter.recipes.Add(dto.ProjectBinding.ReplayRecipeId!);
+            emitter.recipes.Add("Korda.Orm.Sql.Select");
+            string alias = Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(dto.Alias, true);
+            emitter.Replay = $"{Orm}Sql.Select({Orm}Sql.Project<{dto.ResultTypeName}>({Orm}FieldOperations.As({result.Replay}, {alias})))";
+        }
+        else if (root.Binding.OperationId != "select.where")
         {
             emitter.recipes.Add("Korda.Orm.Sql.Select");
             emitter.Replay = Orm + "Sql.Select(" + result.Replay + ")";

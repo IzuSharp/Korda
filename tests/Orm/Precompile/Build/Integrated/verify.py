@@ -10,9 +10,11 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as XML
 
+import dto_projection
 import failed_host
 import generated_input
 import schema_projection
+import query_work
 import reference_inputs
 import runtime_closure
 import source_edits
@@ -165,6 +167,8 @@ def verify(root):
         run("dotnet", "run", "--file", reader, "--", app / "bin/Release/net11.0/linux-x64/Consumer.pdb", source_folder, algorithm)
     check_pdb()
     schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
+    dto_projection.verify(root, app / "NuGet.Config", VERSION, env, run)
+    query_work.verify(root, app / "NuGet.Config", VERSION, env, run)
     transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)
     generated_input.verify(root, env)
     failed_host.verify(root, env)
