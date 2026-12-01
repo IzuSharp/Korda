@@ -49,6 +49,31 @@ internal static class ScalarTests
             throw new Exception("SUBSTRING of a typed NULL text literal returned a value.");
     }
 
+    internal static async Task ScalarMeasures(OrmSession session, SqlProfile profile)
+    {
+        foreach (bool missing in new[] { false, true })
+        {
+            byte[]? bytes = missing ? null : [0, 255, 32];
+            string? text = missing ? null : "abç";
+            (Field<int?> Field, int Expected)[] cases =
+            [
+                (Sql.AsciiNullable(text), 97), (Sql.SignNullable(missing ? null : (double?)-1.5), -1),
+                (Sql.CharLengthNullable(text), 3), (Sql.OctetLengthNullable(text), 4), (Sql.BitLengthNullable(text), 32),
+                (Sql.PositionNullable(text, "ç"), 3), (Sql.BinaryLengthNullable(bytes), 3),
+                (Sql.BinaryOctetLengthNullable(Sql.BinarySubstringNullable(bytes, 1, 2)), 2),
+                (Sql.BinaryBitLengthNullable(bytes), 24), (Sql.BinaryPositionNullable(bytes, new byte[] { 255 }), 2),
+                (Sql.VendorUncompressedLengthNullable(Sql.VendorCompressNullable(bytes)), 3)
+            ];
+            foreach (var (field, expected) in cases)
+            {
+                var query = Sql.Select(field);
+                if (SqlRenderer.Render(query, profile).Result.Columns[0].ConversionId != "cast.int32.checked" ||
+                    await query.SingleAsync(session) != (missing ? (int?)null : expected))
+                    throw new Exception("The signed scalar measurement lost its declared Int32 or SQL NULL.");
+            }
+        }
+    }
+
     internal static async Task WidthBuckets(OrmSession session)
     {
         foreach (var (value, expected) in new (double?, int?)[] { (-1, 0), (9, 3), (16, 5), (null, null) })

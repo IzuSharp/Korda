@@ -4,11 +4,14 @@ namespace Korda.Orm;
 
 internal static class MySqlBitResults
 {
-    // Bit operators and the emulated WIDTH_BUCKET use CAST AS SIGNED.
-    // The signed wire column can be wider than the promised Int32 result.
+    // These expressions return signed LONG or LONGLONG on the wire for a logical Int32.
+    // This includes the explicitly signed bit operators and the emulated WIDTH_BUCKET.
     private static bool Signed(FunctionId function) => function is FunctionId.BitAnd or FunctionId.BitCount or
         FunctionId.BitGet or FunctionId.BitNand or FunctionId.BitNor or FunctionId.BitNot or FunctionId.BitOr or
-        FunctionId.WidthBucket or FunctionId.BitSet or FunctionId.BitXNor or FunctionId.BitXor or FunctionId.Shl or FunctionId.Shr;
+        FunctionId.Ascii or FunctionId.Sign or FunctionId.CharLength or FunctionId.BitLength or FunctionId.OctetLength or
+        FunctionId.Position or FunctionId.BinaryLength or FunctionId.BinaryBitLength or FunctionId.BinaryOctetLength or
+        FunctionId.BinaryPosition or FunctionId.VendorUncompressedLength or FunctionId.WidthBucket or FunctionId.BitSet or
+        FunctionId.BitXNor or FunctionId.BitXor or FunctionId.Shl or FunctionId.Shr;
 
     internal static ResultShape Apply(SqlNode root, ImmutableArray<ProjectionItem> items, ResultShape shape)
     {
