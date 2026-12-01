@@ -32,7 +32,11 @@ internal static class PostgresDeclarationFactory
         {
             proof = names.Add(factory);
             var store = ScalarValueType.Find(call.TargetMethod.TypeArguments[0]);
-            return store is not null && (int)store.Descriptor.Nullability == nullability ? PostgresDeclarationRecipe.Domain(name, store) : null;
+            if (store is null) return null;
+            var descriptor = nullability == (int)SqlNullability.Nullable ? store.InferredDescriptor : store.Descriptor;
+            if ((int)descriptor.Nullability != nullability) return null;
+            // PostgresType uses empty facets when the caller omits them, even for a TIME store with precision six.
+            return PostgresDeclarationRecipe.Domain(name, store with { Descriptor = descriptor with { Facets = new() } });
         }
         if (nullability != (int)SqlNullability.NonNull) return null;
         var recipe = PostgresDeclarationRecipe.Closed.FirstOrDefault(item => item.CodecId == codec &&
@@ -81,10 +85,12 @@ internal static class PostgresDeclarationFactory
             NameInspectionLiteral.TryReadName(identifier.Value, matcher, out var names, out _) is not { Segments.Length: 2 } name) return null;
         var bindings = names.ToBuilder();
         var scalar = ScalarValueType.Find(call.TargetMethod.TypeArguments[0]);
-        if (scalar is null || TypeInspectionLiteral.Descriptor(store.Value, matcher, bindings, out _) != scalar.Descriptor) return null;
+        if (scalar is null || TypeInspectionLiteral.Descriptor(store.Value, matcher, bindings, out _) is not { } descriptor) return null;
+        var expected = descriptor.Nullability == SqlNullability.Nullable ? scalar.InferredDescriptor : scalar.Descriptor;
+        if (descriptor != expected with { Facets = descriptor.Facets }) return null;
         bindings.Add(declaration);
         bindings.Add(factory);
         proof = bindings.ToImmutable();
-        return PostgresDeclarationRecipe.Domain(name, scalar);
+        return PostgresDeclarationRecipe.Domain(name, scalar with { Descriptor = descriptor });
     }
 }
