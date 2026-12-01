@@ -38,14 +38,25 @@ internal static class SchemaReturningCases
         var cardinalities = terminals.Select(name => (name.EndsWith("Async", StringComparison.Ordinal) ? "Task<long>" : "long") +
             $" M{name}(DbConnection db, ProviderServices services, int limit) => Sql.InsertInto(Tables.Archive.Table).DefaultValues()" +
             $".ReturningResult(Tables.Archive.Id).{name}(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));");
-        var text = SourceText.From(code + "\nclass EndpointCases {" + string.Join("\n", cardinalities) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var receivers = new[] {
+            (Kind: "insert", Source: "Sql.InsertInto(Tables.Archive.Table).DefaultValues()"),
+            (Kind: "delete", Source: "Sql.DeleteFrom(Tables.Archive.Table).Where(Sql.True())"),
+            (Kind: "update", Source: "Sql.Update(Tables.Archive.Table).Set(Tables.Archive.Id, 17L).AllRows()")
+        };
+        var degrees = (from degree in Enumerable.Range(2, 21)
+                       from receiver in receivers
+                       select (Degree: degree, receiver.Kind, receiver.Source)).ToArray();
+        var methods = degrees.Select(sample =>
+            $"Row<{string.Join(',', Enumerable.Repeat("long", sample.Degree))}> Degree{sample.Degree}{sample.Kind}(OrmSession s) => " +
+            $"{sample.Source}.ReturningResult({string.Join(',', Enumerable.Repeat("Tables.Archive.Id", sample.Degree))}).Single(s);");
+        var text = SourceText.From(code + "\nclass EndpointCases {" + string.Join("\n", cardinalities.Concat(methods)) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("Returning.cs"));
         var compilation = basis.AddSyntaxTrees(tree);
         var catalog = MethodBindingCatalog.Core;
         var schemas = CompiledSchemaReader.Read(compilation, references, inputs, default);
         var alternatives = profiles.Select(p => p with { Opportunistic = true }).ToImmutableArray();
         var sites = Analyze(alternatives);
-        if (sites.Length != 6 + terminals.Length || sites.Skip(3).Take(3).Any(s => s.Diagnostic?.Code != "ORMPC003"))
+        if (sites.Length != 6 + terminals.Length + degrees.Length || sites.Skip(3).Take(3).Any(s => s.Diagnostic?.Code != "ORMPC003"))
             throw new Exception("A caller-owned mutation or returning field was accepted: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         var declaration = Table.Define(new SqlName(["Archive"]));
         var id = declaration.Column("Id", SqlTypes.Int64);
@@ -92,10 +103,46 @@ internal static class SchemaReturningCases
                 throw new Exception("The exact returning-row endpoint failed to bind and emit for " + name);
             replacements.Add(replacement);
         }
+        foreach (var (sample, site) in degrees.Zip(sites.Skip(6 + terminals.Length)))
+        {
+            var plan = site.Plan ?? throw new Exception(site.Diagnostic?.Message);
+            int degree = sample.Degree;
+            Mutation target = sample.Kind switch {
+                "insert" => Sql.InsertInto(table).DefaultValues(), "update" => Sql.Update(table).Set(id, 17L).AllRows(),
+                "delete" => Sql.DeleteFrom(table).Where(Sql.True()), _ => throw new InvalidOperationException()
+            };
+            var fixedReturning = typeof(DmlOperations).GetMethods().Single(m => m.Name == "ReturningResult" && m.GetGenericArguments().Length == degree);
+            var method = fixedReturning.MakeGenericMethod(Enumerable.Repeat(typeof(long), degree).ToArray());
+            var ordinary = (IStatementPart)method.Invoke(null, [target, .. Enumerable.Repeat<object>(id, degree)])!;
+            foreach (var candidate in profiles)
+            {
+                if (candidate.Profile.Family == DatabaseFamily.MySql || sample.Kind == "update" && candidate.Profile.Family == DatabaseFamily.MariaDb)
+                {
+                    if (!site.RejectedProfiles.Any(p => p.Candidate.Name == candidate.Name && p.Reason == $"returning.{sample.Kind}.fixed.unsupported"))
+                        throw new Exception("A fixed-degree projection lost its profile-specific rejection.");
+                    continue;
+                }
+                var render = typeof(SchemaReturningCases).GetMethod(nameof(RenderOrdinary), System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)!
+                    .MakeGenericMethod(method.ReturnType.GetGenericArguments()[0]);
+                var expectedPlan = ((TemplateId Id, string Sql, ResultShape Result))render.Invoke(null, [ordinary, candidate.Profile])!;
+                var actual = plan.Variants.Single().Templates[candidate.Name];
+                if (expectedPlan.Id != actual.TemplateId || expectedPlan.Sql != actual.Sql || expectedPlan.Result!.Columns.Length != degree ||
+                    !actual.Result!.Columns.SequenceEqual(expectedPlan.Result.Columns) || !actual.Result.Members.SequenceEqual(expectedPlan.Result.Members))
+                    throw new Exception($"RETURNING degree {degree} differs from runtime on {candidate.Name}.");
+            }
+            if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var reason)) throw new Exception(reason);
+            replacements.Add(replacement);
+        }
         RewriteVerifier.Apply(compilation, replacements);
 
         ImmutableArray<FrontendSite> Analyze(ImmutableArray<ProfileCandidate> candidates, IEnumerable<MethodBinding>? bindings = null) =>
             FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require,
                 candidates, bindings ?? catalog.Bindings, catalog.Matches, default, schemas: schemas);
+    }
+
+    private static (TemplateId, string, ResultShape) RenderOrdinary<T>(ReturningMutation<T> mutation, SqlProfile profile)
+    {
+        var template = SqlRenderer.Render(mutation, profile);
+        return (template.Id, template.Sql, template.Result);
     }
 }

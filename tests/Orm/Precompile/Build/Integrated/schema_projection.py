@@ -39,7 +39,9 @@ def verify(root, config, product_feed, version, runner):
     note.update(id="column|21:table|-1:-1:7:Archive4:Note", name="Note", typeId=text_type["id"], ordinal=1, nullable=True)
     note["options"]["sqliteRowIdAlias"] = False
     note["facets"]["length"] = 40
-    snapshot["relations"][0]["columns"].append(note)
+    tag = copy.deepcopy(note)
+    tag.update(id="column|21:table|-1:-1:7:Archive3:Tag", name="Tag", ordinal=2, nullable=False)
+    snapshot["relations"][0]["columns"].extend([note, tag])
     (model / "Archive.korda-schema.json").write_text(json.dumps(snapshot))
     shutil.copyfile(here / "SchemaProjectionModel.cs.txt", model / "Model.cs")
     model_project = model / "Model.csproj"
@@ -111,7 +113,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         returning = [s for s in manifest["sites"] if any(key.startswith("returning.") for key in s["bindingIds"])]
         assert all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in returning)
         assert sorted(key for s in returning for key in s["bindingIds"] if key.startswith("returning.")) == [
-            "returning.delete.fixed", "returning.insert.fixed", "returning.update.fixed"]
+            "returning.delete.fixed", "returning.insert.fixed", "returning.insert.fixed", "returning.update.fixed", "returning.update.fixed"]
         dll = app / "bin/Release/net11.0/linux-x64/Reader.dll"
         run("dotnet", dll, "read", row_id, "managed")
         run("dotnet", dll, "fail", row_id, "managed")
