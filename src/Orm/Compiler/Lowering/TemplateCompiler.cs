@@ -47,7 +47,7 @@ internal static class TemplateCompiler
         var identity = ClrIdentityBuilder.FromSymbol(rowType, model.Compilation);
         var recipes = expression.ReplayRecipes();
         if (dto is not null) recipes = recipes.Append(dto.AliasBinding.ReplayRecipeId!).Append(dto.ProjectBinding.ReplayRecipeId!);
-        if (expression.Binding.OperationId != "select.where") recipes = recipes.Append(projection.ReplayRecipeId!);
+        if (!expression.IsQuery) recipes = recipes.Append(projection.ReplayRecipeId!);
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, [.. recipes],
             [.. captures.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. inputs, bind], [],
             identity.CanonicalName);
