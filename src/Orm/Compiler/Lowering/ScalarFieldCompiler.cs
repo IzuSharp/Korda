@@ -29,11 +29,15 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             nameof(SqlTypes.NullableInt32) => Typed<int?>(e => Leaf(e, SqlTypes.NullableInt32)),
             nameof(SqlTypes.Binary) => Typed(Binary),
             nameof(SqlTypes.Int64) => Typed(Int64),
+            nameof(SqlTypes.NullableInt64) => Typed<long?>(e => Leaf(e, SqlTypes.NullableInt64)),
+            nameof(SqlTypes.Float32) => Typed<float>(e => Leaf(e, SqlTypes.Float32)),
+            nameof(SqlTypes.NullableFloat32) => Typed<float?>(e => Leaf(e, SqlTypes.NullableFloat32)),
             nameof(SqlTypes.Boolean) => Typed<bool>(e => Leaf(e, SqlTypes.Boolean)),
             nameof(SqlTypes.Text) => Typed(Text),
             nameof(SqlTypes.Float64) => Typed<double>(e => Leaf(e, SqlTypes.Float64)),
             nameof(SqlTypes.NullableFloat64) => Typed<double?>(e => Leaf(e, SqlTypes.NullableFloat64)),
             nameof(SqlTypes.Decimal) => Typed<decimal>(e => Leaf(e, SqlTypes.Decimal)),
+            nameof(SqlTypes.NullableDecimal) => Typed<decimal?>(e => Leaf(e, SqlTypes.NullableDecimal)),
             _ => throw new InvalidOperationException("Unknown scalar field carrier.")
         };
 
@@ -210,7 +214,6 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             nameof(SqlTypes.NullableInt16) => Leaf(operand, SqlTypes.NullableInt16).Node,
             nameof(SqlTypes.Int32) => Int32Node(operand),
             nameof(SqlTypes.NullableInt32) => Leaf(operand, SqlTypes.NullableInt32).Node,
-            nameof(SqlTypes.Binary) => Typed(Binary),
             nameof(SqlTypes.Int64) => Int64(operand).Node,
             nameof(SqlTypes.NullableInt64) => Leaf(operand, SqlTypes.NullableInt64).Node,
             nameof(SqlTypes.Float32) => Leaf(operand, SqlTypes.Float32).Node,
