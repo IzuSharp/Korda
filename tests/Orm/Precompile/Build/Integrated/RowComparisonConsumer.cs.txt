@@ -1,6 +1,9 @@
 using Korda.Orm;
 using Korda.Orm.Execution;
 
+[DbRow]
+internal sealed record MappedSample(int Id, string Label);
+
 internal static class RowComparisonConsumer
 {
     internal static void Verify(OrmSession session, bool hit)
@@ -49,6 +52,7 @@ internal static class RowComparisonConsumer
             CheckPhysicalRecord(session, original, hit);
             CheckCollectors(session, original, hit);
             CheckOrderedPredicates(session, original, hit);
+            CheckMappedFields(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -330,6 +334,24 @@ internal static class RowComparisonConsumer
         unused = null;
         try { _ = Run(); throw new Exception("The unused record value bypassed its required descriptor."); }
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["values", "schema"])) { }
+    }
+
+    private static void CheckMappedFields(OrmSession session, bool original, bool hit)
+    {
+        var trace = new List<string>();
+        string? label = "mapped";
+        string Text() { trace.Add("text"); return label!; }
+        int Number() { trace.Add("number"); return 19; }
+        OrmSession Session() { trace.Add("session"); return session; }
+        MappedSample Read() => original ? OriginalRows.MappedFields(Text, Number, Session) : CompiledRows.MappedFields(Text, Number, Session);
+        long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        if (Read() != new MappedSample(19, "mapped") || !trace.SequenceEqual(["text", "number", "session"]) ||
+            Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 2))
+            throw new Exception("The DTO projection reordered physical fields, read the wrong members or missed its compiled plan.");
+        trace.Clear();
+        label = null;
+        try { _ = Read(); throw new Exception("The required text member should fail before the second field."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["text"])) { }
     }
 
     private static void CheckOrderedPredicates(OrmSession session, bool original, bool hit)

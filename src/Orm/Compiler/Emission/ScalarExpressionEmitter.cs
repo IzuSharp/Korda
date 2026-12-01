@@ -42,7 +42,7 @@ internal sealed partial class ScalarExpressionEmitter
         var emitter = new ScalarExpressionEmitter(site, owner);
         var result = emitter.Emit(root, root: true);
         emitter.Replay = result.Replay;
-        if (site.DtoProjection is { } dto)
+        if (site.DtoProjection is { WholeProject: null } dto)
         {
             var field = dto.Field.Syntax.Span;
             var select = dto.Select.Syntax.Span;

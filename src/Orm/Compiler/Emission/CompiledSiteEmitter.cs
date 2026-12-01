@@ -72,7 +72,7 @@ internal static class CompiledSiteEmitter
         else if (plan.DtoProjection is { } dto)
         {
             if (dto.Select.Syntax != query || expression is null || !ScalarExpressionEmitter.Supports(expression) ||
-                dto.Field.Syntax != expression.Invocation.Syntax) return false;
+                dto.ExpressionRoot.Syntax != expression.Invocation.Syntax) return false;
         }
         else if (plan.SchemaProjection is { } schema)
         {

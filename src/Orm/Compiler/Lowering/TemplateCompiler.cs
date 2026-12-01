@@ -53,7 +53,7 @@ internal static class TemplateCompiler
             inputs, bind, null, -1, [], layouts.ToImmutable(), 0, site.QueryLocal?.Span ?? site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
         var identity = ClrIdentityBuilder.FromSymbol(rowType, model.Compilation);
         var recipes = expression.ReplayRecipes();
-        if (dto is not null) recipes = recipes.Append(dto.AliasBinding.ReplayRecipeId!).Append(dto.ProjectBinding.ReplayRecipeId!);
+        if (dto is { WholeProject: null }) recipes = recipes.Append(dto.AliasBinding.ReplayRecipeId!).Append(dto.ProjectBinding.ReplayRecipeId!);
         if (!expression.IsQuery) recipes = recipes.Append(projection.ReplayRecipeId!);
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, [.. recipes],
             [.. captures.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. inputs, bind], [],
@@ -66,10 +66,12 @@ internal static class TemplateCompiler
         (SqlNode, ResultShape) Render<T>(Func<ScalarExpressionPlan, Field<T>> buildField)
         {
             IStatementPart part;
-            if (dto is null)
+            if (dto?.WholeProject is not null)
             {
-                part = fields.Query(expression, buildField);
+                var projected = expression.Operands.Single();
+                part = Sql.Select(QueryProjection.Create<DynamicRecord>([.. projected.Operands.Select(fields.Field)], ordinalAliases: false));
             }
+            else if (dto is null) part = fields.Query(expression, buildField);
             else
             {
                 var field = buildField(expression);

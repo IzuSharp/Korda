@@ -157,8 +157,8 @@ internal static class FluentFrontend
         if (projection.ResultRuleId == "projection.dto" && projection.OperationId == "select.projection")
         {
             dto = DtoProjectionProof.Prove(select, scalarTerminal.RowType, model, matcher, out var reason);
-            if (dto is null) return Reject(site, select, reason, "The DTO requires an exact one-column mapping and constant alias.");
-            expressionRoot = dto.Field;
+            if (dto is null) return Reject(site, select, reason, "The DTO requires exact mapped field types and constant aliases.");
+            expressionRoot = dto.ExpressionRoot;
         }
         else if (projection.OperationId == "select.where" || projection.OperationId == "select.distinct-projection" && select.Arguments.Length == 1) expressionRoot = select;
         else if (projection.OperationId == "select.projection" && select.Arguments is [{ Value: var field }] && field is IInvocationOperation or IConditionalOperation)
@@ -193,7 +193,7 @@ internal static class FluentFrontend
         static bool NamedConstant(ScalarExpressionPlan arm) =>
             arm.Binding.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && arm.Invocation.Arguments.IsEmpty;
 
-        var planner = new ScalarExpressionPlanner(model, site, matcher, token);
+        var planner = new ScalarExpressionPlanner(model, site, matcher, token, dto?.WholeProject);
         ScalarExpressionPlan? expression = null;
         if (site.QueryLocal is not null && (expression = planner.Build(expressionRoot)) is null)
             return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);

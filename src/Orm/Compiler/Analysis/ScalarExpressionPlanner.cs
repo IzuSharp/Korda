@@ -11,7 +11,7 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal sealed record ScalarProblem(IOperation Origin, string Code, string Reason);
 
-internal sealed partial class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token)
+internal sealed partial class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token, IInvocationOperation? dtoProject = null)
 {
     internal SqlTypeDescriptor Int32Descriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_Int32), model.Compilation);
     internal SqlTypeDescriptor TextDescriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_String), model.Compilation);
@@ -52,6 +52,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return new(binding, call, null, null, [], []);
         if (id == "select.projection" && call.TargetMethod.Name == nameof(Sql.SelectDynamic) &&
             call.TargetMethod.Parameters is [var dynamicFields] && FixedRowComparison.FieldSequence(dynamicFields.Type) is not null)
+            return Composite(call, binding, null, 1, false, parentGroup);
+        if (id == "select.projection-shape" && dtoProject?.Syntax == call.Syntax)
             return Composite(call, binding, null, 1, false, parentGroup);
         if (id == "select.projection-shape" && call.TargetMethod.TypeArguments is [INamedTypeSymbol shape] &&
             FixedRowComparison.IsRecord(shape) && shape.Arity == 1 && call.TargetMethod.Parameters is [var allFields] &&

@@ -45,7 +45,7 @@ def verify(root, config, version, env, run):
     overlaps = [s for s in sites if "row.overlaps" in s["bindingIds"]]
     assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
     sites = [s for s in sites if s not in overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
-    assert len(sites) == 7 and len({s["replay"]["resultMappingId"] for s in sites}) == 7
+    assert len(sites) == 8 and len({s["replay"]["resultMappingId"] for s in sites}) == 8
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])
     template, = reading["templates"]

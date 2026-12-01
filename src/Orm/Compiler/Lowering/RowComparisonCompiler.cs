@@ -432,7 +432,7 @@ internal sealed partial class ScalarFieldCompiler
         return new(type, Captured(slot, type.Descriptor), ParameterValues.Empty);
     }
 
-    private IField Field(ScalarExpressionPlan child)
+    internal IField Field(ScalarExpressionPlan child)
     {
         string? alias = null;
         if (child.Binding.OperationId == "metadata.a01.field.as")
