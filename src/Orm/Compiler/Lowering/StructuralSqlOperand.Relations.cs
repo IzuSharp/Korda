@@ -23,7 +23,7 @@ internal sealed partial class StructuralSqlOperand
             method.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.Table.Define(Korda.Orm.SqlName)" &&
             call.Arguments is [var name] && Read(name.Value, name.Parameter!.Type) is SqlName identifier)
         {
-            result = Table.Define(identifier);
+            result = readingLocatorDeclaration ? new Table(new RelationId(-1L - call.Syntax.SpanStart), identifier, null, []) : Table.Define(identifier);
             return true;
         }
         var binding = matcher.Match(method).Binding;

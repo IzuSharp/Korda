@@ -29,6 +29,7 @@ internal sealed partial class StructuralSqlOperand
         Field<DateTime> f => Select(f, second),
         Field<DateTime?> f => Select(f, second),
         Field<DateTimeOffset?> f => Select(f, second),
+        Field<SqlTupleId> f => Select(f, second),
         Field<SqlOffsetTime> f => Select(f, second),
         Field<SqlOffsetTime?> f => Select(f, second),
         Field<SqlXml> f => Select(f, second),
@@ -86,6 +87,8 @@ internal sealed partial class StructuralSqlOperand
             if (arguments[0].Value.ConstantValue is { HasValue: true, Value: string memberName } &&
                 TryReadCompositeColumnType(arguments[1].Value, out var composite))
                 return composite!.Column(table, memberName);
+            if (arguments[0].Value.ConstantValue is { HasValue: true, Value: string oidName } && DeclaresPostgresOid(arguments[1].Value))
+                return table.Column(oidName, SqlTypes.Define<uint>(new(new("postgresql.oid"), typeof(uint), SqlNullability.NonNull, new())));
             if (arguments[0].Value.ConstantValue is not { HasValue: true, Value: string column } ||
                 Read(arguments[1].Value, arguments[1].Parameter!.Type) is not SqlTypeDescriptor descriptor)
                 throw new Unproved(call, "ORMPC004", "A DDL column requires a closed name and type.");
