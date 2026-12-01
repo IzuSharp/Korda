@@ -71,6 +71,13 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
             return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
         if (id?.StartsWith("model.a03.castmodel.", StringComparison.Ordinal) == true) return CastModel(call, binding, parentGroup);
+        if (ScalarFieldModel.Matches(binding))
+        {
+            if (call.TargetMethod.TypeArguments is not [var modelCarrier] || ScalarValueType.Find(modelCarrier) is not { } modelType)
+                return Reject(call, "ORMPC012", "This conditional model requires a closed SQL field type.");
+            var operands = Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+            return operands is null ? null : operands with { ConstantValue = new ScalarFieldModel(modelType) };
+        }
         if (ScalarCaseStage.Matches(id)) return CaseStage(call, binding, parentGroup);
         if (ScalarConditional.Matches(id)) return Conditional(call, binding, parentGroup);
         if (id == "comparison.quantified" && call.TargetMethod.Name is "Any" or "All" && call.TargetMethod.TypeArguments is [{ SpecialType: SpecialType.System_String }])
@@ -675,6 +682,12 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                     [.. Enumerable.Range(firstStep, Steps.Count - firstStep)], null));
                 continue;
             }
+            if (binding.OperationId == "model.a07.casemodel.withcaseelse" && parameter.Ordinal == 1 &&
+                argument.Value.ConstantValue is { HasValue: true, Value: null })
+            {
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             bool MatchesCarrier(ITypeSymbol value) =>
                 signature is not null ? MatchesScalarType(value, ScalarFunctionRecipes.Input(signature, parameter.Ordinal)) :
                 liftedArithmetic ? ScalarValueType.Find(value)?.Carrier == childCarrier : value.SpecialType == childCarrier;
@@ -693,7 +706,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             int start = Steps.Count;
             int group = nextGroup;
             var value = argument.Value;
-            if (binding.OperationId is "model.a00.field-operand.capture" or "declared.template-child" &&
+            if ((binding.OperationId is "model.a00.field-operand.capture" or "declared.template-child" || ScalarFieldModel.Matches(binding)) &&
                 value is IConversionOperation { IsImplicit: true, Conversion.IsReference: true, OperatorMethod: null } converted && converted.Operand.Type is
                     INamedTypeSymbol { TypeArguments: [var witnessed] } valueType &&
                 SymbolEqualityComparer.Default.Equals(valueType.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1")) &&

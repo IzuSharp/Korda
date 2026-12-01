@@ -54,6 +54,8 @@ internal static partial class NameInspectionLiteral
         var descriptor = ClosedDescriptor(args[1], matcher, bindings);
         return descriptor.ClrType == typeof(int) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int32)) :
             descriptor.ClrType == typeof(int?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableInt32)) :
+            descriptor.ClrType == typeof(long) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int64)) :
+            descriptor.ClrType == typeof(bool) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Boolean)) :
             descriptor.ClrType == typeof(string) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Text)) : throw new UnprovenOperand();
     }
 
@@ -138,6 +140,19 @@ internal static partial class NameInspectionLiteral
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetKeys)) => t.GetKeys(),
                 (SqlIdentity identity, "get_Field") => identity.Field,
                 (SqlIdentity identity, "get_Table") => identity.Table,
+                (SqlTableMetadata t, nameof(SqlTableMetadata.GetReferences)) => t.GetReferences(),
+                (SqlTableMetadata t, nameof(SqlTableMetadata.GetReferencesTo)) => t.GetReferencesTo(Known<Table>(args[0])),
+                (SqlTableMetadata t, nameof(SqlTableMetadata.GetReferencesFrom)) => t.GetReferencesFrom(Known<SqlTableMetadata>(args[0])),
+                (SqlConstraintMetadata key, nameof(SqlConstraintMetadata.GetKey)) => key.GetKey(Known<SqlTableMetadata>(args[0])),
+                (SqlConstraintMetadata key, nameof(SqlConstraintMetadata.GetKeyFields)) => key.GetKeyFields(Known<SqlTableMetadata>(args[0])),
+                (SqlConstraintMetadata key, nameof(SqlConstraintMetadata.GetKeyFieldsArray)) => key.GetKeyFieldsArray(Known<SqlTableMetadata>(args[0])),
+                (SqlConstraintMetadata key, nameof(SqlConstraintMetadata.GetReferences)) => key.GetReferences(Known<SqlSchema>(args[0])),
+                (SqlConstraintMetadata key, nameof(SqlConstraintMetadata.Unique)) => key.Unique(),
+                (SqlConstraintMetadata key, nameof(SqlConstraintMetadata.GetDeleteRule)) => key.GetDeleteRule(),
+                (SqlConstraintMetadata key, nameof(SqlConstraintMetadata.GetUpdateRule)) => key.GetUpdateRule(),
+                (InverseForeignKey key, nameof(InverseForeignKey.GetForeignKey)) => key.GetForeignKey(),
+                (InverseForeignKey key, nameof(InverseForeignKey.GetForeignKeyFields)) => key.GetForeignKeyFields(),
+                (InverseForeignKey key, nameof(InverseForeignKey.GetForeignKeyFieldsArray)) => key.GetForeignKeyFieldsArray(),
                 (SqlConstraintMetadata key, "get_Constraint") => key.Constraint,
                 (SqlConstraintMetadata key, "get_Name") => key.Name,
                 (SqlConstraintMetadata key, nameof(SqlConstraintMetadata.GetTable)) => key.GetTable(),

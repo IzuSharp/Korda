@@ -27,7 +27,7 @@ internal static partial class NameInspectionLiteral
             (int i, 1) => Sql.Literal(i),
             (long n, 1) => Sql.Literal(n),
             (bool b, 1) => Sql.Literal(b),
-            (string s, 1) => Sql.Literal(s),
+            (string s, 1) => ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? Sql.Literal<string>(s) : Sql.Literal(s),
             (string s, 2) => Sql.Literal(s, SqlTypes.Define(ClosedDescriptor(args[1], matcher, bindings), SqlTypes.Text)),
             _ => throw new UnprovenOperand()
         };

@@ -7,7 +7,8 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
-    private static Query<DynamicRecord> ClosedProjection(IOperation input, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings, bool allowSourceAlias = false)
+    private static Query<DynamicRecord> ClosedProjection(IOperation input, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings,
+        bool allowSourceAlias = false, bool allowScalarFields = false)
     {
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } method)
             throw new UnprovenOperand();
@@ -38,6 +39,9 @@ internal static partial class NameInspectionLiteral
         {
             "cte.select-one" => [Sql.Literal(1)],
             "cte.select-zero" => [Sql.Literal(0)],
+            "select.projection" when allowScalarFields && args.Length is >= 1 and <= 22 &&
+                args.All(a => a.Parameter!.Type is INamedTypeSymbol { Name: "Field", Arity: 1 }) =>
+                [.. args.Select(a => ClosedField(a.Value, matcher, bindings))],
             _ when args.Length is >= 1 and <= 22 => [.. args.Select(a => ClosedIntegerField(a.Value, matcher, bindings, allowAlias: allowSourceAlias))],
             _ => throw new UnprovenOperand()
         };

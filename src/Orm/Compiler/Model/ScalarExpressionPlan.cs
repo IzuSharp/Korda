@@ -51,6 +51,13 @@ internal sealed record ScalarPattern(char? Escape, string? RawTypeMember)
             recipe.StartsWith("Korda.Orm.TextFields.", StringComparison.Ordinal));
 }
 
+internal sealed record ScalarFieldModel(ScalarValueType Receiver)
+{
+    internal static bool Matches(MethodBinding binding) =>
+        binding.OperationId?.StartsWith("model.a07.casemodel.", StringComparison.Ordinal) == true ||
+        binding.OperationId?.StartsWith("model.a07.nullfunctionmodel.", StringComparison.Ordinal) == true;
+}
+
 internal sealed record ScalarCastModel(ScalarValueType Receiver, string TargetMember, ScalarValueType? Replacement = null);
 
 internal sealed record RecordPredicateField(ScalarValueType Type, string? ConversionId);
