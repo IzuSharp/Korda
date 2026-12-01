@@ -1,0 +1,41 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Analysis;
+
+internal static partial class NameInspectionLiteral
+{
+    internal static ClosedMergeCommand? ReadClosedMergeCommand(IInvocationOperation call, KnownMethodMatcher matcher, out string diagnostic)
+    {
+        diagnostic = "ORMPC004";
+        var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+        try
+        {
+            if (Declaration(call, matcher, bindings) is not Mutation command || command is not (KeyedMerge or MergeBuilder) ||
+                !ReferenceEquals(command.Captured, ParameterValues.Empty)) return null;
+
+            var reads = ImmutableArray.CreateBuilder<ILocalReferenceOperation>();
+            foreach (var part in call.DescendantsAndSelf())
+            {
+                if (part is ILocalReferenceOperation local)
+                {
+                    // Only pre-existing immutable declarations may move into the frozen replay arguments.
+                    if (local.Local.RefKind != RefKind.None || local.Type is not INamedTypeSymbol type ||
+                        type.ContainingNamespace.ToDisplayString() != "Korda.Orm" ||
+                        type.Name is not ("Field" or nameof(WithClause) or nameof(Table))) return null;
+                    reads.Add(local);
+                }
+                else if (part is IPropertyReferenceOperation prop &&
+                    prop.Property.ContainingType.ToDisplayString() != "Korda.Orm.SqlTypes") return null;
+                else if (part is IAnonymousFunctionOperation or IDelegateCreationOperation or IParameterReferenceOperation ||
+                    part is IConversionOperation { OperatorMethod: not null }) return null;
+            }
+            return new(call, command, reads.ToImmutable(), [.. bindings.Select(b => b.ReplayRecipeId ?? throw new UnprovenOperand())]);
+        }
+        catch (UnprovenOperand) { return null; }
+        catch (Exception error) when (error is KordaOrmException or ArgumentException)
+        { diagnostic = "ORMPC008"; return null; }
+    }
+}
