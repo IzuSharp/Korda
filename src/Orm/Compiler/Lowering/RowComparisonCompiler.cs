@@ -153,6 +153,9 @@ internal static class FixedRowComparison
         if (method.Arity == 0 && method.Parameters.Length > 0 && (IsVariableRow(method.ReturnType) ||
             IsVariableRow(method.Parameters[0].Type) || method.Parameters[0].Type is INamedTypeSymbol { Name: "RowBetweenAnd", TypeArguments: [var t] } && IsVariableRow(t)))
             return SupportsVariable(binding, method);
+        if (binding.OperationId == "row.constructor" && method.Name == nameof(Sql.Row) && method.Arity > 0)
+            return method.Parameters.Length == method.Arity && method.TypeArguments.All(t => ScalarValueType.Find(t) is not null) &&
+                method.Parameters.All(p => p.Type is INamedTypeSymbol { MetadataName: "Field`1", ContainingNamespace.Name: "Orm" });
         if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty ||
             method.TypeArguments.Any(t => t.SpecialType == SpecialType.None || ScalarValueType.Find(t) is null)) return false;
         if (binding.OperationId == "model.n01.record.read-field")
@@ -163,9 +166,6 @@ internal static class FixedRowComparison
         if (binding.OperationId == "row.constructor" && method.Name == nameof(Sql.RowValues))
             return method.Parameters.Length == method.Arity && method.Parameters.Select(p => p.Type)
                 .SequenceEqual(method.TypeArguments, SymbolEqualityComparer.Default);
-        if (binding.OperationId == "row.constructor")
-            return method.Parameters.Length == method.Arity && method.Parameters.All(p =>
-                p.Type is INamedTypeSymbol { MetadataName: "Field`1", ContainingNamespace.Name: "Orm" });
         if (binding.OperationId == "row.range" && method.Name == "And" && method.ContainingType.Name == nameof(ExtendedRowOperations))
             return method.Parameters[0].Type is INamedTypeSymbol { Name: "RowBetweenAnd", TypeArguments: [INamedTypeSymbol value] } &&
                 ScalarCarriers(value) && (FieldArguments(method) || RawArguments(method) || RecordOperand(method));
@@ -469,29 +469,10 @@ internal sealed partial class ScalarFieldCompiler
             child = child.Operands.Single();
         }
         Field<T> Named<T>(Field<T> field) => alias is null ? field : field.As(alias);
+        if (child.Binding.OperationId == "metadata.a01.row.field" && RowMappingProof.RuntimeDegree(child.Invocation.TargetMethod))
+            return Named(Sql.RowField(Sql.Row(RowFields(child.Operands.Single()))));
         if (child.Invocation.TargetMethod.ReturnType is not INamedTypeSymbol { TypeArguments: [var carrier] } ||
             ScalarValueType.Find(carrier) is not { } scalar) throw new InvalidOperationException("Expected a known typed row field.");
-        return scalar.Member switch
-        {
-            nameof(SqlTypes.Int8) => Named(Leaf(child, SqlTypes.Int8)),
-            nameof(SqlTypes.NullableInt8) => Named(Leaf(child, SqlTypes.NullableInt8)),
-            nameof(SqlTypes.UInt8) => Named(Leaf(child, SqlTypes.UInt8)),
-            nameof(SqlTypes.NullableUInt8) => Named(Leaf(child, SqlTypes.NullableUInt8)),
-            nameof(SqlTypes.Int16) => Named(Leaf(child, SqlTypes.Int16)),
-            nameof(SqlTypes.NullableInt16) => Named(Leaf(child, SqlTypes.NullableInt16)),
-            nameof(SqlTypes.UInt16) => Named(Leaf(child, SqlTypes.UInt16)),
-            nameof(SqlTypes.NullableUInt16) => Named(Leaf(child, SqlTypes.NullableUInt16)),
-            nameof(SqlTypes.UInt32) => Named(Leaf(child, SqlTypes.UInt32)),
-            nameof(SqlTypes.NullableUInt32) => Named(Leaf(child, SqlTypes.NullableUInt32)),
-            nameof(SqlTypes.DecimalInteger) => Named(Leaf(child, SqlTypes.DecimalInteger)),
-            nameof(SqlTypes.NullableDecimalInteger) => Named(Leaf(child, SqlTypes.NullableDecimalInteger)),
-            nameof(SqlTypes.Int32) => Named(Int32(child)),
-            nameof(SqlTypes.Int64) => Named(Int64(child)),
-            nameof(SqlTypes.Text) => Named(Text(child)),
-            nameof(SqlTypes.Boolean) => Named(Leaf(child, SqlTypes.Boolean)),
-            nameof(SqlTypes.Float64) => Named(Leaf(child, SqlTypes.Float64)),
-            nameof(SqlTypes.Decimal) => Named(Leaf(child, SqlTypes.Decimal)),
-            _ => throw new InvalidOperationException("Unknown scalar row component.")
-        };
+        return ProjectedField(child, scalar, alias);
     }
 }

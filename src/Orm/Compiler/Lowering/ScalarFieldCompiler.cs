@@ -389,6 +389,17 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     private Query<object> ScalarSubquery(ScalarExpressionPlan operand) =>
         Query(operand, field => ProjectedField(field, FieldCarrier(field)!, null));
 
+    private Condition Exists(ScalarExpressionPlan operand, bool negated)
+    {
+        if (operand.Invocation.Type is INamedTypeSymbol { TypeArguments: [var result] } && FixedRowComparison.IsDynamicRecord(result))
+        {
+            var query = Subquery(operand);
+            return negated ? Sql.NotExists(query) : Sql.Exists(query);
+        }
+        var scalar = ScalarSubquery(operand);
+        return negated ? Sql.NotExists(scalar) : Sql.Exists(scalar);
+    }
+
     internal Condition Predicate(ScalarExpressionPlan expression)
     {
         var operands = expression.Operands;
@@ -460,8 +471,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "atom.a04.orNotExists": return ConditionOperand(operands[0]).OrNotExists(ScalarSubquery(operands[1]));
             case "atom.a04.xorExists": return ConditionOperand(operands[0]).XorExists(ScalarSubquery(operands[1]));
             case "atom.a04.xorNotExists": return ConditionOperand(operands[0]).XorNotExists(ScalarSubquery(operands[1]));
-            case "atom.a05.exists": return Sql.Exists(ScalarSubquery(operands[0]));
-            case "atom.a05.notExists": return Sql.NotExists(ScalarSubquery(operands[0]));
+            case "atom.a05.exists": return Exists(operands[0], negated: false);
+            case "atom.a05.notExists": return Exists(operands[0], negated: true);
             case "atom.a05.unique": return Sql.Unique(ScalarSubquery(operands[0]));
             case "atom.a05.notUnique": return Sql.NotUnique(ScalarSubquery(operands[0]));
             case "atom.a04.noCondition": return Sql.NoCondition();

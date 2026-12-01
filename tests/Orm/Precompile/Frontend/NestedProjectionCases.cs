@@ -26,10 +26,14 @@ internal static class NestedProjectionCases
                 queries.Add(($"Sql.Select(Sql.Project<Batch{degree}>(Sql.{aggregate}({fields}).As(\"Items\")))", degree));
             string mapping = $"new SqlRowMapping<{row},{row}>(ClrTypeIdentity.FromRuntime(typeof({row})).CanonicalName)";
             queries.Add(($"Sql.Select(Sql.Project<Closed{degree}>(Sql.Row({fields}).Mapping({mapping}).As(\"Item\")))", degree));
+            queries.Add(($"Sql.Select(Sql.Project<Closed{degree}>(Sql.RowField(Sql.Row({fields})).As(\"Item\")))", degree));
             if (degree == 2)
                 queries.Add(($"Sql.Select(Sql.Project<Closed2>(Sql.Row(new IField[] {{Sql.Value(values[0]),Sql.Value(values[1])}})" +
                     $".Mapping(new SqlRowMapping<DynamicRecord,{row}>(ClrTypeIdentity.FromRuntime(typeof({row})).CanonicalName)).As(\"Item\")))", degree));
         }
+        source.AppendLine("public sealed record MixedRow([property: DbNested(ResultMemberKind.RequiredRow)] Row<int,string,int?> Item);");
+        queries.Add(("Sql.Select(Sql.Project<MixedRow>(Sql.RowField(Sql.Row(f3: Sql.Value((int?)null), " +
+            "f2: Sql.Value(\"text\",SqlTypes.Text), f1: Sql.Value(values[0]))).As(\"Item\")))", 3));
         source.AppendLine("public sealed record ScalarBag([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Items);");
         queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.Multiset(Sql.Select(Sql.Value(values[0])).Where(Sql.True())).As(\"Items\")))", 1));
         queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.Select(Sql.Value(values[0])).Where(Sql.False()).AsMultiset().As(\"Items\")))", 1));
