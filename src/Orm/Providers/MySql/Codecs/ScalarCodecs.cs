@@ -53,11 +53,10 @@ internal static class ScalarCodecs
         Register(new ScalarCodec<string>("text", MySqlDbType.Text, Text, (r,i) => r.GetString(i), v => v, v => (string)v), "text");
         Register(new ScalarCodec<byte[]>("binary", MySqlDbType.Blob, Binary, (r,i) => r.GetFieldValue<byte[]>(i).ToArray(),
             v => v, v => ((byte[])v).ToArray()), "binary");
-        bool SignedCast(MySqlDbColumn c) => c.ProviderType == MySqlDbType.Int64 ||
-            family == DatabaseFamily.MariaDb && c.ProviderType == MySqlDbType.Int32;
+        static bool SignedCast(MySqlDbColumn column) => column.ProviderType is MySqlDbType.Int32 or MySqlDbType.Int64;
         Add("int16", MySqlDbType.Int64, (r,i) => checked((short)r.GetInt64(i)), accepts: SignedCast, readOnly: "cast.int16.checked");
         Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)),
-            accepts: c => c.ProviderType is MySqlDbType.Int32 or MySqlDbType.Int64, readOnly: "cast.int32.checked");
+            accepts: SignedCast, readOnly: "cast.int32.checked");
 
         Add("float32", MySqlDbType.Double, (r,i) => ExactSingle(r.GetDouble(i)), readOnly: "values.float32.exact");
 

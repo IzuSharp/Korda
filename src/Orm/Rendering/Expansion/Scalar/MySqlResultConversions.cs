@@ -20,13 +20,13 @@ internal static class MySqlResultConversions
         {
             var column = shape.Columns[i];
             typeId = column.Type.Id.Value;
-            if (column.ConversionId is not null || typeId is not ("int32" or "float32")) continue;
+            if (column.ConversionId is not null || typeId is not ("int16" or "int32" or "float32")) continue;
             visited?.Clear();
             bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
             if (!requiresConversion) continue;
             physical ??= shape.Columns.ToBuilder();
-            physical[i] = column with { ConversionId = typeId == "int32"
-                ? SqlSemanticBuilder.CheckedIntegerConversion(column.Type) : "values.float32.exact" };
+            physical[i] = column with { ConversionId = typeId == "float32"
+                ? "values.float32.exact" : SqlSemanticBuilder.CheckedIntegerConversion(column.Type) };
         }
         return physical is null ? shape : shape with { Columns = physical.MoveToImmutable() };
 
@@ -35,8 +35,9 @@ internal static class MySqlResultConversions
             node = SqlSemanticBuilder.Unalias(node);
             switch (node)
             {
-                // Signed integer literals can use BIGINT on the wire even when their declared type is Int32.
-                case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: "int32" } when typeId == "int32":
+                // Signed literals may use INT or BIGINT on the wire regardless of their declared Korda width.
+                case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
+                    when typeId == literalType && typeId is "int16" or "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
                 case CastNode { ValuesParameterType: true, ResultType.Id.Value: "float32" } when typeId == "float32":
                     return true;

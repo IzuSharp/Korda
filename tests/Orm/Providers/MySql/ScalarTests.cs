@@ -48,7 +48,7 @@ internal static class ScalarTests
             new(1, inexact.GetName(1), typeof(float), false)));
     }
 
-    internal static async Task Int32Literals(OrmSession session, SqlProfile profile)
+    internal static async Task SignedIntegerLiterals(OrmSession session, SqlProfile profile)
     {
         foreach (int value in new[] { 1, -1, int.MaxValue, int.MinValue })
         {
@@ -56,6 +56,17 @@ internal static class ScalarTests
             if (await query.SingleAsync(session) != value)
                 throw new InvalidOperationException("An Int32 SQL literal changed on the wire.");
         }
+        foreach (short value in new short[] { 4, short.MinValue, short.MaxValue })
+        {
+            var projection = Sql.SelectDynamic(Sql.Literal(3).As("first"), Sql.Literal(value).As("second"));
+            var record = await projection.SingleAsync(session);
+            if (record.Get(0, SqlTypes.Int32) != 3 || record.Get(1, SqlTypes.Int16) != value)
+                throw new InvalidOperationException("A signed literal in a dynamic projection changed type or value.");
+        }
+        var narrowSource = Sql.Select(Sql.Literal((short)4).As("number")).AsTable("int16_literal");
+        var narrowDerived = Sql.Select(narrowSource.Column("number", SqlTypes.Int16)).From(narrowSource);
+        if (await narrowDerived.SingleAsync(session) != (short)4)
+            throw new InvalidOperationException("A derived Int16 literal lost its checked result reader.");
         var source = Sql.Select(Sql.One().As("number")).AsTable("literal_value");
         var derived = Sql.Select(source.Column("number", SqlTypes.Int32)).From(source);
         if (await derived.SingleAsync(session) != 1)
@@ -65,6 +76,16 @@ internal static class ScalarTests
         var ordinary = Sql.Select(table.Column("number", SqlTypes.Int32)).From(table);
         if (SqlRenderer.Render(ordinary, profile).Result.Columns[0].ConversionId is not null)
             throw new InvalidOperationException("An ordinary Int32 column acquired a literal conversion.");
+    }
+
+    internal static void PhysicalIntegerColumns(OrmSession session)
+    {
+        var table = Table.Define(new(["korda_driver_parent"]));
+        var valid = Sql.SelectDynamic(table.Column("a", SqlTypes.Int32), table.Column("b", SqlTypes.Int16)).From(table).Single(session);
+        if (valid.Get(0, SqlTypes.Int32) != 1 || valid.Get(1, SqlTypes.Int16) != 1)
+            throw new InvalidOperationException("A physical signed column changed type or value.");
+        var wrong = Sql.SelectDynamic(table.Column("a", SqlTypes.Int16)).From(table);
+        Reject("KORM-MAP-002", () => wrong.Single(session));
     }
 
     internal static async Task FloatingFunctions(OrmSession session)
