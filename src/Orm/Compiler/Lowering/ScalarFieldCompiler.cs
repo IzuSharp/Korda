@@ -9,6 +9,8 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 {
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function))
+            return new(type, ScalarNode(expression, function, type.Descriptor), ParameterValues.Empty);
         if (expression.Binding.OperationId == "atom.a02.literal" && expression.ConstantValue is null &&
             type.Descriptor.Nullability == SqlNullability.Nullable)
             return Sql.Literal(default!, type);
@@ -29,6 +31,7 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
+        if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, text);
         if (expression.ConstantValue is string value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Text), text);
         if (expression.CaptureOrdinal is { } capture) return Captured(capture, text);
         return Function(TextFieldRecipes.Function(expression.Binding), TextOperands(expression), text);
@@ -44,6 +47,30 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
             nodes.Add(raw is null ? TextNode(expression.Operands[child++]) : Captured(raw.CaptureOrdinal, text));
         }
         return nodes.MoveToImmutable();
+    }
+
+    private SqlNode ScalarNode(ScalarExpressionPlan expression, FunctionId function, SqlTypeDescriptor result)
+    {
+        var signature = ScalarFunctions.Signature(function)!;
+        var operands = ImmutableArray.CreateBuilder<SqlNode>(expression.Binding.ParameterRoles.Length);
+        int child = 0;
+        for (int i = 0; i < expression.Binding.ParameterRoles.Length; i++)
+        {
+            var type = signature.Inputs[i];
+            if (expression.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i) is { } raw)
+                operands.Add(Captured(raw.CaptureOrdinal, ScalarFunctions.Descriptor(type, false)));
+            else
+            {
+                var input = expression.Operands[child++];
+                operands.Add(type switch
+                {
+                    ScalarType.Int32 => Int32Node(input), ScalarType.Text => TextNode(input),
+                    ScalarType.Int64 => Int64(input).Node, ScalarType.Float64 => Leaf(input, SqlTypes.Float64).Node,
+                    _ => throw new InvalidOperationException("Unexpected registered scalar operand.")
+                });
+            }
+        }
+        return Function(function, operands.MoveToImmutable(), result);
     }
 
     private static FunctionNode Function(FunctionId function, ImmutableArray<SqlNode> nodes, SqlTypeDescriptor result)
@@ -140,6 +167,7 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
+        if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, int32);
         if (expression.ConstantValue is int value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Int32), int32);
         if (expression.CaptureOrdinal is { } capture) return Captured(capture, int32);
         if (TextFieldRecipes.TryMeasure(expression.Binding, out var measure)) return Function(measure, TextOperands(expression), int32);
@@ -159,7 +187,8 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 
     internal Field<long> Int64(ScalarExpressionPlan expression)
     {
-        if (expression.CaptureOrdinal.HasValue || expression.ConstantValue is not null) return Leaf(expression, SqlTypes.Int64);
+        if (expression.CaptureOrdinal.HasValue || expression.ConstantValue is not null || ScalarFunctionRecipes.TryGet(expression.Binding, out _))
+            return Leaf(expression, SqlTypes.Int64);
         var left = Int32(expression.Operands[0]);
         var right = expression.RawOperands is [{ CaptureOrdinal: var capture }] ? Parameter(capture) : Int32(expression.Operands[1]);
         return expression.Binding.OperationId switch

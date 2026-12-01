@@ -27,7 +27,8 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (BooleanRecipe.Arity(node.Binding.OperationId) is not null || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
+    internal static bool Supports(ScalarExpressionPlan node) => (BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+        TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply" or
         "select.where" or "select.projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -40,7 +41,19 @@ internal sealed class ScalarExpressionEmitter
         var emitter = new ScalarExpressionEmitter(site, owner);
         var result = emitter.Emit(root, root: true);
         emitter.Replay = result.Replay;
-        if (root.Binding.OperationId != "select.where")
+        if (site.DtoProjection is { } dto)
+        {
+            var field = dto.Field.Syntax.Span;
+            var select = dto.Select.Syntax.Span;
+            emitter.edits.Add(new(TextSpan.FromBounds(select.Start, field.Start), ""));
+            emitter.edits.Add(new(TextSpan.FromBounds(field.End, select.End), ""));
+            emitter.recipes.Add(dto.AliasBinding.ReplayRecipeId!);
+            emitter.recipes.Add(dto.ProjectBinding.ReplayRecipeId!);
+            emitter.recipes.Add("Korda.Orm.Sql.Select");
+            string alias = Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(dto.Alias, true);
+            emitter.Replay = $"{Orm}Sql.Select({Orm}Sql.Project<{dto.ResultTypeName}>({Orm}FieldOperations.As({result.Replay}, {alias})))";
+        }
+        else if (root.Binding.OperationId != "select.where")
         {
             emitter.recipes.Add("Korda.Orm.Sql.Select");
             emitter.Replay = Orm + "Sql.Select(" + result.Replay + ")";

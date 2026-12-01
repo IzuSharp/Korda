@@ -67,6 +67,13 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
+        if (ScalarFunctionRecipes.TryGet(binding, out var function) && ScalarFunctions.Signature(function) is { } signature)
+        {
+            if (call.Arguments.Length < signature.MinimumArguments || call.Arguments.Length > signature.Inputs.Length ||
+                ScalarValueType.Find(carrier)?.Descriptor != ScalarFunctions.Descriptor(signature.Result, false))
+                return Reject(call, "ORMPC012", "The scalar signature does not match the registered function.");
+            return Composite(call, binding, field, call.Arguments.Length, false, parentGroup, signature: signature);
+        }
         if (carrier.SpecialType == SpecialType.System_String && TextFieldRecipes.Has(binding) ||
             carrier.SpecialType == SpecialType.System_Int32 && TextFieldRecipes.IsMeasure(binding))
             return Composite(call, binding, field, binding.ParameterRoles.Length, false, parentGroup, SpecialType.System_String);
@@ -114,7 +121,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
     }
 
     private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol? field,
-        int arity, bool allowRawRight, int? parentGroup, SpecialType childCarrier = SpecialType.System_Int32)
+        int arity, bool allowRawRight, int? parentGroup, SpecialType childCarrier = SpecialType.System_Int32,
+        ScalarFunctionSignature? signature = null)
     {
         if (call.Arguments.Length != arity || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
             return Reject(call, "ORMPC012", "Unexpected scalar operation inputs.");
@@ -125,15 +133,16 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
+            var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
                 (binding.OperationId == "atom.a04.condition" && ScalarValueType.Find(parameter.Type)?.Member == nameof(SqlTypes.NullableBoolean) ||
-                 childCarrier == SpecialType.System_String && parameter.Type.SpecialType == childCarrier ||
+                 (signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
                  allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_Int32))
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
-            if (field is not null && (parameter.Type is not INamedTypeSymbol { TypeArguments: [var childValue] } childType || childValue.SpecialType != childCarrier ||
+            if (field is not null && (parameter.Type is not INamedTypeSymbol { TypeArguments: [var childValue] } childType || childValue.SpecialType != expected ||
                 !SymbolEqualityComparer.Default.Equals(childType.OriginalDefinition, field)))
                 return Reject(argument.Value, "ORMPC012", "The field operand must match the registered scalar type.");
             int start = Steps.Count;
@@ -162,6 +171,33 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 [], null, column ? EvaluationStepKind.SchemaBarrier : EvaluationStepKind.Value));
         }
         FinishGroup(call, comparison.Binding, operation, inputs, nextGroup++, null);
+    }
+
+    internal int SchemaBarrier(IPropertyReferenceOperation property)
+    {
+        int step = Steps.Count;
+        Steps.Add(new(step, EvaluationStepKind.SchemaBarrier, property.Syntax.Span, [], property.Type));
+        return step;
+    }
+
+    internal void CaptureAssignment(SchemaAssignment assignment, IPropertyReferenceOperation table)
+    {
+        var operation = RuntimeValuePlanner.Describe(assignment.Call, assignment.Binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        foreach (var argument in assignment.Call.Arguments)
+        {
+            int ordinal = argument.Parameter!.Ordinal;
+            if (ordinal == 0)
+            {
+                int step = SchemaBarrier(table);
+                inputs.Add(new(inputs.Count, step, EvaluationInputKind.Barrier, table.Type!, table, table.Syntax.Span,
+                    operation.Conversions[inputs.Count], ordinal, null, null, null));
+            }
+            else
+                inputs.Add(Input(argument, operation, inputs.Count, ordinal == 1 ? EvaluationInputKind.Barrier : EvaluationInputKind.RawValue,
+                    [], null, ordinal == 1 ? EvaluationStepKind.SchemaBarrier : EvaluationStepKind.Value));
+        }
+        FinishGroup(assignment.Call, assignment.Binding, operation, inputs, nextGroup++, null);
     }
 
     private EvaluationGroupInput Input(IArgumentOperation argument, BoundOperation operation, int index,
