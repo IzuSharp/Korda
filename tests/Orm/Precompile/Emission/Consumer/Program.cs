@@ -60,6 +60,15 @@ internal static partial class Program
         return result;
     }
 
+    private static long CapturePair(CaptureProbe probe) =>
+        Sql.Select(Sql.Value<int>(probe.Next()).Add(Sql.Value<int>(probe.Next()))).First(probe.Session);
+
+    private static long CaptureOverflow(CaptureProbe probe, long input) =>
+        Sql.Select(Sql.Value(checked((int)probe.Wide(input))).Add(Sql.Value<int>(probe.Next()))).First(probe.Session);
+
+    private static string CaptureConvertedText(CaptureProbe probe, string text) =>
+        Sql.Select(Sql.Value<string>(probe.Text(text))).First(probe.Session);
+
     private static int Unknown(OrmSession session, int input) =>
         Sql.Select(Sql.Value(Read(input, "value"), SqlTypes.Int32)).First(Read(session, "session"));
 
@@ -548,6 +557,7 @@ internal static partial class Program
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckBoundRows(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckExplicitTypes(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckBinding(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
