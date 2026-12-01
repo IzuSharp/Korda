@@ -119,6 +119,7 @@ if (suite is "all" or "evaluation")
         { Kind: EvaluationStepKind.Binding, Dependencies: [0] }] && source.Substring(arg.SourceSpan.Start, arg.SourceSpan.Length) == "session",
         "Named session argument or method-body boundary moved.");
     LocalQueryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    BufferedTerminalCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     CardinalityCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     var captured = sites[6].Plan!;
     var captureInputs = captured.EvaluationGroups.Single().Inputs;

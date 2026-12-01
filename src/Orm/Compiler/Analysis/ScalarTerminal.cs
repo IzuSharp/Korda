@@ -26,6 +26,7 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
         {
             "First" or "FirstAsync" => "execution.first",
             "FirstOrDefault" or "FirstOrDefaultAsync" => "execution.first-or-default",
+            "ToList" or "ToListAsync" => "execution.to-list",
             "Single" or "SingleAsync" => "execution.single",
             "SingleOrDefault" or "SingleOrDefaultAsync" => "execution.single-or-default",
             _ => null
@@ -43,6 +44,13 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
                 return false;
             operation += "-async";
             result = element;
+        }
+        if (method.Name is "ToList" or "ToListAsync")
+        {
+            if (result is not INamedTypeSymbol { TypeArguments: [var item] } list ||
+                !SymbolEqualityComparer.Default.Equals(list.OriginalDefinition, compilation.GetTypeByMetadataName("System.Collections.Generic.List`1")))
+                return false;
+            result = item;
         }
         if (!SymbolEqualityComparer.Default.Equals(result, row)) return false;
         terminal = new(operation, row, isAsync) { ValueType = ScalarValueType.Find(row) ?? PostgresDeclarationRecipe.Result(row, compilation) };
