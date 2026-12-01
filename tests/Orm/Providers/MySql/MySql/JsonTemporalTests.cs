@@ -44,6 +44,14 @@ internal static class JsonTemporalTests
             await Sql.Select(Stamp("0999-12-31 23:59:59")).SingleAsync(session) is not null)
             throw new Exception("MySQL changed a local timestamp, its fractional precision or its domain fallback.");
 
+        if (await Sql.Select(Read("{}").DefaultOnEmpty(dates.Column("d", type))).From(dates).With(cte).SingleAsync(session) != leap ||
+            await Sql.Select(invalid.DefaultOnError(Sql.Value<DateOnly?>(null, type))).SingleAsync(session) is not null ||
+            await Sql.Select(Clock("-00:00:00.000001").DefaultOnError(source.Column("t", clockType))).From(source).With(clocks).SingleAsync(session) != precise ||
+            await Sql.Select(Stamp("9999-12-31 23:59:59.500000").DefaultOnError(sourceStamps.Column("v", stampType)))
+                .From(sourceStamps).With(stamps).SingleAsync(session) != local ||
+            await Sql.Select(Clock("25:01:02").DefaultOnError(Sql.Value<TimeOnly?>(precise, clockType))).SingleAsync(session) != precise)
+            throw new Exception("MySQL changed a typed temporal parameter or correlated outer-column fallback.");
+
         try { _ = await Sql.Select(invalid.ErrorOnError()).SingleAsync(session); }
         catch (MySqlException error) when (error.Number == 1690 && error.SqlState == "22003") { return; }
         throw new Exception("MySQL accepted a zero date with ERROR ON ERROR.");

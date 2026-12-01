@@ -9,7 +9,7 @@ internal static class MariaJsonNumberWriter
     {
         // The enclosing SELECT has already bound each outer column. Keep the three private
         // JSON_TABLE aliases disjoint even when an outer table uses one of the same names.
-        string prefix = LocalPrefix(node, target, writer);
+        string prefix = MySqlJsonScalarScope.Prefix(node, writer, () => UnsupportedDefault(target));
         string? empty = Outcome(node.OnEmpty, target, prefix);
         string? error = Outcome(node.OnError, target, prefix);
         bool floating = target.Store == "DOUBLE";
@@ -48,29 +48,6 @@ internal static class MariaJsonNumberWriter
         if (!floating) WriteNumber(target, prefix, writer);
         else if (!single) JsonNumberDigits.Write(prefix, 309, writer, $"ABS({prefix}j.w)={target.Maximum}");
         writer.Write(")");
-    }
-
-    private static string LocalPrefix(JsonConstructionNode node, JsonNumberTarget target, ISqlWriter writer)
-    {
-        string? Qualifier(DocumentOutcome outcome)
-        {
-            if (outcome.DefaultValue is not ColumnNode column) return null;
-            if (column.ConversionId is not null || writer is not RenderContext context ||
-                context.Scope.UnqualifiedTarget == column.Relation)
-                throw UnsupportedDefault(target);
-            return context.Scope.Relation(column.Relation).Segments[0];
-        }
-
-        string? empty = Qualifier(node.OnEmpty), error = Qualifier(node.OnError);
-        string prefix = "";
-        for (int i = 0; Shadows(empty) || Shadows(error); i++)
-            prefix = "q" + i.ToString(CultureInfo.InvariantCulture);
-        return prefix;
-
-        bool Shadows(string? name) => name is not null &&
-            (name.Equals(prefix + "j", StringComparison.OrdinalIgnoreCase) ||
-             name.Equals(prefix + "s", StringComparison.OrdinalIgnoreCase) ||
-             name.Equals(prefix + "k", StringComparison.OrdinalIgnoreCase));
     }
 
     private static KordaOrmException UnsupportedDefault(JsonNumberTarget target) => new("KORM-DIALECT-001",
