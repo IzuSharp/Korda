@@ -163,9 +163,13 @@ internal static class SchemaCommandCompiler
         var occurrences = ImmutableArray.CreateBuilder<OccurrenceTokenBinding>();
         foreach (var occurrence in parameters)
         {
-            if (captures is not [var capture] || occurrence.Slot.Value != 1 || occurrence.Type != capture.Descriptor || occurrence.ElementIndex != -1)
-                throw new InvalidOperationException("The rendered mutation has no corresponding frozen operand.");
-            occurrences.Add(new(occurrence.Ordinal, 0, -1, TokenSourceKind.CaptureSlot, 0, capture.ResultOrdinal));
+            long slot = occurrence.Slot.Value;
+            if (slot < 1 || slot > captures.Length || occurrence.ElementIndex != -1)
+                throw new InvalidOperationException("The rendered command has no corresponding frozen operand.");
+            var capture = captures[(int)slot - 1];
+            if (occurrence.Type != capture.Descriptor)
+                throw new InvalidOperationException("The rendered command operand differs from its captured type.");
+            occurrences.Add(new(occurrence.Ordinal, capture.Ordinal, -1, TokenSourceKind.CaptureSlot, capture.Ordinal, capture.ResultOrdinal));
         }
         return new([], occurrences.ToImmutable());
     }
