@@ -5,6 +5,9 @@ namespace PublicConsumer;
 
 internal static class Fluent
 {
+    internal static bool MatchesProfile(OrmSession? session, SqlProfile candidate) =>
+        OrmSession.MatchesCompiledProfile(session, candidate);
+
     internal static void Declare(SqlProfile profile, OrmSession session, CompiledMapping<Item> mapping)
     {
         var table = Table.Define(new SqlName(["catalog", "item"])).As("i");

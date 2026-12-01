@@ -29,6 +29,46 @@ internal static class SchemaCommandEmitter
             if (returning.Upcast is { } cast)
                 edits.Add(new(TextSpan.FromBounds(cast.OpenParenToken.SpanStart, cast.CloseParenToken.Span.End), ""));
         }
+        if (command.Assignment is { } assignment)
+        {
+            if (plan.Captures is not [var capture] || replay.FrozenCaptures is not [{ SourceId: 0, LogicalSlot: 0 }] ||
+                plan.EvaluationGroups is not [var group] || capture.Operation.SourceSpan != assignment.Call.Syntax.Span)
+                throw RewriteVerifier.Invalid("The update lacks its original assignment capture.");
+            var set = (InvocationExpressionSyntax)assignment.Call.Syntax;
+            ReplaceCallee(clause, set, "AllRows", false);
+            ReplaceCallee(set, target, "Set", true);
+            string type = ScalarValueType.Of(capture.Descriptor).Keyword;
+            string field = $"{orm}Field<{type}>";
+            string token = $"{orm}CapturedParameter<{type}>";
+            string assigned = returning is null ? "Args" : group.Result.GeneratedTypeName;
+            string assignmentHelpers = $$"""
+                internal readonly struct {{assigned}}({{orm}}Table table, {{field}} column, {{token}} token)
+                {
+                    internal readonly {{orm}}Table Table = table;
+                    internal readonly {{field}} Column = column;
+                    internal readonly {{token}} C0 = token;
+                }
+                internal static {{orm}}Table Target({{orm}}Table target) => target;
+                internal static {{assigned}} Set({{orm}}Table command, {{field}} column, {{type}} value) =>
+                    new(command, column, {{orm}}ParameterCapture.Capture(column.Type, value));
+                internal static {{assigned}} AllRows({{assigned}} command) => command;
+            """;
+            string receiver = returning is null ? "field" : "field.Mutation";
+            string setReplay = $"{orm}DmlOperations.Set({orm}Sql.Update({receiver}.Table), {receiver}.Column, {orm}Compilation.CompiledSqlValues.FromCaptured(in field.C0))";
+            string update = $"{orm}DmlOperations.AllRows({setReplay})";
+            if (returning is null) return (edits, assignmentHelpers, update);
+            string projected = $"{orm}Field<{ScalarValueType.Of(plan.ResultShape!.Columns[0].Type).Keyword}>";
+            string projectedHelpers = $$"""
+                internal readonly struct Args({{assigned}} command, {{projected}} column)
+                {
+                    internal readonly {{assigned}} Mutation = command;
+                    internal readonly {{projected}} Result = column;
+                    internal readonly {{token}} C0 = command.C0;
+                }
+                internal static Args Returning({{assigned}} command, {{projected}} f1) => new(command, f1);
+            """;
+            return (edits, assignmentHelpers + "\n" + projectedHelpers, $"{orm}DmlOperations.ReturningResult({update}, field.Result)");
+        }
         ReplaceCallee(clause, target, name, !insert);
         if (command.Comparison is { } comparison)
         {
