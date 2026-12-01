@@ -15,24 +15,28 @@ internal static class ExplicitScalarCompiler
     {
         var row = terminal.Type!;
         var identity = ClrIdentityBuilder.FromSymbol(row, model.Compilation);
-        var runtimeType = SqlTypes.Int32.Descriptor;
+        var runtimeType = source.ValueType.Descriptor;
         var descriptor = SqlTypeDescriptor.FromMetadata(runtimeType.Id, identity, runtimeType.Nullability, runtimeType.Facets);
-        // One proved source handle cannot conflict with a second diagnostic name. The
-        // runtime still evaluates and validates its real name at the original declaration.
-        var handle = new Param<int>(new SlotId(1), "explicit", SqlTypes.Int32);
-        var field = Sql.Value(handle);
-        var query = Sql.Select(source.Handles.Length == 2 ? Sql.BitXor(field, field) : field);
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var known = SessionProfileFacts.ExactFactoryProfile(source.Profile, model, token);
-        foreach (var (profile, template) in ProfileLowering.Render(profiles, known, p => SqlRenderer.Render(query, p), rejected, token, knownSource: "render"))
+        var slot = new SlotId(1);
+        var parameter = SqlSemanticBuilder.Parameter(slot, descriptor) with { DeclaredName = "explicit" };
+        SqlNode expression = source.Handles.Length == 2
+            ? SqlSemanticBuilder.ScalarFunction(FunctionId.BitXor, [parameter, parameter], [descriptor, descriptor], descriptor)
+            : parameter;
+        var column = SqlSemanticBuilder.ProjectColumn(expression, descriptor, 0, ordinalAliases: false);
+        var shape = ResultShape.Flat([column]);
+        var node = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
+        switch (source.ValueType.Carrier)
         {
-            if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot != handle.Id || p.Type != descriptor || p.ElementIndex != -1))
-                throw new InvalidOperationException("Unexpected explicit scalar occurrence.");
-            templates.Add(profile.Name, new(template.Id, template.Sql, template.Profile, template.Parameters,
-                template.ListParameters, template.Result) { AppliedRuleIds = template.AppliedRuleIds });
-            layouts.Add(new(0, profile.Name), new([], [.. template.Parameters.Select(p =>
-                new OccurrenceTokenBinding(p.Ordinal, 0, -1, TokenSourceKind.ExplicitParameterInput, 0, 0))]));
+            case SpecialType.System_Int32: Render(SqlTypes.Int32); break;
+            case SpecialType.System_Int64: Render(SqlTypes.Int64); break;
+            case SpecialType.System_String: Render(SqlTypes.Text); break;
+            case SpecialType.System_Boolean: Render(SqlTypes.Boolean); break;
+            case SpecialType.System_Decimal: Render(SqlTypes.Decimal); break;
+            case SpecialType.System_Double: Render(SqlTypes.Float64); break;
+            default: throw new InvalidOperationException("Unsupported explicit parameter type.");
         }
 
         var steps = ImmutableArray.CreateBuilder<EvaluationStep>();
@@ -56,8 +60,25 @@ internal static class ExplicitScalarCompiler
             site.SiteId, OwnershipProof.SingleUseRegion, false);
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, source.Recipes, [], [new(0, 0, null, null)], [],
             [boundary], [.. steps.Select(step => step.Ordinal)], [renderStep], identity.CanonicalName);
-        return new(site, [], steps.ToImmutable(), [], [input], [boundary], [new([], 0, query.Node, [], templates.ToImmutable())],
-            "Args_" + site.SiteId, query.Projection.Shape, identity.CanonicalName, [], [.. profiles.Where(p => templates.ContainsKey(p.Name))], replay, "Entry_" + site.SiteId)
+        return new(site, [], steps.ToImmutable(), [], [input], [boundary], [new([], 0, node, [], templates.ToImmutable())],
+            "Args_" + site.SiteId, shape, identity.CanonicalName, [], [.. profiles.Where(p => templates.ContainsKey(p.Name))], replay, "Entry_" + site.SiteId)
             { ExplicitScalar = source };
+
+        void Render<T>(SqlType<T> type)
+        {
+            // Supply the renderer its actual built-in CLR result type. The complete SQL node
+            // and declared layout above are built independently of this typed result carrier.
+            var field = new Field<T>(type, expression, ParameterValues.Empty);
+            var query = new Query<T>(new Projection<T>(shape, [field]), node, ParameterValues.Empty);
+            foreach (var (profile, template) in ProfileLowering.Render(profiles, known, p => SqlRenderer.Render(query, p), rejected, token, knownSource: "render"))
+            {
+                if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot != slot || p.Type != descriptor || p.ElementIndex != -1))
+                    throw new InvalidOperationException("Unexpected explicit scalar occurrence.");
+                templates.Add(profile.Name, new(template.Id, template.Sql, template.Profile, template.Parameters,
+                    template.ListParameters, template.Result) { AppliedRuleIds = template.AppliedRuleIds });
+                layouts.Add(new(0, profile.Name), new([], [.. template.Parameters.Select(p =>
+                    new OccurrenceTokenBinding(p.Ordinal, 0, -1, TokenSourceKind.ExplicitParameterInput, 0, 0))]));
+            }
+        }
     }
 }

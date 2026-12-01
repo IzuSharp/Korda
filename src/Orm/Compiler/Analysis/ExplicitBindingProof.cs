@@ -21,7 +21,7 @@ internal static class ExplicitBindingProof
 
         ExplicitScalarBinding? Find()
         {
-            if (terminal.Type?.SpecialType != SpecialType.System_Int32 ||
+            if (terminal.Type is null || ScalarValueType.Find(terminal.Type.SpecialType) is not { } valueType ||
                 !Receiver(terminal, out var bind) || !Match(bind, "execution.bind", out var bindMethod) ||
                 !Receiver(bind, out var render) || !Match(render, "execution.render", out var renderMethod) ||
                 render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile },
@@ -33,7 +33,8 @@ internal static class ExplicitBindingProof
             var recipes = ImmutableArray.CreateBuilder<string>();
             var handles = ImmutableArray.CreateBuilder<ILocalReferenceOperation>();
             IInvocationOperation[] operands;
-            if (Match(field, "scalar.bitXor", out var xor) &&
+            MethodBinding? xor = null;
+            if (valueType.Carrier == SpecialType.System_Int32 && Match(field, "scalar.bitXor", out xor) &&
                 field.Arguments is [{ Value: IInvocationOperation left }, { Value: IInvocationOperation right }] && Positional(field))
                 operands = [left, right];
             else operands = [field];
@@ -51,14 +52,14 @@ internal static class ExplicitBindingProof
             if (handle.Local.DeclaringSyntaxReferences.SingleOrDefault()?.GetSyntax(token) is not VariableDeclaratorSyntax variable ||
                 variable.Initializer?.Value is not { } initializer || model.GetOperation(initializer, token) is not IInvocationOperation factory ||
                 !Match(factory, "atom.a02.param", out _) || factory.Arguments is not [{ Value.ConstantValue.Value: string },
-                    { Value: var type }] || !ScalarExpressionPlanner.KnownDescriptor(model, type, "Int32") ||
+                    { Value: var type }] || !ScalarExpressionPlanner.KnownDescriptor(model, type, valueType.Member) ||
                 variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
                 handle.Local.RefKind != RefKind.None || HasWrite(block, handle.Local, model, token)) return null;
             recipes.Add(selectMethod!.ReplayRecipeId!);
             recipes.Add(renderMethod!.ReplayRecipeId!);
             recipes.Add(bindMethod!.ReplayRecipeId!);
             return new(render, bind, query, handles.ToImmutable(), profile, bind.Arguments[1].Value,
-                bindMethod, recipes.ToImmutable());
+                bindMethod, valueType, recipes.ToImmutable());
         }
 
         bool Match(IInvocationOperation call, string id, out MethodBinding? binding)

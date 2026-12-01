@@ -25,6 +25,7 @@ internal static class ExplicitScalarEmitter
             !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal))
             throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");
 
+        string row = binding.ValueType.Keyword;
         string name = "Site_" + plan.Site.SiteId;
         string owner = Orm + "Generated." + name;
         var render = (InvocationExpressionSyntax)binding.Render.Syntax;
@@ -53,32 +54,32 @@ internal static class ExplicitScalarEmitter
                 profile.Profile != template.Profile || template.ListParameters.Length != 0 || template.Parameters.IsEmpty)
                 throw RewriteVerifier.Invalid("Invalid explicit scalar profile or layout.");
             fields.AppendLine($"    private static readonly {Orm}SqlProfile Profile{i} = {StaticTemplateEmitter.Profile(template.Profile, providerOwned: false)};");
-            fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<int> Template{i} = {StaticTemplateEmitter.Scalar(template, "Profile" + i, "int")};");
-            fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,int> Plan{i} = new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
+            fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{row}> Template{i} = {StaticTemplateEmitter.Scalar(template, "Profile" + i, row)};");
+            fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{row}> Plan{i} = new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, [], plan.ExplicitInputs));
             profiles.AppendLine($"        if (profile == Profile{i}) return new(query, {i}, null);");
             bind.AppendLine($"            case {i}: Validate{i}(in args); return new(Plan{i}, args, null);");
             i++;
         }
         string replay = binding.Handles.Length == 2 ? $"{Orm}Sql.BitXor({Orm}Sql.Value(query), {Orm}Sql.Value(query))" : $"{Orm}Sql.Value(query)";
-        string extra = binding.Handles.Length == 2 ? $", {Orm}Param<int> second" : "";
+        string extra = binding.Handles.Length == 2 ? $", {Orm}Param<{row}> second" : "";
         string generated = $$"""
             #nullable enable
             namespace Korda.Orm.Generated;
             internal static class {{name}}
             {
             {{fields}}
-                internal readonly struct Args({{Orm}}CapturedParameter<int> token)
+                internal readonly struct Args({{Orm}}CapturedParameter<{{row}}> token)
                 {
-                    internal readonly {{Orm}}CapturedParameter<int> C0 = token;
+                    internal readonly {{Orm}}CapturedParameter<{{row}}> C0 = token;
                 }
-                internal static {{Orm}}Param<int> Handles({{Orm}}Param<int> first{{extra}}) => first;
-                internal static Rendered Render({{Orm}}Param<int> query, {{Orm}}SqlProfile profile)
+                internal static {{Orm}}Param<{{row}}> Handles({{Orm}}Param<{{row}}> first{{extra}}) => first;
+                internal static Rendered Render({{Orm}}Param<{{row}}> query, {{Orm}}SqlProfile profile)
                 {
             {{profiles}}
                     return new(query, -1, {{Orm}}SqlRenderer.Render({{Orm}}Sql.Select({{replay}}), profile));
                 }
-                internal readonly struct Rendered({{Orm}}Param<int> handle, int profile, {{Orm}}RenderedTemplate<int>? fallback)
+                internal readonly struct Rendered({{Orm}}Param<{{row}}> handle, int profile, {{Orm}}RenderedTemplate<{{row}}>? fallback)
                 {
                     internal Invocation Bind({{Orm}}ParameterValues values)
                     {
@@ -92,9 +93,9 @@ internal static class ExplicitScalarEmitter
                         }
                     }
                 }
-                internal readonly struct Invocation({{Exec}}CompiledQuery<Args,int>? plan, Args args, {{Orm}}BoundCommand<int>? fallback)
+                internal readonly struct Invocation({{Exec}}CompiledQuery<Args,{{row}}>? plan, Args args, {{Orm}}BoundCommand<{{row}}>? fallback)
                 {
-                    internal int First({{Exec}}OrmSession session) => plan != null ? plan.First(session, args) :
+                    internal {{row}} First({{Exec}}OrmSession session) => plan != null ? plan.First(session, args) :
                         {{Exec}}QueryExecutionExtensions.First(fallback!, session);
                 }
             }

@@ -36,7 +36,16 @@ var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
 var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, SqlPrecompilePolicy.Auto,
     [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
-if (sites.Length != 77) throw new Exception("Expected all original scalar terminal and expression sites.");
+var originalModel = compilation.GetSemanticModel(tree);
+var executionExtensions = compilation.GetTypeByMetadataName("Korda.Orm.Execution.QueryExecutionExtensions")
+    ?? throw new Exception("The actual execution reference is missing.");
+var terminalSpans = unit.DescendantNodes().OfType<InvocationExpressionSyntax>()
+    .Where(invocation => originalModel.GetOperation(invocation) is IInvocationOperation call &&
+        SymbolEqualityComparer.Default.Equals(call.TargetMethod.ContainingType, executionExtensions))
+    .Select(invocation => invocation.Span).ToHashSet();
+if (terminalSpans.Count == 0 || sites.Length != terminalSpans.Count ||
+    !terminalSpans.SetEquals(sites.Select(site => site.Site.SourceSpan)))
+    throw new Exception("The compiler did not locate exactly the bound execution terminals in the original consumer.");
 var replacements = new List<SiteReplacement>();
 foreach (var site in sites)
 {

@@ -6,4 +6,4 @@ namespace Korda.Orm.Compiler.Model;
 
 internal sealed record ExplicitScalarBinding(IInvocationOperation Render, IInvocationOperation Bind, IInvocationOperation Query,
     ImmutableArray<ILocalReferenceOperation> Handles, IOperation Profile, IOperation Values,
-    MethodBinding BindMethod, ImmutableArray<string> Recipes);
+    MethodBinding BindMethod, ScalarValueType ValueType, ImmutableArray<string> Recipes);
