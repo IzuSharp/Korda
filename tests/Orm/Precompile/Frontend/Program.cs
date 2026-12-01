@@ -146,6 +146,12 @@ if (suite is "all" or "semantics" or "filters")
 if (suite is "all" or "semantics" or "sources")
     StructuralJoinCases.VerifySources(compilation.RemoveAllSyntaxTrees(), profiles);
 
+if (suite is "all" or "semantics" or "postgres")
+{
+    PostgresDeclarationCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    PostgresRangePredicateCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    PostgresFactoryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+}
 if (suite is "all" or "semantics" or "session-control")
 {
     StaticBlockCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
@@ -195,8 +201,6 @@ if (suite is "all" or "semantics")
     PromotedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     LiftedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarValueCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
-    PostgresDeclarationCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
-    PostgresRangePredicateCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     DtoProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     NestedProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     RowOperandReadCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
