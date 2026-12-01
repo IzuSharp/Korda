@@ -56,7 +56,7 @@ internal static class ProviderProfileCatalogReader
                 }
                 if (settings.EnumerateObject().Count() != profile.Settings.Count) throw Invalid();
                 string name = profiles.Length > 1 ? fileName + "-" + profile.Settings["lower_case_table_names"] : fileName;
-                candidates.Add(new(name, profile, "catalog:" + asset.File.Sha256));
+                candidates.Add(new(name, profile, "catalog:" + asset.File.Sha256, Opportunistic: true));
             }
         }
         return candidates.ToImmutable();

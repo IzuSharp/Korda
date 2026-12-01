@@ -58,7 +58,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (field is null || call.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
             !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, field))
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
-        if (id == "atom.a02.value" && ScalarValueType.Find(carrier.SpecialType) is { } captureType)
+        if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier.SpecialType) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
         if (carrier.SpecialType == SpecialType.System_String && TextFieldRecipes.Has(binding))
             return Composite(call, binding, field, binding.ParameterRoles.Length, false, parentGroup, SpecialType.System_String);
@@ -67,8 +67,6 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Reject(call, "ORMPC012", "This scalar carrier has no typed result recipe.");
         if (id is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && call.Arguments.IsEmpty)
             return new(binding, call, id == "atom.a02.zero" ? 0 : id == "atom.a02.one" ? 1 : 2, null, [], null);
-        if (id == "atom.a02.literal")
-            return Leaf(call, binding, parentGroup, ScalarValueType.Of(SqlTypes.Int32.Descriptor));
         if (numeric) return Composite(call, binding, field, 2, allowRawRight: true, parentGroup);
         if (IntegerFieldRecipe.TryGet(binding, out var recipe))
             return Composite(call, binding, field, recipe.Arity, allowRawRight: false, parentGroup);
@@ -93,8 +91,10 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         }
         if (binding.OperationId == "atom.a02.literal")
         {
-            if (value.Value.ConstantValue is not { HasValue: true, Value: int constant })
-                return Reject(value.Value, "ORMPC004", "A structural SQL literal requires a C# Int32 constant.");
+            if (!value.Value.ConstantValue.HasValue)
+                return Reject(value.Value, "ORMPC004", "A structural SQL literal requires a C# constant.");
+            if (value.Value.ConstantValue.Value is not { } constant)
+                return Reject(value.Value, "ORMPC008", "NULL cannot be a structural literal of a required SQL type.");
             return new(binding, call, constant, null, [], null);
         }
         int id = nextGroup++;

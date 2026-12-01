@@ -10,7 +10,8 @@ namespace Korda.Orm.Compiler.Lowering;
 internal static class ExplicitScalarCompiler
 {
     internal static CompiledSitePlan Compile(SemanticModel model, QuerySite site, IInvocationOperation terminal,
-        ExplicitScalarBinding source, ImmutableArray<ProfileCandidate> profiles, CancellationToken token)
+        ExplicitScalarBinding source, ImmutableArray<ProfileCandidate> profiles,
+        ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
         var row = terminal.Type!;
         var identity = ClrIdentityBuilder.FromSymbol(row, model.Compilation);
@@ -23,10 +24,9 @@ internal static class ExplicitScalarCompiler
         var query = Sql.Select(source.Handles.Length == 2 ? Sql.BitXor(field, field) : field);
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
-        foreach (var profile in profiles)
+        var known = SessionProfileFacts.ExactFactoryProfile(source.Profile, model, token);
+        foreach (var (profile, template) in ProfileLowering.Render(profiles, known, p => SqlRenderer.Render(query, p), rejected, token, knownSource: "render"))
         {
-            token.ThrowIfCancellationRequested();
-            var template = SqlRenderer.Render(query, profile.Profile);
             if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot != handle.Id || p.Type != descriptor || p.ElementIndex != -1))
                 throw new InvalidOperationException("Unexpected explicit scalar occurrence.");
             templates.Add(profile.Name, new(template.Id, template.Sql, template.Profile, template.Parameters,
@@ -57,7 +57,7 @@ internal static class ExplicitScalarCompiler
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, source.Recipes, [], [new(0, 0, null, null)], [],
             [boundary], [.. steps.Select(step => step.Ordinal)], [renderStep], identity.CanonicalName);
         return new(site, [], steps.ToImmutable(), [], [input], [boundary], [new([], 0, query.Node, [], templates.ToImmutable())],
-            "Args_" + site.SiteId, query.Projection.Shape, identity.CanonicalName, [], profiles, replay, "Entry_" + site.SiteId)
+            "Args_" + site.SiteId, query.Projection.Shape, identity.CanonicalName, [], [.. profiles.Where(p => templates.ContainsKey(p.Name))], replay, "Entry_" + site.SiteId)
             { ExplicitScalar = source };
     }
 }
