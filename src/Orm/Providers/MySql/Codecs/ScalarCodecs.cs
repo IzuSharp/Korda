@@ -64,6 +64,9 @@ internal static class ScalarCodecs
         Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)),
             accepts: SignedCast, readOnly: "cast.int32.checked");
 
+        if (family == DatabaseFamily.MariaDb)
+            Add("int64", MySqlDbType.Int64, (r,i) => r.GetInt64(i), accepts: SignedCast, readOnly: "mariadb.signed.int64");
+
         Add("uuid", MySqlDbType.VarChar, (r,i) => Guid.ParseExact(r.GetString(i), "D"),
             accepts: column => column.ProviderType is MySqlDbType.VarChar or MySqlDbType.VarString && column.ColumnSize == 36,
             readOnly: "values.uuid.canonical");
