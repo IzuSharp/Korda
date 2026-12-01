@@ -26,67 +26,24 @@ internal static class StructuralArrayModel
         if (args is [Condition textTest, SqlPredicateLambda<string> textBody]) return SetPredicate(name, textTest, textBody, at);
         if (args is [Condition conditionModel, var replacement])
             return replacement is null ? ReplaceCondition<string>(name, conditionModel, null!, at) :
-                Visit(replacement, new ConditionReplacement(name, conditionModel, at), at);
-        return Visit(args.FirstOrDefault(), new ReadModel(name, args, at), at);
+                StructuralFieldDispatch.Visit(replacement, new ConditionReplacement(name, conditionModel, at), at);
+        return StructuralFieldDispatch.Visit(args.FirstOrDefault(), new ReadModel(name, args, at), at);
     }
 
-    // Re-open each proven Field<T> with its original CLR carrier so model operations
-    // can use the same typed APIs and SQL descriptor checks as the ordinary expression.
-    private interface IFieldOperation
-    {
-        object? Run<T>(Field<T> field);
-    }
-
-    private sealed record ReadModel(string Name, object?[] Args, IOperation At) : IFieldOperation
+    private sealed record ReadModel(string Name, object?[] Args, IOperation At) : IStructuralFieldOperation
     {
         public object? Run<T>(Field<T> field) => OnField(Name, field, Args, At);
     }
 
-    private sealed record FieldReplacement<T>(string Name, Field<T> Model, IOperation At) : IFieldOperation
+    private sealed record FieldReplacement<T>(string Name, Field<T> Model, IOperation At) : IStructuralFieldOperation
     {
         public object Run<TValue>(Field<TValue> value) => ReplaceField(Name, Model, value, At);
     }
 
-    private sealed record ConditionReplacement(string Name, Condition Model, IOperation At) : IFieldOperation
+    private sealed record ConditionReplacement(string Name, Condition Model, IOperation At) : IStructuralFieldOperation
     {
         public object Run<TValue>(Field<TValue> value) => ReplaceCondition(Name, Model, value, At);
     }
-
-    private static object? Visit(object? input, IFieldOperation operation, IOperation at) =>
-        input switch
-        {
-            Field<short> field => operation.Run(field),
-            Field<short?> field => operation.Run(field),
-            Field<int> field => operation.Run(field),
-            Field<int?> field => operation.Run(field),
-            Field<long> field => operation.Run(field),
-            Field<long?> field => operation.Run(field),
-            Field<float> field => operation.Run(field),
-            Field<float?> field => operation.Run(field),
-            Field<double> field => operation.Run(field),
-            Field<double?> field => operation.Run(field),
-            Field<decimal> field => operation.Run(field),
-            Field<decimal?> field => operation.Run(field),
-            Field<bool> field => operation.Run(field),
-            Field<bool?> field => operation.Run(field),
-            Field<string> field => operation.Run(field),
-            Field<SqlArray<short>> field => operation.Run(field),
-            Field<SqlArray<short?>> field => operation.Run(field),
-            Field<SqlArray<int>> field => operation.Run(field),
-            Field<SqlArray<int?>> field => operation.Run(field),
-            Field<SqlArray<long>> field => operation.Run(field),
-            Field<SqlArray<long?>> field => operation.Run(field),
-            Field<SqlArray<float>> field => operation.Run(field),
-            Field<SqlArray<float?>> field => operation.Run(field),
-            Field<SqlArray<double>> field => operation.Run(field),
-            Field<SqlArray<double?>> field => operation.Run(field),
-            Field<SqlArray<decimal>> field => operation.Run(field),
-            Field<SqlArray<decimal?>> field => operation.Run(field),
-            Field<SqlArray<bool>> field => operation.Run(field),
-            Field<SqlArray<bool?>> field => operation.Run(field),
-            Field<SqlArray<string?>> field => operation.Run(field),
-            _ => throw Unknown(at)
-        };
 
     private static object? OnField<T>(string name, Field<T> model, object?[] args, IOperation at)
     {
@@ -145,7 +102,7 @@ internal static class StructuralArrayModel
                 _ => throw Unknown(at)
             };
         return args[1] is null ? ReplaceField<T, string>(name, model, null!, at) :
-            Visit(args[1], new FieldReplacement<T>(name, model, at), at);
+            StructuralFieldDispatch.Visit(args[1], new FieldReplacement<T>(name, model, at), at);
     }
 
     private static Field<T> ReplaceField<T, TValue>(string name, Field<T> model, Field<TValue> value, IOperation at) => name switch
@@ -256,6 +213,10 @@ internal static class StructuralArrayModel
             ("decimal", SqlNullability.Nullable) => Read(SqlTypes.NullableDecimal),
             ("boolean", SqlNullability.NonNull) => Read(SqlTypes.Boolean),
             ("boolean", SqlNullability.Nullable) => Read(SqlTypes.NullableBoolean),
+            ("json", SqlNullability.NonNull) => Read(Sql.JsonType),
+            ("json", SqlNullability.Nullable) => Read(Sql.NullableJsonType),
+            ("pg.jsonb", SqlNullability.NonNull) => Read(Sql.JsonbType),
+            ("pg.jsonb", SqlNullability.Nullable) => Read(Sql.NullableJsonbType),
             ("text", SqlNullability.NonNull) => Read(SqlTypes.Text),
             ("text", SqlNullability.Nullable) => Read(SqlTypes.NullableText),
             _ => throw Unknown(at)

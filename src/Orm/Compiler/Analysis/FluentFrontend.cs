@@ -163,16 +163,16 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
-        bool structuralQuery = StructuralQueryCompiler.IsStructural(select, projection!, matcher, out var arrayInputs);
-        if (arrayInputs.Length != 0)
+        bool structuralQuery = StructuralQueryCompiler.IsStructural(select, projection!, matcher, out var capturedCalls);
+        if (capturedCalls.Length != 0)
         {
             if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
-            if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The array query needs a proved scalar result.");
-            var inputs = ArrayInputPlanner.Prove(select, arrayInputs, matcher, model, out var problem);
+            if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The query with captured operands needs a proved scalar result.");
+            var inputs = StructuralInputPlanner.Prove(select, capturedCalls, matcher, model, out var problem);
             if (inputs is null) return Reject(site, problem!.Origin, problem.Code, problem.Reason);
-            return Lower(rejected => ArrayInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
+            return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
                 inputs, matcher, profiles, rejected, token), select);
         }
         if (structuralQuery)

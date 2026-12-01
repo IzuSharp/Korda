@@ -9,21 +9,21 @@ namespace Korda.Orm.Compiler.Lowering;
 internal static class StructuralQueryCompiler
 {
     internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher,
-        out ImmutableArray<IInvocationOperation> arrayInputs)
+        out ImmutableArray<IInvocationOperation> capturedCalls)
     {
-        bool arrayQuery = false, capturedWindow = false;
+        bool structuralField = false, capturedWindow = false;
         ImmutableArray<IInvocationOperation>.Builder? values = null;
         foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
         {
             var rule = matcher.Match(call.TargetMethod).Binding?.ResultRuleId;
             if (rule == "window.captured") capturedWindow = true;
-            if (rule == "array.captured") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
-            if (rule is "array.closed" or "array.closed-lambda") arrayQuery = true;
+            if (rule is "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
+            if (rule is "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-query" or "document.closed-change") structuralField = true;
         }
-        arrayInputs = values?.ToImmutable() ?? [];
+        capturedCalls = values?.ToImmutable() ?? [];
         if (capturedWindow) return false;
-        if (binding.ResultRuleId is "window.closed" or "array.closed" or "array.closed-lambda" ||
-            arrayQuery && binding.OperationId is "select.projection" or "select.where")
+        if (binding.ResultRuleId is "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-query" or "document.closed-change" ||
+            structuralField && binding.OperationId is "select.projection" or "select.where")
             return true;
         if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&
             Unwrap(projection.Value) is IInvocationOperation window &&
@@ -58,7 +58,7 @@ internal static class StructuralQueryCompiler
             {
                 if (reader.IncludesArrayLambda) QueryValidator.Validate(query.Node);
                 problem = null;
-                return new(source, query, recipes.ToImmutable(), ids.Used, [.. reader.TableReads]);
+                return new(source, query, recipes.ToImmutable(), ids.Used, [.. reader.TableReads]) { ReceiverOperations = reader.ReceiverOperations.ToImmutable() };
             }
             problem = new(source, "ORMPC004", "The joined query requires closed relations and predicates.");
         }

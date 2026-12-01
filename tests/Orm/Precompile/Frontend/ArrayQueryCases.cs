@@ -58,21 +58,28 @@ internal static partial class ArrayQueryCases
         Boundaries(basis, profiles);
         LambdaBoundaries(basis, profiles);
         ShapeBoundaries(basis, profiles);
+        VerifyCases(basis, profiles, ModelCases().Concat(Functions()).Concat(LambdaCases()).Concat(RawCases()).Concat(ShapeCases()),
+            ["array.closed", "array.closed-lambda", "array.captured"], "Arrays", ", SqlArray<int> RuntimeArray, int RuntimeElement, string RuntimeText");
+    }
+
+    private static void VerifyCases(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, IEnumerable<ArrayCase> examples,
+        string[] resultRules, string fixtureName, string arguments = "")
+    {
         var catalog = MethodBindingCatalog.Core;
-        var uncovered = catalog.Bindings.Where(b => b.ResultRuleId is "array.closed" or "array.closed-lambda" or "array.captured").Select(b => b.DocumentationId).ToHashSet();
-        foreach (var cases in ModelCases().Concat(Functions()).Concat(LambdaCases()).Concat(RawCases()).Concat(ShapeCases()).Chunk(16))
+        var uncovered = catalog.Bindings.Where(b => resultRules.Contains(b.ResultRuleId)).Select(b => b.DocumentationId).ToHashSet();
+        foreach (var cases in examples.Chunk(16))
         {
-            var methods = cases.Select((fixture, i) => $"object? M{i}(OrmSession s, SqlArray<int> RuntimeArray, int RuntimeElement, string RuntimeText) => {fixture.Source}.FirstOrDefault(s);");
+            var methods = cases.Select((example, i) => $"object? M{i}(OrmSession s{arguments}) => {example.Source}.FirstOrDefault(s);");
             var text = SourceText.From("#nullable enable\nusing System.Collections.Generic; using Korda.Orm; using Korda.Orm.Execution; class Test {" +
                 string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
-            var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("Arrays.cs"));
+            var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath(fixtureName + ".cs"));
             var compilation = basis.AddSyntaxTrees(tree);
             var model = compilation.GetSemanticModel(tree);
             var errors = model.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
             if (errors.Length != 0) throw new InvalidDataException(string.Join("\n", errors.Select(d => d.ToString())));
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 SqlPrecompilePolicy.Require, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != cases.Length) throw new InvalidDataException("Lost an array call site.");
+            if (sites.Length != cases.Length) throw new InvalidDataException($"Lost a {fixtureName} call site.");
             var replacements = new List<SiteReplacement>();
             foreach (var (site, fixture) in sites.Zip(cases))
             {
@@ -103,6 +110,6 @@ internal static partial class ArrayQueryCases
             }
             RewriteVerifier.Apply(compilation, replacements);
         }
-        if (uncovered.Count != 0) throw new InvalidDataException("Unexercised SQL array declarations: " + string.Join(", ", uncovered.Order()));
+        if (uncovered.Count != 0) throw new InvalidDataException($"Unexercised {fixtureName} declarations: " + string.Join(", ", uncovered.Order()));
     }
 }

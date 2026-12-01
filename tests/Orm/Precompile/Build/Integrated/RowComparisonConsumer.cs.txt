@@ -208,6 +208,208 @@ internal static class RowComparisonConsumer
                 catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
                 if (openCalls != 1) throw new Exception("A missing window parameter advanced to the session.");
             }
+            var mutationTrace = new List<string>();
+            int ReadReplacement() { mutationTrace.Add("value"); return 29; }
+            string ReadPath() { mutationTrace.Add("path"); return "$.n"; }
+            OrmSession ChangeSession() { mutationTrace.Add("open"); return session; }
+            bool pgMutation = db.GetType().Namespace == "Npgsql";
+            try
+            {
+                var changed = original ? OriginalRows.CapturedJsonChange(ReadReplacement, ReadPath, ChangeSession) :
+                    CompiledRows.CapturedJsonChange(ReadReplacement, ReadPath, ChangeSession);
+                using var result = System.Text.Json.JsonDocument.Parse(changed!.Value.JsonData());
+                if (pgMutation || result.RootElement.GetProperty("n").GetInt32() != 29)
+                    throw new Exception("The typed JSON replacement lost its integral representation.");
+            }
+            catch (KordaOrmException error) when (pgMutation && error.Code == "KORM-DIALECT-001" && error.Operation == "json.mutation.path-lowering") { }
+            if (!mutationTrace.SequenceEqual(["value", "path", "open"])) throw new Exception("Named JSON mutation arguments changed order.");
+            mutationTrace.Clear();
+            int replacement = original ? OriginalRows.CapturedJsonChangeOperand(ReadReplacement, ReadPath, ChangeSession) :
+                CompiledRows.CapturedJsonChangeOperand(ReadReplacement, ReadPath, ChangeSession);
+            if (replacement != 29 || !mutationTrace.SequenceEqual(["value", "path", "open"])) throw new Exception("The JSON change model lost an evaluated argument.");
+            mutationTrace.Clear();
+            string RefusePath() { mutationTrace.Add("path"); throw new FormatException("invalid replacement path"); }
+            try
+            {
+                _ = original ? OriginalRows.CapturedJsonChangeOperand(ReadReplacement, RefusePath, ChangeSession) :
+                    CompiledRows.CapturedJsonChangeOperand(ReadReplacement, RefusePath, ChangeSession);
+                throw new Exception("A discarded JSON path lost its getter exception.");
+            }
+            catch (FormatException error) when (error.Message == "invalid replacement path") { }
+            if (!mutationTrace.SequenceEqual(["value", "path"])) throw new Exception("The session was evaluated after the failing JSON path.");
+            mutationTrace.Clear();
+            string SelectPath() { mutationTrace.Add("path"); return "$.row"; }
+            JsonText SourceDocument() { mutationTrace.Add("doc"); return JsonText.Parse("{\"field\":2}"); }
+            var selectedValue = original ? OriginalRows.CapturedDocumentQuery(SelectPath, ChangeSession) : CompiledRows.CapturedDocumentQuery(SelectPath, ChangeSession);
+            var selectedKeys = original ? OriginalRows.CapturedDocumentKeys(SourceDocument, ChangeSession) : CompiledRows.CapturedDocumentKeys(SourceDocument, ChangeSession);
+            using (var result = System.Text.Json.JsonDocument.Parse(selectedValue!.Value.JsonData()))
+            using (var keys = System.Text.Json.JsonDocument.Parse(selectedKeys!.Value.JsonData()))
+                if (result.RootElement.GetArrayLength() != 2 || result.RootElement[1].GetInt32() != 2 ||
+                    keys.RootElement.GetArrayLength() != 1 || keys.RootElement[0].GetString() != "field" ||
+                    !mutationTrace.SequenceEqual(["path", "open", "doc", "open"])) throw new Exception("Captured JSON paths or document keys changed.");
+            JsonText? keyList = original ? OriginalRows.ClosedJsonKeys(session) : CompiledRows.ClosedJsonKeys(session);
+            using (var keys = System.Text.Json.JsonDocument.Parse(keyList!.Value.JsonData()))
+                if (keys.RootElement.GetArrayLength() != 1 || keys.RootElement[0].GetString() != "n") throw new Exception("JSON keys changed.");
+            int changeOperand = original ? OriginalRows.ClosedJsonChangeOperand(session) : CompiledRows.ClosedJsonChangeOperand(session);
+            if (changeOperand != 29) throw new Exception("The replacement JSONB member value lost its typed field.");
+            foreach (string operation in new[] { "insert", "set", "replace", "remove" })
+            {
+                bool postgres = db.GetType().Namespace == "Npgsql";
+                try
+                {
+                    var changed = operation switch
+                    {
+                        "insert" => original ? OriginalRows.ClosedJsonInserted(session) : CompiledRows.ClosedJsonInserted(session),
+                        "set" => original ? OriginalRows.ClosedJsonSet(session) : CompiledRows.ClosedJsonSet(session),
+                        "replace" => original ? OriginalRows.ClosedJsonReplaced(session) : CompiledRows.ClosedJsonReplaced(session),
+                        _ => original ? OriginalRows.ClosedJsonRemoved(session) : CompiledRows.ClosedJsonRemoved(session)
+                    };
+                    using var result = System.Text.Json.JsonDocument.Parse(changed!.Value.JsonData());
+                    var value = result.RootElement;
+                    bool correct = operation switch
+                    {
+                        "insert" => value.EnumerateObject().Count() == 2 && value.GetProperty("extra").GetInt32() == 2 && value.GetProperty("n").GetInt32() == 1,
+                        "set" => value.EnumerateObject().Count() == 1 && value.GetProperty("n").GetInt32() == 17,
+                        "replace" => value.EnumerateObject().Count() == 1 && value.GetProperty("n").GetInt32() == 1,
+                        _ => value.EnumerateObject().Count() == 0
+                    };
+                    if (postgres || !correct) throw new Exception("SQL/JSON " + operation + " changed its value or accepted the pinned unsupported profile.");
+                }
+                catch (KordaOrmException error) when (postgres && error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == (operation == "remove" ? "json.remove.path-lowering" : "json.mutation.path-lowering")) { }
+            }
+            JsonText? selectedDocument = original ? OriginalRows.ClosedJsonQuery(session) : CompiledRows.ClosedJsonQuery(session);
+            using (var selected = System.Text.Json.JsonDocument.Parse(selectedDocument!.Value.JsonData()))
+                if (selected.RootElement.GetArrayLength() != 2 || selected.RootElement[1].GetInt32() != 2)
+                    throw new Exception("SQL/JSON query lost its selected array.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            bool sqliteWrapper = db.GetType().Namespace == "Microsoft.Data.Sqlite";
+            try
+            {
+                JsonText? wrappedDocument = original ? OriginalRows.ClosedJsonWrapper(session) : CompiledRows.ClosedJsonWrapper(session);
+                using var wrapped = System.Text.Json.JsonDocument.Parse(wrappedDocument!.Value.JsonData());
+                if (sqliteWrapper || wrapped.RootElement.GetArrayLength() != 1 || wrapped.RootElement[0].GetArrayLength() != 2 ||
+                    wrapped.RootElement[0][0].GetInt32() != 1) throw new Exception("SQL/JSON query lost its unconditional array wrapper.");
+            }
+            catch (KordaOrmException error) when (sqliteWrapper && error.Code == "KORM-DIALECT-001" &&
+                error.Operation == "document.sqlite.json-path.evaluation") { }
+#endif
+            string replacedPath = original ? OriginalRows.ClosedJsonQueryPath(session) : CompiledRows.ClosedJsonQueryPath(session);
+            string queryTypeId = original ? OriginalRows.ClosedJsonQueryType(session) : CompiledRows.ClosedJsonQueryType(session);
+            if (replacedPath != "$[1]" || queryTypeId != "json") throw new Exception("The JSON query model changed its path or declared base type.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            try
+            {
+                var binaryQuery = original ? OriginalRows.ClosedBinaryQuery(session) : CompiledRows.ClosedBinaryQuery(session);
+                using var doc = System.Text.Json.JsonDocument.Parse(binaryQuery!.Value.JsonData());
+                if (db.GetType().Namespace != "Npgsql" || doc.RootElement.GetArrayLength() != 2 ||
+                    doc.RootElement[1].GetInt32() != 2) throw new Exception("Unexpected PostgreSQL JSONB query result.");
+            }
+            catch (KordaOrmException error) when (db.GetType().Namespace != "Npgsql" && error.Code == "KORM-DIALECT-001" &&
+                error.Operation == (db.GetType().Namespace == "Microsoft.Data.Sqlite" ? "Sqlite.Type" :
+                    db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? "mariadb.type" : "mysql.type")) { }
+#endif
+            var jsonList = original ? OriginalRows.ClosedJsonArray(session) : CompiledRows.ClosedJsonArray(session);
+            using (var result = System.Text.Json.JsonDocument.Parse(jsonList.JsonData()))
+            {
+                var row = result.RootElement;
+                if (row.GetArrayLength() != 3 || row[0].GetInt32() != 1 || row[1].GetString() != "green" ||
+                    row[2].ValueKind != System.Text.Json.JsonValueKind.Null) throw new Exception("JSON array value or SQL NULL changed.");
+            }
+            var jsonObject = original ? OriginalRows.ClosedJsonObject(session) : CompiledRows.ClosedJsonObject(session);
+            using (var result = System.Text.Json.JsonDocument.Parse(jsonObject.JsonData()))
+                if (result.RootElement.EnumerateObject().Count() != 1 || result.RootElement.GetProperty("n").GetInt32() != 2)
+                    throw new Exception("JSON member omission or captured key changed.");
+            var queryArray = original ? OriginalRows.ClosedJsonQueryArray(session) : CompiledRows.ClosedJsonQueryArray(session);
+            var aggregate = original ? OriginalRows.ClosedJsonAggregate(session) : CompiledRows.ClosedJsonAggregate(session);
+            foreach (var values in new[] { queryArray, aggregate ?? throw new Exception("Expected a nonempty SQL/JSON aggregate.") })
+            {
+                using var result = System.Text.Json.JsonDocument.Parse(values.JsonData());
+                if (result.RootElement.GetArrayLength() != 1 || result.RootElement[0].GetInt32() != 2)
+                    throw new Exception("SQL/JSON array query or aggregate lost its replacement value.");
+            }
+            int jsonMember = original ? OriginalRows.ClosedJsonReplacedEntry(session) : CompiledRows.ClosedJsonReplacedEntry(session);
+            int jsonFields = original ? OriginalRows.ClosedJsonFieldCount(session) : CompiledRows.ClosedJsonFieldCount(session);
+            string jsonAlias = original ? OriginalRows.ClosedJsonAlias(session) : CompiledRows.ClosedJsonAlias(session);
+            if (jsonMember != 2 || jsonFields != 2 || jsonAlias != "alias_name")
+                throw new Exception("The JSON model lost its replacement entry, field count or declared alias.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            bool postgresJson = db.GetType().Namespace == "Npgsql";
+            bool sqliteJson = db is Microsoft.Data.Sqlite.SqliteConnection;
+            string binaryDocumentRejection = sqliteJson ? "Sqlite.Type" :
+                db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? "mariadb.type" : "mysql.type";
+            string binaryAccessRejection = sqliteJson ? "Sqlite.Type" : "jsonb.type";
+            try
+            {
+                var binary = original ? OriginalRows.ClosedBinaryJson(session) : CompiledRows.ClosedBinaryJson(session);
+                using var result = System.Text.Json.JsonDocument.Parse(binary.JsonData());
+                if (!postgresJson || result.RootElement.GetProperty("n").GetInt32() != 2)
+                    throw new Exception("The JSONB scalar subquery member lost its value or accepted another profile.");
+            }
+            catch (KordaOrmException error) when (!postgresJson && error.Code == "KORM-DIALECT-001" && error.Operation == binaryDocumentRejection) { }
+#endif
+            string? jsonAccessKey = original ? OriginalRows.ClosedJsonAccessKey(session) : CompiledRows.ClosedJsonAccessKey(session);
+            string? nestedJson = original ? OriginalRows.ClosedJsonAccessNested(session) : CompiledRows.ClosedJsonAccessNested(session);
+            JsonText? presentNull = original ? OriginalRows.ClosedJsonPresentNull(session) : CompiledRows.ClosedJsonPresentNull(session);
+            JsonText? missingJson = original ? OriginalRows.ClosedJsonMissingMember(session) : CompiledRows.ClosedJsonMissingMember(session);
+            int binaryIndex = original ? OriginalRows.ClosedJsonBinaryIndex(session) : CompiledRows.ClosedJsonBinaryIndex(session);
+            if (jsonAccessKey != "green" || nestedJson != "blue" || presentNull?.ToString() != "null" || missingJson.HasValue || binaryIndex != 1)
+                throw new Exception("JSON extraction changed its literal key, ordered element, JSON null, missing member or recovered JSONB index.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            try
+            {
+                string? binaryText = original ? OriginalRows.ClosedJsonBinaryText(session) : CompiledRows.ClosedJsonBinaryText(session);
+                if (!postgresJson || binaryText != "binary") throw new Exception("JSONB text extraction changed.");
+            }
+            catch (KordaOrmException error) when (!postgresJson && error.Code == "KORM-DIALECT-001" && error.Operation == binaryAccessRejection) { }
+#endif
+            var accessTrace = new List<string>();
+            string Key() { accessTrace.Add("key"); return "a.b"; }
+            JsonText Document() { accessTrace.Add("document"); return JsonText.Parse("{\"a.b\":\"green\"}"); }
+            OrmSession AccessSession() { accessTrace.Add("open"); return session; }
+            string? RawAccess(Func<JsonText> document, Func<string> key) => original
+                ? OriginalRows.CapturedJsonAttribute(document, key, AccessSession) : CompiledRows.CapturedJsonAttribute(document, key, AccessSession);
+            string Discarded(Func<JsonText> document, Func<string> key) => original
+                ? OriginalRows.CapturedDiscardedDocument(document, key, AccessSession) : CompiledRows.CapturedDiscardedDocument(document, key, AccessSession);
+            if (RawAccess(Document, Key) != "green" || !accessTrace.SequenceEqual(["key", "document", "open"]))
+                throw new Exception("Named document and key getters must run once in source order.");
+            accessTrace.Clear();
+            try { RawAccess(Document, () => { accessTrace.Add("key"); throw new FormatException("key"); }); throw new Exception("A failing JSON key was accepted."); }
+            catch (FormatException error) when (error.Message == "key") { }
+            if (!accessTrace.SequenceEqual(["key"])) throw new Exception("The JSON document or session was evaluated after the key threw.");
+            accessTrace.Clear();
+            if (Discarded(Document, Key) != "a.b" || !accessTrace.SequenceEqual(["document", "key", "open"]))
+                throw new Exception("An inspected JSON key dropped the original document evaluation.");
+            accessTrace.Clear();
+            try { Discarded(() => { accessTrace.Add("document"); return default; }, Key); throw new Exception("The discarded document lost its snapshot."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-005" && error.Operation == "Capture") { }
+            if (!accessTrace.SequenceEqual(["document", "key"])) throw new Exception("A discarded document was snapshotted before the key or after the session.");
+            accessTrace.Clear();
+            try { RawAccess(Document, () => { accessTrace.Add("key"); return null!; }); throw new Exception("A null JSON key was accepted."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && error.Operation == "Capture") { }
+            if (!accessTrace.SequenceEqual(["key", "document"])) throw new Exception("A null JSON key crossed the ordinary capture boundary.");
+            accessTrace.Clear();
+            try
+            {
+                RawAccess(() => { accessTrace.Add("document"); return default; }, () => { accessTrace.Add("key"); return null!; });
+                throw new Exception("Invalid JSON document and key both passed their snapshot policies.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-005" && error.Operation == "Capture") { }
+            if (!accessTrace.SequenceEqual(["key", "document"])) throw new Exception("JSON capture must check the document before the already evaluated null key.");
+            JsonText? element = original ? OriginalRows.CapturedJsonElement(() => JsonText.Parse("[3,7]"), () => 1, AccessSession) :
+                CompiledRows.CapturedJsonElement(() => JsonText.Parse("[3,7]"), () => 1, AccessSession);
+            string? nullableKey = original ? OriginalRows.CapturedNullableDocumentKey(() => "name", AccessSession) :
+                CompiledRows.CapturedNullableDocumentKey(() => "name", AccessSession);
+            if (element?.ToString() != "7" || nullableKey != "green") throw new Exception("The typed JSON element or nullable document key changed.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            try
+            {
+                string? binaryElement = original ? OriginalRows.CapturedBinaryElement(() => JsonbText.Parse("[0,\"b\"]"), AccessSession) :
+                    CompiledRows.CapturedBinaryElement(() => JsonbText.Parse("[0,\"b\"]"), AccessSession);
+                if (!postgresJson || binaryElement != "b") throw new Exception("The JSONB input lost its binary document type.");
+            }
+            catch (KordaOrmException error) when (!postgresJson && error.Code == "KORM-DIALECT-001" && error.Operation == binaryAccessRejection) { }
+#endif
             int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
             int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
             if (arrayAppendOperand != 17 || arrayElements != 2) throw new Exception("Array inspection changed the typed value or field count.");

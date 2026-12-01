@@ -1,0 +1,123 @@
+using System.Collections.Immutable;
+using System.Text;
+using Korda.Orm;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.Text;
+
+internal static partial class ArrayQueryCases
+{
+    private static JsonText RuntimeJson => JsonText.Parse("{\"k\":[4,7]}");
+    private static JsonbText RuntimeJsonb => JsonbText.Parse("{\"k\":[4,7]}");
+    private static string RuntimeKey => "k";
+    private static string RuntimePath => "$.k";
+    private static int RuntimeIndex => 1;
+
+    internal static void VerifyDocumentInputs(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        VerifyCases(basis, profiles, DocumentInputs(), ["document.captured-access"], "JsonInputs",
+            ", JsonText RuntimeJson, JsonbText RuntimeJsonb, string RuntimeKey, int RuntimeIndex");
+        VerifyCases(basis, profiles, DocumentChangeInputs(), ["document.captured-query", "document.captured-change"], "JsonMutationInputs",
+            ", JsonText RuntimeJson, JsonbText RuntimeJsonb, string RuntimePath, int RuntimeIndex");
+        const string methods = """
+            #nullable enable
+            using Korda.Orm; using Korda.Orm.Execution;
+            class InputBoundaries
+            {
+                string? Two(OrmSession s, JsonText document, int index, string key) =>
+                    Sql.Select(Sql.JsonGetAttributeAsText(Sql.JsonGetElement(document, index), key)).First(s);
+                JsonText? UnknownDeclaration(OrmSession s, Func<SqlType<int>> read) =>
+                    Sql.Select(Sql.JsonSet(Sql.JsonObject(Sql.Literal("k"), Sql.One()), "$.k", 4, read())).First(s);
+                string? Opaque(OrmSession s, Field<JsonText> document, string key) =>
+                    Sql.Select(Sql.JsonGetAttributeAsText(document, key)).First(s);
+            }
+            """;
+        var text = SourceText.From(methods, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("JsonInputBoundaries.cs"));
+        var compilation = basis.AddSyntaxTrees(tree);
+        var catalog = MethodBindingCatalog.Core;
+        foreach (var policy in new[] { SqlPrecompilePolicy.Auto, SqlPrecompilePolicy.Require })
+        {
+            var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+                policy, profiles, catalog.Bindings, catalog.Matches, default);
+            if (sites.Length != 3 || sites.Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC004"))
+                throw new InvalidDataException("Unexpected diagnostics for unproved JSON input ownership: " + string.Join(", ", sites.Select(s => s.Diagnostic)));
+        }
+    }
+
+    private static IEnumerable<ArrayCase> DocumentChangeInputs() =>
+    [
+        Case(() => Sql.Select(Sql.JsonInsert(Sql.JsonObject(Sql.Literal("k"), Sql.One()), Sql.Literal("$.k"), RuntimeIndex, SqlTypes.Int32))),
+        Case(() => Sql.Select(Sql.JsonInsert(Sql.JsonObject(Sql.Literal("k"), Sql.One()), RuntimePath, RuntimeIndex, SqlTypes.Int32))),
+        Case(() => Sql.Select(Sql.JsonInsert(Sql.JsonObject(Sql.Literal("k"), Sql.One()), RuntimePath, Sql.Two()))),
+        Case(() => Sql.Select(Sql.JsonInsert(Sql.JsonGetAttribute(Sql.JsonObject(Sql.Literal("d"), Sql.JsonObject(Sql.Literal("k"), Sql.One())), Sql.Literal("d")), RuntimePath, Sql.Two()))),
+        Case(() => Sql.Select(Sql.JsonKeys(RuntimeJson))),
+        Case(() => Sql.Select(Sql.JsonQuery(Sql.JsonObject(Sql.Literal("k"), Sql.One()), RuntimePath))),
+        Case(() => Sql.Select(Sql.JsonQuery(Sql.JsonGetAttribute(Sql.JsonObject(Sql.Literal("d"), Sql.JsonObject(Sql.Literal("k"), Sql.One())), Sql.Literal("d")), RuntimePath))),
+        Case(() => Sql.Select(Sql.JsonRemove(Sql.JsonObject(Sql.Literal("k"), Sql.One()), RuntimePath))),
+        Case(() => Sql.Select(Sql.JsonRemove(Sql.JsonGetAttribute(Sql.JsonObject(Sql.Literal("d"), Sql.JsonObject(Sql.Literal("k"), Sql.One())), Sql.Literal("d")), RuntimePath))),
+        Case(() => Sql.Select(Sql.JsonReplace(Sql.JsonObject(Sql.Literal("k"), Sql.One()), Sql.Literal("$.k"), RuntimeIndex, SqlTypes.Int32))),
+        Case(() => Sql.Select(Sql.JsonReplace(Sql.JsonObject(Sql.Literal("k"), Sql.One()), RuntimePath, RuntimeIndex, SqlTypes.Int32))),
+        Case(() => Sql.Select(Sql.JsonReplace(Sql.JsonObject(Sql.Literal("k"), Sql.One()), RuntimePath, Sql.Two()))),
+        Case(() => Sql.Select(Sql.JsonReplace(Sql.JsonGetAttribute(Sql.JsonObject(Sql.Literal("d"), Sql.JsonObject(Sql.Literal("k"), Sql.One())), Sql.Literal("d")), RuntimePath, Sql.Two()))),
+        Case(() => Sql.Select(Sql.JsonSet(Sql.JsonObject(Sql.Literal("k"), Sql.One()), Sql.Literal("$.k"), RuntimeIndex, SqlTypes.Int32))),
+        Case(() => Sql.Select(Sql.JsonSet(Sql.JsonObject(Sql.Literal("k"), Sql.One()), RuntimePath, RuntimeIndex, SqlTypes.Int32))),
+        Case(() => Sql.Select(Sql.JsonSet(Sql.JsonObject(Sql.Literal("k"), Sql.One()), RuntimePath, Sql.Two()))),
+        Case(() => Sql.Select(Sql.JsonSet(Sql.JsonGetAttribute(Sql.JsonObject(Sql.Literal("d"), Sql.JsonObject(Sql.Literal("k"), Sql.One())), Sql.Literal("d")), RuntimePath, Sql.Two()))),
+        Case(() => Sql.Select(Sql.JsonbInsert(Sql.JsonbObject(Sql.Literal("k"), Sql.One()), Sql.Literal("$.k"), RuntimeIndex, SqlTypes.Int32).GetJsonInsertPath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbInsert(Sql.JsonbObject(Sql.Literal("k"), Sql.One()), RuntimePath, RuntimeIndex, SqlTypes.Int32).GetJsonInsertPath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbInsert(Sql.JsonbObject(Sql.Literal("k"), Sql.One()), RuntimePath, Sql.Two()).GetJsonInsertPath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbInsert(Sql.JsonbGetAttribute(Sql.JsonbObject(Sql.Literal("d"), Sql.JsonbObject(Sql.Literal("k"), Sql.One())), Sql.Literal("d")), RuntimePath, Sql.Two()).GetJsonInsertPath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbKeys(RuntimeJsonb))),
+        Case(() => Sql.Select(Sql.JsonbQuery(Sql.JsonbObject(Sql.Literal("k"), Sql.One()), RuntimePath))),
+        Case(() => Sql.Select(Sql.JsonbQuery(Sql.JsonbGetAttribute(Sql.JsonbObject(Sql.Literal("d"), Sql.JsonbObject(Sql.Literal("k"), Sql.One())), Sql.Literal("d")), RuntimePath))),
+        Case(() => Sql.Select(Sql.JsonbRemove(Sql.JsonbObject(Sql.Literal("k"), Sql.One()), RuntimePath).GetJsonRemovePath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbRemove(Sql.JsonbGetAttribute(Sql.JsonbObject(Sql.Literal("d"), Sql.JsonbObject(Sql.Literal("k"), Sql.One())), Sql.Literal("d")), RuntimePath).GetJsonRemovePath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbReplace(Sql.JsonbObject(Sql.Literal("k"), Sql.One()), Sql.Literal("$.k"), RuntimeIndex, SqlTypes.Int32).GetJsonReplacePath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbReplace(Sql.JsonbObject(Sql.Literal("k"), Sql.One()), RuntimePath, RuntimeIndex, SqlTypes.Int32).GetJsonReplacePath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbReplace(Sql.JsonbObject(Sql.Literal("k"), Sql.One()), RuntimePath, Sql.Two()).GetJsonReplacePath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbReplace(Sql.JsonbGetAttribute(Sql.JsonbObject(Sql.Literal("d"), Sql.JsonbObject(Sql.Literal("k"), Sql.One())), Sql.Literal("d")), RuntimePath, Sql.Two()).GetJsonReplacePath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbSet(Sql.JsonbObject(Sql.Literal("k"), Sql.One()), Sql.Literal("$.k"), RuntimeIndex, SqlTypes.Int32).GetJsonSetPath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbSet(Sql.JsonbObject(Sql.Literal("k"), Sql.One()), RuntimePath, RuntimeIndex, SqlTypes.Int32).GetJsonSetPath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbSet(Sql.JsonbObject(Sql.Literal("k"), Sql.One()), RuntimePath, Sql.Two()).GetJsonSetPath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.JsonbSet(Sql.JsonbGetAttribute(Sql.JsonbObject(Sql.Literal("d"), Sql.JsonbObject(Sql.Literal("k"), Sql.One())), Sql.Literal("d")), RuntimePath, Sql.Two()).GetJsonSetPath().AsField(SqlTypes.Text))),
+    ];
+
+    private static IEnumerable<ArrayCase> DocumentInputs() =>
+    [
+        Case(() => Sql.Select(Sql.JsonGetAttribute(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("k"), Sql.One())), RuntimeKey))),
+        Case(() => Sql.Select(Sql.JsonGetAttribute(Sql.JsonGetElement(Sql.JsonArray(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("k"), Sql.One()))), Sql.Zero()), RuntimeKey))),
+        Case(() => Sql.Select(Sql.JsonGetAttribute(RuntimeJson, Sql.Literal("k")))),
+        Case(() => Sql.Select(Sql.JsonGetAttribute(RuntimeJson, RuntimeKey))),
+        Case(() => Sql.Select(Sql.JsonGetAttributeAsText(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("k"), Sql.One())), RuntimeKey))),
+        Case(() => Sql.Select(Sql.JsonGetAttributeAsText(Sql.JsonGetElement(Sql.JsonArray(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("k"), Sql.One()))), Sql.Zero()), RuntimeKey))),
+        Case(() => Sql.Select(Sql.JsonGetAttributeAsText(RuntimeJson, Sql.Literal("k")))),
+        Case(() => Sql.Select(Sql.JsonGetAttributeAsText(RuntimeJson, RuntimeKey))),
+        Case(() => Sql.Select(Sql.JsonGetElement(Sql.JsonArray(Sql.One(), Sql.Two()), RuntimeIndex))),
+        Case(() => Sql.Select(Sql.JsonGetElement(Sql.JsonGetElement(Sql.JsonArray(Sql.JsonArray(Sql.One(), Sql.Two())), Sql.Zero()), RuntimeIndex))),
+        Case(() => Sql.Select(Sql.JsonGetElement(RuntimeJson, Sql.Zero()))),
+        Case(() => Sql.Select(Sql.JsonGetElement(RuntimeJson, RuntimeIndex))),
+        Case(() => Sql.Select(Sql.JsonGetElementAsText(Sql.JsonArray(Sql.One(), Sql.Two()), RuntimeIndex))),
+        Case(() => Sql.Select(Sql.JsonGetElementAsText(Sql.JsonGetElement(Sql.JsonArray(Sql.JsonArray(Sql.One(), Sql.Two())), Sql.Zero()), RuntimeIndex))),
+        Case(() => Sql.Select(Sql.JsonGetElementAsText(RuntimeJson, Sql.Zero()))),
+        Case(() => Sql.Select(Sql.JsonGetElementAsText(RuntimeJson, RuntimeIndex))),
+        Case(() => Sql.Select(Sql.JsonbGetAttribute(Sql.JsonbObject(Sql.JsonEntry(Sql.Literal("k"), Sql.One())), RuntimeKey))),
+        Case(() => Sql.Select(Sql.JsonbGetAttribute(Sql.JsonbGetElement(Sql.JsonbArray(Sql.JsonbObject(Sql.JsonEntry(Sql.Literal("k"), Sql.One()))), Sql.Zero()), RuntimeKey))),
+        Case(() => Sql.Select(Sql.JsonbGetAttribute(RuntimeJsonb, Sql.Literal("k")))),
+        Case(() => Sql.Select(Sql.JsonbGetAttribute(RuntimeJsonb, RuntimeKey))),
+        Case(() => Sql.Select(Sql.JsonbGetAttributeAsText(Sql.JsonbObject(Sql.JsonEntry(Sql.Literal("k"), Sql.One())), RuntimeKey))),
+        Case(() => Sql.Select(Sql.JsonbGetAttributeAsText(Sql.JsonbGetElement(Sql.JsonbArray(Sql.JsonbObject(Sql.JsonEntry(Sql.Literal("k"), Sql.One()))), Sql.Zero()), RuntimeKey))),
+        Case(() => Sql.Select(Sql.JsonbGetAttributeAsText(RuntimeJsonb, Sql.Literal("k")))),
+        Case(() => Sql.Select(Sql.JsonbGetAttributeAsText(RuntimeJsonb, RuntimeKey))),
+        Case(() => Sql.Select(Sql.JsonbGetElement(Sql.JsonbArray(Sql.One(), Sql.Two()), RuntimeIndex))),
+        Case(() => Sql.Select(Sql.JsonbGetElement(Sql.JsonbGetElement(Sql.JsonbArray(Sql.JsonbArray(Sql.One(), Sql.Two())), Sql.Zero()), RuntimeIndex))),
+        Case(() => Sql.Select(Sql.JsonbGetElement(RuntimeJsonb, Sql.Zero()))),
+        Case(() => Sql.Select(Sql.JsonbGetElement(RuntimeJsonb, RuntimeIndex))),
+        Case(() => Sql.Select(Sql.JsonbGetElementAsText(Sql.JsonbArray(Sql.One(), Sql.Two()), RuntimeIndex))),
+        Case(() => Sql.Select(Sql.JsonbGetElementAsText(Sql.JsonbGetElement(Sql.JsonbArray(Sql.JsonbArray(Sql.One(), Sql.Two())), Sql.Zero()), RuntimeIndex))),
+        Case(() => Sql.Select(Sql.JsonbGetElementAsText(RuntimeJsonb, Sql.Zero()))),
+        Case(() => Sql.Select(Sql.JsonbGetElementAsText(RuntimeJsonb, RuntimeIndex))),
+    ];
+}

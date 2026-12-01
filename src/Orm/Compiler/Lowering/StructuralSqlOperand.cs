@@ -9,6 +9,12 @@ namespace Korda.Orm.Compiler.Lowering;
 internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes,
     IReadOnlyDictionary<ILocalSymbol, WindowHandle>? windowHandles = null, (IOperation Source, IField Field)? windowInput = null)
 {
+    internal IInvocationOperation? CapturedCall { get; init; }
+    internal ImmutableArray<StructuralInputSlot> CapturedSlots { get; private set; }
+
+    internal static IField ParameterField<T>(SqlType<T> type, int ordinal) =>
+        new Field<T>(type, SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1), type.Descriptor), ParameterValues.Empty);
+
     internal List<ILocalReferenceOperation> TableReads { get; } = [];
 
     internal sealed class Unproved(IOperation input, string code, string detail) : Exception(detail)
@@ -80,6 +86,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             {
                 return type.ToDisplayString() switch
                 {
+                    "Korda.Orm.JsonNullOption" => (JsonNullOption)number,
                     "Korda.Orm.ConditionOperator" when Enum.IsDefined((ConditionOperator)number) => (ConditionOperator)number,
                     "Korda.Orm.SqlPrivilege" when Enum.IsDefined((SqlPrivilege)number) => (SqlPrivilege)number,
                     "Korda.Orm.SqlDependencyMode" when Enum.IsDefined((SqlDependencyMode)number) => (SqlDependencyMode)number,
@@ -108,6 +115,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
+        if (TryReadDocument(input, out var document)) return document;
         if (TryReadArray(input, out var arrayValue)) return arrayValue;
         if (TryReadWindow(input, out var window)) return window;
         if (TryReadControl(input, out var control)) return control;
@@ -135,6 +143,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 var frozen = Read(source, actual);
                 return frozen switch
                 {
+                    ImmutableArray<SqlJsonEntry> entries => Array.AsReadOnly(entries.ToArray()),
                     ImmutableArray<NamedWindow> windows => Array.AsReadOnly(windows.ToArray()),
                     ImmutableArray<SqlStatement> statements => Array.AsReadOnly(statements.ToArray()),
                     ImmutableArray<SqlViewField> fields => Array.AsReadOnly(fields.ToArray()),
@@ -251,6 +260,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         {
             "string" => Materialize<string>(),
             "Korda.Orm.NamedWindow" => Materialize<NamedWindow>(),
+            "Korda.Orm.SqlJsonEntry" => Materialize<SqlJsonEntry>(),
             "Korda.Orm.JoinColumnPair" => Materialize<JoinColumnPair>(),
             "Korda.Orm.SqlTemplatePart" => Materialize<SqlTemplatePart>(),
             "Korda.Orm.SqlName" => Materialize<SqlName>(),

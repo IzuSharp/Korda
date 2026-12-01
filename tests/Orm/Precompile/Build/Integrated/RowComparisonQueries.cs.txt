@@ -223,6 +223,132 @@ internal static class CompiledRows
     }
 #endif
 
+    internal static JsonText? CapturedJsonChange(Func<int> value, Func<string> path, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonSet(value: value(), path: path(), valueType: SqlTypes.Int32,
+            document: Sql.JsonObject(Sql.Literal("n"), Sql.One()))).First(open());
+
+    internal static int CapturedJsonChangeOperand(Func<int> value, Func<string> path, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonbInsert(value: value(), valueType: SqlTypes.Int32, path: path(),
+            document: Sql.JsonbObject(Sql.Literal("n"), Sql.Zero())).GetJsonInsertValue().AsField(SqlTypes.Int32)).First(open());
+
+    internal static JsonText? CapturedDocumentQuery(Func<string> path, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonObject(Sql.Literal("row"), Sql.JsonArray(Sql.One(), Sql.Two())), path())).First(open());
+
+    internal static JsonText? CapturedDocumentKeys(Func<JsonText> source, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonKeys(source())).First(open());
+
+    internal static JsonText? ClosedJsonKeys(OrmSession session) =>
+        Sql.Select(Sql.JsonKeys(Sql.JsonObject(Sql.Literal("n"), Sql.One()))).First(session);
+
+    internal static JsonText? ClosedJsonInserted(OrmSession session) =>
+        Sql.Select(Sql.JsonInsert(Sql.JsonObject(Sql.Literal("n"), Sql.One()), Sql.Literal("$.extra"), Sql.Two())).First(session);
+
+    internal static JsonText? ClosedJsonSet(OrmSession session) =>
+        Sql.Select(Sql.JsonSet(Sql.JsonObject(Sql.Literal("n"), Sql.One()), Sql.Literal("$.n"), Sql.Zero())
+            .WithJsonSetValue(Sql.Literal(17))).First(session);
+
+    internal static JsonText? ClosedJsonReplaced(OrmSession session) =>
+        Sql.Select(Sql.JsonReplace(Sql.JsonObject(Sql.Literal("n"), Sql.One()), Sql.Literal("$.missing"), Sql.Two())).First(session);
+
+    internal static JsonText? ClosedJsonRemoved(OrmSession session) =>
+        Sql.Select(Sql.JsonRemove(Sql.JsonObject(Sql.Literal("n"), Sql.One()), Sql.Literal("$.n"))).First(session);
+
+    internal static int ClosedJsonChangeOperand(OrmSession session) =>
+        Sql.Select(Sql.JsonbReplace(Sql.JsonbObject(Sql.Literal("n"), Sql.One()), Sql.Literal("$.n"), Sql.Zero())
+            .WithJsonReplaceValue(Sql.Literal(29)).GetJsonReplaceValue().AsField(SqlTypes.Int32)).First(session);
+
+    internal static JsonText? ClosedJsonQuery(OrmSession session) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$"))).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static JsonText? ClosedJsonWrapper(OrmSession session) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$"))
+            .WithUnconditionalWrapper()).First(session);
+#endif
+
+    internal static string ClosedJsonQueryPath(OrmSession session) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$"))
+            .WithJsonQueryPath(Sql.Literal("$[1]")).GetJsonQueryPath().AsField(SqlTypes.Text)).First(session);
+
+    internal static string ClosedJsonQueryType(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.JsonQuery(Sql.JsonArray(Sql.One()), Sql.Literal("$"))
+            .WithJsonBaseType(Sql.GetDataType<JsonText?>()).GetJsonBaseType().Id.Value)).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static JsonbText? ClosedBinaryQuery(OrmSession session) =>
+        Sql.Select(Sql.JsonbQuery(Sql.JsonbArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithoutWrapper()).First(session);
+#endif
+
+    internal static JsonText ClosedJsonArray(OrmSession session) =>
+        Sql.Select(Sql.JsonArray(Sql.One(), Sql.Literal("green"), Sql.Literal((int?)null)).NullOnNull()).First(session);
+
+    internal static JsonText ClosedJsonObject(OrmSession session) =>
+        Sql.Select(Sql.JsonObject(Sql.Key(Sql.Literal("n")).Value(Sql.Two()), Sql.NoJsonEntry(SqlTypes.Int32))).First(session);
+
+    internal static JsonText ClosedJsonQueryArray(OrmSession session) =>
+        Sql.Select(Sql.JsonArray(Sql.Select(Sql.One())).WithJsonArraySelect(Sql.Select(Sql.Two()))).First(session);
+
+    internal static int ClosedJsonReplacedEntry(OrmSession session) =>
+        Sql.Select(Sql.JsonObjectAgg(Sql.JsonEntry(Sql.Literal("first"), Sql.One()))
+            .WithJsonObjectAggEntry(Sql.JsonEntry(Sql.Literal("replacement"), Sql.Two()))
+            .GetJsonObjectAggEntry().GetJsonEntryValue().AsField(SqlTypes.Int32)).First(session);
+
+    internal static JsonText? ClosedJsonAggregate(OrmSession session) =>
+        Sql.Select(Sql.JsonArrayAgg(Sql.One()).WithJsonArrayAggField(Sql.Two())).First(session);
+
+    internal static int ClosedJsonFieldCount(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.JsonArray(Sql.One()).WithJsonArrayFields(new IField[] { Sql.One(), Sql.Two() })
+            .GetJsonArrayFields().Length)).First(session);
+
+    internal static string ClosedJsonAlias(OrmSession session) =>
+        Sql.Select(Sql.JsonEntry(Sql.One().As("alias_name")).Key).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static JsonbText ClosedBinaryJson(OrmSession session) =>
+        Sql.Select(Sql.JsonbObject(Sql.Literal("n"), Sql.Select(Sql.Two()), SqlTypes.NullableInt32)).First(session);
+#endif
+
+    internal static string? ClosedJsonAccessKey(OrmSession session) =>
+        Sql.Select(Sql.JsonGetAttributeAsText(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("a.b"), Sql.Literal("green"))), Sql.Literal("unused"))
+            .WithJsonGetAttributeAsTextAttribute(Sql.Literal("a.b"))).First(session);
+
+    internal static string? ClosedJsonAccessNested(OrmSession session) =>
+        Sql.Select(Sql.JsonGetElementAsText(Sql.JsonGetAttribute(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("items"),
+            Sql.JsonArray(Sql.Literal("red"), Sql.Literal("blue")))), Sql.Literal("items")), Sql.One())).First(session);
+
+    internal static JsonText? ClosedJsonPresentNull(OrmSession session) =>
+        Sql.Select(Sql.JsonGetElement(Sql.JsonArray(Sql.Literal<string?>(null)), Sql.Zero())).First(session);
+
+    internal static JsonText? ClosedJsonMissingMember(OrmSession session) =>
+        Sql.Select(Sql.JsonGetAttribute(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("present"), Sql.One())), Sql.Literal("missing"))).First(session);
+
+    internal static int ClosedJsonBinaryIndex(OrmSession session) =>
+        Sql.Select(Sql.JsonbGetElementAsText(Sql.JsonbArray(Sql.One(), Sql.Two()), Sql.Zero())
+            .WithJsonGetElementAsTextIndex(Sql.One()).GetJsonGetElementAsTextIndex().AsField(SqlTypes.Int32)).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static string? ClosedJsonBinaryText(OrmSession session) =>
+        Sql.Select(Sql.JsonbGetAttributeAsText(Sql.JsonbObject(Sql.JsonEntry(Sql.Literal("k"), Sql.Literal("binary"))), Sql.Literal("k"))).First(session);
+#endif
+
+    internal static string? CapturedJsonAttribute(Func<JsonText> document, Func<string> key, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonGetAttributeAsText(key: key(), document: document())).First(open());
+
+    internal static JsonText? CapturedJsonElement(Func<JsonText> document, Func<int> index, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonGetElement(index: index(), document: document())).First(open());
+
+    internal static string? CapturedNullableDocumentKey(Func<string> key, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonGetAttributeAsText(Sql.JsonGetElement(Sql.JsonArray(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("name"), Sql.Literal("green")))),
+            Sql.Zero()), key())).First(open());
+
+    internal static string CapturedDiscardedDocument(Func<JsonText> document, Func<string> key, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonGetAttributeAsText(document(), key()).GetJsonGetAttributeAsTextAttribute().AsField(SqlTypes.Text)).First(open());
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static string? CapturedBinaryElement(Func<JsonbText> document, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonbGetElementAsText(document(), Sql.One())).First(open());
+#endif
+
     internal static int ArrayAppendOperand(OrmSession session) =>
         Sql.Select(Sql.ArrayAppend(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()), Sql.Two())
             .WithArrayAppendAppend(Sql.Literal(17)).GetArrayAppendAppend().AsField(SqlTypes.Int32)).First(session);

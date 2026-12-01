@@ -144,6 +144,28 @@ var controlNames = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new Js
 getControlName["ReceiverOperations"]![0]!["OperationId"] = "r02.model.savepoint.name";
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(controlNames.ToJsonString())), "release and savepoint control receiver mix-up");
 
+var accessRow = rows.Single(row => (string?)row!["MethodName"] == "GetJsonGetElementAsTextIndex")!.DeepClone();
+var jsonAccess = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(accessRow) };
+accessRow["ReceiverOperations"]![1]!["AvailabilityId"] = accessRow["ReceiverOperations"]![0]!["AvailabilityId"]!.DeepClone();
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonAccess.ToJsonString())), "JSONB operand cannot inherit the JSON availability");
+accessRow.AsObject().Remove("ReceiverOperations");
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonAccess.ToJsonString())), "missing JSON operand receiver routes");
+
+var jsonChange = rows.Single(r => (string?)r!["MethodName"] == "WithJsonReplaceValue")!.DeepClone();
+var changeTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonChange) };
+jsonChange["ReceiverOperations"]![1]!["OperationId"] = "model.e13.jsonreplace.replace-value";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(changeTable.ToJsonString())), "JSONB replacement requires its original registry operation");
+
+var wrapper = rows.Single(r => (string?)r!["MethodName"] == "WithConditionalWrapper")!.DeepClone();
+var wrapperTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(wrapper) };
+wrapper["ReceiverOperations"]![1]!["AvailabilityId"] = "document.json-query";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrapperTable.ToJsonString())), "A JSONB wrapper must select its own query availability");
+
+var jsonNull = rows.Single(row => (string?)row!["MethodName"] == "WithJsonNullOption")!.DeepClone();
+var jsonNullTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonNull) };
+jsonNull["ReceiverOperations"]!.AsArray().RemoveAt(2);
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonNullTable.ToJsonString())), "JSON array subqueries require their own null-option route");
+
 var first = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
     .First(call => call.Expression.ToString().EndsWith(".First", StringComparison.Ordinal));
 var firstSymbol = (IMethodSymbol)model.GetSymbolInfo(first).Symbol!;

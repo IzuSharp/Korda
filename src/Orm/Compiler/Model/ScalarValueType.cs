@@ -109,6 +109,7 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
 
     internal static ScalarValueType Of(SqlTypeDescriptor descriptor) =>
         Array.Find(PostgresDeclarationRecipe.Closed, recipe => recipe.ValueType.Descriptor == descriptor)?.ValueType ??
+        Array.Find(DocumentScalar.Carriers, entry => entry.Descriptor == descriptor) ??
         Array.Find(Types, entry => entry.Descriptor.ClrIdentity == descriptor.ClrIdentity) ??
         throw new InvalidOperationException("Unsupported portable scalar capture type.");
 }

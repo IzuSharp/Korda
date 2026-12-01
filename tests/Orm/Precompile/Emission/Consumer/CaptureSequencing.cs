@@ -82,6 +82,10 @@ internal static partial class Program
                     throw new Exception($"Scalar comparison returned '{result}', slots={slots}, reads={string.Join(",", Events)}.");
             }
 
+            Check(() => original ? OriginalReplacedJsonPredicate(session, "{}", "bad") :
+                ReplacedJsonPredicate(session, "{}", "bad"), "row", "original,replacement,session");
+            Check(() => original ? OriginalReplacedJsonPredicate(session, "bad", null) :
+                ReplacedJsonPredicate(session, "bad", null), null, "original,replacement,session");
             Check(() => original ? OriginalWideScalarComparison(session, long.MinValue, long.MaxValue) :
                 WideScalarComparison(session, long.MinValue, long.MaxValue), "row", "B,A,session");
             Check(() => original ? OriginalWideScalarComparison(session, long.MaxValue, long.MinValue) :
