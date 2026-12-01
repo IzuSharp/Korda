@@ -288,6 +288,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             nameof(SqlTypes.NullableUInt16) => Project<ushort?>(e => Leaf(e, SqlTypes.NullableUInt16)),
             nameof(SqlTypes.UInt32) => Project<uint>(e => Leaf(e, SqlTypes.UInt32)),
             nameof(SqlTypes.NullableUInt32) => Project<uint?>(e => Leaf(e, SqlTypes.NullableUInt32)),
+            nameof(SqlTypes.UInt64) => Project<ulong>(e => Leaf(e, SqlTypes.UInt64)),
+            nameof(SqlTypes.NullableUInt64) => Project<ulong?>(e => Leaf(e, SqlTypes.NullableUInt64)),
             nameof(SqlTypes.NullableInt32) => Project<int?>(e => Leaf(e, SqlTypes.NullableInt32)),
             nameof(SqlTypes.Int32) => Project(Int32),
             nameof(SqlTypes.NullableInt64) => Project<long?>(e => Leaf(e, SqlTypes.NullableInt64)),

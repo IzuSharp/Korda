@@ -87,8 +87,9 @@ internal static class StructuralInputEmitter
             assignments.Add($"using var elements = raw{sequenceInput.Parameter!.Ordinal}.GetEnumerator();");
         foreach (var slot in input.Slots)
         {
-            string sqlType = slot.TypeSource switch
+            string? sqlType = slot.TypeSource switch
             {
+                StructuralInputType.Temporal => null,
                 StructuralInputType.ArrayType => "declaration.Type",
                 StructuralInputType.ElementType => "declaration.Element",
                 StructuralInputType.DeclaredType => "declaration",
@@ -117,7 +118,10 @@ internal static class StructuralInputEmitter
             }
             else if (slot.TypeSource == StructuralInputType.Text && slot.Argument.Parameter.IsOptional)
                 raw += "!"; // The fixed marker branch proves a non-null string constant.
-            assignments.Add($"C{slot.Ordinal} = {Orm}ParameterCapture.Capture({sqlType}, {raw});");
+            string frozen = slot.TypeSource == StructuralInputType.Temporal
+                ? TemporalSnapshot(input.Call.TargetMethod.Name, raw)
+                : $"{Orm}ParameterCapture.Capture({sqlType}, {raw})";
+            assignments.Add($"C{slot.Ordinal} = {frozen};");
         }
 
         // The field overload may name its predicate or mapper differently. Rebuild its
@@ -128,6 +132,13 @@ internal static class StructuralInputEmitter
             replayArguments.Add(SyntaxFactory.Argument(SyntaxFactory.ParseExpression(names[key])));
         }
         var target = original.Expression;
+        if (input.Method.ResultRuleId == "temporal.captured" && input.Call.TargetMethod.Name is
+            (nameof(Sql.Date) or nameof(Sql.LocalDate) or nameof(Sql.Time) or nameof(Sql.LocalTime) or
+             nameof(Sql.Timestamp) or nameof(Sql.LocalDateTime) or nameof(Sql.Instant) or nameof(Sql.OffsetDateTime)))
+        {
+            var name = SyntaxFactory.IdentifierName(input.Call.TargetMethod.Name + "Nullable");
+            target = target is MemberAccessExpressionSyntax member ? member.WithName(name) : name.WithTriviaFrom(target);
+        }
         if (input.Method.ResultRuleId == "xml.captured-value")
         {
             if (input.Call.TargetMethod.ContainingType.Name == nameof(XmlQueryPassingStep))
@@ -167,4 +178,23 @@ internal static class StructuralInputEmitter
             string.Join(", ", declarations) + ") {\n" + string.Join("\n", assignments) + "\n}\n}";
         return ([new(query.Span, $"new {owner}.Args({string.Join(", ", callArguments)})")], helpers, "field.Replay()");
     }
+    private static string TemporalSnapshot(string method, string value)
+    {
+        string freeze = method switch
+        {
+            nameof(Sql.Date) or nameof(Sql.LocalDate) => $"Date({value})",
+            nameof(Sql.Time) => $"Time({value}, legacy: true)",
+            nameof(Sql.LocalTime) => $"Time({value}, legacy: false)",
+            nameof(Sql.Timestamp) => $"Timestamp({value}, legacy: true)",
+            nameof(Sql.LocalDateTime) => $"Timestamp({value}, legacy: false)",
+            nameof(Sql.Instant) => $"Zoned({value}, instant: true)",
+            nameof(Sql.OffsetDateTime) => $"Zoned({value}, instant: false)",
+            nameof(Sql.OffsetTime) => $"OffsetTime({value})",
+            nameof(Sql.OffsetTimeNullable) => $"NullableOffsetTime({value})",
+            nameof(Sql.CurrentTimestamp) or nameof(Sql.CurrentLocalDateTime) => $"Precision({value})",
+            _ => throw RewriteVerifier.Invalid("Unknown temporal capture operation.")
+        };
+        return Orm + "Compilation.CompiledTemporalValues." + freeze;
+    }
+
 }
