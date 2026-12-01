@@ -31,7 +31,7 @@ internal sealed partial class ScalarExpressionEmitter
 
     internal static bool Supports(ScalarExpressionPlan node) => (ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
-        ("nested.multiset" or "nested.collect" or "query.order" or "model.n01.multisetsource.read-query" or "model.n01.multiset.read-table" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
+        ("nested.multiset" or "nested.collect" or "query.order" or "order.key" or "model.n01.multisetsource.read-query" or "model.n01.multiset.read-table" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "metadata.a01.field.as" or "select.where" or "select.projection" or "select.projection-shape" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
         "atom.a04.and" or "atom.a04.or" or "atom.a04.not") ||
         node.Collector is not null || FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
@@ -187,7 +187,14 @@ internal sealed partial class ScalarExpressionEmitter
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if (instanceOperand && node.ConstantValue is int fieldIndex)
+            if (node.Binding.OperationId == "order.key" && QueryOrderProof.Enum(parameter.Type))
+            {
+                var argument = call.Arguments.Single(a => a.Parameter?.Ordinal == i);
+                string declaration = Orm + parameter.Type.Name;
+                parameters.Add(declaration + " " + name + (parameter.IsOptional ? " = default" : ""));
+                replayOperands.Add("(" + declaration + ")" + QueryOrderProof.EnumValue(argument).ToString(CultureInfo.InvariantCulture));
+            }
+            else if (instanceOperand && node.ConstantValue is int fieldIndex)
             {
                 var declared = ScalarValueType.Find(method.TypeArguments.Single())!;
                 parameters.Add((i == 0 ? "int" : Orm + "SqlType<" + declared.Keyword + ">") + " " + name);
@@ -251,7 +258,7 @@ internal sealed partial class ScalarExpressionEmitter
                 node.Operands[child].Collector is not null) AddChild(name);
             else if (FixedRowComparison.FieldSequence(parameter.Type) is not null && child < children.Length &&
                 FixedRowComparison.FieldAccessor(node.Operands[child].Invocation.TargetMethod)) AddChild(name);
-            else if ((FixedRowComparison.SqlRowSequence(parameter.Type) ?? FixedRowComparison.FieldSequence(parameter.Type)) is { } rowElement)
+            else if ((FixedRowComparison.SqlRowSequence(parameter.Type) ?? FixedRowComparison.FieldSequence(parameter.Type) ?? QueryOrderProof.Sequence(parameter.Type)) is { } rowElement)
             {
                 var argument = call.Arguments.Single(a => a.Parameter?.Ordinal == i);
                 var elements = FixedRowComparison.SequenceElements(argument.Value) ??

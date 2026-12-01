@@ -1,14 +1,26 @@
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Analysis;
 
 internal static class QueryOrderProof
 {
-    internal static bool FixedKeys(IMethodSymbol method) => method.ContainingType is
-        { Name: nameof(OrderFields), ContainingAssembly.Name: "Korda.Orm.Language" } &&
-        method.Name is nameof(OrderFields.OrderBy) or nameof(OrderFields.AddOrderBy) &&
+    internal static bool Supported(IMethodSymbol method) => method.ContainingType.ContainingAssembly.Name == "Korda.Orm.Language" &&
+        method.Name is nameof(OrderFields.OrderBy) or nameof(OrderFields.AddOrderBy) or nameof(QueryOrderModel.WithOrderBy) &&
         method.Parameters is [{ Type: INamedTypeSymbol { Name: "Query", Arity: 1 } }, ..] &&
-        method.Parameters.Skip(1).All(p => p.Type is INamedTypeSymbol { Name: "IOrderField", Arity: 1 });
+        (method.ContainingType.Name == nameof(OrderFields) &&
+            method.Parameters.Skip(1).All(p => p.Type is INamedTypeSymbol { Name: "IOrderField", Arity: 1 }) ||
+         method.ContainingType.Name is nameof(OrderFields) or nameof(QueryOperations) or nameof(QueryOrderModel) &&
+             method.Parameters is [_, var keys] && Sequence(keys.Type) is not null);
+
+    internal static INamedTypeSymbol? Sequence(ITypeSymbol type) => Lowering.FixedRowComparison.SequenceElement(type) is
+        { Name: nameof(IOrderField) or nameof(SortField), Arity: 0, ContainingAssembly.Name: "Korda.Orm.Contracts" } key ? key : null;
+
+    internal static bool Enum(ITypeSymbol type) => type is { TypeKind: TypeKind.Enum, Name: nameof(NullOrder) or nameof(SortDirection),
+        ContainingAssembly.Name: "Korda.Orm.Contracts" };
+
+    internal static int EnumValue(IArgumentOperation argument) => argument.Value.ConstantValue.Value is int number
+        ? number : Convert.ToInt32(argument.Value.ConstantValue.Value, System.Globalization.CultureInfo.InvariantCulture);
 
     internal static bool Collection(IMethodSymbol method) => method.Name is nameof(Sql.Multiset) or nameof(Sql.Collect);
 }

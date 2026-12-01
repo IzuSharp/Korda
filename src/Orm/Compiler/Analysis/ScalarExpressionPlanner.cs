@@ -76,7 +76,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
-        if (id == "query.order" && QueryOrderProof.FixedKeys(call.TargetMethod))
+        if (id == "order.key" || id == "query.order" && QueryOrderProof.Supported(call.TargetMethod))
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "nested.multiset" or "nested.collect" && NestedQueryProof.Collection(call.TargetMethod))
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
@@ -249,6 +249,13 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
+            if (binding.OperationId == "order.key" && QueryOrderProof.Enum(parameter.Type))
+            {
+                if (!argument.Value.ConstantValue.HasValue) return Reject(argument.Value, "ORMPC004", "The SQL sort direction or NULL order must be known.");
+                if (argument.ArgumentKind != ArgumentKind.DefaultValue)
+                    inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             if (ScalarFieldCompiler.OperandRead(call.TargetMethod))
             {
                 if (parameter.Ordinal == 0)
@@ -320,7 +327,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
-            bool fieldSequence = FixedRowComparison.FieldSequence(parameter.Type) is not null;
+            bool fieldSequence = FixedRowComparison.FieldSequence(parameter.Type) is not null || QueryOrderProof.Sequence(parameter.Type) is not null;
             if (fieldSequence || binding.OperationId == "row.membership" && FixedRowComparison.SqlRowSequence(parameter.Type) is not null)
             {
                 var converted = argument.Value is IConversionOperation { IsImplicit: true, OperatorMethod: null } c ? c.Operand : argument.Value;
@@ -374,7 +381,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(argument.Value, "ORMPC012", "The field operand must match the registered scalar type.");
             int start = Steps.Count;
             int group = nextGroup;
-            var child = binding.OperationId == "row.constructor" || binding.OperationId == "query.order" && parameter.Ordinal > 0 ||
+            var child = binding.OperationId == "row.constructor" || binding.OperationId is "query.order" or "order.key" && parameter.Ordinal > 0 ||
                 binding.OperationId == "nested.multiset" && parameter.Type.Name == nameof(IField)
                 ? ProjectedField(argument.Value, id) : Build(argument.Value, id);
             if (child is null) return null;

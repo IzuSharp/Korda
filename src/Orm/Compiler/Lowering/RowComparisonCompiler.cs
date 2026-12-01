@@ -25,7 +25,7 @@ internal static class FixedRowComparison
     internal static bool IsRecord(ITypeSymbol type) => type is INamedTypeSymbol
         { Name: "Row", Arity: > 0, ContainingAssembly.Name: "Korda.Orm.Contracts", ContainingNamespace.Name: "Orm" };
 
-    private static INamedTypeSymbol? SequenceElement(ITypeSymbol type)
+    internal static INamedTypeSymbol? SequenceElement(ITypeSymbol type)
     {
         var element = type switch
         {
@@ -347,13 +347,15 @@ internal sealed partial class ScalarFieldCompiler
                 var projection = Sql.Project<DynamicRecord>([.. expression.Operands[1].Operands.Select(Field)]);
                 return bag.GetMultisetSource().AsQuery(projection);
             }
-            if (expression.Binding.OperationId == "query.order" && QueryOrderProof.FixedKeys(expression.Invocation.TargetMethod))
+            if (expression.Binding.OperationId == "query.order" && QueryOrderProof.Supported(expression.Invocation.TargetMethod))
             {
                 var source = Subquery(expression.Operands[0]);
-                bool replace = expression.Invocation.TargetMethod.Name == nameof(OrderFields.OrderBy);
-                if (expression.Operands.Length == 1) return replace ? source.OrderBy() : source.AddOrderBy();
-                IOrderField[] keys = [.. expression.Operands.Skip(1).Select(Field)];
-                return replace ? source.OrderBy(keys) : source.AddOrderBy(keys);
+                bool append = expression.Invocation.TargetMethod.Name == nameof(OrderFields.AddOrderBy);
+                if (expression.Invocation.TargetMethod.Parameters.Length == 1) return append ? source.AddOrderBy() : source.OrderBy();
+                SortField[] keys = [.. expression.Operands.Skip(1).Select(SortKey)];
+                if (append) return QueryOrderModel.AddOrderBy(source, keys);
+                return expression.Invocation.TargetMethod.ContainingType.Name == nameof(QueryOperations) ?
+                    QueryOperations.OrderBy(source, keys) : source.WithOrderBy(keys);
             }
             if (expression.Binding.OperationId == "select.where")
                 return Subquery(expression.Operands[0]).Where(Predicate(expression.Operands[1]));

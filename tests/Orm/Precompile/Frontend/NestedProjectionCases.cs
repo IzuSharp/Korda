@@ -43,6 +43,30 @@ internal static class NestedProjectionCases
             queries.Add(($"Sql.Select(Sql.Project<ScalarBag>(Sql.Collect(Sql.Select(Sql.Value(values[0])).OrderBy({keys}).AddOrderBy()).As(\"Items\")))", 1));
         }
         queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.Multiset(Sql.Select(Sql.One()).OrderBy(Sql.Two()).OrderBy()).As(\"Items\")))", 1));
+        string orderedSource = "Sql.Select(Sql.Value(values[0]))";
+        string key = "Sql.Value(values[1])";
+        string[] sorts =
+        [
+            key + ".Asc()", key + ".Desc(NullOrder.First)", key + ".Sort(SortDirection.Default)", key + ".SortDefault()",
+            key + ".NullsFirst()", key + ".NullsLast()", key + ".Asc().NullsLast()", key + ".Desc().NullsFirst()",
+            key + ".Desc().WithSortOrder(SortDirection.Ascending).WithNullOrdering(NullOrder.Last)",
+            key + ".Asc().WithField(Sql.Value(values[2]))"
+        ];
+        foreach (string sort in sorts)
+            queries.Add(($"Sql.Select(Sql.Project<ScalarBag>(Sql.Collect({orderedSource}.OrderBy({sort})).As(\"Items\")))", 1));
+        string directed = key + ".Order(SortDirection.Descending, NullOrder.First)";
+        queries.Add(($"Sql.Select(Sql.Project<ScalarBag>(Sql.Collect({orderedSource}.OrderBy(key1: {directed})).As(\"Items\")))", 1));
+        foreach (var (owner, name, type, sequence) in new (string, string, string, bool)[] {
+            ("OrderFields", "OrderBy", "IOrderField", false), ("OrderFields", "OrderBy", "IOrderField", true),
+            ("OrderFields", "AddOrderBy", "IOrderField", false), ("OrderFields", "AddOrderBy", "IOrderField", true),
+            ("QueryOperations", "OrderBy", "SortField", false), ("QueryOrderModel", "OrderBy", "SortField", true),
+            ("QueryOrderModel", "AddOrderBy", "SortField", false), ("QueryOrderModel", "AddOrderBy", "SortField", true),
+            ("QueryOrderModel", "WithOrderBy", "SortField", true) })
+        {
+            string array = $"new {type}[] {{ {key}.Asc(), Sql.Value(values[2]).Desc() }}";
+            if (sequence) array = $"(System.Collections.Generic.IEnumerable<{type}>)" + array;
+            queries.Add(($"Sql.Select(Sql.Project<ScalarBag>(Sql.Collect({owner}.{name}({orderedSource}, {array})).As(\"Items\")))", 1));
+        }
         source.AppendLine("public static class NestedCases {");
         for (int i = 0; i < queries.Count; i++)
         {
@@ -149,6 +173,9 @@ internal static class NestedProjectionCases
                 Bag OpaqueSource(SqlMultisetSource<int> source, OrmSession s) => Sql.Select(Sql.Project<Bag>(
                     Sql.Multiset(source.AsQuery(Sql.Project<int>(Sql.One()))).As("Items"))).Single(s);
                 Bag NoOrder(OrmSession s) => Sql.Select(Sql.Project<Bag>(Sql.Collect(Sql.Select(Sql.One()).OrderBy()).As("Items"))).Single(s);
+                Bag UnknownOrder(OrmSession s, NullOrder order) => Sql.Select(Sql.Project<Bag>(Sql.Collect(Sql.Select(Sql.One()).OrderBy(Sql.Two().Asc(order))).As("Items"))).Single(s);
+                Bag InvalidOrder(OrmSession s) => Sql.Select(Sql.Project<Bag>(Sql.Collect(Sql.Select(Sql.One()).OrderBy(Sql.Two().Desc((NullOrder)100))).As("Items"))).Single(s);
+                Bag UnprovedSort(OrmSession s, SortField[] sort) => Sql.Select(Sql.Project<Bag>(Sql.Collect(Sql.Select(Sql.One()).OrderBy(sort)).As("Items"))).Single(s);
             }
             """;
         var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -157,7 +184,7 @@ internal static class NestedProjectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 17 || sites[16].Diagnostic?.Code != "ORMPC008" || sites[14].Diagnostic?.Code != "ORMPC008" || sites[15].Diagnostic?.Code != "ORMPC003" || sites[13].Diagnostic?.Code != "ORMPC008" || sites[10].Diagnostic?.Code != "ORMPC003" || sites.Skip(2).Take(2).Concat(sites.Skip(7).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
+        if (sites.Length != 20 || sites[17].Diagnostic?.Code != "ORMPC004" || sites[18].Diagnostic?.Code != "ORMPC008" || sites[19].Diagnostic?.Code != "ORMPC004" || sites[16].Diagnostic?.Code != "ORMPC008" || sites[14].Diagnostic?.Code != "ORMPC008" || sites[15].Diagnostic?.Code != "ORMPC003" || sites[13].Diagnostic?.Code != "ORMPC008" || sites[10].Diagnostic?.Code != "ORMPC003" || sites.Skip(2).Take(2).Concat(sites.Skip(7).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
             sites.Skip(4).Take(3).Append(sites[9]).Concat(sites.Skip(11).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC004"))
             throw new InvalidOperationException("A wrong nested mapping or unproved argument lost its source diagnostic.");
         for (int i = 0; i < 2; i++)

@@ -440,10 +440,11 @@ internal static class RowComparisonConsumer
         var recovered = original ? OriginalRows.RecoveredBag(Number, Open) : CompiledRows.RecoveredBag(Number, Open);
         int OrderValue(string label) { events.Add(label); return 3; }
         var ordered = original ? OriginalRows.OrderedBag(OrderValue, Open) : CompiledRows.OrderedBag(OrderValue, Open);
+        var sorted = original ? OriginalRows.SortedBag(OrderValue, Open) : CompiledRows.SortedBag(OrderValue, Open);
         var pair = original ? OriginalRows.NamedBag(Number, Text, Open) : CompiledRows.NamedBag(Number, Text, Open);
         long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
-        if (scalar.Items is not [19] || !empty.Items.IsEmpty || namedByField.Items is not [19] || recovered.Items is not [1] || ordered.Items is not [3] || pair.Items is not [{ Value1: 19, Value2: "bag" }] ||
-            slots != (!original && hit ? 0 : 11) || !events.SequenceEqual(["number", "session", "number", "session", "number", "number", "session", "number", "session", "item", "second", "first", "session", "text", "number", "session"]))
+        if (scalar.Items is not [19] || !empty.Items.IsEmpty || namedByField.Items is not [19] || recovered.Items is not [1] || ordered.Items is not [3] || sorted.Items is not [3] || pair.Items is not [{ Value1: 19, Value2: "bag" }] ||
+            slots != (!original && hit ? 0 : 15) || !events.SequenceEqual(["number", "session", "number", "session", "number", "number", "session", "number", "session", "item", "second", "first", "session", "item", "discarded", "replacement", "second", "session", "text", "number", "session"]))
             throw new Exception($"A nested query changed its empty bag, mapped values, evaluation order or hot slot count ({slots}).");
     }
 
