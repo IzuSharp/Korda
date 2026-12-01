@@ -174,7 +174,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                 raise ValueError(f"ORMPC026 invalid shared JSON constructor routes for {row['DocumentationId']}")
             continue
         if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and (access := re.fullmatch(
-                r"(Get|With)Json(GetAttribute|GetElement)(AsText)?(Field|Attribute|Index)", row["MethodName"])):
+                r"(Get|With)Json(GetAttribute|GetElement|Keys|Insert|Remove|Replace|Set)(AsText)?(Field|Attribute|Index|Path|Value)", row["MethodName"])):
             verb, function, text, member = access.groups()
             stem = (function + (text or "")).lower()
             action = ("read-" if verb == "Get" else "replace-") + member.lower()

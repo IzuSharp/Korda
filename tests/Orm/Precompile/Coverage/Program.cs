@@ -142,6 +142,11 @@ Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonAccess.ToJsonS
 accessRow.AsObject().Remove("ReceiverOperations");
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonAccess.ToJsonString())), "missing JSON operand receiver routes");
 
+var jsonChange = rows.Single(r => (string?)r!["MethodName"] == "WithJsonReplaceValue")!.DeepClone();
+var changeTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonChange) };
+jsonChange["ReceiverOperations"]![1]!["OperationId"] = "model.e13.jsonreplace.replace-value";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(changeTable.ToJsonString())), "JSONB replacement requires its original registry operation");
+
 var wrapper = rows.Single(r => (string?)r!["MethodName"] == "WithConditionalWrapper")!.DeepClone();
 var wrapperTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(wrapper) };
 wrapper["ReceiverOperations"]![1]!["AvailabilityId"] = "document.json-query";

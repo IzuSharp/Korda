@@ -11,8 +11,8 @@ internal static class JsonAccessBinding
 
     private static (string Function, string Operand, bool Replace)? Operation(string method)
     {
-        bool replace = method.StartsWith("WithJsonGet", StringComparison.Ordinal);
-        if (!replace && !method.StartsWith("GetJsonGet", StringComparison.Ordinal)) return null;
+        bool replace = method.StartsWith("WithJson", StringComparison.Ordinal);
+        if (!replace && !method.StartsWith("GetJson", StringComparison.Ordinal)) return null;
         string member = method[(replace ? "WithJson".Length : "GetJson".Length)..];
         return member switch
         {
@@ -24,6 +24,18 @@ internal static class JsonAccessBinding
             "GetElementIndex" => ("getelement", "index", replace),
             "GetElementAsTextField" => ("getelementastext", "field", replace),
             "GetElementAsTextIndex" => ("getelementastext", "index", replace),
+            "InsertField" => ("insert", "field", replace),
+            "InsertPath" => ("insert", "path", replace),
+            "InsertValue" => ("insert", "value", replace),
+            "SetField" => ("set", "field", replace),
+            "SetPath" => ("set", "path", replace),
+            "SetValue" => ("set", "value", replace),
+            "ReplaceField" => ("replace", "field", replace),
+            "ReplacePath" => ("replace", "path", replace),
+            "ReplaceValue" => ("replace", "value", replace),
+            "RemoveField" => ("remove", "field", replace),
+            "RemovePath" => ("remove", "path", replace),
+            "KeysField" => ("keys", "field", replace),
             _ => null
         };
     }
@@ -40,7 +52,8 @@ internal static class JsonAccessBinding
             !method.ParameterTypes.SequenceEqual(parameters) || method.RefKinds.Any(k => k != "none") ||
             method.ReturnType != (replace ? Field : "Korda.Orm.SqlFieldOperand") ||
             row.GetProperty("OperationId").ValueKind != JsonValueKind.Null || row.GetProperty("AvailabilityId").ValueKind != JsonValueKind.Null ||
-            row.GetProperty("ReceiverRole").GetString() != "Field" || row.GetProperty("ResultRuleId").GetString() != "document.closed-access")
+            row.GetProperty("ReceiverRole").GetString() != "Field" || row.GetProperty("ResultRuleId").GetString() !=
+            (function.StartsWith("get", StringComparison.Ordinal) ? "document.closed-access" : "document.closed-change"))
             throw CatalogValidator.Invalid("JSON model access requires the exact JSON/JSONB field overload and receiver routes.");
         return ReadRoutes(row, ["json", "jsonb"], kind => "model.e13." + kind + function + (replace ? ".replace-" : ".read-") + operand);
     }

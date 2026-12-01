@@ -9,12 +9,13 @@ internal sealed partial class StructuralSqlOperand
     {
         result = null;
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding ||
-            binding.ResultRuleId != "document.closed-query" || binding.ReplayRecipeId != binding.SemanticRecipeId ||
+            binding.ResultRuleId is not ("document.closed-query" or "document.closed-change") || binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != $"Korda.Orm.{call.TargetMethod.ContainingType.MetadataName}.{call.TargetMethod.Name}") return false;
         var args = new object?[call.TargetMethod.Parameters.Length];
         foreach (var argument in call.Arguments)
             args[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
-        result = (call.TargetMethod.Name, args) switch
+        bool change = binding.ResultRuleId == "document.closed-change";
+        result = change ? StructuralJsonChange.Apply(call.TargetMethod.Name, args, input) : (call.TargetMethod.Name, args) switch
         {
             (nameof(Sql.JsonQuery), [Field<JsonText> value, Field<string> path]) => Sql.JsonQuery(value, path),
             (nameof(Sql.JsonQuery), [Field<JsonText?> value, Field<string> path]) => Sql.JsonQuery(value, path),
@@ -25,7 +26,7 @@ internal sealed partial class StructuralSqlOperand
         };
         if (!binding.ReceiverOperations.IsEmpty && args[0] is IField receiver)
         {
-            var family = QueryProjection.Payload(receiver).Node switch
+            var family = change ? StructuralJsonChange.Kind(receiver, input) : QueryProjection.Payload(receiver).Node switch
             {
                 JsonConstructionNode { Operation: FunctionId.JsonQuery } => "json",
                 JsonConstructionNode { Operation: FunctionId.JsonbQuery } => "jsonb",

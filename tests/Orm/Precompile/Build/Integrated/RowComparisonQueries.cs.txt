@@ -223,6 +223,26 @@ internal static class CompiledRows
     }
 #endif
 
+    internal static JsonText? ClosedJsonKeys(OrmSession session) =>
+        Sql.Select(Sql.JsonKeys(Sql.JsonObject(Sql.Literal("n"), Sql.One()))).First(session);
+
+    internal static JsonText? ClosedJsonInserted(OrmSession session) =>
+        Sql.Select(Sql.JsonInsert(Sql.JsonObject(Sql.Literal("n"), Sql.One()), Sql.Literal("$.extra"), Sql.Two())).First(session);
+
+    internal static JsonText? ClosedJsonSet(OrmSession session) =>
+        Sql.Select(Sql.JsonSet(Sql.JsonObject(Sql.Literal("n"), Sql.One()), Sql.Literal("$.n"), Sql.Zero())
+            .WithJsonSetValue(Sql.Literal(17))).First(session);
+
+    internal static JsonText? ClosedJsonReplaced(OrmSession session) =>
+        Sql.Select(Sql.JsonReplace(Sql.JsonObject(Sql.Literal("n"), Sql.One()), Sql.Literal("$.missing"), Sql.Two())).First(session);
+
+    internal static JsonText? ClosedJsonRemoved(OrmSession session) =>
+        Sql.Select(Sql.JsonRemove(Sql.JsonObject(Sql.Literal("n"), Sql.One()), Sql.Literal("$.n"))).First(session);
+
+    internal static int ClosedJsonChangeOperand(OrmSession session) =>
+        Sql.Select(Sql.JsonbReplace(Sql.JsonbObject(Sql.Literal("n"), Sql.One()), Sql.Literal("$.n"), Sql.Zero())
+            .WithJsonReplaceValue(Sql.Literal(29)).GetJsonReplaceValue().AsField(SqlTypes.Int32)).First(session);
+
     internal static JsonText? ClosedJsonQuery(OrmSession session) =>
         Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$"))).First(session);
 

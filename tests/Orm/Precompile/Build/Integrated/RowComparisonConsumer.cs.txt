@@ -208,6 +208,37 @@ internal static class RowComparisonConsumer
                 catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
                 if (openCalls != 1) throw new Exception("A missing window parameter advanced to the session.");
             }
+            JsonText? keyList = original ? OriginalRows.ClosedJsonKeys(session) : CompiledRows.ClosedJsonKeys(session);
+            using (var keys = System.Text.Json.JsonDocument.Parse(keyList!.Value.JsonData()))
+                if (keys.RootElement.GetArrayLength() != 1 || keys.RootElement[0].GetString() != "n") throw new Exception("JSON keys changed.");
+            int changeOperand = original ? OriginalRows.ClosedJsonChangeOperand(session) : CompiledRows.ClosedJsonChangeOperand(session);
+            if (changeOperand != 29) throw new Exception("The replacement JSONB member value lost its typed field.");
+            foreach (string operation in new[] { "insert", "set", "replace", "remove" })
+            {
+                bool postgres = db.GetType().Namespace == "Npgsql";
+                try
+                {
+                    var changed = operation switch
+                    {
+                        "insert" => original ? OriginalRows.ClosedJsonInserted(session) : CompiledRows.ClosedJsonInserted(session),
+                        "set" => original ? OriginalRows.ClosedJsonSet(session) : CompiledRows.ClosedJsonSet(session),
+                        "replace" => original ? OriginalRows.ClosedJsonReplaced(session) : CompiledRows.ClosedJsonReplaced(session),
+                        _ => original ? OriginalRows.ClosedJsonRemoved(session) : CompiledRows.ClosedJsonRemoved(session)
+                    };
+                    using var result = System.Text.Json.JsonDocument.Parse(changed!.Value.JsonData());
+                    var value = result.RootElement;
+                    bool correct = operation switch
+                    {
+                        "insert" => value.EnumerateObject().Count() == 2 && value.GetProperty("extra").GetInt32() == 2 && value.GetProperty("n").GetInt32() == 1,
+                        "set" => value.EnumerateObject().Count() == 1 && value.GetProperty("n").GetInt32() == 17,
+                        "replace" => value.EnumerateObject().Count() == 1 && value.GetProperty("n").GetInt32() == 1,
+                        _ => value.EnumerateObject().Count() == 0
+                    };
+                    if (postgres || !correct) throw new Exception("SQL/JSON " + operation + " changed its value or accepted the pinned unsupported profile.");
+                }
+                catch (KordaOrmException error) when (postgres && error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == (operation == "remove" ? "json.remove.path-lowering" : "json.mutation.path-lowering")) { }
+            }
             JsonText? selectedDocument = original ? OriginalRows.ClosedJsonQuery(session) : CompiledRows.ClosedJsonQuery(session);
             JsonText? wrappedDocument = original ? OriginalRows.ClosedJsonWrapper(session) : CompiledRows.ClosedJsonWrapper(session);
             using (var selected = System.Text.Json.JsonDocument.Parse(selectedDocument!.Value.JsonData()))
@@ -228,7 +259,9 @@ internal static class RowComparisonConsumer
                 if (db.GetType().Namespace != "Npgsql" || doc.RootElement.GetArrayLength() != 2 ||
                     doc.RootElement[1].GetInt32() != 2) throw new Exception("Unexpected PostgreSQL JSONB query result.");
             }
-            catch (KordaOrmException error) when (db.GetType().Namespace != "Npgsql" && error.Code == "KORM-DIALECT-001" && error.Operation == "jsonb.type") { }
+            catch (KordaOrmException error) when (db.GetType().Namespace != "Npgsql" && error.Code == "KORM-DIALECT-001" &&
+                error.Operation == (db.GetType().Namespace == "Microsoft.Data.Sqlite" ? "Sqlite.Type" :
+                    db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? "mariadb.type" : "mysql.type")) { }
 #endif
             var jsonList = original ? OriginalRows.ClosedJsonArray(session) : CompiledRows.ClosedJsonArray(session);
             using (var result = System.Text.Json.JsonDocument.Parse(jsonList.JsonData()))

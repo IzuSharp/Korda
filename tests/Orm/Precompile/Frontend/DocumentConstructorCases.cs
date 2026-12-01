@@ -13,6 +13,8 @@ internal static partial class ArrayQueryCases
     {
         ConstructorBoundaries(basis, profiles);
         DocumentReceiverKinds(basis, profiles);
+        DocumentMutationRefusals(basis, profiles);
+        VerifyCases(basis, profiles, JsonChangeExamples(), ["document.closed-change"], "JsonChanges");
         VerifyCases(basis, profiles, JsonQueryExamples(), ["document.closed-query"], "JsonQueries");
         VerifyCases(basis, profiles, DocumentConstructors(), ["document.closed-constructor"], "JsonConstructors");
     }
