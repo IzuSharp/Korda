@@ -42,7 +42,9 @@ def verify(root, config, version, env, run):
     components = [s for s in sites if "row.components" in s["bindingIds"]]
     record_fields = [s for s in sites if "model.n01.record.read-field" in s["bindingIds"]]
     assert len(record_fields) == 1 and "row.record" in record_fields[0]["bindingIds"]
-    assert len(components) == 6
+    assert len(components) == 8
+    for operation in ("model.n01.record.read-fieldsrow", "model.n01.record.read-valuesrow"):
+        assert sum(operation in s["bindingIds"] for s in components) == 1
     operands = [s for s in components if any(op in s["bindingIds"] for op in ("model.n01.rowisnull.read-field", "model.n01.multisetagg.read-row", "model.n01.multisetsource.read-fields"))]
     assert len(operands) == 3
     overlaps = [s for s in sites if "row.overlaps" in s["bindingIds"]]

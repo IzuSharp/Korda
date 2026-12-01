@@ -27,6 +27,27 @@ internal static class OrderedCursorCases
         };
         RowSubqueryCases.VerifyCases(basis, profiles, "TerminalQueryOperators", 2, terminalQueries, directQuery: true);
 
+        var pages = new List<string>();
+        foreach (string name in new[] { "Limit", "Offset" })
+        {
+            pages.Add($"{left}.{name}(Sql.Value(values[1]))");
+            pages.Add($"{left}.{name}(Sql.Value((long)values[1]))");
+            pages.Add($"{left}.With{name}(Sql.Value(values[1])).With{name}(null)");
+        }
+        pages.Add($"{left}.OrderBy(1).LimitLiteral(7).WithTies()");
+        pages.Add($"{left}.LimitLiteral(25).Percent()");
+        pages.Add($"{left}.OrderBy(1).LimitLiteral(7).SetLimitPercent(false).SetLimitWithTies(true)");
+        pages.Add($"{left}.SetLimitWithTies(true)");
+        pages.Add($"{left}.LimitLiteral(-1)");
+        pages.Add($"{left}.LimitLiteral(101).SetLimitPercent(true)");
+        RowSubqueryCases.VerifyCases(basis, profiles, "PagedQueryTerminals", 2, pages, directQuery: true);
+
+        var record = "ExtendedRowOperations.Record(values: new Row<int, int>(values[1], values[0]), left: Sql.Row(Sql.Value(values[0]), Sql.Value(values[1])))";
+        RowSubqueryCases.VerifyCases(basis, profiles, "SelectedRecordRows", 2, [
+            $"Sql.Select({record}.FieldsRow.Field1())", $"Sql.Select({record}.ValuesRow.Field1())",
+            $"Sql.Select({record}.FieldsRow.Field2())", $"Sql.Select({record}.ValuesRow.Field2())"
+        ], directQuery: true);
+
         for (int degree = 1; degree <= 22; degree++)
         {
             var indexes = Enumerable.Range(1, degree).Reverse().ToArray();

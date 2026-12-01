@@ -125,7 +125,7 @@ internal static class CompiledRows
 
     internal static int CompoundFirst(Func<string, int> read, Func<OrmSession> open) =>
         QueryOperations.UnionAll(other: Sql.Select(Sql.Value(read("last"))), query: Sql.Select(Sql.Value(read("first"))))
-            .OrderBy(1).FirstOrDefault(open());
+            .OrderBy(1).Limit(Sql.Value(read("count"))).Offset(Sql.Literal(0L)).SetLimitWithTies(false).FirstOrDefault(open());
 
     internal static ScalarList CompoundBag(Func<string, int> read, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
         Sql.Collect(QueryOperations.UnionAll(other: Sql.Select(Sql.Value(read("right"))),
@@ -251,6 +251,14 @@ internal static class CompiledRows
     internal static string ReadRecordField(Func<Row<int, string>> read, Func<string> schema, Func<OrmSession> session) =>
         Sql.Select(ExtendedRowOperations.Record(values: read(),
             left: Sql.Row(Sql.Value(3), Sql.Value(schema(), SqlTypes.Text))).Field2()).Single(session());
+
+    internal static string ReadFieldsRow(Func<Row<int, string>> read, Func<string> schema, Func<OrmSession> session) =>
+        Sql.Select(ExtendedRowOperations.Record(values: read(),
+            left: Sql.Row(Sql.Value(3), Sql.Value(schema(), SqlTypes.Text))).FieldsRow.Field2()).Single(session());
+
+    internal static string ReadValuesRow(Func<Row<int, string>> read, Func<string> schema, Func<OrmSession> session) =>
+        Sql.Select(ExtendedRowOperations.Record(values: read(),
+            left: Sql.Row(Sql.Value(3), Sql.Value(schema(), SqlTypes.Text))).ValuesRow.Field2()).Single(session());
 
     internal static int DirectRecordRange(Func<string, Row<int, string>> read, Func<string> value, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(ExtendedRowOperations.Between<int, string>(

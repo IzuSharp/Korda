@@ -13,6 +13,15 @@ internal static class QueryOrderProof
          method.ContainingType.Name is nameof(OrderFields) or nameof(QueryOperations) or nameof(QueryOrderModel) &&
              method.Parameters is [_, var keys] && (Sequence(keys.Type) is not null || Positions(keys.Type)));
 
+    internal static bool Page(string? operation) => operation is "query.limit" or "query.offset" or "query.fetch-percent" or "query.fetch-ties";
+
+    internal static bool FixedPageArgument(IMethodSymbol method, IParameterSymbol parameter) =>
+        parameter.Ordinal > 0 && (parameter.Type.SpecialType == SpecialType.System_Boolean ||
+            method.Name == nameof(QueryOperations.LimitLiteral) && parameter.Type.SpecialType == SpecialType.System_Int32);
+
+    internal static bool ClearPage(IArgumentOperation argument) => argument.Parameter?.Type.Name == nameof(IField) &&
+        argument.Value.ConstantValue is { HasValue: true, Value: null };
+
     internal static bool Positions(ITypeSymbol type) => type is IArrayTypeSymbol { Rank: 1, ElementType.SpecialType: SpecialType.System_Int32 };
 
     internal static bool Set(string? operation) => operation is "set.union" or "set.unionall" or "set.except" or "set.exceptall"

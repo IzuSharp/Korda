@@ -37,7 +37,7 @@ internal sealed partial class ScalarExpressionEmitter
         node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("nested.multiset" or "nested.collect" or "query.order" or "query.seek" or "order.key" or "model.n01.multisetsource.read-query" or "model.n01.multiset.read-table" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "metadata.a01.field.as" or "select.projection-shape" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown") ||
-        QueryOrderProof.Set(node.Binding.OperationId) || node.Collector is not null || FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
+        QueryOrderProof.Set(node.Binding.OperationId) || QueryOrderProof.Page(node.Binding.OperationId) || node.Collector is not null || FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
 
     internal static ScalarExpressionEmitter Build(ScalarExpressionPlan root, CompiledSitePlan site,
         VariantPlan variant, CaptureReplayPlan replay, string owner)
@@ -326,6 +326,19 @@ internal sealed partial class ScalarExpressionEmitter
                 parameters.Add(Orm + "PostgresTypeDeclaration<" + range.ValueType.Keyword + "> " + name);
                 replayOperands.Add(Orm + "AdvancedTypeCatalog." + range.Member);
             }
+            else if (QueryOrderProof.Page(node.Binding.OperationId) && QueryOrderProof.FixedPageArgument(method, parameter))
+            {
+                parameters.Add(parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " " + name);
+                replayOperands.Add(node.ConstantValue switch {
+                    true => "true", false => "false", int count => count.ToString(CultureInfo.InvariantCulture),
+                    _ => throw RewriteVerifier.Invalid("A structural page argument needs its proved constant.")
+                });
+            }
+            else if (QueryOrderProof.Page(node.Binding.OperationId) && call.Arguments.Any(a => a.Parameter?.Ordinal == i && QueryOrderProof.ClearPage(a)))
+            {
+                parameters.Add(Orm + "IField? " + name);
+                replayOperands.Add("null");
+            }
             else if (node.Binding.OperationId == "query.order" && QueryOrderProof.Positions(parameter.Type) && node.ConstantValue is ImmutableArray<int> positions)
             {
                 parameters.Add("params int[] " + name);
@@ -600,7 +613,8 @@ internal sealed partial class ScalarExpressionEmitter
                 Orm + "Sql.Project<" + projected.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + ">(" + replayOperands.Single() + ")",
             // A record field reads the schema row. Construct the frozen values row too, with ordinary slot allocation and validation.
             "row.record" when recipe == "Korda.Orm.ExtendedRowOperations.Record" && replayOperands.Count == 2 =>
-                "(" + replayOperands[0] + ", " + replayOperands[1] + ").Item1",
+                "(" + replayOperands[0] + ", " + replayOperands[1] + ")." +
+                    (node.RecordRowProperty?.OperationId == "model.n01.record.read-valuesrow" ? "Item2" : "Item1"),
             "model.n01.multisetsource.read-query" when sourceRecovery && replayOperands.Count == 2 =>
                 replayOperands[0] + ".AsQuery(" + replayOperands[1] + ")",
             "row.components" when instanceOperand && replayOperands.Count == 3 =>
@@ -618,6 +632,15 @@ internal sealed partial class ScalarExpressionEmitter
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
         };
         recipes.Add(recipe);
+        if (node.RecordRowProperty is { } recordProperty)
+        {
+            if (call.Parent is not IPropertyReferenceOperation { Property.GetMethod: { } getter, Syntax: MemberAccessExpressionSyntax selection } ||
+                getter.OriginalDefinition.GetDocumentationCommentId() != recordProperty.DocumentationId ||
+                recordProperty.ReplayRecipeId is null)
+                throw RewriteVerifier.Invalid("The compiled record row must be selected by its original bound getter.");
+            edits.Add(new(TextSpan.FromBounds(selection.Expression.Span.End, selection.Span.End), ""));
+            recipes.Add(recordProperty.ReplayRecipeId);
+        }
         var ordinals = sources.Keys.ToImmutableArray();
         AppendGroup(type, function, ordinals, parameters, sources.Values);
         return new(type, ordinals, replay);

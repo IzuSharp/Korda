@@ -405,6 +405,11 @@ internal sealed partial class ScalarFieldCompiler
         _ = RowSemantics.Row(fields);
         int index = FixedRowComparison.ComponentOrdinal(expression.Invocation.TargetMethod)
             ?? throw new InvalidOperationException("A typed row accessor must return its declared component.");
+        if (receiver.RecordRowProperty?.OperationId == "model.n01.record.read-valuesrow")
+        {
+            var capture = receiver.RawOperands[index];
+            return RawRowField<T>(capture.CaptureOrdinal, fields[index].TypeDescriptor);
+        }
         return (Field<T>)fields[index];
     }
 

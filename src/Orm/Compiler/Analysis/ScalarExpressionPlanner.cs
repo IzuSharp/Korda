@@ -136,6 +136,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (QueryOrderProof.Page(id))
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (QueryOrderProof.Set(id)) return Composite(call, binding, null, 2, false, parentGroup);
         if (id == "query.seek" && QueryOrderProof.Cursor(call.TargetMethod))
         {
@@ -799,6 +801,15 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
+            if (QueryOrderProof.Page(binding.OperationId) &&
+                (QueryOrderProof.FixedPageArgument(call.TargetMethod, parameter) || QueryOrderProof.ClearPage(argument)))
+            {
+                if (!argument.Value.ConstantValue.HasValue)
+                    return Reject(argument.Value, "ORMPC004", "A structural FETCH flag or literal limit requires a C# constant.");
+                structural = argument.Value.ConstantValue.Value;
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             if (binding.OperationId == "query.order" && QueryOrderProof.Positions(parameter.Type))
             {
                 if (FixedRowComparison.SequenceElements(argument.Value) is not { } elements ||
@@ -963,10 +974,21 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 SymbolEqualityComparer.Default.Equals(valueType.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1")) &&
                 ScalarValueType.Find(witnessed) is not null)
                 value = converted.Operand;
-            var child = binding.OperationId == "row.constructor" || binding.OperationId is "query.order" or "order.key" or "query.seek" && parameter.Ordinal > 0 ||
+            MethodBinding? recordRowProperty = null;
+            if (binding.OperationId == "row.components" && parameter.Ordinal == 0 && value is IPropertyReferenceOperation
+                { Property.GetMethod: { } getter, Instance: IInvocationOperation record })
+            {
+                recordRowProperty = matcher.Match(getter).Binding;
+                if (recordRowProperty?.OperationId is not ("model.n01.record.read-fieldsrow" or "model.n01.record.read-valuesrow") ||
+                    matcher.Match(record.TargetMethod).Binding?.OperationId != "row.record")
+                    return Reject(value, "ORMPC003", "The requested record row requires a closed record construction.");
+                value = record;
+            }
+            var child = binding.OperationId == "row.constructor" || (binding.OperationId is "query.order" or "order.key" or "query.seek" || QueryOrderProof.Page(binding.OperationId)) && parameter.Ordinal > 0 ||
                 binding.OperationId == "nested.multiset" && parameter.Type.Name == nameof(IField)
                 ? ProjectedField(value, id) : Build(value, id);
             if (child is null) return null;
+            if (recordRowProperty is not null) child = child with { RecordRowProperty = recordRowProperty };
             children[parameter.Ordinal + receiverCount] = child;
             bool nested = nextGroup != group;
             var kind = nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier;
