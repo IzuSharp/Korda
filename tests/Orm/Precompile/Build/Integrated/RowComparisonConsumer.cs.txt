@@ -464,7 +464,9 @@ internal static class RowComparisonConsumer
                         : (original ? OriginalRows.IsArrayAggregateNull(session) : CompiledRows.IsArrayAggregateNull(session));
                     if (!postgresSet || emptyArray != distinct) throw new Exception("ARRAY_AGG lost its empty-group SQL NULL.");
                 }
-                catch (KordaOrmException error) when (!postgresSet && error.Code == "KORM-DIALECT-001" && error.Operation == "aggregate.grammar") { }
+                catch (KordaOrmException error) when (!postgresSet && error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == (sqliteSet ? "aggregate.grammar" :
+                        db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? "mariadb.type" : "mysql.type")) { }
             }
 #endif
             var memberTrace = new List<string>();
