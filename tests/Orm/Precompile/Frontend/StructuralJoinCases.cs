@@ -93,6 +93,20 @@ internal static partial class StructuralJoinCases
                     var left = Table.Define(Sql.Name("left_rows")); var right = Table.Define(Sql.Name("right_rows"));
                     return JoinOperations.LeftJoin(Sql.Select(Sql.One()).From(left), right).On(Sql.Value(value)).First(s);
                 }
+                int WrongEndpoint(OrmSession s)
+                {
+                    var child = Table.Define(Sql.Name("child")); var parent = Table.Define(Sql.Name("parent"));
+                    var other = Table.Define(Sql.Name("parent"));
+                    return JoinOperations.InnerJoin(Sql.Select(Sql.One()).From(child), new JoinPath(other,
+                        Sql.ForeignKey(child.Column("parent_id", SqlTypes.Int32)).References(parent, parent.Column("id", SqlTypes.Int32)))).First(s);
+                }
+                int Ambiguous(OrmSession s)
+                {
+                    var child = Table.Define(Sql.Name("child")); var parent = Table.Define(Sql.Name("parent"));
+                    return ExtendedRelationalOperations.JoinOnKey(Sql.Select(Sql.One()).From(child), parent,
+                        Sql.ForeignKey(child.Column("first", SqlTypes.Int32)).References(parent, parent.Column("id", SqlTypes.Int32)),
+                        Sql.ForeignKey(child.Column("second", SqlTypes.Int32)).References(parent, parent.Column("id", SqlTypes.Int32))).First(s);
+                }
                 int WrongScope(OrmSession s)
                 {
                     var left = Table.Define(Sql.Name("left_rows")); var right = Table.Define(Sql.Name("right_rows"));
@@ -107,7 +121,7 @@ internal static partial class StructuralJoinCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC008"]))
+        if (!sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008"]))
             throw new InvalidDataException("Changed dynamic or cross-relation join refusals: " + string.Join(", ", sites.Select(s => s.Diagnostic?.Code)));
     }
 }

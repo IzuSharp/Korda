@@ -1,4 +1,6 @@
+using System.Collections.Immutable;
 using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -27,6 +29,23 @@ internal sealed partial class StructuralSqlOperand
         var binding = matcher.Match(method).Binding;
         if (binding is null) return false;
         var id = binding.ReplayRecipeId;
+        if (binding.ResultRuleId == "ddl.foreign-key" && method.ReturnType.Name == nameof(SqlConstraint) &&
+            method.Name != nameof(Sql.Constraint))
+        {
+            var declarations = ImmutableArray.CreateBuilder<MethodBinding>();
+            result = NameInspectionLiteral.ReadForeignKey(call, matcher, declarations);
+            if (result is null) return false;
+            // The emitted replay factory closes only over the physical tables it reads.
+            foreach (var local in call.Descendants().OfType<ILocalReferenceOperation>())
+            {
+                if (local.Local.IsConst) continue;
+                if (local.Type?.ToDisplayString() != "Korda.Orm.Table")
+                    throw new Unproved(local, "ORMPC004", "This foreign-key operand requires an inline declaration or a retained physical table.");
+                Read(local, local.Type);
+            }
+            recipes.AddRange(declarations.Select(b => b.ReplayRecipeId!));
+            return true;
+        }
         if (binding.OperationId == "select.from" && method.ContainingType.Name == nameof(QueryOperations) &&
             ReadArguments() is [Query<object> select, TableLike relation])
             result = select.From(relation);
@@ -56,6 +75,8 @@ internal sealed partial class StructuralSqlOperand
                     _ => null
                 };
             }
+            else if (method.ContainingType.Name is nameof(QueryOperations) or nameof(ExtendedRelationalOperations))
+                result = StructuralJoinOperations.ApplyQuery(method.ContainingType.Name, method.Name, ReadArguments());
             else result = StructuralJoinOperations.Apply(method.Name, ReadArguments());
             if (result is null) throw new Unproved(call, "ORMPC004", "The join requires compatible structural operands.");
             IncludesJoin = true;

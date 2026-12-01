@@ -260,6 +260,12 @@ internal static class Program
             .From(JoinOperations.LeftJoin(left, Sql.Name("join_right")).On(Sql.True())).First(session);
         if (grouped != 17 || Table.Define(Sql.Name("probe")).Id.Value != mark + 3)
             throw new Exception("The grouped join changed its row or relation-allocation order.");
+        setup.CommandText = "INSERT INTO join_left VALUES(5, 31); INSERT INTO join_right VALUES(11)";
+        setup.ExecuteNonQuery();
+        int keyed = JoinOperations.InnerJoin(Sql.Select(left.Column("value", SqlTypes.Int32)).From(left),
+            new JoinPath(right, Sql.ForeignKey(left.Column("id", SqlTypes.Int32))
+                .References(right, right.Column("id", SqlTypes.Int32)))).Single(session);
+        if (keyed != 17) throw new Exception("The declared foreign key did not isolate the matching row.");
     }
 
     private static void CheckDdl(SqliteConnection db, OrmSession session)

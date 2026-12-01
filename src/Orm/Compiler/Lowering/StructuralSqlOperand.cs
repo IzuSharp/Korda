@@ -80,6 +80,14 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             IsContractProperty(shape, "Projection") && IsContractProperty(projection, "Query") &&
             Read(shapeSource, shapeSource.Type!) is Query<object> projected)
             return projected.Projection.Shape;
+        if (input is IObjectCreationOperation { Constructor: { } constructor } path &&
+            constructor.ContainingAssembly.Name == "Korda.Orm.Language" &&
+            constructor.GetDocumentationCommentId() == "M:Korda.Orm.JoinPath.#ctor(Korda.Orm.Table,Korda.Orm.SqlConstraint[])")
+        {
+            var args = path.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => Read(a.Value, a.Parameter!.Type)).ToArray();
+            if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
+            throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
+        }
         if (TryInspect(input, out var inspected)) return inspected;
         if (input is IInvocationOperation operationCall && TryReadRelational(operationCall, out var relational))
             return relational;

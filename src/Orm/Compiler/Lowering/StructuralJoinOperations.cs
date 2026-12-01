@@ -226,13 +226,43 @@ internal static class StructuralJoinOperations
             ("UseIndexForJoin", [Table v0, string[] v1]) => JoinOperations.UseIndexForJoin(v0, v1),
             ("UseIndexForOrderBy", [Table v0, string[] v1]) => JoinOperations.UseIndexForOrderBy(v0, v1),
             ("JoinColumns", [Field<int> v0, Field<int> v1]) => Sql.JoinColumns(v0, v1),
+            ("AddJoinOnKey", [Query<object> v0, JoinPath v1, JoinKind v2, JoinHint v3]) => JoinOperations.AddJoinOnKey(v0, v1, v2, v3),
+            ("AddJoinOnKey", [Query<object> v0, JoinPath v1, JoinKind v2, null]) => JoinOperations.AddJoinOnKey(v0, v1, v2, null),
+            ("AddJoinOnKey", [Query<object> v0, Table v1, JoinKind v2, SqlConstraint v3, JoinHint v4]) => JoinOperations.AddJoinOnKey(v0, v1, v2, v3, v4),
+            ("AddJoinOnKey", [Query<object> v0, Table v1, JoinKind v2, SqlConstraint v3, null]) => JoinOperations.AddJoinOnKey(v0, v1, v2, v3, null),
+            ("AddJoinOnKeyFields", [Query<object> v0, JoinPath v1, JoinKind v2, IField[] v3]) => JoinOperations.AddJoinOnKeyFields(v0, v1, v2, v3),
+            ("AddJoinOnKeyFields", [Query<object> v0, JoinPath v1, JoinKind v2, JoinHint v3, IField[] v4]) => JoinOperations.AddJoinOnKeyFields(v0, v1, v2, v3, v4),
+            ("AddJoinOnKeyFields", [Query<object> v0, JoinPath v1, JoinKind v2, null, IField[] v4]) => JoinOperations.AddJoinOnKeyFields(v0, v1, v2, null, v4),
+            ("FullJoin", [TableLike v0, JoinPath v1]) => JoinOperations.FullJoin(v0, v1),
+            ("FullJoin", [Query<object> v0, JoinPath v1]) => JoinOperations.FullJoin(v0, v1),
+            ("FullOuterJoin", [TableLike v0, JoinPath v1]) => JoinOperations.FullOuterJoin(v0, v1),
+            ("FullOuterJoin", [Query<object> v0, JoinPath v1]) => JoinOperations.FullOuterJoin(v0, v1),
+            ("InnerJoin", [TableLike v0, JoinPath v1]) => JoinOperations.InnerJoin(v0, v1),
+            ("InnerJoin", [Query<object> v0, JoinPath v1]) => JoinOperations.InnerJoin(v0, v1),
+            ("Join", [TableLike v0, JoinPath v1]) => JoinOperations.Join(v0, v1),
+            ("Join", [TableLike v0, JoinPath v1, JoinKind v2]) => JoinOperations.Join(v0, v1, v2),
+            ("Join", [Query<object> v0, JoinPath v1]) => JoinOperations.Join(v0, v1),
+            ("Join", [Query<object> v0, JoinPath v1, JoinKind v2]) => JoinOperations.Join(v0, v1, v2),
+            ("LeftAntiJoin", [TableLike v0, JoinPath v1]) => JoinOperations.LeftAntiJoin(v0, v1),
+            ("LeftAntiJoin", [Query<object> v0, JoinPath v1]) => JoinOperations.LeftAntiJoin(v0, v1),
+            ("LeftJoin", [TableLike v0, JoinPath v1]) => JoinOperations.LeftJoin(v0, v1),
+            ("LeftJoin", [Query<object> v0, JoinPath v1]) => JoinOperations.LeftJoin(v0, v1),
+            ("LeftOuterJoin", [TableLike v0, JoinPath v1]) => JoinOperations.LeftOuterJoin(v0, v1),
+            ("LeftOuterJoin", [Query<object> v0, JoinPath v1]) => JoinOperations.LeftOuterJoin(v0, v1),
+            ("LeftSemiJoin", [TableLike v0, JoinPath v1]) => JoinOperations.LeftSemiJoin(v0, v1),
+            ("LeftSemiJoin", [Query<object> v0, JoinPath v1]) => JoinOperations.LeftSemiJoin(v0, v1),
+            ("RightJoin", [TableLike v0, JoinPath v1]) => JoinOperations.RightJoin(v0, v1),
+            ("RightJoin", [Query<object> v0, JoinPath v1]) => JoinOperations.RightJoin(v0, v1),
+            ("RightOuterJoin", [TableLike v0, JoinPath v1]) => JoinOperations.RightOuterJoin(v0, v1),
+            ("RightOuterJoin", [Query<object> v0, JoinPath v1]) => JoinOperations.RightOuterJoin(v0, v1),
+            ("StraightJoin", [TableLike v0, JoinPath v1]) => JoinOperations.StraightJoin(v0, v1),
+            ("StraightJoin", [Query<object> v0, JoinPath v1]) => JoinOperations.StraightJoin(v0, v1),
             _ => null
         };
 
     internal static T? Complete<T>(JoinOnStep<T> stage, string method, object?[] operands) where T : class =>
         (method, operands) switch
         {
-            ("Complete", []) => stage.Complete(),
             ("On", [Condition v0]) => stage.On(v0),
             ("On", [Condition[] v0]) => stage.On(v0),
             ("On", [Field<bool> v0]) => stage.On(v0),
@@ -241,6 +271,23 @@ internal static class StructuralJoinOperations
             ("On", [SqlProfile v0, string v1, SqlTemplatePart[] v2]) => stage.On(v0, v1, v2),
             ("Using", [JoinColumnPair[] v0]) => stage.Using(v0),
             ("Using", [System.Collections.ObjectModel.ReadOnlyCollection<JoinColumnPair> v0]) => stage.Using(v0),
+            ("Complete", []) => stage.Complete(),
+            ("OnKey", [SqlConstraint[] v0]) => stage.OnKey(v0),
+            ("OnKeyFields", [IField[] v0]) => stage.OnKeyFields(v0),
+            _ => null
+        };
+
+    internal static object? ApplyQuery(string owner, string method, object?[] operands) =>
+        (owner, method, operands) switch
+        {
+            (nameof(ExtendedRelationalOperations), "JoinOnKey", [Query<object> v0, Table v1, JoinKind v2, SqlConstraint[] v3]) => ExtendedRelationalOperations.JoinOnKey(v0, v1, v2, v3),
+            (nameof(ExtendedRelationalOperations), "JoinOnKey", [Query<object> v0, Table v1, SqlConstraint[] v2]) => ExtendedRelationalOperations.JoinOnKey(v0, v1, v2),
+            (nameof(ExtendedRelationalOperations), "JoinUsing", [Query<object> v0, TableLike v1, JoinKind v2, JoinColumnPair[] v3]) => ExtendedRelationalOperations.JoinUsing(v0, v1, v2, v3),
+            (nameof(ExtendedRelationalOperations), "LeftAntiJoin", [Query<object> v0, TableLike v1, Condition v2]) => ExtendedRelationalOperations.LeftAntiJoin(v0, v1, v2),
+            (nameof(ExtendedRelationalOperations), "LeftSemiJoin", [Query<object> v0, TableLike v1, Condition v2]) => ExtendedRelationalOperations.LeftSemiJoin(v0, v1, v2),
+            (nameof(ExtendedRelationalOperations), "NaturalJoin", [Query<object> v0, TableLike v1, JoinKind v2]) => ExtendedRelationalOperations.NaturalJoin(v0, v1, v2),
+            (nameof(QueryOperations), "CrossJoin", [Query<object> v0, TableLike v1]) => QueryOperations.CrossJoin(v0, v1),
+            (nameof(QueryOperations), "Join", [Query<object> v0, TableLike v1, Condition v2, JoinKind v3]) => QueryOperations.Join(v0, v1, v2, v3),
             _ => null
         };
 
