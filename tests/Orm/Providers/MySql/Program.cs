@@ -28,6 +28,7 @@ await using (var settings = db.CreateCommand())
 var services = new MySqlServices(profile,MySqlServices.DefaultCodecs(family));
 await JsonSingleTests.Run(session, family);
 if (family == DatabaseFamily.MariaDb) await JsonDecimalTests.Run(session);
+else await JsonTemporalTests.Run(session);
 await JsonIntegerTests.Run(session, family);
 var other = family == DatabaseFamily.MySql ? DatabaseFamily.MariaDb : DatabaseFamily.MySql;
 await Error("KORM-EXEC-001", async () => { await using var wrong = await MySqlSession.BorrowAsync(db,other); });

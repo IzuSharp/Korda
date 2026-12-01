@@ -4,6 +4,8 @@ namespace Korda.Orm;
 
 internal static class MySqlJsonValueWriter
 {
+    private static readonly DateTime LastLocalTimestamp = new(9999, 12, 31, 23, 59, 59, 499, 999);
+
     internal static void Write(JsonConstructionNode node, ISqlWriter writer)
     {
         if (writer.Profile.MinimumVersion < new Version(8, 4) || writer.Profile.MaximumExclusive > new Version(8, 5, 0, 0))
@@ -15,6 +17,9 @@ internal static class MySqlJsonValueWriter
         var narrow = JsonNumberTarget.NarrowInteger(type);
         string result = narrow?.Store ?? (type == SqlTypes.NullableInt64.Descriptor ? "SIGNED" :
             type == SqlTypes.NullableUInt64.Descriptor ? "UNSIGNED" :
+            type == SqlTypes.NullableDate.Descriptor ? "DATE" :
+            type == SqlTypes.NullableTime.Descriptor ? "TIME(6)" :
+            type == SqlTypes.NullableTimestamp.Descriptor ? "DATETIME(6)" :
             single || type == SqlTypes.NullableFloat64.Descriptor ? "DOUBLE" :
             type?.Facets is { Precision: >= 1 and <= 28, Scale: not null, Domain: null, Length: null, ElementType: null } facets &&
                 type == (SqlTypes.NullableDecimal.Descriptor with { Facets = facets })
@@ -22,8 +27,8 @@ internal static class MySqlJsonValueWriter
             throw (type?.Id.Value switch
             {
                 "decimal" => Unsupported("document.mysql.json-value.decimal-facets", "Native DECIMAL needs an explicit precision up to 28 and scale to retain the CLR decimal domain."),
-                "date" or "time" or "timestamp" or "timestamptz" => Unsupported("document.mysql.json-value.temporal-domain", "Native temporal results can expose zero dates, negative or multi-day times, or omit a time-zone offset."),
-                _ => Unsupported("document.mysql.json-value.returning", "JSON_VALUE requires a proven nullable native result with its exact numeric facets.")
+                "date" or "time" or "timestamp" or "timestamptz" => Unsupported("document.mysql.json-value.temporal-domain", "The temporal target requires a supported nullable type and precision with a checked provider domain."),
+                _ => Unsupported("document.mysql.json-value.returning", "JSON_VALUE requires a supported nullable result with its exact facets.")
             }));
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
             throw Unsupported("document.mysql.json-value.path", "MySQL requires a literal JSON_VALUE path during statement preparation.");
@@ -36,6 +41,7 @@ internal static class MySqlJsonValueWriter
 
         var onEmpty = Outcome(node.OnEmpty, result, type!);
         var onError = Outcome(node.OnError, result, type!);
+        bool temporal = result is "DATE" or "TIME(6)" or "DATETIME(6)";
         if (narrow is { } integer)
         {
             string failure = node.OnError.Policy switch
@@ -46,6 +52,24 @@ internal static class MySqlJsonValueWriter
             };
             writer.Write("(SELECT CAST(CASE WHEN j.v NOT BETWEEN " + integer.Minimum + " AND " + integer.Maximum +
                 " THEN " + failure + " ELSE j.v END AS " + result + ") FROM (SELECT ");
+        }
+        else if (temporal)
+        {
+            // MySQL DATE can contain zero or incomplete dates, and TIME can contain a signed duration.
+            // Inspect the native result once before exposing the provider's date and time-of-day domains.
+            string invalid = result == "TIME(6)"
+                ? "j.v<CAST('00:00:00' AS TIME(6)) OR j.v>=CAST('24:00:00' AS TIME(6))"
+                : "YEAR(j.v)<1000 OR MONTH(j.v)=0 OR DAY(j.v)=0 OR LAST_DAY(j.v) IS NULL OR DAY(j.v)>DAY(LAST_DAY(j.v))";
+            if (result == "DATETIME(6)")
+                invalid += " OR j.v>CAST('" + TimestampText(LastLocalTimestamp) + "' AS DATETIME(6))";
+            string failure = node.OnError.Policy switch
+            {
+                DocumentOnOutcome.Value when onError != "NULL" => "CAST('" + TemporalDefault(node.OnError, result) + "' AS " + result + ")",
+                DocumentOnOutcome.Error => "JSON_VALUE(JSON_ARRAY(j.v), '$' RETURNING " + result + " ERROR ON ERROR)",
+                _ => "NULL"
+            };
+            writer.Write("(SELECT CAST(CASE WHEN j.v IS NOT NULL AND (" + invalid + ") THEN " + failure +
+                " ELSE j.v END AS " + result + ") FROM (SELECT ");
         }
         else if (single)
         {
@@ -74,7 +98,7 @@ internal static class MySqlJsonValueWriter
             writer.Visit(document, 0);
             writer.Write(" AS JSON), " + clauses + ")");
         }
-        if (single || narrow.HasValue) writer.Write(" AS v LIMIT 1) AS j)");
+        if (single || narrow.HasValue || temporal) writer.Write(" AS v LIMIT 1) AS j)");
     }
 
     private static void WriteDouble(DocumentOutcome outcome, SqlNode document, string path, string clauses, ISqlWriter writer)
@@ -109,6 +133,8 @@ internal static class MySqlJsonValueWriter
         DocumentOnOutcome.Default => "",
         DocumentOnOutcome.Null => "NULL",
         DocumentOnOutcome.Error => "ERROR",
+        DocumentOnOutcome.Value when result is "DATE" or "TIME(6)" or "DATETIME(6)" && outcome.DefaultValue is LiteralNode { Value: TypedLiteral.NullValue } => "NULL",
+        DocumentOnOutcome.Value when result is "DATE" or "TIME(6)" or "DATETIME(6)" => "DEFAULT '" + TemporalDefault(outcome, result) + "'",
         DocumentOnOutcome.Value when type == SqlTypes.NullableFloat32.Descriptor =>
             "DEFAULT '" + SingleDefault(outcome) + "'",
         DocumentOnOutcome.Value when result is "SIGNED" or "UNSIGNED" => "DEFAULT '" + IntegerDefault(outcome, result) + "'",
@@ -118,6 +144,19 @@ internal static class MySqlJsonValueWriter
             "DEFAULT '" + number.Value.ToString(CultureInfo.InvariantCulture) + "'",
         _ => throw Unsupported("document.mysql.json-value.default", "MySQL requires a finite fixed literal of the declared JSON_VALUE return type.")
     };
+
+    private static string TemporalDefault(DocumentOutcome outcome, string store) => (store, outcome.DefaultValue) switch
+    {
+        ("DATE", LiteralNode { Value: TypedLiteral.DateValue date }) when date.Value.Year >= 1000 =>
+            date.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+        ("TIME(6)", LiteralNode { Value: TypedLiteral.TimeValue time }) when time.Value.Ticks % 10 == 0 =>
+            time.Value.ToString("HH:mm:ss.ffffff", CultureInfo.InvariantCulture),
+        ("DATETIME(6)", LiteralNode { Value: TypedLiteral.TimestampValue stamp }) when stamp.Value.Kind == DateTimeKind.Unspecified &&
+            stamp.Value.Year >= 1000 && stamp.Value <= LastLocalTimestamp && stamp.Value.Ticks % 10 == 0 => TimestampText(stamp.Value),
+        _ => throw Unsupported("document.mysql.json-value.default", "The temporal outcome requires a fixed literal in the declared provider domain.")
+    };
+
+    private static string TimestampText(DateTime stamp) => stamp.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture);
 
     private static string SingleDefault(DocumentOutcome outcome) =>
         outcome.DefaultValue is LiteralNode { Value: TypedLiteral.FloatValue number } && float.IsFinite(number.Value)

@@ -30,6 +30,37 @@ def verify(client, directory, env=None):
         ("error-on-empty", {}, "3966 (22035)"),
         ("error-on-error", {"n": "invalid"}, "1690 (22003)"),
     ]
+    cases.extend([
+        ("date", {"n": "1000-01-01"}, "1000-01-01"), ("date", {"n": "2024-02-29"}, "2024-02-29"),
+        ("date-null", {"n": "9999-12-31"}, "9999-12-31"), ("date", {}, "1000-01-01"),
+        ("date", {"n": "0000-00-00"}, "9999-12-31"), ("date", {"n": "0000-02-02"}, "9999-12-31"),
+        ("date-null", {"n": "0999-12-31"}, "NULL"), ("date-null", {"n": "2024-00-02"}, "NULL"),
+        ("date-null", {"n": "2024-12-00"}, "NULL"), ("date", {"n": "2023-02-29"}, "9999-12-31"),
+        ("date-null", {"n": "2024-04-31"}, "NULL"), ("date", {"n": "2024-05-01abc"}, "9999-12-31"),
+        ("date", {"n": []}, "9999-12-31"), ("date", {"n": None}, "NULL"), ("date", None, "NULL"),
+        ("date-default-null", {}, "NULL"), ("date-default-null", {"n": "0000-00-00"}, "NULL"),
+        ("date-error", {"n": "0000-00-00"}, "1690 (22003)"), ("date-error", {}, "3966 (22035)"),
+    ])
+    cases.extend([
+        ("time", {"n": "00:00:00"}, "00:00:00.000000"), ("time", {}, "00:00:00.000001"),
+        ("time", {"n": "12:34:56.123456"}, "12:34:56.123456"),
+        ("time-null", {"n": "23:59:59.999999"}, "23:59:59.999999"),
+        ("time", {"n": "-00:00:00.000001"}, "23:59:59.999999"),
+        ("time-null", {"n": "-02:00:00"}, "NULL"), ("time-null", {"n": "24:00:00"}, "NULL"),
+        ("time", {"n": "36:10:00"}, "23:59:59.999999"), ("time", {"n": "bad"}, "23:59:59.999999"),
+        ("time", None, "NULL"), ("time", {"n": None}, "NULL"),
+        ("time-default-null", {}, "NULL"), ("time-default-null", {"n": "24:00:00"}, "NULL"),
+        ("time-error", {"n": "-00:00:00.000001"}, "1690 (22003)"), ("time-error", {}, "3966 (22035)"),
+    ])
+    cases.extend([
+        ("stamp", {}, "1000-01-01 00:00:00.000000"), ("stamp-null", {"n": "2024-02-29 12:34:56.123456"}, "2024-02-29 12:34:56.123456"),
+        ("stamp-null", {"n": "9999-12-31 23:59:59.499999"}, "9999-12-31 23:59:59.499999"),
+        ("stamp-null", {"n": "9999-12-31 23:59:59.500000"}, "NULL"), ("stamp-null", {"n": "0999-12-31 23:59:59"}, "NULL"),
+        ("stamp", {"n": "0000-00-00 12:34:56"}, "9999-12-31 23:59:59.499999"),
+        ("stamp", {"n": "2023-02-29 01:00:00"}, "9999-12-31 23:59:59.499999"),
+        ("stamp-default-null", {"n": "not a timestamp"}, "NULL"), ("stamp", {"n": None}, "NULL"), ("stamp", None, "NULL"),
+        ("stamp-error", {}, "3966 (22035)"), ("stamp-error", {"n": "9999-12-31 23:59:59.500000"}, "1690 (22003)"),
+    ])
     upper = (2**54 - 1) * 2**970
     cases.extend([
         ("double", {"n": str(upper - 1)}, "1.7976931348623157e308"),
@@ -74,7 +105,7 @@ def verify(client, directory, env=None):
             assert result.returncode and expected in result.stderr, (label, result.stderr)
         else:
             assert result.returncode == 0 and result.stdout.strip() == expected, (label, result.stdout, result.stderr)
-    wire_types = [("ordinary", "bigint"), ("single", "double"), ("double", "double")]
+    wire_types = [("ordinary", "bigint"), ("single", "double"), ("double", "double"), ("date", "date"), ("time", "time(6)"), ("stamp", "datetime(6)")]
     wire_types += [("defaults-" + target, "bigint unsigned" if target.startswith("u") else "bigint")
                    for target in ("int8", "uint8", "int16", "uint16", "int32", "uint32")]
     for label, sql_type in wire_types:
@@ -103,7 +134,20 @@ def verify(client, directory, env=None):
         parent = f"SELECT (" + wide.replace("CAST(? AS JSON)", f"CAST(`{alias}`.`{column}` AS JSON)", 1) + f") FROM (SELECT CAST(? AS JSON) AS `{column}`) AS `{alias}`"
         value = prepared(parent, {"n": str(upper)})
         assert value == "-7.25", (alias, column, value)
+    # ALLOW_INVALID_DATES is compatible with the pinned profile. A literal calendar error
+    # must still select ON ERROR when the server accepts the invalid DATE value internally.
+    date_sql = (directory / "mysql-json-value-date.sql").read_text()
+    for token in ("2023-02-29", "2024-04-31"):
+        mode_sql = "SET SESSION sql_mode=CONCAT_WS(',',@@sql_mode,'ALLOW_INVALID_DATES'); "
+        script = mode_sql + date_sql.replace("?", "JSON_OBJECT('n','" + token + "')") + ";"
+        result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], text=True, input=script,
+                                capture_output=True, env=env, check=True)
+        assert result.stdout.strip() == "9999-12-31", (token, result.stdout)
+    for label, token, expected in (("date", "0000-00-00", "9999-12-31"), ("time", "-00:00:00.000001", "23:59:59.999999")):
+        temporal_sql = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
+        correlated = "SELECT (" + temporal_sql.replace("CAST(? AS JSON)", "CAST(j.v AS JSON)", 1) + ") FROM (SELECT CAST(? AS JSON) AS v) AS j"
+        assert prepared(correlated, {"n": token}) == expected
     # MySQL's native FLOAT conversion silently substitutes zero at this boundary.
     native = "SELECT JSON_VALUE(CAST(? AS JSON), '$.n' RETURNING FLOAT DEFAULT '7.25' ON ERROR)"
     assert prepared(native, {"n": 1e39}) == "0"
-    print(f"MySQL 8.4 returned or rejected {len(cases)} prepared integer and floating-point JSON_VALUE cases.")
+    print(f"MySQL 8.4 returned or rejected {len(cases)} prepared numeric and temporal JSON_VALUE cases.")

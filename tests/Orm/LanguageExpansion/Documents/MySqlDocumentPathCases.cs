@@ -206,7 +206,7 @@ internal static class MySqlDocumentPathCases
             if (family == DatabaseFamily.MySql)
             {
                 Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDecimal), "document.mysql.json-value.decimal-facets");
-                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableTime), "document.mysql.json-value.temporal-domain");
+                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableTimestampTz), "document.mysql.json-value.temporal-domain");
                 var amount = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 28, Scale: 4) });
                 var numeric = Sql.JsonValue(input, path).Returning(amount);
                 Emit("decimal", numeric.DefaultOnEmpty(Sql.Literal((decimal?)1.1250m, amount)).NullOnError());
