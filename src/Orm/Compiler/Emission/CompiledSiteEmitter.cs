@@ -20,6 +20,12 @@ internal static class CompiledSiteEmitter
     internal static bool TryEmit(CSharpCompilation compilation, CompiledSitePlan plan,
         [NotNullWhen(true)] out SiteReplacement? output, [NotNullWhen(false)] out string? missReason)
     {
+        if (plan.ExplicitScalar is { } explicitBinding)
+        {
+            output = ExplicitScalarEmitter.Write(compilation, plan, explicitBinding);
+            missReason = null;
+            return true;
+        }
         output = null;
         missReason = "The emitter has no verified rewrite for this evaluation or replay recipe.";
         if (plan.Site.Root is not IInvocationOperation call || call.Syntax is not InvocationExpressionSyntax original ||

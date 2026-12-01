@@ -38,6 +38,8 @@ def verify():
         (pkg / "Inputs").mkdir()
         shutil.copy(ORM / "Precompile.Build/Inputs/Korda.Orm.Request.targets", pkg / "Inputs")
         run("python3", ROOT / "eng/orm/catalog/verify.py", "--package-output", host / "catalog")
+        from physical_mappings import verify as verify_physical_mappings
+        verify_physical_mappings(root, ORM, ROOT / "tests/Orm/Schema/Archive.korda-schema.json", run)
         app = root / "app"
         app.mkdir()
         schema = app / "Archive.korda-schema.json"

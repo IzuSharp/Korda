@@ -1,0 +1,104 @@
+using System.Text;
+using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Rewrite;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
+
+namespace Korda.Orm.Compiler.Emission;
+
+internal static class ExplicitScalarEmitter
+{
+    private const string Orm = "global::Korda.Orm.";
+    private const string Exec = Orm + "Execution.";
+
+    internal static SiteReplacement Write(CSharpCompilation compilation, CompiledSitePlan plan, ExplicitScalarBinding binding)
+    {
+        if (plan.Site.Root.Syntax is not InvocationExpressionSyntax original || !compilation.ContainsSyntaxTree(original.SyntaxTree) ||
+            original.ContainsDirectives || plan.Site.Policy == SqlPrecompilePolicy.Off ||
+            plan.Site.SiteId.Length != 64 || plan.Site.SiteId.Any(c => !char.IsAsciiHexDigitLower(c)) ||
+            plan.Site.SourceSpan != original.Span || plan.ExplicitInputs is not [{ SourceKind: ExplicitInputKind.Scalar, InputId: 0 }] ||
+            plan.BindingBoundaries is not [{ Kind: BindingBoundaryKind.ExplicitBind, OwnershipProof: OwnershipProof.SingleUseRegion } boundary] ||
+            boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != 0 ||
+            plan.CaptureReplayPlan?.MethodIdentity != plan.Site.TerminalSymbolId || plan.ProfileCandidates.IsEmpty ||
+            !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal))
+            throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");
+
+        string name = "Site_" + plan.Site.SiteId;
+        string owner = Orm + "Generated." + name;
+        var render = (InvocationExpressionSyntax)binding.Render.Syntax;
+        var query = (InvocationExpressionSyntax)binding.Query.Syntax;
+        var originalText = SourceText.From(original.ToString());
+        TextChange Edit(TextSpan span, string value)
+        {
+            var local = new TextSpan(span.Start - original.SpanStart, span.Length);
+            var lines = originalText.Lines.GetLinePositionSpan(local);
+            return new(local, value + new string('\n', lines.End.Line - lines.Start.Line));
+        }
+        // Only immutable local handle reads appear in this proved projection. Keep every
+        // read in source order. The profile, values and session remain the caller's C#.
+        string handles = string.Join(", ", binding.Handles.Select(h => h.Syntax.ToString()));
+        var changes = new[] { Edit(render.Expression.Span, owner + ".Render"), Edit(query.Span, owner + ".Handles(" + handles + ")") };
+        var replacement = (InvocationExpressionSyntax)SyntaxFactory.ParseExpression(originalText.WithChanges(changes).ToString(),
+            options: (CSharpParseOptions)original.SyntaxTree.Options);
+        var fields = new StringBuilder();
+        var profiles = new StringBuilder();
+        var bind = new StringBuilder();
+        int i = 0;
+        foreach (var profile in plan.ProfileCandidates.OrderBy(p => p.Name, StringComparer.Ordinal))
+        {
+            if (!variant.Templates.TryGetValue(profile.Name, out var template) ||
+                !boundary.Layouts.TryGetValue(new(0, profile.Name), out var layout) ||
+                profile.Profile != template.Profile || template.ListParameters.Length != 0 || template.Parameters.IsEmpty)
+                throw RewriteVerifier.Invalid("Invalid explicit scalar profile or layout.");
+            fields.AppendLine($"    private static readonly {Orm}SqlProfile Profile{i} = {StaticTemplateEmitter.Profile(template.Profile, providerOwned: false)};");
+            fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<int> Template{i} = {StaticTemplateEmitter.Scalar(template, "Profile" + i, "int")};");
+            fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,int> Plan{i} = new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
+            fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, [], plan.ExplicitInputs));
+            profiles.AppendLine($"        if (profile == Profile{i}) return new(query, {i}, null);");
+            bind.AppendLine($"            case {i}: Validate{i}(in args); return new(Plan{i}, args, null);");
+            i++;
+        }
+        string replay = binding.Handles.Length == 2 ? $"{Orm}Sql.BitXor({Orm}Sql.Value(query), {Orm}Sql.Value(query))" : $"{Orm}Sql.Value(query)";
+        string extra = binding.Handles.Length == 2 ? $", {Orm}Param<int> second" : "";
+        string generated = $$"""
+            #nullable enable
+            namespace Korda.Orm.Generated;
+            internal static class {{name}}
+            {
+            {{fields}}
+                internal readonly struct Args({{Orm}}CapturedParameter<int> token)
+                {
+                    internal readonly {{Orm}}CapturedParameter<int> C0 = token;
+                }
+                internal static {{Orm}}Param<int> Handles({{Orm}}Param<int> first{{extra}}) => first;
+                internal static Rendered Render({{Orm}}Param<int> query, {{Orm}}SqlProfile profile)
+                {
+            {{profiles}}
+                    return new(query, -1, {{Orm}}SqlRenderer.Render({{Orm}}Sql.Select({{replay}}), profile));
+                }
+                internal readonly struct Rendered({{Orm}}Param<int> handle, int profile, {{Orm}}RenderedTemplate<int>? fallback)
+                {
+                    internal Invocation Bind({{Orm}}ParameterValues values)
+                    {
+                        if (fallback != null) return new(null, default, {{Orm}}TemplateBindingExtensions.Bind(fallback, values));
+                        global::System.ArgumentNullException.ThrowIfNull(values);
+                        var args = new Args(values.GetCaptured(handle));
+                        switch (profile)
+                        {
+            {{bind}}
+                            default: throw new global::System.InvalidOperationException();
+                        }
+                    }
+                }
+                internal readonly struct Invocation({{Exec}}CompiledQuery<Args,int>? plan, Args args, {{Orm}}BoundCommand<int>? fallback)
+                {
+                    internal int First({{Exec}}OrmSession session) => plan != null ? plan.First(session, args) :
+                        {{Exec}}QueryExecutionExtensions.First(fallback!, session);
+                }
+            }
+            """;
+        return new(original, replacement.WithTriviaFrom(original), name + ".g.cs", generated);
+    }
+}
