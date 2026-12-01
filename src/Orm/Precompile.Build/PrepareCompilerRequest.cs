@@ -63,6 +63,10 @@ public sealed class PrepareCompilerRequest : Microsoft.Build.Utilities.Task
         string Get(string key) => Project.GetMetadata(key);
         bool Flag(string key) => Get(key).Equals("true", StringComparison.OrdinalIgnoreCase);
         string? Optional(string key) => Get(key) is { Length: > 0 } value ? value : null;
+        int Budget(string property) => int.TryParse(Get(property), NumberStyles.Integer, CultureInfo.InvariantCulture, out int value)
+            ? value : throw new ProtocolException("ORMPC006", $"Invalid compiler budget {property}.");
+        int maxVariants = Budget("MaxVariants"), maxSqlBytes = Budget("MaxSqlBytes");
+        CompilerProtocol.ValidatePolicy(Get("Mode"), maxVariants, maxSqlBytes);
         var projectFile = Project.GetMetadata("FullPath");
         var directory = Path.GetDirectoryName(projectFile)!;
         var mapping = RequestFiles.ParseMap(Get("PathMap"));
@@ -124,13 +128,13 @@ public sealed class PrepareCompilerRequest : Microsoft.Build.Utilities.Task
         var request = new CompilerRequest(1, "0.4.0", "0.3.0", sourceHash,
             new(files.LogicalPath(projectFile), directory, Get("Configuration"), Get("TargetFramework"), Optional("RuntimeIdentifier"),
                 Get("OutputType"), Get("AssemblyName"), Flag("DesignTimeBuild")), tool, Get("Mode"),
-            int.Parse(Get("MaxVariants"), System.Globalization.CultureInfo.InvariantCulture),
-            int.Parse(Get("MaxSqlBytes"), System.Globalization.CultureInfo.InvariantCulture),
+            maxVariants, maxSqlBytes,
             new(Get("LangVersion"), Split(Get("DefineConstants")), Optional("Nullable") ?? "Disable",
                 Flag("AllowUnsafeBlocks"), Flag("CheckForOverflowUnderflow"), Flag("Optimize") ? "Release" : "Debug",
                 Optional("RootNamespace"), [], mapping, Optional("SourceLink") is { } link ? files.File(link) : null,
                 [.. SourceRoots.Where(i => i.GetMetadata("MappedPath").Length > 0)
-                    .Select(i => new PathMapping(i.GetMetadata("FullPath"), i.GetMetadata("MappedPath")))], diagnostics.ToImmutable()),
+                    .Select(i => new PathMapping(i.GetMetadata("FullPath"), i.GetMetadata("MappedPath")))], diagnostics.ToImmutable())
+                { DebugChecksumAlgorithm = Optional("ChecksumAlgorithm")?.ToLowerInvariant() },
             sourceInputs, references, implementations, new([.. AnalyzerConfigs.Select(files.Item)], additional, schemas),
             [], new(profilePath, files.LogicalPath(profilePath), Optional("ProfilesFile") is not null, exists,
                 exists ? files.File(profilePath).Sha256 : null),

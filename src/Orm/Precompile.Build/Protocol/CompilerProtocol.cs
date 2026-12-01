@@ -28,12 +28,17 @@ internal static class CompilerProtocol
         var request = Read<CompilerRequest>(path);
         if (request.SchemaVersion != 1 || request.ContractVersion != "0.4.0" || request.RulesVersion != "0.3.0")
             throw new ProtocolException("ORMPC001", "Unsupported compiler request contract.");
-        if (request.Mode is not ("Auto" or "Require") || request.MaxVariants is < 1 or > 1024 ||
-            request.MaxSqlBytes is < 1 or > 67_108_864)
-            throw new ProtocolException("ORMPC006", "Invalid enabled mode or compiler budget.");
+        ValidatePolicy(request.Mode, request.MaxVariants, request.MaxSqlBytes);
         if (!IsDigest(request.CatalogHash) || request.Output.InputHash != Fingerprint(request))
             throw new ProtocolException("ORMPC018", "The request content or catalogue hash is invalid.");
         return request;
+    }
+
+    internal static void ValidatePolicy(string mode, int maxVariants, int maxSqlBytes)
+    {
+        if (mode is not ("Auto" or "Require") || maxVariants is < 1 or > 1024 ||
+            maxSqlBytes is < 1 or > 67_108_864)
+            throw new ProtocolException("ORMPC006", "Invalid enabled mode or compiler budget.");
     }
 
     internal static CompilerResult ReadResult(string path) => Read<CompilerResult>(path);
