@@ -14,6 +14,20 @@ internal static class JsonSingleTests
         var table = cte.As("j");
         if (await Sql.Select(table.Column("n", SqlTypes.NullableFloat32)).From(table).With(cte).SingleAsync(session) != float.BitIncrement(1f))
             throw new Exception("The forwarded JSON_VALUE Single lost its exact physical reader.");
+        var midpoint = (((System.Numerics.BigInteger.One << 54) - 1) << 970).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        var nearOverflow = Sql.Value(JsonText.Parse("{\"n\":\"" + midpoint + "\"}"));
+        var wideBoundary = Sql.JsonValue(nearOverflow, path).Returning(SqlTypes.NullableFloat64);
+        var narrowBoundary = Sql.JsonValue(nearOverflow, path).Returning(SqlTypes.NullableFloat32);
+        if (await Sql.Select(wideBoundary.DefaultOnError(Sql.Literal((double?)-7.25, SqlTypes.NullableFloat64))).SingleAsync(session) != -7.25 ||
+            await Sql.Select(narrowBoundary.DefaultOnError(Sql.Literal((float?)-7.25f, SqlTypes.NullableFloat32))).SingleAsync(session) != -7.25f)
+            throw new Exception("The binary64 overflow midpoint bypassed the floating-point JSON default on " + family);
+        if (family == DatabaseFamily.MySql)
+        {
+            var tiny = Sql.JsonValue(Sql.Value(JsonText.Parse("{\"n\":\"-1e-99999999999999\"}")), path).Returning(SqlTypes.NullableFloat64);
+            var zero = await Sql.Select(tiny).SingleAsync(session);
+            if (zero is not double value || BitConverter.DoubleToInt64Bits(value) != long.MinValue)
+                throw new Exception("MySQL changed the sign of an underflowed binary64 result.");
+        }
         if (family == DatabaseFamily.MariaDb)
         {
             var doubleType = SqlTypes.NullableFloat64;

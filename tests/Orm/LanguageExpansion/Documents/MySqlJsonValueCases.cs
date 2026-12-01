@@ -49,6 +49,19 @@ internal static class MySqlJsonValueCases
             File.WriteAllText(Path.Combine(directory, "mysql-json-value-" + name + ".sql"), "SELECT " + sql);
         }
 
+        var wide = Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64);
+        var multiple = Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableFloat64);
+        foreach (var (name, field) in new[] {
+            ("double", wide.DefaultOnEmpty(Sql.Literal((double?)-1.5, SqlTypes.NullableFloat64)).DefaultOnError(Sql.Literal((double?)-7.25, SqlTypes.NullableFloat64))),
+            ("double-null", wide), ("double-error", wide.ErrorOnEmpty().ErrorOnError()),
+            ("double-multiple", multiple.ErrorOnEmpty().ErrorOnError()) })
+        {
+            int count = 0;
+            var writer = new TestWriter(profile, p => { if (p.Slot != document.Id) throw new Exception("Wrong DOUBLE document slot."); count++; });
+            var sql = writer.Render(field.Node);
+            if (count != 1) throw new Exception("The DOUBLE correction evaluated its document more than once.");
+            File.WriteAllText(Path.Combine(directory, "mysql-json-value-" + name + ".sql"), "SELECT " + sql);
+        }
         Narrow(SqlTypes.NullableInt8, (sbyte)7, (sbyte)11);
         Narrow(SqlTypes.NullableUInt8, (byte)7, (byte)11);
         Narrow(SqlTypes.NullableInt16, (short)7, (short)11);
@@ -66,6 +79,9 @@ internal static class MySqlJsonValueCases
                 if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.SequenceEqual(codecs))
                     throw new Exception("Missing JSON_VALUE integer width or checked reader " + target);
             }
+            var doubleRow = caps.Require(id, "mysql.json-value.fixed-path.double");
+            if (doubleRow.State != SqlCapabilityState.Emulated || doubleRow.LoweringRuleId != "mysql.json-value.checked-double")
+                throw new Exception("Missing checked DOUBLE outcome " + id);
             var singleRow = caps.Require(id, "mysql.json-value.fixed-path.float");
             if (singleRow.State != SqlCapabilityState.Emulated || !singleRow.RequiredCodecIds.Contains("values.float32.exact"))
                 throw new Exception("Missing checked FLOAT wire capability " + id);
