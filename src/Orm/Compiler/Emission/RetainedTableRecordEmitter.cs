@@ -14,7 +14,7 @@ internal sealed partial class ScalarExpressionEmitter
     {
         if (node.Invocation.Parent is not IPropertyReferenceOperation { Property.GetMethod: { } rowGetter, Parent: IPropertyReferenceOperation
                 { Property.GetMethod: { } valuesGetter, Syntax: MemberAccessExpressionSyntax values } } ||
-            node.TableRecordRow?.DocumentationId != rowGetter.OriginalDefinition.GetDocumentationCommentId() ||
+            node.TableRecordRow is not { } tableRow || tableRow.DocumentationId != rowGetter.OriginalDefinition.GetDocumentationCommentId() ||
             node.RecordRowProperty is not { OperationId: "model.n01.record.read-valuesrow" } selected ||
             selected.DocumentationId != valuesGetter.OriginalDefinition.GetDocumentationCommentId() ||
             node.Invocation.Arguments is not [var raw] || syntax.Expression is not MemberAccessExpressionSyntax access ||
@@ -32,7 +32,7 @@ internal sealed partial class ScalarExpressionEmitter
             [source.Handle.Type!.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " tableRow", Orm + "DynamicRecord " + name],
             captured.Values);
         recipes.Add(node.Binding.ReplayRecipeId!);
-        recipes.Add(node.TableRecordRow.ReplayRecipeId!);
+        recipes.Add(tableRow.ReplayRecipeId!);
         recipes.Add(selected.ReplayRecipeId!);
         return new(type, ordinals, replay);
     }
