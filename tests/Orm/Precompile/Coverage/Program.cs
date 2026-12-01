@@ -144,6 +144,14 @@ var controlNames = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new Js
 getControlName["ReceiverOperations"]![0]!["OperationId"] = "r02.model.savepoint.name";
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(controlNames.ToJsonString())), "release and savepoint control receiver mix-up");
 
+var ddlFlag = rows.Single(row => (string?)row!["DocumentationId"] ==
+    "M:Korda.Orm.DdlModel.WithIfExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Drop,``0},System.Boolean)")!.DeepClone();
+var ddlFlagRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(ddlFlag) };
+ddlFlag["ReceiverOperations"]![0]!["OperationId"] = ddlFlag["ReceiverOperations"]![1]!["OperationId"]!.DeepClone();
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(ddlFlagRows.ToJsonString())), "a DROP model cannot claim another DDL object's operation");
+ddlFlag.AsObject().Remove("ReceiverOperations");
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(ddlFlagRows.ToJsonString())), "a generic DDL model requires all reviewed receivers");
+
 var aggregateOrder = rows.First(row => (string?)row!["DeclaringType"] == "Korda.Orm.AggregateModifierOperations" &&
     (string?)row["MethodName"] == "OrderBy")!.DeepClone();
 var orderRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(aggregateOrder) };

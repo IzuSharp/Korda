@@ -526247,6 +526247,1279 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.CountLargeDistinct",
       "AvailabilityId": "aggregate.countLargeDistinct.table"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetDatabase``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.Database})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetDatabase",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Database>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlName",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetDatabase",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetDatabase",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterdatabase",
+          "OperationId": "model.d02.alterdatabase.GetDatabase",
+          "AvailabilityId": "model.d02.alterdatabase.GetDatabase"
+        },
+        {
+          "ReceiverKind": "createdatabase",
+          "OperationId": "model.d02.createdatabase.GetDatabase",
+          "AvailabilityId": "model.d02.createdatabase.GetDatabase"
+        },
+        {
+          "ReceiverKind": "dropdatabase",
+          "OperationId": "model.d02.dropdatabase.GetDatabase",
+          "AvailabilityId": "model.d02.dropdatabase.GetDatabase"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetDomain``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.Domain})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetDomain",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Domain>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDomainDeclaration",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetDomain",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetDomain",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterdomain",
+          "OperationId": "model.d03.alterdomain.GetDomain",
+          "AvailabilityId": "model.d03.alterdomain.GetDomain"
+        },
+        {
+          "ReceiverKind": "createdomain",
+          "OperationId": "model.d03.createdomain.GetDomain",
+          "AvailabilityId": "model.d03.createdomain.GetDomain"
+        },
+        {
+          "ReceiverKind": "dropdomain",
+          "OperationId": "model.d03.dropdomain.GetDomain",
+          "AvailabilityId": "model.d03.dropdomain.GetDomain"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetIfExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,``0})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetIfExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Boolean",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetIfExists",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetIfExists",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterdatabase",
+          "OperationId": "model.d02.alterdatabase.GetIfExists",
+          "AvailabilityId": "model.d02.alterdatabase.GetIfExists"
+        },
+        {
+          "ReceiverKind": "alterschema",
+          "OperationId": "model.d02.alterschema.GetIfExists",
+          "AvailabilityId": "model.d02.alterschema.GetIfExists"
+        },
+        {
+          "ReceiverKind": "alterdomain",
+          "OperationId": "model.d03.alterdomain.GetIfExists",
+          "AvailabilityId": "model.d03.alterdomain.GetIfExists"
+        },
+        {
+          "ReceiverKind": "altertype",
+          "OperationId": "model.d03.altertype.GetIfExists",
+          "AvailabilityId": "model.d03.altertype.GetIfExists"
+        },
+        {
+          "ReceiverKind": "alterindex",
+          "OperationId": "model.d04.alterindex.GetIfExists",
+          "AvailabilityId": "model.d04.alterindex.GetIfExists"
+        },
+        {
+          "ReceiverKind": "alterview",
+          "OperationId": "model.d05.alterview.GetIfExists",
+          "AvailabilityId": "model.d05.alterview.GetIfExists"
+        },
+        {
+          "ReceiverKind": "altersequence",
+          "OperationId": "model.d06.altersequence.GetIfExists",
+          "AvailabilityId": "model.d06.altersequence.GetIfExists"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetIfExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Drop,``0})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetIfExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Boolean",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetIfExists",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetIfExists",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "droptable",
+          "OperationId": "model.d01.droptable.GetIfExists",
+          "AvailabilityId": "model.d01.droptable.GetIfExists"
+        },
+        {
+          "ReceiverKind": "dropdatabase",
+          "OperationId": "model.d02.dropdatabase.GetIfExists",
+          "AvailabilityId": "model.d02.dropdatabase.GetIfExists"
+        },
+        {
+          "ReceiverKind": "dropschema",
+          "OperationId": "model.d02.dropschema.GetIfExists",
+          "AvailabilityId": "model.d02.dropschema.GetIfExists"
+        },
+        {
+          "ReceiverKind": "dropdomain",
+          "OperationId": "model.d03.dropdomain.GetIfExists",
+          "AvailabilityId": "model.d03.dropdomain.GetIfExists"
+        },
+        {
+          "ReceiverKind": "droptype",
+          "OperationId": "model.d03.droptype.GetIfExists",
+          "AvailabilityId": "model.d03.droptype.GetIfExists"
+        },
+        {
+          "ReceiverKind": "dropindex",
+          "OperationId": "model.d04.dropindex.GetIfExists",
+          "AvailabilityId": "model.d04.dropindex.GetIfExists"
+        },
+        {
+          "ReceiverKind": "dropview",
+          "OperationId": "model.d05.dropview.GetIfExists",
+          "AvailabilityId": "model.d05.dropview.GetIfExists"
+        },
+        {
+          "ReceiverKind": "dropsequence",
+          "OperationId": "model.d06.dropsequence.GetIfExists",
+          "AvailabilityId": "model.d06.dropsequence.GetIfExists"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetIfNotExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,``0})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetIfNotExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Boolean",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetIfNotExists",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetIfNotExists",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "createtable",
+          "OperationId": "model.d01.createtable.GetIfNotExists",
+          "AvailabilityId": "model.d01.createtable.GetIfNotExists"
+        },
+        {
+          "ReceiverKind": "createdatabase",
+          "OperationId": "model.d02.createdatabase.GetIfNotExists",
+          "AvailabilityId": "model.d02.createdatabase.GetIfNotExists"
+        },
+        {
+          "ReceiverKind": "createschema",
+          "OperationId": "model.d02.createschema.GetIfNotExists",
+          "AvailabilityId": "model.d02.createschema.GetIfNotExists"
+        },
+        {
+          "ReceiverKind": "createdomain",
+          "OperationId": "model.d03.createdomain.GetIfNotExists",
+          "AvailabilityId": "model.d03.createdomain.GetIfNotExists"
+        },
+        {
+          "ReceiverKind": "createtype",
+          "OperationId": "model.d03.createtype.GetIfNotExists",
+          "AvailabilityId": "model.d03.createtype.GetIfNotExists"
+        },
+        {
+          "ReceiverKind": "createindex",
+          "OperationId": "model.d04.createindex.GetIfNotExists",
+          "AvailabilityId": "model.d04.createindex.GetIfNotExists"
+        },
+        {
+          "ReceiverKind": "createview",
+          "OperationId": "model.d05.createview.GetIfNotExists",
+          "AvailabilityId": "model.d05.createview.GetIfNotExists"
+        },
+        {
+          "ReceiverKind": "createsequence",
+          "OperationId": "model.d06.createsequence.GetIfNotExists",
+          "AvailabilityId": "model.d06.createsequence.GetIfNotExists"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetIndex``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.Index})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetIndex",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Index>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlIndex",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetIndex",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetIndex",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterindex",
+          "OperationId": "model.d04.alterindex.GetIndex",
+          "AvailabilityId": "model.d04.alterindex.GetIndex"
+        },
+        {
+          "ReceiverKind": "createindex",
+          "OperationId": "model.d04.createindex.GetIndex",
+          "AvailabilityId": "model.d04.createindex.GetIndex"
+        },
+        {
+          "ReceiverKind": "dropindex",
+          "OperationId": "model.d04.dropindex.GetIndex",
+          "AvailabilityId": "model.d04.dropindex.GetIndex"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetMaterialized``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.MaterializedView})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetMaterialized",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.MaterializedView>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Boolean",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetMaterialized",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetMaterialized",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterview",
+          "OperationId": "model.d05.alterview.GetMaterialized",
+          "AvailabilityId": "model.d05.alterview.GetMaterialized"
+        },
+        {
+          "ReceiverKind": "createview",
+          "OperationId": "model.d05.createview.GetMaterialized",
+          "AvailabilityId": "model.d05.createview.GetMaterialized"
+        },
+        {
+          "ReceiverKind": "dropview",
+          "OperationId": "model.d05.dropview.GetMaterialized",
+          "AvailabilityId": "model.d05.dropview.GetMaterialized"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetMaterialized``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.View})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetMaterialized",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.View>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Boolean",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetMaterialized",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetMaterialized",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterview",
+          "OperationId": "model.d05.alterview.GetMaterialized",
+          "AvailabilityId": "model.d05.alterview.GetMaterialized"
+        },
+        {
+          "ReceiverKind": "createview",
+          "OperationId": "model.d05.createview.GetMaterialized",
+          "AvailabilityId": "model.d05.createview.GetMaterialized"
+        },
+        {
+          "ReceiverKind": "dropview",
+          "OperationId": "model.d05.dropview.GetMaterialized",
+          "AvailabilityId": "model.d05.dropview.GetMaterialized"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetSchema``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.Schema})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetSchema",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Schema>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlName",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetSchema",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetSchema",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterschema",
+          "OperationId": "model.d02.alterschema.GetSchema",
+          "AvailabilityId": "model.d02.alterschema.GetSchema"
+        },
+        {
+          "ReceiverKind": "createschema",
+          "OperationId": "model.d02.createschema.GetSchema",
+          "AvailabilityId": "model.d02.createschema.GetSchema"
+        },
+        {
+          "ReceiverKind": "dropschema",
+          "OperationId": "model.d02.dropschema.GetSchema",
+          "AvailabilityId": "model.d02.dropschema.GetSchema"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetView``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.MaterializedView})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetView",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.MaterializedView>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Table",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetView",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetView",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterview",
+          "OperationId": "model.d05.alterview.GetView",
+          "AvailabilityId": "model.d05.alterview.GetView"
+        },
+        {
+          "ReceiverKind": "createview",
+          "OperationId": "model.d05.createview.GetView",
+          "AvailabilityId": "model.d05.createview.GetView"
+        },
+        {
+          "ReceiverKind": "dropview",
+          "OperationId": "model.d05.dropview.GetView",
+          "AvailabilityId": "model.d05.dropview.GetView"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetView``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.View})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetView",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.View>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Table",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetView",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetView",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterview",
+          "OperationId": "model.d05.alterview.GetView",
+          "AvailabilityId": "model.d05.alterview.GetView"
+        },
+        {
+          "ReceiverKind": "createview",
+          "OperationId": "model.d05.createview.GetView",
+          "AvailabilityId": "model.d05.createview.GetView"
+        },
+        {
+          "ReceiverKind": "dropview",
+          "OperationId": "model.d05.dropview.GetView",
+          "AvailabilityId": "model.d05.dropview.GetView"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithDatabase``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.Database},Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithDatabase",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Database>",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Database>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithDatabase",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithDatabase",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterdatabase",
+          "OperationId": "model.d02.alterdatabase.WithDatabase",
+          "AvailabilityId": "model.d02.alterdatabase.WithDatabase"
+        },
+        {
+          "ReceiverKind": "createdatabase",
+          "OperationId": "model.d02.createdatabase.WithDatabase",
+          "AvailabilityId": "model.d02.createdatabase.WithDatabase"
+        },
+        {
+          "ReceiverKind": "dropdatabase",
+          "OperationId": "model.d02.dropdatabase.WithDatabase",
+          "AvailabilityId": "model.d02.dropdatabase.WithDatabase"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithDomain``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.Domain},Korda.Orm.SqlDomainDeclaration)",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithDomain",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Domain>",
+        "Korda.Orm.SqlDomainDeclaration"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Domain>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithDomain",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithDomain",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterdomain",
+          "OperationId": "model.d03.alterdomain.WithDomain",
+          "AvailabilityId": "model.d03.alterdomain.WithDomain"
+        },
+        {
+          "ReceiverKind": "createdomain",
+          "OperationId": "model.d03.createdomain.WithDomain",
+          "AvailabilityId": "model.d03.createdomain.WithDomain"
+        },
+        {
+          "ReceiverKind": "dropdomain",
+          "OperationId": "model.d03.dropdomain.WithDomain",
+          "AvailabilityId": "model.d03.dropdomain.WithDomain"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithIfExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,``0},System.Boolean)",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithIfExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,!!0>",
+        "System.Boolean"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Alter,!!0>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithIfExists",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithIfExists",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterdatabase",
+          "OperationId": "model.d02.alterdatabase.WithIfExists",
+          "AvailabilityId": "model.d02.alterdatabase.WithIfExists"
+        },
+        {
+          "ReceiverKind": "alterschema",
+          "OperationId": "model.d02.alterschema.WithIfExists",
+          "AvailabilityId": "model.d02.alterschema.WithIfExists"
+        },
+        {
+          "ReceiverKind": "alterdomain",
+          "OperationId": "model.d03.alterdomain.WithIfExists",
+          "AvailabilityId": "model.d03.alterdomain.WithIfExists"
+        },
+        {
+          "ReceiverKind": "altertype",
+          "OperationId": "model.d03.altertype.WithIfExists",
+          "AvailabilityId": "model.d03.altertype.WithIfExists"
+        },
+        {
+          "ReceiverKind": "alterindex",
+          "OperationId": "model.d04.alterindex.WithIfExists",
+          "AvailabilityId": "model.d04.alterindex.WithIfExists"
+        },
+        {
+          "ReceiverKind": "alterview",
+          "OperationId": "model.d05.alterview.WithIfExists",
+          "AvailabilityId": "model.d05.alterview.WithIfExists"
+        },
+        {
+          "ReceiverKind": "altersequence",
+          "OperationId": "model.d06.altersequence.WithIfExists",
+          "AvailabilityId": "model.d06.altersequence.WithIfExists"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithIfExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Drop,``0},System.Boolean)",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithIfExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,!!0>",
+        "System.Boolean"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,!!0>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithIfExists",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithIfExists",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "droptable",
+          "OperationId": "model.d01.droptable.WithIfExists",
+          "AvailabilityId": "model.d01.droptable.WithIfExists"
+        },
+        {
+          "ReceiverKind": "dropdatabase",
+          "OperationId": "model.d02.dropdatabase.WithIfExists",
+          "AvailabilityId": "model.d02.dropdatabase.WithIfExists"
+        },
+        {
+          "ReceiverKind": "dropschema",
+          "OperationId": "model.d02.dropschema.WithIfExists",
+          "AvailabilityId": "model.d02.dropschema.WithIfExists"
+        },
+        {
+          "ReceiverKind": "dropdomain",
+          "OperationId": "model.d03.dropdomain.WithIfExists",
+          "AvailabilityId": "model.d03.dropdomain.WithIfExists"
+        },
+        {
+          "ReceiverKind": "droptype",
+          "OperationId": "model.d03.droptype.WithIfExists",
+          "AvailabilityId": "model.d03.droptype.WithIfExists"
+        },
+        {
+          "ReceiverKind": "dropindex",
+          "OperationId": "model.d04.dropindex.WithIfExists",
+          "AvailabilityId": "model.d04.dropindex.WithIfExists"
+        },
+        {
+          "ReceiverKind": "dropview",
+          "OperationId": "model.d05.dropview.WithIfExists",
+          "AvailabilityId": "model.d05.dropview.WithIfExists"
+        },
+        {
+          "ReceiverKind": "dropsequence",
+          "OperationId": "model.d06.dropsequence.WithIfExists",
+          "AvailabilityId": "model.d06.dropsequence.WithIfExists"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithIfNotExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,``0},System.Boolean)",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithIfNotExists",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,!!0>",
+        "System.Boolean"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,!!0>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithIfNotExists",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithIfNotExists",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "createtable",
+          "OperationId": "model.d01.createtable.WithIfNotExists",
+          "AvailabilityId": "model.d01.createtable.WithIfNotExists"
+        },
+        {
+          "ReceiverKind": "createdatabase",
+          "OperationId": "model.d02.createdatabase.WithIfNotExists",
+          "AvailabilityId": "model.d02.createdatabase.WithIfNotExists"
+        },
+        {
+          "ReceiverKind": "createschema",
+          "OperationId": "model.d02.createschema.WithIfNotExists",
+          "AvailabilityId": "model.d02.createschema.WithIfNotExists"
+        },
+        {
+          "ReceiverKind": "createdomain",
+          "OperationId": "model.d03.createdomain.WithIfNotExists",
+          "AvailabilityId": "model.d03.createdomain.WithIfNotExists"
+        },
+        {
+          "ReceiverKind": "createtype",
+          "OperationId": "model.d03.createtype.WithIfNotExists",
+          "AvailabilityId": "model.d03.createtype.WithIfNotExists"
+        },
+        {
+          "ReceiverKind": "createindex",
+          "OperationId": "model.d04.createindex.WithIfNotExists",
+          "AvailabilityId": "model.d04.createindex.WithIfNotExists"
+        },
+        {
+          "ReceiverKind": "createview",
+          "OperationId": "model.d05.createview.WithIfNotExists",
+          "AvailabilityId": "model.d05.createview.WithIfNotExists"
+        },
+        {
+          "ReceiverKind": "createsequence",
+          "OperationId": "model.d06.createsequence.WithIfNotExists",
+          "AvailabilityId": "model.d06.createsequence.WithIfNotExists"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithIndex``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.Index},Korda.Orm.SqlIndex)",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithIndex",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Index>",
+        "Korda.Orm.SqlIndex"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Index>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithIndex",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithIndex",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterindex",
+          "OperationId": "model.d04.alterindex.WithIndex",
+          "AvailabilityId": "model.d04.alterindex.WithIndex"
+        },
+        {
+          "ReceiverKind": "createindex",
+          "OperationId": "model.d04.createindex.WithIndex",
+          "AvailabilityId": "model.d04.createindex.WithIndex"
+        },
+        {
+          "ReceiverKind": "dropindex",
+          "OperationId": "model.d04.dropindex.WithIndex",
+          "AvailabilityId": "model.d04.dropindex.WithIndex"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithMaterialized``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.MaterializedView},System.Boolean)",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithMaterialized",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.MaterializedView>",
+        "System.Boolean"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.MaterializedView>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithMaterialized",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithMaterialized",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterview",
+          "OperationId": "model.d05.alterview.WithMaterialized",
+          "AvailabilityId": "model.d05.alterview.WithMaterialized"
+        },
+        {
+          "ReceiverKind": "createview",
+          "OperationId": "model.d05.createview.WithMaterialized",
+          "AvailabilityId": "model.d05.createview.WithMaterialized"
+        },
+        {
+          "ReceiverKind": "dropview",
+          "OperationId": "model.d05.dropview.WithMaterialized",
+          "AvailabilityId": "model.d05.dropview.WithMaterialized"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithMaterialized``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.View},System.Boolean)",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithMaterialized",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.View>",
+        "System.Boolean"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.View>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithMaterialized",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithMaterialized",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterview",
+          "OperationId": "model.d05.alterview.WithMaterialized",
+          "AvailabilityId": "model.d05.alterview.WithMaterialized"
+        },
+        {
+          "ReceiverKind": "createview",
+          "OperationId": "model.d05.createview.WithMaterialized",
+          "AvailabilityId": "model.d05.createview.WithMaterialized"
+        },
+        {
+          "ReceiverKind": "dropview",
+          "OperationId": "model.d05.dropview.WithMaterialized",
+          "AvailabilityId": "model.d05.dropview.WithMaterialized"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithSchema``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.Schema},Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithSchema",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Schema>",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.Schema>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithSchema",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithSchema",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterschema",
+          "OperationId": "model.d02.alterschema.WithSchema",
+          "AvailabilityId": "model.d02.alterschema.WithSchema"
+        },
+        {
+          "ReceiverKind": "createschema",
+          "OperationId": "model.d02.createschema.WithSchema",
+          "AvailabilityId": "model.d02.createschema.WithSchema"
+        },
+        {
+          "ReceiverKind": "dropschema",
+          "OperationId": "model.d02.dropschema.WithSchema",
+          "AvailabilityId": "model.d02.dropschema.WithSchema"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithView``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.MaterializedView},Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithView",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.MaterializedView>",
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.MaterializedView>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithView",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithView",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterview",
+          "OperationId": "model.d05.alterview.WithView",
+          "AvailabilityId": "model.d05.alterview.WithView"
+        },
+        {
+          "ReceiverKind": "createview",
+          "OperationId": "model.d05.createview.WithView",
+          "AvailabilityId": "model.d05.createview.WithView"
+        },
+        {
+          "ReceiverKind": "dropview",
+          "OperationId": "model.d05.dropview.WithView",
+          "AvailabilityId": "model.d05.dropview.WithView"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithView``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.View},Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithView",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.View>",
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.View>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithView",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithView",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "alterview",
+          "OperationId": "model.d05.alterview.WithView",
+          "AvailabilityId": "model.d05.alterview.WithView"
+        },
+        {
+          "ReceiverKind": "createview",
+          "OperationId": "model.d05.createview.WithView",
+          "AvailabilityId": "model.d05.createview.WithView"
+        },
+        {
+          "ReceiverKind": "dropview",
+          "OperationId": "model.d05.dropview.WithView",
+          "AvailabilityId": "model.d05.dropview.WithView"
+        }
+      ]
     }
   ]
 }
