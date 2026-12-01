@@ -30,6 +30,23 @@ def verify(client, directory, env=None):
         ("error-on-empty", {}, "3966 (22035)"),
         ("error-on-error", {"n": "invalid"}, "1690 (22003)"),
     ]
+    upper = (2**54 - 1) * 2**970
+    cases.extend([
+        ("double", {"n": str(upper - 1)}, "1.7976931348623157e308"),
+        ("double", {"n": str(upper - 1) + ".999"}, "1.7976931348623157e308"),
+        ("double", {"n": str(upper)}, "-7.25"), ("double", {"n": str(-upper)}, "-7.25"),
+        ("double", {"n": str(upper) + ".00000000000001"}, "-7.25"),
+        ("double", {"n": str(upper) + "0" * 2500 + "e-2500"}, "-7.25"),
+        ("double", {"n": "1e-99999999999999"}, "0"), ("double", {"n": "-.000e999999999999"}, "-0"),
+        ("double", {"n": "-1e-99999999999999"}, "-0"),
+        ("double", {"n": "5e-324"}, "5e-324"), ("double", {"n": "1_5"}, "-7.25"),
+        ("double", {}, "-1.5"), ("double", None, "NULL"), ("double", {"n": None}, "NULL"),
+        ("double-null", {"n": str(upper)}, "NULL"), ("double-error", {"n": str(upper)}, "1690 (22003)"),
+        ("double-error", {}, "3966 (22035)"), ("double-multiple", [], "3966 (22035)"),
+        ("double-multiple", ["2", "3"], "3967 (22034)"), ("double-multiple", ["2"], "2"),
+        ("double-multiple", [None], "NULL"), ("double-multiple", [str(upper)], "1690 (22003)"),
+        ("single", {"n": str(upper)}, "-7.25"), ("error-single", {"n": str(upper)}, "1690 (22003)"),
+    ])
     for target, minimum, maximum in [
             ("int8", -128, 127), ("uint8", 0, 255), ("int16", -32768, 32767),
             ("uint16", 0, 65535), ("int32", -(2**31), 2**31-1), ("uint32", 0, 2**32-1)]:
@@ -51,11 +68,11 @@ def verify(client, directory, env=None):
                   "EXECUTE j USING @doc; DEALLOCATE PREPARE j;")
         result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 text=True, input=script, capture_output=True, env=env)
-        if label.startswith("error-"):
+        if expected in {"1690 (22003)", "3966 (22035)", "3967 (22034)"}:
             assert result.returncode and expected in result.stderr, (label, result.stderr)
         else:
             assert result.returncode == 0 and result.stdout.strip() == expected, (label, result.stdout, result.stderr)
-    wire_types = [("ordinary", "bigint"), ("single", "double")]
+    wire_types = [("ordinary", "bigint"), ("single", "double"), ("double", "double")]
     wire_types += [("defaults-" + target, "bigint unsigned" if target.startswith("u") else "bigint")
                    for target in ("int8", "uint8", "int16", "uint16", "int32", "uint32")]
     for label, sql_type in wire_types:
@@ -77,9 +94,14 @@ def verify(client, directory, env=None):
 
     assert prepared("SELECT CAST((" + single + ") AS SIGNED)", {"n": 16777217}) == "16777216"
     # Resolve the input against an enclosing relation even if its alias matches the writer's local alias.
-    correlated = "SELECT (" + single.replace("?", "j.doc") + ") FROM (SELECT CAST(? AS JSON) AS doc) AS j"
+    correlated = "SELECT (" + single.replace("CAST(? AS JSON)", "CAST(j.doc AS JSON)", 1) + ") FROM (SELECT CAST(? AS JSON) AS doc) AS j"
     assert prepared(correlated, {"n": 3.5}) == "3.5"
+    wide = (directory / "mysql-json-value-double.sql").read_text()
+    for alias, column in (("d", "doc"), ("j", "v"), ("s", "sig")):
+        parent = f"SELECT (" + wide.replace("CAST(? AS JSON)", f"CAST(`{alias}`.`{column}` AS JSON)", 1) + f") FROM (SELECT CAST(? AS JSON) AS `{column}`) AS `{alias}`"
+        value = prepared(parent, {"n": str(upper)})
+        assert value == "-7.25", (alias, column, value)
     # MySQL's native FLOAT conversion silently substitutes zero at this boundary.
     native = "SELECT JSON_VALUE(CAST(? AS JSON), '$.n' RETURNING FLOAT DEFAULT '7.25' ON ERROR)"
     assert prepared(native, {"n": 1e39}) == "0"
-    print(f"MySQL 8.4 returned or rejected {len(cases)} prepared integer and FLOAT JSON_VALUE cases.")
+    print(f"MySQL 8.4 returned or rejected {len(cases)} prepared integer and floating-point JSON_VALUE cases.")
