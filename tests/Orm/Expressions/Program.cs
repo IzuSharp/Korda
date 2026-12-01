@@ -182,9 +182,16 @@ internal static class ExpressionChecks
             "Null helpers carry their declared SQL nullability");
         Failure("KORM-TYPE-003", () => Sql.Coalesce(Sql.Sum(Age), Users.Column("d", SqlTypes.NullableDecimal)));
         Failure("KORM-TYPE-003", () => Age.Cast(SqlTypes.Int16));
+        Check(Sql.Literal(uint.MaxValue).Cast(SqlTypes.Text).Type == SqlTypes.Text &&
+            Sql.Value(1.25, SqlTypes.Float64).Cast(SqlTypes.NullableText).Type == SqlTypes.NullableText,
+            "Numeric SQL casts keep the requested text result descriptor");
+        Failure("KORM-TYPE-003", () => Age.Cast(SqlTypes.Text));
+        Failure("KORM-TYPE-004", () => Sql.Literal(new byte[] { 49 }, SqlTypes.Binary).Cast(SqlTypes.Text));
         var domain = SqlTypes.Define<int>(new(new("account.id"), typeof(int), SqlNullability.NonNull, new()));
         Failure("KORM-TYPE-003", () => Id.Eq(Users.Column("account", domain)));
         Failure("KORM-TYPE-004", () => Users.Column("account", domain).Add(1));
+        var numericDomain = SqlTypes.Define<int>(SqlTypes.Int32.Descriptor with { Facets = new(Domain: "account_id") });
+        Failure("KORM-TYPE-004", () => Users.Column("account", numericDomain).Cast(SqlTypes.Text));
     }
 
     private static void CasesAndRows()

@@ -11,6 +11,7 @@ from xml.etree import ElementTree as XML
 
 import cancellation
 import capability_selection
+import host_phases
 import provider_assets
 
 ROOT = Path(__file__).resolve().parents[5]
@@ -225,6 +226,7 @@ while not (root / "resume-physical").exists():
         assert combined["sites"][0]["candidates"] == [candidate]
         assert combined["sites"][0]["templates"] == site["templates"]
 
+        host_phases.verify(root, ORM, host, build, run, obj, previous, schema, private_config)
         provider_assets.verify(root, project, ORM, run)
         capability_selection.verify(root, project, run)
 

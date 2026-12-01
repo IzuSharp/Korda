@@ -9,11 +9,14 @@ internal sealed record SchemaCommand(IInvocationOperation Clause, IInvocationOpe
     IPropertyReferenceOperation Table, SchemaTablePlan Relation, IInvocationOperation? Predicate,
     string? PredicateRecipe, ImmutableArray<string> Recipes)
 {
+    internal SchemaAssignment? Assignment { get; init; }
     internal SchemaComparison? Comparison { get; init; }
 }
 
 internal sealed record SchemaComparison(IInvocationOperation Call, MethodBinding Binding, IPropertyReferenceOperation Field,
     SchemaColumnPlan Column);
+
+internal sealed record SchemaAssignment(IInvocationOperation Call, MethodBinding Binding, IPropertyReferenceOperation Field, SchemaColumnPlan Column);
 
 internal sealed record SchemaReturning(IInvocationOperation Call, MethodBinding Binding, SchemaCommand Command,
     IPropertyReferenceOperation Field, SchemaColumnPlan Column, CastExpressionSyntax? Upcast)

@@ -56,7 +56,7 @@ internal static class StaticTemplateEmitter
             $"{profileField}, [{Parameters(template)}], [], \"0.4.0\", {Orm}StatementSessionRequirement.{template.SessionRequirement}, [{rules}], {zeroRowsets})";
     }
 
-    internal static string Scalar(RenderedPlan template, string profileField, string resultType)
+    internal static string Scalar(RenderedPlan template, string profileField, string resultType, string? columnType = null)
     {
         if (template.Result is not { Columns: [var column], Members: [var member] } ||
             member.Kind != ResultMemberKind.Scalar || member.Nested is not null ||
@@ -65,8 +65,8 @@ internal static class StaticTemplateEmitter
             template.TemplateId.Value is not { Length: 64 } id || id.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')))
             throw RewriteVerifier.Invalid("Inconsistent scalar template metadata.");
 
-        string shape = $"new {Orm}ResultShape([new {Orm}ResultColumn(0, {Literal(column.Alias)}, {Descriptor(column.Type, resultType)}, {Literal(column.ConversionId)})], " +
-            $"[new {Orm}ResultMember({Literal(member.Name)}, 0, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, resultType)})])";
+        string shape = $"new {Orm}ResultShape([new {Orm}ResultColumn(0, {Literal(column.Alias)}, {Descriptor(column.Type, columnType ?? resultType)}, {Literal(column.ConversionId)})], " +
+            $"[new {Orm}ResultMember({Literal(member.Name)}, 0, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, columnType ?? resultType)})])";
         string rules = string.Join(", ", template.AppliedRuleIds.Select(Literal));
         return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(id)}), {Literal(template.Sql)}, " +
             $"{profileField}, [{Parameters(template)}], [], {shape}, \"0.4.0\", [{rules}])";

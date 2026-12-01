@@ -5,8 +5,17 @@ using Microsoft.Build.Utilities;
 namespace Korda.Orm.Precompile.Build;
 
 /// <summary>Applies a completed invocation's verified source inventory to an SDK Compile list.</summary>
-public sealed class ApplyCompileOutputs : Microsoft.Build.Utilities.Task
+public sealed class ApplyCompileOutputs : Microsoft.Build.Utilities.Task, ICancelableTask
 {
+    private readonly CancellationTokenSource cancellation = new();
+
+    /// <inheritdoc/>
+    public void Cancel()
+    {
+        cancellation.Cancel();
+        Log.LogMessage(MessageImportance.Low, "Cancelling compiler output application.");
+    }
+
     /// <summary>Project owning the exclusively leased output root.</summary>
     [Required] public string ProjectFile { get; set; } = "";
     /// <summary>Project intermediate directory for this inner build.</summary>
@@ -31,6 +40,7 @@ public sealed class ApplyCompileOutputs : Microsoft.Build.Utilities.Task
                 BuildEngine = BuildEngine }.Execute()) return false;
         try
         {
+            cancellation.Token.ThrowIfCancellationRequested();
             var store = new GenerationInventory(ProjectFile, IntermediateRoot);
             var request = CompilerProtocol.ReadRequest(RequestPath);
             if (request.Project.DesignTimeBuild || request.Output.InputHash != ExpectedInputHash ||
@@ -43,9 +53,14 @@ public sealed class ApplyCompileOutputs : Microsoft.Build.Utilities.Task
             var generation = store.Inspect(result);
             var final = Prepare(store, request, result);
             ProtocolInputs.Verify(request);
-            RetainedFileWrites = store.Commit(generation);
+            RetainedFileWrites = store.Commit(generation, cancellation.Token);
             FinalCompile = final;
             return true;
+        }
+        catch (OperationCanceledException)
+        {
+            Log.LogError(null, "ORMPC019", null, ProjectFile, 0, 0, 0, 0, "Compiler output application was cancelled.");
+            return false;
         }
         catch (Exception e) when (GenerationInventory.IsInventoryError(e))
         {

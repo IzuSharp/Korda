@@ -26,6 +26,31 @@ def open_writer(path, process):
     raise AssertionError(process.stderr.read().decode())
 
 
+def prepare_invocation(request, previous):
+    invocation = uuid.uuid4().hex
+    store = previous / "KordaOrm"
+    owned = store / "requests" / invocation
+    owned.mkdir(parents=True)
+    request_path, result_path = owned / "request.json", owned / "result.json"
+    request["output"].update(intermediateRoot=str(previous), invocationId=invocation, resultManifestPath=str(result_path))
+    request_path.write_text(json.dumps(request))
+    return request_path, result_path, store / "generations" / (".tmp-" + invocation)
+
+
+def protected_snapshot(previous, sources, schema, config):
+    requests = previous / "KordaOrm/requests"
+    files = [*sources, schema, config, *(p for p in previous.rglob("*") if p.is_file() and not p.is_relative_to(requests))]
+    return {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in files}
+
+
+def assert_cancelled(process, result_path, stage, target, neighbour):
+    assert process.wait(timeout=45) == 130, process.stderr.read().decode()
+    result = json.loads(result_path.read_bytes())
+    assert result["outcome"] == "Cancelled" and [d["code"] for d in result["diagnostics"]] == ["ORMPC019"]
+    assert not result["generatedFiles"] and not result["replacements"]
+    assert not stage.exists() and not target.exists() and neighbour.poll() is None
+
+
 def verify(obj, previous, host, schema, config):
     request = json.loads((obj / "observed-profiles-request.json").read_bytes())
     store = previous / "KordaOrm"
@@ -36,22 +61,10 @@ def verify(obj, previous, host, schema, config):
     assert config in [Path(record["fullPath"]) for record in request["generators"]["analyzerConfigs"]]
     sources = [Path(s["file"]["fullPath"]) for s in request["sources"]]
 
-    def snapshot():
-        protected = [*sources, schema, config, *(p for p in previous.rglob("*") if p.is_file()
-                                                 and not p.is_relative_to(store / "requests"))]
-        return {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in protected}
-
-    before = snapshot()
+    before = protected_snapshot(previous, sources, schema, config)
     for path in (schema, config):
-        invocation = uuid.uuid4().hex
-        owned = store / "requests" / invocation
-        owned.mkdir(parents=True)
-        request_path = owned / "request.json"
-        result_path = owned / "result.json"
-        request["output"].update(intermediateRoot=str(previous), invocationId=invocation, resultManifestPath=str(result_path))
-        request_path.write_text(json.dumps(request))
-        stage = generations / (".tmp-" + invocation)
-        saved = owned / path.name
+        request_path, result_path, stage = prepare_invocation(request, previous)
+        saved = request_path.parent / path.name
         path.rename(saved)
         try:
             os.mkfifo(path)
@@ -82,19 +95,14 @@ def verify(obj, previous, host, schema, config):
                             assert time.monotonic() < deadline, "The host did not consume its cancel line."
                             time.sleep(.01)
                         second.write(data)
-                    assert process.wait(timeout=45) == 130, process.stderr.read().decode()
-                    result = json.loads(result_path.read_bytes())
-                    assert result["outcome"] == "Cancelled" and [d["code"] for d in result["diagnostics"]] == ["ORMPC019"]
-                    assert not result["generatedFiles"] and not result["replacements"]
-                    assert not stage.exists() and not (generations / target).exists()
-                    assert neighbour.poll() is None
+                    assert_cancelled(process, result_path, stage, generations / target, neighbour)
                 finally:
                     if process.poll() is None:
                         process.kill()
                     neighbour.terminate()
         finally:
             saved.replace(path)
-        assert snapshot() == before
+        assert protected_snapshot(previous, sources, schema, config) == before
 
 
 def preserve(obj, previous):
