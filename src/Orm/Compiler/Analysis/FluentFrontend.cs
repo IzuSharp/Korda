@@ -121,7 +121,7 @@ internal static class FluentFrontend
             var mutation = terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
             if (mutation is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) mutation = upcast.Operand;
             if (mutation is IInvocationOperation builder && matcher.Match(builder.TargetMethod).Binding is { } recipe &&
-                (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "merge.declaration" or "insert.closed-rows" or "merge.action-model" ||
+                (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "merge.declaration" or "insert.closed-rows" or "merge.action-model" or "mutation.typed-values" or "insert.closed-model" ||
                     recipe is { ResultRuleId: "metadata.cte-mutation", OperationId: "keyed-merge.values" or "keyed-merge.select" }))
             {
                 var proof = NameInspectionLiteral.ReadClosedMutationCommand(builder, matcher, out var diagnostic);
@@ -129,8 +129,11 @@ internal static class FluentFrontend
                     return Lower(rejected =>
                     {
                         var planner = new ScalarExpressionPlanner(model, site, matcher, token);
-                        foreach (var arg in terminal.Arguments)
-                            if (arg.ArgumentKind != ArgumentKind.DefaultValue && arg.Parameter!.Ordinal != 0) planner.TerminalArgument(arg);
+                        foreach (var arg in terminal.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue))
+                        {
+                            if (arg.Parameter!.Ordinal != 0) planner.TerminalArgument(arg);
+                            else if (proof.Values is { } values) planner.FreezeWriteArguments(builder, values);
+                        }
                         return SchemaCommandCompiler.CompileNonQuery(model, site, terminal, endpoint, planner, proof.Mutation.Node, proof.Recipes,
                             profile => SqlRenderer.Render(proof.Mutation, profile), profiles, rejected, token) with { ClosedMutationCommand = proof };
                     });

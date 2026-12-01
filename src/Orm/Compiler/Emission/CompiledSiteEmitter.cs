@@ -68,7 +68,7 @@ internal static class CompiledSiteEmitter
         }
         else if (plan.ClosedMutationCommand is { } keyed)
         {
-            if (keyed.Call.Syntax != query || !plan.Captures.IsEmpty || plan.ResultShape is not null ||
+            if (keyed.Call.Syntax != query || plan.Captures.Length != (keyed.Values?.SlotCount ?? 0) || plan.ResultShape is not null ||
                 !replay.ReplayRecipeIds.SequenceEqual(keyed.Recipes)) return false;
         }
         else if (command is not null)
@@ -155,7 +155,7 @@ internal static class CompiledSiteEmitter
             replayQuery = "Replay()";
         }
         else if (plan.ClosedMutationCommand is { } keyedCommand)
-            (edits, helpers, replayQuery) = ClosedMutationCommandEmitter.Build(keyedCommand, qualified, plan.Site.SiteId);
+            (edits, helpers, replayQuery) = ClosedMutationCommandEmitter.Build(keyedCommand, qualified, plan.Site.SiteId, plan.Captures);
         else if (command is not null)
             (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(command, plan, replay, qualified);
         else if (plan.DeclaredCommand is { } sql)

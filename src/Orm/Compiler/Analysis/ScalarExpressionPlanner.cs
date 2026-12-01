@@ -739,6 +739,19 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         return new(binding, call, rowComparator, null, [.. children.OfType<ScalarExpressionPlan>(), .. rowList], rawCaptures);
     }
 
+    internal void FreezeWriteArguments(IInvocationOperation call, FrozenMutationValues values)
+    {
+        var operation = RuntimeValuePlanner.Describe(call, values.Binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        foreach (var argument in call.Arguments)
+        {
+            bool raw = values.Arguments.Any(a => a == argument);
+            inputs.Add(Input(argument, operation, inputs.Count, raw ? EvaluationInputKind.RawValue : EvaluationInputKind.Barrier,
+                [], null, raw ? EvaluationStepKind.Value : EvaluationStepKind.SchemaBarrier));
+        }
+        FinishGroup(call, values.Binding, operation, inputs, nextGroup++, null, receiverTypes: values.Types);
+    }
+
     internal void CaptureColumnComparison(SchemaComparison comparison)
     {
         var call = comparison.Call;

@@ -19,7 +19,7 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
 var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
 var originalMethods = consumer.Members.OfType<MethodDeclarationSyntax>()
-    .Where(m => m.Identifier.ValueText is "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog")
+    .Where(m => m.Identifier.ValueText is "FrozenInsertNamed" or "FrozenInsertRecords" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog")
     .Select(m => m.WithIdentifier(SyntaxFactory.Identifier("Original" + m.Identifier.ValueText)));
 // Derive the fixture expectation independently from the real execution assembly loaded
 // by this host. The generated native consumer itself needs no reflection.
@@ -42,9 +42,12 @@ var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, S
 var originalModel = compilation.GetSemanticModel(tree);
 var executionExtensions = compilation.GetTypeByMetadataName("Korda.Orm.Execution.QueryExecutionExtensions")
     ?? throw new Exception("The actual execution reference is missing.");
+var mutationExecution = compilation.GetTypeByMetadataName("Korda.Orm.Execution.MutationExecutionExtensions")
+    ?? throw new Exception("The actual mutation execution reference is missing.");
 var terminalSpans = unit.DescendantNodes().OfType<InvocationExpressionSyntax>()
     .Where(invocation => originalModel.GetOperation(invocation) is IInvocationOperation call &&
-        SymbolEqualityComparer.Default.Equals(call.TargetMethod.ContainingType, executionExtensions))
+        (SymbolEqualityComparer.Default.Equals(call.TargetMethod.ContainingType, executionExtensions) ||
+            SymbolEqualityComparer.Default.Equals(call.TargetMethod.ContainingType, mutationExecution)))
     .Select(invocation => invocation.Span).ToHashSet();
 if (terminalSpans.Count == 0 || sites.Length != terminalSpans.Count ||
     !terminalSpans.SetEquals(sites.Select(site => site.Site.SourceSpan)))
@@ -76,13 +79,16 @@ foreach (var replacement in replacements)
     var model = output.GetSemanticModel(document);
     var calls = document.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>().ToArray();
     var methods = calls.Select(node => model.GetSymbolInfo(node).Symbol).OfType<IMethodSymbol>().ToArray();
-    var templates = calls.Where(node => model.GetSymbolInfo(node).Symbol is IMethodSymbol
-        { Name: "FromCompiled", ContainingType.Name: "SqlTemplates" }).ToArray();
+    bool command = site.Plan!.IsNonQuery;
+    string templateFactory = command ? "FromCompiledCommand" : "FromCompiled";
+    var templates = calls.Where(node => model.GetSymbolInfo(node).Symbol is IMethodSymbol { ContainingType.Name: "SqlTemplates" } factory &&
+        factory.Name == templateFactory).ToArray();
     var variants = site.Plan!.Variants;
     if (templates.Length != variants.Length) throw new Exception("The generated variant count differs from the shared model.");
     foreach (var (template, variant) in templates.Zip(variants))
     {
-        var rules = ((CollectionExpressionSyntax)template.ArgumentList.Arguments.Last().Expression).Elements
+        var arguments = template.ArgumentList.Arguments;
+        var rules = ((CollectionExpressionSyntax)arguments[command ? ^2 : ^1].Expression).Elements
             .Cast<ExpressionElementSyntax>().Select(element => (string)model.GetConstantValue(element.Expression).Value!);
         if (!rules.SequenceEqual(variant.Templates["sqlite"].AppliedRuleIds))
             throw new Exception("Restoring the compiled template lost the shared renderer's lowering rule identities.");
@@ -99,10 +105,9 @@ foreach (var replacement in replacements)
             throw new Exception("Explicit binding did not use its single frozen token, compiled terminal and original bound replay.");
         continue;
     }
-    var compiled = methods.Where(method => method.ContainingType.OriginalDefinition.GetDocumentationCommentId() ==
-        "T:Korda.Orm.Execution.CompiledQuery`2").ToArray();
-    var replay = methods.Single(method => method.ContainingType.GetDocumentationCommentId() ==
-        "T:Korda.Orm.Execution.QueryExecutionExtensions");
+    string compiledType = command ? "T:Korda.Orm.Execution.CompiledCommand`1" : "T:Korda.Orm.Execution.CompiledQuery`2";
+    var compiled = methods.Where(method => method.ContainingType.OriginalDefinition.GetDocumentationCommentId() == compiledType).ToArray();
+    var replay = methods.Single(method => SymbolEqualityComparer.Default.Equals(method.ContainingType, expected.ContainingType));
     if (compiled.Length != variants.Length || compiled.Any(m => m.Name != expected.Name) || replay.OriginalDefinition.GetDocumentationCommentId() != expected.GetDocumentationCommentId())
         throw new Exception($"The {expected.Name} site lost a compiled dispatch or replayed {replay.Name}.");
 }

@@ -1060,6 +1060,29 @@ internal static partial class Program
         catch (KordaOrmException e) when (e.Code == "KORM-TYPE-003" && e.ExpressionPath == "Condition.RecordColumn") { }
     }
 
+    private static int FrozenInsertNamed(OrmSession session, long key)
+    {
+        var table = Table.Define(Sql.Name("frozen_writes"));
+        var id = table.Column("id", SqlTypes.Int32);
+        var tag = table.Column("tag", SqlTypes.Text);
+        return Sql.InsertInto(table).Columns(id, tag)
+            .Values(v2: Read("first", "tag"), v1: checked((int)Read(key, "key")))
+            .Execute(Read(session, "session"));
+    }
+
+    private static int FrozenInsertRecords(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("frozen_writes"));
+        var id = table.Column("id", SqlTypes.Int32);
+        var tag = table.Column("tag", SqlTypes.Text);
+        return Sql.InsertInto(table).Columns(id, tag)
+            .ValuesOfRecords((IEnumerable<Row<int,string>>)new[]
+            {
+                new Row<int,string>(Read(2,"key2"),Read("second","tag2")),
+                new Row<int,string>(Read(3,"key3"),Read("third","tag3"))
+            }).Execute(Read(session, "session"));
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -1068,6 +1091,7 @@ internal static partial class Program
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            CheckFrozenWrites(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), connection, limit == 32766);
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckScalarComparisons(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             foreach (double? value in new double?[] { Math.BitIncrement(1d), null })

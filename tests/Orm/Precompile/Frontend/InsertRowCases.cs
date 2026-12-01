@@ -17,8 +17,14 @@ internal static class InsertRowCases
             string row = $"Sql.Row({values})";
             string rowType = "RowExpression<" + string.Join(",", Enumerable.Repeat("int", degree)) + ">";
             string typed = $"Sql.InsertInto(t).Columns({columns})";
+            string recordType = "Row<" + string.Join(",", Enumerable.Repeat("int", degree)) + ">";
+            string record = $"new {recordType}({string.Join(",", ordinals)})";
+            cases.Add((setup, $"{typed}.Values({record})"));
+            cases.Add((setup, $"{typed}.ValuesOfRecords(rows: new[]{{{record},{record}}})"));
+            cases.Add((setup, $"{typed}.ValuesOfRecords((System.Collections.Generic.IEnumerable<{recordType}>)new[]{{{record},{record}}})"));
             cases.Add((setup, $"Sql.InsertInto(t,Sql.Row({columns})).Values({row})"));
             cases.Add((setup, $"{typed}.Values({values}).AsInsert()"));
+            cases.Add((setup, $"{typed}.Values({string.Join(",", ordinals)})"));
             cases.Add((setup, $"Sql.InsertInto(t,{columns}).Values({values})"));
             cases.Add((setup, $"{typed}.ValuesOfRows(new[]{{{row},{row}}})"));
             cases.Add((setup, $"{typed}.ValuesOfRows((System.Collections.Generic.IEnumerable<{rowType}>)new[]{{{row},{row}}})"));
