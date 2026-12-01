@@ -278,13 +278,13 @@ internal sealed partial class ScalarFieldCompiler
                 if (operands.Length == 2 && operands[1].Collector is { } collector)
                 {
                     var child = operands[1];
-                    var rows = child.RawOperands.Chunk(collector.Selectors.Length).Select(row =>
+                    var collected = child.RawOperands.Chunk(collector.Selectors.Length).Select(row =>
                     {
                         var types = collector.Selectors.Select(selector => selector.Descriptor).ToImmutableArray();
                         var items = row.Select((slot, column) => (SqlNode)Captured(slot.CaptureOrdinal, types[column])).ToImmutableArray();
                         return (SqlSemanticBuilder.RowValue(items, types, [.. items.Select(SqlSemanticBuilder.EffectiveConversion)]), empty);
                     });
-                    return ExtendedRowOperations.RowList(left, empty, rows, name == "NotIn");
+                    return ExtendedRowOperations.RowList(left, empty, collected, name == "NotIn");
                 }
                 if (FixedRowComparison.SqlRowSequence(expression.Invocation.TargetMethod.Parameters[1].Type) is not null)
                     return ExtendedRowOperations.RowList(left, empty, operands.Skip(1).Select(child => (Row(child), empty)), name == "NotIn");

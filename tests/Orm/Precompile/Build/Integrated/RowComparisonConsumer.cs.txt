@@ -357,7 +357,7 @@ internal static class RowComparisonConsumer
             events.Clear();
             fail = true;
             try { _ = Query(); throw new Exception("A required selector returned NULL."); }
-            catch (KordaOrmException error) when (error.Code == "KORM-TYPE-001") { }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && error.Operation == "Capture") { }
             if (string.Join(",", events) != "item3,item7,number3,text3") throw new Exception("The next selector ran after a failed capture.");
         }
     }
