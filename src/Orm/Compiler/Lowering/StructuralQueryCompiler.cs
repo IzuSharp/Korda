@@ -11,19 +11,19 @@ internal static class StructuralQueryCompiler
     internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher,
         out ImmutableArray<IInvocationOperation> arrayInputs)
     {
-        bool arrayQuery = false, capturedWindow = false;
+        bool structuralField = false, capturedWindow = false;
         ImmutableArray<IInvocationOperation>.Builder? values = null;
         foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
         {
             var rule = matcher.Match(call.TargetMethod).Binding?.ResultRuleId;
             if (rule == "window.captured") capturedWindow = true;
             if (rule == "array.captured") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
-            if (rule is "array.closed" or "array.closed-lambda") arrayQuery = true;
+            if (rule is "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access") structuralField = true;
         }
         arrayInputs = values?.ToImmutable() ?? [];
         if (capturedWindow) return false;
-        if (binding.ResultRuleId is "window.closed" or "array.closed" or "array.closed-lambda" ||
-            arrayQuery && binding.OperationId is "select.projection" or "select.where")
+        if (binding.ResultRuleId is "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" ||
+            structuralField && binding.OperationId is "select.projection" or "select.where")
             return true;
         if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&
             Unwrap(projection.Value) is IInvocationOperation window &&
