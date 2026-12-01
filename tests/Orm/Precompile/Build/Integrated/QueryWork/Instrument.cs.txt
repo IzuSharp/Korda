@@ -1,0 +1,39 @@
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+using QueryWork;
+using static QueryWork.Counters;
+
+// Add probes only to copies passed to the native linker. Roslyn and the build host use the installed candidate.
+if (args is not [var library, var output]) throw new ArgumentException("Expected runtime and output directories.");
+using var resolver = new DefaultAssemblyResolver();
+resolver.AddSearchDirectory(library);
+resolver.AddSearchDirectory(Path.GetDirectoryName(typeof(object).Assembly.Location)!);
+resolver.AddSearchDirectory(AppContext.BaseDirectory);
+Instrument("Korda.Orm.Contracts",
+    ("SqlNode", ".ctor", Work.Node),
+    ("Field`1", ".ctor", Work.Wrapper), ("Projection`1", ".ctor", Work.Wrapper), ("Query`1", ".ctor", Work.Wrapper));
+Instrument("Korda.Orm.Language", ("SqlTreeRewriter", "Visit", Work.Traverse));
+Instrument("Korda.Orm.Rendering", ("SqlRenderer", "Compile", Work.Render),
+    ("SemanticValidation", "Lists", Work.Layout), ("RenderContext", "Visit", Work.Traverse));
+
+void Instrument(string name, params (string Type, string Method, Work Work)[] hooks)
+{
+    using var assembly = AssemblyDefinition.ReadAssembly(Path.Combine(library, name + ".dll"),
+        new ReaderParameters { AssemblyResolver = resolver });
+    var module = assembly.MainModule;
+    var observe = module.ImportReference(typeof(Counters).GetMethod(nameof(Observe))!);
+    foreach (var (type, entry, work) in hooks)
+    {
+        var methods = module.GetType("Korda.Orm." + type).Methods.Where(method => method.Name == entry).ToArray();
+        if (methods.Length == 0) throw new InvalidOperationException($"Missing {type}.{entry} in {name}.");
+        foreach (var method in methods)
+        {
+            // Include every constructor overload, including the semantic record copy constructor.
+            var il = method.Body.GetILProcessor();
+            var first = method.Body.Instructions[0];
+            il.InsertBefore(first, il.Create(OpCodes.Ldc_I4, (int)work));
+            il.InsertBefore(first, il.Create(OpCodes.Call, observe));
+        }
+    }
+    assembly.Write(Path.Combine(output, name + ".dll"));
+}

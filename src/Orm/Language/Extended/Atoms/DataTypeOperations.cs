@@ -17,7 +17,7 @@ public static partial class DataTypeOperations
 
     /// <summary>Tests the SQL descriptor's Numeric type classification.</summary>
     public static bool IsNumeric<T>(this SqlType<T> type) =>
-        type.Descriptor.Id.Value is "int8" or "int16" or "int32" or "int64" or "uint8" or "uint16" or "uint32" or "uint64" or "float32" or "float64" or "decimal" or "decimal-integer";
+        SqlSemanticBuilder.IsNumericType(type.Descriptor.Id.Value);
 
     /// <summary>Tests the SQL descriptor's Boolean type classification.</summary>
     public static bool IsBoolean<T>(this SqlType<T> type) =>

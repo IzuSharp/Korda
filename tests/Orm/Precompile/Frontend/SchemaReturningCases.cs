@@ -23,6 +23,10 @@ internal static class SchemaReturningCases
                 long Insert(DbConnection db, ProviderServices services, int limit) => Sql.InsertInto(Tables.Archive.Table).DefaultValues().ReturningResult(Tables.Archive.Id).Single(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
                 Task<long> Delete(DbConnection db, ProviderServices services, int limit, CancellationToken t) => QueryExecutionExtensions.FirstAsync(cancellationToken: t, session:OrmSession.Borrow(db, SqliteProfile.Create(limit), services),
                     mutation: DmlOperations.ReturningResult(f1:Tables.Archive.Id, command:(Mutation)Sql.DeleteFrom(Tables.Archive.Table).Where(Sql.True())));
+                long Update(DbConnection db, ProviderServices services, int limit, long value) =>
+                    DmlOperations.AllRows(command: DmlOperations.Set(value: value, column: Tables.Archive.Id,
+                        command: Sql.Update(Tables.Archive.Table))).ReturningResult(Tables.Archive.Id)
+                        .Single(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
                 long Opaque(Mutation m, OrmSession s) => m.ReturningResult(Tables.Archive.Id).First(s);
                 Mutation External() => throw new System.Exception();
                 long Factory(OrmSession s) => External().ReturningResult(Tables.Archive.Id).First(s);
@@ -41,23 +45,26 @@ internal static class SchemaReturningCases
         var schemas = CompiledSchemaReader.Read(compilation, references, inputs, default);
         var alternatives = profiles.Select(p => p with { Opportunistic = true }).ToImmutableArray();
         var sites = Analyze(alternatives);
-        if (sites.Length != 5 + terminals.Length || sites.Skip(2).Take(3).Any(s => s.Diagnostic?.Code != "ORMPC003"))
+        if (sites.Length != 6 + terminals.Length || sites.Skip(3).Take(3).Any(s => s.Diagnostic?.Code != "ORMPC003"))
             throw new Exception("A caller-owned mutation or returning field was accepted: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         var declaration = Table.Define(new SqlName(["Archive"]));
         var id = declaration.Column("Id", SqlTypes.Int64);
         var table = declaration.WithColumns(id);
         ReturningMutation<long>[] expected = [Sql.InsertInto(table).DefaultValues().ReturningResult(id),
-            Sql.DeleteFrom(table).Where(Sql.True()).ReturningResult(id)];
+            Sql.DeleteFrom(table).Where(Sql.True()).ReturningResult(id), Sql.Update(table).Set(id, 17L).AllRows().ReturningResult(id)];
         var replacements = new List<SiteReplacement>();
-        for (int i = 0; i < 2; i++)
+        for (int i = 0; i < expected.Length; i++)
         {
             var plan = sites[i].Plan ?? throw new Exception(sites[i].Diagnostic?.Message);
-            string operation = i == 0 ? "returning.insert.fixed" : "returning.delete.fixed";
+            string operation = i switch { 0 => "returning.insert.fixed", 1 => "returning.delete.fixed", _ => "returning.update.fixed" };
             if (plan.SchemaReturning?.Selected is not { } selected || selected.OperationId != operation || selected.AvailabilityId != operation)
                 throw new Exception("The compiler failed to select the exact mutation identity.");
+            if (i == 2 && (plan.Captures is not [{ Ordinal: 0, ParameterOrdinal: 2 }] ||
+                plan.EvaluationGroups is not [{ Inputs: [{ ParameterOrdinal: 2 }, { ParameterOrdinal: 1 }, { ParameterOrdinal: 0 }] }]))
+                throw new Exception("The UPDATE lost its raw operand or reordered its named arguments.");
             foreach (var candidate in profiles)
             {
-                if (candidate.Profile.Family == DatabaseFamily.MySql)
+                if (candidate.Profile.Family == DatabaseFamily.MySql || (i == 2 && candidate.Profile.Family == DatabaseFamily.MariaDb))
                 {
                     if (!sites[i].RejectedProfiles.Any(p => p.Candidate.Name == candidate.Name && p.Reason == operation + ".unsupported"))
                         throw new Exception("Missing rejected RETURNING capability " + candidate.Name);
@@ -66,6 +73,7 @@ internal static class SchemaReturningCases
                 var reference = SqlRenderer.Render(expected[i], candidate.Profile);
                 var actual = plan.Variants.Single().Templates[candidate.Name];
                 if (actual.TemplateId != reference.Id || actual.Sql != reference.Sql ||
+                    !actual.Parameters.Select(p => (p.Ordinal, p.ElementIndex, p.Type)).SequenceEqual(reference.Parameters.Select(p => (p.Ordinal, p.ElementIndex, p.Type))) ||
                     !actual.Result!.Columns.SequenceEqual(reference.Result.Columns) || !actual.AppliedRuleIds.SequenceEqual(reference.AppliedRuleIds))
                     throw new Exception("The projected column, SQL or identity differs on " + candidate.Name);
             }
@@ -77,7 +85,7 @@ internal static class SchemaReturningCases
             throw new Exception("Required MySQL RETURNING must reject its unsupported operation.");
         var missing = Analyze(alternatives, catalog.Bindings.Where(b => b.ReceiverOperations.IsEmpty));
         if (missing[0].Diagnostic?.Code != "ORMPC002") throw new Exception("Missing the exact method row must remain a coverage miss.");
-        foreach (var (name, item) in terminals.Zip(sites.Skip(5)))
+        foreach (var (name, item) in terminals.Zip(sites.Skip(6)))
         {
             if (item.Plan is not { } plan || !plan.Site.TerminalSymbolId.Contains("." + name + "``1(Korda.Orm.ReturningMutation", StringComparison.Ordinal) ||
                 !CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out _))
