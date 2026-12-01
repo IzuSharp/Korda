@@ -14,6 +14,8 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Generation.Discovery;
 
+using Compilation = global::Microsoft.CodeAnalysis.Compilation;
+
 internal sealed record ResultDemand(RowPlan? Plan, string? BuiltInRegistrar, Diagnostic? Error, string? RequestedIdentity = null, string? ExternalProducer = null);
 
 internal static class ResultUsageDiscovery

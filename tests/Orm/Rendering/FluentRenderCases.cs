@@ -2,6 +2,33 @@ using Korda.Orm;
 
 internal static class FluentRenderCases
 {
+    private sealed record Reading(int Value);
+
+    private sealed record DescriptorStatement(SqlNode StatementNode, ResultShape DeclaredResult) : IStatementPart
+    {
+        public ParameterValues StatementCaptures => ParameterValues.Empty;
+    }
+
+    private static void DescriptorProjection(SqlProfile profile)
+    {
+        var slot = Sql.Param("reading", SqlTypes.Int32);
+        var query = Sql.Select(Sql.Project<Reading>(Sql.Value(slot).As("Value")));
+        var runtime = SqlRenderer.Render(query, profile);
+        var type = SqlTypes.Int32.Descriptor;
+        var field = SqlSemanticBuilder.Parameter(slot.Id, type);
+        var alias = SqlSemanticBuilder.Alias(field, "Value");
+        var column = SqlSemanticBuilder.ProjectColumn(alias, type, 0, ordinalAliases: false);
+        var node = SqlSemanticBuilder.SelectProjection([new(field, column.Alias, type)]);
+        var statement = new DescriptorStatement(node, ResultShape.Flat([column]));
+        var compiled = SqlRenderer.Compile(statement, profile, null);
+        Require(compiled.Id == runtime.Id && compiled.Sql == runtime.Sql &&
+            compiled.Parameters is [{ Ordinal: 0, Slot: var id }] && id == slot.Id &&
+            compiled.Parameters.SequenceEqual(runtime.Parameters) && compiled.Lists.SequenceEqual(runtime.ListParameters) &&
+            compiled.Result is { } result && result.Columns.SequenceEqual(runtime.Result.Columns) &&
+            result.Members.SequenceEqual(runtime.Result.Members) && compiled.AppliedRules.SequenceEqual(runtime.AppliedRuleIds),
+            "Descriptor projection differs from runtime DTO rendering");
+    }
+
     internal static void Run()
     {
         MySqlOrderAndCast();
@@ -135,6 +162,7 @@ internal static class FluentRenderCases
 
         var duplicate = new RenderProfiles.Rules { AppliedRules = registeredRules, Rewrite = node => node is SelectNode { Where: { } where } select
             ? select with { Where = new JunctionNode(BooleanKind.Or, where, where) } : node };
+        DescriptorProjection(RenderProfiles.For(DatabaseFamily.PostgreSql, duplicate));
         var doubled = SqlRenderer.Render(query, RenderProfiles.For(DatabaseFamily.PostgreSql, duplicate));
         Require(doubled.Parameters.Select(p => p.Slot).SequenceEqual([slot.Id, slot.Id]), "Dialect-introduced occurrence");
         Require(doubled.AppliedRuleIds.SequenceEqual(registeredRules), "Applied rules retain dialect callback order");
