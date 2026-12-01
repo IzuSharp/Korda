@@ -26,6 +26,11 @@ await using (var settings = db.CreateCommand())
         reader.GetUInt64(1).ToString(System.Globalization.CultureInfo.InvariantCulture)) };
 }
 var services = new MySqlServices(profile,MySqlServices.DefaultCodecs(family));
+if (family == DatabaseFamily.MySql)
+{
+    await JsonSingleTests.Run(session);
+    await JsonIntegerTests.Run(session);
+}
 var other = family == DatabaseFamily.MySql ? DatabaseFamily.MariaDb : DatabaseFamily.MySql;
 await Error("KORM-EXEC-001", async () => { await using var wrong = await MySqlSession.BorrowAsync(db,other); });
 await Error("KORM-EXEC-001", () => { _ = new MySqlServices(profile,MySqlServices.DefaultCodecs(other)); return Task.CompletedTask; });
@@ -44,7 +49,7 @@ await UuidValuesTests.Run(session, db, services);
 await DurationCases.Run(db, services);
 await DurationCases.CheckFluent(session, services.Profile);
 await ScalarTests.Run(db,services);
-await ScalarTests.Int32Literals(session, profile);
+await ScalarTests.SignedIntegerLiterals(session, profile);
 await ScalarTests.NullParameterResults(session, db, services);
 await ScalarTests.FloatingFunctions(session);
 await ScalarTests.WidthBuckets(session);
@@ -117,6 +122,7 @@ try
 {
     cmd.CommandText = "INSERT INTO korda_driver_parent VALUES (1,1)";
     await cmd.ExecuteNonQueryAsync();
+    ScalarTests.PhysicalIntegerColumns(session);
     var reader = new MySqlCatalogReader();
     var catalogOptions = new SchemaReadOptions(profile,[new("*",db.Database,"korda_driver_*")],[],
         new("Demo.Rows",true,true),[],UnresolvedTypePolicy.Record);
