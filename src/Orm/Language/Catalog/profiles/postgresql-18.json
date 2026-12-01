@@ -37316,14 +37316,14 @@
     {
       "OperationId": "r03.entry.begin",
       "AvailabilityId": "embedded-query-body",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "ddl.r03.shape",
         "ddl.r03.scope"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.block.embedded-query-writer",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

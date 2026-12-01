@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "d8f3a67ba026ff44d9e6ae84d416ead67c56a30134ecf72c6d94438f2315b2ea";
+    internal const string Hash = "9d070a0e0fc26b715d0b029249d7217bb81f283b7be0fe35c9a74a9232d85d66";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -5439,8 +5439,8 @@ internal static class ExpansionCatalog
             ["ddl.r02.shape", "ddl.r02.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("r03.block.statements", "r03.block.statements", SqlCapabilityState.Native,
             ["ddl.r03.shape", "ddl.r03.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("r03.entry.begin", "embedded-query-body", SqlCapabilityState.Unimplemented,
-            ["ddl.r03.shape", "ddl.r03.scope"], null, ExpansionPhase.None, "postgresql.block.embedded-query-writer", [], CommandTransportRequirement.Any),
+        new("r03.entry.begin", "embedded-query-body", SqlCapabilityState.Native,
+            ["ddl.r03.shape", "ddl.r03.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("r03.entry.begin", "r03.entry.begin", SqlCapabilityState.Native,
             ["ddl.r03.shape", "ddl.r03.scope"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("reference.children", "reference.children", SqlCapabilityState.Emulated,

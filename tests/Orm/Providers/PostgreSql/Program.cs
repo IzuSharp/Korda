@@ -43,6 +43,7 @@ internal static partial class Program
             await Inet(session, connection, services);
             await NativeEnums(connection, schema);
             await NativeDomains(connection, schema);
+            await EmbeddedBlockQueries(session, connection, schema);
             await Elapsed(session);
             await ExecuteSql("SET TIME ZONE 'Asia/Tokyo'");
             await OffsetTimeAndLocator(session);
