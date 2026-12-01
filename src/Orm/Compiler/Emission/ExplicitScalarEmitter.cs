@@ -5,6 +5,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Emission;
 
@@ -26,6 +27,13 @@ internal static class ExplicitScalarEmitter
             throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");
 
         string row = binding.ValueType.Keyword;
+        var endpoint = ((IInvocationOperation)plan.Site.Root).TargetMethod;
+        string terminal = endpoint.Name;
+        string returnType = endpoint.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
+            SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier));
+        bool asynchronous = endpoint.Parameters.Length == 3;
+        string tokenParameter = asynchronous ? ", global::System.Threading.CancellationToken cancellationToken = default" : "";
+        string tokenArgument = asynchronous ? ", cancellationToken" : "";
         string name = "Site_" + plan.Site.SiteId;
         string owner = Orm + "Generated." + name;
         var render = (InvocationExpressionSyntax)binding.Render.Syntax;
@@ -95,8 +103,9 @@ internal static class ExplicitScalarEmitter
                 }
                 internal readonly struct Invocation({{Exec}}CompiledQuery<Args,{{row}}>? plan, Args args, {{Orm}}BoundCommand<{{row}}>? fallback)
                 {
-                    internal {{row}} First({{Exec}}OrmSession session) => plan != null ? plan.First(session, args) :
-                        {{Exec}}QueryExecutionExtensions.First(fallback!, session);
+                    internal {{returnType}} {{terminal}}({{Exec}}OrmSession session{{tokenParameter}}) =>
+                        plan != null ? plan.{{terminal}}(session, args{{tokenArgument}}) :
+                        {{Exec}}QueryExecutionExtensions.{{terminal}}(fallback!, session{{tokenArgument}});
                 }
             }
             """;

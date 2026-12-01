@@ -13,7 +13,7 @@ internal static class ExplicitScalarCompiler
         ExplicitScalarBinding source, ImmutableArray<ProfileCandidate> profiles,
         ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
-        var row = terminal.Type!;
+        var row = terminal.TargetMethod.TypeArguments.Single();
         var identity = ClrIdentityBuilder.FromSymbol(row, model.Compilation);
         var runtimeType = source.ValueType.Descriptor;
         var descriptor = SqlTypeDescriptor.FromMetadata(runtimeType.Id, identity, runtimeType.Nullability, runtimeType.Facets);
@@ -51,7 +51,9 @@ internal static class ExplicitScalarCompiler
         int renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. handleSteps, profileStep]);
         int valuesStep = Step(EvaluationStepKind.Value, source.Values, renderStep);
         int bindStep = Step(EvaluationStepKind.Binding, source.Bind, renderStep, valuesStep);
-        Step(EvaluationStepKind.TerminalArgument, terminal.Arguments[1].Value, bindStep);
+        int previous = bindStep;
+        foreach (var argument in terminal.Arguments.Where(a => a.Parameter?.Ordinal != 0 && a.ArgumentKind != ArgumentKind.DefaultValue))
+            previous = Step(EvaluationStepKind.TerminalArgument, argument.Value, previous);
         var input = new ExplicitParameterInput(0, 0, ExplicitInputKind.Scalar, 0, row, descriptor, source.Handles[0],
             source.Handles[0].Syntax.Span, handleSteps[0], source.Values, source.Values.Syntax.Span, valuesStep, -1, null, 0);
         var boundary = new BindingBoundaryPlan(0, BindingBoundaryKind.ExplicitBind,

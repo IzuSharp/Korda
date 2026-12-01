@@ -548,6 +548,7 @@ internal static partial class Program
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            CheckBoundRows(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckExplicitTypes(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckBinding(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckLocalQueries(connection, services, limit, original: true);
@@ -700,6 +701,84 @@ internal static partial class Program
         var handle = Sql.Param("input", SqlTypes.Float64);
         return SqlRenderer.Render(Sql.Select(Sql.Value(handle)), SqliteProfile.Create(Read(limit, "profile")))
             .Bind(ParameterValues.Empty.With(handle, Read(input, "snapshot"))).First(Read(session, "session"));
+    }
+
+    private static int BoundRows(OrmSession session, int limit, int kind)
+    {
+        var slot = Sql.Param("bound", SqlTypes.Int32);
+        return kind switch
+        {
+            0 => SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(Read(limit, "profile")))
+                .Bind(ParameterValues.Empty.With(slot, Read(17, "snapshot"))).First(Read(session, "session")),
+            1 => SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(Read(limit, "profile")))
+                .Bind(ParameterValues.Empty.With(slot, Read(17, "snapshot"))).FirstOrDefault(Read(session, "session")),
+            2 => SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(Read(limit, "profile")))
+                .Bind(ParameterValues.Empty.With(slot, Read(17, "snapshot"))).Single(Read(session, "session")),
+            3 => SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(Read(limit, "profile")))
+                .Bind(ParameterValues.Empty.With(slot, Read(17, "snapshot"))).SingleOrDefault(Read(session, "session")),
+            _ => throw new ArgumentOutOfRangeException(nameof(kind))
+        };
+    }
+
+    private static Task<int> BoundAsyncRows(OrmSession session, int limit, int kind, CancellationToken token)
+    {
+        var slot = Sql.Param("bound", SqlTypes.Int32);
+        return kind switch
+        {
+            0 => SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(Read(limit, "profile")))
+                .Bind(ParameterValues.Empty.With(slot, Read(17, "snapshot"))).FirstAsync(Read(session, "session"), Read(token, "token")),
+            1 => SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(Read(limit, "profile")))
+                .Bind(ParameterValues.Empty.With(slot, Read(17, "snapshot"))).FirstOrDefaultAsync(Read(session, "session"), Read(token, "token")),
+            2 => SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(Read(limit, "profile")))
+                .Bind(ParameterValues.Empty.With(slot, Read(17, "snapshot"))).SingleAsync(Read(session, "session"), Read(token, "token")),
+            3 => SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(Read(limit, "profile")))
+                .Bind(ParameterValues.Empty.With(slot, Read(17, "snapshot"))).SingleOrDefaultAsync(Read(session, "session"), Read(token, "token")),
+            _ => throw new ArgumentOutOfRangeException(nameof(kind))
+        };
+    }
+
+    private static string? BoundDefaultText(OrmSession session, int limit)
+    {
+        var slot = Sql.Param("text", SqlTypes.Text);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(limit))
+            .Bind(ParameterValues.Empty.With(slot, "hello")).SingleOrDefault(session);
+    }
+
+    private static Task<string?> BoundDefaultTextAsync(OrmSession session, int limit)
+    {
+        var slot = Sql.Param("text", SqlTypes.Text);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(limit))
+            .Bind(ParameterValues.Empty.With(slot, "optional")).SingleOrDefaultAsync(session);
+    }
+
+    private static void CheckBoundRows(OrmSession session, int limit)
+    {
+        for (int kind = 0; kind < 4; kind++)
+        {
+            foreach (bool original in new[] { true, false })
+            {
+                Events.Clear();
+                int row = original ? OriginalBoundRows(session, limit, kind) : BoundRows(session, limit, kind);
+                if (row != 17 || string.Join(',', Events) != "profile,snapshot,session")
+                    throw new Exception("The synchronous bound terminal changed its result or argument order.");
+                Events.Clear();
+                var result = original ? OriginalBoundAsyncRows(session, limit, kind, default) : BoundAsyncRows(session, limit, kind, default);
+                if (result.GetAwaiter().GetResult() != 17 || string.Join(',', Events) != "profile,snapshot,session,token")
+                    throw new Exception("The asynchronous bound terminal changed its result or argument order.");
+                Events.Clear();
+                var canceled = new CancellationToken(canceled: true);
+                try
+                {
+                    _ = original ? OriginalBoundAsyncRows(session, limit, kind, canceled) : BoundAsyncRows(session, limit, kind, canceled);
+                    throw new Exception("The pre-canceled bound call returned a task.");
+                }
+                catch (OperationCanceledException error) when (error.CancellationToken == canceled) { }
+                if (string.Join(',', Events) != "profile,snapshot,session,token")
+                    throw new Exception("The canceled bound call reordered its inputs.");
+            }
+        }
+        if (BoundDefaultText(session, limit) != "hello" || BoundDefaultTextAsync(session, limit).GetAwaiter().GetResult() != "optional")
+            throw new Exception("Nullable reference result or optional cancellation token changed.");
     }
 
     private static void CheckExplicitTypes(OrmSession session, int limit)
