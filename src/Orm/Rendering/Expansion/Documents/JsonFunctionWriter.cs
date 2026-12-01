@@ -17,6 +17,15 @@ internal static class JsonFunctionWriter
         if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor) return "real";
         if (type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor) return "date";
         if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor) return "uuid";
+        if (type.Facets.Precision is int precision and >= 0 and <= 6)
+        {
+            var full = type with { Facets = type.Facets with { Precision = 6 } };
+            string digits = precision.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            if (full == SqlTypes.Time.Descriptor || full == SqlTypes.NullableTime.Descriptor) return $"time({digits})";
+            if (full == SqlTypes.OffsetTime.Descriptor || full == SqlTypes.NullableOffsetTime.Descriptor) return $"time({digits}) with time zone";
+            if (full == SqlTypes.Timestamp.Descriptor || full == SqlTypes.NullableTimestamp.Descriptor) return $"timestamp({digits})";
+            if (full == SqlTypes.TimestampTz.Descriptor || full == SqlTypes.NullableTimestampTz.Descriptor) return $"timestamp({digits}) with time zone";
+        }
         return ReturningType(type);
     }
 
@@ -243,6 +252,10 @@ internal static class JsonFunctionWriter
                         "int16" or "int32" or "int64" or "float32" or "float64" => ("(+(", "))"),
                         "uuid" => ("pg_catalog.uuid_in(pg_catalog.uuid_out(", "))"),
                         "date" => ("pg_catalog.date_in(pg_catalog.date_out(", "))"),
+                        // Adding a zero interval would fold the valid timetz endpoint 24:00 to 00:00.
+                        "time" => ("pg_catalog.time_in(pg_catalog.time_out(", "), 0::pg_catalog.oid, 6)"),
+                        "timetz" => ("pg_catalog.timetz_in(pg_catalog.timetz_out(", "), 0::pg_catalog.oid, 6)"),
+                        "timestamp" or "timestamptz" => ("((", ") OPERATOR(pg_catalog.+) INTERVAL '0')"),
                         "boolean" => ("((", ") = TRUE)"),
                         "text" => ("((", ") || ''::text)"),
                         "json" => ("pg_catalog.json_in(pg_catalog.json_out(", "))"),
