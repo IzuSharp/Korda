@@ -69,6 +69,9 @@ internal static class MySqlResultConversions
                     when typeId == parameterType && typeId is "int16" or "int32" or "int64":
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
                     when typeId == literalType && typeId is "int16" or "int32":
+                // MariaDB widens the CASE used for a filtered integer extremum.
+                case AggregateCallNode { Operation: AggregateId.Min or AggregateId.Max, Filter: not null, ResultType.Id.Value: var extremumType }
+                    when family == DatabaseFamily.MariaDb && typeId == extremumType && typeId is "int16" or "int32":
                 // These aggregate writers explicitly CAST signed, widening narrow integral results on the wire.
                 case AggregateCallNode { Operation: AggregateId.Mode or AggregateId.MinBy or AggregateId.MaxBy or
                     AggregateId.BitAndAgg or AggregateId.BitNandAgg or AggregateId.BitNorAgg or AggregateId.BitOrAgg or

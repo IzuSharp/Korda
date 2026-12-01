@@ -52,6 +52,7 @@ internal static partial class ArrayQueryCases
             using Korda.Orm.Execution;
             class InvalidAggregate
             {
+                string Unmapped(OrmSession s) => Sql.Select(Sql.GroupConcat(Sql.Literal("x")).WithAggregateField(Sql.Literal("y")).GetAggregateField()!.AsField(SqlTypes.Text)).First(s);
                 long Star(OrmSession s) => Sql.Select(Sql.CountDistinct(Sql.Asterisk())).First(s);
                 string Separator(OrmSession s) => Sql.Select(Sql.Min(Sql.One()).GetAggregateSeparator()!.AsField(SqlTypes.Text)).First(s);
                 int Changed(OrmSession s) => Sql.Select(Sql.Min(Sql.One()).WithAggregateField(Sql.Literal("text")).GetAggregateField()!.AsField(SqlTypes.Int32)).First(s);
@@ -69,9 +70,10 @@ internal static partial class ArrayQueryCases
         {
             var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
                 Convert.ToHexStringLower(text.GetChecksum().AsSpan()), policy, profiles, catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != ordinary.Length || sites.Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC008") ||
-                !sites.Select(s => s.Diagnostic!.Message).SequenceEqual(ordinary))
-                throw new InvalidDataException("Aggregate input diagnostics: " + string.Join(", ", sites.Select(s => s.Diagnostic)));
+            if (sites.Length != ordinary.Length + 1 || sites.Any(s => s.Plan is not null) || sites[0].Diagnostic?.Code != "ORMPC004" ||
+                !sites.Skip(1).All(s => s.Diagnostic?.Code == "ORMPC008") || !sites.Skip(1).Select(s => s.Diagnostic!.Message).SequenceEqual(ordinary))
+                throw new InvalidDataException("Aggregate input diagnostics: " + string.Join(", ", sites.Select(s =>
+                    s.Diagnostic?.ToString() ?? "routes: " + string.Join("/", s.Plan!.StructuralQuery?.ReceiverOperations.Values ?? []) + "; templates: " + string.Join(", ", s.Plan!.Variants.SelectMany(v => v.Templates.Values).Select(t => t.Sql)))));
         }
 
         static string Error(Action run, string code)

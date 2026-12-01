@@ -40,7 +40,7 @@ internal sealed partial class StructuralSqlOperand
             _ => throw StructuralSetAggregate.Unknown(call)
         };
         if (!binding.ReceiverOperations.IsEmpty)
-            RecordReceiverOperation(binding, input, StructuralAggregateModel.Receiver(operands[0], call));
+            RecordReceiverOperation(binding, input, StructuralAggregateModel.Receiver(method.Name, operands[0], call));
         IncludesStructuralQuery = true;
         recipes.Add(binding.ReplayRecipeId);
         return true;

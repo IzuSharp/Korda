@@ -23,17 +23,25 @@ internal sealed class StructuralAggregateModel(string name, object?[] arguments,
         _ => throw StructuralSetAggregate.Unknown(at)
     };
 
-    internal static string Receiver(object? field, IOperation at) =>
-        field is IFieldPayload operand ? SqlSemanticBuilder.AsAggregate(operand.Node).Operation switch
+    internal static string Receiver(string method, object? field, IOperation at)
+    {
+        if (field is not IFieldPayload operand) throw StructuralSetAggregate.Unknown(at);
+        var aggregate = SqlSemanticBuilder.AsAggregate(operand.Node).Operation;
+        bool input = method is nameof(AggregateModel.GetAggregateField) or nameof(AggregateModel.WithAggregateField);
+        bool value = method is nameof(AggregateModel.GetAggregateValue) or nameof(AggregateModel.WithAggregateValue);
+        bool distinct = method == nameof(AggregateModel.GetAggregateDistinct);
+        return aggregate switch
         {
-            AggregateId.AnyValue or AggregateId.ApproxCountDistinct or AggregateId.ApproxCountLargeDistinct or
-                AggregateId.Count or AggregateId.CountLarge or AggregateId.Avg or AggregateId.Max or AggregateId.Min or
-                AggregateId.Sum or AggregateId.Product => "general",
-            AggregateId.MaxBy or AggregateId.MinBy or AggregateId.Median or AggregateId.Mode or
-                AggregateId.StddevPop or AggregateId.StddevSamp or AggregateId.VarPop or AggregateId.VarSamp => "statistical",
-            AggregateId.ArrayAgg or AggregateId.ListAgg or AggregateId.BinaryListAgg or AggregateId.GroupConcat or
-                AggregateId.BitAndAgg or AggregateId.BitNandAgg or AggregateId.BitNorAgg or AggregateId.BitOrAgg or
-                AggregateId.BitXNorAgg or AggregateId.BitXorAgg or AggregateId.BoolAnd or AggregateId.BoolOr or AggregateId.Every => "collection",
+            AggregateId.AnyValue or AggregateId.ApproxCountDistinct or AggregateId.ApproxCountLargeDistinct when input => "general",
+            AggregateId.Count or AggregateId.CountLarge or AggregateId.Avg or AggregateId.Max or AggregateId.Min or
+                AggregateId.Sum or AggregateId.Product when input || distinct => "general",
+            AggregateId.MaxBy or AggregateId.MinBy when value => "statistical",
+            AggregateId.Median or AggregateId.Mode or AggregateId.StddevPop or AggregateId.StddevSamp or
+                AggregateId.VarPop or AggregateId.VarSamp when input => "statistical",
+            AggregateId.ArrayAgg or AggregateId.ListAgg or AggregateId.BinaryListAgg when input || distinct => "collection",
+            AggregateId.BitAndAgg or AggregateId.BitNandAgg or AggregateId.BitNorAgg or AggregateId.BitOrAgg or
+                AggregateId.BitXNorAgg or AggregateId.BitXorAgg when value => "collection",
             _ => throw StructuralSetAggregate.Unknown(at)
-        } : throw StructuralSetAggregate.Unknown(at);
+        };
+    }
 }
