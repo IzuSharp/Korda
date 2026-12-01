@@ -48,7 +48,7 @@ internal static class ExpressionChecks
         Verify(2147483648u, uint.MaxValue, SqlTypes.UInt32);
         Verify(System.Numerics.BigInteger.MinusOne << 112, System.Numerics.BigInteger.One << 113, SqlTypes.DecimalInteger);
 
-        var domain = SqlTypes.Define<sbyte>(SqlTypes.Int8.Descriptor with { Facets = new(Domain: "rating") });
+        var domain = SqlTypes.Define<int>(SqlTypes.Int32.Descriptor with { Facets = new(Domain: "rating") });
         var custom = Users.Column("rating", domain);
         Failure("KORM-TYPE-004", () => custom.Gt(custom));
 
