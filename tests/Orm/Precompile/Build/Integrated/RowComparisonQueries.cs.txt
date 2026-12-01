@@ -20,6 +20,10 @@ internal static class CompiledRows
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(number("left number")), Sql.Value<string>(text("left text")!))
             .Eq(f2: Sql.Value<string>(text("right text")!), f1: Sql.Value(number("right number")))).FirstOrDefault(session());
 
+    internal static int RawValues(Func<string, int> number, Func<string, string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.RowValues(v2: text("left text"), v1: number("left number"))
+            .Eq(Sql.RowValues(v2: text("right text"), v1: number("right number")))).FirstOrDefault(session());
+
     internal static int TokenRow(Func<string, int> read, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(
             right: Sql.Row(Sql.Value(read("right"))), comparison: ComparisonKind.Lt,

@@ -153,7 +153,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             }
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                ((signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
+                (binding.OperationId == "row.constructor" ||
+                 (signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
                  allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == expected))
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));

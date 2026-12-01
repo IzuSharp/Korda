@@ -74,6 +74,30 @@ internal static class RowComparisonConsumer
                 catch (FormatException error) when (error.Message == "unselected") { }
                 if (string.Join(",", reads) != "selected,failed") throw new Exception("The session ran after a discarded component failed.");
             }
+            var rawReads = new List<string>();
+            string? rawText = "row";
+            int ReadNumber(string name) { rawReads.Add(name); return 7; }
+            string ReadText(string name) { rawReads.Add(name); return rawText!; }
+            OrmSession RawSession() { rawReads.Add("session"); return session; }
+            long rawStart = Sql.Param("start", SqlTypes.Int32).Id.Value;
+            int raw = original ? OriginalRows.RawValues(ReadNumber, ReadText, RawSession) :
+                CompiledRows.RawValues(ReadNumber, ReadText, RawSession);
+            long rawSlots = Sql.Param("end", SqlTypes.Int32).Id.Value - rawStart - 1;
+            if (raw != 1 || rawSlots != (!original && hit ? 0 : 4) ||
+                !rawReads.SequenceEqual(["left text", "left number", "right text", "right number", "session"]))
+                throw new Exception("A typed raw row changed capture order or dispatch.");
+            rawText = null;
+            rawReads.Clear();
+            try
+            {
+                _ = original ? OriginalRows.RawValues(ReadNumber, ReadText, RawSession) :
+                    CompiledRows.RawValues(ReadNumber, ReadText, RawSession);
+                throw new Exception("An inferred raw text row accepted NULL.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004") { }
+            if (!rawReads.SequenceEqual(["left text", "left number"]))
+                throw new Exception("The raw row did not evaluate all arguments before capturing its required text.");
+
             var tokenReads = new List<string>();
             int ReadToken(string name) { tokenReads.Add(name); return name == "right" ? 2 : 1; }
             OrmSession TokenSession() { tokenReads.Add("session"); return session; }

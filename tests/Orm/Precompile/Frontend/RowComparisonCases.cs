@@ -24,15 +24,19 @@ internal static class RowComparisonCases
                 ? $"({carriers[i - 1]}){side}[{i - 1}]" : $"{side}[{i - 1}]";
             string Fields(string side, bool mixed = true) => string.Join(", ", Enumerable.Range(1, degree).Reverse().Select(i =>
                 $"f{i}: Sql.Value({Value(side, i, mixed)})"));
+            string RawRow(string side, bool mixed) => "Sql.RowValues(" + string.Join(", ", Enumerable.Range(1, degree).Reverse()
+                .Select(i => $"v{i}: {Value(side, i, mixed)}")) + ")";
             string Row(string side, bool mixed = true) => $"Sql.Row({Fields(side, mixed)})";
             string[] fieldComparisons = ["Eq", "Ne", "Gt", "Ge", "Lt", "Le", "IsDistinctFrom", "IsNotDistinctFrom"];
-            string[] operations = [.. comparisons, .. fieldComparisons.Select(op => "WithFields" + op),
+            string[] operations = ["RawValues", "MixedRawValues", .. comparisons, .. fieldComparisons.Select(op => "WithFields" + op),
                 .. fieldComparisons.Select(op => "TokenRow" + op), .. fieldComparisons.Select(op => "TokenFields" + op),
                 .. Enumerable.Range(1, degree).Select(i => $"Field{i}")];
             foreach (var op in operations)
             {
                 string condition = op switch
                 {
+                    "RawValues" => $"{RawRow("a", false)}.Eq({Row("b", false)})",
+                    "MixedRawValues" => $"{RawRow("a", true)}.Eq({RawRow("b", true)})",
                     "IsNull" or "IsNotNull" or "In" or "NotIn" => $"{Row("a")}.{op}()",
                     "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric" =>
                         $"{Row("a")}.{op}(upper: {Row("b")}, lower: {Row("a")})",

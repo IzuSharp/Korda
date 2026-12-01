@@ -10,6 +10,9 @@ internal static class FixedRowComparison
     internal static bool Supports(MethodBinding binding, IMethodSymbol method)
     {
         if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty || method.TypeArguments.Any(t => ScalarValueType.Find(t.SpecialType) is null)) return false;
+        if (binding.OperationId == "row.constructor" && method.Name == nameof(Sql.RowValues))
+            return method.Parameters.Length == method.Arity && method.Parameters.Select(p => p.Type)
+                .SequenceEqual(method.TypeArguments, SymbolEqualityComparer.Default);
         if (binding.OperationId == "row.constructor")
             return method.Parameters.Length == method.Arity && method.Parameters.All(p =>
                 p.Type is INamedTypeSymbol { MetadataName: "Field`1", ContainingNamespace.Name: "Orm" });
@@ -113,7 +116,38 @@ internal sealed partial class ScalarFieldCompiler
     {
         if (expression.Binding.OperationId != "row.constructor")
             throw new InvalidOperationException("A fixed row requires a proved constructor.");
-        return [.. expression.Operands.Select(Field)];
+        if (expression.RawOperands.IsEmpty) return [.. expression.Operands.Select(Field)];
+        try
+        {
+            return [.. expression.RawOperands.Select(raw =>
+                RawRowField(expression.Invocation.TargetMethod.Parameters[raw.ParameterOrdinal].Type.SpecialType, raw.CaptureOrdinal))];
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-TYPE-004")
+        {
+            throw new ScalarValidationException(expression.Invocation, error);
+        }
+    }
+
+    private IField RawRowField(SpecialType carrier, int slot) => carrier switch
+    {
+        SpecialType.System_SByte => RawRowField<sbyte>(slot),
+        SpecialType.System_Byte => RawRowField<byte>(slot),
+        SpecialType.System_Int16 => RawRowField<short>(slot),
+        SpecialType.System_UInt16 => RawRowField<ushort>(slot),
+        SpecialType.System_UInt32 => RawRowField<uint>(slot),
+        SpecialType.System_Int32 => RawRowField<int>(slot),
+        SpecialType.System_Int64 => RawRowField<long>(slot),
+        SpecialType.System_String => RawRowField<string>(slot),
+        SpecialType.System_Boolean => RawRowField<bool>(slot),
+        SpecialType.System_Double => RawRowField<double>(slot),
+        SpecialType.System_Decimal => RawRowField<decimal>(slot),
+        _ => throw new InvalidOperationException("Expected a proved scalar row carrier.")
+    };
+
+    private Field<T> RawRowField<T>(int slot)
+    {
+        var type = RowValueType<T>.Type();
+        return new(type, Captured(slot, type.Descriptor), ParameterValues.Empty);
     }
 
     private IField Field(ScalarExpressionPlan child) => child.Invocation.TargetMethod.ReturnType switch
