@@ -14,6 +14,11 @@ internal static class AdvancedTests
         var length = Sql.Select(Sql.JsonArrayLength(Sql.Value(Sql.Json("[null,17]")))).Single(session);
         if (jsonNull.JsonData() != "null" || sqlNull is not null || length != 2)
             throw new Exception("A projected JSON parameter or its array length changed its SQL type or value.");
+        var array = Sql.JsonArray(Sql.Literal<string?>(null));
+        var present = Sql.Select(Sql.JsonGetElement(array, Sql.Zero())).Single(session);
+        var missing = Sql.Select(Sql.JsonGetElement(array, Sql.One())).Single(session);
+        if (present?.JsonData() != "null" || missing.HasValue)
+            throw new Exception("JSON extraction lost a JSON null or assigned a value to a missing element.");
         string json = """{"n":17,"v":"O'Reilly"}""";
         var local = new DateTime(2032, 3, 4, 5, 6, 7, DateTimeKind.Unspecified).AddTicks(1234560);
         var instant = new DateTimeOffset(DateTime.SpecifyKind(local,DateTimeKind.Utc));
