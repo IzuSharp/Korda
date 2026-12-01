@@ -45,7 +45,8 @@ internal static class CompiledSiteEmitter
             if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && plan.DtoProjection is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
-        else if (!(plan.Ddl is null ? SchemaCommandCompiler.IsTerminal(call, boundary.Operation.BindingId) : StaticDdlCompiler.IsTerminal(call, boundary.Operation.BindingId)))
+        else if (!(plan.DeclaredCommand is not null ? DeclaredCommandCompiler.IsTerminal(call, boundary.Operation.BindingId) :
+            plan.Ddl is not null ? StaticDdlCompiler.IsTerminal(call, boundary.Operation.BindingId) : SchemaCommandCompiler.IsTerminal(call, boundary.Operation.BindingId)))
             return false;
         var queryOperand = call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value;
         if (command is not null && queryOperand is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast)
@@ -64,6 +65,11 @@ internal static class CompiledSiteEmitter
         if (command is not null)
         {
             if (command.Clause.Syntax != query || plan.Captures.Length != (command.Comparison is null && command.Assignment is null ? 0 : 1) || plan.ResultShape is not null) return false;
+        }
+        else if (plan.DeclaredCommand is { } declared)
+        {
+            if (declared.Constructor.Syntax != query || plan.ResultShape is not null ||
+                declared.Fields.Any(f => !ScalarExpressionEmitter.Supports(f))) return false;
         }
         else if (plan.Ddl is { } ddl)
         {
@@ -131,6 +137,8 @@ internal static class CompiledSiteEmitter
         string helpers, replayQuery;
         if (command is not null)
             (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(command, plan, replay, qualified);
+        else if (plan.DeclaredCommand is { } sql)
+            (edits, helpers, replayQuery) = DeclaredCommandEmitter.Build(plan, sql, replay, qualified);
         else if (plan.Ddl is { } definition)
         {
             edits = [new(query.Span, "new " + qualified + ".Args()")];
@@ -203,7 +211,7 @@ internal static class CompiledSiteEmitter
                 index++;
             }
         }
-        string fallback = plan.Ddl is not null ? "DdlExecutionExtensions" : plan.SchemaCommand is not null ? "MutationExecutionExtensions" : "QueryExecutionExtensions";
+        string fallback = plan.Ddl is not null ? "DdlExecutionExtensions" : plan.IsNonQuery ? "MutationExecutionExtensions" : "QueryExecutionExtensions";
         return $$"""
             #nullable enable
             namespace Korda.Orm.Generated;

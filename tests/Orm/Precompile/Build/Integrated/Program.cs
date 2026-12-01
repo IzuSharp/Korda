@@ -77,6 +77,7 @@ internal static class Program
         {
             // The Off binary executes the specific Fluent method removed by the linker.
         }
+        CheckDeclared(connection, OrmSession.Borrow(connection, SqliteProfile.Create(), probeServices), enabled);
         foreach (int limit in new[] { 32766, 41 })
         {
             var profile = SqliteProfile.Create(limit);
@@ -159,6 +160,34 @@ internal static class Program
         File.WriteAllText(args[1], CurrentDocument() + "\n" + caller);
         Console.WriteLine($"{args[0]} native routes, capture effects, checked overflow and ordinary DTO mapping passed.");
     }
+    private static void CheckDeclared(SqliteConnection connection, OrmSession session, bool compiled)
+    {
+        using var control = connection.CreateCommand();
+        control.CommandText = "CREATE TABLE counters (x INTEGER, y INTEGER, z INTEGER)";
+        control.ExecuteNonQuery();
+        const string insert = "INSERT INTO counters (x, y, z) VALUES ({1}, {0}, {1})";
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        int count = Sql.Command(SqliteProfile.Create(), insert, Sql.Value(Read(7, "first")), Sql.Value(Read(42, "second")))
+            .Execute(Read(session, "session"));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (count != 1 || slots != (compiled ? 0 : 2) || string.Join(',', Events) != "first,second,session")
+            throw new Exception("Declared command changed the count, capture route or operand order.");
+        Events.Clear();
+        var token = new CancellationToken(canceled: true);
+        try
+        {
+            MutationExecutionExtensions.ExecuteAsync(cancellationToken: Read(token, "token"), session: Read(session, "session"),
+                command: Sql.Command(SqliteProfile.Create(), insert, Sql.Value(Read(1, "first")), Sql.Value(Read(2, "second"))))
+                .GetAwaiter().GetResult();
+            throw new Exception("Canceled declared command completed.");
+        }
+        catch (OperationCanceledException error) when (error.CancellationToken == token) { }
+        control.CommandText = "SELECT x || ',' || y || ',' || z || ',' || count(*) FROM counters";
+        if (control.ExecuteScalar() as string != "42,7,42,1" || string.Join(',', Events) != "token,session,first,second")
+            throw new Exception("Declared command changed physical parameters, cancellation or named argument order.");
+    }
+
     private static void CheckDdl(SqliteConnection db, OrmSession session)
     {
         using var control = db.CreateCommand();

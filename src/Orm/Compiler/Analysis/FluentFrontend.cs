@@ -105,11 +105,13 @@ internal static class FluentFrontend
                 Lower(rejected => ExplicitScalarCompiler.Compile(model, site, terminal, binding, profiles, rejected, token));
         }
         bool ddlTerminal = StaticDdlCompiler.IsTerminal(terminal, endpoint.OperationId);
-        if (ddlTerminal || SchemaCommandCompiler.IsTerminal(terminal, endpoint.OperationId))
+        bool declaredTerminal = DeclaredCommandCompiler.IsTerminal(terminal, endpoint.OperationId);
+        if (ddlTerminal || declaredTerminal || SchemaCommandCompiler.IsTerminal(terminal, endpoint.OperationId))
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            if (declaredTerminal) return Lower(rejected => DeclaredCommandCompiler.Compile(model, site, terminal, endpoint, matcher, profiles, rejected, token));
             if (ddlTerminal)
             {
                 var ddl = StaticDdlCompiler.Prove(terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value, matcher, out var problem);
