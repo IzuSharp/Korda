@@ -11,7 +11,7 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal sealed record ScalarProblem(IOperation Origin, string Code, string Reason);
 
-internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token)
+internal sealed partial class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token)
 {
     internal SqlTypeDescriptor Int32Descriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_Int32), model.Compilation);
     internal SqlTypeDescriptor TextDescriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_String), model.Compilation);
@@ -71,6 +71,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
             return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
         if (id?.StartsWith("model.a03.castmodel.", StringComparison.Ordinal) == true) return CastModel(call, binding, parentGroup);
+        if (ScalarCaseStage.Matches(id)) return CaseStage(call, binding, parentGroup);
         if (ScalarConditional.Matches(id)) return Conditional(call, binding, parentGroup);
         if (ScalarPattern.Matches(binding)) return Pattern(call, binding, parentGroup);
         if (ScalarConversion.IsOperation(id)) return Conversion(call, binding, parentGroup);
@@ -678,7 +679,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
     private ImmutableArray<RawOperandCapture> FinishGroup(IInvocationOperation call, MethodBinding binding,
         BoundOperation operation, ImmutableArray<EvaluationGroupInput>.Builder inputs, int group, int? parentGroup,
-        IReadOnlyList<SqlTypeDescriptor>? elementTypes = null, SqlTypeDescriptor? scalarType = null)
+        IReadOnlyList<SqlTypeDescriptor>? elementTypes = null, SqlTypeDescriptor? scalarType = null, IReadOnlyDictionary<int, SqlTypeDescriptor>? rawTypes = null)
     {
         // All operands have been evaluated in C# source order. The registered Fluent body
         // snapshots its raw arguments in declared parameter order, even for named calls.
@@ -695,7 +696,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
             var descriptor = Metadata(value.ParameterType, model.Compilation,
                 elementTypes is not null ? elementTypes[value.ExpandedElementIndex!.Value] :
-                scalarType ?? (ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null));
+                rawTypes?.GetValueOrDefault(value.ParameterOrdinal) ?? scalarType ?? (ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null));
             Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
                 capture, null, step, result.Count));
             result.Add(new(result.Count, ordinal, value.ParameterType, descriptor));

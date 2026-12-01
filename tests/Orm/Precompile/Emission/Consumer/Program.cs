@@ -881,6 +881,23 @@ internal static partial class Program
         }
     }
 
+    private static void CheckStagedCases(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var simple = Sql.Select(Sql.Case().Value(Read(5, "input"), SqlTypes.Int32).When(result: Read(21L, "result"),
+            match: Read(5, "match"), type: SqlTypes.Int64).When(7, Sql.Value(Read(8L, "later"))).Else(Read(13L, "else")))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var searched = Sql.Select(Sql.Case().When(Sql.Unknown(), Sql.Value(Read(14, "ignored")))
+            .When(Sql.True(), Read(19, "chosen")).End()).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var empty = Sql.Select(Sql.Case().When(Sql.True(), Sql.Select(Sql.Value(Read(9, "empty"))).Where(Sql.False())).End())
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (simple != 21L || searched != 19 || empty is not null || slots != (limit == 32766 ? 0 : 9) ||
+            string.Join(",", Events) != "input,result,match,later,else,ignored,chosen,empty")
+            throw new Exception("Staged CASE changed value/result pairing, NULL subquery results, capture count or C# source order.");
+    }
+
     private static void CheckConditionalFunctions(SqliteConnection db, SqliteServices services, int limit)
     {
         Events.Clear();
@@ -989,6 +1006,7 @@ internal static partial class Program
             CheckRecordPredicate(connection, services, limit);
             CheckScalarConversions(connection, services, limit);
             CheckConversionOperands(connection, services, limit);
+            CheckStagedCases(connection, services, limit);
             CheckConditionalFunctions(connection, services, limit);
             CheckTextPatterns(connection, services, limit);
             CheckCastModel(connection, services, limit);

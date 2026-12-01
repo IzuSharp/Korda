@@ -30,7 +30,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is RecordPredicate or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is RecordPredicate or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -172,7 +172,7 @@ internal sealed class ScalarExpressionEmitter
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
         bool witness = node.Binding.OperationId == "model.a00.field-operand.typed";
-        bool instanceMethod = witness || node.Binding.OperationId == "declared.condition";
+        bool instanceMethod = witness || node.Binding.OperationId == "declared.condition" || node.ConstantValue is ScalarCaseStage && call.Instance != null;
         var receiver = instanceMethod ? call.Instance : method.IsExtensionMethod
             ? call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value : null;
         if (receiver is not null && syntax.Expression is MemberAccessExpressionSyntax access &&
@@ -275,8 +275,10 @@ internal sealed class ScalarExpressionEmitter
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
                 if (capture is int ordinal)
                 {
+                    SqlTypeDescriptor slotDescriptor() => site.Captures[ordinal].Descriptor;
                     bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method) ||
-                        node.ConstantValue is ScalarConversion { RawMember: nameof(SqlTypes.NullableText) } or ScalarPattern { RawTypeMember: nameof(SqlTypes.NullableText) } or ScalarConditional { RawMember: nameof(SqlTypes.NullableText) };
+                        node.ConstantValue is ScalarConversion { RawMember: nameof(SqlTypes.NullableText) } or ScalarPattern { RawTypeMember: nameof(SqlTypes.NullableText) } or ScalarConditional { RawMember: nameof(SqlTypes.NullableText) } ||
+                        node.ConstantValue is ScalarCaseStage && slotDescriptor() == SqlTypes.NullableText.Descriptor;
                     var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
                     if ((uint)ordinal >= (uint)site.Captures.Length || site.Captures[ordinal] is not { CaptureGuard: null } slot ||
                         slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != scalar ||
@@ -287,6 +289,8 @@ internal sealed class ScalarExpressionEmitter
                     string descriptor = node.ConstantValue is ScalarConversion { RawMember: { } sourceMember } ? Orm + "SqlTypes." + sourceMember :
                         method.Parameters.Any(p => p.Name == "type") ? "@type" :
                         inferredText ? Orm + "Sql.GetDataType<" + scalar.SourceKeyword(parameter.Type) + ">()" : Orm + "SqlTypes." + scalar.Member;
+                    if (node.ConstantValue is ScalarCaseStage)
+                        descriptor = inferredText ? Orm + "Sql.GetDataType<" + scalar.SourceKeyword(parameter.Type) + ">()" : Orm + "SqlTypes." + scalar.Member;
                     sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
@@ -305,6 +309,11 @@ internal sealed class ScalarExpressionEmitter
                 if (node.ConstantValue is ScalarConversion conversion)
                 {
                     if (parameter.Name != "source") replayOperands.Add(Orm + "SqlTypes." + conversion.TargetMember);
+                }
+                else if (node.ConstantValue is ScalarCaseStage stage)
+                {
+                    if (parameter.Name == "resultType")
+                        replayOperands.Add(Orm + "SqlTypes." + stage.DeclaredMember);
                 }
                 else if (node.ConstantValue is ScalarCastModel cast) replayOperands.Add(Orm + "SqlTypes." + cast.TargetMember);
                 else if (witness) replayOperands.Add(Orm + "SqlTypes." + declared.Member);
@@ -343,6 +352,10 @@ internal sealed class ScalarExpressionEmitter
             "declared.condition" when recipe == "Korda.Orm.SqlFragment.AsCondition" => children[0].Replay + ".AsCondition()",
             "model.a00.field-operand.typed" when recipe == "Korda.Orm.SqlFieldOperand.AsField" =>
                 children[0].Replay + ".AsField(" + replayOperands.Single() + ")",
+            _ when node.ConstantValue is ScalarCaseStage && instanceMethod =>
+                children[0].Replay + "." + method.Name + "(" + string.Join(", ", replayOperands) + ")",
+            _ when node.ConstantValue is ScalarCaseStage && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
+                "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
             _ when node.ConstantValue is ScalarConditional && node.Binding.OperationId == "atom.a07.nullIf" =>
                 Orm + "FieldOperations." + method.Name + "(" + string.Join(", ", replayOperands) + ")",
             _ when node.ConstantValue is ScalarConversion { RawMember: not null } && method.Parameters.Length == 1 =>

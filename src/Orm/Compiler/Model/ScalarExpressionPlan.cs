@@ -27,6 +27,14 @@ internal sealed record ScalarConversion(ScalarValueType Source, string TargetMem
         "model.a03.field.nullable" or "model.a03.field.nullablereference";
 }
 
+internal sealed record ScalarCaseStage(SqlTypeDescriptor? Value, SqlTypeDescriptor? Result, string? DeclaredMember)
+{
+    internal static bool Matches(string? id) => id is "atom.a07.case.deferred" or "atom.a07.case.operand" or
+        "atom.a07.choose.deferred" or "atom.a07.choose.operand" or "atom.a07.decode.deferred" or "atom.a07.value.start" or
+        "atom.a07.when" or "atom.a07.when.first" or "atom.a07.when.searched" or "atom.a07.when.simple" or "atom.a07.when.start" or
+        "atom.a07.else.searched" or "atom.a07.else.simple" or "atom.a07.end.searched" or "atom.a07.end.simple";
+}
+
 internal sealed record ScalarConditional(string ResultMember, string RawMember)
 {
     internal static bool Matches(string? id) => id is "atom.a07.if" or "atom.a07.iif" or "atom.a07.nvl2" or
