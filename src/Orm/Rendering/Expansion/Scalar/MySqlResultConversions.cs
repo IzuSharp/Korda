@@ -35,6 +35,8 @@ internal static class MySqlResultConversions
             node = SqlSemanticBuilder.Unalias(node);
             switch (node)
             {
+                // Signed integer literals can use BIGINT on the wire even when their declared type is Int32.
+                case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: "int32" } when typeId == "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
                 case CastNode { ValuesParameterType: true, ResultType.Id.Value: "float32" } when typeId == "float32":
                     return true;

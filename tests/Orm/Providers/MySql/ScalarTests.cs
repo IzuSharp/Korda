@@ -48,6 +48,25 @@ internal static class ScalarTests
             new(1, inexact.GetName(1), typeof(float), false)));
     }
 
+    internal static async Task Int32Literals(OrmSession session, SqlProfile profile)
+    {
+        foreach (int value in new[] { 1, -1, int.MaxValue, int.MinValue })
+        {
+            var query = Sql.Select(Sql.Literal(value, SqlTypes.Int32).As("number"));
+            if (await query.SingleAsync(session) != value)
+                throw new InvalidOperationException("An Int32 SQL literal changed on the wire.");
+        }
+        var source = Sql.Select(Sql.One().As("number")).AsTable("literal_value");
+        var derived = Sql.Select(source.Column("number", SqlTypes.Int32)).From(source);
+        if (await derived.SingleAsync(session) != 1)
+            throw new InvalidOperationException("An aliased derived literal lost its result reader.");
+
+        var table = Table.Define(new(["physical_column"]));
+        var ordinary = Sql.Select(table.Column("number", SqlTypes.Int32)).From(table);
+        if (SqlRenderer.Render(ordinary, profile).Result.Columns[0].ConversionId is not null)
+            throw new InvalidOperationException("An ordinary Int32 column acquired a literal conversion.");
+    }
+
     internal static async Task FloatingFunctions(OrmSession session)
     {
         double adjacent = Math.BitIncrement(1d);
