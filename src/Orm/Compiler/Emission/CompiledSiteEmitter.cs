@@ -61,12 +61,12 @@ internal static class CompiledSiteEmitter
             return false;
         var expression = plan.ScalarExpression;
         var choice = plan.Conditional;
-        bool wholeQuery = plan.ArrayInputQuery is not null || plan.StructuralQuery is not null || plan.FixedCte is not null || plan.DtoProjection is not null || plan.IsNonQuery || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
+        bool wholeQuery = plan.StructuralInputQuery is not null || plan.StructuralQuery is not null || plan.FixedCte is not null || plan.DtoProjection is not null || plan.IsNonQuery || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
         if (plan.FixedCte is { } cte)
         {
             if (cte.With.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(cte.Recipes)) return false;
         }
-        else if (plan.ArrayInputQuery is { } array)
+        else if (plan.StructuralInputQuery is { } array)
         {
             if (array.Root.Syntax != query || plan.Captures.Length != array.Slots.Length || !replay.ReplayRecipeIds.SequenceEqual(array.Recipes)) return false;
         }
@@ -179,8 +179,8 @@ internal static class CompiledSiteEmitter
             (edits, helpers) = StructuralReplayEmitter.Build(structuralDdl.RelationCount, structuralDdl.TableReads, query, qualified, carrier);
             replayQuery = "field.Replay()";
         }
-        else if (plan.ArrayInputQuery is { } arrayInput)
-            (edits, helpers, replayQuery) = ArrayInputEmitter.Build(arrayInput, plan, qualified, resultType);
+        else if (plan.StructuralInputQuery is { } arrayInput)
+            (edits, helpers, replayQuery) = StructuralInputEmitter.Build(arrayInput, plan, qualified, resultType);
         else if (plan.StructuralQuery is { } closedQuery)
         {
             (edits, helpers) = StructuralReplayEmitter.Build(closedQuery.RelationCount, closedQuery.TableReads, query, qualified, $"global::Korda.Orm.Query<{resultType}>");

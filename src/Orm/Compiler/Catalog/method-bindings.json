@@ -484626,6 +484626,1464 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.JsonbSet",
       "AvailabilityId": "document.jsonb-set"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Array``2(Korda.Orm.SqlArrayType{``0,``1},System.Collections.Generic.IEnumerable{``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Array",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+        "System.Collections.Generic.IEnumerable`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "array.construct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Array",
+      "ResultRuleId": "array.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Array",
+      "AvailabilityId": "array.construct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ArrayFill``2(Korda.Orm.SqlArrayType{``0,``1},``1,System.Int32[],System.Int32[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ArrayFill",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+        "!!1",
+        "System.Int32[]",
+        "System.Int32[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "array.fill",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValueList",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ArrayFill",
+      "ResultRuleId": "array.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.ArrayFill",
+      "AvailabilityId": "array.fill"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ArrayFill``2(Korda.Orm.SqlArrayType{``0,``1},Korda.Orm.Field{``1},System.Int32[],System.Int32[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ArrayFill",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SqlArrayType`2<!!0,!!1>",
+        "Korda.Orm.Field`1<!!1>",
+        "System.Int32[]",
+        "System.Int32[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "array.fill",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValueList",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ArrayFill",
+      "ResultRuleId": "array.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.ArrayFill",
+      "AvailabilityId": "array.fill"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.StringToArray``1(Korda.Orm.SqlArrayType{``0,System.String},Korda.Orm.Field{System.String},System.String,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "StringToArray",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlArrayType`2<!!0,System.String>",
+        "Korda.Orm.Field`1<System.String>",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "array.from-string",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValue",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.StringToArray",
+      "ResultRuleId": "array.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.StringToArray",
+      "AvailabilityId": "array.from-string"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetAttribute(Korda.Orm.Field{Korda.Orm.JsonText},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetAttribute",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.JsonText>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>",
+      "OperationId": "document.json-get-attribute",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetAttribute",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetAttribute",
+      "AvailabilityId": "document.json-get-attribute"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetAttribute(Korda.Orm.Field{System.Nullable{Korda.Orm.JsonText}},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetAttribute",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>",
+      "OperationId": "document.json-get-attribute",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetAttribute",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetAttribute",
+      "AvailabilityId": "document.json-get-attribute"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetAttribute(Korda.Orm.JsonText,Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetAttribute",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonText",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>",
+      "OperationId": "document.json-get-attribute",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetAttribute",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetAttribute",
+      "AvailabilityId": "document.json-get-attribute"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetAttribute(Korda.Orm.JsonText,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetAttribute",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonText",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>",
+      "OperationId": "document.json-get-attribute",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetAttribute",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetAttribute",
+      "AvailabilityId": "document.json-get-attribute"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetAttributeAsText(Korda.Orm.Field{Korda.Orm.JsonText},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetAttributeAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.JsonText>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.json-get-attribute-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetAttributeAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetAttributeAsText",
+      "AvailabilityId": "document.json-get-attribute-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetAttributeAsText(Korda.Orm.Field{System.Nullable{Korda.Orm.JsonText}},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetAttributeAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.json-get-attribute-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetAttributeAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetAttributeAsText",
+      "AvailabilityId": "document.json-get-attribute-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetAttributeAsText(Korda.Orm.JsonText,Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetAttributeAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonText",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.json-get-attribute-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetAttributeAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetAttributeAsText",
+      "AvailabilityId": "document.json-get-attribute-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetAttributeAsText(Korda.Orm.JsonText,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetAttributeAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonText",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.json-get-attribute-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetAttributeAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetAttributeAsText",
+      "AvailabilityId": "document.json-get-attribute-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetElement(Korda.Orm.Field{Korda.Orm.JsonText},System.Int32)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetElement",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.JsonText>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>",
+      "OperationId": "document.json-get-element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetElement",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetElement",
+      "AvailabilityId": "document.json-get-element"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetElement(Korda.Orm.Field{System.Nullable{Korda.Orm.JsonText}},System.Int32)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetElement",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>",
+      "OperationId": "document.json-get-element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetElement",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetElement",
+      "AvailabilityId": "document.json-get-element"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetElement(Korda.Orm.JsonText,Korda.Orm.Field{System.Int32})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetElement",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonText",
+        "Korda.Orm.Field`1<System.Int32>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>",
+      "OperationId": "document.json-get-element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetElement",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetElement",
+      "AvailabilityId": "document.json-get-element"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetElement(Korda.Orm.JsonText,System.Int32)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetElement",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonText",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>",
+      "OperationId": "document.json-get-element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetElement",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetElement",
+      "AvailabilityId": "document.json-get-element"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetElementAsText(Korda.Orm.Field{Korda.Orm.JsonText},System.Int32)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetElementAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.JsonText>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.json-get-element-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetElementAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetElementAsText",
+      "AvailabilityId": "document.json-get-element-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetElementAsText(Korda.Orm.Field{System.Nullable{Korda.Orm.JsonText}},System.Int32)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetElementAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.json-get-element-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetElementAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetElementAsText",
+      "AvailabilityId": "document.json-get-element-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetElementAsText(Korda.Orm.JsonText,Korda.Orm.Field{System.Int32})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetElementAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonText",
+        "Korda.Orm.Field`1<System.Int32>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.json-get-element-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetElementAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetElementAsText",
+      "AvailabilityId": "document.json-get-element-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonGetElementAsText(Korda.Orm.JsonText,System.Int32)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonGetElementAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonText",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.json-get-element-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonGetElementAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonGetElementAsText",
+      "AvailabilityId": "document.json-get-element-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetAttribute(Korda.Orm.Field{Korda.Orm.JsonbText},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetAttribute",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.JsonbText>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>",
+      "OperationId": "document.jsonb-get-attribute",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetAttribute",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetAttribute",
+      "AvailabilityId": "document.jsonb-get-attribute"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetAttribute(Korda.Orm.Field{System.Nullable{Korda.Orm.JsonbText}},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetAttribute",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>",
+      "OperationId": "document.jsonb-get-attribute",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetAttribute",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetAttribute",
+      "AvailabilityId": "document.jsonb-get-attribute"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetAttribute(Korda.Orm.JsonbText,Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetAttribute",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonbText",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>",
+      "OperationId": "document.jsonb-get-attribute",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetAttribute",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetAttribute",
+      "AvailabilityId": "document.jsonb-get-attribute"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetAttribute(Korda.Orm.JsonbText,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetAttribute",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonbText",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>",
+      "OperationId": "document.jsonb-get-attribute",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetAttribute",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetAttribute",
+      "AvailabilityId": "document.jsonb-get-attribute"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetAttributeAsText(Korda.Orm.Field{Korda.Orm.JsonbText},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetAttributeAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.JsonbText>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.jsonb-get-attribute-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetAttributeAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetAttributeAsText",
+      "AvailabilityId": "document.jsonb-get-attribute-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetAttributeAsText(Korda.Orm.Field{System.Nullable{Korda.Orm.JsonbText}},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetAttributeAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.jsonb-get-attribute-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetAttributeAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetAttributeAsText",
+      "AvailabilityId": "document.jsonb-get-attribute-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetAttributeAsText(Korda.Orm.JsonbText,Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetAttributeAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonbText",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.jsonb-get-attribute-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetAttributeAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetAttributeAsText",
+      "AvailabilityId": "document.jsonb-get-attribute-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetAttributeAsText(Korda.Orm.JsonbText,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetAttributeAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonbText",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.jsonb-get-attribute-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetAttributeAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetAttributeAsText",
+      "AvailabilityId": "document.jsonb-get-attribute-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetElement(Korda.Orm.Field{Korda.Orm.JsonbText},System.Int32)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetElement",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.JsonbText>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>",
+      "OperationId": "document.jsonb-get-element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetElement",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetElement",
+      "AvailabilityId": "document.jsonb-get-element"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetElement(Korda.Orm.Field{System.Nullable{Korda.Orm.JsonbText}},System.Int32)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetElement",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>",
+      "OperationId": "document.jsonb-get-element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetElement",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetElement",
+      "AvailabilityId": "document.jsonb-get-element"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetElement(Korda.Orm.JsonbText,Korda.Orm.Field{System.Int32})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetElement",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonbText",
+        "Korda.Orm.Field`1<System.Int32>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>",
+      "OperationId": "document.jsonb-get-element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetElement",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetElement",
+      "AvailabilityId": "document.jsonb-get-element"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetElement(Korda.Orm.JsonbText,System.Int32)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetElement",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonbText",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>",
+      "OperationId": "document.jsonb-get-element",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetElement",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetElement",
+      "AvailabilityId": "document.jsonb-get-element"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetElementAsText(Korda.Orm.Field{Korda.Orm.JsonbText},System.Int32)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetElementAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.JsonbText>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.jsonb-get-element-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetElementAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetElementAsText",
+      "AvailabilityId": "document.jsonb-get-element-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetElementAsText(Korda.Orm.Field{System.Nullable{Korda.Orm.JsonbText}},System.Int32)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetElementAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.jsonb-get-element-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetElementAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetElementAsText",
+      "AvailabilityId": "document.jsonb-get-element-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetElementAsText(Korda.Orm.JsonbText,Korda.Orm.Field{System.Int32})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetElementAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonbText",
+        "Korda.Orm.Field`1<System.Int32>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.jsonb-get-element-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetElementAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetElementAsText",
+      "AvailabilityId": "document.jsonb-get-element-as-text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbGetElementAsText(Korda.Orm.JsonbText,System.Int32)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbGetElementAsText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonbText",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "document.jsonb-get-element-as-text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbGetElementAsText",
+      "ResultRuleId": "document.captured-access",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbGetElementAsText",
+      "AvailabilityId": "document.jsonb-get-element-as-text"
     }
   ]
 }

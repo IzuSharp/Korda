@@ -317,6 +317,53 @@ internal static class RowComparisonConsumer
             }
             catch (KordaOrmException error) when (!postgresJson && error.Code == "KORM-DIALECT-001" && error.Operation == binaryAccessRejection) { }
 #endif
+            var accessTrace = new List<string>();
+            string Key() { accessTrace.Add("key"); return "a.b"; }
+            JsonText Document() { accessTrace.Add("document"); return JsonText.Parse("{\"a.b\":\"green\"}"); }
+            OrmSession AccessSession() { accessTrace.Add("open"); return session; }
+            string? RawAccess(Func<JsonText> document, Func<string> key) => original
+                ? OriginalRows.CapturedJsonAttribute(document, key, AccessSession) : CompiledRows.CapturedJsonAttribute(document, key, AccessSession);
+            string Discarded(Func<JsonText> document, Func<string> key) => original
+                ? OriginalRows.CapturedDiscardedDocument(document, key, AccessSession) : CompiledRows.CapturedDiscardedDocument(document, key, AccessSession);
+            if (RawAccess(Document, Key) != "green" || !accessTrace.SequenceEqual(["key", "document", "open"]))
+                throw new Exception("Named document and key getters must run once in source order.");
+            accessTrace.Clear();
+            try { RawAccess(Document, () => { accessTrace.Add("key"); throw new FormatException("key"); }); throw new Exception("A failing JSON key was accepted."); }
+            catch (FormatException error) when (error.Message == "key") { }
+            if (!accessTrace.SequenceEqual(["key"])) throw new Exception("The JSON document or session was evaluated after the key threw.");
+            accessTrace.Clear();
+            if (Discarded(Document, Key) != "a.b" || !accessTrace.SequenceEqual(["document", "key", "open"]))
+                throw new Exception("An inspected JSON key dropped the original document evaluation.");
+            accessTrace.Clear();
+            try { Discarded(() => { accessTrace.Add("document"); return default; }, Key); throw new Exception("The discarded document lost its snapshot."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-005" && error.Operation == "Capture") { }
+            if (!accessTrace.SequenceEqual(["document", "key"])) throw new Exception("A discarded document was snapshotted before the key or after the session.");
+            accessTrace.Clear();
+            try { RawAccess(Document, () => { accessTrace.Add("key"); return null!; }); throw new Exception("A null JSON key was accepted."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && error.Operation == "Capture") { }
+            if (!accessTrace.SequenceEqual(["key", "document"])) throw new Exception("A null JSON key crossed the ordinary capture boundary.");
+            accessTrace.Clear();
+            try
+            {
+                RawAccess(() => { accessTrace.Add("document"); return default; }, () => { accessTrace.Add("key"); return null!; });
+                throw new Exception("Invalid JSON document and key both passed their snapshot policies.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-005" && error.Operation == "Capture") { }
+            if (!accessTrace.SequenceEqual(["key", "document"])) throw new Exception("JSON capture must check the document before the already evaluated null key.");
+            JsonText? element = original ? OriginalRows.CapturedJsonElement(() => JsonText.Parse("[3,7]"), () => 1, AccessSession) :
+                CompiledRows.CapturedJsonElement(() => JsonText.Parse("[3,7]"), () => 1, AccessSession);
+            string? nullableKey = original ? OriginalRows.CapturedNullableDocumentKey(() => "name", AccessSession) :
+                CompiledRows.CapturedNullableDocumentKey(() => "name", AccessSession);
+            if (element?.ToString() != "7" || nullableKey != "green") throw new Exception("The typed JSON element or nullable document key changed.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            try
+            {
+                string? binaryElement = original ? OriginalRows.CapturedBinaryElement(() => JsonbText.Parse("[0,\"b\"]"), AccessSession) :
+                    CompiledRows.CapturedBinaryElement(() => JsonbText.Parse("[0,\"b\"]"), AccessSession);
+                if (!postgresJson || binaryElement != "b") throw new Exception("The JSONB input lost its binary document type.");
+            }
+            catch (KordaOrmException error) when (!postgresJson && error.Code == "KORM-DIALECT-001" && error.Operation == binaryAccessRejection) { }
+#endif
             int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
             int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
             if (arrayAppendOperand != 17 || arrayElements != 2) throw new Exception("Array inspection changed the typed value or field count.");
@@ -363,6 +410,36 @@ internal static class RowComparisonConsumer
             }
             catch (KordaOrmException e) when (e.Code == "KORM-BIND-004" && e.Operation == "Capture") { }
             if (arrayTrace.Count != 0) throw new Exception("A failed split marker advanced to the session.");
+            var shapeTrace = new List<int>();
+            int ReadShape(int value) { shapeTrace.Add(value); return value; }
+            OrmSession ShapeSession() { shapeTrace.Add(-1); return session; }
+            int? Sequence(Func<int, int> read) => original ? OriginalRows.RawSequence(read, ShapeSession) : CompiledRows.RawSequence(read, ShapeSession);
+            VerifyArrayResult<int?>(() => Sequence(ReadShape), 2, "ArrayGet");
+            if (!shapeTrace.SequenceEqual([1, 2, -1])) throw new Exception("Sequence elements must be evaluated exactly once before the session.");
+            shapeTrace.Clear();
+            try
+            {
+                Sequence(x => { shapeTrace.Add(x); return x == 2 ? throw new FormatException("second") : x; });
+                throw new Exception("A failing array element was accepted.");
+            }
+            catch (FormatException e) when (e.Message == "second") { }
+            if (!shapeTrace.SequenceEqual([1, 2])) throw new Exception("An element getter advanced to the session.");
+            shapeTrace.Clear();
+            string? MissingText(int i) { shapeTrace.Add(i); return i == 1 ? null : "second"; }
+            try
+            {
+                _ = original ? OriginalRows.NonNullSequence(MissingText, ShapeSession) : CompiledRows.NonNullSequence(MissingText, ShapeSession);
+                throw new Exception("An SQL array accepted a null for its non-null text element.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && error.Operation == "Capture") { }
+            if (!shapeTrace.SequenceEqual([1, 2])) throw new Exception("The array element was snapshotted before the C# initializer finished.");
+            shapeTrace.Clear();
+            VerifyArrayResult<int?>(() => original ? OriginalRows.RawVectorFill(ReadShape, ShapeSession) : CompiledRows.RawVectorFill(ReadShape, ShapeSession), 7, "ArrayGet");
+            if (!shapeTrace.SequenceEqual([0, 7, 2, -1])) throw new Exception("Named lower bound, element and dimension arguments were reordered.");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.RawEmptySequence(session) : CompiledRows.RawEmptySequence(session), 0, "Cardinality");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.FieldVectorFill(session) : CompiledRows.FieldVectorFill(session), 3, "Cardinality");
+            VerifyArrayResult<string?>(() => original ? OriginalRows.SplitMarker(session) : CompiledRows.SplitMarker(session), null, "ArrayGet");
+            VerifyArrayResult<string?>(() => original ? OriginalRows.SplitWithoutMarker(session) : CompiledRows.SplitWithoutMarker(session), "_", "ArrayGet");
             void VerifyArrayResult<T>(Func<T> read, T expected, string operation)
             {
                 try

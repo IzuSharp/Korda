@@ -57,7 +57,8 @@ internal static partial class ArrayQueryCases
     {
         Boundaries(basis, profiles);
         LambdaBoundaries(basis, profiles);
-        VerifyCases(basis, profiles, ModelCases().Concat(Functions()).Concat(LambdaCases()).Concat(RawCases()),
+        ShapeBoundaries(basis, profiles);
+        VerifyCases(basis, profiles, ModelCases().Concat(Functions()).Concat(LambdaCases()).Concat(RawCases()).Concat(ShapeCases()),
             ["array.closed", "array.closed-lambda", "array.captured"], "Arrays", ", SqlArray<int> RuntimeArray, int RuntimeElement, string RuntimeText");
     }
 

@@ -315,6 +315,24 @@ internal static class CompiledRows
         Sql.Select(Sql.JsonbGetAttributeAsText(Sql.JsonbObject(Sql.JsonEntry(Sql.Literal("k"), Sql.Literal("binary"))), Sql.Literal("k"))).First(session);
 #endif
 
+    internal static string? CapturedJsonAttribute(Func<JsonText> document, Func<string> key, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonGetAttributeAsText(key: key(), document: document())).First(open());
+
+    internal static JsonText? CapturedJsonElement(Func<JsonText> document, Func<int> index, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonGetElement(index: index(), document: document())).First(open());
+
+    internal static string? CapturedNullableDocumentKey(Func<string> key, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonGetAttributeAsText(Sql.JsonGetElement(Sql.JsonArray(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("name"), Sql.Literal("green")))),
+            Sql.Zero()), key())).First(open());
+
+    internal static string CapturedDiscardedDocument(Func<JsonText> document, Func<string> key, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonGetAttributeAsText(document(), key()).GetJsonGetAttributeAsTextAttribute().AsField(SqlTypes.Text)).First(open());
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static string? CapturedBinaryElement(Func<JsonbText> document, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonbGetElementAsText(document(), Sql.One())).First(open());
+#endif
+
     internal static int ArrayAppendOperand(OrmSession session) =>
         Sql.Select(Sql.ArrayAppend(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()), Sql.Two())
             .WithArrayAppendAppend(Sql.Literal(17)).GetArrayAppendAppend().AsField(SqlTypes.Int32)).First(session);
@@ -370,6 +388,35 @@ internal static class CompiledRows
     internal static int? RawSplitArray(Func<string> marker, Func<OrmSession> open) =>
         Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.NullableText),
             Sql.StringToArray(Sql.ArrayType(SqlTypes.NullableText), "red,green", ",", marker()))).First(open());
+
+    internal static int? RawSequence(Func<int, int> value, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32),
+            Sql.Array(values: new int[] { value(1), value(2) }, type: Sql.ArrayType(SqlTypes.Int32)),
+            Sql.Two(), SqlTypes.NullableInt32)).First(open());
+
+    internal static int? NonNullSequence(Func<int, string?> value, Func<OrmSession> open) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Text),
+            Sql.Array(Sql.ArrayType(SqlTypes.Text), new string[] { value(1)!, value(2)! }))).First(open());
+
+    internal static int? RawEmptySequence(OrmSession session) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), new int[0]))).First(session);
+
+    internal static int? RawVectorFill(Func<int, int> value, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayFill(bounds: new[] { value(0) },
+            value: value(7), dimensions: new[] { value(2) }, type: Sql.ArrayType(SqlTypes.Int32)), Sql.Zero(), SqlTypes.NullableInt32)).First(open());
+
+    internal static int? FieldVectorFill(OrmSession session) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayFill(Sql.ArrayType(SqlTypes.Int32), Sql.One(), [3]))).First(session);
+
+    internal static string? SplitMarker(OrmSession session) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.NullableText),
+            Sql.StringToArray(Sql.ArrayType(SqlTypes.NullableText), Sql.Literal("a|_"), "|", "_"),
+            Sql.Two(), SqlTypes.NullableText)).First(session);
+
+    internal static string? SplitWithoutMarker(OrmSession session) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.NullableText),
+            Sql.StringToArray(Sql.ArrayType(SqlTypes.NullableText), Sql.Literal("a|_"), "|"),
+            Sql.Two(), SqlTypes.NullableText)).First(session);
 #endif
 
     internal static int FrozenLimit(in CapturedParameter<int> count, Func<OrmSession> open) =>
