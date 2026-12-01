@@ -70,6 +70,7 @@ internal static class Consumer
         create.CommandText = "DELETE FROM Archive WHERE rowid=(SELECT MAX(rowid) FROM Archive)";
         create.ExecuteNonQuery();
         SchemaCommands.Verify(db);
+        NullableSchemaColumns.Verify();
         if (RuntimeTemplate() != args[1]) throw new Exception("The staged TemplateId differs from the runtime table projection.");
     }
 }

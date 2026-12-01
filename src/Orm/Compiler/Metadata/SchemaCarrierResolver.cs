@@ -21,8 +21,8 @@ internal sealed class SchemaCarrierResolver(CSharpCompilation compilation, IAsse
         {
             case NullableTypeSyntax nullable:
                 var element = Resolve(nullable.ElementType);
-                return element.IsValueType ? compilation.GetSpecialType(SpecialType.System_Nullable_T).Construct(element) :
-                    element.WithNullableAnnotation(NullableAnnotation.Annotated);
+                var lifted = element.IsValueType ? compilation.GetSpecialType(SpecialType.System_Nullable_T).Construct(element) : element;
+                return lifted.WithNullableAnnotation(NullableAnnotation.Annotated);
             case ArrayTypeSyntax array:
                 var inner = Resolve(array.ElementType);
                 foreach (var rank in array.RankSpecifiers.Reverse()) inner = compilation.CreateArrayTypeSymbol(inner, rank.Rank);
