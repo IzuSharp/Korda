@@ -156,8 +156,20 @@ internal static partial class SqlSemanticBuilder
         if (!permitted || type.ClrIdentity != operand.ClrIdentity || type.Nullability != operand.Nullability ||
             type.Facets.Domain is not null || type.Facets.ElementType is not null)
             throw new KordaOrmException("KORM-QUERY-002", "Extract", "The temporal descriptor cannot supply this date part.");
+        var numeric = TemporalExtractNumericType(result) ??
+            throw new KordaOrmException("KORM-QUERY-002", "Extract", "Expected a closed numeric SQL result.");
         bool optionalResult = result.Nullability == SqlNullability.Nullable;
-        var numeric = result.Id.Value switch
+        if (operation is not (FunctionId.Extract or FunctionId.ExtractLarge) || operation == FunctionId.ExtractLarge && result.Id.Value != "int64" ||
+            nullable && !optionalResult || numeric.ClrIdentity != result.ClrIdentity || numeric.Nullability != result.Nullability ||
+            result.Facets.Domain is not null || result.Facets.ElementType is not null)
+            throw new KordaOrmException("KORM-QUERY-002", "Extract", "Invalid extraction result descriptor.");
+        return Function(operation, [value, TemporalParts.StructuralUnit(part)], result, null, false);
+    }
+
+    internal static SqlTypeDescriptor? TemporalExtractNumericType(SqlTypeDescriptor result)
+    {
+        bool optionalResult = result.Nullability == SqlNullability.Nullable;
+        return result.Id.Value switch
         {
             "int16" => optionalResult ? SqlTypes.NullableInt16.Descriptor : SqlTypes.Int16.Descriptor,
             "int32" => optionalResult ? SqlTypes.NullableInt32.Descriptor : SqlTypes.Int32.Descriptor,
@@ -166,13 +178,8 @@ internal static partial class SqlSemanticBuilder
             "float32" => optionalResult ? SqlTypes.NullableFloat32.Descriptor : SqlTypes.Float32.Descriptor,
             "float64" => optionalResult ? SqlTypes.NullableFloat64.Descriptor : SqlTypes.Float64.Descriptor,
             "decimal" => optionalResult ? SqlTypes.NullableDecimal.Descriptor : SqlTypes.Decimal.Descriptor,
-            _ => throw new KordaOrmException("KORM-QUERY-002", "Extract", "Expected a closed numeric SQL result.")
+            _ => null
         };
-        if (operation is not (FunctionId.Extract or FunctionId.ExtractLarge) || operation == FunctionId.ExtractLarge && result.Id.Value != "int64" ||
-            nullable && !optionalResult || numeric.ClrIdentity != result.ClrIdentity || numeric.Nullability != result.Nullability ||
-            result.Facets.Domain is not null || result.Facets.ElementType is not null)
-            throw new KordaOrmException("KORM-QUERY-002", "Extract", "Invalid extraction result descriptor.");
-        return Function(operation, [value, TemporalParts.StructuralUnit(part)], result, null, false);
     }
 
     internal static FunctionNode TemporalClock(FunctionId operation, SqlNode precision, SqlTypeDescriptor type)

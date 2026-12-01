@@ -12,7 +12,7 @@ internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argum
     // An omitted optional marker has no slot. A present marker uses ordinary
     // SqlTypes.Text, whose capture and replay field both carry non-null string.
     internal ITypeSymbol? ConvertedCarrier { get; init; }
-    internal ITypeSymbol Carrier => ConvertedCarrier ?? ( TypeSource == StructuralInputType.Text ? Argument.Parameter!.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated) :
+    internal ITypeSymbol Carrier => ConvertedCarrier ?? (TypeSource == StructuralInputType.Text ? Argument.Parameter!.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated) :
         ElementIndex is null ? Argument.Parameter!.Type : Argument.Parameter!.Type switch
     {
         IArrayTypeSymbol array => array.ElementType,

@@ -85,8 +85,8 @@ internal static class TemporalPartWriter
     {
         if (writer.Profile.Family == DatabaseFamily.Sqlite)
         {
-            // The pinned SQLite clock ignores precision and consumes no bind slot.
-            writer.Write("CURRENT_TIMESTAMP");
+            // SQLite supplies whole seconds at every requested precision. Match its timestamp codec's fixed text shape.
+            writer.Write("STRFTIME('%Y-%m-%dT%H:%M:%S.000000','now')");
             return;
         }
         bool pg = writer.Profile.Family == DatabaseFamily.PostgreSql;
@@ -95,7 +95,10 @@ internal static class TemporalPartWriter
         string clock = pg ? "LOCALTIMESTAMP" : "CURRENT_TIMESTAMP";
         if (node.Arguments[0] is LiteralNode { Value: TypedLiteral.IntegerValue { Value: >= 0 and <= 6 } n })
         {
-            writer.Write(clock + "(" + n.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")");
+            string precision = n.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            string call = clock + "(" + precision + ")";
+            // MariaDB exposes CURRENT_TIMESTAMP(p) as TIMESTAMP; the local clock declares DATETIME.
+            writer.Write(writer.Profile.Family == DatabaseFamily.MariaDb ? "CAST(" + call + " AS DATETIME(" + precision + "))" : call);
             return;
         }
         // Native precision grammar accepts a constant. The simple CASE evaluates the

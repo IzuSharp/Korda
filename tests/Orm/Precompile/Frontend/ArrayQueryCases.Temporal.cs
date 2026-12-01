@@ -7,6 +7,7 @@ internal static partial class ArrayQueryCases
 {
     internal static void VerifyTemporal(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        VerifyTemporalBoundaries(basis, profiles);
         var postgres = profiles.First(p => p.Profile.Family == DatabaseFamily.PostgreSql);
         profiles = profiles.Add(postgres with { Name = "PostgreSQL-UTC",
             Profile = postgres.Profile with { Settings = postgres.Profile.Settings.SetItem("TimeZone", "UTC") } });
